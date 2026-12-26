@@ -1,6 +1,6 @@
-//! Tone inside the cab. These inserts use Hearken's filters without the
-//! radio's speaker delay or room effect. Gain, pitch and ducking still
-//! follow the existing engine controls.
+//! Tone inside the cab. These inserts use Hearken's filters and a short,
+//! restrained cab-room response; the radio keeps its own speaker delay.
+//! Gain, pitch and ducking still follow the existing engine controls.
 
 use hearken::audio::{Audio, Bus, CabSpeakers, CabSpeakersParams, CabTone, Insert, Reflection};
 
@@ -228,6 +228,35 @@ mod tests {
         assert!((0.13..=0.15).contains(&params.tail_rt60_s));
         assert_eq!(params.tail_lowpass_hz, 3_300.0);
     }
+
+    #[test]
+    fn cab_room_impulse_has_bounded_early_stereo_arrivals() {
+        let mut impulse = vec![[0.0f32; 2]; 48_000 / 5];
+        impulse[0] = [1.0, 1.0];
+        CabSpeakers::new(cab_room())
+            .processor()
+            .process(&mut impulse, 48_000.0);
+        let early_asymmetry: f32 = impulse[70..140]
+            .iter()
+            .map(|frame| (frame[0] - frame[1]).powi(2))
+            .sum();
+        let direct_energy: f32 = impulse[..70]
+            .iter()
+            .map(|frame| frame[0].powi(2) + frame[1].powi(2))
+            .sum();
+        let late_energy: f32 = impulse[2_000..]
+            .iter()
+            .map(|frame| frame[0].powi(2) + frame[1].powi(2))
+            .sum();
+        assert!(
+            early_asymmetry > 1e-8,
+            "the early room taps were not audible"
+        );
+        assert!(
+            late_energy < direct_energy,
+            "room tail exceeded the direct image"
+        );
+    }
     use crate::audio::hearken_backend::{loop_bus, one_shot_bus};
     use crate::audio::{
         HearkenBackend, RadioVoicing, CH_BRIDGE_DECK, CH_HORN, CH_RAIN_GLASS, CH_ROAD,
@@ -248,7 +277,20 @@ mod tests {
             .collect();
         filter.processor().process(&mut samples, 48000.0);
         let tail = &samples[9600..];
-        assert!(tail.iter().all(|s| s[0] == s[1]));
+        // The direct source stays centered, while the tiny cab reflections
+        // add bounded side energy. Do not require bit-identical channels: the
+        // unequal left/right tap times are the room cue being tested.
+        let max_imbalance = tail.iter().map(|s| (s[0] - s[1]).abs()).fold(0.0, f32::max);
+        let left = tail.iter().map(|s| s[0] * s[0]).sum::<f32>();
+        let right = tail.iter().map(|s| s[1] * s[1]).sum::<f32>();
+        assert!(
+            max_imbalance < 0.025,
+            "room image too wide: {max_imbalance}"
+        );
+        assert!(
+            (0.75..=1.33).contains(&(left / right)),
+            "unbalanced room image"
+        );
         let power = tail.iter().map(|s| s[0] * s[0]).sum::<f32>() / tail.len() as f32;
         10.0 * (power / 0.005).log10()
     }
@@ -684,14 +726,21 @@ mod tests {
         }
 
         // Physics-driven listening pass, isolated from road noise and speech.
-        {
+        for (label, model) in [
+            ("fleet", "rig"),
+            ("classic", "old_longnose"),
+            ("city", "trainer_day_cab"),
+            ("mountain", "mountain_spec_hauler"),
+            ("aero", "aero_cruiser"),
+            ("heavy", "heavy_hauler"),
+        ] {
             use ff_core::models::trucks::{build_truck_specs, NO_UPGRADES};
             use ff_core::sim::vehicle::TruckState;
-            let mut truck = TruckState::new(build_truck_specs("heavy_hauler", &NO_UPGRADES));
+            let mut truck = TruckState::new(build_truck_specs(model, &NO_UPGRADES));
             truck.transmission.automatic = true;
             truck.start_engine();
             truck.set_air_ready(false);
-            let mut engine = make_truck(0.0, "heavy_hauler", true);
+            let mut engine = make_truck(0.0, model, true);
             assert!(engine.running_bank.is_some());
             assert!(engine.engine_ignition.starter().is_some());
             let mut turbo = TurboState::default();
@@ -753,13 +802,18 @@ mod tests {
                 out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
             }
             assert!(truck.speed_mph() > 5.0);
-            write_wav("04_diesel_launch.wav", &out);
+            let launch_name = if model == "heavy_hauler" {
+                "04_diesel_launch.wav".to_string()
+            } else {
+                format!("diesel_{label}_physical_launch.wav")
+            };
+            write_wav(&launch_name, &out);
             engine.engine_stop(false);
             assert!(engine.running_bank.is_none() && engine.engine_bands.is_empty());
 
             // Isolate the generated recordings at every crossover. No turbo,
             // release, gear effects or road layer can hide a rough handoff.
-            let mut solo = make_truck(0.0, "heavy_hauler", false);
+            let mut solo = make_truck(0.0, model, false);
             let mut sweep = Vec::new();
             let idle = truck.specs.idle_rpm;
             let governed = truck.specs.max_rpm;
@@ -773,91 +827,9 @@ mod tests {
                 solo.set_engine_rpm(rpm, load);
                 sweep.extend_from_slice(&solo.audio.render(step_frames).unwrap());
             }
-            write_wav("05_engine_only.wav", &sweep);
-        }
-
-        // Keep a compact listening set for every calibrated diesel bank. The
-        // existing heavy-hauler renders above stay as historical references;
-        // these files make bank-to-bank seams and starter timing comparable.
-        for (label, model) in [
-            ("fleet", "rig"),
-            ("classic", "old_longnose"),
-            ("city", "trainer_day_cab"),
-            ("mountain", "mountain_spec_hauler"),
-            ("aero", "aero_cruiser"),
-            ("heavy", "heavy_hauler"),
-        ] {
-            let mut engine = make_truck(0.0, model, true);
-            for (name, seconds, profile) in [
-                ("ignition", 2.0, 0usize),
-                ("launch", 4.0, 1),
-                ("shifts", 4.0, 2),
-                ("coast", 3.0, 3),
-            ] {
-                let mut out = Vec::new();
-                let frames = (seconds * 20.0) as usize;
-                for tick in 0..frames {
-                    let t = tick as f64 * dt;
-                    let (rpm, load) = match profile {
-                        0 => (650.0, 0.0),
-                        1 => (650.0 + 360.0 * (t / seconds), 0.9),
-                        2 => {
-                            let step = ((t * 1.5) as u32) % 3;
-                            (1200.0 + f64::from(step) * 350.0, 0.8)
-                        }
-                        _ => (1850.0 - 650.0 * (t / seconds), 0.0),
-                    };
-                    engine.update(dt);
-                    engine.set_engine_rpm(rpm, load);
-                    out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
-                }
-                write_wav(&format!("diesel_{label}_{name}.wav"), &out);
+            if model == "heavy_hauler" {
+                write_wav("05_engine_only.wav", &sweep);
             }
-            engine.engine_stop(false);
-        }
-
-        // The family comparison uses the same TruckState auto-shift/load
-        // contour as the heavy-hauler pass above; it is intentionally not a
-        // hand-authored RPM staircase.
-        for (label, model) in [
-            ("fleet", "rig"),
-            ("classic", "old_longnose"),
-            ("city", "trainer_day_cab"),
-            ("mountain", "mountain_spec_hauler"),
-            ("aero", "aero_cruiser"),
-            ("heavy", "heavy_hauler"),
-        ] {
-            use ff_core::models::trucks::{build_truck_specs, NO_UPGRADES};
-            use ff_core::sim::vehicle::TruckState;
-            let mut truck = TruckState::new(build_truck_specs(model, &NO_UPGRADES));
-            truck.transmission.automatic = true;
-            truck.start_engine();
-            truck.set_air_ready(false);
-            let mut engine = make_truck(0.0, model, true);
-            let mut out = Vec::new();
-            let mut load = 0.0;
-            for tick in 0..440 {
-                truck.throttle = if (40..370).contains(&tick) { 0.95 } else { 0.0 };
-                truck.auto_shift();
-                truck.update(dt);
-                let demand = if truck.transmission.shifting() {
-                    truck.throttle
-                } else {
-                    truck.transmitted_load()
-                };
-                load += (demand - load) * dt / 0.18;
-                engine.update(dt);
-                engine.set_engine_rpm(truck.rpm, load.clamp(0.0, 1.0));
-                if tick == 90 {
-                    engine.play(SWITCH_ROCKER_KEY, 0.52, 0.0);
-                } else if tick == 180 {
-                    engine.play(SWITCH_CRUISE_KEY, 0.50, 0.0);
-                } else if tick == 270 {
-                    engine.play(SWITCH_RADIO_KEY, 0.48, 0.0);
-                }
-                out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
-            }
-            write_wav(&format!("diesel_{label}_physical_launch.wav"), &out);
         }
 
         // One offline progression pass for listening to the weather state
@@ -889,6 +861,40 @@ mod tests {
                 out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
             }
             write_wav("weather_progression_dry_light_heavy_thunder_snow.wav", &out);
+        }
+
+        // Controls are routed through the production AudioEngine facade here,
+        // rather than calling HearkenBackend directly. This keeps the
+        // per-truck optional recordings audible in the same rain/engine bed.
+        {
+            use crate::audio::{Audio as _, AudioEngine};
+            let backend = make_truck(0.0, "heavy_hauler", false);
+            let mut facade = AudioEngine::with_backend(Box::new(backend));
+            facade.select_truck_engine("heavy_hauler");
+            facade.set_weather_with(Some("weather/rain_heavy"), 0.8);
+            let mut out = Vec::new();
+            for tick in 0..180 {
+                if tick == 60 {
+                    facade.play_with(SWITCH_ROCKER_KEY, 0.52, 0.0);
+                } else if tick == 80 {
+                    facade.play_with(SWITCH_DETENT_KEY, 0.50, 0.0);
+                } else if tick == 100 {
+                    facade.play_with(SWITCH_CRUISE_KEY, 0.50, 0.0);
+                } else if tick == 120 {
+                    facade.play_with(SWITCH_RADIO_KEY, 0.48, 0.0);
+                }
+                facade.set_engine_rpm_with(1350.0, 0.35);
+                facade.update(dt);
+                let frames = facade
+                    .hearken_mut()
+                    .expect("offline audition backend")
+                    .audio
+                    .render(step_frames)
+                    .unwrap();
+                out.extend_from_slice(&frames);
+            }
+            facade.set_weather_with(None, 0.0);
+            write_wav("controls_heavy_in_rain_routed.wav", &out);
         }
     }
 }
