@@ -343,6 +343,7 @@ impl HearkenBackend {
         self.collect_radio_stream();
         self.retire_outgoing_music();
         self.advance_weather_transitions(dt);
+        self.powertrain.advance_diesel_view_ramp(dt);
         self.fades.update(dt);
         let rpm = self.engine_last_rpm;
         let load = self.engine_last_throttle;

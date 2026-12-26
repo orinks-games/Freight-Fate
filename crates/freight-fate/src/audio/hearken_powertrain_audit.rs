@@ -229,7 +229,15 @@ fn render_audition_wavs_when_requested() {
         std::fs::create_dir_all(&all_dir).expect("create all-trucks audit dir");
         for model in TRUCK_CATALOG.keys() {
             let mut engine = make_truck(0.0, model, true);
-            assert!(engine.running_bank.is_some() && engine.engine_bands.len() == 5);
+            assert!(engine.running_bank.is_some());
+            assert_eq!(
+                engine
+                    .engine_bands
+                    .iter()
+                    .filter(|band| band.band <= crate::audio::diesel::CHARACTER_BAND)
+                    .count(),
+                5
+            );
             let specs = build_truck_specs(model, &NO_UPGRADES);
             let idle = specs.idle_rpm;
             let governed = specs.max_rpm;

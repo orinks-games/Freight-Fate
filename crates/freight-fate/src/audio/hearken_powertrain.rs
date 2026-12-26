@@ -14,11 +14,14 @@ pub(super) const RELEASE_BUS: Bus = Bus("turbo_release");
 pub(super) const EXTERIOR_BUS: Bus = Bus("cab_exterior");
 pub(super) const TRAFFIC_PASS_BUS: Bus = Bus("cab_traffic_pass");
 pub(super) const DIESEL_BUS: Bus = Bus("cab_diesel_bank");
+pub(super) const DIESEL_LOOP_BUS: Bus = Bus("cab_diesel_loops");
+pub(super) const DIESEL_BAY_BUS: Bus = Bus("diesel_engine_bay");
+pub(super) const DIESEL_STACK_BUS: Bus = Bus("diesel_exhaust_stack");
 pub(super) const AUTO_SHIFT_BUS: Bus = Bus("cab_auto_shift");
 const PULL_BUS: Bus = Bus("engine_pull");
 pub(super) const AIR_DETAIL_BUS: Bus = Bus("air_detail");
 pub(super) const CAB_RUSH_BUS: Bus = Bus("cab_window_rush");
-const VIEW_RAMP_MS: u32 = 200;
+pub(super) const VIEW_RAMP_MS: u32 = 200;
 
 pub(super) fn engine_bus(role: BandRole) -> Bus {
     if role == BandRole::Pull {
@@ -94,6 +97,7 @@ pub(super) struct Powertrain {
     selected: CabRoom,
     traffic_pass: CabSpeakers,
     view: AudioView,
+    diesel_view_ramp_remaining_ms: f64,
     glass: f32,
 }
 
@@ -287,6 +291,7 @@ impl CabInserts {
         for (bus, handle) in [
             (bus_of(Category::Engine), &self.engine),
             (DIESEL_BUS, &self.diesel),
+            (DIESEL_LOOP_BUS, &self.diesel),
             (PULL_BUS, &self.pull),
             (SPOOL_BUS, &self.spool),
             (RELEASE_BUS, &self.release),
@@ -345,6 +350,7 @@ impl Powertrain {
             selected: CabRoom::default(),
             traffic_pass,
             view: AudioView::Driver,
+            diesel_view_ramp_remaining_ms: 0.0,
             glass: 0.0,
         };
         powertrain.active().install(audio);
@@ -369,11 +375,27 @@ impl Powertrain {
         }
     }
 
-    pub(super) fn set_view(&mut self, audio: &mut Audio, view: AudioView) {
+    pub(super) fn view(&self) -> AudioView {
+        self.view
+    }
+
+    pub(super) fn advance_diesel_view_ramp(&mut self, dt: f64) {
+        self.diesel_view_ramp_remaining_ms =
+            (self.diesel_view_ramp_remaining_ms - 1000.0 * dt.max(0.0)).max(0.0);
+    }
+
+    pub(super) fn diesel_gain_ramp(&self, gain_ms: u32) -> u32 {
+        // Load updates during a view change should keep the end of the
+        // crossfade roughly where it was, at the normal minimum gain ramp.
+        gain_ms.max(self.diesel_view_ramp_remaining_ms.ceil() as u32)
+    }
+
+    pub(super) fn set_view(&mut self, audio: &mut Audio, view: AudioView) -> bool {
         if view == self.view {
-            return;
+            return false;
         }
         self.view = view;
+        self.diesel_view_ramp_remaining_ms = f64::from(VIEW_RAMP_MS);
         self.day.set_view(view, self.glass);
         self.sleeper.set_view(view, self.glass);
         let (engine, spool, release, outside, air, rush) = match view {
@@ -398,6 +420,7 @@ impl Powertrain {
             }
         }
         audio.fades.volume_ms = old_ramp;
+        true
     }
 
     pub(super) fn set_window(&mut self, glass: f32, ramp_ms: u32) {
@@ -961,5 +984,6 @@ mod tests {
         include!("hearken_cab_materials_audit.rs");
         include!("hearken_location_audit.rs");
         include!("hearken_launch_audit.rs");
+        include!("hearken_exterior_banks_audit.rs");
     }
 }

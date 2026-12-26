@@ -2,11 +2,14 @@
 //! Keep every layer running at the same rate through shifts, including
 //! when inaudible. Each recording wraps after its own whole firing cycles.
 use ff_core::engine_audio::IgnitionEvent;
-use hearken::audio::{LoopRegion, Sound, Start};
+use hearken::audio::{Bus, LoopRegion, Sound, Start};
 
 use super::hearken_backend::{BandRole, EngineBand, HearkenBackend};
 use super::hearken_clips::{cab_start_frames, diesel_loop_samples, CAB_SAMPLE_RATE};
-use super::hearken_powertrain::DIESEL_BUS;
+use super::hearken_powertrain::{
+    DIESEL_BAY_BUS, DIESEL_BUS, DIESEL_LOOP_BUS, DIESEL_STACK_BUS, VIEW_RAMP_MS,
+};
+use super::AudioView;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Bank {
@@ -72,15 +75,15 @@ const TOURING: [&str; 4] = [
     "diesel/touring/high",
 ];
 
-const BANK_LAYERS: [&[&str; 4]; 8] = [
-    &FLEET,
-    &CLASSIC,
-    &CITY,
-    &MOUNTAIN,
-    &AERO,
-    &HEAVY,
-    &VOCATIONAL,
-    &TOURING,
+const BANKS: [Bank; 8] = [
+    Bank::Fleet,
+    Bank::Classic,
+    Bank::City,
+    Bank::Mountain,
+    Bank::Aero,
+    Bank::HeavyHauler,
+    Bank::Vocational,
+    Bank::Touring,
 ];
 
 // Four crank revolutions at the recording's native RPM and sample rate.
@@ -88,27 +91,106 @@ const CYCLE_FRAMES: usize = 9_600;
 const LEGACY_LAYER_FRAMES: usize = 96_000;
 const LAYER_CYCLES: [usize; 4] = [23, 19, 17, 13];
 const CHARACTER_CYCLES: usize = 11;
+pub(super) const CHARACTER_BAND: usize = LAYER_CYCLES.len();
+const BAY_BAND: usize = CHARACTER_BAND + 1;
+const STACK_BAND: usize = CHARACTER_BAND + 2;
+
+#[derive(Clone, Copy)]
+enum ExteriorMic {
+    Bay,
+    Stack,
+}
+
+impl ExteriorMic {
+    const ALL: [Self; 2] = [Self::Bay, Self::Stack];
+
+    const fn name(self) -> &'static str {
+        match self {
+            Self::Bay => "bay",
+            Self::Stack => "stack",
+        }
+    }
+
+    const fn cycles(self) -> usize {
+        match self {
+            Self::Bay => 14,
+            Self::Stack => 15,
+        }
+    }
+
+    const fn band(self) -> usize {
+        match self {
+            Self::Bay => BAY_BAND,
+            Self::Stack => STACK_BAND,
+        }
+    }
+
+    const fn bus(self) -> Bus {
+        match self {
+            Self::Bay => DIESEL_BAY_BUS,
+            Self::Stack => DIESEL_STACK_BUS,
+        }
+    }
+
+    fn load_gain(self, load: f64) -> f64 {
+        match self {
+            Self::Bay => 0.85 + 0.15 * load,
+            Self::Stack => 0.36 + 0.64 * load,
+        }
+    }
+}
+
+fn exterior_mic(key: &str) -> Option<ExteriorMic> {
+    let (family, name) = key.rsplit_once('/')?;
+    let mic = ExteriorMic::ALL
+        .into_iter()
+        .find(|mic| name == mic.name())?;
+    BANKS
+        .iter()
+        .any(|bank| family == bank.family())
+        .then_some(mic)
+}
+
+fn view_gain(view: AudioView, band: usize) -> f64 {
+    match (view, band) {
+        (AudioView::Driver, BAY_BAND | STACK_BAND) => 0.0,
+        (AudioView::Hood, BAY_BAND) => 0.68,
+        (AudioView::Hood, STACK_BAND) | (AudioView::Chase, BAY_BAND) => 0.13,
+        (AudioView::Chase, STACK_BAND) => 0.90,
+        (AudioView::Chase, _) => 0.58,
+        _ => 1.0,
+    }
+}
 
 fn remastered_layer_frames(key: &str) -> Option<usize> {
     if let Some(truck) = key.strip_prefix("diesel/character/") {
         return Bank::for_truck(truck).map(|_| CHARACTER_CYCLES * CYCLE_FRAMES);
     }
-    let layer = BANK_LAYERS
+    let layer = BANKS
         .iter()
-        .find_map(|bank| bank.iter().position(|&candidate| candidate == key))?;
+        .find_map(|bank| bank.keys().iter().position(|&candidate| candidate == key))?;
     Some(LAYER_CYCLES[layer] * CYCLE_FRAMES)
 }
 
 pub(super) fn is_layer(key: &str) -> bool {
-    remastered_layer_frames(key).is_some()
+    exterior_mic(key).is_some() || remastered_layer_frames(key).is_some()
 }
 
 pub(super) fn valid_layer_frames(key: &str, frames: usize) -> bool {
+    if let Some(mic) = exterior_mic(key) {
+        return frames == mic.cycles() * CYCLE_FRAMES;
+    }
     remastered_layer_frames(key)
         .is_some_and(|expected| frames == expected || frames == LEGACY_LAYER_FRAMES)
 }
 
 impl Bank {
+    fn family(self) -> &'static str {
+        self.starter()
+            .strip_suffix("/start")
+            .expect("bank starter key")
+    }
+
     fn starter(self) -> &'static str {
         match self {
             Self::Fleet => "diesel/fleet/start",
@@ -254,10 +336,11 @@ impl HearkenBackend {
                 .region(LoopRegion::from(n as f64 / f64::from(CAB_SAMPLE_RATE))),
             None => config.pitch((self.engine_last_rpm / NATIVE).clamp(0.4, 2.25) as f32),
         };
-        let names = keys.map(|key| match prefix {
+        let playback_key = |key: &str| match prefix {
             Some(frames) => format!("{key}@{frames}"),
             None => key.to_owned(),
-        });
+        };
+        let names = keys.map(playback_key);
         let character = self
             .selected_truck
             .as_deref()
@@ -265,23 +348,41 @@ impl HearkenBackend {
             .and_then(|key| {
                 let bytes = self.sfx_bytes(&key)?;
                 diesel_loop_samples(&key, &bytes)?;
-                let name = match prefix {
-                    Some(frames) => format!("{key}@{frames}"),
-                    None => key,
-                };
-                Some(name)
+                Some(playback_key(&key))
             });
-        let mut starts = Vec::with_capacity(6);
+        let exterior = ExteriorMic::ALL.map(|mic| {
+            let key = format!("{}/{}", bank.family(), mic.name());
+            if !self.sfx_allowed(&key) {
+                return None;
+            }
+            let name = playback_key(&key);
+            self.audio.has_clip(&name).then_some(name)
+        });
+        let mut starts = Vec::with_capacity(8);
         if let Some(start) = starter {
             starts.push((bank.starter(), DIESEL_BUS, start));
         }
-        let bus = DIESEL_BUS;
-        starts.extend(names.iter().map(|name| (name.as_str(), bus, config)));
+        starts.extend(
+            names
+                .iter()
+                .map(|name| (name.as_str(), DIESEL_LOOP_BUS, config)),
+        );
+        let required = starts.len();
         if let Some(name) = character.as_ref() {
-            starts.push((name.as_str(), bus, config));
+            starts.push((name.as_str(), DIESEL_LOOP_BUS, config));
+        }
+        let mut band_ids = (0..names.len()).collect::<Vec<_>>();
+        if character.is_some() {
+            band_ids.push(CHARACTER_BAND);
+        }
+        for (mic, name) in ExteriorMic::ALL.into_iter().zip(&exterior) {
+            if let Some(name) = name {
+                starts.push((name.as_str(), mic.bus(), config));
+                band_ids.push(mic.band());
+            }
         }
         let sounds = self.audio.start_together(&starts);
-        if sounds.len() != starts.len() || sounds.contains(&Sound::NONE) {
+        if sounds.len() < required || sounds[..required].contains(&Sound::NONE) {
             for sound in sounds {
                 if sound != Sound::NONE {
                     self.audio.stop(sound, 0);
@@ -297,7 +398,13 @@ impl HearkenBackend {
         }
         self.running_bank = Some(bank);
         self.engine_stereo_ring = true;
-        for (band, &sound) in sounds[usize::from(starter.is_some())..].iter().enumerate() {
+        for (band, &sound) in band_ids
+            .into_iter()
+            .zip(&sounds[usize::from(starter.is_some())..])
+        {
+            if sound == Sound::NONE {
+                continue;
+            }
             self.engine_bands.push(EngineBand {
                 native: NATIVE,
                 sound,
@@ -315,29 +422,59 @@ impl HearkenBackend {
     }
 
     pub(super) fn mix_bank(&mut self, rpm: f64, load: f64, level: f64, gain_ms: u32) {
+        let load = load.clamp(0.0, 1.0);
         let shares = weights(rpm, load);
-        let has_character = self.engine_bands.len() == 5;
-        let w = 0.50 * (1.0 - 0.22 * smoothstep(1120.0, 2050.0, rpm) + 0.19 * load.clamp(0.0, 1.0));
+        let has_character = self
+            .engine_bands
+            .iter()
+            .any(|band| band.band == CHARACTER_BAND);
+        let w = 0.50 * (1.0 - 0.22 * smoothstep(1120.0, 2050.0, rpm) + 0.19 * load);
         let scale = if has_character {
             1.0 / (1.0 + w * w).sqrt()
         } else {
             1.0
         };
         let rate = (rpm / NATIVE).clamp(0.40, 2.25);
+        let cranking = self.engine_ignition.starter().is_some();
+        let view = self.powertrain.view();
+        let ramp = self.powertrain.diesel_gain_ramp(gain_ms);
         for band in &mut self.engine_bands {
             // The starter's silent prefix has to run at its exact original rate.
-            if self.engine_ignition.starter().is_none() {
+            if !cranking {
                 self.audio.set_pitch_over(band.sound, rate as f32, 65);
                 band.last_rate = rate;
             }
-            let share = if band.band == 4 {
-                w * scale
-            } else {
-                shares[band.band] * scale
+            let share = match band.band {
+                // Fade in after the starter. Its silent preroll already
+                // puts the layer in phase, even if the game misses its seam.
+                BAY_BAND | STACK_BAND if cranking => 0.0,
+                BAY_BAND => ExteriorMic::Bay.load_gain(load),
+                STACK_BAND => ExteriorMic::Stack.load_gain(load),
+                CHARACTER_BAND => w * scale,
+                index => shares[index] * scale,
             };
             band.last_volume = level * share;
-            self.audio
-                .set_volume_over(band.sound, band.last_volume as f32, gain_ms);
+            self.audio.set_volume_over(
+                band.sound,
+                (band.last_volume * view_gain(view, band.band)) as f32,
+                ramp,
+            );
+        }
+    }
+
+    pub(super) fn apply_diesel_view(&mut self) {
+        if self.running_bank.is_none() {
+            return;
+        }
+        // Only touch gain. A pool-wide bus mix also retimes any in-flight
+        // pitch glides, which would split the crank phase between views.
+        let view = self.powertrain.view();
+        for band in &self.engine_bands {
+            self.audio.set_volume_over(
+                band.sound,
+                (band.last_volume * view_gain(view, band.band)) as f32,
+                VIEW_RAMP_MS,
+            );
         }
     }
 }
@@ -349,6 +486,10 @@ fn smoothstep(low: f64, high: f64, value: f64) -> f64 {
 
 #[cfg(test)]
 pub(super) use tests::AUDITION_BANKS;
+
+#[cfg(test)]
+#[path = "diesel_exterior_tests.rs"]
+mod exterior_tests;
 
 #[cfg(test)]
 mod tests {
@@ -411,8 +552,8 @@ mod tests {
 
     #[test]
     fn layer_frame_validation_accepts_only_its_period_and_the_legacy_length() {
-        for bank in BANK_LAYERS {
-            for (&key, cycles) in bank.iter().zip([23, 19, 17, 13]) {
+        for bank in BANKS {
+            for (key, cycles) in bank.keys().into_iter().zip([23, 19, 17, 13]) {
                 let frames = cycles * 9_600;
                 assert!(valid_layer_frames(key, frames));
                 assert!(valid_layer_frames(key, 96_000));
@@ -440,8 +581,8 @@ mod tests {
     #[test]
     fn shipped_layers_have_their_own_period_and_keep_the_shared_firing_phase() {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/sounds");
-        for bank in BANK_LAYERS {
-            for (&key, cycles) in bank.iter().zip([23, 19, 17, 13]) {
+        for bank in BANKS {
+            for (key, cycles) in bank.keys().into_iter().zip([23, 19, 17, 13]) {
                 let wav = std::fs::read(root.join(format!("{key}.wav"))).unwrap();
                 let samples = diesel_loop_samples(key, &wav).unwrap();
                 let (frames, rest) = samples.as_chunks::<4>();
@@ -493,7 +634,8 @@ mod tests {
         assert!(character.start_bank(None));
         assert_eq!(character.running_bank, Some(Bank::Vocational));
         character.mix_bank(1320.0, 0.7, 0.8, 0);
-        assert_eq!(character.engine_bands.len(), 5);
+        let interior = |band: &&EngineBand| band.band <= CHARACTER_BAND;
+        assert_eq!(character.engine_bands.iter().filter(interior).count(), 5);
         assert!(character
             .engine_bands
             .iter()
@@ -502,6 +644,7 @@ mod tests {
             (character
                 .engine_bands
                 .iter()
+                .filter(interior)
                 .map(|band| band.last_volume * band.last_volume)
                 .sum::<f64>()
                 - 0.64)
@@ -515,11 +658,12 @@ mod tests {
         fallback.selected_bank = Some(Bank::City);
         assert!(fallback.start_bank(None));
         fallback.mix_bank(1320.0, 0.7, 0.8, 0);
-        assert_eq!(fallback.engine_bands.len(), 4);
+        assert_eq!(fallback.engine_bands.iter().filter(interior).count(), 4);
         assert!(
             (fallback
                 .engine_bands
                 .iter()
+                .filter(interior)
                 .map(|band| band.last_volume * band.last_volume)
                 .sum::<f64>()
                 - 0.64)
@@ -563,7 +707,15 @@ mod tests {
                 engine.record_requested_keys(true);
                 engine.engine_start(crank);
                 assert_eq!(engine.running_bank, Some(old), "{truck}, crank {crank}");
-                assert_eq!(engine.engine_bands.len(), 5, "{truck}, crank {crank}");
+                assert_eq!(
+                    engine
+                        .engine_bands
+                        .iter()
+                        .filter(|band| band.band <= CHARACTER_BAND)
+                        .count(),
+                    5,
+                    "{truck}, crank {crank}",
+                );
                 assert_eq!(engine.engine_ignition.starter().is_some(), crank, "{truck}");
                 if crank {
                     assert!(engine
