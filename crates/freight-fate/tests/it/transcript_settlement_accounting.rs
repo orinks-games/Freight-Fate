@@ -708,3 +708,54 @@ fn a_claimed_load_reads_its_pay_bonus_and_what_came_off() {
         );
     }
 }
+
+#[test]
+fn owner_operator_detention_pay_counts_as_lifetime_earnings() {
+    // Detention pays an owner-operator's wallet. Cloud upload screening holds
+    // money to starting cash plus lifetime earnings, so detention left out of
+    // earnings made an honest backup read as impossible money.
+    use ff_core::models::settlement::{carrier_accessorial_charges, ledger_income};
+
+    let mut owner = Profile::named_in("Detention Audit", "Chicago");
+    owner.business_status = LEASED_OWNER_OPERATOR.to_string();
+    let (job, detention) = (0..400)
+        .map(|i| {
+            a_job(JobSpec {
+                origin: "Chicago",
+                destination: "Indianapolis",
+                destination_type: "dry_warehouse",
+                distance: 180.0 + f64::from(i),
+                ..Default::default()
+            })
+        })
+        .find_map(|job| {
+            // Detention alone on the ledger, so no lumper or washout the
+            // wallet pays can hide the unbooked dollars.
+            let charges = carrier_accessorial_charges(&job, Some(&owner));
+            let income = ledger_income(&charges);
+            (income > 0.0 && charges.len() == 1).then_some((job, income))
+        })
+        .expect("some seeded shipper runs past the free time");
+
+    let start = 18_000.0;
+    let mut app = TestApp::new();
+    settle(
+        &mut app,
+        job,
+        &["Chicago", "Indianapolis"],
+        Settle {
+            money: start,
+            business_status: LEASED_OWNER_OPERATOR,
+            ..Default::default()
+        },
+    );
+    let profile = app.ctx.profile.as_ref().expect("a career");
+    let headroom = (start + profile.career.total_earnings + profile.pay_advance) - profile.money();
+    assert!(
+        headroom >= -1.0,
+        "money {:.2} exceeds what the career can account for by {:.2} dollars \
+         ({detention:.2} of detention); cloud screening would refuse the backup",
+        profile.money(),
+        -headroom
+    );
+}
