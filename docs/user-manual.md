@@ -162,9 +162,9 @@ You'll begin at a terminal, where the first-day briefing explains your work and 
 
 ### Getting the truck moving
 
-Start the engine with E, then give the air pressure time to reach 100 psi. The brakes need that air supply. Once it's ready, P releases the parking brake. Hold Up to accelerate and Down to brake.
+Start the engine with E. Once air pressure reaches 100 psi, tap P to release the parking brake and hold Up to accelerate. Hold Down to use the foot brake and release Down to take your foot off the pedal. Once you stop, press P again to set the parking brake.
 
-Listen for the low sound of the compressor as the tanks fill. A short burst of air to your left is the air dryer purging. Releasing the parking brake makes a separate clunk and rush of air closer to the dashboard. Pressing and lifting the brake pedal also make different sounds. You can recognize each cue by its sound in Mono.
+Listen for the low sound of the compressor as the tanks fill. A short burst of air to your left is the air dryer purging. Releasing the parking brake makes a separate clunk and rush of air closer to the dashboard. Pressing the foot brake makes a short puff. Listen for a softer hiss when you lift your foot after stopping. You can hear the difference in Mono too.
 
 On a controller, hold the right bumper and press A to start the engine, then hold the right bumper and press Y to release the parking brake. The right trigger accelerates and the left trigger brakes, as far as you press them. Y starts automatic speed control and B reads your speed.
 

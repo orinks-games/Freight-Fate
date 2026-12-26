@@ -213,6 +213,7 @@
 ### Fixed
 
 - **Engine pitch rises clearly again as revs climb, and the turbo blends into it.** Manual drivers can hear shift points and parked revs more clearly.
+- **Holding the parking brake key changes the brake just once.** Setting it after you lift your foot off the brake pedal no longer plays a second hiss.
 - The I-5 state line call now names Vancouver, Washington, when you cross between Washington and Oregon.
 - Alt+5 no longer names a U.S. county after you cross into Canada or reach a Canadian border town.
 - **Radio search lists local stations you can hear before web streams.** Searching WBEZ near Chicago now finds the Chicago station first.
