@@ -430,6 +430,14 @@ impl SettingsCategoryState {
         }
     }
 
+    pub(super) fn cycle_listening_mode(&mut self, ctx: &mut GameContext, direction: i64) {
+        let mode = ctx.settings.listening_mode().next(direction);
+        ctx.settings.set_listening_mode(mode);
+        ctx.apply_listening_mode();
+        crate::speech::apply_driving_event_pan(ctx.speech.as_mut(), &ctx.settings);
+        self.announce(ctx);
+    }
+
     pub(super) fn cycle_hos(&mut self, ctx: &mut GameContext, d: i64) {
         let modes = ["realistic", "relaxed"];
         let i = cycle_index(&modes, &ctx.settings.hos_mode, d, 0);

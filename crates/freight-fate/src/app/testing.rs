@@ -466,6 +466,7 @@ pub struct AudioCalls {
     pub music_stops: Vec<u32>,
     /// `set_volumes(&update)` in order.
     pub volumes: Vec<VolumeUpdate>,
+    pub listening_modes: Vec<ff_core::settings::ListeningMode>,
     /// `"start"` / `"stop"` for every horn call, in order.
     pub horn: Vec<&'static str>,
     /// `set_engine_rpm(rpm, throttle)` in order. What the engine loop was
@@ -705,6 +706,9 @@ impl Audio for RecordingAudio {
     }
     fn set_volumes(&mut self, volumes: &VolumeUpdate) {
         self.log.borrow_mut().volumes.push(*volumes);
+    }
+    fn set_listening_mode(&mut self, mode: ff_core::settings::ListeningMode) {
+        self.log.borrow_mut().listening_modes.push(mode);
     }
     fn shutdown(&mut self) {}
 }

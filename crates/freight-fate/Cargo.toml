@@ -63,6 +63,8 @@ workspace = true
 [dependencies]
 ff-core = { path = "../ff-core" }
 hearken.workspace = true
+# The game output mode is a main-track effect on Hearken's Kira mixer.
+kira = { version = "0.12.5", default-features = false }
 # The self-updater (see src/updater.rs).
 hearken-update = { workspace = true, features = ["http"] }
 # Problem reports (see src/problem_reports.rs).

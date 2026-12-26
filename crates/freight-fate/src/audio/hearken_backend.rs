@@ -31,15 +31,16 @@ use std::time::Instant;
 
 use ff_core::audio_fades::FadeScheduler;
 use ff_core::audio_loops::SustainLoopSpec;
+use ff_core::settings::ListeningMode;
 use hearken::audio::{
-    Audio as Pool, Backend, Bus, CabSpeakers, CabSpeakersParams, GainCurve, Insert, KiraBackend,
-    LoopRegion, PanLaw, SilentBackend, Sound, Start,
+    Audio as Pool, Backend, Bus, CabSpeakers, CabSpeakersParams, Insert, LoopRegion, Sound, Start,
 };
 
 use super::backend::{loop_category, one_shot_category, Buses, Category, VolumeUpdate};
 use super::hearken_clips::{clip_sample_rate, FfClips};
 use super::hearken_powertrain::{Powertrain, EXTERIOR_BUS, RELEASE_BUS, SPOOL_BUS};
 use super::hearken_radio::{RadioConnect, RadioPlaying};
+use super::output::{self, OutputWidth};
 use super::{
     KeyProbe, RadioVoicing, CH_BRIDGE_DECK, CH_RADIO_FX, CH_RAIN_GLASS, CH_REVERSE, CH_ROAD,
     CH_ROAD_SONG, CH_TIRE_SPRAY, CH_TRAFFIC_BED, CH_TREAD_HUM, CH_WEATHER, CH_WEATHER_B,
@@ -120,7 +121,9 @@ pub(super) fn loop_bus(channel: u32) -> Bus {
 /// Radio, turbo releases, and exterior weather, road-surface, and traffic cues
 /// carry their own filters on dedicated buses.
 pub(super) fn one_shot_bus(key: &str, category: Category) -> Bus {
-    if key.starts_with("radio/") {
+    if output::is_listening_preview(key) {
+        Bus::EFFECTS
+    } else if key.starts_with("radio/") {
         RADIO_BUS
     } else if key == ff_core::sim::turbo::TURBO_BLOWOFF_KEY {
         RELEASE_BUS
@@ -162,6 +165,8 @@ pub(super) struct LoopEntry {
     pub gain: f64,
     pub sound: Sound,
     pub rate: Option<f64>,
+    pub pan: f64,
+    pub azimuth: Option<f64>,
 }
 
 /// What one engine loop plays within its RPM band.
@@ -227,24 +232,6 @@ pub(super) enum MusicReplay {
     },
 }
 
-/// Whether this run asked for no sound (`SDL_AUDIODRIVER=dummy`: headless
-/// CI, the playtest harness, the release smoke check).
-pub fn headless_requested() -> bool {
-    std::env::var("SDL_AUDIODRIVER")
-        .map(|v| v.eq_ignore_ascii_case("dummy"))
-        .unwrap_or(false)
-}
-
-/// Kira on the default output device, shaped like BASS: linear-amplitude
-/// fades and ramps, and a balance pan law.
-fn open_kira() -> Result<Box<dyn Backend>, String> {
-    let kira = KiraBackend::open()?;
-    Ok(Box::new(
-        kira.with_gain_curve(GainCurve::Linear)
-            .with_pan_law(PanLaw::Balance),
-    ))
-}
-
 pub struct HearkenBackend {
     pub(super) audio: Pool,
     pub(super) buses: Buses,
@@ -259,7 +246,9 @@ pub struct HearkenBackend {
     /// slot -> (key, sound) still ringing out its release tail after a
     /// release. A fresh press fades it out before the next attack.
     pub(super) releasing: HashMap<u32, (String, Sound)>,
-    pub(super) exclusive_cues: HashMap<String, Sound>,
+    pub(super) exclusive_cues: HashMap<String, (Sound, f64)>,
+    pub(super) listening_mode: ListeningMode,
+    pub(super) output_width: OutputWidth,
     pub(super) music_track: Option<String>,
     pub(super) music_sound: Option<Sound>,
     /// The previous music sound still fading out during a crossfade, so
@@ -317,53 +306,7 @@ pub struct HearkenBackend {
 }
 
 impl HearkenBackend {
-    /// Open the default sound device through Kira, shaped like BASS, on
-    /// this thread; the silent backend when `SDL_AUDIODRIVER=dummy` asks for
-    /// no sound, or when no device will open (then [`Self::no_device`] says
-    /// so).
-    pub fn new() -> Self {
-        if headless_requested() {
-            log::info!("Audio output: Hearken's silent backend, as asked for by this run");
-            return Self::with_backend(Box::new(SilentBackend::default()));
-        }
-        match open_kira() {
-            Ok(kira) => Self::with_backend(kira),
-            Err(err) => {
-                log::warn!("No audio device ({err}); Hearken is running silent");
-                let mut backend = Self::with_backend(Box::new(SilentBackend::default()));
-                backend.no_device = true;
-                backend
-            }
-        }
-    }
-
-    /// Like [`new`](Self::new), but the device opens on its own thread
-    /// while the game starts on the silent stand-in, so a driver that hangs
-    /// in its open never holds up the boot. Asked-for silence opens nothing.
-    pub fn deferred() -> Self {
-        if headless_requested() {
-            return Self::new();
-        }
-        Self::deferred_with(crate::app::lifecycle::open_on_screen(open_kira))
-    }
-
-    /// [`deferred`](Self::deferred) over any opener: a test's gated
-    /// recording backend, or one that fails.
-    pub fn deferred_with(
-        open: impl FnOnce() -> Result<Box<dyn Backend>, String> + Send + 'static,
-    ) -> Self {
-        let mut backend = Self::from_pool(Pool::deferred(open, Box::new(FfClips)));
-        backend.opening = backend.audio.opening();
-        backend
-    }
-
-    /// The backend over any Hearken backend: Kira, the silent one, or a
-    /// test's recorder.
-    pub fn with_backend(backend: Box<dyn Backend>) -> Self {
-        Self::from_pool(Pool::new(backend, Box::new(FfClips)))
-    }
-
-    fn from_pool(mut audio: Pool) -> Self {
+    fn from_pool(mut audio: Pool, output_width: OutputWidth) -> Self {
         // Freight Fate is silent where a sound is missing, and registers
         // generated sounds as it runs.
         audio.set_default_fallback(false);
@@ -384,6 +327,8 @@ impl HearkenBackend {
             sustains: HashSet::new(),
             releasing: HashMap::new(),
             exclusive_cues: HashMap::new(),
+            listening_mode: ListeningMode::default(),
+            output_width,
             music_track: None,
             music_sound: None,
             music_outgoing: None,
@@ -550,28 +495,30 @@ impl HearkenBackend {
     pub(super) fn play_if_idle(&mut self, key: &str, volume: f64, pan: f64) {
         let audio = &self.audio;
         self.exclusive_cues
-            .retain(|_, sound| audio.is_playing(*sound));
+            .retain(|_, (sound, _)| audio.is_playing(*sound));
         if self.exclusive_cues.contains_key(key) {
             self.update_cue(key, volume, pan);
             return;
         }
         if let Some(sound) = self.start_one_shot(key, volume, pan) {
-            self.exclusive_cues.insert(key.to_string(), sound);
+            self.exclusive_cues.insert(key.to_string(), (sound, pan));
         }
     }
 
     pub(super) fn update_cue(&mut self, key: &str, volume: f64, pan: f64) {
-        let Some(&sound) = self.exclusive_cues.get(key) else {
+        let Some((sound, requested_pan)) = self.exclusive_cues.get_mut(key) else {
             return;
         };
+        *requested_pan = pan;
+        let sound = *sound;
         let level = level(&self.buses, one_shot_category(key), volume);
         self.audio.set_volume_over(sound, level, 0);
-        self.audio
-            .set_pan_over(sound, pan.clamp(-1.0, 1.0) as f32, 0);
+        let pan = self.cue_pan(key, pan);
+        self.audio.set_pan_over(sound, pan, 0);
     }
 
     pub(super) fn stop_cue(&mut self, key: &str, fade_ms: u32) {
-        if let Some(sound) = self.exclusive_cues.remove(key) {
+        if let Some((sound, _)) = self.exclusive_cues.remove(key) {
             self.audio.stop(sound, fade_ms);
         }
     }
@@ -580,7 +527,7 @@ impl HearkenBackend {
         let category = one_shot_category(key);
         let start = Start::ONCE
             .volume(level(&self.buses, category, volume))
-            .pan(pan.clamp(-1.0, 1.0) as f32);
+            .pan(self.cue_pan(key, pan));
         self.start_sfx(key, one_shot_bus(key, category), start)
     }
 
@@ -597,6 +544,8 @@ impl HearkenBackend {
                     gain: volume,
                     sound,
                     rate: None,
+                    pan: 0.0,
+                    azimuth: None,
                 },
             );
             self.apply_loop_volume(channel, 45);
@@ -630,11 +579,12 @@ impl HearkenBackend {
             .new_traffic_bus(channel)
             .unwrap_or_else(|| loop_bus(channel));
         let pan = if channel == CH_ROAD {
-            self.road_pan as f32
+            self.road_pan
         } else {
             0.0
         };
-        let Some(sound) = self.start_sfx(key, bus, Start::LOOP.volume(0.0).pan(pan)) else {
+        let start = Start::LOOP.volume(0.0).pan(self.output_pan(pan));
+        let Some(sound) = self.start_sfx(key, bus, start) else {
             return;
         };
         if Self::is_weather_channel(channel) {
@@ -666,6 +616,8 @@ impl HearkenBackend {
                 gain: volume,
                 sound,
                 rate: None,
+                pan,
+                azimuth: None,
             },
         );
         if Self::is_weather_channel(channel) && fade_ms > 0 {
@@ -688,8 +640,10 @@ impl HearkenBackend {
             // Keep the lane offset when a stop silences the road loop.
             self.road_pan = pan;
         }
-        if let Some(entry) = self.loops.get(&channel) {
-            self.audio.set_pan_over(entry.sound, pan as f32, 0);
+        if let Some(entry) = self.loops.get_mut(&channel) {
+            entry.pan = pan;
+            entry.azimuth = None;
+            self.apply_loop_position(channel, 0);
         }
     }
 
@@ -789,6 +743,8 @@ impl HearkenBackend {
                 gain: volume,
                 sound,
                 rate: None,
+                pan: 0.0,
+                azimuth: None,
             },
         );
         self.sustains.insert(channel);
@@ -946,7 +902,7 @@ impl HearkenBackend {
 
     /// The sound of a non-overlapping cue.
     pub fn exclusive_cue_sound(&self, key: &str) -> Option<Sound> {
-        self.exclusive_cues.get(key).copied()
+        self.exclusive_cues.get(key).map(|&(sound, _)| sound)
     }
 
     /// Fades still running on the game thread.
@@ -1015,6 +971,10 @@ impl Default for HearkenBackend {
 
 #[path = "hearken_backend_impl.rs"]
 mod backend_impl;
+
+#[path = "hearken_device.rs"]
+mod device;
+pub use device::headless_requested;
 
 #[path = "hearken_weather.rs"]
 mod weather;

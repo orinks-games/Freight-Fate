@@ -287,6 +287,14 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
         "traffic/car_pass",
         "A vehicle going past sounds like a vehicle going past.",
     ),
+    (
+        "traffic/listen_headphones",
+        "Used by Test listening mode to compare output mixes in Audio settings.",
+    ),
+    (
+        "traffic/listen_speakers",
+        "Used by Test listening mode to compare output mixes in Audio settings.",
+    ),
     ("traffic/box_truck_pass", "As the car pass."),
     ("traffic/semi_pass", "As the car pass."),
     ("traffic/pickup_pass", "As the car pass."),

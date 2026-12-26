@@ -1433,3 +1433,6 @@ fn a_held_end_key_on_a_settings_screen_reads_the_last_row_once() {
     app.ctx.run_deferred();
     assert!(app.main_lines().is_empty(), "{:?}", app.main_lines());
 }
+
+#[path = "states_main_menu_settings/listening_mode.rs"]
+mod listening_mode;

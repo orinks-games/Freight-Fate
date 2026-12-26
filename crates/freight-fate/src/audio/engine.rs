@@ -635,6 +635,10 @@ impl Audio for AudioEngine {
         self.backend.set_outside_lift(self.outside_lift);
     }
 
+    fn set_listening_mode(&mut self, mode: ff_core::settings::ListeningMode) {
+        self.backend.set_listening_mode(mode);
+    }
+
     fn set_radio_voicing(&mut self, voicing: Option<RadioVoicing>) {
         self.backend.set_radio_voicing(voicing);
     }

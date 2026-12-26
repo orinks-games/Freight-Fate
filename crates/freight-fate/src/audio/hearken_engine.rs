@@ -114,7 +114,9 @@ impl HearkenBackend {
     }
 
     pub(super) fn start_engine_loop_on(&mut self, key: &str, bus: Bus) -> Option<Sound> {
-        let start = Start::LOOP.volume(0.0).pan(self.engine_pan as f32);
+        let start = Start::LOOP
+            .volume(0.0)
+            .pan(self.output_pan(self.engine_pan));
         if is_stereo_cab_loop(key) {
             let data = self.sfx_bytes(key)?;
             let data = cab_loop_wav(key, &data).unwrap_or(data);
@@ -214,7 +216,7 @@ impl HearkenBackend {
         let loop_start = frames as f64 / f64::from(CAB_SAMPLE_RATE);
         let loop_config = Start::LOOP
             .volume(0.0)
-            .pan(self.engine_pan as f32)
+            .pan(self.output_pan(self.engine_pan))
             .region(LoopRegion::from(loop_start));
         if let Some(loops) = ladder_loops() {
             return self.start_ladder_ignition(loops, bus, start, frames, loop_config);
@@ -413,7 +415,9 @@ impl HearkenBackend {
             if stereo_shutdown {
                 let bank_bus = DIESEL_BUS;
                 let fallback_bus = bus_of(Category::Engine);
-                let start = Start::ONCE.volume(0.0).pan(self.engine_pan as f32);
+                let start = Start::ONCE
+                    .volume(0.0)
+                    .pan(self.output_pan(self.engine_pan));
                 let bank_sound = bank_stop.and_then(|key| self.start_sfx(key, bank_bus, start));
                 let bank_stop_used = bank_sound.is_some();
                 if let Some(sound) = bank_sound
@@ -443,6 +447,11 @@ impl HearkenBackend {
     /// Update only pan; retain it across stops and voice changes.
     pub(super) fn set_engine_pan(&mut self, pan: f64) {
         self.engine_pan = pan.clamp(-1.0, 1.0);
+        self.apply_engine_pan(0);
+    }
+
+    pub(super) fn apply_engine_pan(&mut self, ramp_ms: u32) {
+        let pan = self.output_pan(self.engine_pan);
         let sounds: Vec<_> = self
             .engine_bands
             .iter()
@@ -451,7 +460,7 @@ impl HearkenBackend {
             .chain(self.cab_diesel)
             .collect();
         for sound in sounds {
-            self.audio.set_pan_over(sound, self.engine_pan as f32, 0);
+            self.audio.set_pan_over(sound, pan, ramp_ms);
         }
     }
 

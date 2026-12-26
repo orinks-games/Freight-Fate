@@ -132,6 +132,8 @@ impl DrivingPhysicsMode {
 }
 
 mod assists;
+mod listening_mode;
+pub use listening_mode::ListeningMode;
 mod migrate;
 pub mod paths;
 pub use touch::{DEEP_SWIPE_MAX_POINTS, DEEP_SWIPE_MIN_POINTS, DEEP_SWIPE_STEP_POINTS};
@@ -948,12 +950,23 @@ settings_fields! {
     road_hazards: String = "normal" => str_checked,
     /// Stereo pan for the driving event voice, -1.0 (left) to 1.0 (right).
     event_speech_pan: f64 = 0.0 => pan,
+    /// Output mix preference for this device.
+    listening_mode: String = "headphones" => str_plain,
 }
 
 impl Settings {
     pub fn engine_voice_mode(&self) -> EngineVoiceMode {
         EngineVoiceMode::from_tag(&self.engine_voice)
     }
+
+    pub fn listening_mode(&self) -> ListeningMode {
+        ListeningMode::from_tag(&self.listening_mode)
+    }
+
+    pub fn set_listening_mode(&mut self, mode: ListeningMode) {
+        self.listening_mode = mode.as_str().to_string();
+    }
+
     /// One persisted field by name, as JSON (`getattr(settings, name)`).
     pub fn field_value(&self, name: &str) -> Option<Value> {
         self.ordered_values()

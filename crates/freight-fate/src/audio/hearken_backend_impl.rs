@@ -122,6 +122,10 @@ impl AudioBackend for HearkenBackend {
         self.road_lift = lift;
     }
 
+    fn set_listening_mode(&mut self, mode: ff_core::settings::ListeningMode) {
+        HearkenBackend::set_listening_mode(self, mode);
+    }
+
     fn set_radio_voicing(&mut self, voicing: Option<crate::audio::RadioVoicing>) {
         HearkenBackend::set_radio_voicing(self, voicing);
     }

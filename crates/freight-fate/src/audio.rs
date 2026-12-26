@@ -41,6 +41,7 @@ mod hearken_powertrain;
 mod hearken_radio;
 mod hearken_traffic;
 mod null;
+mod output;
 pub(crate) mod tire_bed;
 pub mod youtube;
 
@@ -574,7 +575,8 @@ pub fn engine_load_gain(throttle: f64) -> f64 {
 /// Whether `key` is one of the game's own cues rather than the road's or the
 /// truck's: what [`Audio::set_cues_muted`] holds back.
 pub fn is_game_cue(key: &str) -> bool {
-    key.starts_with("ui/")
+    output::is_listening_preview(key)
+        || key.starts_with("ui/")
         || key.starts_with("events/")
         || ff_core::models::freight_handling::is_freight_handling_cue(key)
 }
@@ -734,6 +736,9 @@ pub trait Audio {
     /// How much louder the outside sounds (the tires, rain, the weather
     /// wind) are than with the cab sealed: 1.0 with the driver window up.
     fn set_outside_lift(&mut self, _lift: f64) {}
+    /// Set the game output mode without changing the operating system's audio.
+    fn set_listening_mode(&mut self, _mode: ff_core::settings::ListeningMode) {}
+
     /// The radio's voicing while driving; `None` once the drive is over, so
     /// music started after it (menu music) plays clean. Only the radio is
     /// voiced: the station, its music tracks, and its own hiss and static.

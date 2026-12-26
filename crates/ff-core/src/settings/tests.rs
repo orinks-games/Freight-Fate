@@ -183,12 +183,13 @@ fn the_struct_carries_the_persisted_fields_in_python_order() {
     // and radio_pack_choices and radio_packs_notice_seen (2026-12-01),
     // driving_physics (2026-12-02), auto_wipers (2026-12-03),
     // auto_climate (2026-12-04), road_hazards (2026-12-05), and
-    // event_speech_pan (2026-12-17), and road_noise_volume (2026-12-22).
-    assert_eq!(Settings::FIELD_NAMES.len(), 124);
+    // event_speech_pan (2026-12-17), road_noise_volume (2026-12-22),
+    // and listening_mode (2026-12-26).
+    assert_eq!(Settings::FIELD_NAMES.len(), 125);
     assert_eq!(Settings::FIELD_NAMES[0], "online_services");
     assert_eq!(Settings::FIELD_NAMES[89], "settings_layout_notice_from");
     let pairs = Settings::default().ordered_values();
-    assert_eq!(pairs.len(), 124);
+    assert_eq!(pairs.len(), 125);
     for ((name, _), field) in pairs.iter().zip(Settings::FIELD_NAMES) {
         assert_eq!(name, field);
     }
@@ -256,14 +257,14 @@ fn the_defaults_match_the_python_dataclass() {
         "touch_shared_recogniser": false, "toggle_pedals": false, "radio_rap_pack": "", "radio_pack_choices": "",
         "radio_packs_notice_seen": false, "driving_physics": "chill",
         "auto_wipers": true, "auto_climate": true, "road_hazards": "normal",
-        "event_speech_pan": 0.0
+        "event_speech_pan": 0.0, "listening_mode": "headphones"
     }"#,
     )
     .unwrap();
     let Value::Object(expected) = expected else {
         unreachable!()
     };
-    assert_eq!(expected.len(), 124);
+    assert_eq!(expected.len(), 125);
     for (name, value) in s.ordered_values() {
         assert_eq!(Some(&value), expected.get(name), "{name}");
     }
@@ -408,7 +409,7 @@ fn the_file_text_is_what_json_dump_wrote() {
          \"touch_rotate_degrees\": 30.0,\n  \"touch_parking_brake_mph\": 1.0,\n  \
          \"steering_guide_inverted\": false,\n  \"assist_preset_chosen\": false,\n  \"facility_streets\": true,\n  \"language\": \"auto\",\n  \
          \"visual_display\": true,\n  \"achievement_sort\": \"earned\",\n  \"driving_hints\": true,\n  \
-         \"crash_report_offer\": true,\n  \"left_bumper_layer\": false,\n  \"touch_tilt_steering\": false,\n  \"touch_tilt_full_degrees\": 30.0,\n  \"touch_tilt_dead_degrees\": 4.0,\n  \"touch_shared_recogniser\": false,\n  \"toggle_pedals\": false,\n  \"radio_rap_pack\": \"\",\n  \"radio_pack_choices\": \"\",\n  \"radio_packs_notice_seen\": false,\n  \"driving_physics\": \"chill\",\n  \"auto_wipers\": true,\n  \"auto_climate\": true,\n  \"road_hazards\": \"normal\",\n  \"event_speech_pan\": 0.0,\n  \"steering_assist\": \"off\",\n  \"imperial_units\": true\n}"
+         \"crash_report_offer\": true,\n  \"left_bumper_layer\": false,\n  \"touch_tilt_steering\": false,\n  \"touch_tilt_full_degrees\": 30.0,\n  \"touch_tilt_dead_degrees\": 4.0,\n  \"touch_shared_recogniser\": false,\n  \"toggle_pedals\": false,\n  \"radio_rap_pack\": \"\",\n  \"radio_pack_choices\": \"\",\n  \"radio_packs_notice_seen\": false,\n  \"driving_physics\": \"chill\",\n  \"auto_wipers\": true,\n  \"auto_climate\": true,\n  \"road_hazards\": \"normal\",\n  \"event_speech_pan\": 0.0,\n  \"listening_mode\": \"headphones\",\n  \"steering_assist\": \"off\",\n  \"imperial_units\": true\n}"
     ));
     assert!(text.contains("\n  \"time_scale\": 10.0,\n"));
     assert!(text.contains("\n  \"radio_volume\": 0.25,\n"));
@@ -638,6 +639,39 @@ fn recorded_mack_engine_voice_round_trips_through_settings_file() {
         from_json(json!({"engine_voice": "classic"})).engine_voice_mode(),
         EngineVoiceMode::Classic
     );
+}
+
+#[test]
+fn listening_mode_defaults_for_old_files_and_tolerates_saved_tags() {
+    use super::ListeningMode;
+
+    assert_eq!(
+        Settings::default().listening_mode(),
+        ListeningMode::Headphones
+    );
+    for saved in [
+        json!({}),
+        json!({"listening_mode": null}),
+        json!({"listening_mode": "future mix"}),
+    ] {
+        assert_eq!(from_json(saved).listening_mode(), ListeningMode::Headphones);
+    }
+    assert_eq!(
+        from_json(json!({"listening_mode": " Speakers "})).listening_mode(),
+        ListeningMode::Speakers
+    );
+    with_data_dir(|_| {
+        let mut settings = Settings::default();
+        for mode in [
+            ListeningMode::Speakers,
+            ListeningMode::Mono,
+            ListeningMode::Headphones,
+        ] {
+            settings.set_listening_mode(mode);
+            settings.save().expect("save listening mode");
+            assert_eq!(Settings::load().listening_mode(), mode);
+        }
+    });
 }
 
 #[test]

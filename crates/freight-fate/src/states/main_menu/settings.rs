@@ -108,9 +108,9 @@ impl_state_for_menu!(SettingsState);
 /// The Settings row's help on the terminal and the pause menu.
 pub fn settings_help() -> &'static str {
     if updates_category() {
-        "Units, transmission, volumes, weather, voices, update channel, and pacing."
+        "Units, transmission, listening mode, volumes, weather, voices, update channel, and pacing."
     } else {
-        "Units, transmission, volumes, weather, voices, and pacing."
+        "Units, transmission, listening mode, volumes, weather, voices, and pacing."
     }
 }
 

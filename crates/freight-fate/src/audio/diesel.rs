@@ -177,7 +177,9 @@ impl HearkenBackend {
         } else {
             None
         };
-        let config = Start::LOOP.volume(0.0).pan(self.engine_pan as f32);
+        let config = Start::LOOP
+            .volume(0.0)
+            .pan(self.output_pan(self.engine_pan));
         let config = match prefix {
             Some(n) => config
                 .pitch(0.5)

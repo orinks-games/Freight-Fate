@@ -360,7 +360,9 @@ impl HearkenBackend {
         if !self.sfx_allowed(&key) {
             return None;
         }
-        let start = Start::LOOP.volume(0.0).pan(self.engine_pan as f32);
+        let start = Start::LOOP
+            .volume(0.0)
+            .pan(self.output_pan(self.engine_pan));
         let sound = self.audio.play_clip(&key, clip, bus, start);
         if sound == Sound::NONE {
             log::warn!("Could not play {key}");

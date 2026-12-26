@@ -23,7 +23,7 @@ use std::cell::RefCell;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::rc::Rc;
 use std::sync::Arc;
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use ff_core::achievements::{award, AchievementAward};
 use ff_core::data::world::World;
@@ -33,7 +33,7 @@ use ff_core::models::economy::Economy;
 use ff_core::models::profile::Profile;
 use ff_core::music_synth::SynthWorker;
 use ff_core::playtest_levers::LeverContext;
-use ff_core::settings::Settings;
+use ff_core::settings::{ListeningMode, Settings};
 use ff_core::sim::real_fuel_price::FuelPriceProvider;
 use ff_core::sim::real_traffic::RealTrafficProvider;
 use ff_core::sim::real_weather::RealWeatherProvider;
@@ -315,6 +315,7 @@ pub struct GameContext {
     music_rotation_track: Option<String>,
     music_rotation_elapsed_s: f64,
     music_rotation_duration_s: f64,
+    listening_preview_until: Option<Instant>,
     /// Renders synthesized pieces off the loop; shut down in `App::shutdown`.
     pub synth_worker: SynthWorker,
 
@@ -431,6 +432,7 @@ impl GameContext {
             music_rotation_track: None,
             music_rotation_elapsed_s: 0.0,
             music_rotation_duration_s: 0.0,
+            listening_preview_until: None,
             synth_worker: SynthWorker::start(),
             real_weather: None,
             real_traffic: None,
@@ -988,6 +990,33 @@ impl GameContext {
         self.audio.set_volumes(&update);
         self.audio
             .set_engine_voice_mode(self.settings.engine_voice_mode());
+        self.apply_listening_mode();
+    }
+
+    pub(crate) fn apply_listening_mode(&mut self) {
+        self.audio
+            .set_listening_mode(self.settings.listening_mode());
+    }
+
+    pub(crate) fn preview_listening_mode(&mut self) {
+        let now = Instant::now();
+        if self
+            .listening_preview_until
+            .is_some_and(|until| now < until)
+        {
+            return;
+        }
+        let key = match self.settings.listening_mode() {
+            ListeningMode::Headphones => "traffic/listen_headphones",
+            ListeningMode::Speakers | ListeningMode::Mono => "traffic/listen_speakers",
+        };
+        if !self.audio.has_asset(key) {
+            self.say("The listening test sound is unavailable.");
+            return;
+        }
+        self.audio.play_with(key, 1.0, 0.0);
+        // Leave room for the mixer to start the 4.5-second clip.
+        self.listening_preview_until = Some(Instant::now() + Duration::from_millis(4600));
     }
 
     /// Reflect the Discord presence setting (e.g. after a settings change).

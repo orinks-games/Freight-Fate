@@ -539,6 +539,10 @@ impl Audio for TeeAudio {
     fn set_outside_lift(&mut self, lift: f64) {
         self.inner.set_outside_lift(lift);
     }
+    fn set_listening_mode(&mut self, mode: ff_core::settings::ListeningMode) {
+        self.inner.set_listening_mode(mode);
+    }
+
     fn set_radio_voicing(&mut self, voicing: Option<crate::audio::RadioVoicing>) {
         self.inner.set_radio_voicing(voicing);
     }
