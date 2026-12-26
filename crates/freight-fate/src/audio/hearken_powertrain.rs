@@ -2,6 +2,7 @@
 //! restrained cab-room response; the radio keeps its own speaker delay.
 //! Gain, pitch and ducking still follow the existing engine controls.
 
+use ff_core::models::trucks::{TruckModel, CAB_DAY};
 use hearken::audio::{Audio, Bus, CabSpeakers, CabSpeakersParams, CabTone, Insert, Reflection};
 
 use super::backend::Category;
@@ -10,6 +11,7 @@ use super::hearken_backend::{bus_of, BandRole};
 pub(super) const SPOOL_BUS: Bus = Bus("turbo_spool");
 pub(super) const RELEASE_BUS: Bus = Bus("turbo_release");
 pub(super) const EXTERIOR_BUS: Bus = Bus("cab_exterior");
+pub(super) const TRAFFIC_PASS_BUS: Bus = Bus("cab_traffic_pass");
 pub(super) const DIESEL_BUS: Bus = Bus("cab_diesel_bank");
 const PULL_BUS: Bus = Bus("engine_pull");
 
@@ -21,7 +23,72 @@ pub(super) fn engine_bus(role: BandRole) -> Bus {
     }
 }
 
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(super) enum CabRoom {
+    Day,
+    #[default]
+    Sleeper,
+}
+
+impl CabRoom {
+    pub(super) fn for_truck(model: Option<&TruckModel>) -> Self {
+        if model.is_some_and(|truck| truck.cab == CAB_DAY) {
+            Self::Day
+        } else {
+            Self::Sleeper
+        }
+    }
+
+    fn drivetrain(self) -> CabSpeakersParams {
+        let (left, right, tail_start, decay, damping) = match self {
+            // A short path from the dash and glass, with a harder rear panel.
+            Self::Day => (
+                [(1.55, 0.355), (3.70, -0.15), (6.10, 0.08)],
+                [(2.35, 0.320), (4.85, -0.13), (7.45, 0.065)],
+                7.0,
+                0.060,
+                3_200.0,
+            ),
+            // The longer cab adds an offset return, with the bunk and trim
+            // absorbing much of the rear reflection and high-frequency tail.
+            Self::Sleeper => (
+                [(2.05, 0.290), (5.55, -0.095), (8.80, 0.040)],
+                [(2.90, 0.255), (6.75, -0.080), (10.40, 0.035)],
+                9.0,
+                0.045,
+                1_950.0,
+            ),
+        };
+        room_params(left, right, tail_start, decay, damping, 0.20)
+    }
+
+    fn exterior(self) -> CabSpeakersParams {
+        let (left, right, tail_start, damping) = match self {
+            Self::Day => (
+                [(1.25, 0.27), (3.80, -0.105), (6.75, 0.05)],
+                [(2.10, 0.24), (4.95, -0.090), (8.15, 0.04)],
+                7.0,
+                2_750.0,
+            ),
+            Self::Sleeper => (
+                [(1.70, 0.22), (4.90, -0.070), (7.95, 0.035)],
+                [(2.55, 0.19), (6.20, -0.055), (9.30, 0.025)],
+                8.0,
+                1_750.0,
+            ),
+        };
+        exterior_filter(room_params(left, right, tail_start, 0.045, damping, 0.12))
+    }
+}
+
 pub(super) struct Powertrain {
+    day: CabInserts,
+    sleeper: CabInserts,
+    selected: CabRoom,
+    traffic_pass: CabSpeakers,
+}
+
+struct CabInserts {
     engine: CabSpeakers,
     diesel: CabSpeakers,
     pull: CabSpeakers,
@@ -40,184 +107,142 @@ fn tone(high_shelf_hz: f32, high_shelf_db: f32, makeup_db: f32) -> CabTone {
     }
 }
 
-fn insert(audio: &mut Audio, bus: Bus, params: CabSpeakersParams) -> CabSpeakers {
-    let handle = CabSpeakers::new(params);
-    audio.set_bus_insert(bus, Some(Insert::CabSpeakers(handle.clone())));
-    handle
-}
-
-/// A short, dry truck-cab response: the direct recording stays dominant while
-/// the glass, dash and bunk add a few measurable early arrivals. This is
-/// intentionally shared only by the powertrain/exterior buses below; UI,
-/// speech, sirens and traffic keep their direction-critical direct image.
-fn cab_room() -> CabSpeakersParams {
+fn room_params(
+    left: [(f32, f32); 3],
+    right: [(f32, f32); 3],
+    tail_start_ms: f32,
+    tail_rt60_s: f32,
+    tail_lowpass_hz: f32,
+    room_wet: f32,
+) -> CabSpeakersParams {
+    let taps = |side: [(f32, f32); 3]| {
+        side.into_iter()
+            .map(|(ms, gain)| Reflection { ms, gain })
+            .collect()
+    };
     CabSpeakersParams {
         width: 1.0,
         far_db: 0.0,
         far_delay_ms: 0.0,
-        reflections_left: vec![
-            Reflection {
-                ms: 1.8,
-                gain: 0.13,
-            },
-            Reflection {
-                ms: 4.7,
-                gain: -0.09,
-            },
-            Reflection {
-                ms: 8.1,
-                gain: 0.06,
-            },
-        ],
-        reflections_right: vec![
-            Reflection {
-                ms: 2.6,
-                gain: 0.12,
-            },
-            Reflection {
-                ms: 5.9,
-                gain: -0.08,
-            },
-            Reflection {
-                ms: 11.5,
-                gain: 0.05,
-            },
-        ],
-        tail_start_ms: 8.0,
-        tail_rt60_s: 0.14,
-        tail_lowpass_hz: 3_300.0,
-        room_wet: 0.095,
+        reflections_left: taps(left),
+        reflections_right: taps(right),
+        tail_start_ms,
+        tail_rt60_s,
+        tail_lowpass_hz,
+        room_wet,
         ..CabSpeakersParams::default()
     }
 }
 
-impl Powertrain {
-    pub(super) fn new(audio: &mut Audio) -> Self {
-        let direct = cab_room();
+fn exterior_filter(room: CabSpeakersParams) -> CabSpeakersParams {
+    CabSpeakersParams {
+        highpass_hz: 30.0,
+        lowpass_hz: 6500.0,
+        mid_db: 0.0,
+        sealed: tone(900.0, -11.0, -4.0),
+        open: tone(4500.0, 0.0, 0.0),
+        ..room
+    }
+}
+
+impl CabInserts {
+    fn new(room: CabRoom) -> Self {
+        let direct = room.drivetrain();
         // The Mack recordings are already in-cab cuts, so keep the closed
         // window warm without double-muffling the firing-order pitch cues.
-        let engine = insert(
-            audio,
-            bus_of(Category::Engine),
-            CabSpeakersParams {
-                highpass_hz: 20.0,
-                lowpass_hz: 7500.0,
-                mid_db: 0.0,
-                sealed: CabTone {
-                    low_shelf_hz: 150.0,
-                    low_shelf_db: 0.5,
-                    high_shelf_hz: 1800.0,
-                    high_shelf_db: -3.5,
-                    makeup_db: 0.0,
-                },
-                open: CabTone {
-                    low_shelf_hz: 150.0,
-                    low_shelf_db: 0.0,
-                    high_shelf_hz: 3600.0,
-                    high_shelf_db: 0.0,
-                    makeup_db: 1.0,
-                },
-                ..direct.clone()
+        let engine = CabSpeakers::new(CabSpeakersParams {
+            highpass_hz: 20.0,
+            lowpass_hz: 7500.0,
+            mid_db: 0.0,
+            sealed: CabTone {
+                low_shelf_hz: 150.0,
+                low_shelf_db: 0.5,
+                high_shelf_hz: 1800.0,
+                high_shelf_db: -3.5,
+                makeup_db: 0.0,
             },
-        );
-        let diesel = insert(
-            audio,
-            DIESEL_BUS,
-            CabSpeakersParams {
-                highpass_hz: 25.0,
-                lowpass_hz: 7200.0,
-                mid_db: 0.0,
-                sealed: CabTone {
-                    low_shelf_hz: 140.0,
-                    low_shelf_db: 1.5,
-                    high_shelf_hz: 560.0,
-                    high_shelf_db: -11.5,
-                    makeup_db: 0.2,
-                },
-                open: CabTone {
-                    low_shelf_hz: 150.0,
-                    low_shelf_db: 0.0,
-                    high_shelf_hz: 2600.0,
-                    high_shelf_db: -1.5,
-                    makeup_db: 0.0,
-                },
-                ..direct.clone()
+            open: CabTone {
+                low_shelf_hz: 150.0,
+                low_shelf_db: 0.0,
+                high_shelf_hz: 3600.0,
+                high_shelf_db: 0.0,
+                makeup_db: 1.0,
             },
-        );
+            ..direct.clone()
+        });
+        let diesel = CabSpeakers::new(CabSpeakersParams {
+            highpass_hz: 25.0,
+            lowpass_hz: 7200.0,
+            mid_db: 0.0,
+            sealed: CabTone {
+                low_shelf_hz: 140.0,
+                low_shelf_db: 1.5,
+                high_shelf_hz: 560.0,
+                high_shelf_db: -11.5,
+                makeup_db: 0.2,
+            },
+            open: CabTone {
+                low_shelf_hz: 150.0,
+                low_shelf_db: 0.0,
+                high_shelf_hz: 2600.0,
+                high_shelf_db: -1.5,
+                makeup_db: 0.0,
+            },
+            ..direct.clone()
+        });
         // Keep modest low-end weight in pull recordings without masking the
         // rising pitch harmonics that manual drivers shift by.
-        let pull = insert(
-            audio,
-            PULL_BUS,
-            CabSpeakersParams {
-                highpass_hz: 20.0,
-                lowpass_hz: 7500.0,
-                mid_hz: 120.0,
-                mid_db: 1.5,
-                mid_q: 0.85,
-                sealed: CabTone {
-                    low_shelf_hz: 150.0,
-                    low_shelf_db: 1.0,
-                    high_shelf_hz: 1800.0,
-                    high_shelf_db: -3.0,
-                    makeup_db: 0.0,
-                },
-                open: CabTone {
-                    low_shelf_hz: 150.0,
-                    low_shelf_db: 0.5,
-                    high_shelf_hz: 3600.0,
-                    high_shelf_db: 0.5,
-                    makeup_db: 1.0,
-                },
-                ..direct.clone()
+        let pull = CabSpeakers::new(CabSpeakersParams {
+            highpass_hz: 20.0,
+            lowpass_hz: 7500.0,
+            mid_hz: 120.0,
+            mid_db: 1.5,
+            mid_q: 0.85,
+            sealed: CabTone {
+                low_shelf_hz: 150.0,
+                low_shelf_db: 1.0,
+                high_shelf_hz: 1800.0,
+                high_shelf_db: -3.0,
+                makeup_db: 0.0,
             },
-        );
+            open: CabTone {
+                low_shelf_hz: 150.0,
+                low_shelf_db: 0.5,
+                high_shelf_hz: 3600.0,
+                high_shelf_db: 0.5,
+                makeup_db: 1.0,
+            },
+            ..direct.clone()
+        });
 
         // Keep the rising compressor note audible inside the engine bed behind
         // closed glass without the old +4 dB spike; opening the window brings
         // the whistle and hiss forward naturally.
-        let spool = insert(
-            audio,
-            SPOOL_BUS,
-            CabSpeakersParams {
-                highpass_hz: 330.0,
-                lowpass_hz: 8500.0,
-                mid_hz: 1240.0,
-                mid_db: 2.0,
-                mid_q: 1.5,
-                sealed: tone(1950.0, -11.0, 0.0),
-                open: tone(3600.0, -1.5, -1.5),
-                ..direct.clone()
-            },
-        );
+        let spool = CabSpeakers::new(CabSpeakersParams {
+            highpass_hz: 330.0,
+            lowpass_hz: 8500.0,
+            mid_hz: 1240.0,
+            mid_db: 2.0,
+            mid_q: 1.5,
+            room_wet: direct.room_wet * 0.60,
+            sealed: tone(1950.0, -11.0, 0.0),
+            open: tone(3600.0, -1.5, -1.5),
+            ..direct.clone()
+        });
         // Pressure escaping under the hood has a softer attack in the
         // driver's seat. It does not get the compressor's midrange lift.
-        let release = insert(
-            audio,
-            RELEASE_BUS,
-            CabSpeakersParams {
-                highpass_hz: 250.0,
-                lowpass_hz: 7200.0,
-                mid_db: 0.0,
-                sealed: tone(1500.0, -14.0, -13.0),
-                open: tone(3200.0, -3.0, -1.5),
-                ..direct.clone()
-            },
-        );
-        // Muffle exterior weather, tire/road, and highway traffic beds behind
-        // the closed cab glass, opening cleanly as the driver window lowers.
-        let exterior = insert(
-            audio,
-            EXTERIOR_BUS,
-            CabSpeakersParams {
-                highpass_hz: 30.0,
-                lowpass_hz: 6500.0,
-                mid_db: 0.0,
-                sealed: tone(900.0, -11.0, -4.0),
-                open: tone(4500.0, 0.0, 0.0),
-                ..direct
-            },
-        );
+        let release = CabSpeakers::new(CabSpeakersParams {
+            highpass_hz: 250.0,
+            lowpass_hz: 7200.0,
+            mid_db: 0.0,
+            room_wet: direct.room_wet * 0.45,
+            sealed: tone(1500.0, -14.0, -13.0),
+            open: tone(3200.0, -3.0, -1.5),
+            ..direct.clone()
+        });
+        // Beds reach the cab through the glass, with fewer room returns
+        // than the engine and a different reflected path.
+        let exterior = CabSpeakers::new(room.exterior());
         Self {
             engine,
             diesel,
@@ -228,7 +253,20 @@ impl Powertrain {
         }
     }
 
-    pub(super) fn set_window(&self, glass: f32, ramp_ms: u32) {
+    fn install(&self, audio: &mut Audio) {
+        for (bus, handle) in [
+            (bus_of(Category::Engine), &self.engine),
+            (DIESEL_BUS, &self.diesel),
+            (PULL_BUS, &self.pull),
+            (SPOOL_BUS, &self.spool),
+            (RELEASE_BUS, &self.release),
+            (EXTERIOR_BUS, &self.exterior),
+        ] {
+            audio.set_bus_insert(bus, Some(Insert::CabSpeakers(handle.clone())));
+        }
+    }
+
+    fn set_window(&self, glass: f32, ramp_ms: u32) {
         self.engine.set_window(glass, ramp_ms);
         self.diesel.set_window(glass, ramp_ms);
         self.pull.set_window(glass, ramp_ms);
@@ -238,52 +276,236 @@ impl Powertrain {
     }
 }
 
+impl Powertrain {
+    pub(super) fn new(audio: &mut Audio) -> Self {
+        // Preserve the original window filtering and room for panned
+        // traffic one-shots. Moving vehicles keep their own HRTF buses.
+        let traffic_pass = CabSpeakers::new(exterior_filter(room_params(
+            [(1.8, 0.13), (4.7, -0.09), (8.1, 0.06)],
+            [(2.6, 0.12), (5.9, -0.08), (11.5, 0.05)],
+            8.0,
+            0.14,
+            3_300.0,
+            0.095,
+        )));
+        let powertrain = Self {
+            day: CabInserts::new(CabRoom::Day),
+            sleeper: CabInserts::new(CabRoom::Sleeper),
+            selected: CabRoom::default(),
+            traffic_pass,
+        };
+        powertrain.active().install(audio);
+        audio.set_bus_insert(
+            TRAFFIC_PASS_BUS,
+            Some(Insert::CabSpeakers(powertrain.traffic_pass.clone())),
+        );
+        powertrain
+    }
+
+    fn active(&self) -> &CabInserts {
+        match self.selected {
+            CabRoom::Day => &self.day,
+            CabRoom::Sleeper => &self.sleeper,
+        }
+    }
+
+    pub(super) fn select(&mut self, audio: &mut Audio, room: CabRoom) {
+        if room != self.selected {
+            self.selected = room;
+            self.active().install(audio);
+        }
+    }
+
+    pub(super) fn set_window(&self, glass: f32, ramp_ms: u32) {
+        // Hearken retains the insert a source started with. Both sets must
+        // continue following the window while the old truck's sources fade.
+        self.day.set_window(glass, ramp_ms);
+        self.sleeper.set_window(glass, ramp_ms);
+        self.traffic_pass.set_window(glass, ramp_ms);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    #[test]
-    fn cab_room_keeps_reflections_short_and_restrained() {
-        let params = cab_room();
-        assert_eq!(params.reflections_left.len(), 3);
-        assert_eq!(params.reflections_right.len(), 3);
-        assert!(params
-            .reflections_left
-            .iter()
-            .chain(&params.reflections_right)
-            .all(|reflection| reflection.ms <= 12.0));
-        assert!((0.08..=0.12).contains(&params.room_wet));
-        assert!((0.13..=0.15).contains(&params.tail_rt60_s));
-        assert_eq!(params.tail_lowpass_hz, 3_300.0);
+    fn room_impulse(params: CabSpeakersParams) -> Vec<[f32; 2]> {
+        let mut frames = vec![[0.0; 2]; 9_600];
+        frames[0] = [0.5; 2];
+        CabSpeakers::new(params)
+            .processor()
+            .process(&mut frames, 48_000.0);
+        frames
     }
 
     #[test]
-    fn cab_room_impulse_has_bounded_early_stereo_arrivals() {
-        let mut impulse = vec![[0.0f32; 2]; 48_000 / 5];
-        impulse[0] = [1.0, 1.0];
-        CabSpeakers::new(cab_room())
-            .processor()
-            .process(&mut impulse, 48_000.0);
-        let early_asymmetry: f32 = impulse[70..140]
-            .iter()
-            .map(|frame| (frame[0] - frame[1]).powi(2))
-            .sum();
-        let direct_energy: f32 = impulse[..70]
-            .iter()
-            .map(|frame| frame[0].powi(2) + frame[1].powi(2))
-            .sum();
-        let late_energy: f32 = impulse[2_000..]
-            .iter()
-            .map(|frame| frame[0].powi(2) + frame[1].powi(2))
-            .sum();
+    fn cab_material_impulses_have_bounded_early_reflections_and_short_tails() {
+        let mut reflection_energy = Vec::new();
+        for (room, expected_arrivals) in [(CabRoom::Day, [74, 113]), (CabRoom::Sleeper, [98, 139])]
+        {
+            let params = CabInserts::new(room).diesel.params().clone();
+            let dry = room_impulse(CabSpeakersParams {
+                room_wet: 0.0,
+                ..params.clone()
+            });
+            let wet = room_impulse(params);
+            let energy = |frames: &[[f32; 2]]| -> f32 {
+                frames.iter().flatten().map(|sample| sample.powi(2)).sum()
+            };
+            let peak = |frames: &[[f32; 2]]| -> f32 {
+                frames
+                    .iter()
+                    .flatten()
+                    .map(|sample| sample.abs())
+                    .fold(0.0, f32::max)
+            };
+            let residual: Vec<_> = wet
+                .iter()
+                .zip(&dry)
+                .map(|(w, d)| [w[0] - d[0], w[1] - d[1]])
+                .collect();
+            let direct_peak = peak(&dry[..48]);
+            assert!(direct_peak.is_finite() && direct_peak > 0.01);
+            assert!(wet.iter().flatten().all(|sample| sample.is_finite()));
+            assert!(peak(&wet) <= 1.15 * direct_peak, "{room:?}: impulse makeup");
+            for (channel, expected) in expected_arrivals.into_iter().enumerate() {
+                let first = residual
+                    .iter()
+                    .position(|frame| frame[channel].abs() > 1e-6)
+                    .unwrap();
+                assert!(
+                    first.abs_diff(expected) <= 1,
+                    "{room:?}: channel {channel} at {first}"
+                );
+                let returned = residual[first..first + 36]
+                    .iter()
+                    .map(|frame| frame[channel].abs())
+                    .fold(0.0, f32::max);
+                let db = 20.0 * (returned / direct_peak).log10();
+                assert!(
+                    (-27.0..=-21.0).contains(&db),
+                    "{room:?}: channel {channel} reflection {db:.2} dB"
+                );
+            }
+            assert!(
+                energy(&residual[2_160..]) < 1e-4 * energy(&dry),
+                "{room:?}: long tail"
+            );
+            reflection_energy.push(energy(&residual));
+        }
         assert!(
-            early_asymmetry > 1e-8,
-            "the early room taps were not audible"
+            reflection_energy[1] < 0.85 * reflection_energy[0],
+            "sleeper absorption: {reflection_energy:?}"
         );
-        assert!(
-            late_energy < direct_energy,
-            "room tail exceeded the direct image"
-        );
+    }
+
+    #[test]
+    fn cab_materials_keep_centered_content_balanced_when_folded_to_mono() {
+        for room in [CabRoom::Day, CabRoom::Sleeper] {
+            let inserts = CabInserts::new(room);
+            for handle in [
+                &inserts.engine,
+                &inserts.diesel,
+                &inserts.pull,
+                &inserts.spool,
+                &inserts.release,
+                &inserts.exterior,
+            ] {
+                let params = handle.params();
+                for hz in [100.0, 200.0, 400.0, 800.0, 1600.0, 3200.0] {
+                    let mut wet: Vec<_> = (0..9_600)
+                        .map(|i| {
+                            [(std::f32::consts::TAU * hz * i as f32 / 48_000.0).sin() * 0.1; 2]
+                        })
+                        .collect();
+                    let mut dry = wet.clone();
+                    handle.processor().process(&mut wet, 48_000.0);
+                    CabSpeakers::new(CabSpeakersParams {
+                        room_wet: 0.0,
+                        ..params.clone()
+                    })
+                    .processor()
+                    .process(&mut dry, 48_000.0);
+                    let power = |frames: &[[f32; 2]], channel: usize| -> f32 {
+                        frames[4_800..]
+                            .iter()
+                            .map(|frame| frame[channel].powi(2))
+                            .sum()
+                    };
+                    let mono_power = |frames: &[[f32; 2]]| -> f32 {
+                        frames[4_800..]
+                            .iter()
+                            .map(|[l, r]| ((l + r) * 0.5).powi(2))
+                            .sum()
+                    };
+                    let folded = mono_power(&wet) / mono_power(&dry);
+                    let balance = power(&wet, 0) / power(&wet, 1);
+                    assert!(
+                        (0.72..=1.32).contains(&folded),
+                        "{room:?} at {hz} Hz: mono power {folded}"
+                    );
+                    assert!(
+                        (0.72..=1.38).contains(&balance),
+                        "{room:?} at {hz} Hz: stereo balance {balance}"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn cab_material_selector_rebinds_room_and_keeps_outgoing_windows_live() {
+        use crate::audio::backend::AudioBackend;
+
+        let (recording, _) = RecordingBackend::new();
+        let mut engine = HearkenBackend::with_backend(Box::new(recording));
+        let insert = |engine: &HearkenBackend, bus| {
+            let Some(Insert::CabSpeakers(handle)) = engine.audio.bus_insert(bus) else {
+                panic!("missing cab insert on {bus:?}")
+            };
+            handle.clone()
+        };
+        let sleeper = insert(&engine, DIESEL_BUS);
+        let exterior = insert(&engine, EXTERIOR_BUS);
+        let traffic = insert(&engine, TRAFFIC_PASS_BUS);
+        let glass = |engine: &mut HearkenBackend, window| {
+            engine.set_radio_voicing(Some(RadioVoicing {
+                window,
+                cab_speakers: false,
+            }));
+        };
+        glass(&mut engine, 0.42);
+        engine.select_truck_engine("trainer_day_cab");
+        assert_eq!(engine.powertrain.selected, CabRoom::Day);
+        let day = insert(&engine, DIESEL_BUS);
+        let day_exterior = insert(&engine, EXTERIOR_BUS);
+        assert!(!std::ptr::eq(day.params(), sleeper.params()));
+        assert!(!std::ptr::eq(day_exterior.params(), exterior.params()));
+        assert!((day.window() - 0.42).abs() < 1e-6);
+        engine.select_truck_engine("trainer_day_cab");
+        assert!(std::ptr::eq(
+            day.params(),
+            insert(&engine, DIESEL_BUS).params()
+        ));
+        glass(&mut engine, 0.7);
+        for handle in [&day, &day_exterior, &sleeper, &exterior, &traffic] {
+            assert!((handle.window() - 0.7).abs() < 1e-6);
+        }
+        engine.select_truck_engine("rig");
+        assert_eq!(engine.powertrain.selected, CabRoom::Sleeper);
+        assert!(std::ptr::eq(
+            sleeper.params(),
+            insert(&engine, DIESEL_BUS).params()
+        ));
+        assert!(std::ptr::eq(
+            traffic.params(),
+            insert(&engine, TRAFFIC_PASS_BUS).params()
+        ));
+        engine.select_truck_engine("missing-test-model");
+        assert!(std::ptr::eq(
+            sleeper.params(),
+            insert(&engine, DIESEL_BUS).params()
+        ));
     }
 
     #[test]
@@ -373,7 +595,7 @@ mod tests {
                 cab_speakers: false,
                 window,
             }));
-            let p = &engine.powertrain;
+            let p = engine.powertrain.active();
             assert_eq!(p.engine.window(), window as f32);
             assert_eq!(p.pull.window(), window as f32);
             assert_eq!(p.spool.window(), window as f32);
@@ -412,7 +634,7 @@ mod tests {
                 cab_speakers: false,
                 window,
             }));
-            let p = &engine.powertrain;
+            let p = engine.powertrain.active();
             let engine_low = response(&p.engine, 100.0);
             let pull_low = response(&p.pull, 100.0);
             assert!(
@@ -463,7 +685,7 @@ mod tests {
         );
         assert_eq!(
             one_shot_bus("traffic/car_pass", Category::Sfx),
-            EXTERIOR_BUS
+            TRAFFIC_PASS_BUS
         );
         assert_eq!(
             one_shot_bus("vehicle/horn", Category::Sfx),
@@ -492,7 +714,7 @@ mod tests {
                 cab_speakers: false,
                 window,
             }));
-            let high = response(&engine.powertrain.exterior, 3500.0);
+            let high = response(&engine.powertrain.active().exterior, 3500.0);
             assert!(high > last_high, "{window}: {high} <= {last_high}");
             if window == 0.0 {
                 assert!(high < -13.0, "sealed exterior 3.5 kHz: {high}");
@@ -504,7 +726,7 @@ mod tests {
         // Leaving a drive with the window down must reset cab-glass filters so
         // title-screen sound lessons play consistently between drives.
         engine.set_radio_voicing(None);
-        let p = &engine.powertrain;
+        let p = engine.powertrain.active();
         assert_eq!(p.engine.window(), 0.0);
         assert_eq!(p.pull.window(), 0.0);
         assert_eq!(p.spool.window(), 0.0);
@@ -648,5 +870,6 @@ mod tests {
     mod audit {
         include!("hearken_powertrain_audit.rs");
         include!("hearken_wildlife_audit.rs");
+        include!("hearken_cab_materials_audit.rs");
     }
 }

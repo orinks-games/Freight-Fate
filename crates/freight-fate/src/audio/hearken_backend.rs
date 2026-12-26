@@ -38,7 +38,9 @@ use hearken::audio::{
 
 use super::backend::{loop_category, one_shot_category, Buses, Category, VolumeUpdate};
 use super::hearken_clips::{clip_sample_rate, FfClips};
-use super::hearken_powertrain::{Powertrain, EXTERIOR_BUS, RELEASE_BUS, SPOOL_BUS};
+use super::hearken_powertrain::{
+    Powertrain, EXTERIOR_BUS, RELEASE_BUS, SPOOL_BUS, TRAFFIC_PASS_BUS,
+};
 use super::hearken_radio::{RadioConnect, RadioPlaying};
 use super::output::{self, OutputWidth};
 use super::{
@@ -143,10 +145,9 @@ pub(super) fn one_shot_bus(key: &str, category: Category) -> Bus {
         RADIO_BUS
     } else if key == ff_core::sim::turbo::TURBO_BLOWOFF_KEY {
         RELEASE_BUS
-    } else if key.starts_with("weather/")
-        || key.starts_with("traffic/")
-        || category == Category::Road
-    {
+    } else if key.starts_with("traffic/") {
+        TRAFFIC_PASS_BUS
+    } else if key.starts_with("weather/") || category == Category::Road {
         EXTERIOR_BUS
     } else {
         bus_of(category)
