@@ -80,7 +80,8 @@ impl DrivingState {
             if repeat
                 && matches!(
                     action,
-                    Action::Horn
+                    Action::AudioView
+                        | Action::Horn
                         | Action::ParkingBrake
                         | Action::CruiseUp
                         | Action::CruiseDown
@@ -261,6 +262,7 @@ impl DrivingState {
             Action::CycleJake => self.cycle_jake_stage(ctx),
             Action::ParkingBrake => self.toggle_parking_brake(ctx),
             Action::DriverWindow => self.toggle_driver_window(ctx),
+            Action::AudioView => self.cycle_audio_view(ctx),
             Action::Fan => self.step_cab_fan(ctx),
             Action::Climate => self.toggle_cab_climate(ctx),
             Action::Wipers => self.step_wipers(ctx),

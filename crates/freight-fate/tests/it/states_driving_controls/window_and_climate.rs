@@ -394,3 +394,33 @@ fn test_the_radio_voicing_follows_the_glass_and_the_setting() {
     d.exit_drive(&mut app.ctx);
     assert_eq!(audio.borrow().radio_voicing.last(), Some(&None));
 }
+
+#[test]
+fn audio_view_cycles_and_is_restored_only_for_the_same_drive() {
+    use freight_fate::audio::AudioView;
+    let mut app = TestApp::new();
+    let audio = app.record_audio();
+    let mut drive = a_drive(&mut app);
+    drive.enter_drive(&mut app.ctx);
+    assert_eq!(audio.borrow().audio_views.last(), Some(&AudioView::Driver));
+    app.clear_speech();
+
+    let shortcut = InputEvent::key_mods(Key::V, Mods::ALT);
+    drive.handle_key_event(&mut app.ctx, &shortcut);
+    assert_eq!(last(&app), "Audio view: Hood");
+    assert_eq!(audio.borrow().audio_views.last(), Some(&AudioView::Hood));
+    drive.exit_drive(&mut app.ctx);
+    assert_eq!(audio.borrow().audio_views.last(), Some(&AudioView::Driver));
+    drive.enter_drive(&mut app.ctx);
+    assert_eq!(audio.borrow().audio_views.last(), Some(&AudioView::Hood));
+
+    drive.handle_key_event(&mut app.ctx, &shortcut);
+    assert_eq!(last(&app), "Audio view: Outside chase");
+    drive.handle_key_event(&mut app.ctx, &shortcut);
+    assert_eq!(last(&app), "Audio view: Driver's seat");
+    drive.handle_key_event(&mut app.ctx, &shortcut);
+    drive.exit_drive(&mut app.ctx);
+    let mut next_drive = a_drive(&mut app);
+    next_drive.enter_drive(&mut app.ctx);
+    assert_eq!(audio.borrow().audio_views.last(), Some(&AudioView::Driver));
+}

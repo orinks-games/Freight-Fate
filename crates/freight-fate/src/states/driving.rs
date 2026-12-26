@@ -110,6 +110,7 @@ pub(crate) struct ParkedStop {
 }
 
 pub struct DrivingState {
+    pub(crate) audio_view: crate::audio::AudioView,
     // ---- driving.py: identity -----------------------------------------------------------
     pub job: Job,
     /// The route the drive was dispatched on. `trip.route` is the active

@@ -280,6 +280,10 @@ impl TeeAudio {
 }
 
 impl Audio for TeeAudio {
+    fn set_audio_view(&mut self, view: crate::audio::AudioView) {
+        self.inner.set_audio_view(view);
+    }
+
     fn enabled(&self) -> bool {
         self.inner.enabled()
     }

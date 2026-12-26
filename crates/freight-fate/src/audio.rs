@@ -588,7 +588,29 @@ pub fn is_game_cue(key: &str) -> bool {
 pub(crate) const MONO_LEFT_KEY: &str = "guide/mono_left";
 pub(crate) const MONO_RIGHT_KEY: &str = "guide/mono_right";
 
+/// The listener's position for the current drive.
+#[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
+pub enum AudioView {
+    #[default]
+    Driver,
+    Hood,
+    Chase,
+}
+
+impl AudioView {
+    pub fn cycle(self) -> Self {
+        match self {
+            Self::Driver => Self::Hood,
+            Self::Hood => Self::Chase,
+            Self::Chase => Self::Driver,
+        }
+    }
+}
+
 pub trait Audio {
+    /// Select the listener position for driving sounds.
+    fn set_audio_view(&mut self, _view: AudioView) {}
+
     // -- properties -----------------------------------------------------------
     fn enabled(&self) -> bool;
     fn backend_name(&self) -> &str;

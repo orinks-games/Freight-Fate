@@ -365,3 +365,10 @@ fn alt_w_triggers_wipers_and_touch_offers_it() {
     assert!(crate::bindings::touch::TouchCommand::all()
         .any(|c| c == crate::bindings::touch::TouchCommand::Action(Action::Wipers)));
 }
+
+#[test]
+fn audio_view_uses_alt_v_without_changing_the_plain_v_action() {
+    let b = KeyBindings::from_settings(&Settings::default());
+    assert_eq!(b.action_for(Key::V, Mods::ALT), Some(Action::AudioView));
+    assert_ne!(b.action_for(Key::V, Mods::NONE), Some(Action::AudioView));
+}

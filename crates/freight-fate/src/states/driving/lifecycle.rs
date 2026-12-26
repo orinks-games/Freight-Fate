@@ -304,6 +304,7 @@ impl DrivingState {
     /// state, spoken once when the drive first becomes active. Re-entry (a
     /// menu popping back to the road) is deliberately silent.
     pub fn enter_drive(&mut self, ctx: &mut GameContext) {
+        ctx.audio.set_audio_view(self.audio_view);
         if self.entered_once {
             return;
         }
@@ -446,6 +447,7 @@ impl DrivingState {
     /// `exit()`: hand the cab back -- horn off, liquid cues stopped, the
     /// radio's dial written to settings, the world's audio silenced.
     pub fn exit_drive(&mut self, ctx: &mut GameContext) {
+        ctx.audio.set_audio_view(crate::audio::AudioView::default());
         // The drive is over or set aside: the wheel and the logbook are the
         // player's again before anything is saved.
         self.take_wheel_back(ctx);

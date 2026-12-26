@@ -11,6 +11,17 @@ use crate::app::{GameContext, Say};
 use crate::states::driving::DrivingState;
 
 impl DrivingState {
+    pub fn cycle_audio_view(&mut self, ctx: &mut GameContext) {
+        self.audio_view = self.audio_view.cycle();
+        ctx.audio.set_audio_view(self.audio_view);
+        let line = match self.audio_view {
+            crate::audio::AudioView::Driver => "Audio view: Driver's seat",
+            crate::audio::AudioView::Hood => "Audio view: Hood",
+            crate::audio::AudioView::Chase => "Audio view: Outside chase",
+        };
+        ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
+    }
+
     pub fn toggle_driver_window(&mut self, ctx: &mut GameContext) {
         let before = self.cab.window();
         let line = self.cab.toggle_window();

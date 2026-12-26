@@ -482,6 +482,7 @@ impl DrivingState {
             .unwrap_or(ff_core::sim::mirror_glance::MirrorGlance::Forward);
 
         DrivingState {
+            audio_view: crate::audio::AudioView::default(),
             job,
             route: route.clone(),
             phase,

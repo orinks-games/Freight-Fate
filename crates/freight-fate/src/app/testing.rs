@@ -467,6 +467,7 @@ pub struct AudioCalls {
     /// `set_volumes(&update)` in order.
     pub volumes: Vec<VolumeUpdate>,
     pub listening_modes: Vec<ff_core::settings::ListeningMode>,
+    pub audio_views: Vec<crate::audio::AudioView>,
     /// `"start"` / `"stop"` for every horn call, in order.
     pub horn: Vec<&'static str>,
     /// `set_engine_rpm(rpm, throttle)` in order. What the engine loop was
@@ -516,6 +517,10 @@ impl RecordingAudio {
 }
 
 impl Audio for RecordingAudio {
+    fn set_audio_view(&mut self, view: crate::audio::AudioView) {
+        self.log.borrow_mut().audio_views.push(view);
+    }
+
     fn enabled(&self) -> bool {
         false
     }

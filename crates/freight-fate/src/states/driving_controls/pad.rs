@@ -162,6 +162,7 @@ impl DrivingState {
             Action::SpeedLimit => self.speak_speed_limit(ctx),
             Action::ParkingBrake => self.toggle_parking_brake(ctx),
             Action::DriverWindow => self.toggle_driver_window(ctx),
+            Action::AudioView => self.cycle_audio_view(ctx),
             Action::Fan => self.step_cab_fan(ctx),
             Action::Climate => self.toggle_cab_climate(ctx),
             Action::Wipers => self.step_wipers(ctx),
