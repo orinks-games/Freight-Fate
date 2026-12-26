@@ -35,8 +35,6 @@ mod engine;
 mod hearken_backend;
 pub mod hearken_clips;
 mod hearken_engine;
-#[cfg(test)]
-mod hearken_freight_audit;
 mod hearken_ladder;
 mod hearken_music;
 mod hearken_powertrain;
@@ -806,6 +804,9 @@ pub trait Audio {
     fn set_volumes(&mut self, volumes: &VolumeUpdate);
     fn shutdown(&mut self);
 }
+
+#[cfg(test)]
+mod hearken_freight_audit;
 
 #[cfg(test)]
 mod tests {
