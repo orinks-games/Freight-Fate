@@ -192,9 +192,9 @@ Cab recordings include the driver’s window, climate controls, wipers, rain on 
 | CB radio chatter | `events/cb_radio_chatter.ogg` | Original synthesized CB squelch tail, the burst a receiver makes when the other driver lets go of the mic, rendered with the genny CLI from `sound-test/cb_squelch.json` (2026-10-01); replaced an ElevenLabs-generated squelch-and-chatter recording |
 | Spike strip | `events/spike_strip.ogg` | ElevenLabs-generated spike-strip puncture/air-hiss for felony stops |
 | Hazard clear | `events/hazard_clear.ogg` | ElevenLabs-generated confirmation cue when a hazard has been safely passed |
-| Rest stop at night | `poi/rest_stop_night.ogg` | Parked rest-stop ambience loop |
-| Weigh station lane | `poi/weigh_station_lane.ogg` | Parked weigh-station lane ambience loop |
-| Facility gate | `poi/facility_gate.ogg` | ElevenLabs-generated loading-dock gate ambience loop |
+| Rest stop at night | `poi/rest_stop_night.ogg` | Generated with OpenAI Sound for Freight Fate. Distant traffic passing the parked trucks at night. Mixed for continuous stereo playback. |
+| Weigh station lane | `poi/weigh_station_lane.ogg` | Generated with OpenAI Sound for Freight Fate. Truck tires rolling across the scale with quieter traffic in the next lane. Mixed for continuous stereo playback. |
+| Facility gate | `poi/facility_gate.ogg` | Generated with OpenAI Sound for Freight Fate. A yard tractor turning on gravel near the gate. Mixed for continuous stereo playback. |
 | Trailer exchanges | `poi/{swap_loaded,swap_empty}.ogg` | Original fifth wheel, landing gear and air line takes generated with OpenAI Sound for Freight Fate. Mixed into two eight-second exchanges with MIT KEMAR positioning. |
 | Loading and unloading | `poi/{freight,bulk,cattle}_{load,unload}.ogg` | Original dock, tanker and cattle takes generated with OpenAI Sound for Freight Fate. Edited into six seven-second scenes moving toward or away from the cab with MIT KEMAR positioning. |
 | Truck refueling | `vehicle/fuel_pump.ogg` | OpenAI Sound recordings of a nozzle, liquid flow and tank resonance, edited into a short fill with the spring shutoff. The mix uses the MIT KEMAR measurements. |
@@ -202,8 +202,8 @@ Cab recordings include the driver’s window, climate controls, wipers, rain on 
 | Main menu, night | `ambient/menu_night_lot.ogg` | ElevenLabs-generated truck-stop-at-night ambience loop |
 | Main menu, owner-operator by day | `ambient/menu_yard.ogg` | ElevenLabs-generated loop of one rig idling in a truck yard |
 | Main menu, company driver by day | `ambient/menu_dispatch_office.ogg` | ElevenLabs-generated trucking dispatch office ambience loop |
-| Truck stop by day | `ambient/truck_stop.ogg` | ElevenLabs-generated daytime truck-stop lot ambience loop |
-| Warehouse interior | `ambient/warehouse.ogg` | ElevenLabs-generated warehouse dock interior ambience loop |
+| Truck stop by day | `ambient/truck_stop.ogg` | Generated with OpenAI Sound for Freight Fate. Truck plaza in daylight with nearby tractors pulling in and distant highway traffic. Mixed for continuous stereo playback. |
+| Warehouse interior | `ambient/warehouse.ogg` | Generated with OpenAI Sound for Freight Fate. Pallet wheels, a dock plate and a roller door inside a loading bay. Mixed for continuous stereo playback. |
 | Roadside wildlife | `ambient/{song_near,hedge_chirp,morning_dove,owl_distant,frog_bank,reed_call}.ogg` | Individual bird and frog calls generated with OpenAI Sound for Freight Fate. Edited as mono sources so Hearken can position each call relative to the moving truck. |
 | Insects at night | `ambient/insects.ogg` | "Crickets Ambient Noise - loopable" by Wolfgang_, CC0 1.0 (https://opengameart.org/content/crickets-ambient-noise-loopable); looped and levelled by `sound-test/outside_ambience.sh` |
 | Insects at night, window up | `ambient/insects_sealed.ogg` | The same recording, low-cut, filtered to sound through a closed cab window and raised in level, by `sound-test/outside_ambience.sh` |

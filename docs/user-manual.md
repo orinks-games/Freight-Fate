@@ -877,7 +877,7 @@ Local streets have their own limits and corner calls. Each corner is called with
 
 ### Stop services
 
-At a truck stop, travel center, public rest area or truck parking lot, the parking brake sets and you stay in the cab. You can switch off the engine with E, run the APU with Alt+U and check the reefer with Tab under Route. On a controller, open Pause, then Driving commands, then Truck to change the equipment.
+At a truck stop, travel center, public rest area or truck parking lot, the parking brake sets and you stay in the cab. The sounds of the lot continue while you use services. Lower the window with Z to hear more outside. You can switch off the engine with E, run the APU with Alt+U and check the reefer with Tab under Route. On a controller, open Pause, then Driving commands, then Truck to change the equipment.
 
 Press T when you're ready for services. On a controller, hold the right bumper and press D-pad down. Depending on the location, you can buy fuel or food, shower, take a break, sleep, arrange repairs, weigh at a CAT Scale, walk around the truck, check in for inspection, request roadside help, or save. Public rest areas often have neither fuel nor repair. Even when a lot is full, you may still be able to buy diesel.
 
