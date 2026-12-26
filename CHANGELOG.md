@@ -188,6 +188,7 @@
 - **Choose Headphones, Speakers or Mono in Audio settings.** Headphones is the default. Try Test listening mode to hear a vehicle pass. In Mono, one low tap means left and two higher taps mean right.
 - **Menu scrolling has a lighter click.** Choosing an item makes a deeper click so you can hear the difference as you move quickly.
 - **Hear the hot brake warning, windshield sounds and Mono directions in Learn game sounds.** Choose a name and press Enter or A to play it.
+- **Listen for ice crackling on the windshield and a soft rush of air when it fogs.** Two rising notes tell you the glass has cleared. A new yawn signals fatigue, and two short siren calls lead into a longer wail when a patrol car pulls you over.
 - **You can tell left and right turns apart in one ear.** Listen for one lower chime for left and two higher chimes for right.
 - **The APU cranks before it settles into an idle.** A short clunk behind you marks the trailer compressor starting.
 
