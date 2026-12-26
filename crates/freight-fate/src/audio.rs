@@ -35,6 +35,8 @@ mod engine;
 mod hearken_backend;
 pub mod hearken_clips;
 mod hearken_engine;
+#[cfg(test)]
+mod hearken_freight_audit;
 mod hearken_ladder;
 mod hearken_music;
 mod hearken_powertrain;
