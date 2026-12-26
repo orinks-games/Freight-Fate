@@ -17,6 +17,8 @@ const SAMPLE_RATE: u32 = 48_000;
 const BLOCK: usize = 2432;
 const BLOCK_SECONDS: f64 = BLOCK as f64 / SAMPLE_RATE as f64;
 const MIN_RMS: f64 = 0.0002;
+
+include!("hearken_engine_steady_audit.rs");
 const FUEL_PUMP_KEY: &str = "vehicle/fuel_pump";
 const BRAKE_RELEASE_KEY: &str = "vehicle/brake_hiss_bed";
 const BRAKE_RELEASE_MS: u32 = 560;
@@ -651,21 +653,14 @@ fn idle_repeat_error(samples: &[[f32; 2]]) -> f64 {
 
 #[test]
 fn render_parked_engine_family_auditions_when_requested() {
-    use super::diesel::Bank;
+    use super::diesel::AUDITION_BANKS;
 
     let Some(out_dir) = std::env::var_os("FREIGHT_FATE_AUDIT_DIR") else {
         return;
     };
     let out_dir = std::path::PathBuf::from(out_dir).join("parked_engine_families");
     std::fs::create_dir_all(&out_dir).expect("create parked engine audition directory");
-    for (name, truck, bank) in [
-        ("fleet", "rig", Bank::Fleet),
-        ("classic", "old_longnose", Bank::Classic),
-        ("city", "trainer_day_cab", Bank::City),
-        ("mountain", "mountain_spec_hauler", Bank::Mountain),
-        ("aero", "aero_cruiser", Bank::Aero),
-        ("heavy", "heavy_hauler", Bank::HeavyHauler),
-    ] {
+    for (name, truck, bank) in AUDITION_BANKS {
         let mut audio = offline_mixer();
         audio.select_truck_engine(truck);
         audio.engine_start_with(false);

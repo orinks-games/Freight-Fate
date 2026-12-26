@@ -170,15 +170,7 @@ fn render_audition_wavs_when_requested() {
     }
 
     // Physics-driven listening pass, isolated from road noise and speech.
-    for (label, model) in [
-        ("fleet", "rig"),
-        ("classic", "old_longnose"),
-        ("city", "trainer_day_cab"),
-        ("yard", "yard_mule"),
-        ("mountain", "mountain_spec_hauler"),
-        ("aero", "aero_cruiser"),
-        ("heavy", "heavy_hauler"),
-    ] {
+    for (label, model, bank) in crate::audio::diesel::AUDITION_BANKS {
         use ff_core::models::trucks::{build_truck_specs, NO_UPGRADES};
         use ff_core::sim::vehicle::TruckState;
         let mut truck = TruckState::new(build_truck_specs(model, &NO_UPGRADES));
@@ -186,7 +178,7 @@ fn render_audition_wavs_when_requested() {
         truck.start_engine();
         truck.set_air_ready(false);
         let mut engine = make_truck(0.0, model, true);
-        assert!(engine.running_bank.is_some());
+        assert_eq!(engine.running_bank, Some(bank), "{model} crank");
         assert!(engine.engine_ignition.starter().is_some());
         let mut turbo = TurboState::default();
         let mut out = Vec::new();
@@ -268,6 +260,7 @@ fn render_audition_wavs_when_requested() {
         // Isolate the generated recordings at every crossover. No turbo,
         // release, gear effects or road layer can hide a rough handoff.
         let mut solo = make_truck(0.0, model, false);
+        assert_eq!(solo.running_bank, Some(bank), "{model} sweep");
         let mut sweep = Vec::new();
         let idle = truck.specs.idle_rpm;
         let governed = truck.specs.max_rpm;

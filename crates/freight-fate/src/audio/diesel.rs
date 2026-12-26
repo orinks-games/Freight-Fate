@@ -16,6 +16,8 @@ pub(super) enum Bank {
     Mountain,
     Aero,
     HeavyHauler,
+    Vocational,
+    Touring,
 }
 
 const NATIVE: f64 = 1200.0;
@@ -57,7 +59,29 @@ const AERO: [&str; 4] = [
     "diesel/aero/high",
 ];
 
-const BANK_LAYERS: [&[&str; 4]; 6] = [&FLEET, &CLASSIC, &CITY, &MOUNTAIN, &AERO, &HEAVY];
+const VOCATIONAL: [&str; 4] = [
+    "diesel/vocational/idle",
+    "diesel/vocational/low",
+    "diesel/vocational/pull",
+    "diesel/vocational/high",
+];
+const TOURING: [&str; 4] = [
+    "diesel/touring/idle",
+    "diesel/touring/low",
+    "diesel/touring/pull",
+    "diesel/touring/high",
+];
+
+const BANK_LAYERS: [&[&str; 4]; 8] = [
+    &FLEET,
+    &CLASSIC,
+    &CITY,
+    &MOUNTAIN,
+    &AERO,
+    &HEAVY,
+    &VOCATIONAL,
+    &TOURING,
+];
 
 // Four crank revolutions at the recording's native RPM and sample rate.
 const CYCLE_FRAMES: usize = 9_600;
@@ -93,6 +117,8 @@ impl Bank {
             Self::Mountain => "diesel/mountain/start",
             Self::Aero => "diesel/aero/start",
             Self::HeavyHauler => "diesel/heavy/start",
+            Self::Vocational => "diesel/vocational/start",
+            Self::Touring => "diesel/touring/start",
         }
     }
 
@@ -104,10 +130,29 @@ impl Bank {
             Self::Mountain => "diesel/mountain/stop",
             Self::Aero => "diesel/aero/stop",
             Self::HeavyHauler => "diesel/heavy/stop",
+            Self::Vocational => "diesel/vocational/stop",
+            Self::Touring => "diesel/touring/stop",
+        }
+    }
+
+    // The updated families span several former banks, so keep each
+    // truck's old-pack fallback with its new assignment.
+    fn updated_for_truck(key: &str) -> Option<(Self, Self)> {
+        match key {
+            "yard_mule" | "short_haul_stubnose" => Some((Self::Vocational, Self::City)),
+            "farm_road_workhorse" | "steel_hauler" => Some((Self::Vocational, Self::Mountain)),
+            "interstate_condo" | "highline_sleeper" | "deep_sleeper_custom" => {
+                Some((Self::Touring, Self::Fleet))
+            }
+            "wide_glide_tourer" => Some((Self::Touring, Self::Classic)),
+            _ => None,
         }
     }
 
     pub(super) fn for_truck(key: &str) -> Option<Self> {
+        if let Some((preferred, _)) = Self::updated_for_truck(key) {
+            return Some(preferred);
+        }
         match key {
             // The mapping is deliberately explicit: truck names are save-file
             // data, while these banks are an audio contract that must remain
@@ -116,26 +161,15 @@ impl Bank {
             | "hand_me_down_sleeper"
             | "plain_jane_conventional"
             | "ridgeline_sleeper"
-            | "long_run_midroof"
-            | "interstate_condo"
-            | "highline_sleeper"
-            | "deep_sleeper_custom" => Some(Self::Fleet),
+            | "long_run_midroof" => Some(Self::Fleet),
             "old_longnose"
             | "big_bunk_conventional"
             | "chrome_shop_special"
-            | "wide_glide_tourer"
             | "owner_spec_showpiece"
             | "centurion_longhood" => Some(Self::Classic),
-            "trainer_day_cab"
-            | "yard_mule"
-            | "city_shuttle"
-            | "dock_hopper"
-            | "short_haul_stubnose"
-            | "midroof_runner"
+            "trainer_day_cab" | "city_shuttle" | "dock_hopper" | "midroof_runner"
             | "sunset_day_cab" => Some(Self::City),
-            "farm_road_workhorse"
-            | "steel_hauler"
-            | "mountain_spec_hauler"
+            "mountain_spec_hauler"
             | "granite_grade_king"
             | "summit_flagship"
             | "continental_expedition"
@@ -155,6 +189,8 @@ impl Bank {
             Self::Mountain => MOUNTAIN,
             Self::Aero => AERO,
             Self::HeavyHauler => HEAVY,
+            Self::Vocational => VOCATIONAL,
+            Self::Touring => TOURING,
         }
     }
 
@@ -181,6 +217,17 @@ impl HearkenBackend {
         let Some(bank) = self.selected_bank else {
             return false;
         };
+        if self.try_start_bank(bank, starter) {
+            return true;
+        }
+        let previous = self
+            .selected_truck
+            .as_deref()
+            .and_then(Bank::updated_for_truck);
+        previous.is_some_and(|(_, fallback)| self.try_start_bank(fallback, starter))
+    }
+
+    fn try_start_bank(&mut self, bank: Bank, starter: Option<Start>) -> bool {
         let keys = bank.keys();
         if !keys.iter().all(|key| self.sfx_allowed(key)) {
             return false;
@@ -301,6 +348,17 @@ fn smoothstep(low: f64, high: f64, value: f64) -> f64 {
 }
 
 #[cfg(test)]
+pub(super) const AUDITION_BANKS: [(&str, &str, Bank); 8] = [
+    ("fleet", "rig", Bank::Fleet),
+    ("classic", "old_longnose", Bank::Classic),
+    ("city", "trainer_day_cab", Bank::City),
+    ("mountain", "mountain_spec_hauler", Bank::Mountain),
+    ("aero", "aero_cruiser", Bank::Aero),
+    ("heavy", "heavy_hauler", Bank::HeavyHauler),
+    ("vocational", "yard_mule", Bank::Vocational),
+    ("touring", "interstate_condo", Bank::Touring),
+];
+#[cfg(test)]
 mod tests {
     use super::*;
     use crate::audio::backend::AudioBackend;
@@ -324,6 +382,22 @@ mod tests {
         );
         assert_eq!(Bank::for_truck("aero_cruiser"), Some(Bank::Aero));
         assert_eq!(Bank::for_truck("heavy_hauler"), Some(Bank::HeavyHauler));
+        for truck in [
+            "yard_mule",
+            "short_haul_stubnose",
+            "farm_road_workhorse",
+            "steel_hauler",
+        ] {
+            assert_eq!(Bank::for_truck(truck), Some(Bank::Vocational), "{truck}");
+        }
+        for truck in [
+            "interstate_condo",
+            "highline_sleeper",
+            "deep_sleeper_custom",
+            "wide_glide_tourer",
+        ] {
+            assert_eq!(Bank::for_truck(truck), Some(Bank::Touring), "{truck}");
+        }
     }
 
     #[test]
@@ -414,6 +488,7 @@ mod tests {
             HearkenBackend::with_backend(Box::new(KiraBackend::offline(48_000).unwrap()));
         character.select_truck_engine("yard_mule");
         assert!(character.start_bank(None));
+        assert_eq!(character.running_bank, Some(Bank::Vocational));
         character.mix_bank(1320.0, 0.7, 0.8, 0);
         assert_eq!(character.engine_bands.len(), 5);
         assert!(character
@@ -466,6 +541,59 @@ mod tests {
                     "{truck}/{control}"
                 );
             }
+        }
+    }
+
+    #[test]
+    fn updated_banks_use_the_right_old_pack_bank_for_crank_and_resume() {
+        for (truck, unavailable, old) in [
+            ("yard_mule", "diesel/vocational/", Bank::City),
+            ("farm_road_workhorse", "diesel/vocational/", Bank::Mountain),
+            ("interstate_condo", "diesel/touring/", Bank::Fleet),
+            ("wide_glide_tourer", "diesel/touring/", Bank::Classic),
+        ] {
+            for crank in [true, false] {
+                let mut engine =
+                    HearkenBackend::with_backend(Box::new(KiraBackend::offline(48_000).unwrap()));
+                engine.select_truck_engine(truck);
+                engine.set_key_filter(Some(Box::new(move |key| !key.starts_with(unavailable))));
+                engine.record_requested_keys(true);
+                engine.engine_start(crank);
+                assert_eq!(engine.running_bank, Some(old), "{truck}, crank {crank}");
+                assert_eq!(engine.engine_bands.len(), 5, "{truck}, crank {crank}");
+                assert_eq!(engine.engine_ignition.starter().is_some(), crank, "{truck}");
+                if crank {
+                    assert!(engine
+                        .requested_keys()
+                        .iter()
+                        .any(|key| key == old.starter()));
+                }
+                engine.engine_stop(true);
+                assert!(engine.requested_keys().iter().any(|key| key == old.stop()));
+                assert!(engine.running_bank.is_none() && engine.engine_bands.is_empty());
+            }
+        }
+    }
+
+    #[test]
+    fn updated_banks_preserve_independent_mack_and_classic_voice_modes() {
+        use ff_core::settings::EngineVoiceMode;
+
+        for mode in [EngineVoiceMode::Mack, EngineVoiceMode::Classic] {
+            let mut engine =
+                HearkenBackend::with_backend(Box::new(KiraBackend::offline(48_000).unwrap()));
+            engine.select_truck_engine("interstate_condo");
+            engine.set_engine_voice_mode(mode);
+            engine.record_requested_keys(true);
+            engine.engine_start(false);
+            assert!(engine.running_bank.is_none(), "{mode:?}");
+            assert!(
+                engine
+                    .requested_keys()
+                    .iter()
+                    .all(|key| !key.starts_with("diesel/touring/")),
+                "{mode:?}"
+            );
         }
     }
 
