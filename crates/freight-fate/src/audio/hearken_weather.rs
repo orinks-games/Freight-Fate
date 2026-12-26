@@ -1,13 +1,13 @@
 use super::*;
 
 #[derive(Clone, Copy)]
-pub(super) struct WeatherOutgoing {
+pub(in crate::audio) struct WeatherOutgoing {
     pub sound: Sound,
     pub gain: f64,
 }
 
 #[derive(Clone, Copy)]
-pub(super) struct WeatherTransition {
+pub(in crate::audio) struct WeatherTransition {
     pub outgoing: Option<WeatherOutgoing>,
     pub elapsed: f64,
     pub duration: f64,
