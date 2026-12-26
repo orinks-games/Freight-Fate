@@ -84,7 +84,7 @@ fn cab_room() -> CabSpeakersParams {
         tail_start_ms: 8.0,
         tail_rt60_s: 0.14,
         tail_lowpass_hz: 3_300.0,
-        room_wet: 0.24,
+        room_wet: 0.095,
         ..CabSpeakersParams::default()
     }
 }
@@ -224,7 +224,7 @@ mod tests {
             .iter()
             .chain(&params.reflections_right)
             .all(|reflection| reflection.ms <= 12.0));
-        assert!((0.20..=0.32).contains(&params.room_wet));
+        assert!((0.08..=0.12).contains(&params.room_wet));
         assert!((0.13..=0.15).contains(&params.tail_rt60_s));
         assert_eq!(params.tail_lowpass_hz, 3_300.0);
     }
@@ -846,6 +846,16 @@ mod tests {
             for (index, (key, level)) in phases.into_iter().enumerate() {
                 engine.start_loop(CH_WEATHER, key, level, 1200);
                 engine.start_loop(CH_WEATHER_B, "weather/wind", level * 0.7, 1500);
+                if index == 3 {
+                    engine.stop_loop(CH_RAIN_GLASS, 900);
+                } else {
+                    let glass_key = match index {
+                        0 => "cab/rain_glass_light",
+                        1 => "cab/rain_glass_medium",
+                        _ => "cab/rain_glass_heavy",
+                    };
+                    engine.start_loop(CH_RAIN_GLASS, glass_key, level * 0.65, 900);
+                }
                 if index == 2 {
                     engine.play("weather/thunder", 0.8, 0.0);
                 }
@@ -856,6 +866,7 @@ mod tests {
             }
             engine.stop_loop(CH_WEATHER, 1200);
             engine.stop_loop(CH_WEATHER_B, 1500);
+            engine.stop_loop(CH_RAIN_GLASS, 900);
             for _ in 0..40 {
                 engine.update(dt);
                 out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
@@ -872,6 +883,7 @@ mod tests {
             let mut facade = AudioEngine::with_backend(Box::new(backend));
             facade.select_truck_engine("heavy_hauler");
             facade.set_weather_with(Some("weather/rain_heavy"), 0.8);
+            facade.start_loop_with(CH_RAIN_GLASS, "cab/rain_glass_medium", 0.52, 900);
             let mut out = Vec::new();
             for tick in 0..180 {
                 if tick == 60 {
@@ -895,6 +907,37 @@ mod tests {
             }
             facade.set_weather_with(None, 0.0);
             write_wav("controls_heavy_in_rain_routed.wav", &out);
+        }
+
+        // A/B the short cab response around the bright engine, turbo and rain
+        // bed: closed glass, open window, then closed again.
+        {
+            let mut engine = make_truck(0.0, "heavy_hauler", true);
+            let mut turbo = TurboState::default();
+            engine.start_loop(CH_WEATHER, "weather/rain_heavy", 0.8, 1200);
+            engine.start_loop(CH_RAIN_GLASS, "cab/rain_glass_heavy", 0.55, 900);
+            let mut out = Vec::new();
+            for tick in 0..240 {
+                let window = if tick < 80 {
+                    0.0
+                } else if tick < 160 {
+                    1.0
+                } else {
+                    0.0
+                };
+                engine.set_radio_voicing(Some(RadioVoicing {
+                    window,
+                    cab_speakers: false,
+                }));
+                let rpm = 900.0 + 900.0 * (f64::from(tick) / 240.0);
+                engine.update(dt);
+                engine.set_engine_rpm(rpm, 0.85);
+                step_turbo(&mut engine, &mut turbo, rpm, 1.0, false, window);
+                out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+            }
+            engine.stop_loop(CH_WEATHER, 1200);
+            engine.stop_loop(CH_RAIN_GLASS, 900);
+            write_wav("cab_window_ab_closed_open_closed.wav", &out);
         }
     }
 }
