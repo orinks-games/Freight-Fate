@@ -416,6 +416,13 @@ const AIR: SoundCategory = SoundCategory {
             "A short burst of air as the service brake is applied while rolling.",
         ),
         SoundEntry::new(
+            "Service brake air release",
+            &[Cue::new("vehicle/brake_hiss_bed")
+                .volume(0.175)
+                .fade_loop_ms(560)],
+            "The short sigh of air as the service brake pedal is released.",
+        ),
+        SoundEntry::new(
             "Tire screech",
             &[Cue::new("vehicle/tire_screech").volume(0.9)],
             "The tires have lost their grip on the road. Ease off the brake, \
@@ -482,6 +489,16 @@ const ENGINE_BRAKE: SoundCategory = SoundCategory {
             &[Cue::new("vehicle/gear_shift")],
             "The sound of the transmission taking a gear.",
         ),
+        SoundEntry::new(
+            "Manual range split",
+            &[Cue::new("cab/splitter_click")],
+            "The pneumatic click when the manual transmission switches between low and high ranges.",
+        ),
+        SoundEntry::new(
+            "Reverse beeper",
+            &[Cue::new("vehicle/reverse").volume(0.4).hold_s(2.4)],
+            "The repeating exterior beeper while the truck backs up.",
+        ),
         // The assist earcons are synthesized in
         // states/driving_core/assist_cues.rs and played at full volume,
         // centred (driving_events/cruise.rs, driving_updates/curve_servo.rs).
@@ -546,6 +563,11 @@ const RAMPS: SoundCategory = SoundCategory {
             "The signal has gone red. Stop at the bar and wait for green. \
              Rolling through draws horns; going through at speed means cross \
              traffic hits the trailer.",
+        ),
+        SoundEntry::new(
+            "Crossing traffic",
+            &[Cue::new("traffic/car_cross").pan(-0.4)],
+            "A car heard off to one side at the ramp intersection.",
         ),
     ],
 };

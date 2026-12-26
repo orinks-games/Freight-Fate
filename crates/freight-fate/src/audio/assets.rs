@@ -159,6 +159,9 @@ fn recording_alias(key: &str) -> Option<&'static str> {
         "vehicle/liquid_wash" => Some("action/liquid_wash"),
         "vehicle/liquid_hit" => Some("action/liquid_hit"),
         "vehicle/liquid_hit_lateral" => Some("action/liquid_hit_lateral"),
+        "vehicle/reverse" => Some("action/reverse"),
+        "vehicle/brake_hiss_bed" => Some("action/brake_hiss_bed"),
+        "cab/splitter_click" => Some("action/splitter_click"),
         _ => None,
     }
 }
@@ -519,6 +522,13 @@ pub(super) const ALERT_ACTION_KEYS: &[&str] = &[
 ];
 
 #[cfg(test)]
+pub(super) const MANEUVER_ACTION_KEYS: &[&str] = &[
+    "vehicle/reverse",
+    "vehicle/brake_hiss_bed",
+    "cab/splitter_click",
+];
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
@@ -688,7 +698,7 @@ mod tests {
         );
 
         let references = ff_core::sound_catalog::catalog_keys();
-        for &logical in ALERT_ACTION_KEYS {
+        for &logical in ALERT_ACTION_KEYS.iter().chain(MANEUVER_ACTION_KEYS) {
             let (_, stem) = logical.split_once('/').unwrap();
             let filename = format!("action/{stem}.ogg");
             std::fs::write(temp.path().join(filename), logical.as_bytes()).unwrap();

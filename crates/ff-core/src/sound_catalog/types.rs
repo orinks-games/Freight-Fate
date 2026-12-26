@@ -12,6 +12,7 @@ pub struct Cue {
     pub hold_s: f64,
     pub rate: f64,
     pub stoppable: bool,
+    pub fade_loop_ms: u32,
     pub fallback: &'static str,
 }
 
@@ -26,6 +27,7 @@ impl Cue {
             hold_s: 0.0,
             rate: 1.0,
             stoppable: false,
+            fade_loop_ms: 0,
             fallback: "",
         }
     }
@@ -59,6 +61,12 @@ impl Cue {
     /// Keep a handle for a long one-shot so another selection can stop it.
     pub const fn stoppable(mut self) -> Self {
         self.stoppable = true;
+        self
+    }
+
+    /// Play a loop that starts releasing immediately, like the brake air hiss.
+    pub const fn fade_loop_ms(mut self, fade_ms: u32) -> Self {
+        self.fade_loop_ms = fade_ms;
         self
     }
 

@@ -143,10 +143,6 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ("cab/blower", "Replacement recording for the cab fan."),
     ("cab/ac_clutch", "As the fan."),
     (
-        "cab/splitter_click",
-        "Range-split switch cue layered over manual 5-to-6 gear changes.",
-    ),
-    (
         "cab/switch_rocker",
         "Dash rocker switch click right after flipping a cab toggle.",
     ),
@@ -221,7 +217,6 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
         "Optional snow-wind replacement recording.",
     ),
     ("vehicle/fuel_pump", "A fuel pump, at a fuel pump."),
-    ("vehicle/reverse", "A backup beeper while backing up."),
     ("vehicle/horn", "The player is holding the horn key."),
     (
         "vehicle/brake_clunk",
@@ -230,10 +225,6 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     (
         "vehicle/driveline_whine",
         "The rear axle under load: texture, not a decision.",
-    ),
-    (
-        "vehicle/brake_hiss_bed",
-        "The air letting off after you released the brake pedal.",
     ),
     ("vehicle/shift_manual", "Banked gear changes, same reason."),
     ("vehicle/shift_auto", "Banked gear changes, same reason."),
@@ -266,10 +257,6 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     // stopped truck: same reasoning as the passes, a vehicle crossing
     // sounds like a vehicle crossing, and the terminal callout has
     // already named the intersection it belongs to.
-    (
-        "traffic/car_cross",
-        "A vehicle crossing in front sounds like one.",
-    ),
     ("traffic/box_truck_cross", "As the car cross."),
     ("traffic/semi_cross", "As the car cross."),
     ("traffic/pickup_cross", "As the car cross."),

@@ -4,6 +4,7 @@ use std::fmt::Write as _;
 use std::path::Path;
 
 use ff_core::models::freight_handling::FreightHandling;
+use ff_core::sound_catalog::demo::DemoAudio;
 use ff_core::sound_catalog::demo::SoundDemo;
 use ff_core::sound_catalog::{catalog_entries, Cue, SoundEntry, CATALOG};
 use hearken::audio::{GainCurve, KiraBackend, PanLaw, Sound, Start};
@@ -29,6 +30,22 @@ fn offline_mixer() -> AudioEngine {
         .with_gain_curve(GainCurve::Linear)
         .with_pan_law(PanLaw::Balance);
     AudioEngine::with_backend(Box::new(HearkenBackend::with_backend(Box::new(kira))))
+}
+
+#[test]
+fn brake_release_fades_from_audible_gain_when_started_and_stopped_together() {
+    let key = "test_brake_release_gain";
+    ff_core::assets_pack::register_generated_sound(
+        key,
+        ff_core::wav::pcm16_wav(&[8192; 4800], 1, SAMPLE_RATE),
+        "wav",
+    );
+    let mut audio = offline_mixer();
+    DemoAudioBridge::new(&mut audio).play_fading_loop(key, 0.175, 560);
+    ff_core::assets_pack::unregister_generated_sound(key);
+    let output = render(&mut audio, frame_count(0.7));
+    assert!(peak(&output[..frame_count(0.1)]) > 0.01);
+    assert!(peak(&output[frame_count(0.6)..]) < 1e-6);
 }
 
 fn start_cue(key: &str, sfx: f64) -> AudioEngine {
@@ -65,9 +82,18 @@ fn render_reference(entry: &SoundEntry) -> Option<Vec<[f32; 2]>> {
 /// Render the original file from the normal asset reader, before logical
 /// replacement lookup. A legacy clip need not be present in a new pack.
 fn render_original(cue: &Cue, limit_s: f64) -> Option<Vec<[f32; 2]>> {
-    let (bytes, _) = asset_bytes(cue.key, SFX_EXTENSIONS)?;
+    let (bytes, _) = asset_bytes(cue.key, SFX_EXTENSIONS).or_else(|| {
+        (cue.key == ff_core::cab_sounds::SPLITTER_CLICK_KEY).then(|| {
+            (
+                ff_core::cab_sounds::splitter_click_wav().into(),
+                "wav".to_string(),
+            )
+        })
+    })?;
     let seconds = if cue.hold_s > 0.0 {
         cue.hold_s.min(limit_s)
+    } else if cue.fade_loop_ms > 0 {
+        (f64::from(cue.fade_loop_ms) / 1000.0).min(limit_s)
     } else {
         super::probe_clip(bytes.clone())
             .ok()?
@@ -77,7 +103,7 @@ fn render_original(cue: &Cue, limit_s: f64) -> Option<Vec<[f32; 2]>> {
     };
     let mut audio = offline_mixer();
     let category = one_shot_category(cue.key);
-    let start = if cue.hold_s > 0.0 {
+    let start = if cue.hold_s > 0.0 || cue.fade_loop_ms > 0 {
         Start::LOOP
     } else {
         Start::ONCE
@@ -89,6 +115,9 @@ fn render_original(cue: &Cue, limit_s: f64) -> Option<Vec<[f32; 2]>> {
     let sound = pool.play_clip(cue.key, bytes, one_shot_bus(cue.key, category), start);
     if sound == Sound::NONE {
         return None;
+    }
+    if cue.fade_loop_ms > 0 {
+        pool.stop(sound, cue.fade_loop_ms);
     }
     let mut output = render(&mut audio, frame_count(seconds));
     audio.hearken_mut().unwrap().audio.stop(sound, 120);
@@ -166,6 +195,8 @@ fn render_soundscape_listening_auditions_when_requested() {
     for key in cab_actions
         .into_iter()
         .chain(super::assets::ALERT_ACTION_KEYS.iter().copied())
+        .chain(super::assets::MANEUVER_ACTION_KEYS.iter().copied())
+        .chain(["traffic/car_cross"])
     {
         let (_, stem) = key.split_once('/').expect("sound key includes its folder");
         let Some(cue) = catalog_entries()
@@ -191,7 +222,8 @@ fn render_soundscape_listening_auditions_when_requested() {
         } else {
             writeln!(map, "Original unavailable: {key}").unwrap();
         }
-        if asset_bytes(&format!("action/{stem}"), &["ogg"]).is_none() {
+        if key != "traffic/car_cross" && asset_bytes(&format!("action/{stem}"), &["ogg"]).is_none()
+        {
             writeln!(map, "Replacement unavailable, game uses fallback: {key}").unwrap();
         }
     }

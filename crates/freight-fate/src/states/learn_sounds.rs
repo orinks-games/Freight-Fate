@@ -55,6 +55,12 @@ impl DemoAudio for DemoAudioBridge<'_> {
         self.0.get_mut().play_with(key, volume, pan);
     }
 
+    fn play_fading_loop(&mut self, key: &str, volume: f64, fade_ms: u32) {
+        let audio = self.0.get_mut();
+        audio.start_loop_with(crate::audio::CH_BRAKE, key, volume, 0);
+        audio.stop_loop_with(crate::audio::CH_BRAKE, fade_ms);
+    }
+
     fn play_stoppable(&mut self, key: &str, volume: f64, pan: f64) {
         self.0.get_mut().play_if_idle(key, volume, pan);
     }

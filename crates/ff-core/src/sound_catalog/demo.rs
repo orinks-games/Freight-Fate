@@ -38,6 +38,10 @@ pub trait DemoAudio {
     fn set_loop_rate(&mut self, _channel: i32, _rate: f64) {}
     /// Fire a one-shot.
     fn play(&mut self, key: &str, volume: f64, pan: f64);
+    /// Play a centered loop and immediately start its release.
+    fn play_fading_loop(&mut self, key: &str, volume: f64, _fade_ms: u32) {
+        self.play(key, volume, 0.0);
+    }
     /// Start a one-shot whose playback can be stopped.
     fn play_stoppable(&mut self, key: &str, volume: f64, pan: f64) {
         self.play(key, volume, pan);
@@ -172,6 +176,8 @@ impl SoundDemo {
             };
             let tail = if cue.hold_s > 0.0 {
                 cue.hold_s
+            } else if cue.fade_loop_ms > 0 {
+                f64::from(cue.fade_loop_ms) / 1000.0
             } else {
                 (self.asset_length_s)(key)
             };
@@ -201,7 +207,9 @@ impl SoundDemo {
             self.hold_until = self.elapsed + cue.hold_s;
             return;
         }
-        if cue.stoppable {
+        if cue.fade_loop_ms > 0 {
+            audio.play_fading_loop(key, cue.volume, cue.fade_loop_ms);
+        } else if cue.stoppable {
             self.release_stoppable(audio);
             audio.play_stoppable(key, cue.volume, cue.pan);
             self.stoppable_key = Some(key);

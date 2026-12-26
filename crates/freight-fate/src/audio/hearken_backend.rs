@@ -604,7 +604,14 @@ impl HearkenBackend {
         } else {
             0.0
         };
-        let start = Start::LOOP.volume(0.0).pan(self.output_pan(pan));
+        // A brake release starts and fades on the same game frame. Set
+        // its starting gain on the source before the fade reaches Kira.
+        let initial = if channel == super::CH_BRAKE && fade_ms == 0 {
+            level(&self.buses, loop_category(channel), volume)
+        } else {
+            0.0
+        };
+        let start = Start::LOOP.volume(initial).pan(self.output_pan(pan));
         let Some(sound) = self.start_sfx(key, bus, start) else {
             return;
         };

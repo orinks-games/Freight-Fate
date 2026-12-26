@@ -171,6 +171,10 @@ fn informative_cab_weather_and_mono_cues_have_playable_reference_samples() {
         "weather/snow_wind",
         "vehicle/brake_air",
         "vehicle/gear_shift",
+        "vehicle/reverse",
+        "vehicle/brake_hiss_bed",
+        "cab/splitter_click",
+        "traffic/car_cross",
         "guide/mono_left",
         "guide/mono_right",
     ] {
@@ -183,6 +187,22 @@ fn informative_cab_weather_and_mono_cues_have_playable_reference_samples() {
         assert_eq!(entry.plays[0].pan, 0.0);
         assert_eq!(entry.plays[0].hold_s, 0.0);
     }
+}
+
+#[test]
+fn maneuver_references_use_the_live_cue_shapes() {
+    let reverse = entry_by_name("Reverse beeper").unwrap().plays[0];
+    assert_eq!(reverse.volume, 0.4);
+    assert!(reverse.hold_s > 0.0);
+    let hiss = entry_by_name("Service brake air release").unwrap().plays[0];
+    assert_eq!(hiss.fade_loop_ms, 560);
+    assert_eq!(hiss.volume, 0.175);
+    let splitter = entry_by_name("Manual range split").unwrap().plays[0];
+    assert_eq!(splitter.volume, 1.0);
+    assert_eq!(splitter.hold_s, 0.0);
+    let crossing = entry_by_name("Crossing traffic").unwrap().plays[0];
+    assert_eq!(crossing.volume, 1.0);
+    assert_eq!(crossing.pan, -0.4);
 }
 
 #[test]
