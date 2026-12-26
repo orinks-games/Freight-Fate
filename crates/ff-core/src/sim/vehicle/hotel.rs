@@ -14,11 +14,53 @@ pub const APU_BURN_GAL_PER_S: f64 = 0.000055;
 pub const REEFER_SETPOINT_C: f64 = 2.0;
 /// Acceptable band around the setpoint (°C).
 pub const REEFER_BAND_C: f64 = 4.0;
+/// Thermostat cut-in temperatures. Both modes cut out at the setpoint.
+pub const REEFER_THERMOSTAT_LOW_C: f64 = 1.1;
+pub const REEFER_THERMOSTAT_HIGH_C: f64 = 2.9;
+// Active targets set the rate near the cutout. The thermostat switches off
+// the active mode before the cargo can reach either of these temperatures.
+const REEFER_COOL_TARGET_C: f64 = REEFER_SETPOINT_C - 10.0;
+const REEFER_HEAT_TARGET_C: f64 = REEFER_SETPOINT_C + 10.0;
 
-/// Approach rate toward setpoint while the TRU is on (fraction of gap per game-second).
-/// Slowed with drift so a warm box cools over hours, not minutes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum ReeferMode {
+    #[default]
+    Holding,
+    Cooling,
+    Heating,
+}
+
+impl ReeferMode {
+    pub fn from_tag(tag: &str) -> Self {
+        match tag {
+            "cooling" => Self::Cooling,
+            "heating" => Self::Heating,
+            _ => Self::Holding,
+        }
+    }
+
+    fn next(self, temp: f64) -> Self {
+        match self {
+            Self::Cooling if temp > REEFER_SETPOINT_C => Self::Cooling,
+            Self::Heating if temp < REEFER_SETPOINT_C => Self::Heating,
+            _ if temp >= REEFER_THERMOSTAT_HIGH_C => Self::Cooling,
+            _ if temp <= REEFER_THERMOSTAT_LOW_C => Self::Heating,
+            _ => Self::Holding,
+        }
+    }
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Holding => "holding",
+            Self::Cooling => "cooling",
+            Self::Heating => "heating",
+        }
+    }
+}
+
+/// Approach rate toward the active heating or cooling target (per game-second).
 pub const REEFER_HOLD_RATE: f64 = 3.3e-5;
-/// Approach rate toward ambient while the TRU is off.
+/// Approach rate toward ambient while the TRU is off or holding.
 /// Tuned so 2 C -> 6 C in ~30 C ambient takes about 3.5 game hours.
 pub const REEFER_DRIFT_RATE: f64 = 1.2e-5;
 
@@ -39,6 +81,27 @@ pub struct HotelEvents {
 }
 
 impl TruckState {
+    /// Cab blower power is available from the running tractor or a parked APU.
+    pub fn cab_blower_powered(&self) -> bool {
+        self.engine_on || self.apu_on
+    }
+
+    /// The current thermostat phase. `reefer_on` tracks the unit's power separately.
+    pub fn reefer_mode(&self) -> ReeferMode {
+        self.reefer_mode
+    }
+
+    /// Restore the saved thermostat after restoring the cargo temperature.
+    pub fn restore_reefer_mode(&mut self, saved_phase: Option<&str>) {
+        self.reefer_mode = if self.reefer_on {
+            saved_phase
+                .map_or_else(ReeferMode::default, ReeferMode::from_tag)
+                .next(self.cargo_temp_c)
+        } else {
+            ReeferMode::Holding
+        };
+    }
+
     /// Whether this truck currently carries freight that needs the reefer.
     pub fn cargo_needs_reefer(&self) -> bool {
         self.cargo_needs_reefer
@@ -55,7 +118,7 @@ impl TruckState {
             let _ = self.start_reefer();
         }
         if !needs {
-            self.reefer_on = false;
+            self.stop_reefer();
             self.reefer_out_of_range_min = 0.0;
         }
     }
@@ -68,12 +131,16 @@ impl TruckState {
         if self.fuel_gal <= 0.0 {
             return false;
         }
-        self.reefer_on = true;
+        if !self.reefer_on {
+            self.reefer_on = true;
+            self.restore_reefer_mode(None);
+        }
         true
     }
 
     pub fn stop_reefer(&mut self) {
         self.reefer_on = false;
+        self.reefer_mode = ReeferMode::Holding;
     }
 
     pub fn start_apu(&mut self) -> bool {
@@ -100,75 +167,168 @@ impl TruckState {
             return events;
         }
 
-        let mut burn = 0.0;
-        if burn_seconds > 0.0 {
-            if self.reefer_on {
-                burn += REEFER_BURN_GAL_PER_S * burn_seconds;
-            }
-            if self.apu_on {
-                burn += APU_BURN_GAL_PER_S * burn_seconds;
-            }
-        }
+        let burn = if burn_seconds > 0.0 {
+            let reefer = if self.reefer_on {
+                REEFER_BURN_GAL_PER_S
+            } else {
+                0.0
+            };
+            let apu = if self.apu_on { APU_BURN_GAL_PER_S } else { 0.0 };
+            (reefer + apu) * burn_seconds
+        } else {
+            0.0
+        };
+
+        let has_reefer_cargo = thermo_seconds.is_finite()
+            && thermo_seconds > 0.0
+            && self.cargo_needs_reefer
+            && self.trailer_attached
+            && self.cargo_kg > 0.0;
+        let mut remaining = thermo_seconds;
         if burn > 0.0 {
-            let had_reefer = self.reefer_on;
-            let had_apu = self.apu_on;
-            let took = self.fuel_gal.min(burn);
-            self.fuel_gal -= took;
-            if self.fuel_gal <= 0.0 {
-                self.fuel_gal = 0.0;
-                if had_reefer {
-                    self.reefer_on = false;
+            let available = self.fuel_gal.max(0.0);
+            self.fuel_gal = (available - burn).max(0.0);
+            if self.fuel_gal == 0.0 {
+                if self.reefer_on {
+                    // Apply the powered portion before the unit runs out. The
+                    // two clocks cover the same interval when both advance.
+                    if has_reefer_cargo {
+                        let powered = thermo_seconds * (available / burn);
+                        events.spoil_tick = self.advance_cargo_temp(powered);
+                        remaining -= powered;
+                    }
+                    self.stop_reefer();
                     events.reefer_starved = true;
                     self.reefer_just_starved = true;
                 }
-                if had_apu {
-                    self.apu_on = false;
+                if self.apu_on {
+                    self.stop_apu();
                     events.apu_starved = true;
                 }
-                // Tractor engine also dies when the tank is empty.
                 if self.engine_on {
                     self.stop_engine();
                 }
             }
         }
 
-        if thermo_seconds > 0.0
-            && self.cargo_needs_reefer
-            && self.trailer_attached
-            && self.cargo_kg > 0.0
-        {
-            let target = if self.reefer_on {
-                REEFER_SETPOINT_C
-            } else {
-                self.ambient_temp_c
-            };
-            let rate = if self.reefer_on {
-                REEFER_HOLD_RATE
-            } else {
-                REEFER_DRIFT_RATE
-            };
-            let gap = target - self.cargo_temp_c;
-            self.cargo_temp_c += gap * (1.0 - (-rate * thermo_seconds).exp());
+        if has_reefer_cargo {
+            events.spoil_tick |= self.advance_cargo_temp(remaining);
+        }
+        events
+    }
 
-            let in_band = (self.cargo_temp_c - REEFER_SETPOINT_C).abs() <= REEFER_BAND_C;
-            let minutes = thermo_seconds / 60.0;
-            if in_band {
-                self.reefer_out_of_range_min = 0.0;
-            } else {
-                self.reefer_out_of_range_min += minutes;
-                if self.reefer_out_of_range_min > REEFER_SPOIL_GRACE_MIN {
-                    let over = self.reefer_out_of_range_min - REEFER_SPOIL_GRACE_MIN;
-                    // Only the minutes in this step past grace, not the whole overage.
-                    let spoil_minutes = minutes.min(over);
-                    let dmg = REEFER_SPOIL_PCT_PER_MIN * spoil_minutes * self.cargo_fragility;
-                    if self.add_cargo_damage(dmg) > 0.0 {
-                        events.spoil_tick = true;
+    fn advance_cargo_temp(&mut self, mut remaining: f64) -> bool {
+        let mut spoiled = false;
+        while remaining > 0.0 {
+            let start = self.cargo_temp_c;
+            let (target, rate, threshold) = if self.reefer_on {
+                self.reefer_mode = self.reefer_mode.next(start);
+                match self.reefer_mode {
+                    ReeferMode::Cooling => (
+                        REEFER_COOL_TARGET_C,
+                        REEFER_HOLD_RATE,
+                        Some(REEFER_SETPOINT_C),
+                    ),
+                    ReeferMode::Heating => (
+                        REEFER_HEAT_TARGET_C,
+                        REEFER_HOLD_RATE,
+                        Some(REEFER_SETPOINT_C),
+                    ),
+                    ReeferMode::Holding => {
+                        let ambient = self.ambient_temp_c;
+                        let edge = if ambient > REEFER_THERMOSTAT_HIGH_C {
+                            Some(REEFER_THERMOSTAT_HIGH_C)
+                        } else if ambient < REEFER_THERMOSTAT_LOW_C {
+                            Some(REEFER_THERMOSTAT_LOW_C)
+                        } else {
+                            None
+                        };
+                        (ambient, REEFER_DRIFT_RATE, edge)
                     }
                 }
+            } else {
+                (self.ambient_temp_c, REEFER_DRIFT_RATE, None)
+            };
+
+            if let Some((threshold, seconds)) = threshold
+                .and_then(|edge| {
+                    time_to_temp(start, target, rate, edge).map(|seconds| (edge, seconds))
+                })
+                .filter(|(_, seconds)| *seconds <= remaining)
+            {
+                if start == REEFER_SETPOINT_C {
+                    // At the setpoint, a complete cycle returns to this exact
+                    // temperature and phase without leaving the safe band.
+                    let active_target = if threshold > start {
+                        REEFER_COOL_TARGET_C
+                    } else {
+                        REEFER_HEAT_TARGET_C
+                    };
+                    if let Some(active_seconds) =
+                        time_to_temp(threshold, active_target, REEFER_HOLD_RATE, start)
+                    {
+                        let cycle = seconds + active_seconds;
+                        if remaining >= cycle {
+                            remaining %= cycle;
+                            self.reefer_out_of_range_min = 0.0;
+                            if remaining < seconds {
+                                continue;
+                            }
+                        }
+                    }
+                }
+                spoiled |= self.advance_spoilage(start, threshold, target, rate, seconds);
+                self.cargo_temp_c = threshold;
+                self.reefer_mode = self.reefer_mode.next(threshold);
+                remaining -= seconds;
+            } else {
+                let end = start - (target - start) * (-rate * remaining).exp_m1();
+                spoiled |= self.advance_spoilage(start, end, target, rate, remaining);
+                self.cargo_temp_c = end;
+                break;
             }
         }
+        spoiled
+    }
 
-        events
+    fn advance_spoilage(
+        &mut self,
+        start: f64,
+        end: f64,
+        target: f64,
+        rate: f64,
+        seconds: f64,
+    ) -> bool {
+        let start_edge = spoilage_edge(start);
+        let end_edge = spoilage_edge(end);
+        if start_edge == end_edge {
+            if start_edge.is_some() {
+                return self.spoil_cargo(seconds);
+            }
+            self.reefer_out_of_range_min = 0.0;
+            return false;
+        }
+
+        // Each segment is monotonic. It can first enter the safe range,
+        // then leave it on the other side during a long unpowered rest.
+        let mut spoiled = false;
+        if let Some(entered) = start_edge {
+            let outside = time_to_temp(start, target, rate, entered).unwrap_or(seconds);
+            spoiled |= self.spoil_cargo(outside);
+        }
+        self.reefer_out_of_range_min = 0.0;
+        if let Some(left) = end_edge {
+            let inside = time_to_temp(start, target, rate, left).unwrap_or(0.0);
+            spoiled |= self.spoil_cargo(seconds - inside);
+        }
+        spoiled
+    }
+
+    fn spoil_cargo(&mut self, seconds: f64) -> bool {
+        let minutes = seconds.max(0.0) / 60.0;
+        self.reefer_out_of_range_min += minutes;
+        let over = (self.reefer_out_of_range_min - REEFER_SPOIL_GRACE_MIN).clamp(0.0, minutes);
+        self.add_cargo_damage(REEFER_SPOIL_PCT_PER_MIN * over * self.cargo_fragility) > 0.0
     }
 
     /// True when cargo temp is outside the coarse reefer band.
@@ -190,6 +350,27 @@ impl TruckState {
     /// Cold-pickup / departure line while the TRU is already running.
     pub fn reefer_running_announcement(&self, imperial: bool) -> String {
         reefer_running_announcement(self.cargo_temp_c, imperial)
+    }
+}
+
+/// Invert exponential drift for a threshold reached in finite time.
+fn time_to_temp(start: f64, target: f64, rate: f64, threshold: f64) -> Option<f64> {
+    if (start <= threshold && threshold < target) || (target < threshold && threshold <= start) {
+        Some(-((start - threshold) / (target - start)).ln_1p() / rate)
+    } else {
+        None
+    }
+}
+
+fn spoilage_edge(temp: f64) -> Option<f64> {
+    let low = REEFER_SETPOINT_C - REEFER_BAND_C;
+    let high = REEFER_SETPOINT_C + REEFER_BAND_C;
+    if temp < low {
+        Some(low)
+    } else if temp > high {
+        Some(high)
+    } else {
+        None
     }
 }
 
@@ -319,6 +500,119 @@ mod tests {
         dry.cargo_temp_c = 30.0;
         dry.advance_hotel_power(0.0, 60.0 * 90.0);
         assert_eq!(dry.cargo_damage_pct, 0.0);
+    }
+
+    #[test]
+    fn reefer_thermostat_transitions_at_cut_in_and_the_setpoint() {
+        use ReeferMode::*;
+        for (from, temperature, to) in [
+            (Holding, 2.8, Holding),
+            (Holding, 2.9, Cooling),
+            (Cooling, 2.1, Cooling),
+            (Cooling, 2.0, Holding),
+            (Holding, 1.2, Holding),
+            (Holding, 1.1, Heating),
+            (Heating, 1.9, Heating),
+            (Heating, 2.0, Holding),
+        ] {
+            assert_eq!(from.next(temperature), to);
+        }
+    }
+
+    #[test]
+    fn reefer_thermostat_cycles_in_both_directions() {
+        for (ambient, mode, direction) in [
+            (30.0, ReeferMode::Cooling, 1.0),
+            (-20.0, ReeferMode::Heating, -1.0),
+        ] {
+            let mut t = truck();
+            t.ambient_temp_c = ambient;
+            t.advance_hotel_power(0.0, 2500.0);
+            assert_eq!(t.reefer_mode(), ReeferMode::Holding);
+            assert!((t.cargo_temp_c - REEFER_SETPOINT_C) * direction > 0.0);
+            t.advance_hotel_power(0.0, 1500.0);
+            assert_eq!(t.reefer_mode(), mode);
+            let start = t.cargo_temp_c;
+            t.advance_hotel_power(0.0, 100.0);
+            assert!((start - t.cargo_temp_c) * direction > 0.0);
+            t.advance_hotel_power(0.0, 2500.0);
+            assert_eq!(t.reefer_mode(), ReeferMode::Holding);
+            assert!((REEFER_THERMOSTAT_LOW_C..=REEFER_THERMOSTAT_HIGH_C).contains(&t.cargo_temp_c));
+            assert_eq!(t.reefer_out_of_range_min, 0.0);
+            assert_eq!(t.cargo_damage_pct, 0.0);
+        }
+    }
+
+    #[test]
+    fn reefer_thermostat_long_rest_matches_five_second_ticks() {
+        for (ambient, fuel) in [(30.0, 100.0), (-20.0, 100.0), (30.0, 1.0)] {
+            let mut rest = truck();
+            let mut ticks = truck();
+            for t in [&mut rest, &mut ticks] {
+                t.ambient_temp_c = ambient;
+                t.fuel_gal = fuel;
+            }
+            let events = rest.advance_hotel_power(86400.0, 86400.0);
+            for _ in 0..17280 {
+                ticks.advance_hotel_power(5.0, 5.0);
+            }
+            assert!((rest.cargo_temp_c - ticks.cargo_temp_c).abs() < 1e-8);
+            assert!((rest.fuel_gal - ticks.fuel_gal).abs() < 1e-8);
+            assert!((rest.reefer_out_of_range_min - ticks.reefer_out_of_range_min).abs() < 1e-8);
+            assert!((rest.cargo_damage_pct - ticks.cargo_damage_pct).abs() < 1e-8);
+            assert_eq!(rest.reefer_on, ticks.reefer_on);
+            assert_eq!(rest.reefer_mode(), ticks.reefer_mode());
+            assert_eq!(events.reefer_starved, fuel == 1.0);
+            if rest.reefer_on {
+                assert!((REEFER_THERMOSTAT_LOW_C..=REEFER_THERMOSTAT_HIGH_C)
+                    .contains(&rest.cargo_temp_c));
+                assert_eq!(rest.reefer_out_of_range_min, 0.0);
+                assert_eq!(rest.cargo_damage_pct, 0.0);
+            }
+        }
+    }
+
+    #[test]
+    fn reefer_thermostat_skips_repeated_cycles_on_very_large_advances() {
+        for (ambient, start) in [(30.0, 3.0), (-20.0, 1.0)] {
+            let mut t = truck();
+            t.ambient_temp_c = ambient;
+            t.cargo_temp_c = start;
+            t.advance_hotel_power(0.0, 1e30);
+            assert!((REEFER_THERMOSTAT_LOW_C..=REEFER_THERMOSTAT_HIGH_C).contains(&t.cargo_temp_c));
+            assert_eq!(t.reefer_out_of_range_min, 0.0);
+            assert_eq!(t.cargo_damage_pct, 0.0);
+        }
+    }
+
+    #[test]
+    fn restarting_a_warm_reefer_applies_grace_only_to_time_outside_the_safe_band() {
+        let mut t = truck();
+        t.ambient_temp_c = 30.0;
+        t.stop_reefer();
+        // This warms past the cooling threshold with the unit off.
+        t.advance_hotel_power(0.0, 13800.0);
+        assert!(t.cargo_temp_c > 6.0 && t.cargo_temp_c < 6.5);
+        assert_eq!(t.reefer_mode(), ReeferMode::Holding);
+        assert!(t.reefer_out_of_range_min > 0.0);
+        assert_eq!(t.cargo_damage_pct, 0.0);
+        assert!(t.start_reefer());
+        assert_eq!(t.reefer_mode(), ReeferMode::Cooling);
+        t.advance_hotel_power(0.0, 3600.0);
+        assert!(t.cargo_temp_c < 6.0);
+        assert_eq!(t.reefer_out_of_range_min, 0.0);
+        assert_eq!(t.cargo_damage_pct, 0.0);
+    }
+
+    #[test]
+    fn parked_apu_powers_the_cab_blower_without_starting_the_tractor() {
+        let mut t = truck();
+        assert!(!t.cab_blower_powered());
+        assert!(t.start_apu());
+        assert!(!t.engine_on);
+        assert!(t.cab_blower_powered());
+        t.stop_apu();
+        assert!(!t.cab_blower_powered());
     }
 
     #[test]

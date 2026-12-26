@@ -186,13 +186,11 @@ fn a_real_drive(app: &mut TestApp) -> DrivingState {
     )
 }
 
-#[test]
-fn empty_tank_does_not_auto_start_reefer_on_delivery_init() {
+fn refrigerated_drive(app: &mut TestApp, fuel_gal: f64) -> DrivingState {
     let world = get_world();
-    let mut app = TestApp::new();
-    let mut profile = Profile::named_in("Empty Reefer", "Buffalo");
+    let mut profile = Profile::named_in("Reefer Test", "Buffalo");
     profile.tutorial_done = true;
-    profile.set_truck_fuel_gal(0.0);
+    profile.set_truck_fuel_gal(fuel_gal);
     app.ctx.profile = Some(profile);
     let route = world
         .supported_route("Buffalo", "Rochester", None)
@@ -209,14 +207,20 @@ fn empty_tank_does_not_auto_start_reefer_on_delivery_init() {
         12.0,
     );
     job.destination_location = "Rochester freight market".into();
-    let drive = DrivingState::new(
+    DrivingState::new(
         &mut app.ctx,
         job,
         route,
         Some(0),
         DRIVE_PHASE_DELIVERY,
         Some(12.0),
-    );
+    )
+}
+
+#[test]
+fn empty_tank_does_not_auto_start_reefer_on_delivery_init() {
+    let mut app = TestApp::new();
+    let drive = refrigerated_drive(&mut app, 0.0);
     assert!(
         drive.truck().cargo_needs_reefer(),
         "delivery of refrigerated freight needs the TRU"
@@ -226,6 +230,30 @@ fn empty_tank_does_not_auto_start_reefer_on_delivery_init() {
         !drive.truck().reefer_on,
         "saved empty tank must not leave the reefer running after init"
     );
+}
+
+#[test]
+fn reefer_phase_resumes_mid_cycle_and_recovers_when_absent_from_older_saves() {
+    use ff_core::sim::vehicle::ReeferMode;
+
+    let mut app = TestApp::new();
+    let mut drive = refrigerated_drive(&mut app, 100.0);
+    drive.truck_mut().cargo_temp_c = 2.5;
+    drive.truck_mut().restore_reefer_mode(Some("cooling"));
+    let mut snapshot = drive.snapshot(&app.ctx);
+    assert_eq!(snapshot["reefer_mode"], "cooling");
+    let restored =
+        DrivingState::from_snapshot(&mut app.ctx, &snapshot).expect("current save resumes");
+    assert!(restored.truck().reefer_on);
+    assert_eq!(restored.truck().reefer_mode(), ReeferMode::Cooling);
+    assert_eq!(restored.truck().cargo_temp_c, 2.5);
+
+    snapshot.as_object_mut().unwrap().remove("reefer_mode");
+    snapshot["cargo_temp_c"] = serde_json::json!(0.5);
+    let restored = DrivingState::from_snapshot(&mut app.ctx, &snapshot).expect("old save resumes");
+    assert!(restored.truck().reefer_on);
+    assert_eq!(restored.truck().reefer_mode(), ReeferMode::Heating);
+    assert_eq!(restored.truck().cargo_temp_c, 0.5);
 }
 
 #[test]

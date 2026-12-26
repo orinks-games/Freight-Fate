@@ -361,7 +361,7 @@ impl TruckState {
         self.fuel_gal = (self.fuel_gal - burn * dt * self.fuel_burn_mult).max(0.0);
         if self.fuel_gal <= 0.0 {
             self.stop_engine();
-            self.reefer_on = false;
+            self.stop_reefer();
             self.apu_on = false;
         }
     }
@@ -383,7 +383,7 @@ impl TruckState {
         self.fuel_gal -= burned;
         if self.fuel_gal <= 0.0 {
             self.stop_engine();
-            self.reefer_on = false;
+            self.stop_reefer();
             self.apu_on = false;
         }
         burned

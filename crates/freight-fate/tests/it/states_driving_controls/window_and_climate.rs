@@ -145,7 +145,7 @@ fn a_window_resume_only_restarts_the_travel_and_an_old_pack_uses_one_motor() {
 }
 
 #[test]
-fn test_the_fan_steps_round_and_blows_only_with_the_engine_on() {
+fn test_the_fan_steps_round_and_blows_with_engine_or_apu_power() {
     use freight_fate::audio::CH_CAB_FAN;
     let mut app = TestApp::new();
     let audio = app.record_audio();
@@ -158,8 +158,18 @@ fn test_the_fan_steps_round_and_blows_only_with_the_engine_on() {
     d.update_cab_audio(&mut app.ctx, 0.1);
     assert!(
         !audio.borrow().loops.contains_key(&CH_CAB_FAN),
-        "no blower with the engine off"
+        "no blower with the engine and APU off"
     );
+
+    d.toggle_apu(&mut app.ctx);
+    assert!(d.trip.truck.apu_on);
+    assert!(!d.trip.truck.engine_on);
+    d.update_cab_audio(&mut app.ctx, 0.1);
+    assert!(audio.borrow().loops.contains_key(&CH_CAB_FAN));
+
+    d.toggle_apu(&mut app.ctx);
+    d.update_cab_audio(&mut app.ctx, 0.1);
+    assert!(!audio.borrow().loops.contains_key(&CH_CAB_FAN));
 
     d.trip.truck.engine_on = true;
     d.update_cab_audio(&mut app.ctx, 0.1);

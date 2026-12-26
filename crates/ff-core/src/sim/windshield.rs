@@ -652,6 +652,7 @@ pub struct WindshieldInput {
     pub speed_mps: f64,
     pub outside_temp_c: Option<f64>,
     pub engine_on: bool,
+    pub blower_powered: bool,
     pub fan: FanSpeed,
     pub mode: ClimateMode,
     pub window_open: bool,
@@ -892,10 +893,9 @@ impl Windshield {
     /// Advance exterior wetness, frost, interior fog, and wiper pass timing over `dt_real_s`.
     ///
     /// - Wipers clear exterior precipitation only, when `engine_on` is true.
-    /// - Heat (with engine running, fan non-off, and driver window up) clears and prevents frost.
+    /// - Heat (with the blower running and driver window up) clears and prevents frost.
     ///   Air conditioning does NOT clear frost; below freezing with window open, frost returns.
-    /// - Either Heat or Air conditioning (with engine running and fan non-off) clears and prevents
-    ///   interior fog.
+    /// - The running blower clears and prevents interior fog in either climate mode.
     pub fn step(&mut self, input: WindshieldInput, dt_real_s: f64) -> WindshieldStep {
         let rain_glass = rain_glass_bed(input.weather, input.speed_mps);
         if dt_real_s <= 0.0 {
@@ -917,10 +917,9 @@ impl Windshield {
         self.wet_clarity = (self.wet_clarity + (wiper_clear - wet) * dt_real_s).clamp(0.0, 1.0);
 
         // 2. Frost channel.
-        let effective_heat = input.engine_on
-            && input.mode == ClimateMode::Heat
-            && input.fan != FanSpeed::Off
-            && !input.window_open;
+        let effective_blower = input.blower_powered && input.fan != FanSpeed::Off;
+        let effective_heat =
+            effective_blower && input.mode == ClimateMode::Heat && !input.window_open;
         if effective_heat {
             self.frost_level =
                 (self.frost_level - frost_clear_rate_per_s(input.fan) * dt_real_s).max(0.0);
@@ -937,7 +936,6 @@ impl Windshield {
         }
 
         // 3. Interior fog channel.
-        let effective_blower = input.engine_on && input.fan != FanSpeed::Off;
         if effective_blower {
             self.fog_level =
                 (self.fog_level - fog_clear_rate_per_s(input.fan) * dt_real_s).max(0.0);

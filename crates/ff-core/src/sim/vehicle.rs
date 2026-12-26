@@ -47,8 +47,8 @@ pub use descent::{DESCENT_SPEED_STEP_MPH, GSRS_BRAKE_LIMIT_C};
 pub use doubles::{combination_tare_for_trailer_kg, TrailerSet, REAR_WHIP_MIN_MPH};
 pub use hotel::{
     cargo_needs_reefer_key, reefer_running_announcement, spoken_cargo_temp_degrees, HotelEvents,
-    APU_BURN_GAL_PER_S, REEFER_BAND_C, REEFER_BURN_GAL_PER_S, REEFER_DRIFT_RATE, REEFER_HOLD_RATE,
-    REEFER_SETPOINT_C, REEFER_SPOIL_GRACE_MIN,
+    ReeferMode, APU_BURN_GAL_PER_S, REEFER_BAND_C, REEFER_BURN_GAL_PER_S, REEFER_DRIFT_RATE,
+    REEFER_HOLD_RATE, REEFER_SETPOINT_C, REEFER_SPOIL_GRACE_MIN,
 };
 pub use mass::DIESEL_KG_PER_GAL;
 pub use roll::ROLL_WARN_SHARE;
@@ -706,6 +706,8 @@ pub struct TruckState {
 
     /// Reefer TRU running. Burns diesel from the tractor tank (v1 simplification).
     pub reefer_on: bool,
+    /// Thermostat phase while the reefer request remains powered.
+    pub reefer_mode: ReeferMode,
     /// Auxiliary power unit running. Low hotel burn from the tractor tank.
     pub apu_on: bool,
     /// Coarse cargo temperature (°C). Meaningful when `cargo_needs_reefer`.
@@ -831,6 +833,7 @@ impl TruckState {
             livestock: None,
             last_decel_g: 0.0,
             reefer_on: false,
+            reefer_mode: ReeferMode::Holding,
             apu_on: false,
             cargo_temp_c: AMBIENT_C,
             ambient_temp_c: AMBIENT_C,

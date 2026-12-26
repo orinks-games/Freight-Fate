@@ -154,8 +154,9 @@ impl DrivingState {
             self.auto_wipers_synced = None;
         }
 
+        let blower_powered = self.trip.truck.cab_blower_powered();
         if ctx.settings.auto_climate {
-            if self.trip.truck.engine_on {
+            if blower_powered {
                 let desired = recommended_climate(
                     outside_temp_c,
                     weather,
@@ -189,6 +190,7 @@ impl DrivingState {
             speed,
             outside_temp_c,
             self.trip.truck.engine_on,
+            blower_powered,
             dt,
         );
         self.trip.windshield_clarity = self.cab.windshield_clarity();
@@ -244,10 +246,10 @@ impl DrivingState {
                 .set_loop_rate(CH_CAB_WIND, CabState::wind_rush_rate(speed));
         }
 
-        // The blower runs off the engine: with it off the fan is silent,
-        // and it comes back at the chosen speed when the engine starts.
+        // The blower runs off the engine or parked APU: with both off the fan
+        // is silent, and it comes back at the chosen speed when either starts.
         match self.cab.fan.mix() {
-            Some((gain, rate)) if self.trip.truck.engine_on => {
+            Some((gain, rate)) if blower_powered => {
                 ctx.audio.start_loop_with(CH_CAB_FAN, FAN_KEY, gain, 400);
                 ctx.audio.set_loop_rate(CH_CAB_FAN, rate);
             }

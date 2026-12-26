@@ -66,9 +66,9 @@ impl DrivingState {
     }
 
     /// The compressor clutch clicks in when air conditioning starts blowing
-    /// with the engine running to drive it.
+    /// with the cab climate powered.
     fn click_compressor_if_engaged(&mut self, ctx: &mut GameContext, was_on: bool) {
-        if !was_on && self.cab.compressor_on() && self.trip.truck.engine_on {
+        if !was_on && self.cab.compressor_on() && self.trip.truck.cab_blower_powered() {
             ctx.audio.play_with(AC_CLUTCH_KEY, 0.5, 0.0);
         }
     }

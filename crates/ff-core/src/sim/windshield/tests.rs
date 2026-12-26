@@ -14,6 +14,7 @@ fn input(
         speed_mps,
         outside_temp_c,
         engine_on,
+        blower_powered: engine_on,
         fan,
         mode,
         window_open,
