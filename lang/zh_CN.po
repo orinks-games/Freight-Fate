@@ -2214,6 +2214,7 @@ msgstr "排序：原始顺序"
 msgid "{key}, sound_taken"
 msgstr ""
 
+# leave empty: an internal state name for the agent server and logs, never spoken
 msgid "launching"
 msgstr ""
 
@@ -2346,7 +2347,7 @@ msgstr "时段{name}有{openers}个开场"
 
 #. placeholders: {key}
 msgid "both lineups use {key}"
-msgstr ""
+msgstr "两个节目单都使用了{key}"
 
 #. placeholders: {path}
 msgid "{path} is missing"
@@ -2811,19 +2812,19 @@ msgid ""
 msgstr "免费咖啡！买咖啡就送。续杯每杯五十美分。"
 
 msgid "Your wife already knows you bought it, just bring it home!"
-msgstr ""
+msgstr "你老婆已经知道你买了，直接带回家吧！"
 
 msgid "Honk if you're bad at decisions."
-msgstr ""
+msgstr "不会做决定就按喇叭。"
 
 msgid "You would be home by now if you took the other route."
-msgstr ""
+msgstr "走另一条路的话，你现在已经到家了。"
 
 msgid "Tell your stomach we're only three miles away."
-msgstr ""
+msgstr "告诉你的肚子，只剩3英里了。"
 
 msgid "Come to the Eatin hole. The food is good if ya don't ask what it is."
-msgstr ""
+msgstr "来Eatin hole吧。只要别问是什么，饭菜都好吃。"
 
 msgid "Next exit: homemade jerky and a gift shop that sells the same jerky."
 msgstr "下一个出口：自制肉干，还有一家卖同款肉干的礼品店。"
@@ -7015,6 +7016,7 @@ msgstr "{items}和{items2}"
 msgid "{join}, and {n}"
 msgstr "{join}和{n}"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Hwy 11 / SR 9 / SR 546 / SR 539"
 msgstr ""
 
@@ -7027,15 +7029,18 @@ msgstr "开往Lynden方向的Guide Meridian北行"
 msgid "Highway 10 north"
 msgstr "Highway 10北行"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Hwy 10 / Hwy 16 / Hwy 5"
 msgstr ""
 
 msgid "Highway 5 east"
 msgstr "Highway 5东行"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Route 15 / Route 16 / Route 1"
 msgstr ""
 
+# leave empty: a route key the map matches, never spoken
 msgid "Route 1A / Route 1 / Route 16 / Route 15"
 msgstr ""
 
@@ -7048,6 +7053,7 @@ msgstr "Route 1A南行"
 msgid "Route 1 west"
 msgstr "Route 1西行"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Route 2 / Hwy 104 / Trans-Canada Highway"
 msgstr ""
 
@@ -7057,6 +7063,7 @@ msgstr "Route 2东行"
 msgid "Highway 104 west"
 msgstr "Highway 104西行"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Hwy 3 / Hwy 95 / US 95"
 msgstr ""
 
@@ -7066,6 +7073,7 @@ msgstr "U.S. 95北行"
 msgid "Highway 3 west and Highway 95 south"
 msgstr "Highway 3西行和Highway 95南行"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Route 100 / Route 1 / Trans-Canada Highway"
 msgstr ""
 
@@ -7081,11 +7089,13 @@ msgstr "Trans-Canada Highway西行"
 msgid "Interstate 95 north"
 msgstr "Interstate 95北行"
 
+# leave empty: a route key the map matches, never spoken
 msgid "Hwy 10 / Hwy 99 / Hwy 15"
 msgstr ""
 
+# same as English
 msgid "Surrey"
-msgstr ""
+msgstr "Surrey"
 
 msgid "Delta"
 msgstr "Delta"
@@ -12435,6 +12445,10 @@ msgstr "{max}英里"
 msgid "{miles} miles"
 msgstr "{miles}英里"
 
+#. placeholders: {count}
+msgid "{count} kilometers"
+msgstr "{count}公里"
+
 msgid "in good shape"
 msgstr "状况良好"
 
@@ -17545,6 +17559,26 @@ msgstr "最近一次已知的实时天气"
 msgid "Live weather is unavailable. Simulated weather"
 msgstr "无法获取实时天气。模拟备用天气"
 
+#. placeholders: {details}
+msgid "Live weather changing: {details}"
+msgstr "实时天气正在变化：{details}"
+
+#. placeholders: {details}
+msgid "Last-known live weather changing: {details}"
+msgstr "最近一次的实时天气正在变化：{details}"
+
+#. one sentence of a longer line
+msgid "Live weather is unavailable."
+msgstr "实时天气不可用。"
+
+#. placeholders: {details}
+msgid "Live weather is unavailable. Simulated weather changing: {details}"
+msgstr "实时天气不可用。模拟天气正在变化：{details}"
+
+#. placeholders: {details}
+msgid "Simulated weather changing: {details}"
+msgstr "模拟天气正在变化：{details}"
+
 msgid "Live conditions"
 msgstr "实时状况"
 
@@ -18555,22 +18589,22 @@ msgid "As the fan."
 msgstr "同风扇。"
 
 msgid "Range-split switch cue layered over manual 5-to-6 gear changes."
-msgstr ""
+msgstr "手动从5档换到6档时叠加的高低档切换开关声。"
 
 msgid "Dash rocker switch click right after flipping a cab toggle."
-msgstr ""
+msgstr "拨动驾驶室开关后立即响起的仪表板翘板开关咔嗒声。"
 
 msgid ""
 "Selector detent click right after stepping a multi-position cab switch."
-msgstr ""
+msgstr "拨动驾驶室多档开关一格后立即响起的选择器咔嗒声。"
 
 msgid ""
 "Cruise control switch or dial click right after adjusting cruise or high "
 "idle."
-msgstr ""
+msgstr "调整巡航或高怠速后立即响起的巡航开关或旋钮咔嗒声。"
 
 msgid "Radio button or dial click right after operating the cab radio."
-msgstr ""
+msgstr "操作驾驶室收音机后立即响起的收音机按钮或旋钮咔嗒声。"
 
 msgid ""
 "The wipers at the speed you or Automatic wipers set: texture, not a "
@@ -18728,7 +18762,7 @@ msgstr "双击打转向灯驶出。"
 
 #. placeholders: {gesture}
 msgid "{gesture} to signal for the exit."
-msgstr ""
+msgstr "{gesture}为出口打转向灯。"
 
 #. placeholders: {exit_hint}
 msgid "Press {exit_hint} to signal for the exit."
@@ -18739,7 +18773,7 @@ msgstr "双击打转向灯。"
 
 #. placeholders: {gesture}
 msgid "{gesture} to signal."
-msgstr ""
+msgstr "{gesture}打转向灯。"
 
 #. placeholders: {exit_hint}
 msgid "Press {exit_hint} to signal."
@@ -18769,7 +18803,7 @@ msgstr "{terse} 双击打转向灯。"
 
 #. placeholders: {terse}, {gesture}
 msgid "{terse} {gesture} to signal."
-msgstr ""
+msgstr "{terse}{gesture}打转向灯。"
 
 #. placeholders: {terse}, {exit_hint}
 msgid "{terse} Press {exit_hint} to signal."
@@ -19352,7 +19386,7 @@ msgid "system"
 msgstr "system"
 
 msgid "choose"
-msgstr ""
+msgstr "选择"
 
 msgid "back"
 msgstr "back"
@@ -19373,10 +19407,10 @@ msgid "Driving commands"
 msgstr "驾驶命令"
 
 msgid "Toggle gas"
-msgstr ""
+msgstr "切换油门"
 
 msgid "Toggle brake"
-msgstr ""
+msgstr "切换刹车"
 
 #. placeholders: {spacing}
 msgid ", {spacing} ms after the last press"
@@ -19551,13 +19585,13 @@ msgid "tilt {key}; tilt_level {angle}; tilt_angle {angle2}"
 msgstr ""
 
 msgid "Gas released."
-msgstr ""
+msgstr "油门已松开。"
 
 msgid "Brake released."
 msgstr "刹车已松开。"
 
 msgid "Gas latched."
-msgstr ""
+msgstr "油门已锁定。"
 
 msgid "Brake latched."
 msgstr "刹车已锁定。"
@@ -19899,7 +19933,7 @@ msgid "Start the engine"
 msgstr "启动发动机"
 
 msgid "Stop the engine"
-msgstr ""
+msgstr "关闭发动机"
 
 msgid "Set tilt level"
 msgstr "设定倾斜水平"
@@ -19909,56 +19943,56 @@ msgstr "三指轻点，然后双击"
 
 #. placeholders: {instruction}
 msgid "{instruction}, then double tap"
-msgstr ""
+msgstr "{instruction}，然后双击"
 
 #. placeholders: {instruction}, {choose}
 msgid "{instruction}, then {choose}"
-msgstr ""
+msgstr "{instruction}，然后{choose}"
 
 msgid "a three-finger tap then a double tap"
 msgstr "三指轻点，然后双击"
 
 #. placeholders: {row_noun}
 msgid "{row_noun} then a double tap"
-msgstr ""
+msgstr "{row_noun}，然后双击"
 
 #. placeholders: {row_noun}, {choose}
 msgid "{row_noun} then {choose}"
-msgstr ""
+msgstr "{row_noun}，然后{choose}"
 
 #. placeholders: {touch_noun}, {touch_noun2}
 msgid "{touch_noun} and {touch_noun2}"
 msgstr "{touch_noun}和{touch_noun2}"
 
 msgid "Next option"
-msgstr ""
+msgstr "下一个选项"
 
 msgid "Previous option"
-msgstr ""
+msgstr "上一个选项"
 
 msgid "Next value"
-msgstr ""
+msgstr "下一个值"
 
 msgid "Previous value"
-msgstr ""
+msgstr "上一个值"
 
 msgid "Choose"
-msgstr ""
+msgstr "选择"
 
 msgid "Read it again"
-msgstr ""
+msgstr "再读一遍"
 
 msgid "Stop speech"
 msgstr "停止语音"
 
 msgid "Resume from pause"
-msgstr ""
+msgstr "从暂停中继续"
 
 msgid "Help"
 msgstr "帮助"
 
 msgid "Go back"
-msgstr ""
+msgstr "返回"
 
 msgid "Previous message"
 msgstr "上一条消息"
@@ -19967,31 +20001,32 @@ msgid "Next message"
 msgstr "下一条消息"
 
 msgid "First option"
-msgstr ""
+msgstr "第一个选项"
 
 msgid "Last option"
-msgstr ""
+msgstr "最后一个选项"
 
 msgid "Ten options back"
-msgstr ""
+msgstr "后退10个选项"
 
 msgid "Ten options forward"
-msgstr ""
+msgstr "前进10个选项"
 
 msgid "Screen summary"
-msgstr ""
+msgstr "屏幕摘要"
 
 msgid "Nothing"
 msgstr "无"
 
 msgid "resume"
-msgstr ""
+msgstr "继续"
 
 msgid ""
 "Flick right or left to move and double tap to choose. Flick down with two "
 "fingers to go back."
 msgstr "向右或向左轻扫移动，双击选择。双指向下轻扫返回。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to move and|to move "
 "to the next option|to move to the previous one, and}} {{m:choose}} to "
@@ -20003,6 +20038,7 @@ msgid ""
 "Flick down with two fingers to go back."
 msgstr "向右或向左轻扫逐行阅读，双击重读。双指向下轻扫返回。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to read a line at a "
 "time|for the next line|for the previous one}}, and {{m:choose}} to repeat "
@@ -20015,6 +20051,7 @@ msgid ""
 "dispatch board."
 msgstr "向右或向左轻扫查看各行，三指向上或向下轻扫跳到开头或结尾。双指向下轻扫返回调度板。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to review the "
 "lines|for the next line|for the previous one}}[[, and "
@@ -20029,6 +20066,7 @@ msgid ""
 "return to the map."
 msgstr "向右或向左轻扫查看各行，三指向上或向下轻扫跳到首行或末行。双指向下轻扫返回地图。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to review each "
 "line|for the next line|for the previous one}}[[, and "
@@ -20040,6 +20078,7 @@ msgstr ""
 msgid "Double tap repeats this line."
 msgstr "双击重读此行。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} repeats this line."
 msgstr ""
 
@@ -20048,6 +20087,7 @@ msgid ""
 "three fingers for the market."
 msgstr "双击接受。双指向上轻扫查看任务详情，三指轻点打开市场。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} accepts.[[ {{m:help}} for job details]][[, and "
 "{{m:screen_summary}} for the market]]."
@@ -20059,6 +20099,7 @@ msgid ""
 "fingers for details."
 msgstr "分配的货物。双击接受。拒绝会扣声誉，并用掉一次拒绝机会，下次晋升时补满。双指向上轻扫查看详情。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Assigned load. {{m:choose}} accepts. Declining costs reputation and uses "
 "one of your declines, which refill at your next promotion.[[ {{m:help}} for "
@@ -20068,6 +20109,7 @@ msgstr ""
 msgid "Already rested. Double tap again to sleep anyway."
 msgstr "已经休息好了。仍要睡觉请再次双击。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Already rested. {{m:choose}} again to sleep anyway."
 msgstr ""
 
@@ -20075,6 +20117,7 @@ msgid ""
 "Double tap opens details, distance, estimated arrival, and stop planning."
 msgstr "双击打开详情、距离、预计到达时间和停靠规划。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} opens details, distance, estimated arrival, and stop planning."
 msgstr ""
@@ -20082,6 +20125,7 @@ msgstr ""
 msgid "Flick up or down to change it."
 msgstr "向上或向下轻扫更改。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_value:previous_value|Flick up or down to change it|for the "
 "next value|for the previous one}}."
@@ -20092,6 +20136,7 @@ msgid ""
 "in each one."
 msgstr "向上或向下轻扫，改变类别及各类别内成就的顺序。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_value:previous_value|Flick up or down||}} to change the order "
 "of the categories and the achievements in each one."
@@ -20100,6 +20145,7 @@ msgstr ""
 msgid "Flick up or down to change the order of this category only."
 msgstr "向上或向下轻扫，只改变此类别的顺序。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_value:previous_value|Flick up or down||}} to change the order "
 "of this category only."
@@ -20110,6 +20156,7 @@ msgid ""
 "one. Every synthesized piece changes with it."
 msgstr "双击输入一个种子，也就是一个整数。向上或向下轻扫随机生成一个新的。每一段合成音乐都会随之改变。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} to type a seed, a whole number.[[ "
 "{{mpair:next_value:previous_value|Flick up or down||}} to roll a new one.]] "
@@ -20125,6 +20172,7 @@ msgstr ""
 "指路之间的额外播报：公园、河流、山口、博物馆和广告牌。向上轻扫全部开启，向下轻扫全部关闭。下面的开关逐类选择。安全和导航从不受影响。城镇名称是下面的“地"
 "名播报”一行。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Extra callouts between directions: parks, rivers, mountain passes, museums "
 "and billboards.[[ {{mpair:next_value:previous_value|Flick up to turn all "
@@ -20139,6 +20187,7 @@ msgid ""
 "swipe down. Flick up or down to change it."
 msgstr "向下滑动多远才会触发紧急制动，停车时则触发驻车制动。“练习手势”会读出每次下滑的长度。向上或向下轻扫更改。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "How far a swipe down travels before it becomes the emergency brake, or the "
 "parking brake when stopped. Practice gestures reads the length of each "
@@ -20153,6 +20202,7 @@ msgid ""
 msgstr ""
 "开启时，把手机向左或向右倾斜就会转向，驾驶时屏幕也不再随手机转动。车道保持为完全时，倾斜一次换一条车道。滑动和轻扫仍然可以转向。向上或向下轻扫来更改。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "On, tilting the phone left or right steers, and the screen stops turning "
 "with the phone while you drive. With lane keeping on full, a tilt changes "
@@ -20167,6 +20217,7 @@ msgid ""
 "change it."
 msgstr "手机从水平倾斜多少才开始转向。数字越大，手机晃动或偏移得越多也不会转向。向上或向下轻扫来调整。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "How far the phone tilts from level before it steers at all. A bigger number "
 "lets the phone shake or drift more without steering.[[ "
@@ -20179,6 +20230,7 @@ msgid ""
 "Flick up or down to change it."
 msgstr "手机倾斜多少算打满方向。数字越小，转向越猛。向上或向下轻扫来更改。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "How far the phone tilts for full steering. A smaller number steers "
 "harder.[[ {{mpair:next_value:previous_value|Flick up or down to change "
@@ -20188,6 +20240,7 @@ msgstr ""
 msgid "Double tap offers to delete this save."
 msgstr "双击可选择删除这个存档。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} offers to delete this save."
 msgstr ""
 
@@ -20195,6 +20248,7 @@ msgid ""
 "Double tap offers to delete this save. It still works in Freight Fate 1.8."
 msgstr "双击可选择删除此存档。它仍可在Freight Fate 1.8中使用。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} offers to delete this save. It still works in Freight Fate 1.8."
 msgstr ""
@@ -20204,6 +20258,7 @@ msgid ""
 "change pages, and right or left to read lines."
 msgstr "玩法说明，已打开驾驶手势页。向上或向下轻扫翻页，向右或向左轻扫朗读各行。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "How to play, opened at the driving gestures page.[[ "
 "{{mpair:next_value:previous_value|Flick up or down to change pages|for the "
@@ -20215,6 +20270,7 @@ msgstr ""
 msgid "Double tap opens restore choices for this career."
 msgstr "双击打开此生涯的恢复选项。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} opens restore choices for this career."
 msgstr ""
 
@@ -20224,6 +20280,7 @@ msgid ""
 "nothing about you."
 msgstr "每一位有公开主页的司机，无论是否在岗，以及每人最后一次在岗的时间。双击一位司机会读出他的主页。查看不会分享你的任何信息。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Every driver with a public profile, on duty or not, and when each was last "
 "on duty. {{m:choose}} a driver to read their profile. Viewing it shares "
@@ -20236,6 +20293,7 @@ msgid ""
 "down with two fingers goes back."
 msgstr "向右或向左轻扫逐行阅读。向上轻扫下一页，向下轻扫上一页。双击朗读整页，双指向下轻扫返回。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to read one line at "
 "a time|for the next line|for the previous one}}.[[ "
@@ -20247,6 +20305,7 @@ msgstr ""
 msgid "Double tap a gesture to choose the command it runs while driving."
 msgstr "双击一个手势，选择它在驾驶时执行的命令。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} a gesture to choose the command it runs while driving."
 msgstr ""
 
@@ -20255,22 +20314,25 @@ msgid ""
 "down with two fingers to keep the one it has."
 msgstr "双击一个命令把它分配给这个手势，双击一个组则打开它。双指向下轻扫保留原来的命令。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} a command to put it on the gesture, or a group to open it. "
 "{{m:back}} to keep the one it has."
 msgstr ""
 
 msgid "Double tap a gesture to choose the command it runs in menus."
-msgstr ""
+msgstr "双击一个手势，选择它在菜单里执行的命令。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} a gesture to choose the command it runs in menus."
 msgstr ""
 
 msgid ""
 "Double tap a command to put it on the gesture. Flick down with two fingers "
 "to keep the one it has."
-msgstr ""
+msgstr "双击一个命令，把它放到这个手势上。双指向下轻扫保留原来的命令。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:choose}} a command to put it on the gesture. {{m:back}} to keep the one "
 "it has."
@@ -20279,24 +20341,28 @@ msgstr ""
 msgid "Now playing on the tuned station. Double tap asks again."
 msgstr "当前电台正在播放的内容。双击再次查询。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Now playing on the tuned station. {{m:choose}} asks again."
 msgstr ""
 
 msgid "Double tap switches the radio on or off."
 msgstr "双击开关收音机。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} switches the radio on or off."
 msgstr ""
 
 msgid "What is on the dial. Double tap repeats it."
 msgstr "频段上有什么。双击重复一遍。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "What is on the dial. {{m:choose}} repeats it."
 msgstr ""
 
 msgid "Your saved stations. Double tap one to tune it."
 msgstr "你保存的电台。双击某个电台收听。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Your saved stations. {{m:choose}} one to tune it."
 msgstr ""
 
@@ -20305,6 +20371,7 @@ msgid ""
 "Double tap one to tune it."
 msgstr "Freight Fate电台、你的播放列表和收藏，以及附近的电台。双击一个电台调到它。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Freight Fate stations, your playlists and favorites, and stations nearby. "
 "{{m:choose}} one to tune it."
@@ -20315,6 +20382,7 @@ msgid ""
 "to tune it."
 msgstr "Freight Fate电台、你的收藏，以及附近的电台。双击一个电台调到它。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Freight Fate stations, your favorites, and stations nearby. {{m:choose}} "
 "one to tune it."
@@ -20325,6 +20393,7 @@ msgid ""
 "everywhere. Double tap one to tune it."
 msgstr "本地电台，加上在哪里都能收到的网络、AFN和国际电台。双击某个电台收听。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Local stations, plus the web, AFN and international stations that come in "
 "everywhere. {{m:choose}} one to tune it."
@@ -20333,24 +20402,28 @@ msgstr ""
 msgid "Double tap tunes this station."
 msgstr "双击收听此电台。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} tunes this station."
 msgstr ""
 
 msgid "Shows the next results. A three-finger flick right does the same."
 msgstr "显示后面的结果。三指向右轻扫也可以。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Shows the next results.[[ {{ma:ten_forward}} does the same.]]"
 msgstr ""
 
 msgid "Shows the earlier results. A three-finger flick left does the same."
 msgstr "显示前面的结果。三指向左轻扫也可以。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Shows the earlier results.[[ {{ma:ten_back}} does the same.]]"
 msgstr ""
 
 msgid "Double tap lists this category. Stations in range list first."
 msgstr "双击列出此类别。接收范围内的电台排在前面。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:choose}} lists this category. Stations in range list first."
 msgstr ""
 
@@ -20359,6 +20432,7 @@ msgid ""
 "chooses it. Tap reads it again."
 msgstr "向右或向左轻扫移到下一个或上一个选项。双击选择。轻点再读一遍。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to move to the next "
 "or previous option|to move to the next option|to move to the previous "
@@ -20370,6 +20444,7 @@ msgid ""
 "to jump to the first or last option."
 msgstr "双指向下轻扫返回。三指向上或向下轻扫跳到第一个或最后一个选项。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{m:back}} to go back.[[ {{mpair:first_option:last_option|Flick up or down "
 "with three fingers to jump to the first or last option|to jump to the first "
@@ -20380,6 +20455,7 @@ msgid ""
 "Flick left or right with three fingers to move ten options back or forward."
 msgstr "三指向左或向右轻扫，向前或向后移动十个选项。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:ten_back:ten_forward|Flick left or right with three fingers to move "
 "ten options back or forward|to move ten options back|to move ten options "
@@ -20390,6 +20466,7 @@ msgid ""
 "On a setting, flick up for its next value and down for the previous one."
 msgstr "在设置项上，向上轻扫切换到下一个值，向下轻扫切换到上一个值。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "On a setting, {{mpair:next_value:previous_value|flick up for its next value "
 "and down for the previous one|for its next value|for the previous one}}."
@@ -20398,6 +20475,7 @@ msgstr ""
 msgid "Flick up with two fingers to hear what the selected option does."
 msgstr "双指向上轻扫，听选中的选项是做什么的。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:help}} to hear what the selected option does."
 msgstr ""
 
@@ -20406,6 +20484,7 @@ msgid ""
 "Flick right with two fingers to move forward."
 msgstr "双指向左轻扫重复最新的消息，再往前翻。双指向右轻扫往后翻。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "[[{{m:previous_message}} to repeat the latest message, then step back.]][[ "
 "{{m:next_message}} to move forward.]]"
@@ -20414,6 +20493,7 @@ msgstr ""
 msgid "Tap with two fingers to stop speech."
 msgstr "双指轻点停止语音。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:stop_speech}} to stop speech."
 msgstr ""
 
@@ -20423,6 +20503,7 @@ msgid ""
 "page."
 msgstr "在玩法说明里，向右或向左轻扫逐行阅读。向上轻扫下一页，向下轻扫上一页。双击朗读整页。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "In How to play, {{mpair:next_option:previous_option|flick right or left to "
 "read one line at a time|for the next line|for the previous one}}.[[ "
@@ -20435,6 +20516,7 @@ msgid ""
 "Flick up with three fingers for the first page, and down for the last."
 msgstr "三指向上轻扫到第一页，向下轻扫到最后一页。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:first_option:last_option|Flick up with three fingers for the first "
 "page, and down for the last|for the first page|for the last}}."
@@ -20445,6 +20527,7 @@ msgid ""
 "main and pause menus. Flick down with two fingers twice to leave."
 msgstr "“练习手势”会说出每个手势的名称，卡车不会动。它在主菜单和暂停菜单里。双指向下轻扫两次退出。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Practice gestures names each gesture without moving the truck. It is on the "
 "main and pause menus. {{m:back}} twice to leave."
@@ -20455,6 +20538,7 @@ msgid ""
 "with two fingers to return."
 msgstr "向右或向左轻扫选择应用，双击打开。双指向下轻扫返回。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to choose an "
 "app|for the next app|for the previous one}}, and {{m:choose}} to open it. "
@@ -20467,6 +20551,7 @@ msgid ""
 "return to Driver apps, then to driving status."
 msgstr "在报告里，向右或向左轻扫浏览信息，双击重复你选中的内容。双指向下轻扫返回“司机应用”，再返回驾驶状态。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "In a report, {{mpair:next_option:previous_option|flick right or left to "
 "move through the information|for the next line|for the previous one}}, and "
@@ -20479,6 +20564,7 @@ msgid ""
 "then flick up for its next value or down for the previous one."
 msgstr "设置在你更改时就会保存。向右或向左轻扫选择一个设置，然后向上轻扫切换到下一个值，向下轻扫切换到上一个值。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Settings save as you change them. {{mpair:next_option:previous_option|Flick "
 "right or left to choose a setting|for the next setting|for the previous "
@@ -20489,6 +20575,7 @@ msgstr ""
 msgid "Flick up with two fingers on a setting to hear what it does."
 msgstr "在设置项上双指向上轻扫，听它是做什么的。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "{{m:help}} on a setting to hear what it does."
 msgstr ""
 
@@ -20498,6 +20585,7 @@ msgid ""
 "currently playing; Check again refreshes it."
 msgstr "“在岗司机”大约每分钟刷新一次。双击一位司机打开他的公开主页。“司机名录”包括当前没在玩的司机；“再查一次”会刷新它。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Drivers on duty refreshes about once a minute. {{m:choose}} a driver for "
 "their public profile. Driver directory includes drivers who are not "
@@ -20511,6 +20599,7 @@ msgid ""
 msgstr ""
 "为什么我不能接受某单货物？它可能需要你还没有的培训证书、驾照签注或挂车。在货物上双指向上轻扫会读出它的要求，“驾照与培训”提供相应的课程。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Why can I not accept a load? It may need a certificate, endorsement, or "
 "trailer you do not have.[[ {{m:help}} on the load for its requirements, "
@@ -20524,6 +20613,7 @@ msgid ""
 msgstr ""
 "任务会说明货物、重量、报酬、截止时间、厂区和设备要求。在任务上双指向上轻扫查看详情。燃油也会增加重量，所以如果货物接近上限，加油之前先检查重量。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Jobs name cargo, weight, pay, deadline, facilities, and equipment "
 "requirements.[[ {{m:help}} on a job for the details.]] Fuel adds weight, so "
@@ -20536,6 +20626,7 @@ msgid ""
 "before you accept it."
 msgstr "设施决定当地的货物。调度的路线包含加油和合法休息的停靠点。接受之前，在货物上双指向上轻扫可听它的要求。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Facilities determine local cargo. Dispatch routes include stops for fuel "
 "and legal rest.[[ {{m:help}} on a load for its requirements before you "
@@ -20547,6 +20638,7 @@ msgid ""
 "flick to a command, and double tap to run it."
 msgstr "其他所有命令都在三指轻点列表里。三指轻点，轻扫到某个命令，双击执行。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Everything else is on the three-finger tap list. Tap with three fingers, "
 "flick to a command, and {{m:choose}} to run it."
@@ -20555,25 +20647,27 @@ msgstr ""
 #. placeholders: {control_list}
 #. one sentence of a longer line
 msgid "Everything else is on {control_list}."
-msgstr ""
+msgstr "其他所有命令都在{control_list}里。"
 
 #. placeholders: {control_list}, {do_command_list}
 msgid ""
 "Everything else is on {control_list}. {do_command_list}, flick to a "
 "command, and double tap to run it."
-msgstr ""
+msgstr "其他所有命令都在{control_list}里。{do_command_list}，轻扫到某个命令，双击执行。"
 
 #. placeholders: {do_command_list}
 #. one sentence of a longer line
 msgid "{do_command_list}, flick to a command, and double tap to run it."
-msgstr ""
+msgstr "{do_command_list}，轻扫到某个命令，双击执行。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {control_list}, {do_command_list}
 msgid ""
 "Everything else is on {control_list}. {do_command_list}, flick to a "
 "command, and {{m:choose}} to run it."
 msgstr ""
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {do_command_list}
 #. one sentence of a longer line
 msgid "{do_command_list}, flick to a command, and {{m:choose}} to run it."
@@ -20584,40 +20678,41 @@ msgid ""
 "Driver apps."
 msgstr "三指轻点，再双击，打开驾驶状态，然后选择“司机应用”。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Open driving status with a three-finger tap, then {{ma:choose}}, and choose "
 "Driver apps."
 msgstr ""
 
 msgid " or "
-msgstr ""
+msgstr " 或 "
 
 msgid ", or "
-msgstr ""
+msgstr "，或 "
 
 msgid "., and "
-msgstr ""
+msgstr "。另外， "
 
 msgid "a two-finger scrub"
-msgstr ""
+msgstr "双指划Z字"
 
 msgid "Scrub with two fingers"
-msgstr ""
+msgstr "用两根手指划出Z字"
 
 msgid "One finger"
-msgstr ""
+msgstr "单指"
 
 msgid "Two fingers"
-msgstr ""
+msgstr "双指"
 
 msgid "Three fingers"
-msgstr ""
+msgstr "三指"
 
 msgid "Second finger while holding gas"
-msgstr ""
+msgstr "按住油门时的第二根手指"
 
 msgid "Second finger while holding brake"
-msgstr ""
+msgstr "按住刹车时的第二根手指"
 
 msgid "Tap"
 msgstr "轻点"
@@ -20671,25 +20766,25 @@ msgid "Swipe down and hold: brake."
 msgstr "向下滑动并按住：刹车。"
 
 msgid "Swipe left and hold"
-msgstr ""
+msgstr "向左滑动并按住"
 
 msgid "a swipe left and hold"
-msgstr ""
+msgstr "向左滑动并按住"
 
 msgid "Swipe left and hold: steer left."
 msgstr "向左滑动并按住：向左转向。"
 
 msgid "Swipe right and hold"
-msgstr ""
+msgstr "向右滑动并按住"
 
 msgid "a swipe right and hold"
-msgstr ""
+msgstr "向右滑动并按住"
 
 msgid "Swipe right and hold: steer right."
 msgstr "向右滑动并按住：向右转向。"
 
 msgid "Deep swipe down"
-msgstr ""
+msgstr "用力向下滑动"
 
 msgid "Swipe down deep and hold"
 msgstr "向下长滑并按住"
@@ -20698,7 +20793,7 @@ msgid "Deep swipe down: emergency brake, or the parking brake when stopped."
 msgstr "向下深滑：紧急制动，停车时则是驻车制动。"
 
 msgid "Hold still"
-msgstr ""
+msgstr "保持不动"
 
 msgid "Hold one finger still for half a second"
 msgstr "单指静止按住半秒"
@@ -20713,7 +20808,7 @@ msgid "Two-finger tap"
 msgstr "双指轻点"
 
 msgid "Tap with two fingers"
-msgstr ""
+msgstr "双指轻点"
 
 msgid "Two-finger double tap"
 msgstr "双指双击"
@@ -20728,34 +20823,34 @@ msgid "Two-finger flick up"
 msgstr "双指向上轻扫"
 
 msgid "Flick up with two fingers"
-msgstr ""
+msgstr "双指向上轻扫"
 
 msgid "Two-finger flick down"
-msgstr ""
+msgstr "双指向下轻扫"
 
 msgid "Flick down with two fingers"
-msgstr ""
+msgstr "双指向下轻扫"
 
 msgid "Two-finger flick left"
 msgstr "双指向左轻扫"
 
 msgid "Flick left with two fingers"
-msgstr ""
+msgstr "双指向左轻扫"
 
 msgid "a two-finger flick left"
-msgstr ""
+msgstr "双指向左轻扫"
 
 msgid "Two-finger flick right"
 msgstr "双指向右轻扫"
 
 msgid "Flick right with two fingers"
-msgstr ""
+msgstr "双指向右轻扫"
 
 msgid "a two-finger flick right"
-msgstr ""
+msgstr "双指向右轻扫"
 
 msgid "Two-finger hold"
-msgstr ""
+msgstr "双指按住"
 
 msgid "Hold two fingers"
 msgstr "双指按住"
@@ -20764,7 +20859,7 @@ msgid "Two-finger hold: horn."
 msgstr "双指按住：喇叭。"
 
 msgid "Two-finger turn right"
-msgstr ""
+msgstr "双指向右旋转"
 
 msgid "Turn two fingers right"
 msgstr "双指向右旋转"
@@ -20773,13 +20868,13 @@ msgid "Two-finger turn right: start the engine."
 msgstr "双指向右旋转：启动发动机。"
 
 msgid "Two-finger turn left"
-msgstr ""
+msgstr "双指向左旋转"
 
 msgid "Turn two fingers left"
-msgstr ""
+msgstr "双指向左旋转"
 
 msgid "a two-finger turn to the left"
-msgstr ""
+msgstr "双指向左旋转"
 
 msgid "Two-finger turn left: stop the engine when the truck is stopped."
 msgstr "双指向左旋转：卡车停稳后熄火。"
@@ -20788,10 +20883,10 @@ msgid "Three-finger tap"
 msgstr "三指轻点"
 
 msgid "Tap with three fingers"
-msgstr ""
+msgstr "三指轻点"
 
 msgid "a three-finger tap"
-msgstr ""
+msgstr "三指轻点"
 
 msgid "Three-finger flick up"
 msgstr "三指向上轻扫"
@@ -20815,7 +20910,7 @@ msgid "Three-finger flick left"
 msgstr "三指向左轻扫"
 
 msgid "Flick left with three fingers"
-msgstr ""
+msgstr "三指向左轻扫"
 
 msgid "a three-finger flick left"
 msgstr "三指向左轻扫"
@@ -20827,7 +20922,7 @@ msgid "Three-finger flick right"
 msgstr "三指向右轻扫"
 
 msgid "Flick right with three fingers"
-msgstr ""
+msgstr "三指向右轻扫"
 
 msgid "a three-finger flick right"
 msgstr "三指向右轻扫"
@@ -20836,13 +20931,13 @@ msgid "Next radio station"
 msgstr "下一个电台"
 
 msgid "Three-finger hold"
-msgstr ""
+msgstr "三指按住"
 
 msgid "Hold three fingers on the screen"
-msgstr ""
+msgstr "三指按在屏幕上不动"
 
 msgid "a three-finger hold"
-msgstr ""
+msgstr "三指按住"
 
 msgid "Gas hold, tap with a second finger"
 msgstr "按住油门，另一根手指轻点"
@@ -20851,7 +20946,7 @@ msgid "Hold gas and tap with a second finger"
 msgstr "按住油门，用另一根手指轻点"
 
 msgid "a second-finger tap while holding gas"
-msgstr ""
+msgstr "按住油门时另一根手指轻点"
 
 msgid "Gas hold, double tap with a second finger"
 msgstr "按住油门，另一根手指双击"
@@ -20860,7 +20955,7 @@ msgid "Hold gas and double tap with a second finger"
 msgstr "按住油门，用另一根手指双击"
 
 msgid "a second-finger double tap while holding gas"
-msgstr ""
+msgstr "按住油门时另一根手指双击"
 
 msgid "Gas hold, flick up with a second finger"
 msgstr "按住油门，另一根手指向上轻扫"
@@ -20869,7 +20964,7 @@ msgid "Hold gas and flick up with a second finger"
 msgstr "按住油门，用另一根手指向上轻扫"
 
 msgid "a second-finger flick up while holding gas"
-msgstr ""
+msgstr "按住油门时另一根手指向上轻扫"
 
 msgid "Gas hold, flick down with a second finger"
 msgstr "按住油门，另一根手指向下轻扫"
@@ -20878,7 +20973,7 @@ msgid "Hold gas and flick down with a second finger"
 msgstr "按住油门，用另一根手指向下轻扫"
 
 msgid "a second-finger flick down while holding gas"
-msgstr ""
+msgstr "按住油门时另一根手指向下轻扫"
 
 msgid "Gas hold, flick left with a second finger"
 msgstr "按住油门，另一根手指向左轻扫"
@@ -20887,7 +20982,7 @@ msgid "Hold gas and flick left with a second finger"
 msgstr "按住油门，用另一根手指向左轻扫"
 
 msgid "a second-finger flick left while holding gas"
-msgstr ""
+msgstr "按住油门时另一根手指向左轻扫"
 
 msgid "Gas hold, flick right with a second finger"
 msgstr "按住油门，另一根手指向右轻扫"
@@ -20896,7 +20991,7 @@ msgid "Hold gas and flick right with a second finger"
 msgstr "按住油门，用另一根手指向右轻扫"
 
 msgid "a second-finger flick right while holding gas"
-msgstr ""
+msgstr "按住油门时另一根手指向右轻扫"
 
 msgid "Brake hold, tap with a second finger"
 msgstr "按住刹车，另一根手指轻点"
@@ -20905,7 +21000,7 @@ msgid "Hold the brake and tap with a second finger"
 msgstr "按住刹车，用另一根手指轻点"
 
 msgid "a second-finger tap while holding brake"
-msgstr ""
+msgstr "按住刹车时另一根手指轻点"
 
 msgid "Brake hold, double tap with a second finger"
 msgstr "按住刹车，另一根手指双击"
@@ -20914,7 +21009,7 @@ msgid "Hold the brake and double tap with a second finger"
 msgstr "按住刹车，用另一根手指双击"
 
 msgid "a second-finger double tap while holding brake"
-msgstr ""
+msgstr "按住刹车时另一根手指双击"
 
 msgid "Brake hold, flick up with a second finger"
 msgstr "按住刹车，另一根手指向上轻扫"
@@ -20923,7 +21018,7 @@ msgid "Hold the brake and flick up with a second finger"
 msgstr "按住刹车，用另一根手指向上轻扫"
 
 msgid "a second-finger flick up while holding brake"
-msgstr ""
+msgstr "按住刹车时另一根手指向上轻扫"
 
 msgid "Brake hold, flick down with a second finger"
 msgstr "按住刹车，另一根手指向下轻扫"
@@ -20932,7 +21027,7 @@ msgid "Hold the brake and flick down with a second finger"
 msgstr "按住刹车，用另一根手指向下轻扫"
 
 msgid "a second-finger flick down while holding brake"
-msgstr ""
+msgstr "按住刹车时另一根手指向下轻扫"
 
 msgid "Brake hold, flick left with a second finger"
 msgstr "按住刹车，另一根手指向左轻扫"
@@ -20941,7 +21036,7 @@ msgid "Hold the brake and flick left with a second finger"
 msgstr "按住刹车，用另一根手指向左轻扫"
 
 msgid "a second-finger flick left while holding brake"
-msgstr ""
+msgstr "按住刹车时另一根手指向左轻扫"
 
 msgid "Brake hold, flick right with a second finger"
 msgstr "按住刹车，另一根手指向右轻扫"
@@ -20950,45 +21045,45 @@ msgid "Hold the brake and flick right with a second finger"
 msgstr "按住刹车，用另一根手指向右轻扫"
 
 msgid "a second-finger flick right while holding brake"
-msgstr ""
+msgstr "按住刹车时另一根手指向右轻扫"
 
 msgid "Second finger during a swipe up and hold"
-msgstr ""
+msgstr "向上滑动并按住时的第二根手指"
 
 msgid "Second finger during a swipe down and hold"
-msgstr ""
+msgstr "向下滑动并按住时的第二根手指"
 
 #. placeholders: {motion}
 msgid "Gas hold, {motion} with a second finger"
-msgstr ""
+msgstr "按住油门，另一根手指{motion}"
 
 #. placeholders: {motion}
 msgid "Brake hold, {motion} with a second finger"
-msgstr ""
+msgstr "按住刹车，另一根手指{motion}"
 
 #. placeholders: {motion}
 msgid "Swipe up and hold, {motion} with a second finger"
-msgstr ""
+msgstr "向上滑动并按住，另一根手指{motion}"
 
 #. placeholders: {motion}
 msgid "Swipe down and hold, {motion} with a second finger"
-msgstr ""
+msgstr "向下滑动并按住，另一根手指{motion}"
 
 #. placeholders: {motion}
 msgid "Hold gas and {motion} with a second finger"
-msgstr ""
+msgstr "按住油门，用另一根手指{motion}"
 
 #. placeholders: {motion}
 msgid "Hold the brake and {motion} with a second finger"
-msgstr ""
+msgstr "按住刹车，用另一根手指{motion}"
 
 #. placeholders: {motion}
 msgid "Swipe up and hold, then {motion} with a second finger"
-msgstr ""
+msgstr "向上滑动并按住，然后用另一根手指{motion}"
 
 #. placeholders: {motion}
 msgid "Swipe down and hold, then {motion} with a second finger"
-msgstr ""
+msgstr "向下滑动并按住，然后用另一根手指{motion}"
 
 #. placeholders: {motion}, {pedal}
 msgid "a second-finger {motion} while holding {pedal}"
@@ -20996,24 +21091,24 @@ msgstr "按住{pedal}时另一根手指{motion}"
 
 #. placeholders: {motion}
 msgid "a second-finger {motion} during a swipe up and hold"
-msgstr ""
+msgstr "向上滑动并按住时另一根手指{motion}"
 
 #. placeholders: {motion}
 msgid "a second-finger {motion} during a swipe down and hold"
-msgstr ""
+msgstr "向下滑动并按住时另一根手指{motion}"
 
 msgid "the three-finger tap list"
-msgstr ""
+msgstr "三指轻点列表"
 
 #. placeholders: {gesture}
 msgid "the {gesture} list"
-msgstr ""
+msgstr "{gesture}列表"
 
 msgid "Driving help"
 msgstr "驾驶帮助"
 
 msgid "Driving help from the three-finger tap list"
-msgstr ""
+msgstr "三指轻点列表中的驾驶帮助"
 
 #. placeholders: {label}
 msgid "{label} from the three-finger tap list"
@@ -21021,7 +21116,7 @@ msgstr "三指轻点列表中的{label}"
 
 #. placeholders: {label}, {list}
 msgid "{label} from {list}"
-msgstr ""
+msgstr "{list}中的{label}"
 
 #. placeholders: {group}, {label}
 msgid "Tap with three fingers and open {group} for {label}"
@@ -21033,33 +21128,34 @@ msgstr "三指轻点，找到{label}"
 
 #. placeholders: {list}, {group}, {label}
 msgid "{list} and open {group} for {label}"
-msgstr ""
+msgstr "{list}，打开{group}，找到{label}"
 
+# leave empty: two open holes around "for"; it matches any line with "for" in it and leaves half of it English
 #. placeholders: {list}, {label}
 msgid "{list} for {label}"
 msgstr ""
 
 #. placeholders: {left}, {right}
 msgid "{left}, or {right}"
-msgstr ""
+msgstr "{left}，或{right}"
 
 msgid "to change lanes left"
-msgstr ""
+msgstr "来向左变道"
 
 msgid "to change lanes right"
-msgstr ""
+msgstr "来向右变道"
 
 msgid "to steer left"
-msgstr ""
+msgstr "来向左转向"
 
 msgid "to steer right"
-msgstr ""
+msgstr "来向右转向"
 
 msgid "one finger still"
-msgstr ""
+msgstr "单指保持不动"
 
 msgid "two fingers"
-msgstr ""
+msgstr "双指"
 
 #. placeholders: {e}
 msgid "cloud save content is not a gzipped profile: {e}"
@@ -21604,26 +21700,26 @@ msgid "{name_list} went off duty."
 msgstr "{name_list}下岗了。"
 
 msgid "Total Miles Driven"
-msgstr ""
+msgstr "总行驶里程"
 
 msgid "Completed Deliveries"
-msgstr ""
+msgstr "已完成的配送"
 
 msgid "Lifetime Earnings"
-msgstr ""
+msgstr "累计收入"
 
 msgid "Career Level"
-msgstr ""
+msgstr "职业等级"
 
 msgid "On-Time Delivery Streak"
-msgstr ""
+msgstr "连续准时送达"
 
 #. placeholders: {display_name}
 msgid "Signed in to Game Center as {display_name}."
-msgstr ""
+msgstr "已用{display_name}登录Game Center。"
 
 msgid "Could not sign in to Game Center. Check Game Center in iOS Settings."
-msgstr ""
+msgstr "无法登录Game Center。请在iOS设置中检查Game Center。"
 
 #. placeholders: {path}
 msgid "The log is saved as {path}."
@@ -21999,10 +22095,10 @@ msgid "A television channel on 87.7, with shows, sketches and commercials."
 msgstr "87.7上的一个电视频道，有节目、小品和广告。"
 
 msgid "Android Text to Speech"
-msgstr ""
+msgstr "Android文字转语音"
 
 msgid "Android Text to Speech (events)"
-msgstr ""
+msgstr "Android文字转语音（驾驶事件）"
 
 msgid ""
 "Enter opens a category. Inside one, Enter repeats the achievement and "
@@ -22801,12 +22897,12 @@ msgstr "{summary}再次双击接受。"
 msgid ""
 "Needs an extra rest on this shift's hours. {summary} {choose} again to "
 "accept."
-msgstr ""
+msgstr "按这一班的工时，需要额外休息一次。{summary}再次{choose}即可接受。"
 
 #. placeholders: {summary}, {choose}
 #. one sentence of a longer line
 msgid "{summary} {choose} again to accept."
-msgstr ""
+msgstr "{summary}再次{choose}即可接受。"
 
 #. placeholders: {summary}
 msgid ""
@@ -23885,24 +23981,40 @@ msgstr "{carrier}不再从{city}调度。挑选下一家要开车的公司。"
 msgid "No nearby cities are reachable from here."
 msgstr "从这里到不了附近任何城市。"
 
-msgid ", this week's price"
-msgstr "，本周价格"
+#. placeholders: {cad}
+msgid "Garage: fuel {cad} Canadian dollars a liter, this week's price"
+msgstr "修理厂：燃油每升{cad}加元，本周价格"
 
-#. one clause of a longer line
-msgid "this week's price"
-msgstr "本周价格"
+#. placeholders: {cad}
+msgid "Garage: fuel {cad} Canadian dollars a liter"
+msgstr "修理厂：燃油每升{cad}加元"
 
-#. placeholders: {diesel_price_text}, {live}
-msgid "Garage: fuel {diesel_price_text}{live}"
-msgstr "修理厂：燃油{diesel_price_text}{live}"
+#. placeholders: {usd}
+msgid "Garage: fuel {usd} dollars a liter, this week's price"
+msgstr "修理厂：燃油每升{usd}美元，本周价格"
 
-#. placeholders: {f}, {f2}, {live}
-msgid "Garage: fuel {f} per gallon, {f2} Canadian dollars a liter{live}"
-msgstr "修理厂：燃油每加仑 {f}，每升 {f2} 加元{live}"
+#. placeholders: {usd}
+msgid "Garage: fuel {usd} dollars a liter"
+msgstr "修理厂：燃油每升{usd}美元"
 
-#. placeholders: {f}, {live}
-msgid "Garage: fuel {f} per gallon{live}"
-msgstr "修理厂：燃油每加仑{f}{live}"
+#. placeholders: {per_gallon}, {per_litre}
+msgid ""
+"Garage: fuel {per_gallon} per gallon, {per_litre} Canadian dollars a liter, "
+"this week's price"
+msgstr "修理厂：燃油每加仑{per_gallon}，每升{per_litre}加元，本周价格"
+
+#. placeholders: {per_gallon}, {per_litre}
+msgid ""
+"Garage: fuel {per_gallon} per gallon, {per_litre} Canadian dollars a liter"
+msgstr "修理厂：燃油每加仑{per_gallon}，每升{per_litre}加元"
+
+#. placeholders: {per_gallon}
+msgid "Garage: fuel {per_gallon} per gallon, this week's price"
+msgstr "修理厂：燃油每加仑{per_gallon}，本周价格"
+
+#. placeholders: {per_gallon}
+msgid "Garage: fuel {per_gallon} per gallon"
+msgstr "修理厂：燃油每加仑{per_gallon}"
 
 #. placeholders: {owed}
 msgid "Pay down what you owe: {owed} owed"
@@ -25046,7 +25158,7 @@ msgstr "回去当公司司机：再次双击确认"
 
 #. placeholders: {choose}
 msgid "Go back to company driving: {choose} again to confirm"
-msgstr ""
+msgstr "回去当公司司机：再次{choose}确认"
 
 msgid "Go back to company driving: press Enter again to confirm"
 msgstr "回去当公司司机：再按一次Enter确认"
@@ -25341,7 +25453,7 @@ msgstr "回到场站菜单。"
 
 #. placeholders: {rest}, {choose}
 msgid "{rest} {choose} books it."
-msgstr ""
+msgstr "{rest}{choose}即可预订。"
 
 msgid "US authority: active"
 msgstr "美国运营资质：已生效"
@@ -26947,12 +27059,12 @@ msgstr "途经{join}。"
 
 #. placeholders: {join}, {words}
 msgid "Via {join}. {words} for weather."
-msgstr ""
+msgstr "经{join}。{words}听天气。"
 
 #. placeholders: {words}
 #. one sentence of a longer line
 msgid "{words} for weather."
-msgstr ""
+msgstr "{words}听天气。"
 
 msgid " Health papers are in the cab."
 msgstr " 检疫证明在驾驶室里。"
@@ -27772,7 +27884,7 @@ msgstr "双指向右旋转，启动发动机。"
 
 #. placeholders: {gesture}
 msgid "{gesture} to start the engine."
-msgstr ""
+msgstr "{gesture}启动发动机。"
 
 #. placeholders: {control_hint}
 msgid "Press {control_hint} to start the engine."
@@ -27801,7 +27913,7 @@ msgstr "双指向右旋转，重新启动发动机。"
 
 #. placeholders: {gesture}
 msgid "{gesture} to restart the engine."
-msgstr ""
+msgstr "{gesture}重新启动发动机。"
 
 msgid "Engine idling."
 msgstr "发动机怠速中。"
@@ -27833,7 +27945,7 @@ msgstr "气压就绪后，向上滑动并按住，松开驻车制动并起步。
 
 #. placeholders: {gesture}
 msgid "At air ready, {gesture} to release the parking brake and drive."
-msgstr ""
+msgstr "气压就绪后，{gesture}松开驻车制动并起步。"
 
 #. placeholders: {control_hint}
 msgid "At air ready, {control_hint} releases the parking brake."
@@ -27918,6 +28030,8 @@ msgid ""
 "Resuming {drive_name} to {destination}. {progress} {hours_used} hours in. "
 "{now}. {transmission} {report_lead}. {status}"
 msgstr ""
+"继续{drive_name}，前往{destination}。{progress}已开{hours_used}小时。{now}。{transmissio"
+"n}{report_lead}。{status}"
 
 #. placeholders: {drive_name}, {tons_text}, {cargo_label}, {destination}
 #. one sentence of a longer line
@@ -28249,7 +28363,7 @@ msgstr "附近没有路线上的停靠点。你可以靠边在路肩上休息。
 msgid ""
 "To change direction, stop and choose Reverse or Shift up from Driving "
 "commands, Gears and engine brake. Gas drives in either direction."
-msgstr ""
+msgstr "要改变方向，先停车，然后在驾驶命令的“档位与发动机制动”里选择倒档或升档。油门在两个方向都能开。"
 
 #. placeholders: {pickup_facility_text}
 msgid ""
@@ -28262,16 +28376,16 @@ msgstr "到达目的地后，停车，然后靠上装卸口卸货。 "
 
 #. one sentence of a longer line
 msgid "Press again to release."
-msgstr ""
+msgstr "再按一次松开。"
 
 #. placeholders: {up}, {down}
 #. one sentence of a longer line
 msgid "Press {up} for gas or {down} for brake."
-msgstr ""
+msgstr "按{up}踩油门，按{down}刹车。"
 
 #. placeholders: {up}, {down}
 msgid "Press {up} for gas or {down} for brake. Press again to release."
-msgstr ""
+msgstr "按{up}踩油门，按{down}刹车。再按一次松开。"
 
 #. placeholders: {up}, {down}
 msgid "Hold {up} to accelerate, {down} to brake."
@@ -28731,7 +28845,7 @@ msgstr "车道保持为完全时，向左或向右推一下会变换一条车道
 
 msgid ""
 "Pull and release a trigger to latch the pedal; pull again to release it."
-msgstr ""
+msgstr "扣下并松开扳机来锁定踏板；再扣一次松开。"
 
 msgid "Hold the right bumper for the clutch."
 msgstr "按住右肩键作为离合器。"
@@ -28869,7 +28983,7 @@ msgstr "这些按键都可以在设置、游戏玩法、操作、手柄按键里
 msgid ""
 "Start the gas or brake gesture, then lift. Repeat the gesture to release "
 "the pedal. "
-msgstr ""
+msgstr "做出油门或刹车手势，然后抬起手指。再做一次同样的手势就松开踏板。 "
 
 msgid ""
 "A flick is one step. A swipe and hold is continuous. Everything works "
@@ -28883,18 +28997,18 @@ msgstr ""
 msgid ""
 "A flick is one step. A swipe and hold is continuous. Everything works "
 "anywhere on the screen. "
-msgstr ""
+msgstr "轻扫是一步，滑动并按住是连续的。所有操作在屏幕任何位置都能用。 "
 
 msgid "Swipe up and hold for gas. Lift to coast. "
-msgstr ""
+msgstr "向上滑动并按住踩油门。抬起手指就滑行。 "
 
 msgid "Swipe down and hold to brake. "
-msgstr ""
+msgstr "向下滑动并按住刹车。 "
 
 msgid ""
 "Swipe down three times as deep for the emergency brake. Stopped, that sets "
 "the parking brake, and gas releases it. "
-msgstr ""
+msgstr "向下滑动三倍深度是紧急制动。停车时这会拉上驻车制动，踩油门就会松开。 "
 
 msgid ""
 "Flick left or right to change lanes. With lane keeping on full, flicks are "
@@ -28910,7 +29024,7 @@ msgid ""
 msgstr "向左或向右轻扫来换道，或者向左或向右滑动并按住来转向。 "
 
 msgid "Swipe left or right and hold to steer. "
-msgstr ""
+msgstr "向左或向右滑动并按住来转向。 "
 
 msgid ""
 "Tilt the phone left or right to change one lane, and bring it back level "
@@ -28932,42 +29046,42 @@ msgstr ""
 "后向左旋转熄火。双指按住鸣喇叭。按住踏板时，另一根手指的轻扫和按住也照样有效。 "
 
 msgid "Hold one finger still for half a second to straighten the wheel. "
-msgstr ""
+msgstr "单指保持不动半秒，方向盘回正。 "
 
 msgid "With cruise off, flick up to turn it on. "
-msgstr ""
+msgstr "巡航关闭时，向上轻扫打开巡航。 "
 
 msgid ""
 "Double tap to take an exit, pull over, or confirm arrival at a gate. "
-msgstr ""
+msgstr "双击驶入出口、靠边停车，或在大门确认到达。 "
 
 msgid "Tap with two fingers to stop speech. "
-msgstr ""
+msgstr "双指轻点停止语音。 "
 
 msgid ""
 "Turn two fingers right to start the engine, and left to stop it once the "
 "truck has stopped. "
-msgstr ""
+msgstr "双指向右旋转启动发动机，卡车停稳后向左旋转关闭发动机。 "
 
 msgid "Hold two fingers for the horn. "
-msgstr ""
+msgstr "双指按住鸣喇叭。 "
 
 msgid ""
 "While holding a pedal, a second finger's flicks and holds work the same "
 "way. "
-msgstr ""
+msgstr "按住踏板时，另一根手指的轻扫和按住用法一样。 "
 
 msgid "Turn two fingers right to start the engine. "
-msgstr ""
+msgstr "双指向右旋转启动发动机。 "
 
 msgid ""
 "Turn two fingers left to stop the engine once the truck has stopped. "
-msgstr ""
+msgstr "卡车停稳后，双指向左旋转关闭发动机。 "
 
 msgid ""
 "When the engine is off, you can also flick left or right with two fingers "
 "to start it. "
-msgstr ""
+msgstr "发动机关闭时，也可以双指向左或向右轻扫来启动。 "
 
 msgid ""
 "In a manual, hold a pedal and flick up or down with a second finger to "
@@ -28978,7 +29092,7 @@ msgstr "手动档下，按住踏板，用另一根手指向上或向下轻扫换
 msgid ""
 "In a manual, the shift works the clutch. Slowing in a tall gear takes "
 "neutral, and a shift up from neutral takes the gear that fits your speed. "
-msgstr ""
+msgstr "手动档下，换档会自动踩离合。在高档减速会进入空档，从空档升档会挂入适合当前车速的档位。 "
 
 msgid ""
 "A two-finger flick down pauses, a two-finger flick up is this help, "
@@ -28994,12 +29108,12 @@ msgid ""
 "A two-finger flick down pauses, a two-finger flick up is this help, "
 "two-finger flicks left and right review messages, and three-finger flicks "
 "left and right tune the radio. "
-msgstr ""
+msgstr "双指向下轻扫暂停，双指向上轻扫是这份帮助，双指向左和向右轻扫回顾消息，三指向左和向右轻扫调台。 "
 
 msgid ""
 "A three-finger tap lists the driving commands in groups, Status menu first. "
 "Flick to one and double tap to run it or open its group. "
-msgstr ""
+msgstr "三指轻点会按分组列出驾驶命令，状态菜单排第一。轻扫到一个，双击执行或打开它的分组。 "
 
 msgid ""
 "Gestures can be moved in Settings, Gameplay, Controls, Touch gestures."
@@ -29403,10 +29517,10 @@ msgid "Changing to the {lane_label} lane."
 msgstr "正在换到{lane_label}车道。"
 
 msgid "Stop before changing direction."
-msgstr ""
+msgstr "改变方向前先停车。"
 
 msgid "Reverse selected."
-msgstr ""
+msgstr "已挂倒档。"
 
 msgid "Forward gear selected."
 msgstr "已选择前进挡。"
@@ -29538,6 +29652,10 @@ msgstr "疲劳：{fatigue}%，{band}"
 msgid "Hours of service: paused (personal road trip)."
 msgstr "驾驶工时：已暂停（个人公路旅行）。"
 
+#. placeholders: {summary}
+msgid "HOS: {summary}"
+msgstr "驾驶工时：{summary}"
+
 #. placeholders: {context}
 msgid "HOS route: {context}"
 msgstr "驾驶工时路线：{context}"
@@ -29594,10 +29712,10 @@ msgstr "车道保持为完全。向左或向右轻扫来换道。"
 
 #. placeholders: {lanes}
 msgid "Lane keeping is on full. {lanes}."
-msgstr ""
+msgstr "车道保持为完全。{lanes}。"
 
 msgid "Lane keeping is on full."
-msgstr ""
+msgstr "车道保持为完全。"
 
 msgid "Engine already running."
 msgstr "发动机已经在运转了。"
@@ -29610,26 +29728,26 @@ msgstr "双击登记。"
 
 #. placeholders: {gesture}
 msgid "{gesture} to check in."
-msgstr ""
+msgstr "{gesture}报到。"
 
 msgid "Double tap to pull in."
 msgstr "双击驶入。"
 
 #. placeholders: {gesture}
 msgid "{gesture} to pull in."
-msgstr ""
+msgstr "{gesture}驶入。"
 
 msgid "Neutral. Hold a pedal and flick up with a second finger for a gear."
 msgstr "空档。按住踏板，用另一根手指向上轻扫挂档。"
 
 #. placeholders: {gear}
 msgid "Neutral. {gear} for a gear."
-msgstr ""
+msgstr "空档。{gear}挂档。"
 
 #. placeholders: {gear}
 #. one sentence of a longer line
 msgid "{gear} for a gear."
-msgstr ""
+msgstr "{gear}挂档。"
 
 msgid "Release the accelerator before turning the jake on."
 msgstr "打开发动机制动之前先松开油门。"
@@ -29703,24 +29821,24 @@ msgstr "气压就绪。向上滑动并按住起步。"
 
 #. placeholders: {gas}
 msgid "Air ready. {gas} to drive."
-msgstr ""
+msgstr "气压就绪。{gas}起步。"
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "{gas} to drive."
-msgstr ""
+msgstr "{gas}起步。"
 
 msgid "Air ready. Swipe up and hold to release the parking brake and drive."
 msgstr "气压就绪。向上滑动并按住，松开驻车制动并起步。"
 
 #. placeholders: {gas}
 msgid "Air ready. {gas} to release the parking brake and drive."
-msgstr ""
+msgstr "气压就绪。{gas}松开驻车制动并起步。"
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "{gas} to release the parking brake and drive."
-msgstr ""
+msgstr "{gas}松开驻车制动并起步。"
 
 #. placeholders: {psi}
 msgid ""
@@ -29736,12 +29854,12 @@ msgstr "达到100 psi后，向上滑动并按住，松开驻车制动并起步�
 #. placeholders: {psi}, {gas}
 msgid ""
 "Air {psi} psi. At 100 psi, {gas} to release the parking brake and drive."
-msgstr ""
+msgstr "气压{psi} psi。到100 psi时，{gas}松开驻车制动并起步。"
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "At 100 psi, {gas} to release the parking brake and drive."
-msgstr ""
+msgstr "到100 psi时，{gas}松开驻车制动并起步。"
 
 #. placeholders: {brake_hint}
 msgid "Air ready. {brake_hint} releases the parking brake."
@@ -29976,7 +30094,7 @@ msgstr "个人公路旅行，没有截止时间。"
 #. placeholders: {deadline_game_h}
 msgid ""
 "Delivery deadline starts after loading, {deadline_game_h} hours to deliver."
-msgstr ""
+msgstr "送货截止时间从装货后开始计算，有{deadline_game_h}小时送达。"
 
 #. placeholders: {remaining}, {deadline_appointment}
 msgid "{remaining} hours left to deliver, by {deadline_appointment}."
@@ -30027,37 +30145,37 @@ msgstr ""
 msgid ""
 "You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
 "woke rested."
-msgstr ""
+msgstr "你在场院里又睡了{duration_text}，连续休息了10小时，醒来精神饱满。"
 
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more in the yard, 10 hours of rest in a row, and "
 "woke still tired."
-msgstr ""
+msgstr "你在场院里又睡了{duration_text}，连续休息了10小时，醒来还是很累。"
 
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
 "woke rested."
-msgstr ""
+msgstr "你在场院里又睡了{duration_text}，连续休息了8小时，醒来精神饱满。"
 
 #. placeholders: {duration_text}
 msgid ""
 "You slept {duration_text} more in the yard, 8 hours of rest in a row, and "
 "woke still tired."
-msgstr ""
+msgstr "你在场院里又睡了{duration_text}，连续休息了8小时，醒来还是很累。"
 
 msgid "You slept 10 hours in the yard and woke rested."
-msgstr ""
+msgstr "你在场院里睡了10小时，醒来精神饱满。"
 
 msgid "You slept 10 hours in the yard and woke still tired."
-msgstr ""
+msgstr "你在场院里睡了10小时，醒来还是很累。"
 
 msgid "You slept 8 hours in the yard and woke rested."
-msgstr ""
+msgstr "你在场院里睡了8小时，醒来精神饱满。"
 
 msgid "You slept 8 hours in the yard and woke still tired."
-msgstr ""
+msgstr "你在场院里睡了8小时，醒来还是很累。"
 
 #. placeholders: {engine_off}, {slept}, {clock_text}
 #. one sentence of a longer line
@@ -30069,6 +30187,8 @@ msgid ""
 "{engine_off}{slept} It is {clock_text}. {clocks}{after_clocks} "
 "{deadline_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}{slept}现在是{clock_text}。{clocks}{after_clocks}{deadline_text}{wak"
+"e_air_instruction}"
 
 #. placeholders: {grouped}, {construction_zone_fine_clause}, {grouped2}
 msgid ""
@@ -30092,7 +30212,7 @@ msgstr "路边碎片和过往车辆的气流让卡车增加了百分之{SHOULDER
 
 #. placeholders: {gas}
 msgid "At air ready, {gas} to release the parking brake and drive."
-msgstr ""
+msgstr "气压就绪后，{gas}松开驻车制动并起步。"
 
 msgid ""
 "At air ready, swipe up and hold to release the parking brake, then flick up "
@@ -30103,11 +30223,11 @@ msgstr "气压就绪后，向上滑动并按住，松开驻车制动，再用另
 msgid ""
 "At air ready, {gas} to release the parking brake, then {gear} for first "
 "gear."
-msgstr ""
+msgstr "气压就绪后，{gas}松开驻车制动，然后{gear}挂入1档。"
 
 #. placeholders: {gas}
 msgid "At air ready, {gas} to release the parking brake."
-msgstr ""
+msgstr "气压就绪后，{gas}松开驻车制动。"
 
 #. placeholders: {control_hint}, {control_hint2}
 msgid ""
@@ -30140,12 +30260,12 @@ msgstr "已挂档。向上滑动并按住加速。"
 
 #. placeholders: {gas}
 msgid "In gear. {gas} to accelerate."
-msgstr ""
+msgstr "已挂档。{gas}加速。"
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "{gas} to accelerate."
-msgstr ""
+msgstr "{gas}加速。"
 
 msgid "In gear."
 msgstr "已挂档。"
@@ -30211,32 +30331,32 @@ msgstr "开起来了。"
 
 #. placeholders: {speed}
 msgid " {speed} for your speed."
-msgstr ""
+msgstr " {speed}听车速。"
 
 #. placeholders: {status}
 msgid " {status} for a full report."
-msgstr ""
+msgstr " {status}听完整报告。"
 
 #. placeholders: {help}
 msgid " {help} for all the controls."
-msgstr ""
+msgstr " {help}听所有操作。"
 
 msgid " Brake hard at a hazard warning."
-msgstr ""
+msgstr " 听到危险警告时用力刹车。"
 
 #. placeholders: {stop}
 msgid " {stop} to stop fast."
-msgstr ""
+msgstr " {stop}快速停车。"
 
 msgid "Reminder: turn two fingers right to start the engine."
 msgstr "提醒：双指向右旋转，启动发动机。"
 
 #. placeholders: {engine}
 msgid "Reminder: {engine} to start the engine."
-msgstr ""
+msgstr "提醒：{engine}启动发动机。"
 
 msgid "Reminder: start the engine."
-msgstr ""
+msgstr "提醒：启动发动机。"
 
 #. placeholders: {control_hint}
 msgid "Reminder: press {control_hint} to start the engine."
@@ -30254,7 +30374,7 @@ msgstr "提醒：气压已就绪。"
 #. placeholders: {gas}
 msgid ""
 "Reminder: air is ready. {gas} to release the parking brake and drive."
-msgstr ""
+msgstr "提醒：气压已就绪。{gas}松开驻车制动并起步。"
 
 #. placeholders: {control_hint}
 #. one sentence of a longer line
@@ -30275,7 +30395,7 @@ msgstr "提醒：等气压达到100 psi，再向上滑动并按住，松开驻�
 msgid ""
 "Reminder: wait for air pressure to reach 100 psi, then {gas} to release the "
 "parking brake and drive."
-msgstr ""
+msgstr "提醒：等气压到100 psi，然后{gas}松开驻车制动并起步。"
 
 #. placeholders: {control_hint}
 msgid ""
@@ -30289,10 +30409,10 @@ msgstr "提醒：按住踏板，用另一根手指向上轻扫挂入1档。"
 
 #. placeholders: {gear}
 msgid "Reminder: {gear} for first gear."
-msgstr ""
+msgstr "提醒：{gear}挂入1档。"
 
 msgid "Reminder: shift into first gear."
-msgstr ""
+msgstr "提醒：挂入1档。"
 
 #. placeholders: {control_hint}, {control_hint2}
 msgid ""
@@ -30305,12 +30425,12 @@ msgstr "你的第一趟行程。双指向右旋转，启动发动机。"
 
 #. placeholders: {engine}
 msgid "Your first run. {engine} to start the engine."
-msgstr ""
+msgstr "你的第一趟行程。{engine}启动发动机。"
 
 #. placeholders: {engine}
 #. one sentence of a longer line
 msgid "{engine} to start the engine."
-msgstr ""
+msgstr "{engine}启动发动机。"
 
 msgid "Your first run."
 msgstr "你的第一趟行程。"
@@ -31119,7 +31239,7 @@ msgstr "情况我知道了。注意安全继续开，情况有变再打过来。
 msgid ""
 "{used} {unit} on the pickup drive; delivery window is {hours_value} hours "
 "after loading."
-msgstr ""
+msgstr "提货途中已用{used}{unit}；送货时限为装货后{hours_value}小时。"
 
 #. placeholders: {used}, {unit}, {hours_value}
 msgid "{used} {unit} used of a {hours_value} hour delivery window."
@@ -31154,24 +31274,24 @@ msgstr "司机请求调度协助。"
 
 #. one sentence of a longer line
 msgid "Continue safely to pickup."
-msgstr ""
+msgstr "安全开往提货点。"
 
 #. placeholders: {hours_value}
 #. one sentence of a longer line
 msgid ""
 "The delivery deadline starts after loading, with {hours_value} hours to "
 "deliver."
-msgstr ""
+msgstr "送货截止时间从装货后开始计算，有{hours_value}小时送达。"
 
 #. one sentence of a longer line
 msgid "You have not loaded yet."
-msgstr ""
+msgstr "你还没有装货。"
 
 #. placeholders: {hours_value}
 msgid ""
 "You have not loaded yet. The delivery deadline starts after loading, with "
 "{hours_value} hours to deliver. Continue safely to pickup."
-msgstr ""
+msgstr "你还没有装货。送货截止时间从装货后开始计算，有{hours_value}小时送达。安全开往提货点。"
 
 #. one sentence of a longer line
 msgid "I am marking the delay."
@@ -31528,12 +31648,12 @@ msgstr "后面有警灯，要做例行检查。"
 msgid ""
 "Lights behind you for a routine inspection. {touch_signal} to signal, then "
 "stop on the shoulder."
-msgstr ""
+msgstr "后面有警灯，要做例行检查。{touch_signal}打转向灯，然后停到路肩。"
 
 #. placeholders: {touch_signal}
 #. one sentence of a longer line
 msgid "{touch_signal} to signal, then stop on the shoulder."
-msgstr ""
+msgstr "{touch_signal}打转向灯，然后停到路肩。"
 
 #. placeholders: {control_hint}
 msgid ""
@@ -31622,15 +31742,15 @@ msgid ""
 msgstr "一名州警从旁边经过时看了看卡车，发现了{detail}。他要把你叫过去做一次绕车检查。"
 
 msgid "police officer"
-msgstr ""
+msgstr "警察"
 
 msgid "trooper"
-msgstr ""
+msgstr "州警"
 
 #. placeholders: {officer}, {detail}
 #. one sentence of a longer line
 msgid "A {officer} saw {detail} and wants a look at the truck."
-msgstr ""
+msgstr "一名{officer}看到了{detail}，想检查一下卡车。"
 
 #. one sentence of a longer line
 msgid "Lights and siren behind you."
@@ -31640,16 +31760,16 @@ msgstr "后面有警灯和警笛。"
 msgid ""
 "Lights and siren behind you. A {officer} saw {detail} and wants a look at "
 "the truck."
-msgstr ""
+msgstr "后面有警灯和警笛。一名{officer}看到了{detail}，想检查一下卡车。"
 
 #. placeholders: {officer}, {seen}
 #. one sentence of a longer line
 msgid "A {officer} saw {seen}."
-msgstr ""
+msgstr "一名{officer}看到了{seen}。"
 
 #. placeholders: {officer}, {seen}
 msgid "Lights and siren behind you. A {officer} saw {seen}."
-msgstr ""
+msgstr "后面有警灯和警笛。一名{officer}看到了{seen}。"
 
 msgid "observed"
 msgstr "observed"
@@ -31659,19 +31779,19 @@ msgstr "路边拦停"
 
 #. placeholders: {prefix}
 msgid "{prefix} Double tap to signal, then stop on the shoulder."
-msgstr ""
+msgstr "{prefix}双击打转向灯，然后停到路肩。"
 
 #. placeholders: {prefix}, {signal}
 msgid "{prefix} {signal} to signal, then stop on the shoulder."
-msgstr ""
+msgstr "{prefix}{signal}打转向灯，然后停到路肩。"
 
 #. placeholders: {prefix}, {control_hint}
 msgid "{prefix} Signal with {control_hint} and stop on the shoulder."
-msgstr ""
+msgstr "{prefix}用{control_hint}打转向灯，然后停到路肩。"
 
 #. placeholders: {prefix}
 msgid "{prefix} Signal and stop on the shoulder."
-msgstr ""
+msgstr "{prefix}打转向灯，然后停到路肩。"
 
 #. placeholders: {damage_pct}
 msgid ""
@@ -31846,12 +31966,12 @@ msgstr "目的地出口又在前方了。双击打转向灯。"
 
 #. placeholders: {touch_signal}
 msgid "Destination exit ahead again. {touch_signal} to signal."
-msgstr ""
+msgstr "目的地出口又在前方了。{touch_signal}打转向灯。"
 
 #. placeholders: {touch_signal}
 #. one sentence of a longer line
 msgid "{touch_signal} to signal."
-msgstr ""
+msgstr "{touch_signal}打转向灯。"
 
 #. placeholders: {control_hint}
 msgid "Destination exit ahead again. Press {control_hint} to signal."
@@ -31878,12 +31998,12 @@ msgstr "你已经掉头，目的地出口又在前方了。双击打转向灯驶
 msgid ""
 "You turned around, and the destination exit is ahead again. {touch_signal} "
 "to signal for it."
-msgstr ""
+msgstr "你掉头了，目的地出口又在前方。{touch_signal}为它打转向灯。"
 
 #. placeholders: {touch_signal}
 #. one sentence of a longer line
 msgid "{touch_signal} to signal for it."
-msgstr ""
+msgstr "{touch_signal}为它打转向灯。"
 
 #. placeholders: {control_hint}
 #. one sentence of a longer line
@@ -31913,12 +32033,12 @@ msgstr "正在入口等候。双击继续。"
 
 #. placeholders: {gesture}
 msgid "Holding at the entrance. {gesture} to continue."
-msgstr ""
+msgstr "在入口处等待。{gesture}继续。"
 
 #. placeholders: {gesture}
 #. one sentence of a longer line
 msgid "{gesture} to continue."
-msgstr ""
+msgstr "{gesture}继续。"
 
 #. placeholders: {control_hint}
 msgid "Holding at the entrance. Press {control_hint} to continue."
@@ -32479,7 +32599,7 @@ msgstr "巡航恢复，{speed_value}{exit_note}。"
 
 #. placeholders: {next}
 msgid "High idle {next} RPM."
-msgstr ""
+msgstr "高怠速{next} RPM。"
 
 #. placeholders: {speed_text}, {speed_text2}
 msgid "Cruise speed {speed_text}. Ramp approach {speed_text2}."
@@ -32699,12 +32819,12 @@ msgstr "转向灯保持{stays}。再次双击取消驶出。"
 
 #. placeholders: {stays}, {touch_signal}
 msgid "Signal stays {stays}. {touch_signal} again to cancel the exit."
-msgstr ""
+msgstr "转向灯保持{stays}。再次{touch_signal}取消驶出。"
 
 #. placeholders: {touch_signal}
 #. one sentence of a longer line
 msgid "{touch_signal} again to cancel the exit."
-msgstr ""
+msgstr "再次{touch_signal}取消驶出。"
 
 #. placeholders: {control_hint}
 #. one sentence of a longer line
@@ -32803,11 +32923,11 @@ msgstr "向下长滑，拉起驻车制动并靠台。"
 
 #. placeholders: {gesture}
 msgid "{gesture} to set the parking brake and check in."
-msgstr ""
+msgstr "{gesture}拉上驻车制动并报到。"
 
 #. placeholders: {gesture}
 msgid "{gesture} to set the parking brake and dock."
-msgstr ""
+msgstr "{gesture}拉上驻车制动并靠上码头。"
 
 #. placeholders: {key}
 #. one sentence of a longer line
@@ -33358,36 +33478,36 @@ msgid "Rest-stop planning unavailable during a police stop."
 msgstr "警察拦停期间无法规划休息停靠点。"
 
 msgid "trooper stop"
-msgstr ""
+msgstr "州警拦停"
 
 #. placeholders: {stop_kind}
 #. one sentence of a longer line
 msgid "Double tap to signal the {stop_kind}."
-msgstr ""
+msgstr "双击为{stop_kind}打转向灯。"
 
 #. placeholders: {stop_kind}
 msgid "Resolve the police stop first. Double tap to signal the {stop_kind}."
-msgstr ""
+msgstr "先处理完警察拦停。双击为{stop_kind}打转向灯。"
 
 #. placeholders: {touch_signal}, {stop_kind}
 msgid ""
 "Resolve the police stop first. {touch_signal} to signal the {stop_kind}."
-msgstr ""
+msgstr "先处理完警察拦停。{touch_signal}为{stop_kind}打转向灯。"
 
 #. placeholders: {touch_signal}, {stop_kind}
 #. one sentence of a longer line
 msgid "{touch_signal} to signal the {stop_kind}."
-msgstr ""
+msgstr "{touch_signal}为{stop_kind}打转向灯。"
 
 #. placeholders: {exit_hint}, {stop_kind}
 #. one sentence of a longer line
 msgid "Press {exit_hint} to signal the {stop_kind}."
-msgstr ""
+msgstr "按{exit_hint}为{stop_kind}打转向灯。"
 
 #. placeholders: {exit_hint}, {stop_kind}
 msgid ""
 "Resolve the police stop first. Press {exit_hint} to signal the {stop_kind}."
-msgstr ""
+msgstr "先处理完警察拦停。按{exit_hint}为{stop_kind}打转向灯。"
 
 msgid "Resolve the police stop first."
 msgstr "先处理完警察拦停。"
@@ -33409,12 +33529,12 @@ msgstr "停到称重站，然后双击登记。"
 #. placeholders: {name}, {check_in}
 msgid ""
 "On the ramp for {name}. Stop at the scale, then {check_in} to check in."
-msgstr ""
+msgstr "已驶上{name}的匝道。在称重站停车，然后{check_in}报到。"
 
 #. placeholders: {check_in}
 #. one sentence of a longer line
 msgid "Stop at the scale, then {check_in} to check in."
-msgstr ""
+msgstr "在称重站停车，然后{check_in}报到。"
 
 #. placeholders: {name}, {rest_hint}
 msgid ""
@@ -33587,7 +33707,7 @@ msgstr "后面有警灯和警笛，要查工时记录。"
 msgid ""
 "Lights and siren behind you for a log check. {touch_signal} to signal, then "
 "stop on the shoulder."
-msgstr ""
+msgstr "后面有警灯和警笛，要查工时记录。{touch_signal}打转向灯，然后停到路肩。"
 
 #. placeholders: {control_hint}
 msgid ""
@@ -33780,7 +33900,7 @@ msgstr " 提前向下滑动并按住刹车。"
 
 #. placeholders: {brake}
 msgid " {brake} to brake well before it."
-msgstr ""
+msgstr " {brake}，提前充分刹车。"
 
 msgid " Brake well before it."
 msgstr " 提前刹车。"
@@ -33853,7 +33973,7 @@ msgstr " 在大门前提前向下滑动并按住刹车。"
 
 #. placeholders: {brake}
 msgid " {brake} to brake well before the gate."
-msgstr ""
+msgstr " {brake}，在大门前提前充分刹车。"
 
 msgid " Brake well before the gate."
 msgstr " 在大门前提前刹车。"
@@ -34309,7 +34429,7 @@ msgstr "ELD命令：三指轻点，打开“工时与时钟”。"
 
 #. placeholders: {list}
 msgid "ELD commands: {list} and open Hours and clock."
-msgstr ""
+msgstr "ELD命令：{list}，打开“工时与时钟”。"
 
 #. placeholders: {control_name}, {control_name2}, {control_name3}
 msgid ""
@@ -35319,7 +35439,7 @@ msgstr "个人公路旅行，没有截止时间"
 
 #. placeholders: {f}
 msgid "delivery deadline starts after loading, {f} hours to deliver"
-msgstr ""
+msgstr "送货截止时间从装货后开始计算，有{f}小时送达"
 
 #. placeholders: {f}, {deadline_appointment}
 msgid "{f} hours before the deadline, due {deadline_appointment}"
@@ -35623,7 +35743,7 @@ msgstr "在检查站停车区睡不好。重置驾驶工时。疲劳仍在，截
 
 msgid ""
 "Poor sleep at the chain control. Resets hours of service. Fatigue remains."
-msgstr ""
+msgstr "在防滑链检查站睡得不好。驾驶工时重置。疲劳仍在。"
 
 msgid "Emergency shoulder sleep"
 msgstr "紧急路肩睡觉"
@@ -35637,7 +35757,7 @@ msgstr "在路肩上睡不好。重置驾驶工时。疲劳仍在，可能会收
 msgid ""
 "Poor sleep on the shoulder. Resets hours of service. Fatigue remains, "
 "possible ticket, and possible minor truck damage."
-msgstr ""
+msgstr "在路肩睡得不好。驾驶工时重置。疲劳仍在，可能被开罚单，卡车也可能轻微受损。"
 
 msgid "Every driving command by name, in groups."
 msgstr "按名称列出所有驾驶指令，分组显示。"
@@ -36135,11 +36255,11 @@ msgstr "电台"
 #. placeholders: {page}, {words}
 #. one sentence of a longer line
 msgid "{page} {words} for the next page."
-msgstr ""
+msgstr "{page}{words}翻到下一页。"
 
 #. placeholders: {title}, {count}, {what}, {page}, {words}
 msgid "{title}. {count} {what}. {page} {words} for the next page."
-msgstr ""
+msgstr "{title}。{count}{what}。{page}{words}翻到下一页。"
 
 #. placeholders: {count}
 #. one sentence of a longer line
@@ -37108,7 +37228,7 @@ msgstr "你的工作日将在{hours_text2}后、{cutoff}结束。"
 
 #. placeholders: {f}
 msgid "Delivery deadline starts after loading, {f} hours to deliver."
-msgstr ""
+msgstr "送货截止时间从装货后开始计算，有{f}小时送达。"
 
 #. placeholders: {f}
 msgid "The delivery deadline will be in {f} hours."
@@ -38470,44 +38590,44 @@ msgstr "上一杯咖啡仍在生效，这杯不会提神。"
 
 #. placeholders: {duration_text}
 msgid "Sleep {duration_text} more in the yard to finish a 10-hour reset"
-msgstr ""
+msgstr "在场院里再睡{duration_text}，就能完成10小时重置"
 
 msgid ""
 "Your rest since you parked counts. Full reset and fresh hours of service in "
 "the yard. Sleep takes off 8 points of fatigue an hour."
-msgstr ""
+msgstr "停车以来的休息都算数。在场院里完全重置，驾驶工时重新开始。睡眠每小时减少8点疲劳。"
 
 #. placeholders: {duration_text}
 msgid "Sleep {duration_text} more in the yard to finish an 8-hour reset"
-msgstr ""
+msgstr "在场院里再睡{duration_text}，就能完成8小时重置"
 
 msgid "Sleep 10 hours in the yard"
-msgstr ""
+msgstr "在场院里睡10小时"
 
 msgid ""
 "Full 10-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 10 "
 "hours."
-msgstr ""
+msgstr "出发前在场院里完整休息10小时。重置驾驶工时。睡眠每小时减少8点疲劳。时钟和截止时间推进10小时。"
 
 msgid ""
 "Full 10-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock advances 10 hours."
-msgstr ""
+msgstr "出发前在场院里完整休息10小时。重置驾驶工时。睡眠每小时减少8点疲劳。时钟推进10小时。"
 
 msgid "Sleep 8 hours in the yard"
-msgstr ""
+msgstr "在场院里睡8小时"
 
 msgid ""
 "Full 8-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock and deadline advance 8 "
 "hours."
-msgstr ""
+msgstr "出发前在场院里完整休息8小时。重置驾驶工时。睡眠每小时减少8点疲劳。时钟和截止时间推进8小时。"
 
 msgid ""
 "Full 8-hour rest in the yard before departing. Resets hours of service. "
 "Sleep takes off 8 points of fatigue an hour. Clock advances 8 hours."
-msgstr ""
+msgstr "出发前在场院里完整休息8小时。重置驾驶工时。睡眠每小时减少8点疲劳。时钟推进8小时。"
 
 msgid "Held at the chain control."
 msgstr "被防滑链检查站拦下。"
@@ -38516,13 +38636,13 @@ msgid "Sleep at the chain control"
 msgstr "在检查站睡觉"
 
 msgid "You are still parked in the yard."
-msgstr ""
+msgstr "你还停在场院里。"
 
 msgid "Sleep in the yard"
-msgstr ""
+msgstr "在场院里睡觉"
 
 msgid "You have already left the yard."
-msgstr ""
+msgstr "你已经离开场院了。"
 
 msgid "Cancel"
 msgstr "取消"
@@ -38536,7 +38656,7 @@ msgid ""
 msgstr "在检查站停车区休息不好。重置驾驶工时。截止时间继续计时。"
 
 msgid "Poor rest at the chain control. Resets hours of service."
-msgstr ""
+msgstr "在防滑链检查站休息不好。重置驾驶工时。"
 
 msgid "Cancel and keep looking for a safe stop"
 msgstr "取消，继续找安全的停靠点"
@@ -38553,7 +38673,7 @@ msgid ""
 msgstr "休息不好，可能收到罚单，卡车可能轻微损坏，还会损失截止时间。"
 
 msgid "Poor rest, possible ticket, and possible minor truck damage."
-msgstr ""
+msgstr "休息不好，可能收到罚单，卡车可能轻微损坏。"
 
 #. one sentence of a longer line
 msgid "The deadline keeps running."
@@ -38574,26 +38694,28 @@ msgstr "{title}。{reason}休息质量不佳的10小时；如果启用工时规�
 msgid ""
 "{title}. {reason} 10 hours of poor rest, hours of service reset if "
 "enforced. {current}"
-msgstr ""
+msgstr "{title}。{reason}休息质量不佳的10小时；如果启用工时规则，则重置驾驶工时。{current}"
 
 msgid " The deadline keeps running."
-msgstr ""
+msgstr " 截止时间继续计时。"
 
 #. placeholders: {deadline}, {current}
 #. one sentence of a longer line
 msgid "Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
-msgstr ""
+msgstr "睡眠每小时减少8点疲劳。{deadline}{current}"
 
 #. placeholders: {reason}, {hours}
 #. one sentence of a longer line
 msgid "{reason} Full {hours}-hour rest, hours of service reset if enforced."
-msgstr ""
+msgstr "{reason}完整休息{hours}小时；如果启用工时规则，则重置驾驶工时。"
 
 #. placeholders: {title}, {reason}, {hours}, {deadline}, {current}
 msgid ""
 "{title}. {reason} Full {hours}-hour rest, hours of service reset if "
 "enforced. Sleep takes off 8 points of fatigue an hour.{deadline} {current}"
 msgstr ""
+"{title}。{reason}完整休息{hours}小时；如果启用工时规则，则重置驾驶工时。睡眠每小时减少8点疲劳。{deadline}{curren"
+"t}"
 
 #. one sentence of a longer line
 msgid "Ticket and light damage possible."
@@ -38620,38 +38742,39 @@ msgid ""
 "{title}. {reason} Emergency shoulder sleep: 10 hours of poor rest, hours of "
 "service reset if enforced. Ticket and light damage possible. {current}"
 msgstr ""
+"{title}。{reason}紧急在路肩睡觉：休息质量差，共10小时；如果启用工时规则，则重置驾驶工时。可能有罚单和轻微损坏。{current}"
 
 msgid "Yard sleep canceled."
-msgstr ""
+msgstr "已取消在场院睡觉。"
 
 msgid "Shoulder sleep canceled. Back on the road."
-msgstr ""
+msgstr "已取消在路肩睡觉。回到路上。"
 
 #. one sentence of a longer line
 msgid "Swipe up and hold to release it and drive."
-msgstr ""
+msgstr "向上滑动并按住，松开后起步。"
 
 #. placeholders: {prefix}
 msgid ""
 "{prefix} Parking brake set. Swipe up and hold to release it and drive."
-msgstr ""
+msgstr "{prefix}驻车制动已拉上。向上滑动并按住，松开后起步。"
 
 #. placeholders: {gas}
 #. one sentence of a longer line
 msgid "{gas} to release it and drive."
-msgstr ""
+msgstr "{gas}松开后起步。"
 
 #. placeholders: {prefix}, {gas}
 msgid "{prefix} Parking brake set. {gas} to release it and drive."
-msgstr ""
+msgstr "{prefix}驻车制动已拉上。{gas}松开后起步。"
 
 #. placeholders: {prefix}
 msgid "{prefix} Parking brake set."
-msgstr ""
+msgstr "{prefix}驻车制动已拉上。"
 
 #. placeholders: {prefix}, {hint}
 msgid "{prefix} Parking brake set, {hint} releases it."
-msgstr ""
+msgstr "{prefix}驻车制动已拉上，{hint}可以松开。"
 
 msgid "Ramp curve"
 msgstr "匝道弯"
@@ -39776,7 +39899,7 @@ msgstr "驻车制动已拉起。向上滑动并按住，松开后起步。"
 
 #. placeholders: {gas}
 msgid "Parking brake set. {gas} to release it and drive."
-msgstr ""
+msgstr "驻车制动已拉上。{gas}松开后起步。"
 
 #. placeholders: {brake_hint}
 msgid "Parking brake set. Press {brake_hint} to release it."
@@ -39843,7 +39966,7 @@ msgid "Engine at redline. Engine wear {wear} percent.{band_clause}"
 msgstr "发动机转速到红线了。发动机磨损百分之{wear}。{band_clause}"
 
 msgid "Not enough air for the horn."
-msgstr ""
+msgstr "气压不够，按不响喇叭。"
 
 msgid "Horn cut out, low air pressure."
 msgstr "喇叭不响了，气压低。"
@@ -40214,7 +40337,7 @@ msgstr "{speed} 位于 {zone} 区域中。"
 msgid ""
 "Lights and siren behind you. {speed} in a {zone} zone. {touch_signal} to "
 "signal, then stop on the shoulder."
-msgstr ""
+msgstr "后面有警灯和警笛。在限速{zone}的路段开到{speed}。{touch_signal}打转向灯，然后停到路肩。"
 
 #. placeholders: {speed}, {zone}
 msgid ""
@@ -40288,7 +40411,7 @@ msgstr "绕过称重站执法。"
 msgid ""
 "Scale bypass enforcement. Lights and siren behind you. {touch_signal} to "
 "signal, then stop on the shoulder."
-msgstr ""
+msgstr "绕过称重站被查。后面有警灯和警笛。{touch_signal}打转向灯，然后停到路肩。"
 
 #. placeholders: {control_hint}
 msgid ""
@@ -40326,7 +40449,7 @@ msgstr "不安全设备拦停。"
 msgid ""
 "Unsafe equipment stop. Lights and siren behind you. {touch_signal} to "
 "signal, then stop on the shoulder."
-msgstr ""
+msgstr "车况不安全被拦停。后面有警灯和警笛。{touch_signal}打转向灯，然后停到路肩。"
 
 #. placeholders: {control_hint}
 msgid ""
@@ -40488,12 +40611,12 @@ msgstr "发动机熄火。双指向右旋转，重新启动。"
 
 #. placeholders: {gesture}
 msgid "Engine stalled. {gesture} to restart."
-msgstr ""
+msgstr "发动机熄火。{gesture}重新启动。"
 
 #. placeholders: {gesture}
 #. one sentence of a longer line
 msgid "{gesture} to restart."
-msgstr ""
+msgstr "{gesture}重新启动。"
 
 #. placeholders: {control_hint}
 msgid "Engine stalled. Press {control_hint} to restart."
@@ -40511,30 +40634,30 @@ msgstr "发动机熄火。双指向右旋转重新启动，再按住踏板，用
 
 #. placeholders: {engine}, {gear}
 msgid "Engine stalled. {engine} to restart, then {gear} for first gear."
-msgstr ""
+msgstr "发动机熄火。{engine}重新启动，然后{gear}挂入1档。"
 
 #. placeholders: {engine}, {gear}
 #. one sentence of a longer line
 msgid "{engine} to restart, then {gear} for first gear."
-msgstr ""
+msgstr "{engine}重新启动，然后{gear}挂入1档。"
 
 #. placeholders: {engine}
 msgid "Engine stalled. {engine} to restart."
-msgstr ""
+msgstr "发动机熄火。{engine}重新启动。"
 
 #. placeholders: {engine}
 #. one sentence of a longer line
 msgid "{engine} to restart."
-msgstr ""
+msgstr "{engine}重新启动。"
 
 #. placeholders: {gear}
 msgid "Engine stalled. Restart, then {gear} for first gear."
-msgstr ""
+msgstr "发动机熄火。重新启动，然后{gear}挂入1档。"
 
 #. placeholders: {gear}
 #. one sentence of a longer line
 msgid "Restart, then {gear} for first gear."
-msgstr ""
+msgstr "重新启动，然后{gear}挂入1档。"
 
 #. placeholders: {control_hint}, {control_hint2}, {control_name}
 msgid ""
@@ -41068,7 +41191,7 @@ msgstr "拒不停车警告。"
 msgid ""
 "Failure-to-stop warning. {touch_signal} to signal, then stop on the "
 "shoulder."
-msgstr ""
+msgstr "未停车警告。{touch_signal}打转向灯，然后停到路肩。"
 
 #. placeholders: {control_hint}
 msgid ""
@@ -41140,71 +41263,77 @@ msgstr "你还挂着倒挡，正远离目的地。"
 msgid ""
 "Check your Game Center sign-in, open your Game Center achievements or "
 "leaderboards, or sync your earned progress now."
-msgstr ""
+msgstr "查看你的Game Center登录状态，打开Game Center成就或排行榜，或者立即同步你已获得的进度。"
 
+# same as English
 msgid "Game Center"
-msgstr ""
+msgstr "Game Center"
 
 #. placeholders: {display_name}
 msgid "Game Center: signed in as {display_name}"
-msgstr ""
+msgstr "Game Center：已用{display_name}登录"
 
 msgid "Game Center: signing in"
-msgstr ""
+msgstr "Game Center：正在登录"
 
 msgid "Sign in to Game Center"
-msgstr ""
+msgstr "登录Game Center"
 
 msgid "Game Center: unavailable"
-msgstr ""
+msgstr "Game Center：不可用"
 
 msgid "Signing in to Game Center."
-msgstr ""
+msgstr "正在登录Game Center。"
 
 msgid "Game Center is only available on iPhone and iPad."
-msgstr ""
+msgstr "Game Center只能在iPhone和iPad上使用。"
 
 msgid "Sign in to Game Center first."
-msgstr ""
+msgstr "请先登录Game Center。"
 
-#. placeholders: {label}
-msgid "Opening {label}."
-msgstr ""
+msgid "Opening Game Center achievements."
+msgstr "正在打开Game Center成就。"
+
+msgid "Opening Game Center leaderboards."
+msgstr "正在打开Game Center排行榜。"
+
+msgid "Opening Game Center."
+msgstr "正在打开Game Center。"
 
 #. placeholders: {achievements}, {scores}
 msgid ""
 "Sent {achievements} achievements and {scores} leaderboards to Game Center."
-msgstr ""
+msgstr "已向Game Center发送{achievements}项成就和{scores}个排行榜成绩。"
 
 msgid "Your Game Center account status. Activate to sign in."
-msgstr ""
+msgstr "你的Game Center账户状态。激活即可登录。"
 
 msgid "Open Game Center"
-msgstr ""
+msgstr "打开Game Center"
 
 msgid "Open the Apple Game Center dashboard."
-msgstr ""
+msgstr "打开Apple Game Center面板。"
 
 msgid "Game Center achievements"
-msgstr ""
+msgstr "Game Center成就"
 
 msgid "View your unlocked Freight Fate achievements in Game Center."
-msgstr ""
+msgstr "在Game Center查看你已解锁的Freight Fate成就。"
 
 msgid "Game Center leaderboards"
-msgstr ""
+msgstr "Game Center排行榜"
 
 msgid "Compare your miles, deliveries, earnings, level, and streaks."
-msgstr ""
+msgstr "比较你的里程、配送次数、收入、等级和连续纪录。"
 
 msgid "Sync progress now"
-msgstr ""
+msgstr "立即同步进度"
 
 msgid "Send your earned achievements and career stats to Game Center."
-msgstr ""
+msgstr "把你已获得的成就和职业数据发送到Game Center。"
 
 msgid "Return to the main menu."
-msgstr ""
+msgstr "返回主菜单。"
 
 msgid ""
 "Up and Down choose a group of sounds, Enter opens it, Escape goes back. "
@@ -41241,12 +41370,12 @@ msgstr "{name}不在这份游戏副本里。"
 #. placeholders: {name}, {sentence_start}
 msgid ""
 "{name} is not in this copy of the game. {sentence_start} still explains it."
-msgstr ""
+msgstr "这个版本的游戏里没有{name}。{sentence_start}仍会讲解它。"
 
 #. placeholders: {sentence_start}
 #. one sentence of a longer line
 msgid "{sentence_start} still explains it."
-msgstr ""
+msgstr "{sentence_start}仍会讲解它。"
 
 #. one sentence of a longer line
 msgid "F1 still explains it."
@@ -41837,7 +41966,7 @@ msgid ""
 msgstr "查看在岗司机、orinks.net账户、云备份与恢复，以及Discord状态。"
 
 msgid "Check your Game Center sign-in, achievements, and leaderboards."
-msgstr ""
+msgstr "查看你的Game Center登录状态、成就和排行榜。"
 
 msgid "How to play"
 msgstr "玩法说明"
@@ -42022,7 +42151,7 @@ msgstr "双指向下轻扫两次退出。"
 
 #. placeholders: {back}
 msgid "{back} twice to leave."
-msgstr ""
+msgstr "按{back}两次离开。"
 
 msgid "Escape twice within two seconds to leave."
 msgstr "在两秒内按两次Escape即可离开。"
@@ -42303,10 +42432,10 @@ msgstr "车道保持完全：卡车保持车道，向左或向右轻扫即可变
 
 #. placeholders: {lanes}
 msgid "Lane keeping full: the truck holds the lane, {lanes}."
-msgstr ""
+msgstr "车道保持为完全：卡车保持车道，{lanes}。"
 
 msgid "Lane keeping full: the truck holds the lane."
-msgstr ""
+msgstr "车道保持为完全：卡车保持车道。"
 
 #. placeholders: {control_name}, {control_name2}
 msgid ""
@@ -42368,15 +42497,15 @@ msgid "Clean"
 msgstr "原声"
 
 msgid "Center"
-msgstr ""
+msgstr "居中"
 
 #. placeholders: {p}
 msgid "{p} percent left"
-msgstr ""
+msgstr "偏左百分之{p}"
 
 #. placeholders: {p}
 msgid "{p} percent right"
-msgstr ""
+msgstr "偏右百分之{p}"
 
 msgid ""
 "Off plays the full dial, including real public streams and personal "
@@ -42534,7 +42663,7 @@ msgstr "按一下{control_brake}会松开它，踩油门也会。"
 msgid ""
 "With Toggle pedals off, tap the brake, then press it again and hold half a "
 "second."
-msgstr ""
+msgstr "切换式踏板关闭时，轻点一下刹车，然后再按住半秒。"
 
 #. placeholders: {control_brake}
 msgid ""
@@ -42543,9 +42672,11 @@ msgid ""
 "{control_brake} releases it, and so does the accelerator. Presets never "
 "change this."
 msgstr ""
+"切换式踏板关闭时，轻点一下刹车，然后再按住半秒。一声咔哒，表示刹车现在会自己保持。按一下{control_brake}即可松开，踩油门也可以。预设永远不"
+"会改变这一项。"
 
 msgid "Toggle pedals"
-msgstr ""
+msgstr "切换式踏板"
 
 msgid ""
 "Press and release gas or brake to keep it on. Press it again to let it go, "
@@ -42554,6 +42685,8 @@ msgid ""
 "Reverse or Shift up in Driving commands, Gears and engine brake. This "
 "replaces Latching brake while on."
 msgstr ""
+"按下并松开油门或刹车，它会一直保持。再按一次就松开，按另一个踏板就切换。在手柄上，把刹车扳机扣到底是紧急制动。要改变方向，先停车，然后在驾驶命令的“档位"
+"与发动机制动”里选择倒档或升档。打开时会取代锁定刹车。"
 
 msgid "Predictive cruise"
 msgstr "预见性巡航"
@@ -42738,13 +42871,13 @@ msgstr "驾驶事件语音：{event_voice_label}"
 
 #. placeholders: {pan_label}
 msgid "Driving voice pan: {pan_label}"
-msgstr ""
+msgstr "驾驶语音声像：{pan_label}"
 
 msgid ""
 "Where the driving event voice sits in stereo, from 100 percent left through "
 "center to 100 percent right. Applies to driving announcements when the "
 "driving voice supports stereo panning."
-msgstr ""
+msgstr "驾驶事件语音在立体声中的位置，从偏左百分之100经过居中到偏右百分之100。驾驶语音支持立体声声像时，用于驾驶播报。"
 
 #. placeholders: {output_label}
 msgid "Output: {output_label}"
@@ -43263,16 +43396,16 @@ msgstr "{up}升档。"
 msgid ""
 "Automatic shifts for you. In manual, the clutch works itself. {up} to shift "
 "up."
-msgstr ""
+msgstr "自动档会替你换档。手动档下，离合会自动操作。{up}升档。"
 
 #. placeholders: {down}
 msgid ""
 "Automatic shifts for you. In manual, the clutch works itself. {down} to "
 "shift down."
-msgstr ""
+msgstr "自动档会替你换档。手动档下，离合会自动操作。{down}降档。"
 
 msgid "Automatic shifts for you. In manual, the clutch works itself."
-msgstr ""
+msgstr "自动档会替你换档。手动档下，离合会自动操作。"
 
 #. placeholders: {Metric}
 msgid "Units: {Metric}"
@@ -43569,28 +43702,28 @@ msgid ""
 "All assists turns on every assist, sets descent speed control to Strong, "
 "and sets lane keeping to full: the truck holds the lane,{lanes} and your "
 "destination exit is taken for you."
-msgstr ""
+msgstr "全部辅助会开启所有辅助，把下坡速度控制设为强，车道保持设为完全：卡车保持车道，{lanes}目的地出口也会替你驶入。"
 
 #. one sentence of a longer line
 msgid ""
 "Balanced adds partial lane keeping, Standard descent speed control, and "
 "facility stopping assistance."
-msgstr ""
+msgstr "均衡会加上部分车道保持、标准档下坡速度控制和厂区停车辅助。"
 
 #. one sentence of a longer line
 msgid "Changing one assist makes this Custom."
-msgstr ""
+msgstr "改动任何一项辅助会让这里变成自定义。"
 
 #. one sentence of a longer line
 msgid ""
 "Presets never change pacing, hours rules, transmission, weather, or hazards."
-msgstr ""
+msgstr "预设从不改变节奏、工时规则、变速箱、天气或危险。"
 
 #. one sentence of a longer line
 msgid ""
 "Realistic turns on every assist except facility stopping assistance, sets "
 "descent speed control to Light, and leaves lane keeping off."
-msgstr ""
+msgstr "写实会开启除厂区停车辅助以外的所有辅助，把下坡速度控制设为轻，并让车道保持保持关闭。"
 
 #. placeholders: {lanes}
 msgid ""
@@ -43603,10 +43736,13 @@ msgid ""
 "Custom. You still choose routes and handle yards and docks. Presets never "
 "change pacing, hours rules, transmission, weather, or hazards."
 msgstr ""
+"写实会开启除厂区停车辅助以外的所有辅助，把下坡速度控制设为轻，并让车道保持保持关闭。均衡会加上部分车道保持、标准档下坡速度控制和厂区停车辅助。全部辅助会"
+"开启所有辅助，把下坡速度控制设为强，车道保持设为完全：卡车保持车道，{lanes}目的地出口也会替你驶入。改动任何一项辅助会让这里变成自定义。路线仍由你"
+"选择，场院和码头也由你处理。预设从不改变节奏、工时规则、变速箱、天气或危险。"
 
 #. one sentence of a longer line
 msgid "You still choose routes and handle yards and docks."
-msgstr ""
+msgstr "路线仍由你选择，场院和码头也由你处理。"
 
 msgid ""
 "Realistic turns on every assist except facility stopping assistance, sets "
@@ -43628,6 +43764,7 @@ msgid ""
 "for half a second. A click means the brake now holds by itself. Brake again "
 "or accelerate to release it. Presets never change this."
 msgstr ""
+"切换式踏板关闭时，短暂刹一下，抬起手指，然后再向下滑动并按住半秒。一声咔哒，表示刹车现在会自己保持。再刹一次或踩油门即可松开。预设永远不会改变这一项。"
 
 #. one sentence of a longer line
 msgid "A click means the brake now holds by itself."
@@ -43635,7 +43772,7 @@ msgstr "一声咔哒，表示刹车现在会自己保持。"
 
 #. one sentence of a longer line
 msgid "Brake again or accelerate to release it."
-msgstr ""
+msgstr "再刹一次或踩油门即可松开。"
 
 #. one sentence of a longer line
 msgid "Presets never change this."
@@ -43646,7 +43783,7 @@ msgstr "预设永远不会改变这一项。"
 msgid ""
 "With Toggle pedals off, brake briefly, lift, then {brake} again for half a "
 "second."
-msgstr ""
+msgstr "切换式踏板关闭时，短暂刹一下，抬起手指，然后再{brake}半秒。"
 
 #. placeholders: {brake}
 msgid ""
@@ -43654,6 +43791,7 @@ msgid ""
 "second. A click means the brake now holds by itself. Brake again or "
 "accelerate to release it. Presets never change this."
 msgstr ""
+"切换式踏板关闭时，短暂刹一下，抬起手指，然后再{brake}半秒。一声咔哒，表示刹车现在会自己保持。再刹一次或踩油门即可松开。预设永远不会改变这一项。"
 
 #. one sentence of a longer line
 msgid ""
@@ -43683,7 +43821,7 @@ msgid ""
 "Bends that demand slowing are called before they arrive, like Sharp left, "
 "half a mile, advise 35. Bends you are already slow enough for stay silent. "
 "Presets never change this."
-msgstr ""
+msgstr "需要减速的弯道会在到达前播报，比如“急左弯，半英里，建议35”。你的车速已经够慢的弯道不会播报。预设永远不会改变这一项。"
 
 #. one sentence of a longer line
 msgid ""
@@ -43720,6 +43858,8 @@ msgid ""
 "roads. It eases off early for the next turn or the next lower limit. "
 "Braking cancels it. Presets never change this."
 msgstr ""
+"在厂区道路、大门和施工区等低速区，巡航可以保持你当前的速度。到开阔道路上它会交回普通巡航。遇到下一个转弯或下一个更低的限速，它会提前收油。踩刹车会取消。"
+"预设永远不会改变这一项。"
 
 #. placeholders: {lean}
 msgid ""
@@ -43747,7 +43887,7 @@ msgstr "完全档下，向左或向右轻扫就会变道。"
 
 #. placeholders: {lanes}
 msgid " On full, {lanes}."
-msgstr ""
+msgstr " 完全档下，{lanes}。"
 
 #. placeholders: {full}
 #. one sentence of a longer line
@@ -43757,6 +43897,8 @@ msgid ""
 "exit.{full} Partial follows bends but lets the truck drift, and lane "
 "changes and speed are yours."
 msgstr ""
+"完全会保持车道，从施工区封闭的车道移出，并在不打转向灯的情况下驶入你的出口和开放的称重站，包括目的地出口。{full}部分会顺着弯道打方向，但会让卡车漂"
+"移，变道和速度由你掌握。"
 
 #. placeholders: {full}, {lean}
 msgid ""
@@ -43772,6 +43914,10 @@ msgid ""
 "under Audio, change which way to steer and what leans. Realistic sets this "
 "off, Balanced partial, All assists full."
 msgstr ""
+"卡车替你打多少方向。完全会保持车道，从施工区封闭的车道移出，并在不打转向灯的情况下驶入你的出口和开放的称重站，包括目的地出口。{full}部分会顺着弯道"
+"打方向，但会让卡车漂移，变道和速度由你掌握。关闭时会像真卡车一样漂移。除非开启了弯道辅助，弯道由你自己过，每个出口都需要打转向灯并进入出口车道。部分或关"
+"闭时，{lean}。路噪的位置就是你在车道里的位置。在车道边缘，轮胎碰到振动带时你会听到颤动声，完全压上时是嗡嗡声，离开路面则是碎石声。音频里的转向引导"
+"和车道引导声音两行，可以改变往哪打方向和由什么偏向。写实设为关闭，均衡设为部分，全部辅助设为完全。"
 
 msgid ""
 "Early advice to stop for a break or sleep while you still have time, plus "
@@ -43783,6 +43929,9 @@ msgid ""
 "your truck. It never buys anything. Hours warnings and readouts work "
 "whether this is on or off."
 msgstr ""
+"在你还有时间时，提前建议停下中途休息或睡觉，并告诉你合法能到达的最后一个停靠点。驾驶播报为标准时，下一次工时警告之前会先给一条提示。安静或仅紧急时不给提"
+"示。它还会提醒防滑链规定。在调度板上，当货物要经过需要防滑链的道路，而基地的修理厂还能卖给你一套时，它会提醒你。在路上，当公布的防滑链规定适用于你的卡车"
+"时，它会提醒你。它从不替你买任何东西。无论这项打开还是关闭，工时警告和查询都照常工作。"
 
 #. one sentence of a longer line
 msgid ""
@@ -44050,7 +44199,7 @@ msgid "Driving gestures"
 msgstr "驾驶手势"
 
 msgid "Back."
-msgstr ""
+msgstr "返回。"
 
 msgid ""
 "Up and Down pick a command or a group, and Enter opens a group. Enter on a "
@@ -44059,16 +44208,16 @@ msgstr "Up和Down选择一个命令或一个组，Enter打开组。在命令上�
 
 #. one sentence of a longer line
 msgid "Put it on another gesture first."
-msgstr ""
+msgstr "先把它放到另一个手势上。"
 
 #. placeholders: {label}
 #. one sentence of a longer line
 msgid "{label} needs a gesture."
-msgstr ""
+msgstr "{label}需要一个手势。"
 
 #. placeholders: {label}
 msgid "{label} needs a gesture. Put it on another gesture first."
-msgstr ""
+msgstr "{label}需要一个手势。先把它放到另一个手势上。"
 
 #. placeholders: {gesture_name}, {label}
 msgid "{gesture_name} now runs {label}."
@@ -44076,11 +44225,11 @@ msgstr "{gesture_name}现在执行{label}。"
 
 #. placeholders: {gesture_name}, {label}
 msgid " {gesture_name} now runs {label}."
-msgstr ""
+msgstr " {gesture_name}现在执行{label}。"
 
 #. placeholders: {label}
 msgid " {label} has no gesture now."
-msgstr ""
+msgstr " {label}现在没有手势。"
 
 msgid ""
 "How far a swipe down travels before it becomes the emergency brake, or the "
@@ -44158,15 +44307,15 @@ msgstr "倾斜死区：{touch_tilt_dead}度"
 msgid ""
 "Choose the command each gesture runs while driving. The two-finger scrub "
 "always pauses, and cannot be moved."
-msgstr ""
+msgstr "选择驾驶时每个手势执行的命令。双指划Z字始终是暂停，不能更改。"
 
 msgid "Menu gestures"
-msgstr ""
+msgstr "菜单手势"
 
 msgid ""
 "Choose the command each gesture runs in menus. The two-finger scrub always "
 "goes back, and cannot be moved."
-msgstr ""
+msgstr "选择菜单里每个手势执行的命令。双指划Z字始终是返回，不能更改。"
 
 #. placeholders: {touch_deep_swipe_points}
 msgid "Deep swipe starts at: {touch_deep_swipe_points}"
@@ -44203,12 +44352,12 @@ msgstr "试用功能。每个手势都应该和以前一样有效。如果有哪
 msgid ""
 "Move up and down to pick a gesture, then confirm it to choose the command "
 "it runs in menus. Go back to leave."
-msgstr ""
+msgstr "上下移动挑选一个手势，然后确认，选择它在菜单里执行的命令。返回即可离开。"
 
 msgid ""
 "Up and Down pick a command, and Enter puts it on the gesture. Escape keeps "
 "the one it has."
-msgstr ""
+msgstr "上下键挑选命令，Enter把它放到这个手势上。Escape保留原来的命令。"
 
 msgid "Leaving gesture practice."
 msgstr "正在离开手势练习。"
@@ -44299,11 +44448,11 @@ msgstr "向下滑动"
 
 #. placeholders: {label}
 msgid "Second finger, hold left: {label}."
-msgstr ""
+msgstr "第二根手指向左按住：{label}。"
 
 #. placeholders: {label}
 msgid "Second finger, hold right: {label}."
-msgstr ""
+msgstr "第二根手指向右按住：{label}。"
 
 msgid "Second finger, hold left: steer left."
 msgstr "第二根手指，按住左侧：向左转向。"
@@ -46588,18 +46737,18 @@ msgstr "双指向右旋转启动发动机。卡车停稳后向左旋转熄火。
 #. placeholders: {do_start_engine}
 #. one sentence of a longer line
 msgid "{do_start_engine} to start the engine."
-msgstr ""
+msgstr "{do_start_engine}启动发动机。"
 
 #. placeholders: {do_start_engine}, {do_stop_engine}
 msgid ""
 "{do_start_engine} to start the engine. {do_stop_engine} to stop it once the "
 "truck has stopped."
-msgstr ""
+msgstr "{do_start_engine}启动发动机。卡车停稳后，{do_stop_engine}关闭发动机。"
 
 #. placeholders: {do_stop_engine}
 #. one sentence of a longer line
 msgid "{do_stop_engine} to stop it once the truck has stopped."
-msgstr ""
+msgstr "卡车停稳后，{do_stop_engine}关闭发动机。"
 
 msgid ""
 "Wait for air pressure to reach 100 psi, then swipe up and hold to release "
@@ -46611,13 +46760,13 @@ msgstr "等气压达到100 psi，然后向上滑动并按住，松开驻车制�
 msgid ""
 "Wait for air pressure to reach 100 psi, then {do_accelerate} to release the "
 "parking brake."
-msgstr ""
+msgstr "等气压达到100 psi，然后{do_accelerate}松开驻车制动。"
 
 #. placeholders: {do_accelerate}
 msgid ""
 "Wait for air pressure to reach 100 psi, then {do_accelerate} to release the "
 "parking brake. Repeated hard braking uses air."
-msgstr ""
+msgstr "等气压达到100 psi，然后{do_accelerate}松开驻车制动。反复急刹车会消耗气压。"
 
 msgid ""
 "Swipe up and hold to accelerate. Lift to coast. Swipe down and hold to "
@@ -46626,27 +46775,28 @@ msgstr "向上滑动并按住加速。抬起手指就滑行。向下滑动并按
 
 #. one sentence of a longer line
 msgid "Lift to coast."
-msgstr ""
+msgstr "抬起手指就滑行。"
 
 #. placeholders: {do_accelerate}
 #. one sentence of a longer line
 msgid "{do_accelerate} to accelerate."
-msgstr ""
+msgstr "{do_accelerate}加速。"
 
 #. placeholders: {do_accelerate}, {do_brake}
 msgid "{do_accelerate} to accelerate. Lift to coast. {do_brake} to brake."
-msgstr ""
+msgstr "{do_accelerate}加速。抬起手指就滑行。{do_brake}刹车。"
 
 #. placeholders: {do_brake}
 #. one sentence of a longer line
 msgid "{do_brake} to brake."
-msgstr ""
+msgstr "{do_brake}刹车。"
 
 msgid ""
 "A deep swipe down, about three flicks long, is the hardest stop. Under one "
 "mile per hour it sets the parking brake."
 msgstr "向下深滑，大约三次轻扫那么长，是最猛的刹车。时速低于1英里时它会拉上驻车制动。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "{{a:emergency_brake}} is the hardest stop. Under one mile per hour it sets "
 "the parking brake."
@@ -46660,24 +46810,25 @@ msgstr "自动挡时，完全停稳，抬起手指，然后再向下滑动并按
 #. one sentence of a longer line
 msgid ""
 "A quick swipe or a brake held through the stop keeps the truck stopped."
-msgstr ""
+msgstr "快速滑一下，或者停车时一直踩着刹车，卡车都会保持停住。"
 
 #. placeholders: {do_brake}
 #. one sentence of a longer line
 msgid "In automatic, stop fully, lift, then {do_brake} again to reverse."
-msgstr ""
+msgstr "自动挡时，完全停稳，抬起手指，然后再{do_brake}就能倒车。"
 
 #. placeholders: {do_brake}
 msgid ""
 "In automatic, stop fully, lift, then {do_brake} again to reverse. A quick "
 "swipe or a brake held through the stop keeps the truck stopped."
-msgstr ""
+msgstr "自动挡时，完全停稳，抬起手指，然后再{do_brake}就能倒车。快速滑一下，或者停车时一直踩着刹车，卡车都会保持停住。"
 
 msgid ""
 "While reversing, stop with a swipe up and hold, lift, then swipe up and "
 "hold again for forward."
 msgstr "倒车时，向上滑动并按住来停下，抬起手指，然后再向上滑动并按住就能前进。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {do_accelerate}
 msgid ""
 "While reversing, stop with {{a:accelerate}}, lift, then {do_accelerate} "
@@ -46691,20 +46842,20 @@ msgstr "打开锁定刹车后，短暂刹一下，然后再向下滑动并按住
 
 #. one sentence of a longer line
 msgid "A click and announcement confirm the latch."
-msgstr ""
+msgstr "一声咔嗒和一句播报确认已锁定。"
 
 #. placeholders: {do_brake}
 #. one sentence of a longer line
 msgid ""
 "With Latching brake on, brake briefly, then {do_brake} again for half a "
 "second."
-msgstr ""
+msgstr "打开锁定刹车后，短暂刹一下，然后再{do_brake}半秒。"
 
 #. placeholders: {do_brake}
 msgid ""
 "With Latching brake on, brake briefly, then {do_brake} again for half a "
 "second. A click and announcement confirm the latch."
-msgstr ""
+msgstr "打开锁定刹车后，短暂刹一下，然后再{do_brake}半秒。一声咔嗒和一句播报确认已锁定。"
 
 msgid ""
 "In a manual, hold a pedal and flick up or down with a second finger to "
@@ -46715,23 +46866,24 @@ msgstr "手动档下，按住踏板，用另一根手指向上或向下轻扫换
 #. one sentence of a longer line
 msgid ""
 "In a manual, {do_shift_up} to shift up, and {do_shift_down} to shift down."
-msgstr ""
+msgstr "手动档下，{do_shift_up}升档，{do_shift_down}降档。"
 
 #. placeholders: {do_shift_up}, {do_shift_down}
 msgid ""
 "In a manual, {do_shift_up} to shift up, and {do_shift_down} to shift down. "
 "The shift works the clutch."
-msgstr ""
+msgstr "手动档下，{do_shift_up}升档，{do_shift_down}降档。换档会自动踩离合。"
 
 #. one sentence of a longer line
 msgid "The shift works the clutch."
-msgstr ""
+msgstr "换档会自动踩离合。"
 
 msgid ""
 "Slowing in a tall gear takes neutral. A flick up from neutral takes the "
 "gear that fits your speed."
 msgstr "高档减速时会挂空档。从空档向上轻扫会挂入适合当前车速的档位。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Slowing in a tall gear takes neutral. {{a:shift_up}} from neutral takes the "
 "gear that fits your speed."
@@ -46746,14 +46898,14 @@ msgstr "空档、倒档和自动或手动换档，都在三指轻点列表的“
 msgid ""
 "Neutral, Reverse, and Automatic or manual shifting are under Gears and "
 "engine brake on {control_list}."
-msgstr ""
+msgstr "空档、倒档和自动或手动换档，都在{control_list}的“档位与发动机制动”里。"
 
 msgid "Hold two fingers to sound the horn."
 msgstr "双指按住鸣喇叭。"
 
 #. placeholders: {do_horn}
 msgid "{do_horn} to sound the horn."
-msgstr ""
+msgstr "{do_horn}鸣喇叭。"
 
 msgid ""
 "Engine brake stage 1, 2 and 3, and Automatic engine brake on or off, are "
@@ -46764,14 +46916,14 @@ msgstr "发动机制动1档、2档和3档，以及自动发动机制动开关，
 msgid ""
 "Engine brake stage 1, 2 and 3, and Automatic engine brake on or off, are "
 "under Gears and engine brake on {control_list}."
-msgstr ""
+msgstr "发动机制动1档、2档和3档，以及自动发动机制动开关，都在{control_list}的“档位与发动机制动”里。"
 
 msgid "Double tap to signal for an announced exit or cancel the signal."
 msgstr "双击为已播报的出口打转向灯，或取消转向灯。"
 
 #. placeholders: {do_take_exit}
 msgid "{do_take_exit} to signal for an announced exit or cancel the signal."
-msgstr ""
+msgstr "{do_take_exit}为已播报的出口打转向灯，或取消转向灯。"
 
 msgid ""
 "Tap with two fingers to stop the driving event voice. Flick down with two "
@@ -46781,23 +46933,23 @@ msgstr "双指轻点停止驾驶事件语音。双指向下轻扫暂停。双指
 #. placeholders: {do_help}
 #. one sentence of a longer line
 msgid "{do_help} for the wheel's help."
-msgstr ""
+msgstr "{do_help}打开方向盘的帮助。"
 
 #. placeholders: {do_pause}
 #. one sentence of a longer line
 msgid "{do_pause} to pause."
-msgstr ""
+msgstr "{do_pause}暂停。"
 
 #. placeholders: {do_stop_speech}
 #. one sentence of a longer line
 msgid "{do_stop_speech} to stop the driving event voice."
-msgstr ""
+msgstr "{do_stop_speech}停止驾驶事件语音。"
 
 #. placeholders: {do_stop_speech}, {do_pause}, {do_help}
 msgid ""
 "{do_stop_speech} to stop the driving event voice. {do_pause} to pause. "
 "{do_help} for the wheel's help."
-msgstr ""
+msgstr "{do_stop_speech}停止驾驶事件语音。{do_pause}暂停。{do_help}打开方向盘的帮助。"
 
 msgid ""
 "Flick left or right with two fingers to review messages. Flick left or "
@@ -46809,7 +46961,7 @@ msgstr "双指向左或向右轻扫回顾消息。三指向左或向右轻扫切
 msgid ""
 "{do_previous_message} for the previous message, and {do_next_message} for "
 "the next."
-msgstr ""
+msgstr "{do_previous_message}听上一条消息，{do_next_message}听下一条。"
 
 #. placeholders: {do_previous_message}, {do_next_message}, {do_radio_tune_prev}, {do_radio_tune_next}
 msgid ""
@@ -46817,12 +46969,14 @@ msgid ""
 "the next. {do_radio_tune_prev} to tune back, and {do_radio_tune_next} to "
 "tune forward."
 msgstr ""
+"{do_previous_message}听上一条消息，{do_next_message}听下一条。{do_radio_tune_prev}往回调台，{"
+"do_radio_tune_next}往前调台。"
 
 #. placeholders: {do_radio_tune_prev}, {do_radio_tune_next}
 #. one sentence of a longer line
 msgid ""
 "{do_radio_tune_prev} to tune back, and {do_radio_tune_next} to tune forward."
-msgstr ""
+msgstr "{do_radio_tune_prev}往回调台，{do_radio_tune_next}往前调台。"
 
 msgid ""
 "Full lane keeping centers the truck, follows bends, and takes route exits "
@@ -46833,7 +46987,7 @@ msgstr "车道保持为完全时，卡车会居中行驶、跟着弯道走，并
 msgid ""
 "Full lane keeping centers the truck, follows bends, and takes route exits "
 "including the destination. {control_lanes}."
-msgstr ""
+msgstr "车道保持为完全时，卡车会居中行驶、跟着弯道走，并驶出路线上的出口，包括目的地出口。{control_lanes}。"
 
 msgid ""
 "Partial follows bends with gentle drift. Off leaves steering to you unless "
@@ -46842,17 +46996,17 @@ msgstr "部分会跟着弯道走，偏移很轻。关闭时转向全由你负责
 
 #. one sentence of a longer line
 msgid "Off leaves steering to you unless curve assistance is enabled."
-msgstr ""
+msgstr "关闭时转向全由你负责，除非开启了弯道辅助。"
 
 #. one sentence of a longer line
 msgid "Partial follows bends with gentle drift."
-msgstr ""
+msgstr "部分会跟着弯道走，偏移很轻。"
 
 #. placeholders: {control_steer}
 msgid ""
 "Partial follows bends with gentle drift. Off leaves steering to you unless "
 "curve assistance is enabled. {control_steer}."
-msgstr ""
+msgstr "部分会跟着弯道走，偏移很轻。关闭时转向全由你负责，除非开启了弯道辅助。{control_steer}。"
 
 msgid ""
 "With partial or off, hold the swipe across the lane line to change lanes. A "
@@ -46862,18 +47016,18 @@ msgstr "部分或关闭时，滑动并按住越过车道线即可变道。无论
 #. placeholders: {control_lanes}
 #. one sentence of a longer line
 msgid "With any lane keeping, {control_lanes}."
-msgstr ""
+msgstr "无论车道保持是哪一档，{control_lanes}。"
 
 #. one sentence of a longer line
 msgid ""
 "With partial or off, keep steering across the lane line to change lanes."
-msgstr ""
+msgstr "部分或关闭时，一直转向越过车道线即可变道。"
 
 #. placeholders: {control_lanes}
 msgid ""
 "With partial or off, keep steering across the lane line to change lanes. "
 "With any lane keeping, {control_lanes}."
-msgstr ""
+msgstr "部分或关闭时，一直转向越过车道线即可变道。无论车道保持是哪一档，{control_lanes}。"
 
 msgid ""
 "Hold one finger still for half a second to straighten the wheel. Your "
@@ -46883,13 +47037,13 @@ msgstr "单指静止按住半秒可回正方向盘。你在车道中的位置仍
 #. placeholders: {do_straighten}
 #. one sentence of a longer line
 msgid "{do_straighten} to straighten the wheel."
-msgstr ""
+msgstr "{do_straighten}让方向盘回正。"
 
 #. placeholders: {do_straighten}
 msgid ""
 "{do_straighten} to straighten the wheel. Your position within the lane "
 "remains yours to correct."
-msgstr ""
+msgstr "{do_straighten}让方向盘回正。你在车道里的位置仍要你自己修正。"
 
 msgid ""
 "Lane locator, under Road and stops on the three-finger tap list, is a soft "
@@ -46900,7 +47054,7 @@ msgstr "三指轻点列表里“道路与停靠点”下的“车道定位器”
 msgid ""
 "Lane locator, under Road and stops on {control_list}, is a soft tock that "
 "follows your place in the lane, with lane keeping partial or off."
-msgstr ""
+msgstr "车道定位器在{control_list}的“道路与停靠点”里，车道保持为部分或关闭时，它是一声轻柔的嗒嗒声，跟着你在车道里的位置。"
 
 msgid ""
 "While rolling, Rest stop asks what the stop is for: fuel, a break, sleep, "
@@ -46911,19 +47065,19 @@ msgstr "行驶中，“休息停靠”会询问停靠目的：加油、中途休
 #. placeholders: {control_list}
 #. one sentence of a longer line
 msgid "It is under Road and stops on {control_list}."
-msgstr ""
+msgstr "它在{control_list}的“道路与停靠点”里。"
 
 #. one sentence of a longer line
 msgid ""
 "While rolling, Rest stop asks what the stop is for: fuel, a break, sleep, "
 "fuel and sleep, or food."
-msgstr ""
+msgstr "行驶中，休息停靠会问你停车做什么：加油、中途休息、睡觉、加油并睡觉，或吃饭。"
 
 #. placeholders: {control_list}
 msgid ""
 "While rolling, Rest stop asks what the stop is for: fuel, a break, sleep, "
 "fuel and sleep, or food. It is under Road and stops on {control_list}."
-msgstr ""
+msgstr "行驶中，休息停靠会问你停车做什么：加油、中途休息、睡觉、加油并睡觉，或吃饭。它在{control_list}的“道路与停靠点”里。"
 
 msgid ""
 "Planning a stop does not signal for it. Double tap to signal for the "
@@ -46934,13 +47088,13 @@ msgstr "规划停靠不会替你打转向灯。双击为已播报的出口打转
 msgid ""
 "Planning a stop does not signal for it. {do_take_exit} to signal for the "
 "announced exit or cancel the signal."
-msgstr ""
+msgstr "规划停靠不会为它打转向灯。{do_take_exit}为已播报的出口打转向灯，或取消转向灯。"
 
 #. placeholders: {do_take_exit}
 #. one sentence of a longer line
 msgid ""
 "{do_take_exit} to signal for the announced exit or cancel the signal."
-msgstr ""
+msgstr "{do_take_exit}为已播报的出口打转向灯，或取消转向灯。"
 
 msgid ""
 "Follow the local street and yard guidance, stop at the gate, then double "
@@ -46949,21 +47103,21 @@ msgstr "按照当地街道和场院的引导行驶，在大门停下，然后双
 
 #. one sentence of a longer line
 msgid "At the receiver choose Dock and deliver."
-msgstr ""
+msgstr "到了收货方，选择“靠上码头并交货”。"
 
 #. placeholders: {do_answer_road}
 #. one sentence of a longer line
 msgid ""
 "Follow the local street and yard guidance, stop at the gate, then "
 "{do_answer_road} to confirm arrival."
-msgstr ""
+msgstr "按照当地街道和场院的引导行驶，在大门停车，然后{do_answer_road}确认到达。"
 
 #. placeholders: {do_answer_road}
 msgid ""
 "Follow the local street and yard guidance, stop at the gate, then "
 "{do_answer_road} to confirm arrival. At the receiver choose Dock and "
 "deliver."
-msgstr ""
+msgstr "按照当地街道和场院的引导行驶，在大门停车，然后{do_answer_road}确认到达。到了收货方，选择“靠上码头并交货”。"
 
 msgid ""
 "Fully stopped at a route stop, double tap to open its services. Fully "
@@ -46975,7 +47129,7 @@ msgstr "在路线停靠点完全停下时，双击打开它的服务。在其他
 #. one sentence of a longer line
 msgid ""
 "Fully stopped at a route stop, {do_answer_road} to open its services."
-msgstr ""
+msgstr "在路线上的停靠点完全停稳后，{do_answer_road}打开它的服务。"
 
 #. placeholders: {do_answer_road}
 msgid ""
@@ -46983,12 +47137,14 @@ msgid ""
 "stopped elsewhere, Rest stop on the list offers emergency sleep on the "
 "shoulder. A nearby stop always comes first."
 msgstr ""
+"在路线上的停靠点完全停稳后，{do_answer_road}打开它的服务。在其他地方完全停稳时，列表中的休息停靠提供紧急路肩睡觉。附近有停靠点时总是优先"
+"。"
 
 #. one sentence of a longer line
 msgid ""
 "Fully stopped elsewhere, Rest stop on the list offers emergency sleep on "
 "the shoulder."
-msgstr ""
+msgstr "在其他地方完全停稳时，列表中的休息停靠提供紧急路肩睡觉。"
 
 msgid ""
 "Nearby vehicles merge, slow, pass, and queue. Lane position, under Road and "
@@ -47002,7 +47158,7 @@ msgstr ""
 msgid ""
 "Lane position, under Road and stops on {control_list}, tells you which "
 "neighboring lanes are available."
-msgstr ""
+msgstr "车道位置在{control_list}的“道路与停靠点”里，告诉你旁边哪些车道可用。"
 
 #. placeholders: {control_list}
 msgid ""
@@ -47010,6 +47166,8 @@ msgid ""
 "stops on {control_list}, tells you which neighboring lanes are available. "
 "Check before changing lanes or returning after a pass."
 msgstr ""
+"附近的车辆会并道、减速、超车和排队。车道位置在{control_list}的“道路与停靠点”里，告诉你旁边哪些车道可用。变道前或超车后回到原车道前先查看"
+"。"
 
 msgid ""
 "When a trooper signals you, double tap and brake to a stop for a license "
@@ -47022,14 +47180,14 @@ msgstr "州警向你示意时，双击并刹车停下，接受驾照和驾驶日
 msgid ""
 "When a trooper signals you, {do_take_exit} and brake to a stop for a "
 "license and logbook check."
-msgstr ""
+msgstr "州警示意你停车时，{do_take_exit}并刹车停下，接受驾照和工时日志检查。"
 
 #. placeholders: {do_take_exit}
 msgid ""
 "When a trooper signals you, {do_take_exit} and brake to a stop for a "
 "license and logbook check. Ignoring the lights escalates to a forced stop "
 "or pursuit."
-msgstr ""
+msgstr "州警示意你停车时，{do_take_exit}并刹车停下，接受驾照和工时日志检查。无视警灯会升级为强制拦停或追捕。"
 
 msgid ""
 "At an open scale, slow into its lane and double tap to signal. Stop on the "
@@ -47039,18 +47197,18 @@ msgstr "称重站开放时，减速驶入它的车道，双击打转向灯。停
 #. placeholders: {do_take_exit}
 #. one sentence of a longer line
 msgid "At an open scale, slow into its lane and {do_take_exit} to signal."
-msgstr ""
+msgstr "在开放的称重站，减速驶入它的车道，{do_take_exit}打转向灯。"
 
 #. placeholders: {do_take_exit}, {do_answer_road}
 msgid ""
 "At an open scale, slow into its lane and {do_take_exit} to signal. Stop on "
 "the scale, then {do_answer_road} again to check in."
-msgstr ""
+msgstr "在开放的称重站，减速驶入它的车道，{do_take_exit}打转向灯。在磅上停车，然后再{do_answer_road}报到。"
 
 #. placeholders: {do_answer_road}
 #. one sentence of a longer line
 msgid "Stop on the scale, then {do_answer_road} again to check in."
-msgstr ""
+msgstr "在磅上停车，然后再{do_answer_road}报到。"
 
 msgid ""
 "Time at the wheel, When the break is due, and What ends this shift are "
@@ -47063,15 +47221,16 @@ msgstr "“已驾驶时间”、“中途休息何时到期”和“什么会结
 msgid ""
 "Time at the wheel, When the break is due, and What ends this shift are "
 "under Hours and clock on {control_list}."
-msgstr ""
+msgstr "已驾驶时间、何时需要中途休息，以及什么会结束这一班，都在{control_list}的“工时与时钟”里。"
 
 #. placeholders: {control_list}
 msgid ""
 "Time at the wheel, When the break is due, and What ends this shift are "
 "under Hours and clock on {control_list}. Check again as traffic or weather "
 "changes."
-msgstr ""
+msgstr "已驾驶时间、何时需要中途休息，以及什么会结束这一班，都在{control_list}的“工时与时钟”里。车流或天气变化时再查一次。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid "Open driving status with {{a:status}}, and choose Driver apps."
 msgstr ""
 
@@ -47089,7 +47248,7 @@ msgstr ""
 msgid ""
 "Repeat the last CB chatter, under Radio and CB on {control_list}, repeats "
 "the last chatter with its distance updated."
-msgstr ""
+msgstr "重复上一条CB闲聊在{control_list}的“收音机与CB电台”里，会重复上一条闲聊并更新距离。"
 
 #. placeholders: {control_list}
 msgid ""
@@ -47098,6 +47257,8 @@ msgid ""
 "chatter, under Radio and CB on {control_list}, repeats the last chatter "
 "with its distance updated."
 msgstr ""
+"路上闲聊是司机的非正式报告，可能已经过时。关闭工时执法时，没有执法报告。重复上一条CB闲聊在{control_list}的“收音机与CB电台”里，会重复"
+"上一条闲聊并更新距离。"
 
 msgid ""
 "Why did I get a citation at a weigh station? When an open weigh station is "
@@ -47111,13 +47272,15 @@ msgid ""
 "called, every truck must pull in. {do_take_exit} to signal, stop on the "
 "scale, then {do_answer_road} again to check in."
 msgstr ""
+"为什么我在称重站收到罚单？播报开放的称重站时，每辆卡车都必须驶入。{do_take_exit}打转向灯，在磅上停车，然后再{do_answer_road"
+"}报到。"
 
 #. placeholders: {do_take_exit}, {do_answer_road}
 #. one sentence of a longer line
 msgid ""
 "{do_take_exit} to signal, stop on the scale, then {do_answer_road} again to "
 "check in."
-msgstr ""
+msgstr "{do_take_exit}打转向灯，在磅上停车，然后再{do_answer_road}报到。"
 
 msgid ""
 "Why is the limit 55 on a fast highway? Some states hold trucks below the "
@@ -47131,7 +47294,7 @@ msgstr ""
 msgid ""
 "Posted speed limit, under Speed and cruise on {control_list}, names the "
 "state when it does."
-msgstr ""
+msgstr "标示限速在{control_list}的“速度与巡航”里，州有特别规定时会说出州名。"
 
 #. placeholders: {control_list}
 msgid ""
@@ -47139,6 +47302,7 @@ msgid ""
 "car limit. Posted speed limit, under Speed and cruise on {control_list}, "
 "names the state when it does."
 msgstr ""
+"为什么快速公路上限速是55？有些州让卡车的限速低于小汽车。标示限速在{control_list}的“速度与巡航”里，州有特别规定时会说出州名。"
 
 #. one sentence of a longer line
 msgid "How do I change stations?"
@@ -47148,12 +47312,13 @@ msgstr "怎么换电台？"
 msgid ""
 "How do I change stations? With the engine running, a three-finger flick "
 "right or left tunes. {do_radio} to switch the radio on or off."
-msgstr ""
+msgstr "怎么换电台？发动机运转时，三指向右或向左轻扫调台。{do_radio}打开或关闭收音机。"
 
 #. one sentence of a longer line
 msgid "With the engine running, a three-finger flick right or left tunes."
-msgstr ""
+msgstr "发动机运转时，三指向右或向左轻扫调台。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {do_radio}
 msgid ""
 "How do I change stations? With the engine running, {{a:radio_tune_next}} "
@@ -47161,6 +47326,7 @@ msgid ""
 "the radio on or off."
 msgstr ""
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. one sentence of a longer line
 msgid ""
 "With the engine running, {{a:radio_tune_next}} tunes forward, and "
@@ -47173,6 +47339,7 @@ msgid ""
 "back through recent messages."
 msgstr "天气警报能再听一遍吗？开启实时天气时，“司机应用”里的“天气”应用会列出当前的警报。双指向左轻扫也可以往回翻看最近的消息。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 msgid ""
 "Can I hear a weather warning again? With live weather on, the Weather app "
 "under Driver apps lists active alerts. {{a:previous_message}} also steps "
@@ -47183,24 +47350,25 @@ msgstr ""
 msgid ""
 "A three-finger flick right tunes forward, and a three-finger flick left "
 "tunes backward."
-msgstr ""
+msgstr "三指向右轻扫往前调台，三指向左轻扫往回调台。"
 
 #. one sentence of a longer line
 msgid "The radio plays while the engine runs."
-msgstr ""
+msgstr "发动机运转时收音机才会播放。"
 
 #. placeholders: {do_radio}
 msgid ""
 "The radio plays while the engine runs. {do_radio} to switch it on or off. A "
 "three-finger flick right tunes forward, and a three-finger flick left tunes "
 "backward."
-msgstr ""
+msgstr "发动机运转时收音机才会播放。{do_radio}打开或关闭它。三指向右轻扫往前调台，三指向左轻扫往回调台。"
 
 #. placeholders: {do_radio}
 #. one sentence of a longer line
 msgid "{do_radio} to switch it on or off."
-msgstr ""
+msgstr "{do_radio}打开或关闭它。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {do_radio}
 msgid ""
 "The radio plays while the engine runs. {do_radio} to switch it on or off. "
@@ -47208,6 +47376,7 @@ msgid ""
 "backward."
 msgstr ""
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. one sentence of a longer line
 msgid ""
 "{{a:radio_tune_next}} tunes forward, and {{a:radio_tune_prev}} tunes "
@@ -47219,19 +47388,20 @@ msgid ""
 "radio volume and category. Categories include route music, Freight Fate "
 "stations, favorites, and broadcast or web stations."
 msgstr ""
+"三指轻点列表中的“收音机与CB电台”可以保存收藏，并更改收音机音量和类别。类别包括路线音乐、Freight Fate电台、收藏，以及广播或网络电台。"
 
 #. one sentence of a longer line
 msgid ""
 "Categories include route music, Freight Fate stations, favorites, and "
 "broadcast or web stations."
-msgstr ""
+msgstr "类别包括路线音乐、Freight Fate电台、收藏，以及广播或网络电台。"
 
 #. placeholders: {control_list}
 #. one sentence of a longer line
 msgid ""
 "Radio and CB on {control_list} saves favorites and changes the radio volume "
 "and category."
-msgstr ""
+msgstr "{control_list}中的“收音机与CB电台”可以保存收藏，并更改收音机音量和类别。"
 
 #. placeholders: {control_list}
 msgid ""
@@ -47239,42 +47409,44 @@ msgid ""
 "and category. Categories include route music, Freight Fate stations, "
 "favorites, and broadcast or web stations."
 msgstr ""
+"{control_list}中的“收音机与CB电台”可以保存收藏，并更改收音机音量和类别。类别包括路线音乐、Freight "
+"Fate电台、收藏，以及广播或网络电台。"
 
 msgid "flick left or right to change lanes"
-msgstr ""
+msgstr "向左或向右轻扫来变道"
 
 msgid "swipe left or right and hold to steer"
-msgstr ""
+msgstr "向左或向右滑动并按住来转向"
 
 #. placeholders: {do_fuel}
 msgid "To hear fuel and remaining range, {do_fuel}."
-msgstr ""
+msgstr "要听燃油和剩余续航里程，{do_fuel}。"
 
 #. placeholders: {do_speed_limit}
 msgid ""
 "To hear the posted limit, the zone, and how far over you are, "
 "{do_speed_limit}."
-msgstr ""
+msgstr "要听标示限速、所在区域以及你超速多少，{do_speed_limit}。"
 
 #. placeholders: {do_radio}
 msgid "{do_radio} to switch the radio on or off."
-msgstr ""
+msgstr "{do_radio}打开或关闭收音机。"
 
 msgid ""
 "To hear fuel and remaining range, scrub with two fingers to pause, then "
 "open Driving commands, Truck, and Fuel."
-msgstr ""
+msgstr "要听燃油和剩余续航里程，用两根手指划出Z字暂停，然后打开驾驶命令、卡车、燃油。"
 
 msgid ""
 "To hear the posted limit, the zone, and how far over you are, scrub with "
 "two fingers to pause, then open Driving commands, Speed and cruise, and "
 "Posted speed limit."
-msgstr ""
+msgstr "要听标示限速、所在区域以及你超速多少，用两根手指划出Z字暂停，然后打开驾驶命令、速度与巡航、标示限速。"
 
 msgid ""
 "Scrub with two fingers to pause, then open Driving commands. Flick to a "
 "command and double tap to run it."
-msgstr ""
+msgstr "用两根手指划出Z字暂停，然后打开驾驶命令。轻扫到某个命令，双击执行。"
 
 msgid ""
 "Settings changes driving assistance, sound, speech, and controls. Report a "
@@ -47350,7 +47522,7 @@ msgstr "如果手柄没有反应，请检查 设置、游戏玩法、操作 中�
 msgid ""
 "When the engine is off, you can also flick left or right with two fingers "
 "to start it."
-msgstr ""
+msgstr "发动机关闭时，也可以双指向左或向右轻扫来启动。"
 
 msgid ""
 "Brake again or accelerate to release the latch. The gas never latches."
@@ -47462,7 +47634,7 @@ msgid ""
 msgstr "它的第一行是状态菜单，里面有路线、司机和地图报告，以及司机应用。"
 
 msgid "Safe speed is under Speed and cruise."
-msgstr ""
+msgstr "安全车速在“速度与巡航”里。"
 
 msgid ""
 "Under Road and stops are Grade, Weather, and Lane position, which also says "
@@ -47626,13 +47798,14 @@ msgid ""
 msgstr "你的主页需要orinks.net账户。请先选择“设置orinks.net账户”。"
 
 msgid "Checking whether this computer is still signed in to orinks.net."
-msgstr ""
+msgstr "正在检查这台电脑是否仍登录着orinks.net。"
 
+# leave empty: a worker name for the log, never spoken
 msgid "guest-account-check"
 msgstr ""
 
 msgid "Could not check your orinks.net sign-in. Try again."
-msgstr ""
+msgstr "无法检查你的orinks.net登录状态。请重试。"
 
 msgid "Your orinks.net account is connected, so there's no guest driver."
 msgstr "你的orinks.net账户已连接，因此没有访客司机。"
@@ -47640,10 +47813,10 @@ msgstr "你的orinks.net账户已连接，因此没有访客司机。"
 msgid ""
 "orinks.net no longer accepts this sign-in. Choose Drive online as a guest, "
 "or set up your account again."
-msgstr ""
+msgstr "orinks.net不再接受这次登录。选择以访客身份在线驾驶，或者重新设置你的账户。"
 
 msgid "Could not remove the old sign-in from this computer. Try again."
-msgstr ""
+msgstr "无法从这台电脑上删除旧的登录信息。请重试。"
 
 #. placeholders: {display_name}
 msgid "Guest name: {display_name}"
@@ -47847,7 +48020,7 @@ msgid "Hear your guest name or ask orinks.net for a new one."
 msgstr "听取你的访客名称，或请orinks.net重新取一个。"
 
 msgid "Check whether this computer is still signed in to orinks.net."
-msgstr ""
+msgstr "检查这台电脑是否仍登录着orinks.net。"
 
 msgid ""
 "Puts you on the drivers board under a name orinks.net picks, with no "
@@ -47922,10 +48095,10 @@ msgid ""
 msgstr "在Discord里显示大致的活动，比如驾驶中或休息中，绝不显示存档或个人信息。需要Discord正在运行，不需要司机主页。"
 
 msgid "Delete account"
-msgstr ""
+msgstr "删除账户"
 
 msgid "Start deleting your orinks.net account and cloud backups."
-msgstr ""
+msgstr "开始删除你的orinks.net账户和云备份。"
 
 #. placeholders: {on_off}
 msgid "Resume careers from other devices: {on_off}"
@@ -47960,21 +48133,21 @@ msgstr "无法打开浏览器，网址也没能复制到剪贴板。请在任意
 
 #. placeholders: {clipboard_note}
 msgid "Opening the account deletion page in your browser.{clipboard_note}"
-msgstr ""
+msgstr "正在浏览器中打开账户删除页面。{clipboard_note}"
 
 #. one sentence of a longer line
 msgid "Careers saved on your device stay there."
-msgstr ""
+msgstr "保存在你设备上的职业存档会保留。"
 
 #. one sentence of a longer line
 msgid "Confirm deletion in your browser."
-msgstr ""
+msgstr "请在浏览器中确认删除。"
 
 #. one sentence of a longer line
 msgid ""
 "Deleting your orinks.net account permanently removes its online data, "
 "including your cloud backups."
-msgstr ""
+msgstr "删除orinks.net账户会永久删除它的在线数据，包括你的云备份。"
 
 #. placeholders: {current}
 msgid ""
@@ -47982,9 +48155,10 @@ msgid ""
 "including your cloud backups. Careers saved on your device stay there. "
 "Confirm deletion in your browser. {current}"
 msgstr ""
+"删除orinks.net账户会永久删除它的在线数据，包括你的云备份。保存在你设备上的职业存档会保留。请在浏览器中确认删除。{current}"
 
 msgid "Open account deletion page"
-msgstr ""
+msgstr "打开账户删除页面"
 
 msgid "Connect to orinks.net"
 msgstr "连接到orinks.net"
@@ -49166,21 +49340,23 @@ msgid ""
 "text field: touch it to hear what you typed. Flick up or down anywhere to "
 "move the cursor through it. Flick down with two fingers to cancel."
 msgstr ""
+"键盘在屏幕底部，按键行和手机自带键盘一样，数字在最上面一行。滑动手指找到按键，抬起手指输入。删除键在第四行最右边，完成键在最下面一行最右边。键盘上方是文"
+"本框：触摸它可以听到你输入的内容。在任意位置向上或向下轻扫，可在其中移动光标。双指向下轻扫取消。"
 
 msgid "Shift"
-msgstr ""
+msgstr "Shift"
 
 msgid "Symbols"
-msgstr ""
+msgstr "符号"
 
 msgid "Letters"
-msgstr ""
+msgstr "字母"
 
 msgid "Delete"
 msgstr "Delete"
 
 msgid "Done"
-msgstr ""
+msgstr "完成"
 
 msgid ""
 "Type with the on-screen keyboard. In the text field, choose Characters in "
@@ -49237,34 +49413,34 @@ msgid "Empty."
 msgstr "空。"
 
 msgid "Beginning of field"
-msgstr ""
+msgstr "文本框开头"
 
 msgid "End of field"
-msgstr ""
+msgstr "文本框结尾"
 
 #. placeholders: {passed}
 msgid "{passed}, beginning of field"
-msgstr ""
+msgstr "{passed}，文本框开头"
 
 #. placeholders: {passed}
 msgid "{passed}, end of field"
-msgstr ""
+msgstr "{passed}，文本框结尾"
 
 msgid "Text field"
-msgstr ""
+msgstr "文本框"
 
 #. placeholders: {label}
 msgid "{label}, empty"
-msgstr ""
+msgstr "{label}，空"
 
 msgid "Shift on"
-msgstr ""
+msgstr "Shift已开"
 
 msgid "Shift off"
-msgstr ""
+msgstr "Shift已关"
 
 msgid "Numbers and symbols"
-msgstr ""
+msgstr "数字和符号"
 
 msgid ""
 "Left and right arrows review letters, Home and End jump to the ends. Enter "
@@ -49397,6 +49573,7 @@ msgstr "没有提供更新说明。"
 msgid "What's new in {title}."
 msgstr "{title}的更新内容。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. placeholders: {title}, {notes}
 msgid ""
 "What's new in {title}. {notes} lines. "
@@ -49410,10 +49587,12 @@ msgstr ""
 msgid "{notes} lines."
 msgstr "共{notes}行。"
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. one sentence of a longer line
 msgid "{{m:choose}} reads everything, and {{ma:back}} goes back."
 msgstr ""
 
+# leave empty: a gesture template the game fills in before speech, so the spoken line never matches it
 #. one sentence of a longer line
 msgid ""
 "{{mpair:next_option:previous_option|Flick right or left to read line by "
@@ -49552,12 +49731,12 @@ msgstr "下载完成后游戏会重启。"
 msgid ""
 "Downloading {title}{size}. The game restarts when the download finishes. "
 "{back} to cancel."
-msgstr ""
+msgstr "正在下载{title}{size}。下载完成后游戏会重新启动。{back}取消。"
 
 #. placeholders: {back}
 #. one sentence of a longer line
 msgid "{back} to cancel."
-msgstr ""
+msgstr "{back}取消。"
 
 #. placeholders: {title}, {size}
 msgid ""
@@ -50225,9 +50404,6 @@ msgstr "{count}英里"
 
 msgid "{count} mile"
 msgstr "{count}英里"
-
-msgid "{count} kilometers"
-msgstr "{count}公里"
 
 msgid "{count} kilometer"
 msgstr "{count}公里"
@@ -51297,259 +51473,259 @@ msgstr "已到达通往{target}的路口。"
 
 #. Locked dispatch-board row prefix (replaces "Job " on locked loads).
 msgid "Locked job {index} of {count}"
-msgstr ""
+msgstr "已锁定的任务，第{index}个，共{count}个"
 
 #. Career summary carrier and business status clauses.
 msgid "{carrier} company driver"
-msgstr ""
+msgstr "{carrier}公司司机"
 
 msgid "{carrier} leased-on owner-operator"
-msgstr ""
+msgstr "挂靠{carrier}的车主司机"
 
 msgid "{carrier} own authority"
-msgstr ""
+msgstr "{carrier}，自有运营资质"
 
 #. Closing distance to a facility gate on local street approaches.
 msgid "{distance} to the gate at {facility}."
-msgstr ""
+msgstr "距离{facility}的大门{distance}。"
 
 #. Highway exit announcements assembled from exit ref, route, and destination.
 msgid "Exit {exit} for {route} toward {dest} now."
-msgstr ""
+msgstr "{exit}号出口，{route}，往{dest}方向，现在驶出。"
 
 msgid "Exit {exit} for {route} now."
-msgstr ""
+msgstr "{exit}号出口，{route}，现在驶出。"
 
 msgid "Exit {exit} toward {dest} now."
-msgstr ""
+msgstr "{exit}号出口，往{dest}方向，现在驶出。"
 
 msgid "Exit {exit} for {route} toward {dest}"
-msgstr ""
+msgstr "{exit}号出口，{route}，往{dest}方向"
 
 msgid "Exit {exit} for {route}"
-msgstr ""
+msgstr "{exit}号出口，{route}"
 
 msgid "Exit {exit} toward {dest}"
-msgstr ""
+msgstr "{exit}号出口，往{dest}方向"
 
 #. Route summary with lane description appended.
 msgid "{distance} via {highway}, {legs} legs, terrain {terrain}, {lanes}"
-msgstr ""
+msgstr "经{highway}，{distance}，{legs}个路段，地形{terrain}，{lanes}"
 
 msgid "{distance} via {highway}, {legs} leg, terrain {terrain}, {lanes}"
-msgstr ""
+msgstr "经{highway}，{distance}，{legs}个路段，地形{terrain}，{lanes}"
 
 #. Owner-operator and settlement charge items.
 msgid "maintenance reserve {amount} dollars"
-msgstr ""
+msgstr "维修储备金{amount}美元"
 
 msgid "trailer program {amount} dollars"
-msgstr ""
+msgstr "挂车计划{amount}美元"
 
 msgid "owned trailer reserve {amount} dollars"
-msgstr ""
+msgstr "自有挂车储备金{amount}美元"
 
 msgid "truck payment reserve {amount} dollars"
-msgstr ""
+msgstr "卡车还款储备金{amount}美元"
 
 msgid "settlement service fee {amount} dollars"
-msgstr ""
+msgstr "结算服务费{amount}美元"
 
 msgid "weigh station transponder subscription {amount} dollars"
-msgstr ""
+msgstr "称重站应答器订阅费{amount}美元"
 
 msgid "authority compliance reserve {amount} dollars"
-msgstr ""
+msgstr "运营资质合规储备金{amount}美元"
 
 msgid "billing fee {amount} dollars"
-msgstr ""
+msgstr "账单费{amount}美元"
 
 msgid "insurance reserve {amount} dollars"
-msgstr ""
+msgstr "保险储备金{amount}美元"
 
 msgid ""
 "insurance reserve, surcharged for your driving record {amount} dollars"
-msgstr ""
+msgstr "保险储备金，因驾驶记录加收{amount}美元"
 
 msgid "carrier-authorized unloading service {amount} dollars"
-msgstr ""
+msgstr "承运商授权的卸货服务{amount}美元"
 
 msgid "required trailer washout {amount} dollars"
-msgstr ""
+msgstr "必需的挂车清洗{amount}美元"
 
 msgid "ferry fare {amount} dollars"
-msgstr ""
+msgstr "渡轮票价{amount}美元"
 
 #. Trailer program requirement with two or three alternatives joined by "or".
 msgid "Requires {first}, or {second} trailer program."
-msgstr ""
+msgstr "需要{first}或{second}挂车计划。"
 
 msgid "Requires {first}, {second}, or {third} trailer program."
-msgstr ""
+msgstr "需要{first}、{second}或{third}挂车计划。"
 
 #. Truck-stop brand specialty line.
 msgid "{brand} specialty: {items}"
-msgstr ""
+msgstr "{brand}特色：{items}"
 
 msgid "game room"
-msgstr ""
+msgstr "游戏室"
 
 #. Radio selection and format/signal terms.
 msgid "Selected {station}, {format}, {signal}."
-msgstr ""
+msgstr "已选择{station}，{format}，{signal}。"
 
 msgid "news"
-msgstr ""
+msgstr "新闻"
 
 msgid "weak signal"
-msgstr ""
+msgstr "信号弱"
 
 #. Driving record and online profile safety counts.
 msgid "{count} citations"
-msgstr ""
+msgstr "{count}张罚单"
 
 msgid "{count} citation"
-msgstr ""
+msgstr "{count}张罚单"
 
 msgid "{count} serious violations"
-msgstr ""
+msgstr "{count}次严重违规"
 
 msgid "{count} serious violation"
-msgstr ""
+msgstr "{count}次严重违规"
 
 msgid "{count} major offenses"
-msgstr ""
+msgstr "{count}次重大违法"
 
 msgid "{count} major offense"
-msgstr ""
+msgstr "{count}次重大违法"
 
 msgid "{count} safety incidents"
-msgstr ""
+msgstr "{count}起安全事故"
 
 msgid "{count} safety incident"
-msgstr ""
+msgstr "{count}起安全事故"
 
 msgid "{count} carrier terminations"
-msgstr ""
+msgstr "{count}次被承运商解约"
 
 msgid "{count} carrier termination"
-msgstr ""
+msgstr "{count}次被承运商解约"
 
 msgid "{count} repossessions"
-msgstr ""
+msgstr "{count}次车辆被收回"
 
 msgid "{count} repossession"
-msgstr ""
+msgstr "{count}次车辆被收回"
 
 msgid "{count} out-of-service orders"
-msgstr ""
+msgstr "{count}次停驶令"
 
 msgid "{count} out-of-service order"
-msgstr ""
+msgstr "{count}次停驶令"
 
 msgid "{count} crashes"
-msgstr ""
+msgstr "{count}次撞车"
 
 msgid "{count} crash"
-msgstr ""
+msgstr "{count}次撞车"
 
 msgid "{count} cargo claims"
-msgstr ""
+msgstr "{count}起货损索赔"
 
 msgid "{count} cargo claim"
-msgstr ""
+msgstr "{count}起货损索赔"
 
 msgid "{count} preventable equipment damage incidents"
-msgstr ""
+msgstr "{count}起可避免的设备损坏"
 
 msgid "{count} preventable equipment damage incident"
-msgstr ""
+msgstr "{count}起可避免的设备损坏"
 
 msgid "{first} and {second} in the last 30 days"
-msgstr ""
+msgstr "最近30天内{first}和{second}"
 
 #. Route origin to destination summary.
 msgid "Route: {origin_city} to {destination_city}"
-msgstr ""
+msgstr "路线：从{origin_city}到{destination_city}"
 
 msgid "Route: {origin_city} to {destination_city}."
-msgstr ""
+msgstr "路线：从{origin_city}到{destination_city}。"
 
 #. Curve pacenotes and coming-up preview clauses.
 msgid "Hairpin left, {distance}."
-msgstr ""
+msgstr "左发夹弯，{distance}。"
 
 msgid "Hairpin right, {distance}."
-msgstr ""
+msgstr "右发夹弯，{distance}。"
 
 msgid "Sharp left, {distance}."
-msgstr ""
+msgstr "急左弯，{distance}。"
 
 msgid "Sharp right, {distance}."
-msgstr ""
+msgstr "急右弯，{distance}。"
 
 msgid "Curve left, {distance}."
-msgstr ""
+msgstr "左弯，{distance}。"
 
 msgid "Curve right, {distance}."
-msgstr ""
+msgstr "右弯，{distance}。"
 
 msgid "Gentle bend left, {distance}."
-msgstr ""
+msgstr "缓左弯，{distance}。"
 
 msgid "Gentle bend right, {distance}."
-msgstr ""
+msgstr "缓右弯，{distance}。"
 
 msgid "Hairpin left"
-msgstr ""
+msgstr "左发夹弯"
 
 msgid "Hairpin right"
-msgstr ""
+msgstr "右发夹弯"
 
 msgid "Sharp left"
-msgstr ""
+msgstr "急左弯"
 
 msgid "Sharp right"
-msgstr ""
+msgstr "急右弯"
 
 msgid "Curve left"
-msgstr ""
+msgstr "左弯"
 
 msgid "Curve right"
-msgstr ""
+msgstr "右弯"
 
 msgid "Gentle bend left"
-msgstr ""
+msgstr "缓左弯"
 
 msgid "Gentle bend right"
-msgstr ""
+msgstr "缓右弯"
 
 msgid "hairpin left in {distance}"
-msgstr ""
+msgstr "{distance}后左发夹弯"
 
 msgid "hairpin right in {distance}"
-msgstr ""
+msgstr "{distance}后右发夹弯"
 
 msgid "sharp left in {distance}"
-msgstr ""
+msgstr "{distance}后急左弯"
 
 msgid "sharp right in {distance}"
-msgstr ""
+msgstr "{distance}后急右弯"
 
 msgid "curve left in {distance}"
-msgstr ""
+msgstr "{distance}后左弯"
 
 msgid "curve right in {distance}"
-msgstr ""
+msgstr "{distance}后右弯"
 
 msgid "gentle bend left in {distance}"
-msgstr ""
+msgstr "{distance}后缓左弯"
 
 msgid "gentle bend right in {distance}"
-msgstr ""
+msgstr "{distance}后缓右弯"
 
 msgid "advise {speed}"
-msgstr ""
+msgstr "建议{speed}"
 
 #. Grade readout with remaining run length.
 msgid "Grade {grade} percent {direction} for another {distance}."
@@ -51557,42 +51733,42 @@ msgstr "接下来{distance}是百分之{grade}的坡道，{direction}。"
 
 #. Logbook duty status lines and highway spans.
 msgid "{status} since {clock} at {location}."
-msgstr ""
+msgstr "从{clock}起在{location}{status}。"
 
 msgid "{status} since {clock}."
-msgstr ""
+msgstr "从{clock}起{status}。"
 
 msgid "{highway} from {origin_city} to {destination_city}"
-msgstr ""
+msgstr "{highway}，从{origin_city}到{destination_city}"
 
 msgid "On duty, not driving"
-msgstr ""
+msgstr "值班，未驾驶"
 
 msgid "not driving"
-msgstr ""
+msgstr "未驾驶"
 
 #. Co-driver roadside outcome sentences.
 msgid "The trooper lets {driver} off with a warning."
-msgstr ""
+msgstr "州警只给了{driver}一个警告。"
 
 msgid "Police let {driver} off with a warning."
-msgstr ""
+msgstr "警察只给了{driver}一个警告。"
 
 #. Speech verbosity and following-gap setting phrases.
 msgid "urgent only"
-msgstr ""
+msgstr "仅紧急"
 
 msgid "1 and a half seconds"
-msgstr ""
+msgstr "1.5秒"
 
 msgid "2 and a half seconds"
-msgstr ""
+msgstr "2.5秒"
 
 msgid "3 and a half seconds"
-msgstr ""
+msgstr "3.5秒"
 
 msgid "4 and a half seconds"
-msgstr ""
+msgstr "4.5秒"
 
 #. Compass headings and highway direction readouts.
 msgid "Northbound."
@@ -51608,30 +51784,30 @@ msgid "Westbound."
 msgstr "向西。"
 
 msgid "On {highway} North."
-msgstr ""
+msgstr "在{highway}向北。"
 
 msgid "On {highway} South."
-msgstr ""
+msgstr "在{highway}向南。"
 
 msgid "On {highway} East."
-msgstr ""
+msgstr "在{highway}向东。"
 
 msgid "On {highway} West."
-msgstr ""
+msgstr "在{highway}向西。"
 
 #. Live weather observation age.
 msgid "{count} minutes old"
-msgstr ""
+msgstr "{count}分钟前的观测"
 
 msgid "1 minute old"
-msgstr ""
+msgstr "1分钟前的观测"
 
 msgid "less than a minute old"
-msgstr ""
+msgstr "不到1分钟前的观测"
 
 #. Clock readout pickup destination sentence (split from `{now} Pickup {facility}, {remaining}.{tail}`).
 msgid "Pickup {facility}, {remaining}."
-msgstr ""
+msgstr "提货：{facility}，{remaining}。"
 
 #. What a second finger does while a pedal is held, as the second-finger
 #. gesture's name fills it into "a second-finger {motion} while holding
@@ -51650,6 +51826,277 @@ msgstr "向左轻扫"
 
 msgid "flick right"
 msgstr "向右轻扫"
+
+#. A carrier's longest load in kilometers: the start rows say these with
+#. the miles in the source swapped for the player's unit.
+msgid "Mostly {specialty}, with loads of up to {max} kilometers."
+msgstr "以{specialty}为主，货运里程最长{max}公里。"
+
+msgid ""
+"Dispatch leans toward {specialty} and offers loads of up to {max} "
+"kilometers.{needs} {equipment}"
+msgstr "调度偏向{specialty}，提供的货运里程最长{max}公里。{needs}{equipment}"
+
+msgid ""
+"A national company-driver start. Dispatch leans toward {specialty} and "
+"offers loads of up to {max} kilometers.{needs} {equipment}"
+msgstr "全国性公司司机起步。调度偏向{specialty}，提供的货运里程最长{max}公里。{needs}{equipment}"
+
+msgid "Loads of up to {max} kilometers in {area}."
+msgstr "{area}内，货运里程最长{max}公里。"
+
+msgid ""
+"Loads of up to {max} kilometers in {area}. Longer runs leave {state} by "
+"road as your level rises."
+msgstr "在{area}跑最远{max}公里的货。随着等级提升，会有更长的行程经公路离开{state}。"
+
+msgid "Dispatch offers loads of up to {max} kilometers."
+msgstr "调度提供的货运里程最长{max}公里。"
+
+msgid ""
+"Dispatch offers loads of up to {max} kilometers, and longer runs out of "
+"{state} and back as your level rises."
+msgstr "调度提供最远{max}公里的货物，随着等级提升，还会有离开{state}再回来的更长行程。"
+
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} kilometers. {equipment}"
+msgstr "在{area}的{tier}公司司机起步。调度提供的货运里程最长{max}公里。{equipment}"
+
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} kilometers, and longer runs out of {state} and back as your level "
+"rises. {equipment}"
+msgstr ""
+"在{area}以{tier}公司司机起步。调度提供最远{max}公里的货物，随着等级提升，还会有离开{state}再回来的更长行程。{equipment"
+"}"
+
+#. Where a radio station's listing came from, as the radio status reads it.
+msgid "Source: community radio directory."
+msgstr "来源：社区电台目录。"
+
+msgid "Source: community radio directory, FCC transmitter site."
+msgstr "来源：社区电台目录，FCC发射站址。"
+
+msgid "Source: community radio directory, Canadian transmitter site."
+msgstr "来源：社区电台目录，加拿大发射站址。"
+
+#. Carrier lane areas and specialty freight, read from the carrier data
+#. into the start rows ("Loads of up to 600 miles in {area}.").
+msgid ""
+"Alaska, between Anchorage, the Mat-Su valley, the Kenai Peninsula, Valdez, "
+"Fairbanks, Tok, and Deadhorse on the Dalton Highway"
+msgstr ""
+"Alaska的Anchorage、Mat-Su谷地、Kenai半岛、Valdez、Fairbanks、Tok和Dalton "
+"Highway沿线的Deadhorse一带"
+
+msgid "Anchorage, the Mat-Su valley, and Seward"
+msgstr "Anchorage、Mat-Su谷地和Seward"
+
+msgid ""
+"California, from the Los Angeles basin through the Central Valley to Reno"
+msgstr "California从Los Angeles盆地经Central Valley到Reno一带"
+
+msgid "Chicagoland"
+msgstr "Chicago都市圈"
+
+msgid "Dallas and Fort Worth"
+msgstr "Dallas和Fort Worth"
+
+msgid ""
+"Georgia and Alabama, between the Port of Savannah, Atlanta, and Birmingham"
+msgstr "Georgia和Alabama的Savannah港、Atlanta和Birmingham一带"
+
+msgid "Hampton Roads"
+msgstr "Hampton Roads地区"
+
+msgid "Iowa, central Illinois and St. Louis"
+msgstr "Iowa、Illinois中部和St. Louis"
+
+msgid "Laredo and its border crossings"
+msgstr "Laredo及其边境口岸"
+
+msgid "Maine, Vermont and upstate New York"
+msgstr "Maine、Vermont和New York州北部"
+
+# same as English
+msgid "Memphis"
+msgstr "Memphis"
+
+msgid "Michigan, northern Indiana and northwest Ohio"
+msgstr "Michigan、Indiana北部和Ohio西北部"
+
+msgid "Montana, Wyoming and the Black Hills"
+msgstr "Montana、Wyoming和Black Hills"
+
+msgid "New England and the upper Hudson"
+msgstr "新英格兰和Hudson河上游"
+
+msgid "Saskatchewan and Manitoba"
+msgstr "萨斯喀彻温省和曼尼托巴省"
+
+msgid "Seattle and Tacoma"
+msgstr "Seattle和Tacoma"
+
+msgid "Southern California and Arizona"
+msgstr "California南部和Arizona"
+
+msgid "West Texas and the Permian Basin"
+msgstr "Texas西部和二叠纪盆地"
+
+msgid "Wisconsin, central Minnesota and the Upper Peninsula"
+msgstr "Wisconsin、Minnesota中部和Upper Peninsula"
+
+msgid "greater Atlanta"
+msgstr "Atlanta都市圈"
+
+msgid "greater Detroit"
+msgstr "Detroit都市圈"
+
+msgid "greater Houston"
+msgstr "Houston都市圈"
+
+msgid "greater Kansas City"
+msgstr "Kansas City都市圈"
+
+msgid "greater Miami"
+msgstr "Miami都市圈"
+
+msgid "greater Montreal"
+msgstr "Montreal都市圈"
+
+msgid "greater Toronto"
+msgstr "Toronto都市圈"
+
+msgid "greater Vancouver"
+msgstr "Vancouver都市圈"
+
+msgid "northern California and northern Nevada"
+msgstr "California北部和Nevada北部"
+
+msgid "northern Ontario"
+msgstr "安大略省北部"
+
+msgid "refrigerated freight"
+msgstr "冷藏货物"
+
+msgid "southern Ontario"
+msgstr "安大略省南部"
+
+msgid "steel, machinery and lumber"
+msgstr "钢材、机械和木材"
+
+msgid "the Atlantic provinces"
+msgstr "大西洋沿岸各省"
+
+msgid "the Carolina and Virginia coast"
+msgstr "两个Carolina州和Virginia沿海"
+
+msgid "the Carolinas and Virginia"
+msgstr "两个Carolina州和Virginia"
+
+msgid "the Cascades, from Puget Sound to central Oregon"
+msgstr "从Puget Sound到Oregon中部的喀斯喀特山区"
+
+msgid "the Dakotas and Nebraska"
+msgstr "两个Dakota州和Nebraska"
+
+msgid "the Florida Gulf Coast"
+msgstr "Florida墨西哥湾沿岸"
+
+msgid "the Florida peninsula and south Georgia"
+msgstr "Florida半岛和Georgia南部"
+
+msgid "the Four Corners and southern Colorado"
+msgstr "四角地区和Colorado南部"
+
+msgid "the Front Range and the high plains, from Colorado to Montana"
+msgstr "从Colorado到Montana的Front Range和高平原"
+
+msgid "the Great Basin, between Salt Lake City, Boise, and Las Vegas"
+msgstr "Salt Lake City、Boise和Las Vegas之间的大盆地"
+
+msgid "the Los Angeles basin and the Inland Empire"
+msgstr "Los Angeles盆地和Inland Empire"
+
+msgid ""
+"the Mid-Atlantic, from the New Jersey ports across Pennsylvania to the "
+"Chesapeake"
+msgstr "从New Jersey各港口经Pennsylvania到Chesapeake湾的中大西洋地区"
+
+msgid "the Mid-South around Memphis, Little Rock, and Nashville"
+msgstr "Memphis、Little Rock和Nashville周边的中南部"
+
+msgid "the New York and New Jersey port"
+msgstr "New York和New Jersey港"
+
+msgid "the North"
+msgstr "北部"
+
+msgid "the Ohio Valley and the lower Great Lakes"
+msgstr "Ohio河谷和五大湖下游地区"
+
+msgid "the Port of Baltimore"
+msgstr "Baltimore港"
+
+msgid "the Port of Philadelphia and South Jersey"
+msgstr "Philadelphia港和South Jersey"
+
+msgid "the Port of Savannah"
+msgstr "Savannah港"
+
+msgid "the San Francisco Bay Area"
+msgstr "San Francisco湾区"
+
+msgid "the Texas Triangle and the Rio Grande Valley"
+msgstr "Texas三角地带和Rio Grande河谷"
+
+msgid "the Texas and Louisiana Gulf Coast"
+msgstr "Texas和Louisiana的墨西哥湾沿岸"
+
+msgid ""
+"the Upper Midwest, from the Dakotas across Minnesota and Wisconsin to the "
+"Upper Peninsula"
+msgstr "从两个Dakota州经Minnesota和Wisconsin到Upper Peninsula的中西部北部"
+
+msgid "the central Gulf Coast"
+msgstr "墨西哥湾沿岸中部"
+
+msgid "the central plains around Kansas City, Omaha, and Wichita"
+msgstr "Kansas City、Omaha和Wichita周边的中部平原"
+
+msgid "the desert Southwest"
+msgstr "西南部沙漠地区"
+
+msgid "the lower 48"
+msgstr "美国本土48州"
+
+msgid "the southern plains of Oklahoma and the Texas Panhandle"
+msgstr "Oklahoma南部平原和Texas Panhandle"
+
+#~ msgid "Opening {label}."
+#~ msgstr "正在打开{label}。"
+
+#~ msgid "Garage: fuel {price_text}, this week's price"
+#~ msgstr "修理厂：燃油{price_text}，本周价格"
+
+#~ msgid "Garage: fuel {price_text}"
+#~ msgstr "修理厂：燃油{price_text}"
+
+#~ msgid ", this week's price"
+#~ msgstr "，本周价格"
+
+#~ msgid "this week's price"
+#~ msgstr "本周价格"
+
+#~ msgid "Garage: fuel {diesel_price_text}{live}"
+#~ msgstr "修理厂：燃油{diesel_price_text}{live}"
+
+#~ msgid "Garage: fuel {f} per gallon, {f2} Canadian dollars a liter{live}"
+#~ msgstr "修理厂：燃油每加仑 {f}，每升 {f2} 加元{live}"
+
+#~ msgid "Garage: fuel {f} per gallon{live}"
+#~ msgstr "修理厂：燃油每加仑{f}{live}"
 
 #~ msgid "High idle {rpm} RPM."
 #~ msgstr "高怠速{rpm}转每分钟。"
@@ -51745,9 +52192,6 @@ msgstr "向右轻扫"
 
 #~ msgid "Atlantic provinces"
 #~ msgstr "大西洋各省"
-
-#~ msgid "Saskatchewan and Manitoba"
-#~ msgstr "萨斯喀彻温省和曼尼托巴省"
 
 #~ msgid "Yukon and Northwest Territories"
 #~ msgstr "育空地区和西北地区"

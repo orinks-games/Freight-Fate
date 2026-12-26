@@ -5096,6 +5096,12 @@ in the sections below stay open and do not block 2.0.
       game never speaks are marked to stay empty: agent status words, data
       check messages, source notes and weather feed keywords. No language
       has an empty spoken line left.
+      Reopened 2026-12-24: 658 lines per language were empty again, about
+      260 of them phone gesture lines, and a Spanish Canadian start spoke
+      six English lines. Refilled the same day: about 600 a language
+      translated, the carrier lane areas and the garage, weather change,
+      hours and radio source lines made whole, and 84 never-matched lines
+      marked to stay empty.
 - [ ] Workspace version 2.0.0 in the merge commit, with the 2.0 preview
       heading in the release notes ([first nightly](#the-first-20-nightly)).
 - [x] The branch's unreleased changelog lines curated, and the manual's
@@ -5361,6 +5367,18 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
       final." and "En the Abbotsford metro freight market. Detente." The
       countdown and the ramp line are built from pieces with no whole
       template, and the place name keeps its English "the".
+- [ ] (Found along the way) On a phone with a menu gesture moved, the
+      menu and How to play lines that name it stay English in every
+      language (2026-12-24). The game fills the gesture into an English
+      template before the line is spoken, so no translation matches the
+      filled line; the 73 templates are marked to stay empty. Translating
+      them needs the template translated first and the gesture words
+      filled in the player's language.
+- [ ] (Found along the way) A few lines built around a gesture list stay
+      half English (2026-12-24): "the two-finger double tap list" inside
+      "Everything else is on ...", the lane-change gesture clause after
+      "Lane keeping is on full.", and the short curve calls without a
+      period ("Sharp left, half a mile") on the visual display.
 - [ ] (Found along the way) The deadline plan's sleep count stays English
       in every language (2026-12-11). ", 2 8-hour sleeps" puts the English
       plural "s" in a hole of its own, so a translation would end in an
