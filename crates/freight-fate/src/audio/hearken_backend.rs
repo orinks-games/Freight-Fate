@@ -39,7 +39,8 @@ use hearken::audio::{
 use super::backend::{loop_category, one_shot_category, Buses, Category, VolumeUpdate};
 use super::hearken_clips::{clip_sample_rate, FfClips};
 use super::hearken_powertrain::{
-    Powertrain, EXTERIOR_BUS, RELEASE_BUS, SPOOL_BUS, TRAFFIC_PASS_BUS,
+    Powertrain, AIR_DETAIL_BUS, CAB_RUSH_BUS, EXTERIOR_BUS, RELEASE_BUS, SPOOL_BUS,
+    TRAFFIC_PASS_BUS,
 };
 use super::hearken_radio::{RadioConnect, RadioPlaying};
 use super::output::{self, OutputWidth};
@@ -103,6 +104,10 @@ pub(super) fn loop_bus(channel: u32) -> Bus {
         RADIO_BUS
     } else if channel == super::CH_TURBO {
         SPOOL_BUS
+    } else if channel == super::CH_CAB_WIND {
+        CAB_RUSH_BUS
+    } else if matches!(channel, super::CH_AIR | super::CH_BRAKE) {
+        AIR_DETAIL_BUS
     } else if matches!(
         channel,
         CH_ROAD
@@ -161,6 +166,11 @@ pub(super) fn one_shot_bus(key: &str, category: Category) -> Bus {
         RADIO_BUS
     } else if key == ff_core::sim::turbo::TURBO_BLOWOFF_KEY {
         RELEASE_BUS
+    } else if matches!(
+        key,
+        "vehicle/air_dryer_purge_cab" | "vehicle/air_dryer_purge" | "vehicle/brake_air"
+    ) {
+        AIR_DETAIL_BUS
     } else if key.starts_with("traffic/") {
         TRAFFIC_PASS_BUS
     } else if key.starts_with("weather/") || category == Category::Road {
@@ -170,9 +180,8 @@ pub(super) fn one_shot_bus(key: &str, category: Category) -> Bus {
     }
 }
 
-/// The bus a category rides. Every bus stays at 1.0 (levels are computed
-/// before the pool), so this names sounds for diagnostics; it changes no
-/// level.
+/// The bus a category rides. Player levels are computed before the pool;
+/// only selected world buses also carry viewpoint balance.
 pub(super) fn bus_of(category: Category) -> Bus {
     match category {
         Category::Engine => Bus("engine"),

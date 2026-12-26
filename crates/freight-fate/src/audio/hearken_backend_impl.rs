@@ -122,6 +122,10 @@ impl AudioBackend for HearkenBackend {
         self.road_lift = lift;
     }
 
+    fn set_audio_view(&mut self, view: crate::audio::AudioView) {
+        self.powertrain.set_view(&mut self.audio, view);
+    }
+
     fn set_listening_mode(&mut self, mode: ff_core::settings::ListeningMode) {
         HearkenBackend::set_listening_mode(self, mode);
     }

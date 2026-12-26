@@ -171,72 +171,15 @@ fn render_audition_wavs_when_requested() {
 
     // Physics-driven listening pass, isolated from road noise and speech.
     for (label, model, bank) in crate::audio::diesel::AUDITION_BANKS {
+        use crate::audio::AudioEngine;
         use ff_core::models::trucks::{build_truck_specs, NO_UPGRADES};
-        use ff_core::sim::vehicle::TruckState;
-        let mut truck = TruckState::new(build_truck_specs(model, &NO_UPGRADES));
-        truck.transmission.automatic = true;
-        truck.start_engine();
-        truck.set_air_ready(false);
-        let mut engine = make_truck(0.0, model, true);
+        let specs = build_truck_specs(model, &NO_UPGRADES);
+        let engine = make_truck(0.0, model, true);
         assert_eq!(engine.running_bank, Some(bank), "{model} crank");
         assert!(engine.engine_ignition.starter().is_some());
-        let mut turbo = TurboState::default();
-        let mut out = Vec::new();
-        for _ in 0..100 {
-            engine.update(dt);
-            engine.set_engine_rpm(truck.specs.idle_rpm, 0.0);
-            out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
-        }
-        assert!(engine.engine_ignition.starter().is_none());
-        let mut load = 0.0;
-        let mut recovery: f64 = 1.0;
-        for tick in 0..440 {
-            use crate::states::driving_updates::{
-                shift_recovery_curve, ENGINE_LOAD_SMOOTH_S, SHIFT_DISENGAGE_DUCK, SHIFT_LOAD_CAP,
-                SHIFT_LOAD_RECOVERY_S,
-            };
-            truck.throttle = if (40..370).contains(&tick) { 0.95 } else { 0.0 };
-            truck.auto_shift();
-            truck.update(dt);
-            let torque = truck.transmitted_load();
-            let shifting = truck.transmission.shifting();
-            let demand = if shifting { truck.throttle } else { torque };
-            load += (demand - load) * dt / ENGINE_LOAD_SMOOTH_S;
-            recovery = if shifting {
-                0.0
-            } else {
-                (recovery + dt / SHIFT_LOAD_RECOVERY_S).min(1.0)
-            };
-            let recovered = shift_recovery_curve(recovery);
-            let cap = SHIFT_LOAD_CAP + (1.0 - SHIFT_LOAD_CAP) * recovered;
-            engine.update(dt);
-            engine.set_engine_duck(SHIFT_DISENGAGE_DUCK + (1.0 - SHIFT_DISENGAGE_DUCK) * recovered);
-            engine.set_engine_rpm(truck.rpm, load.min(cap));
-            let boost = turbo.step(TurboInput {
-                engine_on: truck.engine_on,
-                rpm: truck.rpm,
-                idle_rpm: truck.specs.idle_rpm,
-                max_rpm: truck.specs.max_rpm,
-                throttle: torque,
-                hold_throttle: truck.holding_load(),
-                shifting,
-                clutch_out: truck.transmission.in_neutral(),
-                turbo_level: truck.specs.turbo_level,
-                window_open: 0.0,
-                dt,
-            });
-            if boost.spool_level > 0.0 {
-                engine.start_loop(CH_TURBO, TURBO_SPOOL_KEY, boost.spool_level, TURBO_FADE_MS);
-                engine.set_loop_rate(CH_TURBO, boost.spool_rate);
-            } else {
-                engine.stop_loop(CH_TURBO, TURBO_FADE_MS);
-            }
-            if let Some(vol) = boost.blowoff_volume {
-                engine.play(TURBO_BLOWOFF_KEY, vol, 0.0);
-            }
-            out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
-        }
-        assert!(truck.speed_mph() > 5.0);
+        let mut audio = AudioEngine::with_backend(Box::new(engine));
+        let (out, _) = capture_automatic_launch(&mut audio, model, step_frames, dt, false);
+        let engine = audio.hearken_mut().unwrap();
         let launch_name = if model == "heavy_hauler" {
             "04_diesel_launch.wav".to_string()
         } else {
@@ -246,7 +189,7 @@ fn render_audition_wavs_when_requested() {
         let mut idle_stop = Vec::new();
         for _ in 0..20 {
             engine.update(dt);
-            engine.set_engine_rpm(truck.specs.idle_rpm, 0.0);
+            engine.set_engine_rpm(specs.idle_rpm, 0.0);
             idle_stop.extend_from_slice(&engine.audio.render(step_frames).unwrap());
         }
         engine.engine_stop(true);
@@ -262,8 +205,8 @@ fn render_audition_wavs_when_requested() {
         let mut solo = make_truck(0.0, model, false);
         assert_eq!(solo.running_bank, Some(bank), "{model} sweep");
         let mut sweep = Vec::new();
-        let idle = truck.specs.idle_rpm;
-        let governed = truck.specs.max_rpm;
+        let idle = specs.idle_rpm;
+        let governed = specs.max_rpm;
         for tick in 0..400 {
             let t = tick as f64 * dt;
             let rise = ((t - 1.5) / 10.0).clamp(0.0, 1.0);

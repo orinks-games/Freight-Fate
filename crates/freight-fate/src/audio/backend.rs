@@ -375,6 +375,8 @@ pub trait AudioBackend {
     fn set_road_noise(&mut self, _speed_mps: f64) {}
     /// The driver window's lift on the tire loop; see `Audio::set_outside_lift`.
     fn set_outside_lift(&mut self, _lift: f64) {}
+    /// The world mix perspective; see Audio::set_audio_view.
+    fn set_audio_view(&mut self, _view: crate::audio::AudioView) {}
     /// The game output mode; see `Audio::set_listening_mode`.
     fn set_listening_mode(&mut self, _mode: ff_core::settings::ListeningMode) {}
     /// The radio's voicing; see `Audio::set_radio_voicing`.

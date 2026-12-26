@@ -163,6 +163,10 @@ impl AudioEngine {
         self.asset_probe = probe;
     }
 
+    #[cfg(test)]
+    pub(super) fn seed_audition_rng(&mut self, seed: i64) {
+        self.rng.seed_i64(seed);
+    }
     fn asset_exists(&self, key: &str) -> bool {
         match &self.asset_probe {
             Some(probe) => probe(key),
@@ -641,6 +645,10 @@ impl Audio for AudioEngine {
     fn set_outside_lift(&mut self, lift: f64) {
         self.outside_lift = lift.max(0.0);
         self.backend.set_outside_lift(self.outside_lift);
+    }
+
+    fn set_audio_view(&mut self, view: super::AudioView) {
+        self.backend.set_audio_view(view);
     }
 
     fn set_listening_mode(&mut self, mode: ff_core::settings::ListeningMode) {

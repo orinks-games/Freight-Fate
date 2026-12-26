@@ -7,6 +7,7 @@ use hearken::audio::{Audio, Bus, CabSpeakers, CabSpeakersParams, CabTone, Insert
 
 use super::backend::Category;
 use super::hearken_backend::{bus_of, BandRole};
+use super::AudioView;
 
 pub(super) const SPOOL_BUS: Bus = Bus("turbo_spool");
 pub(super) const RELEASE_BUS: Bus = Bus("turbo_release");
@@ -14,6 +15,9 @@ pub(super) const EXTERIOR_BUS: Bus = Bus("cab_exterior");
 pub(super) const TRAFFIC_PASS_BUS: Bus = Bus("cab_traffic_pass");
 pub(super) const DIESEL_BUS: Bus = Bus("cab_diesel_bank");
 const PULL_BUS: Bus = Bus("engine_pull");
+pub(super) const AIR_DETAIL_BUS: Bus = Bus("air_detail");
+pub(super) const CAB_RUSH_BUS: Bus = Bus("cab_window_rush");
+const VIEW_RAMP_MS: u32 = 200;
 
 pub(super) fn engine_bus(role: BandRole) -> Bus {
     if role == BandRole::Pull {
@@ -88,6 +92,8 @@ pub(super) struct Powertrain {
     sleeper: CabInserts,
     selected: CabRoom,
     traffic_pass: CabSpeakers,
+    view: AudioView,
+    glass: f32,
 }
 
 struct CabInserts {
@@ -276,6 +282,24 @@ impl CabInserts {
         }
     }
 
+    fn set_view(&self, view: AudioView, glass: f32) {
+        // The exterior views never write the cab's glass state. At the
+        // hood the recording is direct. In chase, blend some darker
+        // forward-engine tone back in to soften high harmonics at distance.
+        let (engine, spool, release, exterior) = match view {
+            AudioView::Driver => (1.0, 1.0, 1.0, 1.0),
+            AudioView::Hood => (0.0, 0.0, 0.0, 0.0),
+            AudioView::Chase => (0.55, 0.60, 0.0, 0.0),
+        };
+        let tone_control = if view == AudioView::Chase { 0.0 } else { glass };
+        self.set_window(tone_control, VIEW_RAMP_MS);
+        self.engine.set_amount(engine, VIEW_RAMP_MS);
+        self.diesel.set_amount(engine, VIEW_RAMP_MS);
+        self.pull.set_amount(engine, VIEW_RAMP_MS);
+        self.spool.set_amount(spool, VIEW_RAMP_MS);
+        self.release.set_amount(release, VIEW_RAMP_MS);
+        self.exterior.set_amount(exterior, VIEW_RAMP_MS);
+    }
     fn set_window(&self, glass: f32, ramp_ms: u32) {
         self.engine.set_window(glass, ramp_ms);
         self.diesel.set_window(glass, ramp_ms);
@@ -304,6 +328,8 @@ impl Powertrain {
             sleeper: CabInserts::new(CabRoom::Sleeper),
             selected: CabRoom::default(),
             traffic_pass,
+            view: AudioView::Driver,
+            glass: 0.0,
         };
         powertrain.active().install(audio);
         audio.set_bus_insert(
@@ -327,11 +353,44 @@ impl Powertrain {
         }
     }
 
-    pub(super) fn set_window(&self, glass: f32, ramp_ms: u32) {
-        // Hearken retains the insert a source started with. Both sets must
-        // continue following the window while the old truck's sources fade.
-        self.day.set_window(glass, ramp_ms);
-        self.sleeper.set_window(glass, ramp_ms);
+    pub(super) fn set_view(&mut self, audio: &mut Audio, view: AudioView) {
+        if view == self.view {
+            return;
+        }
+        self.view = view;
+        self.day.set_view(view, self.glass);
+        self.sleeper.set_view(view, self.glass);
+        let (engine, spool, release, outside, air, rush) = match view {
+            AudioView::Driver => (1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
+            AudioView::Hood => (1.0, 1.0, 0.78, 0.74, 0.84, 0.20),
+            AudioView::Chase => (0.58, 0.56, 1.0, 1.0, 1.0, 0.18),
+        };
+        let old_ramp = audio.fades.volume_ms;
+        audio.fades.volume_ms = VIEW_RAMP_MS;
+        for (bus, gain) in [
+            (bus_of(Category::Engine), engine),
+            (DIESEL_BUS, engine),
+            (PULL_BUS, engine),
+            (SPOOL_BUS, spool),
+            (RELEASE_BUS, release),
+            (EXTERIOR_BUS, outside),
+            (AIR_DETAIL_BUS, air),
+            (CAB_RUSH_BUS, rush),
+        ] {
+            if audio.bus_volume(bus) != gain {
+                audio.set_bus_volume(bus, gain);
+            }
+        }
+        audio.fades.volume_ms = old_ramp;
+    }
+
+    pub(super) fn set_window(&mut self, glass: f32, ramp_ms: u32) {
+        self.glass = glass;
+        if self.view == AudioView::Driver {
+            // An outgoing source retains the insert it started with.
+            self.day.set_window(glass, ramp_ms);
+            self.sleeper.set_window(glass, ramp_ms);
+        }
         self.traffic_pass.set_window(glass, ramp_ms);
     }
 }
@@ -878,10 +937,13 @@ mod tests {
         assert!(closed > 0.00001 && open > 8.0 * closed, "{closed} {open}");
     }
 
+    include!("hearken_view_tests.rs");
+
     mod audit {
         include!("hearken_powertrain_audit.rs");
         include!("hearken_wildlife_audit.rs");
         include!("hearken_cab_materials_audit.rs");
         include!("hearken_location_audit.rs");
+        include!("hearken_launch_audit.rs");
     }
 }
