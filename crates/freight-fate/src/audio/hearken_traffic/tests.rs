@@ -92,3 +92,39 @@ fn a_live_vehicle_can_switch_from_balance_to_headphones_and_back() {
     assert!((listen(0.0, Some(f64::NAN)) - 1.0).abs() < 0.001);
     unregister_generated_sound(key);
 }
+
+#[test]
+fn wildlife_is_a_finite_positioned_voice_on_outside_volume_and_stops_with_the_world() {
+    use crate::audio::{Audio as _, AudioEngine, VolumeUpdate};
+    use hearken::audio::Call;
+
+    let key = "probe/roadside_wildlife";
+    probe(key);
+    let (backend, log) = RecordingBackend::new();
+    let mut engine =
+        AudioEngine::with_backend(Box::new(HearkenBackend::with_backend(Box::new(backend))));
+    engine.start_tracked_once(CH_WILDLIFE, key, 0.6);
+    engine.set_traffic_position(CH_WILDLIFE, -0.5, Some(-40.0));
+    let channel = log.channel_of(key).expect("played wildlife");
+    assert!(log.inserted(channel));
+    assert!(log.calls().iter().any(|call| matches!(call, Call::Play { channel: played, looping: false, .. } if *played == channel)));
+    let backend = engine.hearken().unwrap();
+    let Some(Insert::Headphones(source)) =
+        backend.pool().bus_insert(traffic_bus(CH_WILDLIFE).unwrap())
+    else {
+        panic!("wildlife has its own positional insert");
+    };
+    let source = source.clone();
+    engine.set_traffic_position(CH_WILDLIFE, -0.5, Some(-135.0));
+    assert_eq!(source.azimuth(), Some(-135.0));
+    assert_eq!(log.channel_of(key), Some(channel));
+    engine.set_volumes(&VolumeUpdate::default().outside(0.0));
+    assert_eq!(log.last_mix(channel).unwrap().gain, 0.0);
+    engine.stop_world();
+    assert!(engine.hearken().unwrap().loop_sound(CH_WILDLIFE).is_none());
+    assert!(log
+        .calls()
+        .iter()
+        .any(|call| matches!(call, Call::Stop { channel: stopped, .. } if *stopped == channel)));
+    unregister_generated_sound(key);
+}

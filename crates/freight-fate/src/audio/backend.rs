@@ -89,7 +89,7 @@ pub fn loop_category(channel: u32) -> Category {
         Category::Engine
     } else if channel == CH_WEATHER || channel == CH_WEATHER_B || channel == CH_RAIN_GLASS {
         Category::Weather
-    } else if CH_OUTSIDE.contains(&channel) {
+    } else if CH_OUTSIDE.contains(&channel) || channel == super::CH_WILDLIFE {
         Category::Outside
     } else if matches!(
         channel,
@@ -338,6 +338,9 @@ pub trait AudioBackend {
     fn play(&mut self, _key: &str, _volume: f64, _pan: f64) {}
     fn update_cue(&mut self, _key: &str, _volume: f64, _pan: f64) {}
     fn stop_cue(&mut self, _key: &str, _fade_ms: u32) {}
+    fn start_tracked_once(&mut self, _channel: u32, key: &str, volume: f64) {
+        self.play(key, volume, 0.0);
+    }
     fn start_loop(&mut self, _channel: u32, _key: &str, _volume: f64, _fade_ms: u32) {}
     fn set_loop_volume(&mut self, _channel: u32, _volume: f64) {}
     fn set_loop_pan(&mut self, _channel: u32, _pan: f64) {}

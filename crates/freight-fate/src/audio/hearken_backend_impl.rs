@@ -52,6 +52,10 @@ impl AudioBackend for HearkenBackend {
         HearkenBackend::play(self, key, volume, pan);
     }
 
+    fn start_tracked_once(&mut self, channel: u32, key: &str, volume: f64) {
+        HearkenBackend::start_tracked_once(self, channel, key, volume);
+    }
+
     fn start_loop(&mut self, channel: u32, key: &str, volume: f64, fade_ms: u32) {
         HearkenBackend::start_loop(self, channel, key, volume, fade_ms);
     }

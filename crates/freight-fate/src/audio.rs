@@ -118,6 +118,8 @@ pub const CH_REEFER_COMPRESSOR: u32 = 39;
 /// The finer tread hum above road speed and the spray under wet tires.
 pub const CH_TREAD_HUM: u32 = 40;
 pub const CH_TIRE_SPRAY: u32 = 41;
+/// One occasional wildlife call, independently positioned beside the road.
+pub const CH_WILDLIFE: u32 = 42;
 pub const CH_OUTSIDE: [u32; 4] = [
     CH_NATURE_SEALED,
     CH_NATURE_OPEN,
@@ -132,7 +134,7 @@ pub const CH_OUTSIDE: [u32; 4] = [
 // stop bar's held tone mid-warning. Guidance a blind driver is steering by
 // must never be stealable: keep this one past the last named slot.
 pub const RESERVED: u32 = CH_SURGE + 1;
-pub const NUM_CHANNELS: u32 = CH_TIRE_SPRAY + 1;
+pub const NUM_CHANNELS: u32 = CH_WILDLIFE + 1;
 // (CH_LANE_GUIDE landed at 20 after RESERVED was set to CH_SURGE + 1 = 20; the
 // reservation only ever mattered to the pygame mixer, so the value is kept as
 // the Python module had it.)
@@ -645,6 +647,11 @@ pub trait Audio {
     fn select_truck_engine(&mut self, _truck: &str) {}
     /// Whether a sound key resolves (pack, licensed overlay, or loose).
     fn has_asset(&mut self, key: &str) -> bool;
+    /// Play a finite clip on a named slot so its position and gain can follow
+    /// the listener. The ordinary slot controls stop or move it.
+    fn start_tracked_once(&mut self, _channel: u32, key: &str, volume: f64) {
+        self.play_with(key, volume, 0.0);
+    }
     fn start_loop_with(&mut self, channel: u32, key: &str, volume: f64, fade_ms: u32);
     fn start_loop(&mut self, channel: u32, key: &str) {
         self.start_loop_with(channel, key, 1.0, 300);

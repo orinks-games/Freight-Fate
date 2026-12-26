@@ -647,5 +647,6 @@ mod tests {
 
     mod audit {
         include!("hearken_powertrain_audit.rs");
+        include!("hearken_wildlife_audit.rs");
     }
 }

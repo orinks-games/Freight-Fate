@@ -4,6 +4,7 @@
 use hearken::audio::{Bus, HeadphoneSource, Insert};
 
 use super::{HearkenBackend, CH_TRAFFIC_SOUNDS};
+use crate::audio::CH_WILDLIFE;
 
 #[cfg(test)]
 mod tests;
@@ -12,6 +13,9 @@ const BUSES: [Bus; CH_TRAFFIC_SOUNDS.len()] =
     [Bus("vehicle_1"), Bus("vehicle_2"), Bus("vehicle_3")];
 
 fn traffic_bus(channel: u32) -> Option<Bus> {
+    if channel == CH_WILDLIFE {
+        return Some(Bus("roadside_wildlife"));
+    }
     CH_TRAFFIC_SOUNDS
         .iter()
         .position(|&slot| slot == channel)

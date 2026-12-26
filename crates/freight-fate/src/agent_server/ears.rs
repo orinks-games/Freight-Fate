@@ -375,6 +375,12 @@ impl Audio for TeeAudio {
     fn has_asset(&mut self, key: &str) -> bool {
         self.inner.has_asset(key)
     }
+    fn start_tracked_once(&mut self, channel: u32, key: &str, volume: f64) {
+        if volume > 0.0 {
+            self.hear(format!("[sound] {key}"));
+        }
+        self.inner.start_tracked_once(channel, key, volume);
+    }
     fn start_loop_with(&mut self, channel: u32, key: &str, volume: f64, fade_ms: u32) {
         if self.loop_keys.get(&channel).map(String::as_str) != Some(key) {
             self.bed_levels.stopped(channel);

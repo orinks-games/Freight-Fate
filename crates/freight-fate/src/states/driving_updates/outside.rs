@@ -7,14 +7,18 @@
 //! bed lasts, one of them at zero if need be, so moving the glass is a
 //! crossfade of two aligned recordings.
 
+use ff_core::sim::outside::wildlife::{Wildlife, WildlifeContext, WildlifeFrame};
 use ff_core::sim::outside::{
     bed_mix, scene_bed, Bed, BedFader, DayPhase, OutsideConditions, OutsideScene, NATURE_LEVEL,
     RIVER, SCENE_FADE_S, WATER_FADE_IN_S, WATER_FADE_OUT_S, WATER_LEVEL,
 };
 
 use crate::app::GameContext;
-use crate::audio::{CH_NATURE_OPEN, CH_NATURE_SEALED, CH_WATER_OPEN, CH_WATER_SEALED};
+use crate::audio::{
+    Audio, CH_NATURE_OPEN, CH_NATURE_SEALED, CH_WATER_OPEN, CH_WATER_SEALED, CH_WILDLIFE,
+};
 use crate::states::driving::DrivingState;
+use crate::states::driving_traffic_sounds::TRAFFIC_BED_PEAK;
 
 /// The open window is on the driver's side, the same lean as its wind rush.
 const OPEN_PAN: f64 = -0.5;
@@ -28,9 +32,21 @@ pub struct OutsideAudio {
     pub nature: BedFader,
     pub river: BedFader,
     temperature_c: Option<f64>,
+    wildlife: Wildlife,
 }
 
 impl OutsideAudio {
+    pub fn new(trip_seed: i64) -> Self {
+        Self {
+            wildlife: Wildlife::new(trip_seed),
+            ..Self::default()
+        }
+    }
+
+    pub(crate) fn interrupt_wildlife(&mut self) {
+        self.wildlife.interrupt();
+    }
+
     /// The temperature the scene was last judged on.
     pub fn temperature_c(&self) -> Option<f64> {
         self.temperature_c
@@ -80,6 +96,72 @@ impl DrivingState {
             glass,
             speed,
         );
+        let environment = self.wildlife_context(ctx, now);
+        sync_wildlife(
+            ctx.audio.as_mut(),
+            &mut self.outside.wildlife,
+            environment,
+            dt,
+        );
+    }
+
+    fn wildlife_context(
+        &self,
+        ctx: &GameContext,
+        conditions: OutsideConditions,
+    ) -> WildlifeContext {
+        let mile = self.trip.position_mi;
+        let through_streets = self.trip.is_facility_approach_route()
+            || self.surface_chain
+            || self.departure_chain
+            || self.stop_chain.is_some();
+        let town = self
+            .trip
+            .entered_zone
+            .as_ref()
+            .is_some_and(|zone| ff_core::sim::trip::is_street_zone_reason(&zone.reason));
+        let rural = !through_streets && !town;
+        let wooded = self.trip.weather.climate.starts_with("northern_forest")
+            || self.trip.landmarks.iter().any(|landmark| {
+                matches!(landmark.category.as_str(), "national_forest" | "wilderness")
+                    && (landmark.at_mi - mile).abs() <= 1.0
+            });
+        WildlifeContext {
+            conditions,
+            rural,
+            wooded,
+            near_water: self.trip.river.water.is_over(),
+            quiet_stop: self.at_parked_poi() && self.trip.truck.parking_brake,
+            enabled: !ctx.co_driver_fast_forward,
+            speed_mps: self.trip.truck.velocity_mps,
+            traffic: self.traffic_bed_target() / TRAFFIC_BED_PEAK,
+            glass: self.cab.glass(),
+        }
+    }
+}
+
+pub(crate) fn sync_wildlife(
+    audio: &mut dyn Audio,
+    wildlife: &mut Wildlife,
+    mut environment: WildlifeContext,
+    dt: f64,
+) {
+    environment.enabled &= audio
+        .mix()
+        .is_none_or(|mix| mix.outside > 0.0 && mix.master > 0.0);
+    match wildlife.next(environment, dt) {
+        WildlifeFrame::Quiet => {}
+        WildlifeFrame::Start(voice) => {
+            if audio.has_asset(voice.call.key()) {
+                audio.start_tracked_once(CH_WILDLIFE, voice.call.key(), voice.gain);
+                audio.set_traffic_position(CH_WILDLIFE, voice.pan, Some(voice.azimuth));
+            }
+        }
+        WildlifeFrame::Move(voice) => {
+            audio.set_loop_volume(CH_WILDLIFE, voice.gain);
+            audio.set_traffic_position(CH_WILDLIFE, voice.pan, Some(voice.azimuth));
+        }
+        WildlifeFrame::Stop => audio.stop_loop_with(CH_WILDLIFE, 90),
     }
 }
 

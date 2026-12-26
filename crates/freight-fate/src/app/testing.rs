@@ -578,6 +578,10 @@ impl Audio for RecordingAudio {
             .iter()
             .any(|asset| asset == key)
     }
+    fn start_tracked_once(&mut self, channel: u32, key: &str, volume: f64) {
+        self.play_with(key, volume, 0.0);
+        self.start_loop_with(channel, key, volume, 0);
+    }
     fn start_loop_with(&mut self, channel: u32, key: &str, volume: f64, _fade_ms: u32) {
         let mut log = self.log.borrow_mut();
         let entry = log.loops.entry(channel).or_insert_with(|| RecordedLoop {
@@ -666,7 +670,9 @@ impl Audio for RecordingAudio {
     fn reverse_start(&mut self) {}
     fn reverse_stop(&mut self) {}
     fn stop_world(&mut self) {
-        self.log.borrow_mut().ambient = None;
+        let mut log = self.log.borrow_mut();
+        log.ambient = None;
+        log.loops.remove(&crate::audio::CH_WILDLIFE);
     }
     fn play_music_with(&mut self, track: &str, fade_ms: u32) {
         self.play_music_at(track, fade_ms, 0.0);

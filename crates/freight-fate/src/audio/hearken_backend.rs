@@ -584,6 +584,25 @@ impl HearkenBackend {
         self.start_sfx(key, one_shot_bus(key, category), start)
     }
 
+    pub(super) fn start_tracked_once(&mut self, channel: u32, key: &str, volume: f64) {
+        self.stop_loop(channel, 90);
+        let bus = self
+            .new_traffic_bus(channel)
+            .unwrap_or_else(|| loop_bus(channel));
+        if let Some(sound) = self.start_sfx(key, bus, Start::ONCE.volume(0.0)) {
+            self.loops.insert(
+                channel,
+                LoopEntry {
+                    key: key.to_string(),
+                    gain: volume,
+                    sound,
+                    rate: None,
+                },
+            );
+            self.apply_loop_volume(channel, 45);
+        }
+    }
+
     // -- loops on reserved slots ------------------------------------------------
 
     pub(super) fn start_loop(&mut self, channel: u32, key: &str, volume: f64, fade_ms: u32) {

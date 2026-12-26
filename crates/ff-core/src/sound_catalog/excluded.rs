@@ -64,6 +64,7 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
         "weather/cab_roof_*",
         "Optional weather replacement recording.",
     ),
+    // Includes occasional wildlife calls as well as the continuous outside beds.
     ("ambient/*", "Scene, not a cue: no decision attached."),
     ("music/*", "Songs."),
     (

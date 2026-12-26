@@ -968,7 +968,7 @@ impl DrivingState {
             auto_wipers_synced,
             auto_climate_synced,
             auto_climate_engaged: false,
-            outside: Default::default(),
+            outside: crate::states::driving_updates::outside::OutsideAudio::new(trip_seed),
             road_texture,
             steer_cue_active: false,
             exit_blinker_active: false,

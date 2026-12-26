@@ -457,6 +457,10 @@ impl Audio for AudioEngine {
         known
     }
 
+    fn start_tracked_once(&mut self, channel: u32, key: &str, volume: f64) {
+        self.backend.start_tracked_once(channel, key, volume);
+    }
+
     fn start_loop_with(&mut self, channel: u32, key: &str, volume: f64, fade_ms: u32) {
         let key = self.route_voice_key(key);
         self.backend.start_loop(channel, &key, volume, fade_ms);
@@ -669,6 +673,7 @@ impl Audio for AudioEngine {
         self.release_alert_with(200);
         // The glass freezes with the drive, even halfway through travel.
         self.stop_loop_with(CH_CAB_WINDOW, 25);
+        self.stop_loop_with(super::CH_WILDLIFE, 90);
         for ch in [
             CH_ROAD,
             CH_TREAD_HUM,
