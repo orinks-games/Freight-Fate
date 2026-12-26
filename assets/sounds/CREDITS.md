@@ -18,9 +18,19 @@ Zero capability marketplace, with original lyrics written for Freight Fate;
 those tracks are subject to the applicable Suno terms for the generating
 account.
 
-The default sound_lib weather loops were generated for Freight Fate with
-ElevenLabs sound effects tooling, then reviewed and selected for the in-cab
-weather mix.
+The original sound_lib weather loops were generated for Freight Fate with
+ElevenLabs sound effects tooling. They remain available as fallbacks.
+
+OpenAI Sound generated the rain, sleet, roof impacts, wind and thunder used
+in the new cab mix. The glass and roof edits also use the CC0 recordings
+by derjuli and Borgory credited below. The stereo loops run at 48 kHz.
+
+- `cab/drops_{light,medium,heavy,ice}.ogg` carries the windshield impacts.
+  The heavier rain and sleet include material from derjuli.
+- `weather/cab_roof_{light,heavy,ice}.ogg` carries the sound overhead.
+  The heavy roof layer includes material from Borgory.
+- `weather/crosswind.ogg` and `weather/snow_gust.ogg` use separate wind
+  edits. `weather/distant_roll.ogg` is a single thunder event.
 
 The original project sound effects, and the ElevenLabs-generated assets
 (original project assets subject to the applicable ElevenLabs terms for the

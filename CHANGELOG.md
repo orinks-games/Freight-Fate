@@ -185,6 +185,7 @@
 - **The turbo whistle rises under load.** Roll down the driver’s window to hear more air escape on shifts.
 - **You can hear the engine rev against the parking brake without the turbo winding up.**
 - **Light rain taps on the windshield and roof.** In heavy rain, you hear a steady drumming over the cab.
+- **Freezing rain makes sharper taps on the glass and roof.** The sound changes smoothly as the storm passes.
 - **Snow brushes against the cab in gusts.** The wind no longer repeats the same howl.
 - **Quieter wipers let you hear passing traffic in light rain.** Louder sweeps cut through heavy rain.
 - **You can hear the wipers sweep across the windshield and back.** They finish the return stroke before changing speed.
