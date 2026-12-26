@@ -12,6 +12,7 @@ use crate::audio::{
     Audio as _, AudioEngine, HearkenBackend, RadioVoicing, VolumeUpdate, CH_TRAFFIC_SOUNDS,
 };
 
+mod cab_controls;
 mod traffic_overtakes;
 
 const RATE: u32 = 48_000;
