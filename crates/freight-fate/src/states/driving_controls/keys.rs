@@ -434,11 +434,13 @@ impl DrivingState {
             } else {
                 ctx.settings.lane_keeping.as_str()
             };
+            let warn_blind_spot = matches!(mode, "partial" | "full");
+            let wait_for_gap = mode == "full";
             if let Some(side) = side {
-                if mode == "partial" || mode == "full" {
+                if warn_blind_spot {
                     self.play_blind_spot(ctx, side);
                 }
-                if mode == "full" {
+                if wait_for_gap {
                     self.assisted_lane_change = self.assisted_lane_change.next(
                         ff_core::sim::lane_change_assist::LaneChangeAssistEvent::TapWaitForGap {
                             target_lane: target,
