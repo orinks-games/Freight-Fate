@@ -47,8 +47,8 @@ use super::hearken_radio::{RadioConnect, RadioPlaying};
 use super::output::{self, OutputWidth};
 use super::{
     KeyProbe, RadioVoicing, CH_ALERT, CH_BRIDGE_DECK, CH_RADIO_FX, CH_RAIN_GLASS, CH_REVERSE,
-    CH_ROAD, CH_ROAD_SONG, CH_TIRE_SPRAY, CH_TRAFFIC_BED, CH_TREAD_HUM, CH_TURBO, CH_WEATHER,
-    CH_WEATHER_B, ENGINE_RPM_IDLE,
+    CH_ROAD, CH_ROAD_SONG, CH_TIRE_MATERIAL, CH_TIRE_SPRAY, CH_TRAFFIC_BED, CH_TREAD_HUM, CH_TURBO,
+    CH_WEATHER, CH_WEATHER_B, ENGINE_RPM_IDLE,
 };
 
 /// The radio's own sounds (its hiss bed, pickets and static) ride this bus
@@ -114,6 +114,7 @@ pub(super) fn loop_bus(channel: u32) -> Bus {
         CH_ROAD
             | CH_TREAD_HUM
             | CH_TIRE_SPRAY
+            | CH_TIRE_MATERIAL
             | CH_ROAD_SONG
             | CH_BRIDGE_DECK
             | CH_TRAFFIC_BED
@@ -151,6 +152,9 @@ fn loop_mix_channel(channel: u32, key: &str) -> u32 {
         "vehicle/road" => CH_ROAD,
         "vehicle/tread_hum" => CH_TREAD_HUM,
         "vehicle/tire_spray" => CH_TIRE_SPRAY,
+        "vehicle/concrete_roll" | "vehicle/grooved_roll" | "vehicle/gravel_roll" => {
+            CH_TIRE_MATERIAL
+        }
         ff_core::sim::turbo::TURBO_SPOOL_KEY => super::CH_TURBO,
         key if key.starts_with("cab/rain_glass_") => CH_RAIN_GLASS,
         key if key.starts_with("weather/") => CH_WEATHER,

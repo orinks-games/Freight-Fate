@@ -518,6 +518,19 @@ fn test_the_lane_guide_tone_is_learnable_like_every_other_cue() {
 }
 
 #[test]
+fn the_road_textures_and_scenario_only_dropout_stay_out_of_learn() {
+    for key in [
+        "assist/lane_keep_dropout",
+        "vehicle/concrete_roll",
+        "vehicle/grooved_roll",
+        "vehicle/gravel_roll",
+    ] {
+        assert!(super::is_excluded(key), "{key}");
+        assert!(!super::catalog_keys().contains(key), "{key}");
+    }
+}
+
+#[test]
 fn cattle_examples_are_distinct_sound_only_recipes() {
     let examples: Vec<_> = catalog_entries()
         .filter(|entry| {

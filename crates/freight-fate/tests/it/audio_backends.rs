@@ -834,6 +834,20 @@ fn test_stop_world_drops_the_scale_bed_and_lane_guide_tone() {
 }
 
 #[test]
+fn test_stop_world_clears_the_tire_material_before_a_menu() {
+    use freight_fate::audio::CH_TIRE_MATERIAL;
+
+    let Some(mut r) = recordings_rig() else {
+        return;
+    };
+    r.engine
+        .start_loop_with(CH_TIRE_MATERIAL, "vehicle/concrete_roll", 0.55, 400);
+    assert!(r.engine.backend().loop_entry(CH_TIRE_MATERIAL).is_some());
+    r.engine.stop_world();
+    assert!(r.engine.backend().loop_entry(CH_TIRE_MATERIAL).is_none());
+}
+
+#[test]
 fn test_stop_world_releases_all_parked_cab_power_loops() {
     use freight_fate::audio::{
         CH_APU, CH_APU_TRANSITION, CH_CAB_FAN, CH_REEFER, CH_REEFER_COMPRESSOR, CH_REEFER_ENGAGE,

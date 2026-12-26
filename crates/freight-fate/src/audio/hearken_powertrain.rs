@@ -793,6 +793,7 @@ mod tests {
             CH_ROAD,
             CH_ROAD_SONG,
             CH_BRIDGE_DECK,
+            crate::audio::CH_TIRE_MATERIAL,
             CH_TRAFFIC_BED,
         ] {
             assert_eq!(loop_bus(ch), EXTERIOR_BUS);

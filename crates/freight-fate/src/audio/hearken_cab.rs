@@ -146,6 +146,9 @@ impl HearkenBackend {
             (Some("detent"), _) => Vec3::new(0.38, 0.56, -0.34),
             (Some("cruise"), _) => Vec3::new(-0.14, 0.42, -0.25),
             (Some("rocker"), _) => Vec3::new(if pan < 0.0 { -0.29 } else { 0.23 }, 0.53, -0.2),
+            // The CB speaker sits near the center of the dash. A small offset
+            // keeps the squelch distinct from a directional traffic cue.
+            (_, "events/cb_radio_chatter") => Vec3::new(0.12, 0.78, -0.18),
             (_, "cab/splitter_click") => Vec3::new(0.39, 0.14, -0.48),
             (_, "vehicle/brake_set" | "vehicle/brake_release") => Vec3::new(0.44, 0.61, -0.28),
             (_, "cab/ac_clutch") => Vec3::new(0.28, 0.96, -0.65),

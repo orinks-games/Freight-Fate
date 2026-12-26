@@ -9,9 +9,11 @@
 
 use ff_core::sim::outside::wildlife::{Wildlife, WildlifeContext, WildlifeFrame};
 use ff_core::sim::outside::{
-    bed_mix, scene_bed, Bed, BedFader, DayPhase, OutsideConditions, OutsideScene, NATURE_LEVEL,
-    RIVER, SCENE_FADE_S, WATER_FADE_IN_S, WATER_FADE_OUT_S, WATER_LEVEL,
+    bed_mix, scene_bed, Bed, BedFader, DayPhase, OutsideConditions, OutsideScene, Water,
+    NATURE_LEVEL, RIVER, RIVER_HOLD_S, RIVER_SPAN_MI, SCENE_FADE_S, WATER_FADE_IN_S,
+    WATER_FADE_OUT_S, WATER_LEVEL,
 };
+use ff_core::sim::river_crossing::RouteRiver;
 
 use crate::app::GameContext;
 use crate::audio::{
@@ -29,6 +31,7 @@ pub struct OutsideAudio {
     pub scene: OutsideScene,
     pub nature: BedFader,
     pub river: BedFader,
+    river_gain: f64,
     temperature_c: Option<f64>,
     wildlife: Wildlife,
 }
@@ -73,6 +76,17 @@ impl DrivingState {
         // (`Trip::check_rivers`), so the two never disagree.
         let river = self.trip.river.water.is_over().then_some(RIVER);
         o.river = o.river.next(river, dt, WATER_FADE_IN_S, WATER_FADE_OUT_S);
+        let crossing = self.trip.river.river.and_then(|i| self.trip.rivers.get(i));
+        let target = river_bed_gain(
+            self.trip.position_mi,
+            self.trip.river.water,
+            self.trip.bridge.over_water(),
+            crossing,
+        );
+        // Two nearby spans can exchange the nearest shore in a single frame.
+        // Ease that change without restarting either side of the glass.
+        let response = if target > o.river_gain { 0.08 } else { 0.28 };
+        o.river_gain += (target - o.river_gain) * (1.0 - (-dt.max(0.0) / response).exp());
 
         let mix = self.world_audio_blend.mix();
         let exposure = mix.nature_exposure(self.cab.glass());
@@ -93,7 +107,7 @@ impl DrivingState {
             ctx,
             (CH_WATER_SEALED, CH_WATER_OPEN),
             river,
-            WATER_LEVEL,
+            WATER_LEVEL * o.river_gain,
             exposure,
             pan,
             speed,
@@ -142,6 +156,39 @@ impl DrivingState {
                 .mix()
                 .nature_exposure(self.cab.glass()),
         }
+    }
+}
+
+/// Follow both banks, including point crossings saved without a far bank.
+/// The trip owns the name and lifetime. The bed fader handles the final tail.
+fn river_bed_gain(
+    position_mi: f64,
+    water: Water,
+    on_bridge: bool,
+    crossing: Option<&RouteRiver>,
+) -> f64 {
+    const FAR_BANK: f64 = 0.65;
+    const TAIL: f64 = 0.12;
+    let Water::Over { hold_s } = water else {
+        return TAIL;
+    };
+    if hold_s < RIVER_HOLD_S {
+        return TAIL + (FAR_BANK - TAIL) * (hold_s / RIVER_HOLD_S).powi(2);
+    }
+    // A mapped bridge can continue past the water's last known point.
+    let Some(span) = crossing.filter(|_| !on_bridge) else {
+        return 1.0;
+    };
+    let start = span.at_mi;
+    let end = span.to_mi.max(start);
+    let smooth = |miles: f64| {
+        let t = (miles / RIVER_SPAN_MI).clamp(0.0, 1.0);
+        t * t * (3.0 - 2.0 * t)
+    };
+    if position_mi < start {
+        1.0 - smooth(start - position_mi)
+    } else {
+        1.0 - (1.0 - FAR_BANK) * smooth(position_mi - end)
     }
 }
 

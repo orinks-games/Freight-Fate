@@ -14,7 +14,7 @@ use ff_core::sim::road_texture::{
 };
 
 use crate::app::GameContext;
-use crate::audio::tire_bed::TireBed;
+use crate::audio::tire_bed::{TireBed, TireMaterial};
 use crate::audio::{BANK_JITTER, CH_BRIDGE_DECK, CH_ROAD_SONG};
 use crate::states::driving::DrivingState;
 
@@ -173,7 +173,7 @@ impl DrivingState {
             }
         }
 
-        self.update_tire_song(ctx, speed, dt);
+        self.update_tire_song(ctx, speed, dt, on_span);
         self.update_bridge_deck(ctx, speed, position);
 
         self.road_texture.since_seam_rumble_s += dt;
@@ -193,7 +193,7 @@ impl DrivingState {
     /// The grate hum, one loop on the Road surface volume. Ramps are outside
     /// the highway soundscape, as for the seams. `dt` is real seconds, which
     /// the song's holds count.
-    fn update_tire_song(&mut self, ctx: &mut GameContext, speed: f64, dt: f64) {
+    fn update_tire_song(&mut self, ctx: &mut GameContext, speed: f64, dt: f64, on_span: bool) {
         let under = if self.trip.on_ramp {
             ff_core::sim::road_texture::song::Underfoot::Plain
         } else {
@@ -201,6 +201,14 @@ impl DrivingState {
         };
         let song = self.road_texture.song.next(SongEvent::Under { under, dt });
         self.road_texture.song = song;
+        // Reuse this frame's pavement and grating readings. Decks have
+        // their own roll, and the grate hum can outlast a short span.
+        self.road_texture.tire_bed.material =
+            if on_span || self.trip.on_ramp || song.sound().is_some() {
+                None
+            } else {
+                TireMaterial::from_surface(self.road_texture.surface, under)
+            };
         match song.mix(speed) {
             Some((sound, rate, level)) => {
                 ctx.audio

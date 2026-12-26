@@ -474,9 +474,7 @@ const ENGINE_BRAKE: SoundCategory = SoundCategory {
              grade.",
         )
         .when("Manual transmission only."),
-        // The assist earcons are synthesized in
-        // states/driving_core/assist_cues.rs and played at full volume,
-        // centred (driving_events/cruise.rs, driving_updates/curve_servo.rs).
+        // Play the same centred assist sounds as the driving state.
         SoundEntry::new(
             "Cruise following",
             &[Cue::new("assist/keeper_lock")],

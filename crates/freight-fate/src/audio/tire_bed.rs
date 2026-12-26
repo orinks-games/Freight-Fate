@@ -1,18 +1,57 @@
 //! Rolling tire ambience. Water lingers after rain without changing grip.
 
+use ff_core::data::pavement::SurfaceGroup;
+use ff_core::sim::road_texture::song::{Grooves, Underfoot};
+use ff_core::sim::road_texture::RoadSurface;
 use ff_core::sim::weather::WeatherEffects;
 
-use super::{Audio, CH_TIRE_SPRAY, CH_TREAD_HUM};
+use super::{Audio, CH_TIRE_MATERIAL, CH_TIRE_SPRAY, CH_TREAD_HUM};
 
 const TREAD_START_MPS: f64 = 8.9408; // 20 mph
 const TREAD_CRUISE_MPS: f64 = 29.0576; // 65 mph
 const TREAD_KEY: &str = "vehicle/tread_hum";
 const SPRAY_KEY: &str = "vehicle/tire_spray";
+const CONCRETE_KEY: &str = "vehicle/concrete_roll";
+const GROOVES_KEY: &str = "vehicle/grooved_roll";
+const GRAVEL_KEY: &str = "vehicle/gravel_roll";
 const FADE_MS: u32 = 400;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum TireMaterial {
+    Concrete,
+    Grooved,
+    Gravel,
+}
+
+impl TireMaterial {
+    pub(crate) fn from_surface(surface: RoadSurface, under: Underfoot) -> Option<Self> {
+        let RoadSurface::Read(reading) = surface else {
+            return None;
+        };
+        match reading.surface.group() {
+            SurfaceGroup::JointedConcrete | SurfaceGroup::ContinuousConcrete => {
+                // An assumed bridge deck alone is never enough for a high tire sound.
+                Some(
+                    if under == Underfoot::Grooved(Grooves::DerivedFromBuildYear) {
+                        Self::Grooved
+                    } else {
+                        Self::Concrete
+                    },
+                )
+            }
+            SurfaceGroup::Other if reading.surface == ff_core::data::pavement::Surface::Unpaved => {
+                Some(Self::Gravel)
+            }
+            _ => None,
+        }
+    }
+}
 
 #[derive(Clone, Debug, Default)]
 pub(crate) struct TireBed {
     liquid: f64,
+    pub(crate) material: Option<TireMaterial>,
+    tread_reduction: f64,
 }
 
 impl TireBed {
@@ -40,11 +79,16 @@ impl TireBed {
         let tread =
             ((speed - TREAD_START_MPS) / (TREAD_CRUISE_MPS - TREAD_START_MPS)).clamp(0.0, 1.06);
         let spray = ((speed - 3.0) / (TREAD_CRUISE_MPS - 3.0)).clamp(0.0, 1.0);
+        let reduction = self.sync_material(audio, speed, window_lift);
+        // A material change fades under the existing tread. With an older
+        // pack we leave the full tread in place.
+        self.tread_reduction +=
+            (reduction - self.tread_reduction) * -(-dt.max(0.0) / 0.18).exp_m1();
         for (channel, key, gain, rate) in [
             (
                 CH_TREAD_HUM,
                 TREAD_KEY,
-                tread * 0.7 * tread_gain,
+                tread * 0.7 * tread_gain * (1.0 - self.tread_reduction),
                 (speed / 27.5).clamp(0.30, 1.25),
             ),
             (
@@ -61,6 +105,32 @@ impl TireBed {
                 audio.stop_loop_with(channel, FADE_MS);
             }
         }
+    }
+
+    fn sync_material(&self, audio: &mut dyn Audio, speed: f64, window_lift: f64) -> f64 {
+        let Some(material) = self.material else {
+            audio.stop_loop_with(CH_TIRE_MATERIAL, FADE_MS);
+            return 0.0;
+        };
+        let (key, blend, rate, level) = match material {
+            TireMaterial::Concrete | TireMaterial::Grooved => {
+                let key = if material == TireMaterial::Grooved {
+                    GROOVES_KEY
+                } else {
+                    CONCRETE_KEY
+                };
+                (key, (speed - 9.0) / 15.0, speed / 27.0, 0.66)
+            }
+            TireMaterial::Gravel => (GRAVEL_KEY, (speed - 2.0) / 13.0, speed / 18.0, 0.54),
+        };
+        let blend = blend.clamp(0.0, 1.0);
+        if blend <= 0.02 || !audio.has_asset(key) {
+            audio.stop_loop_with(CH_TIRE_MATERIAL, FADE_MS);
+            return 0.0;
+        }
+        audio.start_loop_with(CH_TIRE_MATERIAL, key, blend * level * window_lift, FADE_MS);
+        audio.set_loop_rate(CH_TIRE_MATERIAL, rate.clamp(0.55, 1.25));
+        0.32 * blend
     }
 }
 
@@ -135,5 +205,90 @@ mod tests {
             bed.sync(&mut audio, 29.0, effects(frozen), 1.0, 1.0, 0.1);
             assert!(!log.borrow().loops.contains_key(&CH_TIRE_SPRAY));
         }
+    }
+
+    #[test]
+    fn the_top_surface_controls_the_tires_and_only_mapped_grooves_sing() {
+        use ff_core::data::pavement::Surface;
+        use ff_core::sim::road_texture::Reading;
+
+        let mut audio = RecordingAudio::new();
+        let log = audio.log();
+        let mut bed = TireBed::default();
+        let concrete = RoadSurface::Read(Reading {
+            surface: Surface::ContinuousConcrete,
+            faulting: None,
+        });
+        let unpaved = RoadSurface::Read(Reading {
+            surface: Surface::Unpaved,
+            faulting: None,
+        });
+        let asphalt_overlay = RoadSurface::Read(Reading {
+            surface: Surface::AsphaltOverJointedConcrete,
+            faulting: None,
+        });
+
+        assert_eq!(
+            TireMaterial::from_surface(concrete, Underfoot::Plain),
+            Some(TireMaterial::Concrete)
+        );
+        assert_eq!(
+            TireMaterial::from_surface(unpaved, Underfoot::Plain),
+            Some(TireMaterial::Gravel)
+        );
+        assert_eq!(
+            TireMaterial::from_surface(asphalt_overlay, Underfoot::Plain),
+            None
+        );
+
+        let grooves = Underfoot::Grooved(Grooves::DerivedFromBuildYear);
+        assert_eq!(TireMaterial::from_surface(asphalt_overlay, grooves), None);
+        assert_eq!(
+            TireMaterial::from_surface(concrete, grooves),
+            Some(TireMaterial::Grooved)
+        );
+        assert_eq!(
+            TireMaterial::from_surface(concrete, Underfoot::Grooved(Grooves::AssumedDeck)),
+            Some(TireMaterial::Concrete)
+        );
+        assert_eq!(
+            TireMaterial::from_surface(RoadSurface::Held { jointed: true }, grooves),
+            None
+        );
+
+        let clear = effects(WeatherKind::Clear);
+        for (material, key, speed) in [
+            (TireMaterial::Concrete, CONCRETE_KEY, 29.0),
+            (TireMaterial::Grooved, GROOVES_KEY, 29.0),
+            (TireMaterial::Gravel, GRAVEL_KEY, 14.0),
+        ] {
+            bed.material = Some(material);
+            bed.sync(&mut audio, speed, clear, 1.0, 1.0, 0.1);
+            assert_eq!(log.borrow().loops[&CH_TIRE_MATERIAL].key, key);
+        }
+        bed.material = None;
+        bed.sync(&mut audio, 29.0, clear, 1.0, 1.0, 0.1);
+        assert!(!log.borrow().loops.contains_key(&CH_TIRE_MATERIAL));
+    }
+
+    #[test]
+    fn missing_material_does_not_duck_the_tread() {
+        let mut audio = RecordingAudio::new();
+        let log = audio.log();
+        log.borrow_mut().missing_assets.push(CONCRETE_KEY.into());
+        let mut bed = TireBed {
+            material: Some(TireMaterial::Concrete),
+            ..Default::default()
+        };
+        bed.sync(
+            &mut audio,
+            TREAD_CRUISE_MPS,
+            effects(WeatherKind::Clear),
+            1.0,
+            1.0,
+            1.0,
+        );
+        assert!(!log.borrow().loops.contains_key(&CH_TIRE_MATERIAL));
+        assert!((log.borrow().loops[&CH_TREAD_HUM].volume - 0.7).abs() < 1e-8);
     }
 }

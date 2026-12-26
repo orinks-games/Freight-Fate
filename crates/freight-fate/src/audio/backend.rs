@@ -98,7 +98,10 @@ pub fn loop_category(channel: u32) -> Category {
         // Its own volume since 2.0; it rode the cues before, and like them
         // it never ducks.
         Category::RoadNoise
-    } else if channel == CH_ROAD_SONG || channel == CH_BRIDGE_DECK {
+    } else if matches!(
+        channel,
+        CH_ROAD_SONG | CH_BRIDGE_DECK | super::CH_TIRE_MATERIAL
+    ) {
         // With the seams and joints: the Road surface volume, never ducked.
         Category::Road
     } else if channel == CH_SIREN {
@@ -495,6 +498,10 @@ mod tests {
         }
         // The tires' song rides with the seams.
         assert_eq!(loop_category(super::CH_ROAD_SONG), Category::Road);
+        assert_eq!(
+            loop_category(crate::audio::CH_TIRE_MATERIAL),
+            Category::Road
+        );
         // The steady road noise has a volume of its own.
         assert_eq!(loop_category(super::CH_ROAD), Category::RoadNoise);
     }

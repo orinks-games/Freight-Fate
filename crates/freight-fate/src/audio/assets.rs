@@ -167,6 +167,12 @@ fn recording_alias(key: &str) -> Option<&'static str> {
         "vehicle/reverse" => Some("action/reverse"),
         "vehicle/brake_hiss_bed" => Some("action/brake_hiss_bed"),
         "cab/splitter_click" => Some("action/splitter_click"),
+        "guide/lane_guide_tone" => Some("action/lane_guide_tone"),
+        "assist/blind_spot_chirp" => Some("action/blind_spot_chirp"),
+        "assist/keeper_lock" => Some("action/keeper_lock"),
+        "assist/curve_servo" => Some("action/curve_servo"),
+        "assist/lane_keep_dropout" => Some("action/lane_keep_dropout"),
+        "enforcement/signature" => Some("action/signature"),
         _ => None,
     }
 }
@@ -656,6 +662,41 @@ mod tests {
             "vehicle/air_dryer_purge_cab",
             SFX_EXTENSIONS
         ));
+    }
+
+    #[test]
+    fn learn_and_assist_recordings_keep_logical_keys_and_fallbacks() {
+        let temp = tempfile::tempdir().unwrap();
+        let roots = [temp.path().to_path_buf()];
+        std::fs::create_dir(temp.path().join("action")).unwrap();
+        for (logical, stem) in [
+            ("guide/lane_guide_tone", "lane_guide_tone"),
+            ("assist/blind_spot_chirp", "blind_spot_chirp"),
+            ("assist/keeper_lock", "keeper_lock"),
+            ("assist/curve_servo", "curve_servo"),
+            ("assist/lane_keep_dropout", "lane_keep_dropout"),
+            ("enforcement/signature", "signature"),
+        ] {
+            // A parallel drive may already have registered the legacy WAV.
+            let load = |key: &str| playback_bytes_from(None, &roots, key, SFX_EXTENSIONS);
+            assert!(!has_shipped_asset_in(None, &roots, logical, SFX_EXTENSIONS));
+            let legacy = temp.path().join(format!("{logical}.wav"));
+            std::fs::create_dir_all(legacy.parent().unwrap()).unwrap();
+            std::fs::write(&legacy, b"legacy").unwrap();
+            assert_eq!(load(logical).unwrap().1, "wav", "{logical}");
+
+            std::fs::write(
+                temp.path().join(format!("action/{stem}.ogg")),
+                logical.as_bytes(),
+            )
+            .unwrap();
+            assert_eq!(
+                load(logical).unwrap().0.as_ref(),
+                logical.as_bytes(),
+                "{logical}"
+            );
+            assert!(has_shipped_asset_in(None, &roots, logical, SFX_EXTENSIONS));
+        }
     }
 
     #[test]

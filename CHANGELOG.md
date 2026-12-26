@@ -167,6 +167,9 @@
 ### Improved
 
 - **The soundscape alpha has a smaller download.** Each recorded sound ships once, and the sound credits stay available as a text file.
+- **Listen for the road changing under your tires.** Concrete has a different roll from asphalt. On some stretches the tires sing above the slab bumps. Bridge joints sound under each axle, and the river fades behind you as you leave the far bank.
+- **The turn signal has a softer tick and tock.** You hear the lever when it moves. The CB squelch comes from the dashboard in the driver's seat, and the FM radio has a shorter burst of static.
+- **The driving aids and mono direction taps have fresh sounds.** You can hear the updated turn signal, cruise following and curve assistance cues in Learn game sounds.
 - **Switching back to the driver's seat is faster on headphones.** The game keeps the cab's binaural filters ready while you listen outside.
 - **You can hear the diesel work harder uphill, even at a steady speed.** The turbo winds down as the road levels out.
 - **Switches and parking brakes sound different in day cabs and sleepers.** Wipers sweep across the windshield and back in stereo.

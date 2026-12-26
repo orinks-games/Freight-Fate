@@ -53,6 +53,28 @@ fn cab_acoustics_follow_the_driver_and_leave_information_cues_alone() {
 }
 
 #[test]
+fn the_cb_stays_close_to_center_and_fm_uses_the_radio_bus() {
+    let key = "events/cb_radio_chatter";
+    let (backend, _) = hearken::audio::RecordingBackend::new();
+    let mut engine = HearkenBackend::with_backend(Box::new(backend));
+    assert!(engine.cab_position(key, 0.0).is_none());
+    drive(&mut engine, 0.0);
+    for mode in [ListeningMode::Headphones, ListeningMode::Speakers] {
+        engine.set_listening_mode(mode);
+        let pos = engine.cab_position(key, 0.0).expect("dash speaker");
+        assert!(pos.x.abs() < 0.25 && pos.y > 0.6 && pos.z < 0.0);
+        assert!(engine.cab_position("radio/static_burst", 0.0).is_none());
+    }
+    engine.set_listening_mode(ListeningMode::Mono);
+    assert!(engine.cab_position(key, 0.0).is_none());
+    engine.set_listening_mode(ListeningMode::Headphones);
+    for view in [AudioView::Hood, AudioView::Chase] {
+        engine.set_audio_view(view);
+        assert!(engine.cab_position(key, 0.0).is_none());
+    }
+}
+
+#[test]
 fn cab_details_reach_both_ears_and_the_open_window_changes_the_return() {
     let key = "controls/probe_cab/radio";
     let mut pulse = vec![0_i16; 12000];
@@ -198,42 +220,47 @@ fn render_cab_details_when_requested() {
         return;
     };
     std::fs::create_dir_all(&dir).unwrap();
-    let (offline, mut engine) = Offline::open(OutputWidth::default());
-    drive(&mut engine, 0.0);
-    let mut samples = Vec::new();
-    for mode in [
-        ListeningMode::Headphones,
-        ListeningMode::Speakers,
-        ListeningMode::Mono,
+    let cab = [
+        ("controls/aero_cruiser/cruise", 0.5),
+        ("controls/aero_cruiser/radio", 0.5),
+        ("vehicle/brake_release", 1.5),
+        ("cab/wiper_swipe_low_a", 2.5),
+    ];
+    let receiver = [
+        ("events/cb_radio_chatter", 1.0),
+        ("radio/static_burst", 2.5),
+    ];
+    for (name, cues) in [
+        ("cab-details.wav", &cab[..]),
+        ("receiver.wav", &receiver[..]),
     ] {
-        engine.set_listening_mode(mode);
-        offline.render(4800);
-        for (key, seconds) in [
-            ("controls/aero_cruiser/cruise", 0.5),
-            ("controls/aero_cruiser/radio", 0.5),
-            ("vehicle/brake_release", 1.5),
-            ("cab/wiper_swipe_low_a", 2.5),
+        let (offline, mut engine) = Offline::open(OutputWidth::default());
+        drive(&mut engine, 0.0);
+        let mut samples = Vec::new();
+        for mode in [
+            ListeningMode::Headphones,
+            ListeningMode::Speakers,
+            ListeningMode::Mono,
         ] {
-            engine.play(key, 0.55, 0.0);
-            assert!(
-                engine.audio.live().iter().any(|s| s.key == key),
-                "missing {key}"
-            );
-            for _ in 0..(seconds * 60.) as usize {
-                engine.update(1.0 / 60.0);
-                samples.extend(
-                    offline
-                        .render(RATE as usize / 60)
-                        .into_iter()
-                        .flatten()
-                        .map(|x| (x.clamp(-1., 1.) * 32767.) as i16),
+            engine.set_listening_mode(mode);
+            offline.render(4800);
+            for &(key, seconds) in cues {
+                engine.play(key, 0.55, 0.0);
+                assert!(
+                    engine.audio.live().iter().any(|s| s.key == key),
+                    "missing {key}"
                 );
+                for _ in 0..(seconds * 60.) as usize {
+                    engine.update(1.0 / 60.0);
+                    for frame in offline.render(RATE as usize / 60) {
+                        if mode == ListeningMode::Mono {
+                            assert_eq!(frame[0], frame[1]);
+                        }
+                        samples.extend(frame.map(|x| (x.clamp(-1., 1.) * 32767.) as i16));
+                    }
+                }
             }
         }
+        std::fs::write(Path::new(&dir).join(name), pcm16_wav(&samples, 2, RATE)).unwrap();
     }
-    std::fs::write(
-        Path::new(&dir).join("cab-details.wav"),
-        pcm16_wav(&samples, 2, RATE),
-    )
-    .unwrap();
 }

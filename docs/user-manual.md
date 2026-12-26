@@ -769,7 +769,11 @@ With the default steering guide, steer toward the side the engine leans. If lane
 
 The steering guide tells you which way to correct; road noise tells you where the truck sits. Road noise on the right means you're right of center. You can reverse the steering-guide convention in settings or move it from the engine to a soft tone with Lane guide sound. I adds a continuous lane-position tock with partial lane keeping or lane keeping off.
 
-At highway speeds you hear a higher hum over the rumble of the tires. It follows the wheels, so it stays steady when you change gear at the same road speed. On a wet road you can still hear spray for a while after the rain stops.
+At highway speeds the tire hum follows the wheels, so it stays steady when you change gear at the same road speed. Some concrete roads give the tires a higher, softer singing sound. It ends when the pavement changes. On jointed concrete you can hear the front and rear wheels thump over each seam.
+
+Listen for a heavier thump at either end of a bridge. The front wheels cross the joint first, then the drive wheels and the trailer follow. Over water, opening the window brings out the sound of the current below.
+
+On wet pavement you can still hear spray for a while after the rain stops. Unpaved roads have a steady crunch under the truck. Gravel on just one side can mean you've reached the shoulder.
 
 Listen for warning-bar thuds before a hairpin. A side marker thump means a tire has crossed the line. Rumble-strip stutter, then buzz, then gravel tells you you're moving farther off the road on that side. Correct gently. Hard braking with the trailer wheels in dirt can make recovery worse.
 
@@ -1336,7 +1340,7 @@ If one sound is covering another, adjust that sound's volume rather than lowerin
 | Weather sounds volume | Rain, wind, thunder, snow, and fog sounds. |
 | Outside sounds volume | Birds, insects, frogs, rivers and the sounds of truck stops, yards, warehouses and weigh stations heard from the cab. Raise the driver’s window to muffle them. |
 | Road noise volume | The roll of the tires, the hum at highway speeds and the spray on wet pavement. |
-| Road surface volume | The thump of pavement seams and bridge joints under the wheels, and the tires humming on steel grate decks. |
+| Road surface volume | Tires rolling on concrete, gravel and steel grates, plus the thump of pavement seams and bridge joints. |
 | Engine sounds volume | Engine start, shutdown, and running engine sounds, with the turbo and the rear axle's whine. |
 | Engine sound | Truck-specific is the default. It picks one of eight diesel engines for your truck and adds the truck’s own mechanical sounds. You hear the engine change as you pull away, shift and take your foot off the accelerator. Recorded Mack plays the same stereo Mack cab recordings in every truck. Classic keeps the original engine sound. Changes apply immediately, even while driving. |
 | Engine brake sound | Recorded, the default, plays the real engine brake growl. Classic plays the synthesized growl from earlier versions. Changes apply at once, even while driving. |
