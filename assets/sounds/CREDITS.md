@@ -22,13 +22,16 @@ The original sound_lib weather loops were generated for Freight Fate with
 ElevenLabs sound effects tooling. They remain available as fallbacks.
 
 OpenAI Sound generated the rain, sleet, roof impacts, wind and thunder used
-in the new cab mix. The glass and roof edits also use the CC0 recordings
-by derjuli and Borgory credited below. The stereo loops run at 48 kHz.
+in the new cab mix. The stereo loops run at 48 kHz and include CC0 field
+recordings by derjuli and Borgory credited below. The light rain also uses
+short passages from [Interior - Car - State Street - Pendleton, Indiana - During
+Rain](https://freesound.org/people/thestoryshop/sounds/251491/) by thestoryshop
+([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)).
 
 - `cab/drops_{light,medium,heavy,ice}.ogg` carries the windshield impacts.
-  The heavier rain and sleet include material from derjuli.
+  The light rain, heavier rain and sleet include material from derjuli.
 - `weather/cab_roof_{light,heavy,ice}.ogg` carries the sound overhead.
-  The heavy roof layer includes material from Borgory.
+  Both the light and heavy roof layers include material from Borgory.
 - `weather/crosswind.ogg` and `weather/snow_gust.ogg` use separate wind
   edits. `weather/distant_roll.ogg` is a single thunder event.
 
@@ -75,8 +78,8 @@ current idle, start, and shutdown cues.
 | Tire whine on grooved concrete | `vehicle/tined_whine.ogg` | Broadband textured grooved-concrete tire hum synthesized in-repo (FHWA random transverse tining spectrum with tire-cavity resonance and tread hiss, replacing the earlier pure-sine cut) |
 | Steel grate deck hum | `vehicle/grate_hum.ogg` | Seamless equal-power loop cut from "Brooklyn Bridge steel grate" by Mike_Leister (https://freesound.org/people/Mike_Leister/sounds/488092/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), band-shaped for in-cab playback |
 | Low-speed cab rumble, turbo whistle and pressure release | `cab/diesel.ogg`, `vehicle/cab_turbine.ogg`, `vehicle/cab_turbine_release.ogg` | Generated with OpenAI Sound for Freight Fate. Separate RPM and boost loops, with a short pressure release filtered for the driver's seat. |
-| Truck-specific diesel engines | `diesel/{fleet,classic,city,mountain,aero,heavy}/{start,idle,low,pull,high,stop}.wav` | Original diesel, starter and shutdown takes generated with OpenAI Sound for Freight Fate. Each family has four phase-aligned layers. Each loop covers 40 crank revolutions at 1,200 RPM in 96,000 stereo frames at 48 kHz. The starter ends on the idle blend at half speed. The long-nose family uses the directory name `classic`, separate from the original Classic player setting. |
-| Individual truck engine detail | `diesel/character/<model>.wav` | Each model has a separate synchronized layer of mechanical detail cut from OpenAI Sound diesel takes. The mix follows engine load and RPM. |
+| Truck-specific diesel engines | `diesel/{fleet,classic,city,mountain,aero,heavy}/{start,idle,low,pull,high,stop}.wav` | Original diesel, starter and shutdown takes generated with OpenAI Sound for Freight Fate. Each family has four phase-aligned layers. At 1,200 RPM, idle spans 92 crank revolutions, low spans 76, pull spans 68 and high spans 52. These 48 kHz stereo recordings keep the firing order in time as the mechanical textures repeat at different intervals. The starter ends on the idle blend at half speed. The long-nose family uses the directory name `classic`, separate from the original Classic player setting. |
+| Individual truck engine detail | `diesel/character/<model>.wav` | Each model has a separate synchronized layer of mechanical detail cut from OpenAI Sound diesel takes. This layer spans 44 crank revolutions. The mix follows engine load and RPM. |
 | Cab switches and knobs | `controls/<model>/{rocker,detent,cruise,radio}.wav` | Mechanical clicks generated with OpenAI Sound for Freight Fate. Each model has its own edits, blending contacts, housings and short reflections from the cab. |
 | Fallback turbo spool and boost release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | Licensed Mack truck recordings with a synthesized compressor tone that rises with boost. See Licensed Driving Sounds below. |
 | Rear axle whine | `vehicle/driveline_whine.ogg` | Drive-pinion gear whine synthesized in-repo (`sound-test/synth_driveline_whine.py`), voiced to the whine measured in a licensed in-cab Mack recording; no recording is in the loop |
@@ -143,7 +146,7 @@ Cab recordings include the driver’s window, climate controls, wipers, rain on 
 | Open-window highway wind rush | `cab/wind.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); seamless equal-power loop (4.4s) calibrated to -22.0 dBFS RMS |
 | Cab fan, auxiliary diesel and trailer refrigeration | `cab/blower.ogg`, `vehicle/apu_diesel.ogg`, `vehicle/reefer_unit.ogg`, `vehicle/reefer_compressor.ogg` | Generated with OpenAI Sound for Freight Fate. Separate vent air, small diesel, unloaded refrigeration and working compressor loops, filtered from the driver's seat. |
 | Auxiliary diesel and compressor changes | `vehicle/{apu_start,apu_stop,reefer_engage}.ogg` | Starter, diesel wind-down and refrigeration contactor generated with OpenAI Sound for Freight Fate. Mixed behind the driver with short reflections and MIT KEMAR measurements. |
-| Wet and dry wipers | `cab/blade_{wet,dry}_{low,high}_{a,b}.ogg` | Generated with OpenAI Sound for Freight Fate. Rubber, water, motor and linkage edited into paired outward and return strokes. These and the cab fan, auxiliary diesel and refrigeration use the MIT KEMAR measurements credited below. |
+| Wet and dry wipers | `cab/blade_{wet,dry}_{low,high}_{a,b}.ogg` | Rubber, water, motor and linkage from OpenAI Sound edited into paired outward and return strokes. Dry strokes also use the CC0 recording by RutgerMuller listed below. These and the cab fan, auxiliary diesel and refrigeration use the MIT KEMAR measurements credited below. |
 | Cab fan (fallback) | `cab/fan.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); seamless equal-power loop (4.4s) calibrated to -24.0 dBFS RMS |
 | A/C compressor clutch engagement | `cab/ac_clutch.ogg` | "12 Volt Solenoid Clicks" by shdwtek (https://freesound.org/people/shdwtek/sounds/679204/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); single 0.18s solenoid click, band-limited 80 Hz-7.5 kHz with 2.4 kHz presence boost and calibrated to -20.4 dBFS RMS |
 | Front wipers, low and high, wet and dry (fallback) | `cab/wiper_{swipe,squeak}_{low,high}_{a,b}.ogg` | Original synthesized motor, two blades, pivots and short cab reflections. Driver-seat positioning uses Bill Gardner and Keith Martin, [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html), MIT Media Lab, 1994. |

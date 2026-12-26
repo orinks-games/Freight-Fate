@@ -164,6 +164,8 @@ You'll begin at a terminal, where the first-day briefing explains your work and 
 
 Start the engine with E, then give the air pressure time to reach 100 psi. The brakes need that air supply. Once it's ready, P releases the parking brake. Hold Up to accelerate and Down to brake.
 
+Listen for the low sound of the compressor as the tanks fill. A short burst of air to your left is the air dryer purging. Releasing the parking brake makes a separate clunk and rush of air closer to the dashboard. Pressing and lifting the brake pedal also make different sounds. You can recognize each cue by its sound in Mono.
+
 On a controller, hold the right bumper and press A to start the engine, then hold the right bumper and press Y to release the parking brake. The right trigger accelerates and the left trigger brakes, as far as you press them. Y starts automatic speed control and B reads your speed.
 
 You don't have to hold the accelerator for the whole trip. When automatic speed control is available, K starts it. Press Space to check your speed and speed-control mode. On the open road, K uses adaptive cruise. On streets and on the approach to a pickup or delivery facility, it uses speed keeper.
@@ -777,6 +779,8 @@ On an undivided road, crossing the centerline puts you into opposing traffic. At
 Rain, snow, frost and fog can cloud the windshield. Clouded glass shortens how far you can see, as fog on the road does, and the lane sounds that tell you where you sit become less precise.
 
 Rain and snow wet the outside of the glass. With the engine running, press Alt+W to cycle through intermittent, low, high and off. Intermittent leaves a longer pause between sweeps when you slow down. If you change speeds mid-sweep, the blades finish their return first. A short squeak and a rougher sweep mean the blades are dragging on dry glass.
+
+Listen between sweeps. The dry scrape stops when the blades pause. Freezing rain keeps tapping on the windshield and roof, even with the wipers off.
 
 Below freezing, frost forms on the glass while the heat is off. It forms faster and thicker below 0 degrees Fahrenheit. A truck parked in the cold with the engine off starts the drive frosted. In rain, snow or fog below 50 degrees Fahrenheit, the inside of the glass fogs while the fan is off. Frost and fog take a couple of minutes to build.
 
