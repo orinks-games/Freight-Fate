@@ -64,9 +64,33 @@ const CAB_LOOP_RANGES: [(&str, usize, usize, usize, f64); 22] = [
 pub struct FfClips;
 
 impl FfClips {
+    /// Optional replacement recordings are deliberately separate keys. This
+    /// lets a pack or loose asset improve a weather seam without replacing the
+    /// shipped/generated source cue, and keeps a clean checkout on its normal
+    /// fallback.
+    fn weather_replacement(key: &str) -> Option<&'static str> {
+        match key {
+            "weather/rain_light" => Some("weather/cab_roof_light"),
+            "weather/rain_medium" => Some("weather/cab_roof_medium"),
+            "weather/rain_heavy" => Some("weather/cab_roof_heavy"),
+            "cab/rain_glass_light" => Some("cab/drops_light"),
+            "cab/rain_glass_medium" => Some("cab/drops_medium"),
+            "cab/rain_glass_heavy" => Some("cab/drops_heavy"),
+            "weather/thunder" => Some("weather/distant_roll"),
+            "weather/wind" => Some("weather/crosswind"),
+            "weather/snow_wind" => Some("weather/snow_gust"),
+            _ => None,
+        }
+    }
+
     /// An effect or loop: the bytes BASS played for `key`, and their
     /// extension.
     pub fn sfx(key: &str) -> Option<AssetBytes> {
+        if let Some(replacement) = Self::weather_replacement(key) {
+            if let Some(clip) = asset_bytes(replacement, SFX_EXTENSIONS) {
+                return Some(clip);
+            }
+        }
         // Retain the spool channel, window filtering and old-pack fallback.
         if key == ff_core::sim::turbo::TURBO_SPOOL_KEY {
             if let Some(clip) = asset_bytes("vehicle/cab_turbine", &["ogg"]) {

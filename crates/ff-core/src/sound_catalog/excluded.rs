@@ -19,7 +19,7 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ),
     ("engine_stereo/idle", "It is the running engine."),
     ("cab/diesel", "Low-rev layer of the running engine."),
-    ("diesel/heavy/*", "The heavy hauler's running engine."),
+    ("diesel/*", "The selected truck's running engine."),
     ("vehicle/cab_turbine", "The turbo spool heard from the cab."),
     ("engine_stereo/low", "It is the running engine."),
     ("engine_stereo/midhigh", "It is the running engine."),
@@ -56,6 +56,10 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
         "An engine stopping, immediately after you stopped it.",
     ),
     ("weather/*", "Rain, wind, snow and thunder name themselves."),
+    (
+        "weather/cab_roof_*",
+        "Optional weather replacement recording.",
+    ),
     ("ambient/*", "Scene, not a cue: no decision attached."),
     ("music/*", "Songs."),
     (
@@ -138,6 +142,7 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
         "cab/switch_radio",
         "Radio button or dial click right after operating the cab radio.",
     ),
+    ("controls/*", "The selected truck's own dash control sound."),
     (
         "cab/wiper_swipe",
         "The wipers at the speed you or Automatic wipers set: texture, not \
@@ -155,6 +160,27 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ("cab/rain_glass_light", "Rain on the glass names itself."),
     ("cab/rain_glass_medium", "Rain on the glass names itself."),
     ("cab/rain_glass_heavy", "Rain on the glass names itself."),
+    (
+        "cab/drops_light",
+        "Optional rain-on-glass replacement recording.",
+    ),
+    (
+        "cab/drops_medium",
+        "Optional rain-on-glass replacement recording.",
+    ),
+    (
+        "cab/drops_heavy",
+        "Optional rain-on-glass replacement recording.",
+    ),
+    (
+        "weather/distant_roll",
+        "Optional thunder replacement recording.",
+    ),
+    ("weather/crosswind", "Optional wind replacement recording."),
+    (
+        "weather/snow_gust",
+        "Optional snow-wind replacement recording.",
+    ),
     ("vehicle/fuel_pump", "A fuel pump, at a fuel pump."),
     ("vehicle/reverse", "A backup beeper while backing up."),
     ("vehicle/horn", "The player is holding the horn key."),

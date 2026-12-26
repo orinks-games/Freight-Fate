@@ -81,6 +81,30 @@ assets/sounds/engine_classic/**
 !assets/sounds/diesel/heavy/pull.wav
 !assets/sounds/diesel/heavy/high.wav
 !assets/sounds/vehicle/cab_turbine.ogg
+# The six calibrated diesel banks. Keep every other builder-local sound ignored.
+!assets/sounds/diesel/fleet/
+!assets/sounds/diesel/fleet/*.wav
+!assets/sounds/diesel/classic/
+!assets/sounds/diesel/classic/*.wav
+!assets/sounds/diesel/city/
+!assets/sounds/diesel/city/*.wav
+!assets/sounds/diesel/mountain/
+!assets/sounds/diesel/mountain/*.wav
+!assets/sounds/diesel/aero/
+!assets/sounds/diesel/aero/*.wav
+!assets/sounds/weather/
+!assets/sounds/weather/cab_roof_light.ogg
+!assets/sounds/weather/cab_roof_medium.ogg
+!assets/sounds/weather/cab_roof_heavy.ogg
+!assets/sounds/weather/distant_roll.ogg
+!assets/sounds/weather/crosswind.ogg
+!assets/sounds/weather/snow_gust.ogg
+!assets/sounds/cab/drops_light.ogg
+!assets/sounds/cab/drops_medium.ogg
+!assets/sounds/cab/drops_heavy.ogg
+!assets/sounds/controls/
+!assets/sounds/controls/*/
+!assets/sounds/controls/*/*.wav
 
 # Prototype/audition renders
 sound-test/*.wav

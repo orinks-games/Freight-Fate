@@ -723,5 +723,45 @@ mod tests {
             }
             write_wav("05_engine_only.wav", &sweep);
         }
+
+        // Keep a compact listening set for every calibrated diesel bank. The
+        // existing heavy-hauler renders above stay as historical references;
+        // these files make bank-to-bank seams and starter timing comparable.
+        for (label, model) in [
+            ("fleet", "rig"),
+            ("classic", "old_longnose"),
+            ("city", "trainer_day_cab"),
+            ("mountain", "mountain_spec_hauler"),
+            ("aero", "aero_cruiser"),
+            ("heavy", "heavy_hauler"),
+        ] {
+            let mut engine = make_truck(0.0, model, true);
+            for (name, seconds, profile) in [
+                ("ignition", 2.0, 0usize),
+                ("launch", 4.0, 1),
+                ("shifts", 4.0, 2),
+                ("coast", 3.0, 3),
+            ] {
+                let mut out = Vec::new();
+                let frames = (seconds * 20.0) as usize;
+                for tick in 0..frames {
+                    let t = tick as f64 * dt;
+                    let (rpm, load) = match profile {
+                        0 => (650.0, 0.0),
+                        1 => (650.0 + 360.0 * (t / seconds), 0.9),
+                        2 => {
+                            let step = ((t * 1.5) as u32) % 3;
+                            (1200.0 + f64::from(step) * 350.0, 0.8)
+                        }
+                        _ => (1850.0 - 650.0 * (t / seconds), 0.0),
+                    };
+                    engine.update(dt);
+                    engine.set_engine_rpm(rpm, load);
+                    out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+                }
+                write_wav(&format!("diesel_{label}_{name}.wav"), &out);
+            }
+            engine.engine_stop(false);
+        }
     }
 }

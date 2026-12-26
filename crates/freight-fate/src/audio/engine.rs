@@ -48,6 +48,7 @@ pub struct AudioEngine {
     outside_lift: f64,
     // See `Audio::set_cues_muted`.
     cues_muted: bool,
+    selected_truck: Option<String>,
 }
 
 impl Default for AudioEngine {
@@ -91,6 +92,7 @@ impl AudioEngine {
             silence_notice: false,
             outside_lift: 1.0,
             cues_muted: false,
+            selected_truck: None,
         }
     }
 
@@ -165,6 +167,19 @@ impl AudioEngine {
             return JAKE_RECORDED_KEY.to_string();
         }
         key.to_string()
+    }
+
+    fn truck_switch_key(&self, key: &str) -> Option<String> {
+        let kind = match key {
+            "cab/switch_rocker" => "rocker",
+            "cab/switch_detent" => "detent",
+            "cab/switch_cruise" => "cruise",
+            "cab/switch_radio" => "radio",
+            _ => return None,
+        };
+        self.selected_truck
+            .as_deref()
+            .map(|truck| format!("controls/{truck}/{kind}"))
     }
 
     /// Discover a numbered round-robin bank (`base_01`..) once, cached.
@@ -299,7 +314,11 @@ impl Audio for AudioEngine {
         if self.cues_muted && crate::audio::is_game_cue(key) {
             return;
         }
-        let key = self.route_voice_key(key);
+        let key = self
+            .truck_switch_key(key)
+            .filter(|candidate| self.asset_exists(candidate))
+            .unwrap_or_else(|| key.to_string());
+        let key = self.route_voice_key(&key);
         self.backend.play(&key, volume, pan);
     }
 
@@ -383,6 +402,7 @@ impl Audio for AudioEngine {
     }
 
     fn select_truck_engine(&mut self, truck: &str) {
+        self.selected_truck = Some(truck.to_owned());
         self.backend.select_truck_engine(truck);
     }
 

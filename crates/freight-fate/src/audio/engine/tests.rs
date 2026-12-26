@@ -6,6 +6,29 @@ use hearken::audio::{Call, Recorder, RecordingBackend};
 
 use crate::audio::CH_WEATHER;
 
+#[test]
+fn truck_controls_have_four_stable_unique_keys_and_unknowns_keep_semantic_keys() {
+    let mut engine = AudioEngine::with_backend(Box::new(NullBackend::new()));
+    let mut keys = std::collections::BTreeSet::new();
+    for truck in ff_core::models::trucks::TRUCK_CATALOG.keys() {
+        engine.selected_truck = Some((*truck).to_owned());
+        for control in [
+            "cab/switch_rocker",
+            "cab/switch_detent",
+            "cab/switch_cruise",
+            "cab/switch_radio",
+        ] {
+            let key = engine.truck_switch_key(control).unwrap();
+            assert!(key.starts_with(&format!("controls/{truck}/")));
+            keys.insert(key);
+        }
+    }
+    assert_eq!(keys.len(), ff_core::models::trucks::TRUCK_CATALOG.len() * 4);
+    engine.selected_truck = None;
+    assert_eq!(engine.truck_switch_key("cab/switch_rocker"), None);
+    assert_eq!(engine.truck_switch_key("cab/other"), None);
+}
+
 /// A facade over a Hearken backend whose device is still opening, the
 /// recorder the device will be, and the switch that lets it open.
 fn engine_with_pending_open() -> (AudioEngine, Recorder, mpsc::Sender<()>) {

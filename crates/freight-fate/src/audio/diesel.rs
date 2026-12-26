@@ -10,6 +10,11 @@ use super::hearken_clips::{cab_start_frames, CAB_SAMPLE_RATE};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Bank {
+    Fleet,
+    Classic,
+    City,
+    Mountain,
+    Aero,
     HeavyHauler,
 }
 
@@ -21,19 +26,90 @@ const HEAVY: [&str; 4] = [
     "diesel/heavy/high",
 ];
 
+const FLEET: [&str; 4] = [
+    "diesel/fleet/idle",
+    "diesel/fleet/low",
+    "diesel/fleet/pull",
+    "diesel/fleet/high",
+];
+const CLASSIC: [&str; 4] = [
+    "diesel/classic/idle",
+    "diesel/classic/low",
+    "diesel/classic/pull",
+    "diesel/classic/high",
+];
+const CITY: [&str; 4] = [
+    "diesel/city/idle",
+    "diesel/city/low",
+    "diesel/city/pull",
+    "diesel/city/high",
+];
+const MOUNTAIN: [&str; 4] = [
+    "diesel/mountain/idle",
+    "diesel/mountain/low",
+    "diesel/mountain/pull",
+    "diesel/mountain/high",
+];
+const AERO: [&str; 4] = [
+    "diesel/aero/idle",
+    "diesel/aero/low",
+    "diesel/aero/pull",
+    "diesel/aero/high",
+];
+
+const BANK_LAYERS: [&[&str; 4]; 6] = [&FLEET, &CLASSIC, &CITY, &MOUNTAIN, &AERO, &HEAVY];
+
 pub(super) fn is_layer(key: &str) -> bool {
-    HEAVY.contains(&key)
+    BANK_LAYERS.iter().any(|bank| bank.contains(&key))
 }
 
 impl Bank {
     fn starter(self) -> &'static str {
         match self {
+            Self::Fleet => "diesel/fleet/start",
+            Self::Classic => "diesel/classic/start",
+            Self::City => "diesel/city/start",
+            Self::Mountain => "diesel/mountain/start",
+            Self::Aero => "diesel/aero/start",
             Self::HeavyHauler => "diesel/heavy/start",
         }
     }
 
     pub(super) fn for_truck(key: &str) -> Option<Self> {
         match key {
+            // The mapping is deliberately explicit: truck names are save-file
+            // data, while these banks are an audio contract that must remain
+            // stable when the catalogue gains another model.
+            "rig"
+            | "hand_me_down_sleeper"
+            | "plain_jane_conventional"
+            | "ridgeline_sleeper"
+            | "long_run_midroof"
+            | "interstate_condo"
+            | "highline_sleeper"
+            | "deep_sleeper_custom" => Some(Self::Fleet),
+            "old_longnose"
+            | "big_bunk_conventional"
+            | "chrome_shop_special"
+            | "wide_glide_tourer"
+            | "owner_spec_showpiece"
+            | "centurion_longhood" => Some(Self::Classic),
+            "trainer_day_cab"
+            | "yard_mule"
+            | "city_shuttle"
+            | "dock_hopper"
+            | "short_haul_stubnose"
+            | "midroof_runner"
+            | "sunset_day_cab" => Some(Self::City),
+            "farm_road_workhorse"
+            | "steel_hauler"
+            | "mountain_spec_hauler"
+            | "granite_grade_king"
+            | "summit_flagship"
+            | "continental_expedition"
+            | "presidential_sleeper" => Some(Self::Mountain),
+            "dry_lightning" | "aero_cruiser" | "cabover_revival" | "silver_aero"
+            | "midnight_flyer" | "night_flag_aero" => Some(Self::Aero),
             "heavy_hauler" => Some(Self::HeavyHauler),
             _ => None,
         }
@@ -41,6 +117,11 @@ impl Bank {
 
     fn keys(self) -> [&'static str; 4] {
         match self {
+            Self::Fleet => FLEET,
+            Self::Classic => CLASSIC,
+            Self::City => CITY,
+            Self::Mountain => MOUNTAIN,
+            Self::Aero => AERO,
             Self::HeavyHauler => HEAVY,
         }
     }
@@ -153,25 +234,53 @@ mod tests {
     use super::*;
 
     #[test]
+    fn every_catalogue_truck_has_a_credible_bank() {
+        let unmapped: Vec<_> = ff_core::models::trucks::TRUCK_CATALOG
+            .keys()
+            .copied()
+            .filter(|key| Bank::for_truck(key).is_none())
+            .collect();
+        assert!(unmapped.is_empty(), "unmapped truck engines: {unmapped:?}");
+        assert_eq!(ff_core::models::trucks::TRUCK_CATALOG.len(), 35);
+        assert_eq!(Bank::for_truck("rig"), Some(Bank::Fleet));
+        assert_eq!(Bank::for_truck("trainer_day_cab"), Some(Bank::City));
+        assert_eq!(Bank::for_truck("old_longnose"), Some(Bank::Classic));
+        assert_eq!(
+            Bank::for_truck("mountain_spec_hauler"),
+            Some(Bank::Mountain)
+        );
+        assert_eq!(Bank::for_truck("aero_cruiser"), Some(Bank::Aero));
+        assert_eq!(Bank::for_truck("heavy_hauler"), Some(Bank::HeavyHauler));
+    }
+
+    #[test]
+    fn unknown_truck_keeps_the_existing_fallback_path() {
+        assert_eq!(Bank::for_truck("future_truck"), None);
+        assert!(!is_layer("diesel/future/idle"));
+    }
+
+    #[test]
     fn shipped_layers_share_the_same_firing_cycle_and_duration() {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/sounds");
-        for key in HEAVY {
-            let wav = std::fs::read(root.join(format!("{key}.wav"))).unwrap();
-            assert_eq!(
-                super::super::hearken_clips::cab_start_frames(&wav),
-                Some(96000)
-            );
-            let samples: Vec<_> = wav[44..]
-                .chunks_exact(4)
-                .map(|s| f64::from(i16::from_le_bytes([s[0], s[1]])))
-                .collect();
-            let mut phase = (0.0, 0.0);
-            for (i, x) in samples.iter().enumerate() {
-                let (s, c) = (std::f64::consts::TAU * i as f64 / 800.0).sin_cos();
-                phase.0 += c * x;
-                phase.1 -= s * x;
+        for bank in BANK_LAYERS {
+            for key in *bank {
+                let wav = std::fs::read(root.join(format!("{key}.wav"))).unwrap();
+                assert_eq!(
+                    super::super::hearken_clips::cab_start_frames(&wav),
+                    Some(96000)
+                );
+                let samples: Vec<_> = wav[44..]
+                    .chunks_exact(4)
+                    .map(|s| f64::from(i16::from_le_bytes([s[0], s[1]])))
+                    .collect();
+                let mut phase = (0.0, 0.0);
+                for (i, x) in samples.iter().enumerate() {
+                    let (s, c) = (std::f64::consts::TAU * i as f64 / 800.0).sin_cos();
+                    phase.0 += c * x;
+                    phase.1 -= s * x;
+                }
+                assert!((phase.1.atan2(phase.0) - 0.73).abs() < 0.2, "{key}");
             }
-            assert!((phase.1.atan2(phase.0) - 0.73).abs() < 0.2, "{key}");
         }
     }
 
