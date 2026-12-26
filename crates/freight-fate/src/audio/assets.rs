@@ -504,7 +504,12 @@ mod tests {
         assert!(!has_shipped_asset_in(None, &roots, logical, SFX_EXTENSIONS));
         std::fs::write(temp.path().join("cab/blade_wet_low_a.ogg"), b"recording").unwrap();
         assert!(has_shipped_asset_in(None, &roots, logical, SFX_EXTENSIONS));
-        assert!(!has_shipped_asset_in(None, &roots, "cab/wiper_swipe_low_b", SFX_EXTENSIONS));
+        assert!(!has_shipped_asset_in(
+            None,
+            &roots,
+            "cab/wiper_swipe_low_b",
+            SFX_EXTENSIONS
+        ));
     }
 
     #[test]

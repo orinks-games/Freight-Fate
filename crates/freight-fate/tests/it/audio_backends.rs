@@ -805,6 +805,25 @@ fn test_stop_world_drops_the_scale_bed_and_lane_guide_tone() {
 }
 
 #[test]
+fn test_stop_world_releases_all_parked_cab_power_loops() {
+    use freight_fate::audio::{CH_APU, CH_CAB_FAN, CH_REEFER, CH_REEFER_COMPRESSOR};
+
+    let Some(mut r) = recordings_rig() else {
+        return;
+    };
+    let channels = [CH_APU, CH_CAB_FAN, CH_REEFER, CH_REEFER_COMPRESSOR];
+    for channel in channels {
+        r.engine
+            .start_loop_with(channel, "ui/menu_select", 0.5, 400);
+        assert!(r.engine.backend().loop_entry(channel).is_some());
+    }
+    r.engine.stop_world();
+    for channel in channels {
+        assert!(r.engine.backend().loop_entry(channel).is_none());
+    }
+}
+
+#[test]
 fn test_hearken_horn_sustains_then_rings_out_on_release() {
     let Some(mut r) = recordings_rig() else {
         return;
