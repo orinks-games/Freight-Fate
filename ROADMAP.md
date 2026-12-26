@@ -2002,9 +2002,8 @@ Everything found before 2026-09-25 moved to
       the Hearken-based tree has run yet; the audio session category is
       Playback since 2026-11-22 and wants the silent switch tried on a
       device), and VoiceOver's scrub and
-      on-screen-keyboard typing on hardware. For the App Store: a real app
-      icon (TestFlight has a placeholder), a privacy manifest, and a title
-      screen or review note for the blank game screen.
+      on-screen-keyboard typing on hardware. For the App Store: a privacy
+      manifest, and a title screen or review note for the blank game screen.
 - [x] Gear skipping follows the load (player report, 2026-10-13): the
       automatic skips a gear when the one two up still pulls the load, so
       an empty or part-loaded truck skips more and a full one takes every
@@ -5189,10 +5188,17 @@ Each release after 2.0 carries one feature.
   ([working week](#working-week-and-home-terminal)).
 - 2.2: each truck's own engine sound, gearing, power curve and top speed
   ([trucks](#trucks-that-drive-differently)).
-- 2.3: ice roads and more winter roads, resting in the cold, and the two
-  northern catalog trucks
+- 2.3: seasonal roads and stops first, then ice roads and more winter
+  roads, resting in the cold, and the two northern catalog trucks
   ([winter cab](#winter-cab-wipers-and-ice-roads-designed-november-22);
   ice roads are in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09)).
+  Seasonal roads (owner, 2026-12-25) are the Dempster to Inuvik, the
+  Taylor Highway to Eagle and the Top of the World Highway to Dawson City.
+  River ferries run in summer and ice crossings in winter, and lodges and
+  rest areas close for their season. They come before the ice roads
+  because both read the same open and closed dates. What was built before
+  the work was paused on 2026-12-09 is in the
+  [detailed roadmap](docs/roadmap-details.md#seasonal-roads-and-stops-planned-for-23-owner-2026-12-25).
 - 2.4: hours of service, Canadian cycle 2 and the US 7-day cycles
   ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
   Cycle 1 and 70 hours in 8 days are legal on their own.
@@ -5877,7 +5883,8 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) Taylor Highway to Eagle and the Top of the World
       Highway to Dawson City are left out until the map has a seasonal road
       rule: both close in winter, and Little Gold Creek and Poker Creek open
-      only in summer.
+      only in summer. Planned for 2.3 with the seasonal roads (owner,
+      2026-12-25).
 - [x] **Stops and fuel on the Alaska routes (2026-11-22).** Brief 5's
       list (`docs/stops/canada-alaska.json`) is placed on the rebuilt and
       split legs, and `docs/stops/alaska-routes.json` adds the town diesel a
@@ -7595,7 +7602,8 @@ a carrier slice (owner, 2026-10-26).
       unconfirmed stops are left out: Contact Creek (diesel unconfirmed), Coal
       River (summer only), Buckinghorse River, Continental Divide and Yukon River Camp, and
       the seasonal BC rest areas. A `season` field the game honours would
-      let them in for the months they are open.
+      let them in for the months they are open. Planned for 2.3 with the
+      seasonal roads (owner, 2026-12-25).
 - [x] Stops, third pass over Canada and Alaska (2026-12-09): 18 BC
       provincial rest areas with trucks accommodated and open year round,
       the Moosomin truck rest area on Highway 1 in Saskatchewan (opened
@@ -8182,7 +8190,8 @@ a carrier slice (owner, 2026-10-26).
       to Inuvik and the Top of the World Highway (both seasonal, both want
       a seasonal road rule and the Yukon ferry at Dawson), the
       Trans-Labrador Highway, the James Bay Road, and Newfoundland, which
-      needs the Marine Atlantic ferry.
+      needs the Marine Atlantic ferry. The Dempster and the Top of the World
+      are planned for 2.3 with the seasonal roads (owner, 2026-12-25).
 - [x] The north, east half, first pass (2026-11-22): Thompson on Highway 6
       from Winnipeg, with Ashern and Grand Rapids as fuel towns; Baie-Comeau
       and Sept-Îles on Route 138, reached from Saguenay on Route 172 so no

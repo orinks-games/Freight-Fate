@@ -10737,6 +10737,57 @@ cut from streets slice 4 too; the rest of that slice stays in 2.0.
       the chain to the map.
       (From "Found along the way in 1.9, moved to 2.0".)
 
+## Seasonal roads and stops (planned for 2.3, owner 2026-12-25)
+
+Some northern roads, border ports, river crossings and stops are open only
+part of the year. The owner put them in 2.3, ahead of the ice roads,
+because both read the same open and closed dates (2026-12-25). The work
+started as map brief 4 and was paused on 2026-12-09 as likely feature
+creep. No pull request was opened.
+
+The paused work is on branch `claude/project-thread-3y1pev` (head
+cf53f03b), cut from `feat/career-2.0` at 32532782. It is not merged with
+anything newer. The approved design note and the pause notes are
+`map-roadmap/brief-4/design.md` and `parked.md` in the project files.
+
+Built on that branch and tested with focused runs only:
+
+- A season state machine in `ff_core::data::road_season`: open, closed,
+  ferry, freeze-up, ice crossing and break-up. A leg can carry a road
+  season, a port season with daily hours, and river crossings. A stop can
+  carry open months. Bake format 20, which will clash with the formats
+  merged since.
+- Dispatch walls off a closed leg for every day from pickup to deadline,
+  with an assumed 7-day margin. Relay loads, bobtail moves, the travel list
+  and the route menu skip closed roads.
+- Ferry landings: "Stop at the ferry landing." half a mile out. The truck
+  waits for the ferry's hours, boards, and the clock moves. A wait of 8
+  hours or more is logged as sleeper time.
+- A port closed for the night holds the truck at the booth: "{port} opens
+  at 8 AM. You wait about 3 hours."
+- A terminal where every road out is closed shows "Wait for the road out
+  to open, {date}".
+- `docs/stops/seasonal-north.json` puts 15 seasonal stops on 18 legs: BC
+  rest areas with the ministry's dates, Ontario 511 sites near Longlac and
+  Petawawa, the Coal River and Buckinghorse River lodges, and Contact
+  Creek.
+
+Still to do:
+
+- [ ] Port the branch onto current `dev` and move it to the current bake
+      format.
+- [ ] Build the cities and legs: Chicken, Eagle, Eagle Plains, Fort
+      McPherson, Inuvik, the Taylor and Top of the World legs and the
+      Dempster. The northern OpenStreetMap cut was not kept.
+- [ ] The George Black ferry at Dawson City, and the Peel and Mackenzie
+      crossings on the Dempster, with their ferry and ice dates.
+- [ ] The far-bank mile of a crossing (its test is ignored on the branch),
+      or drop it for a bullet here.
+- [ ] A truck that runs a ferry landing is stopped, not fined.
+- [ ] Sailing intervals on river crossings.
+- [ ] `docs/seasonal-roads-design.md`, CHANGELOG, translations, drives
+      with Facility streets off, and the full checks.
+
 ## Not for 2.0 (owner, 2026-12-09)
 
 Cut from the 2.0 plan in the owner's feature creep review on 2026-12-09.
