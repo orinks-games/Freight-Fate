@@ -196,6 +196,9 @@
 ### Fixed
 
 - **Owner-operator cloud backups are no longer refused after a load pays detention.** Detention pay now counts in your lifetime earnings.
+- **Every translation covers the newest lines again.** A Canadian career in Spanish no longer switches to English for carrier rows, fuel prices, weather or hours.
+- **Carrier rows round their longest load in kilometers.** A 600-mile cap reads 950 kilometers, not 966.
+- **Exit signs follow your direction of travel.** Each exit names only what its own ramp signs, and exits from the other side are gone.
 - **Menus on phones and tablets no longer end with a line naming keyboard keys.** Keyboard play still shows it.
 - **Cab switch clicks now cut through the running engine and speech, and open-window turbo stays balanced.** Heavy pulls also keep cleaner headroom.
 - **Engine pitch rises clearly again as revs climb, and the turbo blends into it.** Manual drivers can hear shift points and parked revs more clearly.

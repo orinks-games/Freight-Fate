@@ -5096,6 +5096,12 @@ in the sections below stay open and do not block 2.0.
       game never speaks are marked to stay empty: agent status words, data
       check messages, source notes and weather feed keywords. No language
       has an empty spoken line left.
+      Reopened 2026-12-24: 658 lines per language were empty again, about
+      260 of them phone gesture lines, and a Spanish Canadian start spoke
+      six English lines. Refilled the same day: about 600 a language
+      translated, the carrier lane areas and the garage, weather change,
+      hours and radio source lines made whole, and 84 never-matched lines
+      marked to stay empty.
 - [ ] Workspace version 2.0.0 in the merge commit, with the 2.0 preview
       heading in the release notes ([first nightly](#the-first-20-nightly)).
 - [x] The branch's unreleased changelog lines curated, and the manual's
@@ -5358,6 +5364,18 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
       final." and "En the Abbotsford metro freight market. Detente." The
       countdown and the ramp line are built from pieces with no whole
       template, and the place name keeps its English "the".
+- [ ] (Found along the way) On a phone with a menu gesture moved, the
+      menu and How to play lines that name it stay English in every
+      language (2026-12-24). The game fills the gesture into an English
+      template before the line is spoken, so no translation matches the
+      filled line; the 73 templates are marked to stay empty. Translating
+      them needs the template translated first and the gesture words
+      filled in the player's language.
+- [ ] (Found along the way) A few lines built around a gesture list stay
+      half English (2026-12-24): "the two-finger double tap list" inside
+      "Everything else is on ...", the lane-change gesture clause after
+      "Lane keeping is on full.", and the short curve calls without a
+      period ("Sharp left, half a mile") on the visual display.
 - [ ] (Found along the way) The deadline plan's sleep count stays English
       in every language (2026-12-11). ", 2 8-hour sleeps" puts the English
       plural "s" in a hole of its own, so a translation would end in an
@@ -7401,12 +7419,54 @@ and Alaska after the merge.
       I-210 is CA-71 in Pomona, US-95 is US-50 at Silver Springs and I-40
       is Business 40 in Amarillo. The Hagerstown stretch read 45 where
       the live map tags 35, a matching error.
-- [ ] (Found along the way, 2026-12-23) Exit signs mix the two directions
-      of a freeway: the exit read pools ramps from both roadways, so a
-      sign can carry the other side's places or an exit number only the
-      other side has. A per-direction read is planned as its own change.
-      It must then drop the pins in `exit_signs.jsonl` that only keep the
-      wording read from the planet of 2026-12-07.
+- [x] (Found along the way, 2026-12-23) Exit signs mix the two directions
+      of a freeway. Done 2026-12-24: each carriageway's exits are read on
+      their own, with the sign from the ramp that leaves that carriageway,
+      and the game plays only the exits of the way it is driving. The pins
+      that only kept the wording of 2026-12-07 are gone (224 pins to 130).
+- [ ] (Found along the way, 2026-12-24) The per-direction read leaves
+      about 1,400 exit-gone, 550 exit-renumbered and 9,900 name-changed
+      gate flags open, for the owner to accept on a sample or check one by
+      one. Nearly every exit gone from one way is gone from that side only:
+      the number is on the other roadway with no way off nearby, or the
+      leg joins its road at that exit. A second reader's last sample of 60
+      such exits found no real loss. The samples and their causes are in
+      `first-run/brief-c/`.
+- [ ] (Found along the way, 2026-12-24) 272 old exits are still signed
+      both ways because a road stop or street chain is keyed to them
+      (Worcester 16, Chattanooga 178, Portland 1C). They keep the old pooled
+      sign until those links are re-baked from the same extract.
+- [ ] (Found along the way, 2026-12-25) 321 old exits keep their old
+      record for one way of travel (`corrections/exits_kept.jsonl`): the
+      per-direction read found no exit that way within two miles but could
+      not show the exit is gone. Check each against the live map or an
+      agency exit list, and drop the record where that way has no exit.
+- [ ] (Found along the way, 2026-12-25) A ramp reached only through a
+      two-way connector from the other roadway is read as an exit both
+      ways. The known case is exit 6B into Bangor (St. Stephen to Bangor):
+      it leaves only the eastbound I-395 roadway, yet plays westbound beside
+      the real exit 6. The read should give such a ramp to the roadway it
+      leaves.
+- [ ] (Found along the way, 2026-12-25) On a road with one two-way
+      roadway, one record serves both directions, and the refresh can take
+      a place from the other direction's ramp. Two readers checked 49 such
+      flags: 17 needed a pin in `corrections/exit_signs.jsonl`. The read
+      should take each direction's sign from its own ramp there too.
+- [ ] (Found along the way, 2026-12-25) Some ramps leave the road at a
+      node OpenStreetMap does not tag as an exit (I-84 exit 208 westbound at
+      Burley, A-55 exit 173 southbound, I-26 exit 24 southbound, whose
+      number is only on the ramp). Reading them would add about 900
+      exits, nearly all unnumbered, and a second reader found only 14 of
+      30 right. The rest were connectors the leg itself drives onward, rest
+      areas, toll ticket lanes, brake-check pull-offs, U-turns across a
+      two-way road, "both ways" records on two-way roads where only one
+      way has the ramp, and signs that took in the ramp back onto the road.
+      Each needs its own rule before this read can ship.
+- [ ] (Found along the way, 2026-12-24) A few ramps carry no sign tags on
+      one side, so that direction's exit now has an empty sign: I-90 exit
+      248 eastbound (SD 47, Reliance) and A-55 exit 2 northbound (Route
+      143, Stanstead). A sign can also name a town twice in two spellings
+      (I-66 exit 52, Centreville and Centerville).
 - [ ] (Found along the way, 2026-12-23) Five truck restriction readings
       the two readers disagreed on stay "not checked" (Jacksonville 1.3,
       Kalamazoo to Detroit 138.1 and 139.6, New Haven to Hartford 37.2,

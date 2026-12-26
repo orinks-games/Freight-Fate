@@ -120,6 +120,42 @@ gate reads that file on every run. The same reading on the same stretch
 keeps its outcome next month. A different reading there is a new flag.
 `resolve ID --as reopen` puts a settled flag back to open.
 
+### A method change
+
+A change in how a layer is read can raise thousands of flags at once that
+are the read's doing, not the map's. The first per-direction exit read
+(2026-12-24) is the case: reading each carriageway apart changed nearly
+every exit's signs. A flag-by-flag check is the wrong tool there. One
+`"kind": "method-change"` line in `refresh_flags.jsonl` can accept those
+flags instead, on a sample that two different readers checked. The owner
+rules on it first.
+
+The line is narrow by construction:
+
+- It covers only the exits layer, and only `name-changed`, `exit-gone`
+  and `exit-renumbered`.
+- It covers a flag only where the base record has no `ways` key and the
+  refreshed leg's records carry one. Once the map carries `ways`, no later
+  monthly change can match.
+- A per-flag resolution and a ledger pin come first, so a refused reading
+  still fails the gate.
+- It needs `layer`, `rules`, `state` (`confirmed`), `date`, `reason`,
+  `ruled_by`, `samples` (the files the readers checked), `reader` and
+  `second_reader`.
+
+An exit whose number changed to another letter or form of the same
+number within two miles raises `exit-renumbered`, not `exit-gone`.
+
+### An exit one way of travel lost
+
+The exit read lists every old exit that has no exit for one way of travel
+within two miles (`target/osm-exits/exit-holes.jsonl`). It also says
+whether the drop is proven. A drop is proven in two ways. The leg joins
+or leaves the road at that exit. Or the number is on the other roadway
+only, and no ramp leaves the driver's roadway within a mile. Every other
+one goes into `exits_kept.jsonl` with its `ways` key, and the old record
+stays for that way until someone checks it.
+
 A report-only rule never fails a run. Its bar is not set yet. The first
 three refreshes record what it flags and how each flag ends, and the bar
 is set from that.

@@ -15443,6 +15443,11 @@ msgstr ""
 msgid "{miles} miles"
 msgstr ""
 
+#. placeholders: {count}
+#: crates/ff-core/src/models/start_options.rs
+msgid "{count} kilometers"
+msgstr ""
+
 #: crates/ff-core/src/models/trailer_yard.rs crates/freight-fate/src/states/city_pickup.rs
 msgid "in good shape"
 msgstr ""
@@ -21853,6 +21858,31 @@ msgstr ""
 
 #: crates/ff-core/src/sim/weather.rs
 msgid "Live weather is unavailable. Simulated weather"
+msgstr ""
+
+#. placeholders: {details}
+#: crates/ff-core/src/sim/weather.rs
+msgid "Live weather changing: {details}"
+msgstr ""
+
+#. placeholders: {details}
+#: crates/ff-core/src/sim/weather.rs
+msgid "Last-known live weather changing: {details}"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/ff-core/src/sim/weather.rs
+msgid "Live weather is unavailable."
+msgstr ""
+
+#. placeholders: {details}
+#: crates/ff-core/src/sim/weather.rs
+msgid "Live weather is unavailable. Simulated weather changing: {details}"
+msgstr ""
+
+#. placeholders: {details}
+#: crates/ff-core/src/sim/weather.rs
+msgid "Simulated weather changing: {details}"
 msgstr ""
 
 #: crates/ff-core/src/sim/weather.rs
@@ -29615,28 +29645,47 @@ msgstr ""
 msgid "No nearby cities are reachable from here."
 msgstr ""
 
+#. placeholders: {cad}
 #: crates/freight-fate/src/states/city/terminal.rs
-msgid ", this week's price"
+msgid "Garage: fuel {cad} Canadian dollars a liter, this week's price"
 msgstr ""
 
-#. one clause of a longer line
+#. placeholders: {cad}
 #: crates/freight-fate/src/states/city/terminal.rs
-msgid "this week's price"
+msgid "Garage: fuel {cad} Canadian dollars a liter"
 msgstr ""
 
-#. placeholders: {diesel_price_text}, {live}
+#. placeholders: {usd}
 #: crates/freight-fate/src/states/city/terminal.rs
-msgid "Garage: fuel {diesel_price_text}{live}"
+msgid "Garage: fuel {usd} dollars a liter, this week's price"
 msgstr ""
 
-#. placeholders: {f}, {f2}, {live}
+#. placeholders: {usd}
 #: crates/freight-fate/src/states/city/terminal.rs
-msgid "Garage: fuel {f} per gallon, {f2} Canadian dollars a liter{live}"
+msgid "Garage: fuel {usd} dollars a liter"
 msgstr ""
 
-#. placeholders: {f}, {live}
+#. placeholders: {per_gallon}, {per_litre}
 #: crates/freight-fate/src/states/city/terminal.rs
-msgid "Garage: fuel {f} per gallon{live}"
+msgid ""
+"Garage: fuel {per_gallon} per gallon, {per_litre} Canadian dollars a liter, "
+"this week's price"
+msgstr ""
+
+#. placeholders: {per_gallon}, {per_litre}
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid ""
+"Garage: fuel {per_gallon} per gallon, {per_litre} Canadian dollars a liter"
+msgstr ""
+
+#. placeholders: {per_gallon}
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid "Garage: fuel {per_gallon} per gallon, this week's price"
+msgstr ""
+
+#. placeholders: {per_gallon}
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid "Garage: fuel {per_gallon} per gallon"
 msgstr ""
 
 #. placeholders: {owed}
@@ -36568,6 +36617,11 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_controls/status.rs
 msgid "Hours of service: paused (personal road trip)."
+msgstr ""
+
+#. placeholders: {summary}
+#: crates/freight-fate/src/states/driving_controls/status.rs
+msgid "HOS: {summary}"
 msgstr ""
 
 #. placeholders: {context}
@@ -50776,9 +50830,16 @@ msgstr ""
 msgid "Sign in to Game Center first."
 msgstr ""
 
-#. placeholders: {label}
 #: crates/freight-fate/src/states/game_center.rs
-msgid "Opening {label}."
+msgid "Opening Game Center achievements."
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Opening Game Center leaderboards."
+msgstr ""
+
+#: crates/freight-fate/src/states/game_center.rs
+msgid "Opening Game Center."
 msgstr ""
 
 #. placeholders: {achievements}, {scores}
@@ -61453,10 +61514,6 @@ msgid "{count} mile"
 msgstr ""
 
 #: lang/extra.pot
-msgid "{count} kilometers"
-msgstr ""
-
-#: lang/extra.pot
 msgid "{count} kilometer"
 msgstr ""
 
@@ -63309,4 +63366,318 @@ msgstr ""
 
 #: lang/extra.pot
 msgid "flick right"
+msgstr ""
+
+#. A carrier's longest load in kilometers: the start rows say these with
+#. the miles in the source swapped for the player's unit.
+#: lang/extra.pot
+msgid "Mostly {specialty}, with loads of up to {max} kilometers."
+msgstr ""
+
+#: lang/extra.pot
+msgid ""
+"Dispatch leans toward {specialty} and offers loads of up to {max} "
+"kilometers.{needs} {equipment}"
+msgstr ""
+
+#: lang/extra.pot
+msgid ""
+"A national company-driver start. Dispatch leans toward {specialty} and "
+"offers loads of up to {max} kilometers.{needs} {equipment}"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Loads of up to {max} kilometers in {area}."
+msgstr ""
+
+#: lang/extra.pot
+msgid ""
+"Loads of up to {max} kilometers in {area}. Longer runs leave {state} by "
+"road as your level rises."
+msgstr ""
+
+#: lang/extra.pot
+msgid "Dispatch offers loads of up to {max} kilometers."
+msgstr ""
+
+#: lang/extra.pot
+msgid ""
+"Dispatch offers loads of up to {max} kilometers, and longer runs out of "
+"{state} and back as your level rises."
+msgstr ""
+
+#: lang/extra.pot
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} kilometers. {equipment}"
+msgstr ""
+
+#: lang/extra.pot
+msgid ""
+"A {tier} company-driver start in {area}. Dispatch offers loads of up to "
+"{max} kilometers, and longer runs out of {state} and back as your level "
+"rises. {equipment}"
+msgstr ""
+
+#. Where a radio station's listing came from, as the radio status reads it.
+#: lang/extra.pot
+msgid "Source: community radio directory."
+msgstr ""
+
+#: lang/extra.pot
+msgid "Source: community radio directory, FCC transmitter site."
+msgstr ""
+
+#: lang/extra.pot
+msgid "Source: community radio directory, Canadian transmitter site."
+msgstr ""
+
+#. Carrier lane areas and specialty freight, read from the carrier data
+#. into the start rows ("Loads of up to 600 miles in {area}.").
+#: lang/extra.pot
+msgid ""
+"Alaska, between Anchorage, the Mat-Su valley, the Kenai Peninsula, Valdez, "
+"Fairbanks, Tok, and Deadhorse on the Dalton Highway"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Anchorage, the Mat-Su valley, and Seward"
+msgstr ""
+
+#: lang/extra.pot
+msgid ""
+"California, from the Los Angeles basin through the Central Valley to Reno"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Chicagoland"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Dallas and Fort Worth"
+msgstr ""
+
+#: lang/extra.pot
+msgid ""
+"Georgia and Alabama, between the Port of Savannah, Atlanta, and Birmingham"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Hampton Roads"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Iowa, central Illinois and St. Louis"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Laredo and its border crossings"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Maine, Vermont and upstate New York"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Memphis"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Michigan, northern Indiana and northwest Ohio"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Montana, Wyoming and the Black Hills"
+msgstr ""
+
+#: lang/extra.pot
+msgid "New England and the upper Hudson"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Saskatchewan and Manitoba"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Seattle and Tacoma"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Southern California and Arizona"
+msgstr ""
+
+#: lang/extra.pot
+msgid "West Texas and the Permian Basin"
+msgstr ""
+
+#: lang/extra.pot
+msgid "Wisconsin, central Minnesota and the Upper Peninsula"
+msgstr ""
+
+#: lang/extra.pot
+msgid "greater Atlanta"
+msgstr ""
+
+#: lang/extra.pot
+msgid "greater Detroit"
+msgstr ""
+
+#: lang/extra.pot
+msgid "greater Houston"
+msgstr ""
+
+#: lang/extra.pot
+msgid "greater Kansas City"
+msgstr ""
+
+#: lang/extra.pot
+msgid "greater Miami"
+msgstr ""
+
+#: lang/extra.pot
+msgid "greater Montreal"
+msgstr ""
+
+#: lang/extra.pot
+msgid "greater Toronto"
+msgstr ""
+
+#: lang/extra.pot
+msgid "greater Vancouver"
+msgstr ""
+
+#: lang/extra.pot
+msgid "northern California and northern Nevada"
+msgstr ""
+
+#: lang/extra.pot
+msgid "northern Ontario"
+msgstr ""
+
+#: lang/extra.pot
+msgid "refrigerated freight"
+msgstr ""
+
+#: lang/extra.pot
+msgid "southern Ontario"
+msgstr ""
+
+#: lang/extra.pot
+msgid "steel, machinery and lumber"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Atlantic provinces"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Carolina and Virginia coast"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Carolinas and Virginia"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Cascades, from Puget Sound to central Oregon"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Dakotas and Nebraska"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Florida Gulf Coast"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Florida peninsula and south Georgia"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Four Corners and southern Colorado"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Front Range and the high plains, from Colorado to Montana"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Great Basin, between Salt Lake City, Boise, and Las Vegas"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Los Angeles basin and the Inland Empire"
+msgstr ""
+
+#: lang/extra.pot
+msgid ""
+"the Mid-Atlantic, from the New Jersey ports across Pennsylvania to the "
+"Chesapeake"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Mid-South around Memphis, Little Rock, and Nashville"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the New York and New Jersey port"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the North"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Ohio Valley and the lower Great Lakes"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Port of Baltimore"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Port of Philadelphia and South Jersey"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Port of Savannah"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the San Francisco Bay Area"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Texas Triangle and the Rio Grande Valley"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the Texas and Louisiana Gulf Coast"
+msgstr ""
+
+#: lang/extra.pot
+msgid ""
+"the Upper Midwest, from the Dakotas across Minnesota and Wisconsin to the "
+"Upper Peninsula"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the central Gulf Coast"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the central plains around Kansas City, Omaha, and Wichita"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the desert Southwest"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the lower 48"
+msgstr ""
+
+#: lang/extra.pot
+msgid "the southern plains of Oklahoma and the Texas Panhandle"
 msgstr ""

@@ -774,11 +774,10 @@ impl TrafficManager {
 
     /// Whether a vehicle here could be merging in from a ramp.
     pub fn merge_plausible_at(&self, mile: f64) -> bool {
-        let Some((leg, offset)) = self.leg_and_offset_at(mile) else {
+        let Some((leg, offset, forward)) = self.leg_offset_forward_at(mile) else {
             return false;
         };
-        leg.interchanges()
-            .iter()
+        leg.interchanges_toward(forward)
             .any(|ix| 0.0 <= offset - ix.at_mi && offset - ix.at_mi <= MERGE_WINDOW_MI)
     }
 
@@ -1284,7 +1283,7 @@ impl TrafficManager {
                 break;
             }
             let forward = self.route.cities.get(index).is_some_and(|c| *c == leg.a);
-            for ix in leg.interchanges() {
+            for ix in leg.interchanges_toward(forward) {
                 let offset = if forward {
                     ix.at_mi
                 } else {

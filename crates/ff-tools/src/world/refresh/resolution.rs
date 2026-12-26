@@ -183,6 +183,10 @@ pub fn parse(text: &str, label: &str) -> Result<Vec<Resolution>> {
             return Err(format!("{}: not a JSON object", at()));
         };
         let text = |k: &str| raw.get(k).and_then(Value::as_str).unwrap_or("").to_string();
+        // A method-change line is read by [`super::method_change`].
+        if text("kind") == super::method_change::KIND {
+            continue;
+        }
         let num = |k: &str| raw.get(k).and_then(Value::as_f64);
         let state = FlagState::parse(&text("state")).ok_or_else(|| {
             format!(
@@ -203,6 +207,22 @@ pub fn parse(text: &str, label: &str) -> Result<Vec<Resolution>> {
             state,
             raw,
         });
+    }
+    Ok(out)
+}
+
+/// The method-change lines of a resolutions file's text.
+pub fn method_changes(text: &str, label: &str) -> Result<Vec<super::method_change::MethodChange>> {
+    let mut out = Vec::new();
+    for (n, line) in text.lines().enumerate() {
+        let Ok(Value::Object(raw)) = serde_json::from_str::<Value>(line) else {
+            continue; // `parse` reports a bad line
+        };
+        if raw.get("kind").and_then(Value::as_str) == Some(super::method_change::KIND) {
+            out.push(
+                super::method_change::parse(&raw).map_err(|e| format!("{label}:{}: {e}", n + 1))?,
+            );
+        }
     }
     Ok(out)
 }
