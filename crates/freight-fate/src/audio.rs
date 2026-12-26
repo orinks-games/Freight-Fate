@@ -575,11 +575,15 @@ pub fn engine_load_gain(throttle: f64) -> f64 {
 /// Whether `key` is one of the game's own cues rather than the road's or the
 /// truck's: what [`Audio::set_cues_muted`] holds back.
 pub fn is_game_cue(key: &str) -> bool {
-    output::is_listening_preview(key)
+    matches!(key, MONO_LEFT_KEY | MONO_RIGHT_KEY)
+        || output::is_listening_preview(key)
         || key.starts_with("ui/")
         || key.starts_with("events/")
         || ff_core::models::freight_handling::is_freight_handling_cue(key)
 }
+
+pub(crate) const MONO_LEFT_KEY: &str = "guide/mono_left";
+pub(crate) const MONO_RIGHT_KEY: &str = "guide/mono_right";
 
 pub trait Audio {
     // -- properties -----------------------------------------------------------

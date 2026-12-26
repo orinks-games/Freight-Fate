@@ -4,7 +4,7 @@
 //! 3. Independent Steering vs. Speed assist toggles & save migration
 //! 4. Non-verbal assist handoff earcons; lane keeping keeps steering on snow
 
-use ff_core::settings::Settings;
+use ff_core::settings::{ListeningMode, Settings};
 use ff_core::sim::lane_change_assist::{AssistedLaneChange, BlindSpotSide};
 use ff_core::sim::lane_keep_status::{LaneKeepAvailability, LaneKeepDropoutReason};
 use ff_core::sim::predictive_cruise::{PredictiveCruiseEvent, PredictiveCruiseState};
@@ -87,6 +87,46 @@ fn blind_spot_chirp_plays_directionally_on_balanced_without_waiting() {
         "Balanced should warn without entering assisted waiting"
     );
     assert_eq!(harness.read_drive(|d| d.lane.lane), 0);
+}
+
+#[test]
+fn mono_full_keeper_is_quiet_until_a_real_blind_spot_warning() {
+    let mut harness = open_highway_drive("Mono Blind Spot", "all");
+    let audio = harness.app.record_audio();
+    harness
+        .app
+        .ctx
+        .settings
+        .set_listening_mode(ListeningMode::Mono);
+
+    frame(&mut harness, DT);
+    assert!(audio
+        .borrow()
+        .played
+        .iter()
+        .all(|(key, _, _)| !key.starts_with("guide/mono_")));
+
+    harness.with_drive(|d, _| {
+        let pos = d.trip.position_mi;
+        let beside =
+            TrafficVehicle::new("bench:beside", pos, 60.0, 60.0, 1, "cruising", "car").with_lane(1);
+        d.trip.traffic_manager.vehicles.push(beside);
+    });
+    harness.press_key(Key::Left, None);
+    frame(&mut harness, DT);
+
+    let log = audio.borrow();
+    assert!(log
+        .played
+        .iter()
+        .any(|(key, _, _)| key == BLIND_SPOT_CHIRP_KEY));
+    let taps: Vec<_> = log
+        .played
+        .iter()
+        .filter(|(key, _, _)| key.starts_with("guide/mono_"))
+        .map(|(key, _, pan)| (key.as_str(), *pan))
+        .collect();
+    assert_eq!(taps, [("guide/mono_left", 0.0)]);
 }
 
 #[test]

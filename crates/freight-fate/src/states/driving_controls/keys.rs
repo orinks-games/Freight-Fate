@@ -436,8 +436,7 @@ impl DrivingState {
             };
             if let Some(side) = side {
                 if mode == "partial" || mode == "full" {
-                    ctx.audio
-                        .play_with(assist_cues::BLIND_SPOT_CHIRP_KEY, 0.85, side.pan());
+                    self.play_blind_spot(ctx, side);
                 }
                 if mode == "full" {
                     self.assisted_lane_change = self.assisted_lane_change.next(

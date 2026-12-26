@@ -493,6 +493,7 @@ impl DrivingState {
     /// place that stops the world under a live drive calls this after it.
     pub fn forget_stopped_loops(&mut self) {
         self.outside.interrupt_wildlife();
+        self.mono_guidance = Default::default();
         self.reverse_cue_active = false;
         self.air_cue_active = false;
         self.jake_cue_key = None;

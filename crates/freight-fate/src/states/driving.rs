@@ -1139,6 +1139,7 @@ pub struct DrivingState {
     pub transverse_fired: Vec<f64>,
     pub lane_locator_on: bool, // I toggles the panned position tock
     pub lane_locator_timer: f64,
+    pub(crate) mono_guidance: crate::states::driving_updates::mono_guidance::MonoGuidance,
     /// The driver window and the climate controls: pure ambience, not saved.
     pub cab: ff_core::sim::cab::CabState,
     /// Last `(weather, needs_clear)` synced by `auto_wipers` (`None` when off or unset).

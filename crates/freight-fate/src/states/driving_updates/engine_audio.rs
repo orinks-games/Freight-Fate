@@ -487,6 +487,7 @@ impl DrivingState {
         self.update_edge_ladder_audio(ctx);
         self.update_transverse_strips(ctx);
         self.update_lane_locator_audio(ctx, dt);
+        self.update_mono_guidance(ctx, dt);
         // Exit signaling owns the blinker independently of the locator and
         // alignment. Ordinary steering clicks still defer to the locator.
         self.update_steering_lane_cue(ctx, dt);

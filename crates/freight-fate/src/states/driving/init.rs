@@ -964,6 +964,7 @@ impl DrivingState {
             transverse_fired: Vec::new(),
             lane_locator_on: false,
             lane_locator_timer: 0.0,
+            mono_guidance: Default::default(),
             cab,
             auto_wipers_synced,
             auto_climate_synced,

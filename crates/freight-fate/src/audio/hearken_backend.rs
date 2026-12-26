@@ -33,7 +33,7 @@ use ff_core::audio_fades::FadeScheduler;
 use ff_core::audio_loops::SustainLoopSpec;
 use ff_core::settings::ListeningMode;
 use hearken::audio::{
-    Audio as Pool, Backend, Bus, CabSpeakers, CabSpeakersParams, Insert, LoopRegion, Sound, Start,
+    Audio as Pool, Bus, CabSpeakers, CabSpeakersParams, Insert, LoopRegion, Sound, Start,
 };
 
 use super::backend::{loop_category, one_shot_category, Buses, Category, VolumeUpdate};

@@ -529,11 +529,7 @@ impl DrivingState {
                             },
                         );
                         if was_idle {
-                            ctx.audio.play_with(
-                                assist_cues::BLIND_SPOT_CHIRP_KEY,
-                                0.85,
-                                side.pan(),
-                            );
+                            self.play_blind_spot(ctx, side);
                         }
                     }
                 }
@@ -553,6 +549,7 @@ impl DrivingState {
                 .add_damage_from(1.0, true, "leaving the pavement");
             let pan = self.lane_pan();
             ctx.audio.play_with("vehicle/rumble_strip", 1.0, pan);
+            self.mono_off_road(ctx, pan);
             self.announce_off_pavement(ctx);
         } else if self.off_pavement_said.is_some() && !self.off_pavement() {
             // Back on the pavement: the standing condition ended, so its one

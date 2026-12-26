@@ -5,6 +5,7 @@
 use crate::states::driving_turns::{TURN_COMMIT_TAIL_MI, TURN_GUIDE_LEAD_MI};
 use ff_core::data::curves::{min_radius_ft, RouteCurve};
 use ff_core::lane_guide_tone::LANE_GUIDE_TONE_KEY;
+use ff_core::settings::ListeningMode;
 use ff_core::sim::lane::{CROSS_AT, OFF_ROAD};
 use ff_core::sim::lane_guidance::{
     classify_boundaries, cue_loudness, edge_rung, GuidanceFrame, CURVE_LEAD_MI, TRANSVERSE_KEY,
@@ -255,14 +256,22 @@ impl DrivingState {
         if ctx.settings.lane_is_automated() || self.trip.truck.speed_mph() < 2.0 {
             return;
         }
+        let mono = ctx.settings.listening_mode() == ListeningMode::Mono;
+        if mono && dt <= 0.0 {
+            return;
+        }
         self.lane_locator_timer -= dt;
         if self.lane_locator_timer > 0.0 {
             return;
         }
         self.lane_locator_timer = 0.9;
         let pan = self.lane.offset.clamp(-1.0, 1.0);
-        let volume = 1.0f64.min(0.5 * self.cue_loudness(ctx));
-        ctx.audio.play_with("vehicle/lane_locator", volume, pan);
+        if mono {
+            self.mono_guidance.locator(pan);
+        } else {
+            let volume = 1.0f64.min(0.5 * self.cue_loudness(ctx));
+            ctx.audio.play_with("vehicle/lane_locator", volume, pan);
+        }
     }
 
     /// How far across into the exit lane the truck is, 0 to 1: nothing
@@ -419,6 +428,7 @@ impl DrivingState {
             )
         };
         let Some((key, volume)) = rung else {
+            self.mono_guidance.edge(0.0);
             if self.edge_loop_key.is_some() {
                 ctx.audio.stop_loop_with(CH_EDGE, 150);
                 self.edge_loop_key = None;
@@ -429,6 +439,7 @@ impl DrivingState {
         ctx.audio.set_loop_volume(CH_EDGE, volume);
         let pan = self.lane_pan();
         ctx.audio.set_loop_pan(CH_EDGE, pan);
+        self.mono_guidance.edge(pan);
         self.edge_loop_key = Some(key.to_string());
     }
 
@@ -759,6 +770,24 @@ impl DrivingState {
             turn_pan
         };
         let wanted = guide_sign(lean, ctx.settings.steering_guide_inverted);
+        if ctx.settings.listening_mode() == ListeningMode::Mono {
+            let manual =
+                ctx.settings.lane_is_manual() && self.trip.truck.speed_mph() >= LANE_MIN_MPH;
+            let mono_pan = if manual && ctx.settings.lane_guide_tone && frame.awake {
+                let direction = guide_sign(frame.pan, ctx.settings.steering_guide_inverted);
+                ff_core::sim::cab::blur_lane_pan(direction, self.cab.windshield.lane_blur())
+            } else if manual
+                && !ctx.settings.lane_guide_tone
+                && self.trip.truck.engine_on
+                && ctx.audio.engine_volume() > 0.0
+                && (frame.awake || turn_input.shape.is_some() || curve_steer != 0.0)
+            {
+                wanted
+            } else {
+                0.0
+            };
+            self.mono_guidance.correction(mono_pan);
+        }
         // Eased across the hand-over, so the engine never jumps when the
         // ramp's lean gives way to the turn guide's or the driver flips the
         // steering guide mid-bend. Each producer already slews at or under

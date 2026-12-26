@@ -51,6 +51,7 @@ pub mod frame;
 pub mod hazards;
 pub mod lanes;
 pub mod live_sources;
+pub(crate) mod mono_guidance;
 pub mod outside;
 pub mod pacing;
 pub mod pending;
