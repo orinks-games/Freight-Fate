@@ -117,6 +117,9 @@
 
 ### Changed
 
+- **Missouri's rural Interstates now post 75 mph.** The map follows the state's 2026 change on I-29, I-35, I-49 and I-55.
+- **Interstate 88 in New York uses its new mile-based exit numbers.**
+- **Speed limits, exit signs, lane counts and truck restrictions follow December's road data across the map.**
 - **The truck keeps driving while the Tab status menu or the Radio app is open.** Status screens, Driver apps, the newspaper and the radio no longer pause the drive.
 - **Shift+M opens the Radio app at the wheel, and Escape returns to driving.** It is also under Radio and CB in Driving commands.
 - **The Radio app lists Favorites, Search stations and the station lists before the streamer-safe and music source lines.**
@@ -194,6 +197,8 @@
 
 - **Every translation covers the newest lines again.** A Canadian career in Spanish no longer switches to English for carrier rows, fuel prices, weather or hours.
 - **Carrier rows round their longest load in kilometers.** A 600-mile cap reads 950 kilometers, not 966.
+- **Exit signs follow your direction of travel.** Each exit names only what its own ramp signs, and exits from the other side are gone.
+- **Menus on phones and tablets no longer end with a line naming keyboard keys.** Keyboard play still shows it.
 - **Cab switch clicks now cut through the running engine and speech, and open-window turbo stays balanced.** Heavy pulls also keep cleaner headroom.
 - **Engine pitch rises clearly again as revs climb, and the turbo blends into it.** Manual drivers can hear shift points and parked revs more clearly.
 - The I-5 state line call now names Vancouver, Washington, when you cross between Washington and Oregon.
@@ -328,6 +333,7 @@
 
 ### Mobile
 
+- **The iPhone, iPad, and Android app icon is now a truck against an orange sun,** replacing the orange FF placeholder.
 - **Freight Fate now runs on Android 8.0 and newer.**
 - **Freight Fate now requires iOS or iPadOS 15 or later.**
 - **On Android, letters typed on a keyboard now reach the driver name and other text fields.** Each letter is spoken as you type it.

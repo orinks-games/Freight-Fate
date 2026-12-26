@@ -64,6 +64,33 @@ use crate::cli::Args;
 use crate::pyjson::{Object, Value};
 use crate::util::Result;
 
+/// The way of travel a ledger line pins, from its `ways` key: `forward`
+/// (A to B, the leg's own direction) or `reverse`. A line with no key pins
+/// the forward record, the way every line was written before the exit tool
+/// read the two carriageways apart (2026-12-24).
+pub fn ledger_ways(line: &Value, at: &str) -> Result<ff_core::data::pavement::Ways> {
+    use ff_core::data::pavement::Ways;
+    match line.get("ways").and_then(Value::as_str) {
+        None => Ok(Ways::Forward),
+        Some(w) => match Ways::from_name(w) {
+            Some(Ways::Both) | None => Err(format!("{at}: ways is {w:?}, not forward or reverse")),
+            Some(ways) => Ok(ways),
+        },
+    }
+}
+
+/// Whether an exit record is signed for a way of travel (a record with no
+/// `ways` key is signed both ways).
+pub fn exit_holds(exit: &Value, ways: ff_core::data::pavement::Ways) -> bool {
+    use ff_core::data::pavement::Ways;
+    let own = exit
+        .get("ways")
+        .and_then(Value::as_str)
+        .and_then(Ways::from_name)
+        .unwrap_or_default();
+    own == Ways::Both || own == ways
+}
+
 pub fn leg_id(leg: &Value) -> String {
     let end = |k| leg.get(k).map(Value::py_str).unwrap_or_default();
     format!("{}:{}", end("from"), end("to"))

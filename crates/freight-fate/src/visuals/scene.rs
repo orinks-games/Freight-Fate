@@ -28,6 +28,8 @@ pub struct Panel {
     pub rows: Option<(Vec<String>, usize)>,
     /// Which body line the screen marks as current (a help page's `>`).
     pub body_focus: Option<usize>,
+    /// The screen is being played by touch, so no keys are named on it.
+    pub touch: bool,
 }
 
 impl Panel {
@@ -64,6 +66,7 @@ impl Panel {
             body,
             rows,
             body_focus,
+            touch: false,
         })
     }
 }
@@ -107,6 +110,10 @@ impl Scene {
             .iter()
             .rposition(|s| s.try_borrow().is_ok_and(|s| as_drive(&*s).is_some()));
         let top_lines = top.try_borrow().map(|s| s.lines(ctx)).unwrap_or_default();
+        let touch = ctx.controller.device() == ff_core::input_hints::TOUCH;
+        let panel =
+            |lines: &[String]| Panel::from_lines(lines).map(|panel| Panel { touch, ..panel });
+        let panel_or_blank = |lines: &[String]| panel(lines).map_or(Screen::Blank, Screen::Panel);
         let screen = match drive_index {
             Some(i) => {
                 let view = states[i]
@@ -116,9 +123,7 @@ impl Scene {
                 match view {
                     Some(view) => Screen::Drive {
                         view: Box::new(view),
-                        overlay: (i + 1 < states.len())
-                            .then(|| Panel::from_lines(&top_lines))
-                            .flatten(),
+                        overlay: (i + 1 < states.len()).then(|| panel(&top_lines)).flatten(),
                     },
                     None => panel_or_blank(&top_lines),
                 }
@@ -146,13 +151,6 @@ impl Scene {
             }
             _ => false,
         }
-    }
-}
-
-fn panel_or_blank(lines: &[String]) -> Screen {
-    match Panel::from_lines(lines) {
-        Some(panel) => Screen::Panel(panel),
-        None => Screen::Blank,
     }
 }
 

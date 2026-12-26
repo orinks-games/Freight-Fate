@@ -36,6 +36,7 @@ mod data_counties;
 mod data_curve_management;
 mod data_domestic_routes;
 mod data_exit_signs;
+mod data_exit_ways;
 mod data_facility_approaches;
 mod data_facility_endpoints;
 mod data_false_bends;

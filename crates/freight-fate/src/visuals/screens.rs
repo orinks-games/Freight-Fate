@@ -194,7 +194,7 @@ pub fn brand(p: &mut Painter, text: &mut Text, w: f32, h: f32, safe: SafeInsets)
 }
 
 /// A screen's panel: title, any text above the rows, the rows with the
-/// focused one lit, and a line saying how to move.
+/// focused one lit, and, off a touch screen, a line saying which keys move.
 pub fn panel(
     p: &mut Painter,
     text: &mut Text,
@@ -271,7 +271,7 @@ pub fn panel(
     // Heights, each exactly what is drawn below.
     let title_step = title_size * 1.2;
     let header_h = pad + title_lines.len() as f32 * title_step + 18.0 * u;
-    let footer_h = 34.0 * u;
+    let footer_h = if panel.touch { 14.0 * u } else { 34.0 * u };
     let body_line = body_size * 1.45;
     let gap = 10.0 * u;
     // Fit what fits: rows keep priority over a long summary.
@@ -407,28 +407,30 @@ pub fn panel(
         }
     }
 
-    let hint = if rows.is_empty() {
-        text.tr_drawn("Escape to go back")
-    } else {
-        text.tr_drawn("Arrows to move  ·  Enter to choose  ·  Escape to go back")
-    };
-    let hint = text.ellipsize(&hint, 11.0 * u, Weight::Regular, inner);
-    p.rect(
-        px + pad,
-        top + ph - footer_h + 4.0 * u,
-        inner,
-        1.0,
-        PANEL_EDGE,
-    );
-    text.draw(
-        p,
-        px + pad,
-        top + ph - 13.0 * u,
-        &hint,
-        11.0 * u,
-        Weight::Regular,
-        DIM,
-    );
+    if !panel.touch {
+        let hint = if rows.is_empty() {
+            text.tr_drawn("Escape to go back")
+        } else {
+            text.tr_drawn("Arrows to move  ·  Enter to choose  ·  Escape to go back")
+        };
+        let hint = text.ellipsize(&hint, 11.0 * u, Weight::Regular, inner);
+        p.rect(
+            px + pad,
+            top + ph - footer_h + 4.0 * u,
+            inner,
+            1.0,
+            PANEL_EDGE,
+        );
+        text.draw(
+            p,
+            px + pad,
+            top + ph - 13.0 * u,
+            &hint,
+            11.0 * u,
+            Weight::Regular,
+            DIM,
+        );
+    }
 }
 
 /// Which rows to show, `first..last`: as many as fit in `room`, with the
