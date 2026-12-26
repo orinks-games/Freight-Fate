@@ -930,7 +930,7 @@ impl SettingsCategoryState {
             row(
                 dyn_label(|s| format!("Engine sound: {}", s.engine_voice_mode().label())),
                 adjust(|s, ctx, d| s.toggle_engine_voice(ctx, d)),
-                "Truck-specific uses the selected truck's recordings. Recorded Mack uses the \
+                "Truck-specific uses generated sounds tailored to the selected truck. Recorded Mack uses the \
                  original licensed multisample regardless of truck. Classic is the original \
                  single engine loop. Changes apply at once, even while driving.",
             ),

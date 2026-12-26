@@ -163,6 +163,7 @@ impl AudioBackend for HearkenBackend {
     }
 
     fn select_truck_engine(&mut self, truck: &str) {
+        self.selected_truck = ff_core::models::trucks::truck_model(truck).map(|_| truck.to_owned());
         self.selected_bank = super::super::diesel::Bank::for_truck(truck);
     }
 

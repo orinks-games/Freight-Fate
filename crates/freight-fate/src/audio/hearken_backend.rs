@@ -280,6 +280,7 @@ pub struct HearkenBackend {
     /// The recorded classic loop, when that voice is selected.
     pub(super) engine_sound: Option<Sound>,
     pub(super) cab_diesel: Option<Sound>,
+    pub(super) selected_truck: Option<String>,
     pub(super) selected_bank: Option<super::diesel::Bank>,
     pub(super) running_bank: Option<super::diesel::Bank>,
     pub(super) engine_bands: Vec<EngineBand>,
@@ -390,6 +391,7 @@ impl HearkenBackend {
             engine_running: false,
             engine_sound: None,
             cab_diesel: None,
+            selected_truck: None,
             selected_bank: None,
             running_bank: None,
             engine_bands: Vec::new(),

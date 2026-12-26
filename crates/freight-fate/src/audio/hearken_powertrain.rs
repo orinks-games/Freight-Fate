@@ -619,6 +619,7 @@ mod tests {
 
     #[test]
     fn render_audition_wavs_when_requested() {
+        use crate::audio::backend::AudioBackend;
         use ff_core::cab_sounds::{
             register_cab_sounds, SWITCH_CRUISE_KEY, SWITCH_DETENT_KEY, SWITCH_RADIO_KEY,
             SWITCH_ROCKER_KEY,
@@ -653,7 +654,7 @@ mod tests {
                 window,
                 cab_speakers: false,
             }));
-            engine.selected_bank = super::super::diesel::Bank::for_truck(model);
+            engine.select_truck_engine(model);
             engine.engine_start(crank);
             engine.engine_intro_gain.set(1.0);
             engine
@@ -763,6 +764,7 @@ mod tests {
             ("fleet", "rig"),
             ("classic", "old_longnose"),
             ("city", "trainer_day_cab"),
+            ("yard", "yard_mule"),
             ("mountain", "mountain_spec_hauler"),
             ("aero", "aero_cruiser"),
             ("heavy", "heavy_hauler"),

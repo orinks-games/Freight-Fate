@@ -60,7 +60,7 @@ const AERO: [&str; 4] = [
 const BANK_LAYERS: [&[&str; 4]; 6] = [&FLEET, &CLASSIC, &CITY, &MOUNTAIN, &AERO, &HEAVY];
 
 pub(super) fn is_layer(key: &str) -> bool {
-    BANK_LAYERS.iter().any(|bank| bank.contains(&key))
+    BANK_LAYERS.iter().any(|bank| bank.contains(&key)) || key.starts_with("diesel/character/")
 }
 
 impl Bank {
@@ -125,6 +125,10 @@ impl Bank {
             Self::HeavyHauler => HEAVY,
         }
     }
+
+    fn character_key(truck: &str) -> String {
+        format!("diesel/character/{truck}")
+    }
 }
 
 fn weights(rpm: f64, load: f64) -> [f64; 4] {
@@ -173,12 +177,30 @@ impl HearkenBackend {
             Some(frames) => format!("{key}@{frames}"),
             None => key.to_owned(),
         });
-        let mut starts = Vec::with_capacity(5);
+        let character = self.selected_truck.as_deref().and_then(|truck| {
+            let key = Bank::character_key(truck);
+            if !self.sfx_allowed(&key) {
+                return None;
+            }
+            let bytes = self.sfx_bytes(&key)?;
+            if cab_start_frames(&bytes) != Some(96_000) {
+                return None;
+            }
+            let name = match prefix {
+                Some(frames) => format!("{key}@{frames}"),
+                None => key,
+            };
+            Some(name)
+        });
+        let mut starts = Vec::with_capacity(6);
         if let Some((bus, start)) = starter {
             starts.push((bank.starter(), bus, start));
         }
         let bus = bus_of(Category::Engine);
         starts.extend(names.iter().map(|name| (name.as_str(), bus, config)));
+        if let Some(name) = character.as_ref() {
+            starts.push((name.as_str(), bus, config));
+        }
         let sounds = self.audio.start_together(&starts);
         if sounds.len() != starts.len() || sounds.contains(&Sound::NONE) {
             for sound in sounds {
@@ -215,6 +237,13 @@ impl HearkenBackend {
 
     pub(super) fn mix_bank(&mut self, rpm: f64, load: f64, level: f64, gain_ms: u32) {
         let shares = weights(rpm, load);
+        let has_character = self.engine_bands.len() == 5;
+        let w = 0.50 * (1.0 - 0.22 * smoothstep(1120.0, 2050.0, rpm) + 0.19 * load.clamp(0.0, 1.0));
+        let scale = if has_character {
+            1.0 / (1.0 + w * w).sqrt()
+        } else {
+            1.0
+        };
         let rate = (rpm / NATIVE).clamp(0.40, 2.25);
         for band in &mut self.engine_bands {
             // The starter's silent prefix has to run at its exact original rate.
@@ -222,16 +251,28 @@ impl HearkenBackend {
                 self.audio.set_pitch_over(band.sound, rate as f32, 65);
                 band.last_rate = rate;
             }
-            band.last_volume = level * shares[band.band];
+            let share = if band.band == 4 {
+                w * scale
+            } else {
+                shares[band.band] * scale
+            };
+            band.last_volume = level * share;
             self.audio
                 .set_volume_over(band.sound, band.last_volume as f32, gain_ms);
         }
     }
 }
 
+fn smoothstep(low: f64, high: f64, value: f64) -> f64 {
+    let x = ((value - low) / (high - low)).clamp(0.0, 1.0);
+    x * x * (3.0 - 2.0 * x)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::audio::backend::AudioBackend;
+    use hearken::audio::KiraBackend;
 
     #[test]
     fn every_catalogue_truck_has_a_credible_bank() {
@@ -293,6 +334,67 @@ mod tests {
                 assert!((next.iter().map(|x| x * x).sum::<f64>() - 1.0).abs() < 1e-9);
                 assert!(next.iter().zip(last).all(|(a, b)| (a - b).abs() < 0.004));
                 last = next;
+            }
+        }
+    }
+
+    #[test]
+    fn character_layer_routes_for_selected_truck_and_falls_back_to_four() {
+        let mut character =
+            HearkenBackend::with_backend(Box::new(KiraBackend::offline(48_000).unwrap()));
+        character.select_truck_engine("yard_mule");
+        assert!(character.start_bank(None));
+        character.mix_bank(1320.0, 0.7, 0.8, 0);
+        assert_eq!(character.engine_bands.len(), 5);
+        assert!(character
+            .engine_bands
+            .iter()
+            .all(|band| (band.last_rate - 1.1).abs() < 1e-9));
+        assert!(
+            (character
+                .engine_bands
+                .iter()
+                .map(|band| band.last_volume * band.last_volume)
+                .sum::<f64>()
+                - 0.64)
+                .abs()
+                < 1e-6
+        );
+        character.shutdown();
+
+        let mut fallback =
+            HearkenBackend::with_backend(Box::new(KiraBackend::offline(48_000).unwrap()));
+        fallback.selected_bank = Some(Bank::City);
+        assert!(fallback.start_bank(None));
+        fallback.mix_bank(1320.0, 0.7, 0.8, 0);
+        assert_eq!(fallback.engine_bands.len(), 4);
+        assert!(
+            (fallback
+                .engine_bands
+                .iter()
+                .map(|band| band.last_volume * band.last_volume)
+                .sum::<f64>()
+                - 0.64)
+                .abs()
+                < 1e-6
+        );
+        fallback.shutdown();
+    }
+
+    #[test]
+    fn every_truck_has_character_and_four_control_assets() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/sounds");
+        for truck in ff_core::models::trucks::TRUCK_CATALOG.keys() {
+            assert!(
+                root.join(format!("diesel/character/{truck}.wav")).is_file(),
+                "{truck}"
+            );
+            for control in ["rocker", "detent", "cruise", "radio"] {
+                assert!(
+                    root.join(format!("controls/{truck}/{control}.wav"))
+                        .is_file(),
+                    "{truck}/{control}"
+                );
             }
         }
     }
