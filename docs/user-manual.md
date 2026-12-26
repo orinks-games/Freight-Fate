@@ -1355,6 +1355,8 @@ pause before leaving if you want it to stop. Calls still pause the drive.
 
 In Headphones, nearby traffic moves around the cab as vehicles approach, pass and fall behind. In Speakers, listen for a change in volume and a more compact movement between speakers.
 
+The turn signal lever clicks near the steering wheel when you signal and again when the signal cancels. In Headphones and Speakers, the repeating tick comes from the side you're signaling toward.
+
 In Mono, one low tap means left and two higher taps mean right. For steering, the taps follow your Steering guide setting. At a road edge or with a vehicle in your blind spot, the taps mark the side of the hazard. You can hear both patterns under Mono directions in Learn game sounds.
 
 When navigation announces a turn, one lower chime means left and two higher chimes mean right. These patterns are the same in all three listening modes.
