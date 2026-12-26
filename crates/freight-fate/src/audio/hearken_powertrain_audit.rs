@@ -17,18 +17,21 @@ fn render_audition_wavs_when_requested() {
     register_cab_sounds();
 
     let sr = 48_000usize;
-    let step_frames = sr / 20; // 50 ms control ticks
+    // Kira's offline backend returns this block size exactly; using 2400 here
+    // leaves a small timing drift in long listening sweeps.
+    let step_frames = 2432;
     let dt = step_frames as f64 / sr as f64;
 
-    let write_wav = |name: &str, frames: &[[f32; 2]]| {
+    let write_wav_at = |dir: &std::path::Path, name: &str, frames: &[[f32; 2]]| {
         let mut pcm = Vec::with_capacity(frames.len() * 2);
         for s in frames {
             pcm.push((s[0].clamp(-1.0, 1.0) * 32767.0) as i16);
             pcm.push((s[1].clamp(-1.0, 1.0) * 32767.0) as i16);
         }
         let wav = ff_core::wav::pcm16_wav(&pcm, 2, sr as u32);
-        std::fs::write(out_dir.join(name), wav).expect("write audition wav");
+        std::fs::write(dir.join(name), wav).expect("write audition wav");
     };
+    let write_wav = |name: &str, frames: &[[f32; 2]]| write_wav_at(&out_dir, name, frames);
 
     let make_truck = |window: f64, model: &str, crank: bool| {
         let mut engine =
@@ -280,6 +283,53 @@ fn render_audition_wavs_when_requested() {
         }
         if model == "heavy_hauler" {
             write_wav("05_engine_only.wav", &sweep);
+        }
+        write_wav(&format!("diesel_{label}_rpm_sweep.wav"), &sweep);
+    }
+
+    if std::env::var("FREIGHT_FATE_ALL_TRUCKS").as_deref() == Ok("1") {
+        use ff_core::models::trucks::{build_truck_specs, NO_UPGRADES, TRUCK_CATALOG};
+        let all_dir = out_dir.join("all_trucks");
+        std::fs::create_dir_all(&all_dir).expect("create all-trucks audit dir");
+        for model in TRUCK_CATALOG.keys() {
+            let mut engine = make_truck(0.0, model, true);
+            assert!(engine.running_bank.is_some() && engine.engine_bands.len() == 5);
+            let specs = build_truck_specs(model, &NO_UPGRADES);
+            let idle = specs.idle_rpm;
+            let governed = specs.max_rpm;
+            let mut frames = Vec::new();
+            let mut render = |rpm: f64, load: f64| {
+                engine.update(dt);
+                engine.set_engine_rpm(rpm, load);
+                frames.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+            };
+            for _ in 0..((5.0 / dt).ceil() as usize) {
+                render(idle, 0.0);
+            }
+            for tick in 0..((10.0 / dt).ceil() as usize) {
+                let t = tick as f64 / (10.0 / dt).ceil();
+                render(idle + (governed - idle) * t, 0.75);
+            }
+            for _ in 0..((1.0 / dt).ceil() as usize) {
+                render(governed, 0.75);
+            }
+            for tick in 0..((6.0 / dt).ceil() as usize) {
+                let t = tick as f64 / (6.0 / dt).ceil();
+                render(governed + (idle - governed) * t, 0.0);
+            }
+            for _ in 0..((2.0 / dt).ceil() as usize) {
+                render(idle, 0.0);
+            }
+            engine.engine_stop(true);
+            for _ in 0..((3.0 / dt).ceil() as usize) {
+                engine.update(dt);
+                frames.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+            }
+            assert!(frames
+                .iter()
+                .flatten()
+                .all(|sample| sample.is_finite() && sample.abs() <= 1.0));
+            write_wav_at(&all_dir, &format!("{model}.wav"), &frames);
         }
     }
 
