@@ -335,13 +335,13 @@ impl DrivingState {
             BandCue::Drowsy => {
                 self.fatigue_cue_gm = 0.0;
                 ctx.audio.play_with("driver/yawn", 0.9, 0.0);
-                // An instruction to act, not roadside colour: ROUTE keeps it
-                // out from behind chatter and brings it back if it gets
-                // talked over.
+                // This band transition speaks once. Keep the warning if
+                // the voice is busy, in order after any stimulant repayment.
                 ctx.say_event_with(
                     "Getting drowsy.",
                     SayEvent::queued()
                         .priority(EventPriority::Important)
+                        .keep()
                         .category(SpeechCategory::Safety),
                 );
             }

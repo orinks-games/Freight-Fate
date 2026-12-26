@@ -602,6 +602,31 @@ struct Run {
     heard: Vec<String>,
 }
 
+/// Open the services only once the ramp and any access streets are behind
+/// the truck and the secured cab is waiting for the driver's input.
+pub(crate) fn open_parked_stop_services(harness: &mut PlaytestHarness) -> bool {
+    let parked = harness.read_drive(|d| {
+        d.ramp_mi.is_none()
+            && d.stop_chain.is_none()
+            && d.truck().parking_brake
+            && d.stop_waiting() == Some(false)
+    });
+    if !parked {
+        return false;
+    }
+    assert!(
+        harness.state_is::<DrivingState>(),
+        "services opened before T"
+    );
+    harness.press_key(Key::T, Some('t'));
+    assert!(
+        harness.state_is::<RestStopState>(),
+        "{}",
+        harness.transcript_text()
+    );
+    true
+}
+
 fn drive(preset: Preset, kind: Kind) -> Run {
     let mut harness = start(preset, kind);
     let mut run = Run::default();
@@ -620,7 +645,7 @@ fn drive(preset: Preset, kind: Kind) -> Run {
             run.arrived = harness.state_is::<FacilityArrivalState>();
             break;
         }
-        if harness.state_is::<RestStopState>() || harness.read_drive(|d| d.arrival_menu_open) {
+        if open_parked_stop_services(&mut harness) || harness.read_drive(|d| d.arrival_menu_open) {
             run.arrived = true;
             break;
         }

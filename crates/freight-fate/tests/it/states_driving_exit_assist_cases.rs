@@ -2,12 +2,12 @@
 //! (`states_driving_exit_assist_matrix.rs`): the yield judged where the truck
 //! meets the crossroad, and a truck stop's streets from the ramp to its lot.
 
+use crate::states_driving_exit_assist_matrix::{
+    open_parked_stop_services, start, Kind, Preset, DT, STOP_MI,
+};
+use crate::transcript_cruise_support::MPS_PER_MPH;
 use freight_fate::playtest::harness::PlaytestHarness;
 use freight_fate::states::driving_core::RAMP_ACCESS_MI;
-use freight_fate::states::driving_rest_states::RestStopState;
-
-use crate::states_driving_exit_assist_matrix::{start, Kind, Preset, DT, STOP_MI};
-use crate::transcript_cruise_support::MPS_PER_MPH;
 
 // -- a yield, judged where the truck meets the crossroad ------------------------------
 
@@ -130,7 +130,7 @@ fn test_the_assists_still_roll_a_clear_yield() {
 fn test_a_truck_stops_streets_give_the_highway_back_at_the_lot() {
     // The free-flow exit's truck stop has streets from the ramp's end to its
     // lot. They are driven as a trip of their own and, at the lot, the
-    // highway comes back where the ramp left it, for the stop to open on.
+    // highway comes back where the ramp left it. The driver opens services from there.
     let mut harness = start(Preset::None, Kind::FreeFlow5x);
     let mut on_streets = false;
     for _ in 0..(30 * 60 * 6) {
@@ -159,8 +159,10 @@ fn test_a_truck_stops_streets_give_the_highway_back_at_the_lot() {
     });
     frame_plain(&mut harness);
     harness.finish_timed_state();
+    assert!(harness.read_drive(|d| d.highway_trip.is_none()));
+    assert_eq!(harness.read_drive(|d| d.trip.position_mi), highway_mi);
     assert!(
-        harness.state_is::<RestStopState>(),
+        open_parked_stop_services(&mut harness),
         "{}",
         harness.transcript_text()
     );

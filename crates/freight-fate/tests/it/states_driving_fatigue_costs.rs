@@ -122,9 +122,26 @@ fn fueling_builds_on_duty_fatigue() {
 
 // -- sleep by the hour -----------------------------------------------------------
 
+fn stage_mild_bunk(harness: &mut PlaytestHarness) {
+    harness.with_drive(|d, ctx| {
+        // A spring evening on the California coast stays comfortable with
+        // the engine and blower off.
+        d.trip.weather.climate = "california".into();
+        d.trip.weather.game_hours = Some(18.0);
+        let temperature = d
+            .trip
+            .weather
+            .parked_temperature_c()
+            .expect("outdoor temperature");
+        assert!((0.0..=30.0).contains(&temperature), "{temperature}");
+        set_engine_running(ctx, &mut d.trip.truck, false);
+    });
+}
+
 #[test]
 fn ten_hours_of_proper_sleep_from_95_leaves_15() {
     let mut harness = a_drive("Sleep From 95");
+    stage_mild_bunk(&mut harness);
     set_fatigue(&mut harness, 95.0);
     at_a_stop(&mut harness);
     harness.clear_speech();
@@ -179,6 +196,7 @@ fn a_coffee_break_is_paid_back_in_two_hours_with_one_line() {
 #[test]
 fn a_coffee_wearing_off_during_sleep_is_paid_back_first_and_silently() {
     let mut harness = a_drive("Coffee Then Bed");
+    stage_mild_bunk(&mut harness);
     set_fatigue(&mut harness, 95.0);
     at_a_stop(&mut harness);
     harness.select_menu_item("Food and coffee break");
@@ -371,8 +389,9 @@ fn a_coffee_due_inside_a_turn_back_loop_is_heard_before_the_band_cue() {
     later(&mut harness, 0.0);
     // 54, the eight owed back, and the loop's twenty minutes of driving.
     assert!(fatigue(&harness) > 62.0, "{}", fatigue(&harness));
-    // The loop-back line takes a few seconds to say.
-    for _ in 0..10 {
+    assert_eq!(harness.read_drive(|d| d.alertness), Alertness::Drowsy);
+    // A slow voice can take longer than the ordinary route speech budget.
+    for _ in 0..20 {
         clock.advance(0.5);
         voice_frame(&mut harness, true);
     }
