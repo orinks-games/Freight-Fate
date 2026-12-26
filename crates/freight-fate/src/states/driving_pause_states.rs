@@ -105,6 +105,7 @@ impl PauseMenuState {
         ctx.pause_event_speech();
         driving.pending_ambient_events.clear();
         driving.forget_stopped_loops();
+        driving.forget_parked_ambient(ctx);
         let items = self.rows(ctx, driving);
         self.menu.items = items;
         self.menu.index = self.menu.index.min(self.menu.items.len().saturating_sub(1));
@@ -866,6 +867,7 @@ impl Menu for PauseMenuState {
         self.driving.read(|d| {
             d.pending_ambient_events.clear();
             d.forget_stopped_loops();
+            d.forget_parked_ambient(ctx);
         });
         let items = self.build_items(ctx);
         self.menu.items = items;

@@ -496,10 +496,12 @@ impl DrivingState {
             // each frame, it stops on its own once steered back off.
             ctx.controller.rumble.rumble_strip(rumble);
         }
-        // The outside beds have their own channels (`update_outside_audio`).
-        // The shared ambient bed is still let go every frame, so a rest
-        // stop's or a facility's bed ends when the drive resumes.
-        ctx.set_ambient(None);
+        // The parked lot and its services share one bed. Change it only
+        // when the clock crosses day/night or the truck leaves the lot.
+        let ambient = self.parked_ambient_key();
+        if ctx.ambient_bed().key() != ambient {
+            ctx.set_ambient(ambient);
+        }
         let night = is_night(self.trip.local_hour());
         // Before the dial check: the stations are on the air whether or not
         // this cab is listening, which is what lets a re-tune pick a station

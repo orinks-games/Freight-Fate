@@ -120,6 +120,22 @@ pub(super) fn loop_bus(channel: u32) -> Bus {
     }
 }
 
+/// Exterior location beds follow the glass only while played inside the cab.
+fn cab_location_bed(channel: u32, key: &str) -> bool {
+    match channel {
+        super::CH_AMBIENT => matches!(
+            key,
+            "ambient/truck_stop"
+                | "ambient/warehouse"
+                | "poi/rest_stop_night"
+                | "poi/weigh_station_lane"
+                | "poi/facility_gate"
+        ),
+        super::CH_SCALE => key == "poi/weigh_station_lane",
+        _ => false,
+    }
+}
+
 /// Held reference samples keep the alert watchdog and use the live cue's mix and bus.
 fn loop_mix_channel(channel: u32, key: &str) -> u32 {
     if channel != CH_ALERT {
@@ -597,9 +613,12 @@ impl HearkenBackend {
                 return;
             }
         }
-        let bus = self
-            .new_traffic_bus(channel)
-            .unwrap_or_else(|| loop_bus(loop_mix_channel(channel, key)));
+        let bus = if self.radio_voicing.is_some() && cab_location_bed(channel, key) {
+            EXTERIOR_BUS
+        } else {
+            self.new_traffic_bus(channel)
+                .unwrap_or_else(|| loop_bus(loop_mix_channel(channel, key)))
+        };
         let pan = if channel == CH_ROAD {
             self.road_pan
         } else {

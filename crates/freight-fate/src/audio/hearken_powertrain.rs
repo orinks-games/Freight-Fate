@@ -882,5 +882,6 @@ mod tests {
         include!("hearken_powertrain_audit.rs");
         include!("hearken_wildlife_audit.rs");
         include!("hearken_cab_materials_audit.rs");
+        include!("hearken_location_audit.rs");
     }
 }

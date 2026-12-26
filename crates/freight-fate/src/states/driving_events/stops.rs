@@ -454,6 +454,23 @@ impl DrivingState {
         Some((stop, parked.focus))
     }
 
+    pub(crate) fn parked_ambient_key(&self) -> Option<&'static str> {
+        self.at_parked_poi()
+            .then(|| rest_stop_ambient_key(self.trip.local_hour()))
+    }
+
+    pub(crate) fn forget_parked_ambient(&self, ctx: &mut GameContext) {
+        use ff_core::ambient_bed::AmbientBed;
+
+        if matches!(
+            ctx.ambient_bed(),
+            AmbientBed::Playing { key, claim: None }
+                if self.parked_ambient_key() == Some(key.as_str())
+        ) {
+            ctx.set_ambient(None);
+        }
+    }
+
     pub(crate) fn clear_departed_poi(&mut self) {
         if self.parked_stop.is_some() && !self.at_parked_poi() {
             self.parked_stop = None;
@@ -602,6 +619,7 @@ impl DrivingState {
             ctx.save_profile();
 
             if wait_in_cab {
+                ctx.set_ambient(self.parked_ambient_key());
                 let message = Self::stop_services_prompt(ctx, stop);
                 self.set_status(message.clone());
                 ctx.say_event_with(

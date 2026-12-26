@@ -336,6 +336,10 @@ pub fn poi_ambient_key(stop: &RoadStop, hour: f64) -> &'static str {
     if stop.stop_type == "weigh_station" {
         return "poi/weigh_station_lane";
     }
+    rest_stop_ambient_key(hour)
+}
+
+pub(crate) fn rest_stop_ambient_key(hour: f64) -> &'static str {
     if is_night(hour) {
         return "poi/rest_stop_night";
     }

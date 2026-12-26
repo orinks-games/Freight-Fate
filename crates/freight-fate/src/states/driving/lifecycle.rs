@@ -321,6 +321,9 @@ impl DrivingState {
         ctx.audio.stop_music_with(800);
         // Before the radio starts, so the station carries the voicing.
         self.apply_radio_voicing(ctx);
+        if let Some(key) = self.parked_ambient_key() {
+            ctx.set_ambient(Some(key));
+        }
         self.play_radio_current(ctx);
         let sound = self.trip.weather.effects().sound;
         ctx.audio.set_weather(sound);

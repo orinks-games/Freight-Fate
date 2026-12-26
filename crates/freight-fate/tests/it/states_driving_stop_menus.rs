@@ -553,6 +553,55 @@ fn park_at_test_rest_area(harness: &mut PlaytestHarness) -> RoadStop {
 }
 
 #[test]
+fn parked_rest_bed_survives_engine_off_and_services_without_restarting() {
+    use crate::audio_support::{hearken_rig, shipped_sounds};
+
+    if !shipped_sounds() {
+        return;
+    }
+
+    let mut harness = a_drive("Parked Rest Ambience");
+    let rig = hearken_rig();
+    harness.app.ctx.audio = Box::new(rig.engine);
+    harness.with_drive(|drive, ctx| {
+        drive.trip.start_hour += 13.0 - drive.trip.local_hour();
+        drive.trip.truck.engine_on = true;
+        drive.apply_radio_voicing(ctx);
+    });
+    park_at_test_rest_area(&mut harness);
+    let key = "ambient/truck_stop";
+    let channel = rig.rec.channel_of(key).expect("day bed before T");
+    assert!(
+        rig.rec.inserted(channel),
+        "the bed should be heard through the glass"
+    );
+
+    press(&mut harness, Key::E);
+    frame(&mut harness);
+    assert!(!harness.read_drive(|drive| drive.truck().engine_on));
+    press(&mut harness, Key::T);
+    assert!(harness.state_is::<RestStopState>());
+    assert_eq!(rig.rec.channel_of(key), Some(channel));
+
+    harness.key(key_event(Key::Escape, None));
+    assert!(harness.state_is::<DrivingState>());
+    frame(&mut harness);
+    assert!(rig.rec.is_playing(channel));
+    assert_eq!(
+        rig.rec
+            .played()
+            .iter()
+            .filter(|played| played.as_str() == key)
+            .count(),
+        1
+    );
+
+    harness.with_drive(|drive, _| drive.trip.position_mi += 0.10);
+    frame(&mut harness);
+    assert!(!rig.rec.is_playing(channel));
+    assert_eq!(harness.app.ctx.ambient_bed().key(), None);
+}
+#[test]
 fn parked_rest_opens_with_the_controller_rest_chord_and_reopens_the_same_visit() {
     let mut harness = a_drive("Controller Parked Rest");
     let stop = park_at_test_rest_area(&mut harness);
@@ -636,6 +685,12 @@ fn arrived_route_stop_and_parking_brake_resume_from_the_arrival_save() {
     );
     let mut restored = DrivingState::from_snapshot(&mut harness.app.ctx, &snapshot)
         .expect("parked arrival resumes");
+    let audio = freight_fate::app::testing::RecordingAudio::new();
+    let log = audio.log();
+    harness.app.ctx.audio = Box::new(audio);
+    restored.trip.start_hour += 1.0 - restored.trip.local_hour();
+    restored.enter_drive(&mut harness.app.ctx);
+    assert_eq!(log.borrow().ambient.as_deref(), Some("poi/rest_stop_night"));
     assert!(restored.truck().parking_brake);
     assert_eq!(restored.stop_waiting(), Some(false));
     let lines = restored.status_lines(&mut harness.app.ctx);

@@ -174,6 +174,10 @@ impl RestStopState {
     }
 
     fn announce_over_drive(&mut self, ctx: &mut GameContext, d: &mut DrivingState) {
+        if self.stop.stop_type == "weigh_station" {
+            // Hand off the moving approach bed to the menu's shared bed.
+            ctx.audio.stop_loop_with(crate::audio::CH_SCALE, 125);
+        }
         ctx.set_ambient(Some(poi_ambient_key(&self.stop, d.trip.local_hour())));
         let mut parts = vec![format!("{}.", self.stop.spoken_name_opening())];
         if self.stop.stop_type == "weigh_station" {
