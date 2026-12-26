@@ -2,24 +2,22 @@
 //! the wind through the open window, the blower, the lift the open window
 //! gives the outside, and edge-triggered frost/fog/clear cues.
 
-use ff_core::cab_sounds::{
-    FAN_KEY, WINDOW_MOTOR_KEY, WIND_RUSH_KEY, WIPER_SQUEAK_KEY, WIPER_SWIPE_KEY,
-};
+use ff_core::cab_sounds::{WINDOW_MOTOR_KEY, WIND_RUSH_KEY, WIPER_SQUEAK_KEY, WIPER_SWIPE_KEY};
 use ff_core::sim::cab::{
     recommended_climate, CabState, FanSpeed, Window, WindshieldStep, WiperPass, Wipers,
 };
-use ff_core::sim::vehicle::{ReeferMode, TruckState};
 use ff_core::sim::weather::WeatherKind;
 use ff_core::speech_pacing::SpeechCategory;
 use ff_core::speech_text::SpokenMessage;
 
 use crate::app::{GameContext, SayEvent};
 use crate::audio::{
-    Audio, RadioVoicing, CH_APU, CH_CAB_FAN, CH_CAB_WIND, CH_CAB_WINDOW, CH_RAIN_GLASS, CH_REEFER,
-    CH_REEFER_COMPRESSOR, WINDOW_TRAVEL_TAIL,
+    Audio, RadioVoicing, CH_CAB_WIND, CH_CAB_WINDOW, CH_RAIN_GLASS, WINDOW_TRAVEL_TAIL,
 };
 use crate::speech::EventPriority;
 use crate::states::driving::DrivingState;
+
+pub(crate) mod equipment;
 
 /// The driver sits on the left: the window rush leans that way.
 const WIND_RUSH_PAN: f64 = -0.5;
@@ -126,6 +124,7 @@ impl DrivingState {
             });
         self.auto_climate_engaged = false;
         self.cab = cab;
+        self.cab_equipment_audio = Default::default();
     }
 
     /// Called first in `update_audio`, so the road and weather loops set
@@ -222,7 +221,8 @@ impl DrivingState {
                 .set_loop_rate(CH_CAB_WIND, CabState::wind_rush_rate(speed));
         }
 
-        sync_hotel_and_blower(ctx.audio.as_mut(), &self.trip.truck, self.cab.fan);
+        self.cab_equipment_audio
+            .sync(ctx.audio.as_mut(), &self.trip.truck, self.cab.fan, dt);
     }
 
     /// The radio through the cab's speakers (or clean, as Settings says),
@@ -276,39 +276,5 @@ pub(crate) fn sync_windshield_sound(
             audio.set_loop_rate(CH_RAIN_GLASS, rate);
         }
         None => audio.stop_loop_with(CH_RAIN_GLASS, 400),
-    }
-}
-
-/// Hotel equipment keeps sounding at the wheel with tractor ignition off.
-pub(crate) fn sync_hotel_and_blower(audio: &mut dyn Audio, truck: &TruckState, fan: FanSpeed) {
-    const CAB_LOOP_FADE_MS: u32 = 400;
-    let blower_powered = truck.cab_blower_powered();
-    match fan.mix() {
-        Some((gain, rate)) if blower_powered => {
-            audio.start_loop_with(CH_CAB_FAN, FAN_KEY, gain, CAB_LOOP_FADE_MS);
-            audio.set_loop_rate(CH_CAB_FAN, rate);
-        }
-        _ => audio.stop_loop_with(CH_CAB_FAN, CAB_LOOP_FADE_MS),
-    }
-
-    let working = matches!(
-        truck.reefer_mode(),
-        ReeferMode::Cooling | ReeferMode::Heating
-    );
-    for (channel, key, gain, running) in [
-        (CH_APU, "vehicle/apu_diesel", 0.235, truck.apu_on),
-        (CH_REEFER, "vehicle/reefer_unit", 0.18, truck.reefer_on),
-        (
-            CH_REEFER_COMPRESSOR,
-            "vehicle/reefer_compressor",
-            0.26,
-            truck.reefer_on && working,
-        ),
-    ] {
-        if running && audio.has_asset(key) {
-            audio.start_loop_with(channel, key, gain, CAB_LOOP_FADE_MS);
-        } else {
-            audio.stop_loop_with(channel, CAB_LOOP_FADE_MS);
-        }
     }
 }

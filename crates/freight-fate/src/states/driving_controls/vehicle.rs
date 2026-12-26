@@ -512,6 +512,7 @@ impl DrivingState {
         if self.trip.truck.reefer_on {
             self.trip.truck.stop_reefer();
             ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.52, 0.0);
+            self.cab_equipment_audio.reefer_switched(ctx.audio.as_mut());
             self.set_status("Reefer off.");
             ctx.say_with(
                 "Reefer off.",
@@ -521,6 +522,7 @@ impl DrivingState {
         }
         if self.trip.truck.start_reefer() {
             ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.52, 0.0);
+            self.cab_equipment_audio.reefer_switched(ctx.audio.as_mut());
             self.set_status("Reefer on.");
             ctx.say_with(
                 "Reefer on.",
@@ -541,6 +543,8 @@ impl DrivingState {
         if self.trip.truck.apu_on {
             self.trip.truck.stop_apu();
             ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.52, 0.0);
+            self.cab_equipment_audio
+                .apu_switched(ctx.audio.as_mut(), false);
             self.set_status("APU off.");
             ctx.say_with(
                 "APU off.",
@@ -550,6 +554,8 @@ impl DrivingState {
         }
         if self.trip.truck.start_apu() {
             ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.52, 0.0);
+            self.cab_equipment_audio
+                .apu_switched(ctx.audio.as_mut(), true);
             self.set_status("APU on.");
             ctx.say_with("APU on.", Say::new().category(SpeechCategory::Confirmation));
             return;

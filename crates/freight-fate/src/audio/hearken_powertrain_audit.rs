@@ -457,11 +457,15 @@ fn render_cab_recording_auditions_when_requested() {
     use std::fmt::Write as _;
 
     use crate::audio::hearken_clips::FfClips;
-    use crate::audio::{Audio as _, AudioEngine, VolumeUpdate};
-    use crate::states::driving_updates::cab::{sync_hotel_and_blower, sync_windshield_sound};
+    use crate::audio::{
+        Audio as _, AudioEngine, VolumeUpdate, CH_APU, CH_APU_TRANSITION, CH_REEFER_ENGAGE,
+    };
+    use crate::states::driving_updates::cab::equipment::CabEquipmentAudio;
+    use crate::states::driving_updates::cab::sync_windshield_sound;
     use ff_core::sim::cab::{CabState, FanSpeed, Wipers};
     use ff_core::sim::vehicle::TruckState;
     use ff_core::sim::weather::WeatherKind;
+    use hearken::audio::{GainCurve, PanLaw};
 
     let Ok(out_dir) = std::env::var("FREIGHT_FATE_AUDIT_DIR") else {
         return;
@@ -475,7 +479,10 @@ fn render_cab_recording_auditions_when_requested() {
     let dt = BLOCK as f64 / f64::from(SAMPLE_RATE);
     let new_audio = || {
         AudioEngine::with_backend(Box::new(HearkenBackend::with_backend(Box::new(
-            KiraBackend::offline(SAMPLE_RATE).expect("open offline Kira"),
+            KiraBackend::offline(SAMPLE_RATE)
+                .expect("open offline Kira")
+                .with_gain_curve(GainCurve::Linear)
+                .with_pan_law(PanLaw::Balance),
         ))))
     };
     let render = |audio: &mut AudioEngine, out: &mut Vec<[f32; 2]>| {
@@ -518,8 +525,11 @@ fn render_cab_recording_auditions_when_requested() {
         "cab/blade_dry_high_a",
         "cab/blade_dry_high_b",
         "vehicle/apu_diesel",
+        "vehicle/apu_start",
+        "vehicle/apu_stop",
         "vehicle/reefer_unit",
         "vehicle/reefer_compressor",
+        "vehicle/reefer_engage",
     ] {
         assert!(
             FfClips::sfx(key).is_some(),
@@ -535,11 +545,21 @@ fn render_cab_recording_auditions_when_requested() {
         ambient_temp_c: 30.0,
         ..TruckState::default()
     };
+    audio.hearken_mut().unwrap().record_requested_keys(true);
+    let mut equipment = CabEquipmentAudio::default();
     let mut time_map = String::from("cab_parked_power.wav (tractor off)\n");
     let mut frames = Vec::new();
     for (blocks, apu, fan, reefer, thermal, sfx, label) in [
         (20, false, FanSpeed::Off, false, 0.0, 0.8, "Silent"),
-        (60, true, FanSpeed::Off, false, 0.0, 0.8, "APU fades in"),
+        (
+            60,
+            true,
+            FanSpeed::Off,
+            false,
+            0.0,
+            0.8,
+            "APU cranks, then steady idle enters about 1.05 s later",
+        ),
         (
             40,
             true,
@@ -576,7 +596,7 @@ fn render_cab_recording_auditions_when_requested() {
             0.8,
             "Blower off, APU alone",
         ),
-        (30, false, FanSpeed::Off, false, 0.0, 0.8, "APU fades out"),
+        (30, false, FanSpeed::Off, false, 0.0, 0.8, "APU winds down"),
         (
             60,
             false,
@@ -593,7 +613,7 @@ fn render_cab_recording_auditions_when_requested() {
             true,
             4000.0,
             0.8,
-            "Reefer cooling, compressor fades in",
+            "Reefer contactor engages, then compressor runs",
         ),
         (
             40,
@@ -632,10 +652,13 @@ fn render_cab_recording_auditions_when_requested() {
             "Reefer fades out",
         ),
     ] {
-        if apu {
-            assert!(truck.start_apu());
-        } else {
-            truck.stop_apu();
+        if apu != truck.apu_on {
+            if apu {
+                assert!(truck.start_apu());
+            } else {
+                truck.stop_apu();
+            }
+            equipment.apu_switched(&mut audio, apu);
         }
         truck.set_cargo_needs_reefer(reefer);
         truck.advance_hotel_power(0.0, thermal);
@@ -646,8 +669,20 @@ fn render_cab_recording_auditions_when_requested() {
             });
         }
         let start = frames.len();
-        for _ in 0..blocks {
-            sync_hotel_and_blower(&mut audio, &truck, fan);
+        for block in 0..blocks {
+            equipment.sync(&mut audio, &truck, fan, dt);
+            if label.starts_with("APU cranks") {
+                let apu_idle = audio.hearken().unwrap().loop_sound(CH_APU);
+                if block == 10 {
+                    assert!(
+                        apu_idle.is_none(),
+                        "steady APU leaked under the initial crank"
+                    );
+                }
+                if block == 24 {
+                    assert!(apu_idle.is_some(), "steady APU missed the crank handoff");
+                }
+            }
             render(&mut audio, &mut frames);
         }
         if sfx == 0.0 {
@@ -658,6 +693,83 @@ fn render_cab_recording_auditions_when_requested() {
         }
         add_interval(&mut time_map, start, frames.len(), label);
     }
+    let requests = |audio: &AudioEngine, key: &str| {
+        audio
+            .hearken()
+            .unwrap()
+            .requested_keys()
+            .iter()
+            .filter(|played| played.as_str() == key)
+            .count()
+    };
+    assert_eq!(requests(&audio, "vehicle/apu_start"), 1);
+    assert_eq!(requests(&audio, "vehicle/apu_stop"), 1);
+    assert_eq!(requests(&audio, "vehicle/reefer_engage"), 1);
+    assert!(audio
+        .hearken()
+        .unwrap()
+        .loop_sound(CH_REEFER_ENGAGE)
+        .is_none());
+
+    let start = frames.len();
+    assert!(truck.start_apu());
+    equipment.apu_switched(&mut audio, true);
+    for _ in 0..5 {
+        equipment.sync(&mut audio, &truck, FanSpeed::Off, dt);
+        render(&mut audio, &mut frames);
+    }
+    let crank = audio
+        .hearken()
+        .unwrap()
+        .loop_sound(CH_APU_TRANSITION)
+        .unwrap();
+    truck.stop_apu();
+    equipment.apu_switched(&mut audio, false);
+    assert!(!audio.hearken().unwrap().pool().is_playing(crank));
+    assert_eq!(requests(&audio, "vehicle/apu_stop"), 1);
+    for _ in 0..20 {
+        equipment.sync(&mut audio, &truck, FanSpeed::Off, dt);
+        render(&mut audio, &mut frames);
+    }
+    assert!(audio.hearken().unwrap().loop_sound(CH_APU).is_none());
+    add_interval(
+        &mut time_map,
+        start,
+        frames.len(),
+        "Abort before the APU catches",
+    );
+
+    let start = frames.len();
+    assert!(truck.start_apu());
+    equipment.apu_switched(&mut audio, true);
+    for _ in 0..5 {
+        equipment.sync(&mut audio, &truck, FanSpeed::Off, dt);
+        render(&mut audio, &mut frames);
+    }
+    // A menu silences world audio. Rejoining the powered cab starts its
+    // steady loop, even though the listening position left during the crank.
+    audio.stop_world();
+    equipment.suspend(&mut audio);
+    for _ in 0..10 {
+        render(&mut audio, &mut frames);
+    }
+    for _ in 0..30 {
+        equipment.sync(&mut audio, &truck, FanSpeed::Off, dt);
+        render(&mut audio, &mut frames);
+    }
+    assert_eq!(requests(&audio, "vehicle/apu_start"), 3);
+    assert!(audio.hearken().unwrap().loop_sound(CH_APU).is_some());
+    assert!(audio
+        .hearken()
+        .unwrap()
+        .loop_sound(CH_APU_TRANSITION)
+        .is_none());
+    add_interval(
+        &mut time_map,
+        start,
+        frames.len(),
+        "Interrupt the crank and rejoin the powered cab with no replay",
+    );
     write_wav("cab_parked_power.wav", &frames);
 
     let mut audio = new_audio();

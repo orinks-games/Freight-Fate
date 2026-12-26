@@ -11,7 +11,6 @@ use crate::states::driving::DrivingState;
 use crate::states::driving_core::{
     advance_rest_clock, advance_sleeper_clock_after_power, shut_down_engine,
 };
-use crate::states::driving_updates::cab::sync_hotel_and_blower;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum OutdoorComfort {
@@ -70,7 +69,11 @@ impl BunkSleep {
             // The wake line supplies this warning before the drive resumes.
             drive.trip.truck.reefer_just_starved = false;
         }
-        sync_hotel_and_blower(ctx.audio.as_mut(), &drive.trip.truck, drive.cab.fan);
+        // Rejoin the cab's current equipment after the overnight time jump.
+        drive.cab_equipment_audio.suspend(ctx.audio.as_mut());
+        drive
+            .cab_equipment_audio
+            .sync(ctx.audio.as_mut(), &drive.trip.truck, drive.cab.fan, 0.0);
         advance_sleeper_clock_after_power(drive, ctx, minutes);
         (String::new(), Some(result))
     }

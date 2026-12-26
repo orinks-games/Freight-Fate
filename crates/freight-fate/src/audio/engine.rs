@@ -678,6 +678,8 @@ impl Audio for AudioEngine {
         // The glass freezes with the drive, even halfway through travel.
         self.stop_loop_with(CH_CAB_WINDOW, 25);
         self.stop_loop_with(super::CH_WILDLIFE, 90);
+        self.stop_loop_with(super::CH_APU_TRANSITION, 35);
+        self.stop_loop_with(super::CH_REEFER_ENGAGE, 35);
         for ch in [
             CH_ROAD,
             CH_TREAD_HUM,

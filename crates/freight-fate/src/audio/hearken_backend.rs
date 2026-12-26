@@ -564,7 +564,12 @@ impl HearkenBackend {
                     azimuth: None,
                 },
             );
-            self.apply_loop_volume(channel, 45);
+            let fade = if matches!(channel, super::CH_APU_TRANSITION | super::CH_REEFER_ENGAGE) {
+                8
+            } else {
+                45
+            };
+            self.apply_loop_volume(channel, fade);
         }
     }
 

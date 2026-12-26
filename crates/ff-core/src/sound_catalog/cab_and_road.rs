@@ -141,8 +141,18 @@ pub(super) const CAB_EQUIPMENT: SoundCategory = SoundCategory {
         ),
         SoundEntry::new(
             "Auxiliary power unit",
-            &[Cue::new("vehicle/apu_diesel").volume(0.235).hold_s(3.0)],
-            "The small diesel that powers the cab with the tractor engine off.",
+            &[
+                Cue::new("vehicle/apu_start").volume(0.35).stoppable(),
+                Cue::new("vehicle/apu_diesel")
+                    .volume(0.235)
+                    .delay_s(1.05)
+                    .hold_s(3.0),
+                Cue::new("vehicle/apu_stop")
+                    .volume(0.35)
+                    .delay_s(4.05)
+                    .stoppable(),
+            ],
+            "The auxiliary diesel cranking, idling, and winding down.",
         ),
         SoundEntry::new(
             "Reefer holding temperature",
@@ -151,10 +161,13 @@ pub(super) const CAB_EQUIPMENT: SoundCategory = SoundCategory {
         ),
         SoundEntry::new(
             "Reefer compressor working",
-            &[Cue::new("vehicle/reefer_compressor")
-                .volume(0.26)
-                .hold_s(3.0)],
-            "The compressor cycling on while the reefer cools or heats the trailer.",
+            &[
+                Cue::new("vehicle/reefer_engage").volume(0.22).stoppable(),
+                Cue::new("vehicle/reefer_compressor")
+                    .volume(0.26)
+                    .hold_s(3.0),
+            ],
+            "A click as the compressor engages, followed by its steady running sound.",
         ),
         SoundEntry::new(
             "Turbo boost and release",

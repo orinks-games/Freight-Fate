@@ -1142,6 +1142,8 @@ pub struct DrivingState {
     pub(crate) mono_guidance: crate::states::driving_updates::mono_guidance::MonoGuidance,
     /// The driver window and the climate controls: pure ambience, not saved.
     pub cab: ff_core::sim::cab::CabState,
+    pub(crate) cab_equipment_audio:
+        crate::states::driving_updates::cab::equipment::CabEquipmentAudio,
     /// Last `(weather, needs_clear)` synced by `auto_wipers` (`None` when off or unset).
     pub auto_wipers_synced: Option<(ff_core::sim::weather::WeatherKind, bool)>,
     /// Last recommendation synced by `auto_climate` (`None` when off or unset).

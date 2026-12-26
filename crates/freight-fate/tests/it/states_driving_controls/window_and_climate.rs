@@ -179,6 +179,13 @@ fn test_the_fan_steps_round_and_blows_with_engine_or_apu_power() {
     d.update_cab_audio(&mut app.ctx, 0.1);
     let medium = audio.borrow().loops.get(&CH_CAB_FAN).cloned().unwrap();
     assert!(medium.volume > low.volume && medium.rate > low.rate);
+    assert!(medium.volume < 0.4 && medium.rate < 1.0);
+    for _ in 0..3 {
+        d.update_cab_audio(&mut app.ctx, 0.1);
+    }
+    let settled = audio.borrow().loops.get(&CH_CAB_FAN).cloned().unwrap();
+    assert!((settled.volume - 0.4).abs() < 1e-9);
+    assert!((settled.rate - 1.0).abs() < 1e-9);
 
     d.handle_key_event(&mut app.ctx, &alt(Key::Z));
     d.handle_key_event(&mut app.ctx, &alt(Key::Z));
@@ -195,6 +202,10 @@ fn parked_hotel_audio_follows_the_reefer_phase_apu_switch_and_fuel() {
     let mut app = TestApp::new();
     app.ctx.settings.auto_climate = false;
     let audio = app.record_audio();
+    // Existing packs keep their steady machinery, with no transition clips.
+    audio.borrow_mut().missing_assets.extend(
+        ["vehicle/apu_start", "vehicle/apu_stop", "vehicle/reefer_engage"].map(str::to_owned)
+    );
     let mut d = a_drive(&mut app);
     d.trip.truck.stop_engine();
     d.trip.truck.fuel_gal = 50.0;
@@ -243,6 +254,58 @@ fn parked_hotel_audio_follows_the_reefer_phase_apu_switch_and_fuel() {
     for channel in [CH_APU, CH_CAB_FAN, CH_REEFER, CH_REEFER_COMPRESSOR] {
         assert!(!audio.borrow().loops.contains_key(&channel));
     }
+}
+
+#[test]
+fn parked_machinery_plays_each_real_transition_and_replaces_tails() {
+    use freight_fate::audio::{CH_APU, CH_APU_TRANSITION, CH_REEFER_ENGAGE};
+
+    let mut app = TestApp::new();
+    app.ctx.settings.auto_climate = false;
+    let audio = app.record_audio();
+    let mut drive = a_drive(&mut app);
+    drive.trip.truck.stop_engine();
+    drive.trip.truck.fuel_gal = 50.0;
+    drive.trip.truck.trailer_attached = true;
+    drive.trip.truck.cargo_kg = 10_000.0;
+    drive.trip.truck.set_cargo_needs_reefer(true);
+    drive.trip.truck.ambient_temp_c = 30.0;
+    drive.update_cab_audio(&mut app.ctx, 0.1);
+    assert!(!audio.borrow().loops.contains_key(&CH_REEFER_ENGAGE));
+
+    drive.handle_key_event(&mut app.ctx, &alt(Key::U));
+    drive.update_cab_audio(&mut app.ctx, 0.5);
+    assert_eq!(audio.borrow().loops[&CH_APU_TRANSITION].key, "vehicle/apu_start");
+    assert!(!audio.borrow().loops.contains_key(&CH_APU));
+    drive.handle_key_event(&mut app.ctx, &alt(Key::U));
+    drive.update_cab_audio(&mut app.ctx, 0.8);
+    assert!(!audio.borrow().loops.contains_key(&CH_APU_TRANSITION));
+    assert!(!audio.borrow().loops.contains_key(&CH_APU));
+
+    drive.handle_key_event(&mut app.ctx, &alt(Key::U));
+    drive.update_cab_audio(&mut app.ctx, 0.5);
+    drive.update_cab_audio(&mut app.ctx, 0.6);
+    assert_eq!(audio.borrow().loops[&CH_APU].key, "vehicle/apu_diesel");
+    drive.handle_key_event(&mut app.ctx, &alt(Key::U));
+    assert_eq!(audio.borrow().loops[&CH_APU_TRANSITION].key, "vehicle/apu_stop");
+    drive.handle_key_event(&mut app.ctx, &alt(Key::U));
+    assert_eq!(audio.borrow().loops[&CH_APU_TRANSITION].key, "vehicle/apu_start");
+
+    drive.trip.truck.advance_hotel_power(0.0, 4000.0);
+    drive.update_cab_audio(&mut app.ctx, 0.05);
+    assert_eq!(audio.borrow().loops[&CH_REEFER_ENGAGE].key, "vehicle/reefer_engage");
+    drive.update_cab_audio(&mut app.ctx, 0.05);
+    drive.update_cab_audio(&mut app.ctx, 0.05);
+    for (needle, count) in [("vehicle/apu_start", 3), ("vehicle/apu_stop", 1), ("vehicle/reefer_engage", 1)] {
+        assert_eq!(audio.borrow().played.iter().filter(|(key, _, _)| key == needle).count(), count, "{needle}");
+    }
+
+    use freight_fate::states::base::State;
+    drive.tick_covered_music(&mut app.ctx, 0.1);
+    drive.update_cab_audio(&mut app.ctx, 0.05);
+    assert!(audio.borrow().loops.contains_key(&CH_APU));
+    assert!(!audio.borrow().loops.contains_key(&CH_APU_TRANSITION));
+    assert!(!audio.borrow().loops.contains_key(&CH_REEFER_ENGAGE));
 }
 
 #[test]

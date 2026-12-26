@@ -806,12 +806,21 @@ fn test_stop_world_drops_the_scale_bed_and_lane_guide_tone() {
 
 #[test]
 fn test_stop_world_releases_all_parked_cab_power_loops() {
-    use freight_fate::audio::{CH_APU, CH_CAB_FAN, CH_REEFER, CH_REEFER_COMPRESSOR};
+    use freight_fate::audio::{
+        CH_APU, CH_APU_TRANSITION, CH_CAB_FAN, CH_REEFER, CH_REEFER_COMPRESSOR, CH_REEFER_ENGAGE,
+    };
 
     let Some(mut r) = recordings_rig() else {
         return;
     };
-    let channels = [CH_APU, CH_CAB_FAN, CH_REEFER, CH_REEFER_COMPRESSOR];
+    let channels = [
+        CH_APU,
+        CH_APU_TRANSITION,
+        CH_CAB_FAN,
+        CH_REEFER,
+        CH_REEFER_COMPRESSOR,
+        CH_REEFER_ENGAGE,
+    ];
     for channel in channels {
         r.engine
             .start_loop_with(channel, "ui/menu_select", 0.5, 400);

@@ -121,6 +121,9 @@ pub const CH_TREAD_HUM: u32 = 40;
 pub const CH_TIRE_SPRAY: u32 = 41;
 /// One occasional wildlife call, independently positioned beside the road.
 pub const CH_WILDLIFE: u32 = 42;
+/// Short power transitions use independent slots from the running equipment.
+pub const CH_APU_TRANSITION: u32 = 43;
+pub const CH_REEFER_ENGAGE: u32 = 44;
 pub const CH_OUTSIDE: [u32; 4] = [
     CH_NATURE_SEALED,
     CH_NATURE_OPEN,
@@ -135,7 +138,7 @@ pub const CH_OUTSIDE: [u32; 4] = [
 // stop bar's held tone mid-warning. Guidance a blind driver is steering by
 // must never be stealable: keep this one past the last named slot.
 pub const RESERVED: u32 = CH_SURGE + 1;
-pub const NUM_CHANNELS: u32 = CH_WILDLIFE + 1;
+pub const NUM_CHANNELS: u32 = CH_REEFER_ENGAGE + 1;
 // (CH_LANE_GUIDE landed at 20 after RESERVED was set to CH_SURGE + 1 = 20; the
 // reservation only ever mattered to the pygame mixer, so the value is kept as
 // the Python module had it.)

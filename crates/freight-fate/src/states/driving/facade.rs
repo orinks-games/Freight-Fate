@@ -159,6 +159,7 @@ impl State for DrivingState {
     }
 
     fn tick_covered_music(&mut self, ctx: &mut GameContext, dt: f64) {
+        self.cab_equipment_audio.suspend(ctx.audio.as_mut());
         self.tick_drive_music(ctx, dt);
     }
 

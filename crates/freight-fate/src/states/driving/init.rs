@@ -966,6 +966,7 @@ impl DrivingState {
             lane_locator_timer: 0.0,
             mono_guidance: Default::default(),
             cab,
+            cab_equipment_audio: Default::default(),
             auto_wipers_synced,
             auto_climate_synced,
             auto_climate_engaged: false,
