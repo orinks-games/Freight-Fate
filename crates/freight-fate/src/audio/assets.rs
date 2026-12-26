@@ -91,9 +91,9 @@ pub fn asset_path(key: &str, extensions: &[&str]) -> Option<PathBuf> {
     asset_path_in(&asset_roots(), key, extensions)
 }
 
-/// Recordings that replace a logical driving sound, leaving old packs and
+/// Recordings that replace a logical game sound, leaving old packs and
 /// generated fallbacks available under the original logical key.
-pub(super) fn driving_recording(key: &str) -> Option<&'static str> {
+fn recording_alias(key: &str) -> Option<&'static str> {
     match key {
         "vehicle/road" => Some("vehicle/asphalt"),
         "traffic/highway_bed" => Some("traffic/distant_freeway"),
@@ -125,6 +125,19 @@ pub(super) fn driving_recording(key: &str) -> Option<&'static str> {
         "vehicle/gear_grind" => Some("action/gear_grind"),
         "vehicle/gear_shift" => Some("action/gear_shift"),
         "vehicle/air_dryer_purge" => Some("action/air_dryer_purge_cab"),
+        "ui/menu_move" => Some("action/ui_menu_move"),
+        "ui/menu_select" => Some("action/ui_menu_select"),
+        "ui/menu_back" => Some("action/ui_menu_back"),
+        "ui/menu_open" => Some("action/ui_menu_open"),
+        "ui/notify" => Some("action/ui_notify"),
+        "ui/error" => Some("action/ui_error"),
+        "ui/warning" => Some("action/ui_warning"),
+        "ui/pause" => Some("action/ui_pause"),
+        "ui/unpause" => Some("action/ui_unpause"),
+        "ui/tick" => Some("action/ui_tick"),
+        "ui/level_up" => Some("action/ui_level_up"),
+        "ui/cash" => Some("action/ui_cash"),
+        "ui/job_complete" => Some("action/ui_job_complete"),
         _ => None,
     }
 }
@@ -150,7 +163,7 @@ fn has_shipped_asset_in(
         }) || asset_path_in(roots, key, extensions).is_some()
     };
     (extensions.contains(&"ogg")
-        && driving_recording(key).is_some_and(|alias| present(alias, &["ogg"])))
+        && recording_alias(key).is_some_and(|alias| present(alias, &["ogg"])))
         || present(key, extensions)
 }
 
@@ -285,7 +298,7 @@ fn playback_bytes_from(
     }
     if extensions.contains(&"ogg") {
         if let Some(asset) =
-            driving_recording(key).and_then(|alias| asset_bytes_from(pack, roots, alias, &["ogg"]))
+            recording_alias(key).and_then(|alias| asset_bytes_from(pack, roots, alias, &["ogg"]))
         {
             return Some(asset);
         }
@@ -577,6 +590,42 @@ mod tests {
             "vehicle/air_dryer_purge_cab",
             SFX_EXTENSIONS
         ));
+    }
+
+    #[test]
+    fn menu_recordings_keep_the_logical_ui_keys_and_use_legacy_when_missing() {
+        let temp = tempfile::tempdir().unwrap();
+        let roots = [temp.path().to_path_buf()];
+        std::fs::create_dir(temp.path().join("action")).unwrap();
+        std::fs::create_dir(temp.path().join("ui")).unwrap();
+        std::fs::write(temp.path().join("ui/job_complete.wav"), b"legacy").unwrap();
+        let load = |key: &str| playback_bytes_from(None, &roots, key, SFX_EXTENSIONS);
+        assert_eq!(load("ui/job_complete").unwrap().0.as_ref(), b"legacy");
+        for stem in [
+            "menu_move",
+            "menu_select",
+            "menu_back",
+            "menu_open",
+            "notify",
+            "error",
+            "warning",
+            "pause",
+            "unpause",
+            "tick",
+            "level_up",
+            "cash",
+            "job_complete",
+        ] {
+            let logical = format!("ui/{stem}");
+            let filename = format!("action/ui_{stem}.ogg");
+            std::fs::write(temp.path().join(filename), stem.as_bytes()).unwrap();
+            assert_eq!(
+                load(&logical).unwrap().0.as_ref(),
+                stem.as_bytes(),
+                "{logical}"
+            );
+            assert!(has_shipped_asset_in(None, &roots, &logical, SFX_EXTENSIONS));
+        }
     }
 
     #[test]

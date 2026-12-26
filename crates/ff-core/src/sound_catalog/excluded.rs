@@ -15,7 +15,7 @@ const DRIVER_WINDOW: &str =
 pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     (
         "action/*",
-        "Replacement recordings taught through their logical vehicle sound cues.",
+        "Replacement files for the logical vehicle cues and menu feedback.",
     ),
     (
         "engine_stereo/start",
