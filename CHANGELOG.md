@@ -175,6 +175,7 @@
 
 ### Improved
 
+- The Heavy Hauler has its own starter, idle and loaded engine sounds. The engine builds revs more gradually as the clutch takes up on launch. Closing the window softens the turbo release between gears.
 - A steadier diesel rumble blends into the cab at low revs. The engine, turbo and rear axle ease off when traction limits the pull or the governor cuts fuel, even with the accelerator held down.
 
 - **Manual revs stay full volume and spool down gradually on clutch press.** The splitter clicks more softly between fifth and sixth.

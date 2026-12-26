@@ -386,6 +386,7 @@ pub trait AudioBackend {
         None
     }
     fn set_engine_voice_classic(&mut self, _classic: bool) {}
+    fn select_truck_engine(&mut self, _truck: &str) {}
     /// The rpm and throttle last applied, for a live re-voice.
     fn engine_last_rpm_throttle(&self) -> (f64, f64) {
         (ENGINE_RPM_IDLE, 0.0)

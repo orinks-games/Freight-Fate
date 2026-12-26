@@ -1,0 +1,190 @@
+//! Model-specific engine recordings. Each loop spans the same 40 crank
+//! revolutions at 1,200 rpm. Keep their playheads together through every
+//! shift, including when a layer is inaudible.
+use ff_core::engine_audio::IgnitionEvent;
+use hearken::audio::{Bus, LoopRegion, Sound, Start};
+
+use super::backend::Category;
+use super::hearken_backend::{bus_of, BandRole, EngineBand, HearkenBackend};
+use super::hearken_clips::{cab_start_frames, CAB_SAMPLE_RATE};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Bank {
+    HeavyHauler,
+}
+
+const NATIVE: f64 = 1200.0;
+const HEAVY: [&str; 4] = [
+    "diesel/heavy/idle",
+    "diesel/heavy/low",
+    "diesel/heavy/pull",
+    "diesel/heavy/high",
+];
+
+pub(super) fn is_layer(key: &str) -> bool {
+    HEAVY.contains(&key)
+}
+
+impl Bank {
+    fn starter(self) -> &'static str {
+        match self {
+            Self::HeavyHauler => "diesel/heavy/start",
+        }
+    }
+
+    pub(super) fn for_truck(key: &str) -> Option<Self> {
+        match key {
+            "heavy_hauler" => Some(Self::HeavyHauler),
+            _ => None,
+        }
+    }
+
+    fn keys(self) -> [&'static str; 4] {
+        match self {
+            Self::HeavyHauler => HEAVY,
+        }
+    }
+}
+
+fn weights(rpm: f64, load: f64) -> [f64; 4] {
+    let ramp = |low: f64, high: f64| {
+        let x = ((rpm - low) / (high - low)).clamp(0.0, 1.0);
+        x * x * (3.0 - 2.0 * x)
+    };
+    let pair = |x: f64| (x * std::f64::consts::FRAC_PI_2).sin_cos();
+    let (low, idle) = pair(0.32 + 0.54 * ramp(620.0, 1270.0));
+    let (high, pull) = pair(0.70 * ramp(1300.0, 2200.0));
+    let (working, light) =
+        pair((0.10 + 0.90 * ramp(730.0, 1700.0)) * (0.48 + 0.42 * load.clamp(0.0, 1.0)));
+    [idle * light, low * light, pull * working, high * working]
+}
+
+impl HearkenBackend {
+    pub(super) fn start_bank(&mut self, starter: Option<(Bus, Start)>) -> bool {
+        let Some(bank) = self.selected_bank else {
+            return false;
+        };
+        let keys = bank.keys();
+        if !keys.iter().all(|key| self.sfx_allowed(key)) {
+            return false;
+        }
+        // At half rate the 1200 rpm cuts start at 600 rpm. Halve their
+        // silent prefixes too, so the starter and idle still meet exactly.
+        let prefix = if starter.is_some() {
+            let Some(frames) = self
+                .sfx_bytes(bank.starter())
+                .and_then(|b| cab_start_frames(&b))
+            else {
+                return false;
+            };
+            Some(frames.div_ceil(2))
+        } else {
+            None
+        };
+        let config = Start::LOOP.volume(0.0).pan(self.engine_pan as f32);
+        let config = match prefix {
+            Some(n) => config
+                .pitch(0.5)
+                .region(LoopRegion::from(n as f64 / f64::from(CAB_SAMPLE_RATE))),
+            None => config.pitch((self.engine_last_rpm / NATIVE).clamp(0.4, 2.25) as f32),
+        };
+        let names = keys.map(|key| match prefix {
+            Some(frames) => format!("{key}@{frames}"),
+            None => key.to_owned(),
+        });
+        let mut starts = Vec::with_capacity(5);
+        if let Some((bus, start)) = starter {
+            starts.push((bank.starter(), bus, start));
+        }
+        let bus = bus_of(Category::Engine);
+        starts.extend(names.iter().map(|name| (name.as_str(), bus, config)));
+        let sounds = self.audio.start_together(&starts);
+        if sounds.len() != starts.len() || sounds.contains(&Sound::NONE) {
+            for sound in sounds {
+                if sound != Sound::NONE {
+                    self.audio.stop(sound, 0);
+                }
+            }
+            return false;
+        }
+        if starter.is_some() {
+            self.engine_ignition = self
+                .engine_ignition
+                .next(IgnitionEvent::PlayCabStarter(sounds[0]));
+            self.engine_intro_gain.set(1.0);
+        }
+        self.running_bank = Some(bank);
+        self.engine_stereo_ring = true;
+        for (band, &sound) in sounds[usize::from(starter.is_some())..].iter().enumerate() {
+            self.engine_bands.push(EngineBand {
+                native: NATIVE,
+                sound,
+                last_rate: if starter.is_some() {
+                    0.5
+                } else {
+                    self.engine_last_rpm / NATIVE
+                },
+                last_volume: 0.0,
+                band,
+                role: BandRole::Solo,
+            });
+        }
+        true
+    }
+
+    pub(super) fn mix_bank(&mut self, rpm: f64, load: f64, level: f64, gain_ms: u32) {
+        let shares = weights(rpm, load);
+        let rate = (rpm / NATIVE).clamp(0.40, 2.25);
+        for band in &mut self.engine_bands {
+            // The starter's silent prefix has to run at its exact original rate.
+            if self.engine_ignition.starter().is_none() {
+                self.audio.set_pitch_over(band.sound, rate as f32, 65);
+                band.last_rate = rate;
+            }
+            band.last_volume = level * shares[band.band];
+            self.audio
+                .set_volume_over(band.sound, band.last_volume as f32, gain_ms);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn shipped_layers_share_the_same_firing_cycle_and_duration() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/sounds");
+        for key in HEAVY {
+            let wav = std::fs::read(root.join(format!("{key}.wav"))).unwrap();
+            assert_eq!(
+                super::super::hearken_clips::cab_start_frames(&wav),
+                Some(96000)
+            );
+            let samples: Vec<_> = wav[44..]
+                .chunks_exact(4)
+                .map(|s| f64::from(i16::from_le_bytes([s[0], s[1]])))
+                .collect();
+            let mut phase = (0.0, 0.0);
+            for (i, x) in samples.iter().enumerate() {
+                let (s, c) = (std::f64::consts::TAU * i as f64 / 800.0).sin_cos();
+                phase.0 += c * x;
+                phase.1 -= s * x;
+            }
+            assert!((phase.1.atan2(phase.0) - 0.73).abs() < 0.2, "{key}");
+        }
+    }
+
+    #[test]
+    fn every_rpm_and_load_crossfade_is_continuous() {
+        for load in [0.0, 0.25, 0.75, 1.0] {
+            let mut last = weights(500.0, load);
+            for rpm in 501..=2600 {
+                let next = weights(f64::from(rpm), load);
+                assert!((next.iter().map(|x| x * x).sum::<f64>() - 1.0).abs() < 1e-9);
+                assert!(next.iter().zip(last).all(|(a, b)| (a - b).abs() < 0.004));
+                last = next;
+            }
+        }
+    }
+}

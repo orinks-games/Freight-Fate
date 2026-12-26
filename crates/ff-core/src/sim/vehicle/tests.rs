@@ -77,6 +77,25 @@ fn make_auto_truck() -> TruckState {
 }
 
 #[test]
+fn launch_crosses_idle_without_an_rpm_drop_and_locks_to_the_road() {
+    let mut truck = make_auto_truck();
+    truck.set_air_ready(false);
+    truck.transmission.gear = 1;
+    truck.throttle = 0.95;
+    let ratio = truck.transmission.drive_ratio();
+    let mut previous = truck.rpm;
+    for road_rpm in (0..=1500).step_by(15) {
+        truck.velocity_mps =
+            f64::from(road_rpm) * std::f64::consts::TAU * truck.specs.wheel_radius_m
+                / (60.0 * ratio);
+        truck.update_rpm(0.02);
+        assert!(truck.rpm >= previous - 1e-6 && truck.rpm < previous + 60.0);
+        previous = truck.rpm;
+    }
+    assert!(approx(truck.rpm, 1500.0));
+}
+
+#[test]
 fn test_manual_governor_holds_low_gear_without_engine_damage() {
     let mut truck = TruckState::default();
     truck.start_engine();

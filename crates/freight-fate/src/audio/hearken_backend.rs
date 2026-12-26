@@ -278,6 +278,8 @@ pub struct HearkenBackend {
     /// The recorded classic loop, when that voice is selected.
     pub(super) engine_sound: Option<Sound>,
     pub(super) cab_diesel: Option<Sound>,
+    pub(super) selected_bank: Option<super::diesel::Bank>,
+    pub(super) running_bank: Option<super::diesel::Bank>,
     pub(super) engine_bands: Vec<EngineBand>,
     /// The stepped engine's loops, one per band; empty for five bands.
     pub(super) engine_ladder: Vec<super::hearken_ladder::LadderLoop>,
@@ -385,6 +387,8 @@ impl HearkenBackend {
             engine_running: false,
             engine_sound: None,
             cab_diesel: None,
+            selected_bank: None,
+            running_bank: None,
             engine_bands: Vec::new(),
             engine_ladder: Vec::new(),
             engine_stereo_ring: false,

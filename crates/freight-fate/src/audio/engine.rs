@@ -382,6 +382,10 @@ impl Audio for AudioEngine {
         }
     }
 
+    fn select_truck_engine(&mut self, truck: &str) {
+        self.backend.select_truck_engine(truck);
+    }
+
     /// Cached; call sites use it to prefer a licensed cue and fall back to
     /// the committed one -- or to stay silent where silence was the old
     /// behavior -- on a clean clone.

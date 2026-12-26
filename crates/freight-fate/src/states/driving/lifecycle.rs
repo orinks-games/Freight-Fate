@@ -308,6 +308,12 @@ impl DrivingState {
             return;
         }
         self.entered_once = true;
+        let truck_key = ctx
+            .profile
+            .as_ref()
+            .map(|p| p.active_truck_key())
+            .unwrap_or_default();
+        ctx.audio.select_truck_engine(&truck_key);
         self.log_assist_configuration(ctx);
         self.log_pace_configuration(ctx);
         self.refresh_exit_hint(ctx);

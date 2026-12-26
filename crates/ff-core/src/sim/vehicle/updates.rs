@@ -212,9 +212,14 @@ impl TruckState {
                         self.transmission.kickdown();
                     }
                 }
-                self.rpm = s
-                    .idle_rpm
-                    .max(s.idle_rpm + (s.max_rpm - s.idle_rpm) * self.throttle * 0.3);
+                self.follow_launch_clutch(dt, road_rpm);
+            } else if road_rpm < self.launch_rpm()
+                && self.rpm <= self.launch_rpm()
+                && ratio.abs() >= self.transmission.ratio_for(3).abs()
+            {
+                // The wheels have crossed idle but have not caught the slipping
+                // clutch yet. Do not drop the crank back to idle for one frame.
+                self.follow_launch_clutch(dt, road_rpm);
             } else {
                 // Road-driven: a downgrade can push past the governor, and
                 // that overspeed (not governed running) is what wears the
@@ -224,6 +229,22 @@ impl TruckState {
         } else {
             self.step_free_rev(dt);
         }
+    }
+
+    fn launch_rpm(&self) -> f64 {
+        self.specs.idle_rpm
+            + (self.specs.max_rpm - self.specs.idle_rpm) * self.throttle.clamp(0.0, 1.0) * 0.3
+    }
+
+    fn follow_launch_clutch(&mut self, dt: f64, road_rpm: f64) {
+        let target = self.launch_rpm();
+        let rate = if target > self.rpm {
+            FREE_REV_RISE_RATE
+        } else {
+            FREE_REV_FALL_RATE
+        };
+        self.rpm += (target - self.rpm) * (1.0 - (-rate * dt.max(0.0)).exp());
+        self.rpm = self.rpm.max(road_rpm).max(self.specs.idle_rpm);
     }
 
     /// At rest with the parking brake set the engine can rev independently

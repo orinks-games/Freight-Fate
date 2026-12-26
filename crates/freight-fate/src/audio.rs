@@ -30,6 +30,7 @@ use std::fmt;
 pub mod assets;
 mod backend;
 pub mod classic_music;
+mod diesel;
 mod engine;
 mod hearken_backend;
 pub mod hearken_clips;
@@ -627,6 +628,8 @@ pub trait Audio {
     fn set_engine_duck(&mut self, duck: f64);
     fn set_speech_duck(&mut self, duck: f64);
     fn set_engine_voice(&mut self, classic: bool);
+    /// Select the cab recordings for the next engine start.
+    fn select_truck_engine(&mut self, _truck: &str) {}
     /// Whether a sound key resolves (pack, licensed overlay, or loose).
     fn has_asset(&mut self, key: &str) -> bool;
     fn start_loop_with(&mut self, channel: u32, key: &str, volume: f64, fade_ms: u32);

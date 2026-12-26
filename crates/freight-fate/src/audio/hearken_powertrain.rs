@@ -136,7 +136,7 @@ impl Powertrain {
                 highpass_hz: 250.0,
                 lowpass_hz: 7200.0,
                 mid_db: 0.0,
-                sealed: tone(1850.0, -11.0, -3.0),
+                sealed: tone(1500.0, -14.0, -13.0),
                 open: tone(3200.0, -3.0, -1.5),
                 ..direct.clone()
             },
@@ -519,17 +519,19 @@ mod tests {
             std::fs::write(out_dir.join(name), wav).expect("write audition wav");
         };
 
-        let make_engine = |window: f64| {
+        let make_truck = |window: f64, model: &str, crank: bool| {
             let mut engine =
                 HearkenBackend::with_backend(Box::new(KiraBackend::offline(sr as u32).unwrap()));
             engine.set_radio_voicing(Some(RadioVoicing {
                 window,
                 cab_speakers: false,
             }));
-            engine.engine_start(false);
+            engine.selected_bank = super::super::diesel::Bank::for_truck(model);
+            engine.engine_start(crank);
             engine.engine_intro_gain.set(1.0);
             engine
         };
+        let make_engine = |window| make_truck(window, "rig", false);
 
         let step_turbo = |engine: &mut HearkenBackend,
                           turbo: &mut TurboState,
@@ -637,19 +639,43 @@ mod tests {
             truck.transmission.automatic = true;
             truck.start_engine();
             truck.set_air_ready(false);
-            let mut engine = make_engine(0.0);
+            let mut engine = make_truck(0.0, "heavy_hauler", true);
+            assert!(engine.running_bank.is_some());
+            assert!(engine.engine_ignition.starter().is_some());
             let mut turbo = TurboState::default();
             let mut out = Vec::new();
+            for _ in 0..100 {
+                engine.update(dt);
+                engine.set_engine_rpm(truck.specs.idle_rpm, 0.0);
+                out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+            }
+            assert!(engine.engine_ignition.starter().is_none());
             let mut load = 0.0;
-            for tick in 0..360 {
-                truck.throttle = if (40..300).contains(&tick) { 0.95 } else { 0.0 };
+            let mut recovery: f64 = 1.0;
+            for tick in 0..440 {
+                use crate::states::driving_updates::{
+                    shift_recovery_curve, ENGINE_LOAD_SMOOTH_S, SHIFT_DISENGAGE_DUCK,
+                    SHIFT_LOAD_CAP, SHIFT_LOAD_RECOVERY_S,
+                };
+                truck.throttle = if (40..370).contains(&tick) { 0.95 } else { 0.0 };
                 truck.auto_shift();
                 truck.update(dt);
                 let torque = truck.transmitted_load();
                 let shifting = truck.transmission.shifting();
-                load += (torque - load) * dt / crate::states::driving_updates::ENGINE_LOAD_SMOOTH_S;
+                let demand = if shifting { truck.throttle } else { torque };
+                load += (demand - load) * dt / ENGINE_LOAD_SMOOTH_S;
+                recovery = if shifting {
+                    0.0
+                } else {
+                    (recovery + dt / SHIFT_LOAD_RECOVERY_S).min(1.0)
+                };
+                let recovered = shift_recovery_curve(recovery);
+                let cap = SHIFT_LOAD_CAP + (1.0 - SHIFT_LOAD_CAP) * recovered;
                 engine.update(dt);
-                engine.set_engine_rpm(truck.rpm, load);
+                engine.set_engine_duck(
+                    SHIFT_DISENGAGE_DUCK + (1.0 - SHIFT_DISENGAGE_DUCK) * recovered,
+                );
+                engine.set_engine_rpm(truck.rpm, load.min(cap));
                 let boost = turbo.step(TurboInput {
                     engine_on: truck.engine_on,
                     rpm: truck.rpm,
@@ -676,6 +702,26 @@ mod tests {
             }
             assert!(truck.speed_mph() > 5.0);
             write_wav("04_diesel_launch.wav", &out);
+            engine.engine_stop(false);
+            assert!(engine.running_bank.is_none() && engine.engine_bands.is_empty());
+
+            // Isolate the generated recordings at every crossover. No turbo,
+            // release, gear effects or road layer can hide a rough handoff.
+            let mut solo = make_truck(0.0, "heavy_hauler", false);
+            let mut sweep = Vec::new();
+            let idle = truck.specs.idle_rpm;
+            let governed = truck.specs.max_rpm;
+            for tick in 0..400 {
+                let t = tick as f64 * dt;
+                let rise = ((t - 1.5) / 10.0).clamp(0.0, 1.0);
+                let fall = ((t - 12.5) / 6.0).clamp(0.0, 1.0);
+                let rpm = idle + (governed - idle) * (rise - fall);
+                let load = ((t - 1.0) / 1.5).clamp(0.0, 1.0) * ((12.5 - t) / 0.5).clamp(0.0, 1.0);
+                solo.update(dt);
+                solo.set_engine_rpm(rpm, load);
+                sweep.extend_from_slice(&solo.audio.render(step_frames).unwrap());
+            }
+            write_wav("05_engine_only.wav", &sweep);
         }
     }
 }

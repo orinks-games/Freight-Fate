@@ -89,7 +89,7 @@ impl FfClips {
 impl ClipSource for FfClips {
     fn load(&mut self, key: &str) -> Option<Arc<[u8]>> {
         if let Some((band, frames)) = key.split_once('@') {
-            if is_stereo_cab_loop(band) {
+            if is_stereo_cab_loop(band) || super::diesel::is_layer(band) {
                 let frames = frames.parse::<usize>().ok()?;
                 let (bytes, _) = Self::sfx(band)?;
                 return cab_band_with_preroll(band, &bytes, frames);
@@ -98,6 +98,10 @@ impl ClipSource for FfClips {
         if is_stereo_cab_loop(key) {
             let (bytes, _) = Self::sfx(key)?;
             return cab_loop_wav(key, &bytes);
+        }
+        if super::diesel::is_layer(key) {
+            let (bytes, _) = Self::sfx(key)?;
+            return (cab_start_frames(&bytes) == Some(96_000)).then_some(bytes);
         }
         FfClips::sfx(key).map(|(bytes, _ext)| bytes)
     }
@@ -141,7 +145,14 @@ fn cab_band_with_preroll(key: &str, bytes: &[u8], frames: usize) -> Option<Arc<[
     if !(1..=CAB_START_MAX_FRAMES).contains(&frames) {
         return None;
     }
-    let samples = cab_loop_samples(key, bytes)?;
+    let samples = if super::diesel::is_layer(key) {
+        if cab_start_frames(bytes)? != 96_000 {
+            return None;
+        }
+        cab_wav_samples(bytes)?.to_vec()
+    } else {
+        cab_loop_samples(key, bytes)?
+    };
     let silence_bytes = frames * CAB_FRAME_BYTES;
     let mut out =
         ff_core::wav::pcm16_header((silence_bytes + samples.len()) / 2, 2, CAB_SAMPLE_RATE);

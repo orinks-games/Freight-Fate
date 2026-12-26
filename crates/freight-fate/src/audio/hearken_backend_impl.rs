@@ -150,6 +150,10 @@ impl AudioBackend for HearkenBackend {
         self.engine_voice_classic = classic;
     }
 
+    fn select_truck_engine(&mut self, truck: &str) {
+        self.selected_bank = super::super::diesel::Bank::for_truck(truck);
+    }
+
     fn engine_last_rpm_throttle(&self) -> (f64, f64) {
         (self.engine_last_rpm, self.engine_last_throttle)
     }
