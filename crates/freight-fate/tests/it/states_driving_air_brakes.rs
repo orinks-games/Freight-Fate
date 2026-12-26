@@ -23,7 +23,7 @@ use ff_core::sim::lane::MAX_OFFSET;
 use ff_core::sim::weather::WeatherKind;
 
 use freight_fate::playtest::harness::{key_event, PlaytestHarness, StartDelivery};
-use freight_fate::states::base::{Key, Mods};
+use freight_fate::states::base::{InputEvent, Key, Mods};
 
 const DT: f64 = 1.0 / 60.0;
 const MPH_PER_MPS: f64 = 2.2369362920544;
@@ -215,6 +215,58 @@ fn test_air_brake_startup_blocks_movement_until_ready_and_released() {
         "{:#?}",
         log.borrow().played
     );
+}
+
+#[test]
+fn test_held_parking_brake_key_toggles_once_until_pressed_again() {
+    let mut harness = a_drive("Parking brake key repeat");
+    let log = harness.app.record_audio();
+    harness.with_drive(|drive, _| {
+        let truck = drive.truck_mut();
+        truck.set_parking_brake();
+        truck.set_air_pressure_psi(120.0);
+        truck.velocity_mps = 0.0;
+    });
+
+    let key_down = |repeat| InputEvent::KeyDown {
+        key: Key::P,
+        mods: Mods::NONE,
+        text: Some('p'),
+        repeat,
+    };
+    let pressure = |h: &PlaytestHarness| h.read_drive(|drive| drive.truck().air_pressure_psi());
+    let initially = pressure(&harness);
+
+    harness.app.handle_event(&key_down(false));
+    assert!(harness.app.ctx.input.physically_down(Key::P));
+    assert!(!harness.read_drive(|drive| drive.truck().parking_brake));
+    let released = pressure(&harness);
+    assert!(released < initially, "the fresh press spent release air");
+
+    for _ in 0..3 {
+        harness.app.handle_event(&key_down(true));
+        assert!(harness.app.ctx.input.physically_down(Key::P));
+        assert!(!harness.read_drive(|drive| drive.truck().parking_brake));
+        assert_eq!(pressure(&harness), released);
+    }
+
+    harness.app.handle_event(&InputEvent::KeyUp {
+        key: Key::P,
+        mods: Mods::NONE,
+    });
+    assert!(!harness.app.ctx.input.physically_down(Key::P));
+    harness.app.handle_event(&key_down(false));
+    assert!(harness.read_drive(|drive| drive.truck().parking_brake));
+    assert_eq!(pressure(&harness), released);
+
+    let logged = log.borrow();
+    let brake_sounds: Vec<_> = logged
+        .played
+        .iter()
+        .map(|(key, _, _)| key.as_str())
+        .filter(|&key| matches!(key, "vehicle/brake_release" | "vehicle/brake_set"))
+        .collect();
+    assert_eq!(brake_sounds, ["vehicle/brake_release", "vehicle/brake_set"]);
 }
 
 #[test]

@@ -80,6 +80,7 @@ impl DrivingState {
                 && matches!(
                     action,
                     Action::Horn
+                        | Action::ParkingBrake
                         | Action::CruiseUp
                         | Action::CruiseDown
                         | Action::RadioFavorite
