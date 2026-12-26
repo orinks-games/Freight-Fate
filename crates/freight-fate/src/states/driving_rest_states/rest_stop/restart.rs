@@ -117,9 +117,9 @@ pub(in crate::states::driving_rest_states) fn rest_out_restart(
         } else {
             hos::rest_sleep(p.fatigue, minutes)
         };
-        p.fatigue = bunk
-            .as_ref()
-            .map_or(nominal, |result| result.fatigue_after(p.fatigue, nominal));
+        p.fatigue = bunk.as_ref().map_or(nominal, |result| {
+            result.full_fatigue_after(p.fatigue, minutes)
+        });
         Alertness::from_fatigue(p.fatigue) == Alertness::Rested
     };
     if place == RestartPlace::Motel {

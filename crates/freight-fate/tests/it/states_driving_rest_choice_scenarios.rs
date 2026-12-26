@@ -22,8 +22,9 @@ fn setup_between(
     let state = RestStopState::with_drive(DriveRef::of(&drive), sleep_stop(at), false);
     with_drive(&drive, |d| {
         d.trip.game_minutes = 0.0;
-        // These logbook cases have no planned outside-temperature effect.
-        d.trip.weather.game_hours = None;
+        // Keep these logbook scenarios mild across the whole rest.
+        d.trip.weather.climate = "pacific_northwest".to_string();
+        d.trip.weather.game_hours = Some(120.0 * 24.0 + 15.0);
         d.job.deadline_game_h = 12.0;
     });
     let p = app.ctx.profile.as_mut().expect("a career");
@@ -293,7 +294,7 @@ fn cold_bunk_rest_rewards_powered_heat_and_preserves_the_same_legal_reset() {
     use ff_core::sim::cab::{ClimateMode, FanSpeed};
     use ff_core::sim::season::CAREER_START_DAY_OF_YEAR;
 
-    for (powered, expected_fatigue) in [(true, 0.0), (false, 26.25)] {
+    for (powered, expected_fatigue) in [(true, 0.0), (false, 20.0)] {
         let (mut app, drive, mut state) = setup();
         with_drive(&drive, |d| {
             d.trip.weather.climate = "upper_midwest".into();
@@ -312,7 +313,7 @@ fn cold_bunk_rest_rewards_powered_heat_and_preserves_the_same_legal_reset() {
         activate(&mut state, &mut app.ctx, "Sleep 10 hours");
         let forecast = app.main_lines().join(" ");
         assert_eq!(
-            forecast.contains("Limited heat below freezing"),
+            forecast.contains("You'll sleep less soundly in the cold"),
             !powered,
             "{forecast}"
         );
@@ -336,7 +337,7 @@ fn cold_bunk_rest_rewards_powered_heat_and_preserves_the_same_legal_reset() {
         assert_eq!(
             app.main_lines()
                 .join(" ")
-                .contains("Limited heat reduced fatigue relief"),
+                .contains("You slept less soundly without enough heat"),
             !powered
         );
     }
@@ -368,11 +369,11 @@ fn hot_bunk_forecasts_the_tank_and_reefer_running_dry_and_reports_cargo_damage()
     activate(&mut state, &mut app.ctx, "Sleep 10 hours");
     let forecast = app.main_lines().join(" ");
     for words in [
-        "APU, reefer, air conditioning",
-        "Expected diesel use: 3.8 liters",
+        "APU on. Reefer on. Air conditioning on.",
+        "Expect to use 3.8 liters of diesel",
         "The tank will run dry",
         "Refrigerated freight will be unprotected",
-        "Limited air conditioning",
+        "You'll sleep less soundly in the heat",
         "percent cargo damage",
     ] {
         assert!(forecast.contains(words), "missing {words}: {forecast}");
@@ -401,7 +402,7 @@ fn hot_bunk_forecasts_the_tank_and_reefer_running_dry_and_reports_cargo_damage()
         assert!(wake.contains(&format!("Cargo temperature {temp}.")));
     });
     let fatigue = app.ctx.profile.as_ref().unwrap().fatigue;
-    assert!(fatigue > 0.0 && fatigue < 26.25);
+    assert!(fatigue > 0.0 && fatigue < 20.0);
     assert!(forecast.contains(&format!("Fatigue 70 to {fatigue:.0}")));
 }
 
@@ -437,10 +438,10 @@ fn old_save_without_hotel_fields_restores_a_mild_unpowered_sleeper() {
     activate(&mut state, &mut app.ctx, "Sleep 10 hours");
     let forecast = app.main_lines().join(" ");
     assert!(
-        forecast.contains("Expected diesel use: 0.0 gallons"),
+        forecast.contains("Expect to use 0.0 gallons of diesel"),
         "{forecast}"
     );
-    assert!(!forecast.contains("reduce fatigue relief"), "{forecast}");
+    assert!(!forecast.contains("sleep less soundly"), "{forecast}");
     activate(&mut state, &mut app.ctx, "Sleep 10 hours");
     assert_eq!(with_drive(&drive, |d| d.truck().fuel_gal), before_fuel);
     assert_eq!(app.ctx.profile.as_ref().unwrap().fatigue, 0.0);

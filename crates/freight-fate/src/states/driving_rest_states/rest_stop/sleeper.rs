@@ -24,7 +24,13 @@ impl RestStopState {
                 } else {
                     hos::rest_sleeper_split(p.fatigue, minutes, completed)
                 };
-                p.fatigue = bunk.as_ref().map_or(nominal, |result| result.fatigue_after(p.fatigue, nominal));
+                p.fatigue = bunk.as_ref().map_or(nominal, |result| {
+                        if full_reset {
+                            result.full_fatigue_after(p.fatigue, minutes)
+                        } else {
+                            result.split_fatigue_after(p.fatigue, nominal)
+                        }
+                    });
             }
             let mode = ctx.settings.hos_mode.clone();
             let status = if full_reset {
@@ -142,9 +148,9 @@ impl RestStopState {
             let rested = {
                 let p = profile_mut_of(ctx);
                 let nominal = hos::rest_sleep(p.fatigue, minutes);
-                p.fatigue = bunk
-                    .as_ref()
-                    .map_or(nominal, |result| result.fatigue_after(p.fatigue, nominal));
+                p.fatigue = bunk.as_ref().map_or(nominal, |result| {
+                    result.full_fatigue_after(p.fatigue, minutes)
+                });
                 Alertness::from_fatigue(p.fatigue) == Alertness::Rested
             };
             let slept = match (owed, rested, canadian_reset) {

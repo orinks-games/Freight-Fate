@@ -3,7 +3,7 @@
 use ff_core::models::economy::LITRES_PER_US_GALLON;
 use ff_core::pyfmt::fmt_f;
 use ff_core::sim::cab::{CabState, ClimateMode, FanSpeed};
-use ff_core::sim::hos::{POOR_SLEEP_RELIEF_PER_HOUR, SLEEP_RELIEF_PER_HOUR};
+use ff_core::sim::hos::{self, POOR_SLEEP_RELIEF_PER_HOUR, SLEEP_RELIEF_PER_HOUR};
 use ff_core::sim::vehicle::{spoken_cargo_temp_degrees, ParkedPower, TruckState};
 
 use crate::app::GameContext;
@@ -84,12 +84,12 @@ impl BunkSleep {
                 | (OutdoorComfort::NeedsCooling, ClimateMode::AirConditioning)
         );
         let equipment = [
-            truck.engine_on.then_some("engine"),
-            truck.apu_on.then_some("APU"),
-            truck.reefer_on.then_some("reefer"),
+            truck.engine_on.then_some("Engine idling."),
+            truck.apu_on.then_some("APU on."),
+            truck.reefer_on.then_some("Reefer on."),
             blower_running.then_some(match cab.mode {
-                ClimateMode::Heat => "cab heat",
-                ClimateMode::AirConditioning => "air conditioning",
+                ClimateMode::Heat => "Cab heat on.",
+                ClimateMode::AirConditioning => "Air conditioning on.",
             }),
         ]
         .into_iter()
@@ -122,24 +122,33 @@ impl BunkSleep {
         }
     }
 
-    /// Preserve the chosen sleep's nominal fatigue rule and floor. Reduce
-    /// only the benefit, proportionally to the time without needed climate.
-    pub(super) fn fatigue_after(&self, before: f64, nominal: f64) -> f64 {
+    fn rest_quality(&self) -> f64 {
+        let poor_fraction = 1.0 - POOR_SLEEP_RELIEF_PER_HOUR / SLEEP_RELIEF_PER_HOUR;
+        1.0 - poor_fraction * self.unconditioned_fraction
+    }
+
+    /// A full night's uncapped relief is hourly. Reduce the rate during
+    /// unconditioned time before applying the existing fatigue floor.
+    pub(super) fn full_fatigue_after(&self, before: f64, minutes: f64) -> f64 {
+        hos::rest_sleep(before, minutes * self.rest_quality())
+    }
+
+    /// Splits retain their separate relief and completion floors.
+    pub(super) fn split_fatigue_after(&self, before: f64, nominal: f64) -> f64 {
         if self.unconditioned_fraction == 0.0 {
             return nominal;
         }
-        let poor_fraction = 1.0 - POOR_SLEEP_RELIEF_PER_HOUR / SLEEP_RELIEF_PER_HOUR;
-        before - (before - nominal).max(0.0) * (1.0 - poor_fraction * self.unconditioned_fraction)
+        before - (before - nominal).max(0.0) * self.rest_quality()
     }
 
     pub(super) fn preview_text(&self, ctx: &GameContext) -> String {
         let mut text = if self.equipment.is_empty() {
             " Truck equipment off.".to_string()
         } else {
-            format!(" Running: {}.", self.equipment.join(", "))
+            format!(" {}", self.equipment.join(" "))
         };
         let used = diesel_volume(ctx, self.power.fuel_used_gal);
-        text.push_str(&format!(" Expected diesel use: {used}."));
+        text.push_str(&format!(" Expect to use {used} of diesel."));
         if self.ran_dry() {
             text.push_str(" The tank will run dry.");
         }
@@ -149,10 +158,10 @@ impl BunkSleep {
         if self.unconditioned_fraction > 0.0 {
             text.push_str(match self.comfort {
                 OutdoorComfort::NeedsHeat => {
-                    " Limited heat below freezing will reduce fatigue relief."
+                    " You'll sleep less soundly in the cold without steady heat."
                 }
                 OutdoorComfort::NeedsCooling => {
-                    " Limited air conditioning in hot weather will reduce fatigue relief."
+                    " You'll sleep less soundly in the heat without steady air conditioning."
                 }
                 OutdoorComfort::Neutral => "",
             });
@@ -175,8 +184,10 @@ impl BunkSleep {
         }
         if self.unconditioned_fraction > 0.0 {
             text.push_str(match self.comfort {
-                OutdoorComfort::NeedsHeat => " Limited heat reduced fatigue relief.",
-                OutdoorComfort::NeedsCooling => " Limited air conditioning reduced fatigue relief.",
+                OutdoorComfort::NeedsHeat => " You slept less soundly without enough heat.",
+                OutdoorComfort::NeedsCooling => {
+                    " You slept less soundly without enough air conditioning."
+                }
                 OutdoorComfort::Neutral => "",
             });
         }

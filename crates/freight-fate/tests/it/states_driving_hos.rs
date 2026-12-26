@@ -700,6 +700,11 @@ fn test_fatigued_driver_gets_a_shorter_hazard_window() {
 fn test_rest_stop_menu_break_and_sleep() {
     let mut harness = a_drive("Rest Menu");
     sleep_stop_here(&mut harness);
+    harness.with_drive(|d, _| {
+        d.trip.weather.climate = "pacific_northwest".to_string();
+        d.trip.weather.game_hours = Some(120.0 * 24.0 + 15.0);
+        assert!((0.0..=30.0).contains(&d.trip.weather.parked_temperature_c().unwrap()));
+    });
     {
         let p = harness.app.ctx.profile.as_mut().expect("a career");
         p.hos.drive(490.0); // past the break rule
@@ -989,8 +994,8 @@ fn bunk_sleep_preserves_an_idling_engine_and_a_driver_can_shut_it_off() {
 
     harness.select_menu_item("Sleep 10 hours");
     let forecast = harness.transcript_text();
-    assert!(forecast.contains("Running: engine."), "{forecast}");
-    assert!(forecast.contains("Expected diesel use:"), "{forecast}");
+    assert!(forecast.contains("Engine idling."), "{forecast}");
+    assert!(forecast.contains("Expect to use"), "{forecast}");
     assert_eq!(harness.read_drive(|d| d.truck().fuel_gal), starting_fuel);
     harness.select_menu_item("Sleep 10 hours");
     assert!(harness.read_drive(|d| d.truck().engine_on && d.truck().air_ready()));

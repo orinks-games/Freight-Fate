@@ -113,7 +113,11 @@ pub(super) fn sleep_preview(d: &DrivingState, ctx: &GameContext, choice: SleepCh
         None
     };
     let fatigue_after = bunk.as_ref().map_or(nominal_fatigue_after, |result| {
-        result.fatigue_after(lying_down, nominal_fatigue_after)
+        if full_reset {
+            result.full_fatigue_after(lying_down, minutes)
+        } else {
+            result.split_fatigue_after(lying_down, nominal_fatigue_after)
+        }
     });
     let bunk_text = bunk
         .as_ref()
