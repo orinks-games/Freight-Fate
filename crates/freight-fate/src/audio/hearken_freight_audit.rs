@@ -17,11 +17,13 @@ const SAMPLE_RATE: u32 = 48_000;
 const BLOCK: usize = 2432;
 const BLOCK_SECONDS: f64 = BLOCK as f64 / SAMPLE_RATE as f64;
 const MIN_RMS: f64 = 0.0002;
+const FUEL_PUMP_KEY: &str = "vehicle/fuel_pump";
 const BRAKE_RELEASE_KEY: &str = "vehicle/brake_hiss_bed";
 const BRAKE_RELEASE_MS: u32 = 560;
 
 // These fixtures preserve audition coverage for routine sounds outside the reference.
 const AUDIT_ONLY: &[SoundEntry] = &[
+    SoundEntry::new("Diesel refueling", &[Cue::new(FUEL_PUMP_KEY)], ""),
     SoundEntry::new(
         "Wet wipers, low",
         &[
@@ -228,6 +230,15 @@ fn start_cue(key: &str, sfx: f64) -> AudioEngine {
 fn render_reference(entry: &SoundEntry) -> Option<Vec<[f32; 2]>> {
     let mut audio = offline_mixer();
     if let [cue] = entry.plays {
+        if cue.key == FUEL_PUMP_KEY {
+            // The fuel stop plays this entire shot at the normal centered gain.
+            let duration = asset_length_s(cue.key);
+            if duration <= 0.0 {
+                return None;
+            }
+            audio.play_with(cue.key, cue.volume, cue.pan);
+            return Some(render(&mut audio, frame_count(duration + 0.15)));
+        }
         if cue.key == BRAKE_RELEASE_KEY {
             if !audio.has_asset(cue.key) {
                 return None;
