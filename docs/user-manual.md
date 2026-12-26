@@ -64,7 +64,7 @@ Open How to play for the built-in guide. You can read a whole page or read a lit
 
 ### Learn game sounds
 
-Open Learn game sounds from the main or pause menu. Pick a category, move to a sound and press Enter or A to play it. Press again to hear it again. F1 or Back gives more detail on request.
+Open Learn game sounds from the main or pause menu. Choose a category, move to a cue and press Enter or A to play it. You can replay the cue or move to another one. F1 or Back gives more detail on request.
 
 ### Practice keys and buttons
 
@@ -1352,6 +1352,8 @@ pause before leaving if you want it to stop. Calls still pause the drive.
 In Headphones, nearby traffic moves around the cab as vehicles approach, pass and fall behind. In Speakers, listen for a change in volume and a more compact movement between speakers.
 
 In Mono, one low tap means left and two higher taps mean right. For steering, the taps follow your Steering guide setting. At a road edge or with a vehicle in your blind spot, the taps mark the side of the hazard. You can hear both patterns under Mono directions in Learn game sounds.
+
+When navigation announces a turn, one lower chime means left and two higher chimes mean right. These patterns are the same in all three listening modes.
 
 On quiet rural roads, roll the window down and listen as you pass a bird or a frog by the water. You might hear a dove at dawn or an owl after dark near woods or a quiet stop. The calls fall silent in heavy traffic, on fast roads and in bad weather.
 

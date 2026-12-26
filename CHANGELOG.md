@@ -187,7 +187,9 @@
 - **Listen for wildlife as you pass a quiet stretch of road.** You may hear birds at dawn, owls after dark or frogs near warm rivers.
 - **Choose Headphones, Speakers or Mono in Audio settings.** Headphones is the default. Try Test listening mode to hear a vehicle pass. In Mono, one low tap means left and two higher taps mean right.
 - **Menu scrolling has a lighter click.** Choosing an item makes a deeper click so you can hear the difference as you move quickly.
-- **Hear the new cab, road and weather cues in Learn game sounds.** Pick a name and press Enter or A to play the sound.
+- **Hear the hot brake warning, windshield sounds and Mono directions in Learn game sounds.** Choose a name and press Enter or A to play it.
+- **You can tell left and right turns apart in one ear.** Listen for one lower chime for left and two higher chimes for right.
+- **The APU cranks before it settles into an idle.** A short clunk behind you marks the trailer compressor starting.
 
 - **Manual revs stay full volume and spool down gradually on clutch press.** The splitter clicks more softly between fifth and sixth.
 - **Selecting neutral now plays the same manual gear lever sound on keyboard, controller and touch.**
