@@ -843,7 +843,18 @@ mod tests {
                 format!("diesel_{label}_physical_launch.wav")
             };
             write_wav(&launch_name, &out);
-            engine.engine_stop(false);
+            let mut idle_stop = Vec::new();
+            for _ in 0..20 {
+                engine.update(dt);
+                engine.set_engine_rpm(truck.specs.idle_rpm, 0.0);
+                idle_stop.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+            }
+            engine.engine_stop(true);
+            for _ in 0..60 {
+                engine.update(dt);
+                idle_stop.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+            }
+            write_wav(&format!("diesel_{label}_idle_stop.wav"), &idle_stop);
             assert!(engine.running_bank.is_none() && engine.engine_bands.is_empty());
 
             // Isolate the generated recordings at every crossover. No turbo,

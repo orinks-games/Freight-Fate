@@ -75,6 +75,17 @@ impl Bank {
         }
     }
 
+    pub(super) fn stop(self) -> &'static str {
+        match self {
+            Self::Fleet => "diesel/fleet/stop",
+            Self::Classic => "diesel/classic/stop",
+            Self::City => "diesel/city/stop",
+            Self::Mountain => "diesel/mountain/stop",
+            Self::Aero => "diesel/aero/stop",
+            Self::HeavyHauler => "diesel/heavy/stop",
+        }
+    }
+
     pub(super) fn for_truck(key: &str) -> Option<Self> {
         match key {
             // The mapping is deliberately explicit: truck names are save-file
@@ -177,21 +188,21 @@ impl HearkenBackend {
             Some(frames) => format!("{key}@{frames}"),
             None => key.to_owned(),
         });
-        let character = self.selected_truck.as_deref().and_then(|truck| {
-            let key = Bank::character_key(truck);
-            if !self.sfx_allowed(&key) {
-                return None;
-            }
-            let bytes = self.sfx_bytes(&key)?;
-            if cab_start_frames(&bytes) != Some(96_000) {
-                return None;
-            }
-            let name = match prefix {
-                Some(frames) => format!("{key}@{frames}"),
-                None => key,
-            };
-            Some(name)
-        });
+        let character = self
+            .selected_truck
+            .as_deref()
+            .map(Bank::character_key)
+            .and_then(|key| {
+                let bytes = self.sfx_bytes(&key)?;
+                if cab_start_frames(&bytes) != Some(96_000) {
+                    return None;
+                }
+                let name = match prefix {
+                    Some(frames) => format!("{key}@{frames}"),
+                    None => key,
+                };
+                Some(name)
+            });
         let mut starts = Vec::with_capacity(6);
         if let Some((bus, start)) = starter {
             starts.push((bank.starter(), bus, start));
@@ -397,5 +408,22 @@ mod tests {
                 );
             }
         }
+    }
+
+    #[test]
+    fn selected_truck_uses_matching_bank_stop_and_leaves_no_loops() {
+        let mut engine =
+            HearkenBackend::with_backend(Box::new(KiraBackend::offline(48_000).unwrap()));
+        engine.select_truck_engine("heavy_hauler");
+        engine.record_requested_keys(true);
+        engine.engine_start(false);
+        assert!(engine.running_bank.is_some());
+        engine.engine_stop(true);
+        assert!(engine.engine_bands.is_empty());
+        assert!(engine.loop_channels().is_empty());
+        assert!(engine
+            .requested_keys()
+            .iter()
+            .any(|key| key == "diesel/heavy/stop"));
     }
 }

@@ -379,6 +379,7 @@ impl HearkenBackend {
             return;
         }
         let stereo_shutdown = shutdown_sound && self.engine_stereo_ring;
+        let bank_stop = self.running_bank.map(|bank| bank.stop());
         self.engine_running = false;
         self.running_bank = None;
         self.fades.clear();
@@ -411,7 +412,10 @@ impl HearkenBackend {
             if stereo_shutdown {
                 let bus = bus_of(Category::Engine);
                 let start = Start::ONCE.volume(0.0).pan(self.engine_pan as f32);
-                if let Some(sound) = self.start_sfx(STEREO_ENGINE_SHUTDOWN_KEY, bus, start) {
+                if let Some(sound) = bank_stop
+                    .and_then(|key| self.start_sfx(key, bus, start))
+                    .or_else(|| self.start_sfx(STEREO_ENGINE_SHUTDOWN_KEY, bus, start))
+                {
                     self.audio.set_volume_over(
                         sound,
                         level(&self.buses, Category::Engine, 1.0),
