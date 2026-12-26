@@ -353,8 +353,8 @@ impl DrivingState {
                 brake
             }
         };
-        self.trip.truck.brake = update_brake(self.trip.truck.brake);
         self.brake_audio_before_secure = self.brake_audio_before_secure.map(update_brake);
+        self.trip.truck.brake = update_brake(self.trip.truck.brake);
         let braking = braking_ramp || (pad_brake > 0.05 && !backing);
         // "not backing" matters more here than it looks: in automatic, holding
         // the left trigger from a stop is the gesture that shifts to reverse,
