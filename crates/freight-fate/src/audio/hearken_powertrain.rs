@@ -257,6 +257,39 @@ mod tests {
             "room tail exceeded the direct image"
         );
     }
+
+    #[test]
+    fn weather_transition_keeps_progress_across_same_key_and_repeated_stop() {
+        let rain = "probe/weather_rain";
+        let ice = "probe/weather_ice";
+        register_generated_sound(rain, probe_tone(700.0), "wav");
+        register_generated_sound(ice, probe_tone(900.0), "wav");
+        let mut engine =
+            HearkenBackend::with_backend(Box::new(KiraBackend::offline(48_000).unwrap()));
+        engine.start_loop(CH_WEATHER, rain, 0.4, 0);
+        engine.advance_weather_transitions(1.3);
+        assert!(!engine.weather_transitions.contains_key(&CH_WEATHER));
+        engine.start_loop(CH_WEATHER, ice, 0.5, 1000);
+        engine.advance_weather_transitions(0.25);
+        let elapsed = engine.weather_transitions[&CH_WEATHER].elapsed;
+        engine.start_loop(CH_WEATHER, ice, 0.45, 1000);
+        assert_eq!(engine.weather_transitions[&CH_WEATHER].elapsed, elapsed);
+        engine.advance_weather_transitions(1.0);
+        assert!(!engine.weather_transitions.contains_key(&CH_WEATHER));
+
+        engine.start_loop(CH_WEATHER, rain, 0.4, 0);
+        engine.advance_weather_transitions(1.3);
+        engine.start_loop(CH_WEATHER, ice, 0.5, 1000);
+        engine.stop_loop(CH_WEATHER, 900);
+        let stop_elapsed = engine.weather_transitions[&CH_WEATHER].elapsed;
+        engine.stop_loop(CH_WEATHER, 900);
+        assert_eq!(
+            engine.weather_transitions[&CH_WEATHER].elapsed,
+            stop_elapsed
+        );
+        unregister_generated_sound(rain);
+        unregister_generated_sound(ice);
+    }
     use crate::audio::hearken_backend::{loop_bus, one_shot_bus};
     use crate::audio::{
         HearkenBackend, RadioVoicing, CH_BRIDGE_DECK, CH_HORN, CH_RAIN_GLASS, CH_ROAD,
@@ -842,18 +875,21 @@ mod tests {
                 ("weather/rain_light", 0.25),
                 ("weather/rain_heavy", 0.85),
                 ("weather/rain_heavy", 1.0),
+                ("weather/rain_ice", 0.55),
                 ("weather/snow_wind", 0.75),
             ];
             for (index, (key, level)) in phases.into_iter().enumerate() {
                 engine.start_loop(CH_WEATHER, key, level, 1200);
+                engine.start_loop(CH_WEATHER, key, level * 0.98, 1200);
                 engine.start_loop(CH_WEATHER_B, "weather/wind", level * 0.7, 1500);
-                if index == 3 {
+                if index == 4 {
                     engine.stop_loop(CH_RAIN_GLASS, 900);
                 } else {
                     let glass_key = match index {
                         0 => "cab/rain_glass_light",
                         1 => "cab/rain_glass_medium",
-                        _ => "cab/rain_glass_heavy",
+                        2 => "cab/rain_glass_heavy",
+                        _ => "cab/rain_glass_ice",
                     };
                     engine.start_loop(CH_RAIN_GLASS, glass_key, level * 0.65, 900);
                 }
@@ -872,7 +908,10 @@ mod tests {
                 engine.update(dt);
                 out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
             }
-            write_wav("weather_progression_dry_light_heavy_thunder_snow.wav", &out);
+            write_wav(
+                "weather_progression_dry_light_heavy_ice_thunder_snow.wav",
+                &out,
+            );
         }
 
         // Controls are routed through the production AudioEngine facade here,

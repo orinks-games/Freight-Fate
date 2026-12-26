@@ -245,6 +245,8 @@ pub struct HearkenBackend {
     /// Hearken's silent backend: audibly no backend at all.
     pub(super) no_device: bool,
     pub(super) loops: HashMap<u32, LoopEntry>,
+    /// At most one outgoing layer per weather/glass channel.
+    pub(super) weather_transitions: HashMap<u32, weather::WeatherTransition>,
     pub(super) sustains: HashSet<u32>,
     /// slot -> (key, sound) still ringing out its release tail after a
     /// release. A fresh press fades it out before the next attack.
@@ -368,6 +370,7 @@ impl HearkenBackend {
             enabled: true,
             no_device: false,
             loops: HashMap::new(),
+            weather_transitions: HashMap::new(),
             sustains: HashSet::new(),
             releasing: HashMap::new(),
             exclusive_cues: HashMap::new(),
@@ -575,23 +578,23 @@ impl HearkenBackend {
     pub(super) fn start_loop(&mut self, channel: u32, key: &str, volume: f64, fade_ms: u32) {
         if let Some(current) = self.loops.get(&channel) {
             if current.key == key {
-                if channel == CH_WEATHER || channel == CH_WEATHER_B || channel == CH_RAIN_GLASS {
+                if Self::is_weather_channel(channel) {
                     if let Some(entry) = self.loops.get_mut(&channel) {
                         entry.gain = volume;
                     }
-                    self.apply_loop_volume(channel, fade_ms);
+                    if fade_ms == 0 {
+                        self.stop_weather_outgoing(channel);
+                        self.apply_loop_volume(channel, 0);
+                    } else if self.weather_transitions.contains_key(&channel) {
+                        self.apply_weather_transition(channel);
+                    } else {
+                        self.apply_loop_volume(channel, 0);
+                    }
                 } else {
                     self.set_loop_volume(channel, volume);
                 }
                 return;
             }
-            let transition_fade =
-                if channel == CH_WEATHER || channel == CH_WEATHER_B || channel == CH_RAIN_GLASS {
-                    fade_ms
-                } else {
-                    fade_ms.min(300)
-                };
-            self.stop_loop(channel, transition_fade);
         }
         let bus = self
             .new_traffic_bus(channel)
@@ -599,6 +602,28 @@ impl HearkenBackend {
         let Some(sound) = self.start_sfx(key, bus, Start::LOOP.volume(0.0)) else {
             return;
         };
+        if Self::is_weather_channel(channel) {
+            let old = self.loops.get(&channel).map(|entry| WeatherOutgoing {
+                sound: entry.sound,
+                gain: self.weather_effective_gain(channel),
+            });
+            self.stop_weather_outgoing(channel);
+            self.loops.remove(&channel);
+            if fade_ms > 0 {
+                self.weather_transitions.insert(
+                    channel,
+                    WeatherTransition {
+                        outgoing: old,
+                        elapsed: 0.0,
+                        duration: Self::weather_fade_seconds(fade_ms),
+                    },
+                );
+            } else if let Some(old) = old {
+                self.audio.stop(old.sound, 0);
+            }
+        } else if self.loops.contains_key(&channel) {
+            self.stop_loop(channel, fade_ms.min(300));
+        }
         self.loops.insert(
             channel,
             LoopEntry {
@@ -608,7 +633,11 @@ impl HearkenBackend {
                 rate: None,
             },
         );
-        self.apply_loop_volume(channel, fade_ms);
+        if Self::is_weather_channel(channel) && fade_ms > 0 {
+            self.apply_weather_transition(channel);
+        } else {
+            self.apply_loop_volume(channel, fade_ms);
+        }
     }
 
     pub(super) fn set_loop_volume(&mut self, channel: u32, volume: f64) {
@@ -638,6 +667,32 @@ impl HearkenBackend {
     }
 
     pub(super) fn stop_loop(&mut self, channel: u32, fade_ms: u32) {
+        if Self::is_weather_channel(channel) && fade_ms > 0 {
+            if !self.loops.contains_key(&channel) && self.weather_transitions.contains_key(&channel)
+            {
+                self.apply_weather_transition(channel);
+                return;
+            }
+            let gain = self.weather_effective_gain(channel);
+            let old = self.loops.remove(&channel).map(|entry| WeatherOutgoing {
+                sound: entry.sound,
+                gain,
+            });
+            self.stop_weather_outgoing(channel);
+            if let Some(old) = old {
+                self.weather_transitions.insert(
+                    channel,
+                    WeatherTransition {
+                        outgoing: Some(old),
+                        elapsed: 0.0,
+                        duration: Self::weather_fade_seconds(fade_ms),
+                    },
+                );
+                self.apply_weather_transition(channel);
+            }
+            return;
+        }
+        self.stop_weather_outgoing(channel);
         if let Some((_key, tail)) = self.releasing.remove(&channel) {
             // Cut the ringing-out tail too, if it has not finished.
             self.audio.stop(tail, fade_ms);
@@ -730,6 +785,10 @@ impl HearkenBackend {
     }
 
     pub(super) fn apply_loop_volume(&mut self, channel: u32, fade_ms: u32) {
+        if Self::is_weather_channel(channel) && self.weather_transitions.contains_key(&channel) {
+            self.apply_weather_transition(channel);
+            return;
+        }
         let Some(entry) = self.loops.get(&channel) else {
             return;
         };
@@ -808,6 +867,7 @@ impl HearkenBackend {
         self.radio_connect = None;
         self.exclusive_cues.clear();
         self.releasing.clear();
+        self.weather_transitions.clear();
         self.audio.shutdown();
         self.enabled = false;
     }
@@ -902,12 +962,12 @@ impl HearkenBackend {
         self.key_filter = keep;
     }
 
-    /// Start or stop recording every sound key the backend opens.
+    /// Record every sound key the backend opens.
     pub fn record_requested_keys(&mut self, on: bool) {
         self.requested_keys = if on { Some(Vec::new()) } else { None };
     }
 
-    /// The keys recorded so far (empty when not recording).
+    /// Recorded keys (empty when not recording).
     pub fn requested_keys(&self) -> Vec<String> {
         self.requested_keys.clone().unwrap_or_default()
     }
@@ -921,3 +981,7 @@ impl Default for HearkenBackend {
 
 #[path = "hearken_backend_impl.rs"]
 mod backend_impl;
+
+#[path = "hearken_weather.rs"]
+mod weather;
+use weather::{WeatherOutgoing, WeatherTransition};

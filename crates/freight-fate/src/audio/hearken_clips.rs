@@ -72,9 +72,11 @@ impl FfClips {
         match key {
             "weather/rain_light" => Some("weather/cab_roof_light"),
             "weather/rain_heavy" => Some("weather/cab_roof_heavy"),
+            "weather/rain_ice" => Some("weather/cab_roof_ice"),
             "cab/rain_glass_light" => Some("cab/drops_light"),
             "cab/rain_glass_medium" => Some("cab/drops_medium"),
             "cab/rain_glass_heavy" => Some("cab/drops_heavy"),
+            "cab/rain_glass_ice" => Some("cab/drops_ice"),
             "weather/thunder" => Some("weather/distant_roll"),
             "weather/wind" => Some("weather/crosswind"),
             "weather/snow_wind" => Some("weather/snow_gust"),
@@ -88,6 +90,16 @@ impl FfClips {
         if let Some(replacement) = Self::weather_replacement(key) {
             if let Some(clip) = asset_bytes(replacement, SFX_EXTENSIONS) {
                 return Some(clip);
+            }
+            if matches!(key, "weather/rain_ice" | "cab/rain_glass_ice") {
+                let fallback = if key == "weather/rain_ice" {
+                    "weather/rain_light"
+                } else {
+                    "cab/rain_glass_light"
+                };
+                if let Some(clip) = playback_bytes(fallback, SFX_EXTENSIONS) {
+                    return Some(clip);
+                }
             }
         }
         // Retain the spool channel, window filtering and old-pack fallback.

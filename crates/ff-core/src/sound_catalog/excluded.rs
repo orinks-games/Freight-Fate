@@ -161,6 +161,10 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ("cab/rain_glass_medium", "Rain on the glass names itself."),
     ("cab/rain_glass_heavy", "Rain on the glass names itself."),
     (
+        "cab/rain_glass_ice",
+        "Freezing rain on the glass names itself.",
+    ),
+    (
         "cab/drops_light",
         "Optional rain-on-glass replacement recording.",
     ),
@@ -171,6 +175,10 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     (
         "cab/drops_heavy",
         "Optional rain-on-glass replacement recording.",
+    ),
+    (
+        "cab/drops_ice",
+        "Optional freezing-rain-on-glass replacement recording.",
     ),
     (
         "weather/distant_roll",

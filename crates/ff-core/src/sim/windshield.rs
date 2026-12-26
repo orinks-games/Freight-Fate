@@ -673,9 +673,8 @@ pub struct WindshieldStep {
 pub fn rain_glass_bed(weather: WeatherKind, speed_mps: f64) -> Option<(&'static str, f64, f64)> {
     let s = (speed_mps.max(0.0) / CLARITY_SPEED_REF_MPS).min(1.0);
     match weather {
-        WeatherKind::Ice | WeatherKind::Rain => {
-            Some((RAIN_GLASS_LIGHT_KEY, 0.28 + 0.14 * s, 0.92 + 0.16 * s))
-        }
+        WeatherKind::Ice => Some(("cab/rain_glass_ice", 0.28 + 0.14 * s, 0.92 + 0.16 * s)),
+        WeatherKind::Rain => Some((RAIN_GLASS_LIGHT_KEY, 0.28 + 0.14 * s, 0.92 + 0.16 * s)),
         WeatherKind::HeavyRain => Some((RAIN_GLASS_MEDIUM_KEY, 0.40 + 0.18 * s, 0.94 + 0.14 * s)),
         WeatherKind::Thunderstorm => Some((RAIN_GLASS_HEAVY_KEY, 0.50 + 0.20 * s, 0.95 + 0.15 * s)),
         WeatherKind::Clear
