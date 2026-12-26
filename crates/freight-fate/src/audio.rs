@@ -42,6 +42,7 @@ mod hearken_powertrain;
 mod hearken_radio;
 mod hearken_traffic;
 mod hearken_turbo;
+mod hearken_windshield;
 mod null;
 mod output;
 mod power_window;

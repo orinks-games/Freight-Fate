@@ -10,7 +10,7 @@ use hearken::audio::{
 
 use super::{hearken_powertrain::CabRoom, AudioView, HearkenBackend};
 
-const DETAILS: Bus = Bus("cab_details");
+pub(super) const DETAILS: Bus = Bus("cab_details");
 
 pub(super) struct CabScene {
     room: CabRoom,
@@ -134,9 +134,6 @@ impl HearkenBackend {
             (_, "cab/splitter_click") => Vec3::new(0.39, 0.14, -0.48),
             (_, "vehicle/brake_set" | "vehicle/brake_release") => Vec3::new(0.44, 0.61, -0.28),
             (_, "cab/ac_clutch") => Vec3::new(0.28, 0.96, -0.65),
-            (_, k) if k.starts_with("cab/wiper_swipe") || k.starts_with("cab/wiper_squeak") => {
-                Vec3::new(0.10, 0.98, -0.08)
-            }
             _ => return None,
         })
     }

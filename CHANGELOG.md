@@ -175,7 +175,7 @@
 
 ### Improved
 
-- **Switches, parking brakes and wipers sound different in day cabs and sleepers.** Headphones add direction and height to these sounds.
+- **Switches and parking brakes sound different in day cabs and sleepers.** Wipers sweep across the windshield and back in stereo.
 - **Press Alt+V to hear the truck from the driver’s seat, over the hood or from behind.** On a controller, open Pause, Driving commands, Truck, then Cycle audio view. Each new drive starts in the cab.
 - **Over the hood, you hear the injectors working.** Switch to the outside chase view to hear the exhaust growl as the truck pulls. Each of the eight truck-specific diesel engines has its own pair of sounds.
 - **The automatic gearbox lets out a soft puff of air as each gear engages.** The sound varies from shift to shift. The turbo winds down separately when you lift off under load.

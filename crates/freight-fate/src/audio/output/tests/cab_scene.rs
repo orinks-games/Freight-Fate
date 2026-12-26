@@ -25,7 +25,7 @@ fn cab_acoustics_follow_the_driver_and_leave_information_cues_alone() {
     ] {
         assert!(engine.cab_position(key, 0.0).is_none());
     }
-    assert!(engine.cab_position("cab/wiper_swipe_high_b", 0.0).is_some());
+    assert!(engine.cab_position("cab/wiper_swipe_high_b", 0.0).is_none());
     engine.set_listening_mode(ListeningMode::Speakers);
     assert!(!engine.audio.acoustics().unwrap().hrtf);
     engine.set_listening_mode(ListeningMode::Mono);
@@ -84,6 +84,51 @@ fn cab_details_reach_both_ears_and_the_open_window_changes_the_return() {
         assert!(delta > 1e-7, "unchanged cab response: {delta}");
     }
     unregister_generated_sound(key);
+}
+
+#[test]
+fn the_recorded_sweep_crosses_the_glass_and_returns() {
+    let key = "cab/wiper_swipe_low_a";
+    if crate::audio::hearken_clips::FfClips::sfx(key).is_none() {
+        return;
+    }
+    for mode in [
+        ListeningMode::Headphones,
+        ListeningMode::Speakers,
+        ListeningMode::Mono,
+    ] {
+        let (offline, mut engine) = Offline::open(OutputWidth::default());
+        engine.set_listening_mode(mode);
+        drive(&mut engine, 0.0);
+        offline.render(4800);
+        engine.play(key, 0.55, 0.0);
+        let live = engine.audio.live();
+        assert!(live.iter().any(|s| s.key == key && s.pos.is_none()));
+        let sides: Vec<_> = live
+            .iter()
+            .filter(|s| s.key.ends_with(key))
+            .filter_map(|s| s.pos)
+            .collect();
+        let frames = offline.render(72000);
+        let balance = |start: usize| {
+            let pass = &frames[start..start + 8400];
+            let energy = |i: usize| pass.iter().map(|f| f[i].powi(2)).sum::<f32>();
+            assert!(energy(0) > 0.001 && energy(1) > 0.001);
+            energy(0) / energy(1)
+        };
+        if mode == ListeningMode::Mono {
+            assert!(sides.is_empty());
+            assert_eq!(balance(17000), 1.0);
+            assert!(frames.iter().all(|frame| frame[0] == frame[1]));
+        } else {
+            assert_eq!(sides.len(), 2);
+            assert!(sides[0].x * sides[1].x < 0.0);
+            assert!(
+                balance(0) < 1.0 && balance(17000) > 1.0 && balance(58800) < 1.0,
+                "{mode:?}"
+            );
+        }
+    }
 }
 
 #[test]

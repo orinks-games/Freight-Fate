@@ -3,8 +3,9 @@
 use hearken::audio::{Audio as Pool, Backend, SilentBackend};
 
 use super::{
+    super::hearken_windshield::SpatialClips,
     output::{self, OutputWidth},
-    FfClips, HearkenBackend,
+    HearkenBackend,
 };
 
 /// Whether this run asked for no sound (`SDL_AUDIODRIVER=dummy`: headless
@@ -64,7 +65,8 @@ impl HearkenBackend {
         open: impl FnOnce() -> Result<Box<dyn Backend>, String> + Send + 'static,
         output: OutputWidth,
     ) -> Self {
-        let mut backend = Self::from_pool(Pool::deferred(open, Box::new(FfClips)), output);
+        let mut backend =
+            Self::from_pool(Pool::deferred(open, Box::<SpatialClips>::default()), output);
         backend.opening = backend.audio.opening();
         backend
     }
@@ -79,6 +81,6 @@ impl HearkenBackend {
         backend: Box<dyn Backend>,
         output: OutputWidth,
     ) -> Self {
-        Self::from_pool(Pool::new(backend, Box::new(FfClips)), output)
+        Self::from_pool(Pool::new(backend, Box::<SpatialClips>::default()), output)
     }
 }

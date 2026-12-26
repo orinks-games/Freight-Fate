@@ -563,7 +563,7 @@ impl HearkenBackend {
             }
         }
         let data = self.ordinary_sfx_bytes(key)?;
-        let sound = self.audio.play_clip(key, data, bus, start);
+        let sound = self.play_with_positions(key, data, bus, start);
         if sound == Sound::NONE {
             log::warn!("Could not play {key}");
             return None;
