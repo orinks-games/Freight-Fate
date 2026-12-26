@@ -175,11 +175,11 @@ impl AudioEngine {
     }
 
     /// Route every jake-brake band key to the single recorded jake cut.
-    fn route_voice_key(&self, key: &str) -> String {
+    fn route_voice_key(key: &str) -> &str {
         if key.starts_with(JAKE_BAND_PREFIX) {
-            return JAKE_RECORDED_KEY.to_string();
+            return JAKE_RECORDED_KEY;
         }
-        key.to_string()
+        key
     }
 
     fn truck_switch_key(&self, key: &str) -> Option<String> {
@@ -298,22 +298,22 @@ impl Audio for AudioEngine {
     /// rpm band change looked like a new sound and restarted the same file
     /// over itself, 120 ms of crossfade at a time, all the way down a grade.
     fn voice_key(&self, key: &str) -> String {
-        self.route_voice_key(key)
+        Self::route_voice_key(key).to_owned()
     }
 
     fn play_if_idle(&mut self, key: &str, volume: f64, pan: f64) {
         if self.cues_muted && crate::audio::is_game_cue(key) {
             return;
         }
-        let key = self.route_voice_key(key);
-        self.hold_cue(&key);
-        self.backend.play_if_idle(&key, volume, pan);
+        let key = Self::route_voice_key(key);
+        self.hold_cue(key);
+        self.backend.play_if_idle(key, volume, pan);
     }
 
     fn update_cue(&mut self, key: &str, volume: f64, pan: f64) {
-        let key = self.route_voice_key(key);
-        self.hold_cue(&key);
-        self.backend.update_cue(&key, volume, pan);
+        let key = Self::route_voice_key(key);
+        self.hold_cue(key);
+        self.backend.update_cue(key, volume, pan);
     }
 
     fn set_cues_muted(&mut self, muted: bool) {
@@ -324,11 +324,9 @@ impl Audio for AudioEngine {
         if self.cues_muted && crate::audio::is_game_cue(key) {
             return;
         }
-        let key = self
-            .truck_switch_key(key)
-            .unwrap_or_else(|| key.to_string());
-        let key = self.route_voice_key(&key);
-        self.backend.play(&key, volume, pan);
+        let switch_key = self.truck_switch_key(key);
+        let key = Self::route_voice_key(switch_key.as_deref().unwrap_or(key));
+        self.backend.play(key, volume, pan);
     }
 
     /// Real mechanical events never sound twice the same, so banked cuts
@@ -455,17 +453,17 @@ impl Audio for AudioEngine {
     /// the committed one -- or to stay silent where silence was the old
     /// behavior -- on a clean clone.
     fn has_asset(&mut self, key: &str) -> bool {
-        let key = self.route_voice_key(key);
-        if generated_sound(&key).is_some() {
+        let key = Self::route_voice_key(key);
+        if generated_sound(key).is_some() {
             // Synthesized cues are published after this engine was built, so a
             // miss cached before registration must never be the final answer.
             return true;
         }
-        if let Some(known) = self.asset_known.get(&key) {
+        if let Some(known) = self.asset_known.get(key) {
             return *known;
         }
-        let known = self.asset_exists(&key);
-        self.asset_known.insert(key, known);
+        let known = self.asset_exists(key);
+        self.asset_known.insert(key.to_owned(), known);
         known
     }
 
@@ -474,8 +472,8 @@ impl Audio for AudioEngine {
     }
 
     fn start_loop_with(&mut self, channel: u32, key: &str, volume: f64, fade_ms: u32) {
-        let key = self.route_voice_key(key);
-        self.backend.start_loop(channel, &key, volume, fade_ms);
+        let key = Self::route_voice_key(key);
+        self.backend.start_loop(channel, key, volume, fade_ms);
     }
 
     fn set_loop_volume(&mut self, channel: u32, volume: f64) {

@@ -40,6 +40,7 @@ mod hearken_music;
 mod hearken_powertrain;
 mod hearken_radio;
 mod hearken_traffic;
+mod hearken_turbo;
 mod null;
 mod output;
 pub(crate) mod tire_bed;

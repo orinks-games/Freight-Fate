@@ -386,6 +386,7 @@ impl HearkenBackend {
         let bank_stop = self.running_bank.map(|bank| bank.stop());
         self.engine_running = false;
         self.running_bank = None;
+        self.clear_bank_turbo();
         self.fades.clear();
         self.engine_intro_gain.set(1.0);
         let intro = self.engine_ignition.starter();

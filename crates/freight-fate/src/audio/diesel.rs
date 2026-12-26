@@ -185,7 +185,7 @@ pub(super) fn valid_layer_frames(key: &str, frames: usize) -> bool {
 }
 
 impl Bank {
-    fn family(self) -> &'static str {
+    pub(super) fn family(self) -> &'static str {
         self.starter()
             .strip_suffix("/start")
             .expect("bank starter key")
@@ -397,6 +397,7 @@ impl HearkenBackend {
             self.engine_intro_gain.set(1.0);
         }
         self.running_bank = Some(bank);
+        self.prepare_bank_turbo(bank);
         self.engine_stereo_ring = true;
         for (band, &sound) in band_ids
             .into_iter()

@@ -32,6 +32,7 @@ use std::time::Instant;
 use ff_core::audio_fades::FadeScheduler;
 use ff_core::audio_loops::SustainLoopSpec;
 use ff_core::settings::ListeningMode;
+use ff_core::sim::turbo::{TURBO_BLOWOFF_KEY, TURBO_SPOOL_KEY};
 use hearken::audio::{
     Audio as Pool, Bus, CabSpeakers, CabSpeakersParams, Insert, LoopRegion, Sound, Start,
 };
@@ -46,8 +47,8 @@ use super::hearken_radio::{RadioConnect, RadioPlaying};
 use super::output::{self, OutputWidth};
 use super::{
     KeyProbe, RadioVoicing, CH_ALERT, CH_BRIDGE_DECK, CH_RADIO_FX, CH_RAIN_GLASS, CH_REVERSE,
-    CH_ROAD, CH_ROAD_SONG, CH_TIRE_SPRAY, CH_TRAFFIC_BED, CH_TREAD_HUM, CH_WEATHER, CH_WEATHER_B,
-    ENGINE_RPM_IDLE,
+    CH_ROAD, CH_ROAD_SONG, CH_TIRE_SPRAY, CH_TRAFFIC_BED, CH_TREAD_HUM, CH_TURBO, CH_WEATHER,
+    CH_WEATHER_B, ENGINE_RPM_IDLE,
 };
 
 /// The radio's own sounds (its hiss bed, pickets and static) ride this bus
@@ -328,6 +329,7 @@ pub struct HearkenBackend {
     pub(super) selected_truck: Option<String>,
     pub(super) selected_bank: Option<super::diesel::Bank>,
     pub(super) running_bank: Option<super::diesel::Bank>,
+    pub(super) bank_turbo: super::hearken_turbo::BankTurbo,
     pub(super) engine_bands: Vec<EngineBand>,
     /// The stepped engine's loops, one per band; empty for five bands.
     pub(super) engine_ladder: Vec<super::hearken_ladder::LadderLoop>,
@@ -396,6 +398,7 @@ impl HearkenBackend {
             selected_truck: None,
             selected_bank: None,
             running_bank: None,
+            bank_turbo: Default::default(),
             engine_bands: Vec::new(),
             engine_ladder: Vec::new(),
             engine_stereo_ring: false,
@@ -506,6 +509,10 @@ impl HearkenBackend {
         if !self.sfx_allowed(key) {
             return None;
         }
+        Self::ordinary_sfx_bytes(key)
+    }
+
+    fn ordinary_sfx_bytes(key: &str) -> Option<Arc<[u8]>> {
         let Some((data, _ext)) = FfClips::sfx(key) else {
             log::warn!("Missing sound: {key}");
             return None;
@@ -525,7 +532,25 @@ impl HearkenBackend {
     /// Start `key` as `start` says, on `bus`; `None` when there is nothing
     /// to play or it will not play.
     pub(super) fn start_sfx(&mut self, key: &str, bus: Bus, start: Start) -> Option<Sound> {
-        let data = self.sfx_bytes(key)?;
+        self.start_sfx_routed(key, bus, start, false)
+    }
+
+    fn start_sfx_routed(
+        &mut self,
+        key: &str,
+        bus: Bus,
+        start: Start,
+        bank_turbo: bool,
+    ) -> Option<Sound> {
+        if !self.sfx_allowed(key) {
+            return None;
+        }
+        if bank_turbo {
+            if let Some(sound) = self.bank_turbo.play(&mut self.audio, key, bus, start) {
+                return Some(sound);
+            }
+        }
+        let data = Self::ordinary_sfx_bytes(key)?;
         let sound = self.audio.play_clip(key, data, bus, start);
         if sound == Sound::NONE {
             log::warn!("Could not play {key}");
@@ -576,7 +601,12 @@ impl HearkenBackend {
         let start = Start::ONCE
             .volume(level(&self.buses, category, volume))
             .pan(self.cue_pan(key, pan));
-        self.start_sfx(key, one_shot_bus(key, category), start)
+        self.start_sfx_routed(
+            key,
+            one_shot_bus(key, category),
+            start,
+            key == TURBO_BLOWOFF_KEY,
+        )
     }
 
     pub(super) fn start_tracked_once(&mut self, channel: u32, key: &str, volume: f64) {
@@ -655,7 +685,8 @@ impl HearkenBackend {
             0.0
         };
         let start = Start::LOOP.volume(initial).pan(self.output_pan(pan));
-        let Some(sound) = self.start_sfx(key, bus, start) else {
+        let bank_turbo = channel == CH_TURBO && key == TURBO_SPOOL_KEY;
+        let Some(sound) = self.start_sfx_routed(key, bus, start, bank_turbo) else {
             return;
         };
         if Self::is_weather_channel(channel) {
