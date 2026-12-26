@@ -115,6 +115,18 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ),
     ("vehicle/truck_door", "A door."),
     (
+        "vehicle/asphalt",
+        "Replacement recording for the road noise lesson.",
+    ),
+    (
+        "vehicle/tread_hum",
+        "Rolling tire tread under the main road noise.",
+    ),
+    (
+        "vehicle/tire_spray",
+        "Water thrown by the tires during wet-weather driving.",
+    ),
+    (
         "vehicle/apu_diesel",
         "The running APU confirmed by the cab switch.",
     ),
@@ -324,6 +336,10 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     (
         "traffic/highway_bed",
         "Distant freeway traffic: texture, not a decision.",
+    ),
+    (
+        "traffic/distant_freeway",
+        "Replacement recording for the distant freeway traffic bed.",
     ),
     (
         "poi/facility_gate",

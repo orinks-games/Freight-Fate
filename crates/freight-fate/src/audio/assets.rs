@@ -91,10 +91,12 @@ pub fn asset_path(key: &str, extensions: &[&str]) -> Option<PathBuf> {
     asset_path_in(&asset_roots(), key, extensions)
 }
 
-/// Recordings that replace a logical cab effect, leaving old packs and
+/// Recordings that replace a logical driving sound, leaving old packs and
 /// generated fallbacks available under the original logical key.
-pub(super) fn cab_recording(key: &str) -> Option<&'static str> {
+pub(super) fn driving_recording(key: &str) -> Option<&'static str> {
     match key {
+        "vehicle/road" => Some("vehicle/asphalt"),
+        "traffic/highway_bed" => Some("traffic/distant_freeway"),
         "cab/fan" => Some("cab/blower"),
         "cab/wiper_swipe_low_a" => Some("cab/blade_wet_low_a"),
         "cab/wiper_swipe_low_b" => Some("cab/blade_wet_low_b"),
@@ -129,7 +131,7 @@ fn has_shipped_asset_in(
         }) || asset_path_in(roots, key, extensions).is_some()
     };
     (extensions.contains(&"ogg")
-        && cab_recording(key).is_some_and(|alias| present(alias, &["ogg"])))
+        && driving_recording(key).is_some_and(|alias| present(alias, &["ogg"])))
         || present(key, extensions)
 }
 

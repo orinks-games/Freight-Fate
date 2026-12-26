@@ -91,7 +91,10 @@ pub fn loop_category(channel: u32) -> Category {
         Category::Weather
     } else if CH_OUTSIDE.contains(&channel) {
         Category::Outside
-    } else if channel == CH_ROAD {
+    } else if matches!(
+        channel,
+        CH_ROAD | super::CH_TREAD_HUM | super::CH_TIRE_SPRAY
+    ) {
         // Its own volume since 2.0; it rode the cues before, and like them
         // it never ducks.
         Category::RoadNoise

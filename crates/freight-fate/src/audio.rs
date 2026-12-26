@@ -41,6 +41,7 @@ mod hearken_powertrain;
 mod hearken_radio;
 mod hearken_traffic;
 mod null;
+pub(crate) mod tire_bed;
 pub mod youtube;
 
 pub use assets::{
@@ -114,6 +115,9 @@ pub const CH_CAB_WINDOW: u32 = 36;
 pub const CH_APU: u32 = 37;
 pub const CH_REEFER: u32 = 38;
 pub const CH_REEFER_COMPRESSOR: u32 = 39;
+/// The finer tread hum above road speed and the spray under wet tires.
+pub const CH_TREAD_HUM: u32 = 40;
+pub const CH_TIRE_SPRAY: u32 = 41;
 pub const CH_OUTSIDE: [u32; 4] = [
     CH_NATURE_SEALED,
     CH_NATURE_OPEN,
@@ -128,7 +132,7 @@ pub const CH_OUTSIDE: [u32; 4] = [
 // stop bar's held tone mid-warning. Guidance a blind driver is steering by
 // must never be stealable: keep this one past the last named slot.
 pub const RESERVED: u32 = CH_SURGE + 1;
-pub const NUM_CHANNELS: u32 = CH_REEFER_COMPRESSOR + 1;
+pub const NUM_CHANNELS: u32 = CH_TIRE_SPRAY + 1;
 // (CH_LANE_GUIDE landed at 20 after RESERVED was set to CH_SURGE + 1 = 20; the
 // reservation only ever mattered to the pygame mixer, so the value is kept as
 // the Python module had it.)

@@ -372,9 +372,8 @@ impl DrivingState {
             transmitted,
         );
         self.update_driveline_audio(ctx, dt, shifting, manual_clutch_out, transmitted);
-        ctx.audio.set_road_noise(self.trip.truck.velocity_mps);
-
         self.update_road_texture(ctx, dt);
+        self.update_tire_bed(ctx, dt);
 
         if self.trip.truck.engine_on && self.trip.truck.transmission.in_reverse() {
             if !self.reverse_cue_active {

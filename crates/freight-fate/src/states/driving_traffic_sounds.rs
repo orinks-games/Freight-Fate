@@ -33,7 +33,7 @@
 //! [`TrafficManager::freeway_presence_at`]: ff_core::sim::traffic_manager::TrafficManager::freeway_presence_at
 
 use crate::app::GameContext;
-use crate::audio::{CH_TRAFFIC_BED, CH_TRAFFIC_SOUNDS};
+use crate::audio::{Audio, CH_TRAFFIC_BED, CH_TRAFFIC_SOUNDS};
 use crate::states::driving::DrivingState;
 
 /// Beyond this a vehicle is part of the bed, not a sound of its own. The
@@ -413,36 +413,35 @@ impl DrivingState {
             .trip
             .traffic_manager
             .freeway_presence_at(self.trip.position_mi);
-        let mut level = TRAFFIC_BED_PEAK * presence;
-        if self.ramp_mi.is_some() {
-            // Down the ramp the freeway falls behind; at the ramp's end it is
-            // still there, faintly, past the crossroad.
-            let away = (self.traffic_ramp_rolled_ft / 1200.0).clamp(0.0, 1.0);
-            level *= 1.0 - 0.7 * away;
-        }
-        level
+        freeway_bed_target(presence, self.ramp_mi.map(|_| self.traffic_ramp_rolled_ft))
     }
 
     fn update_traffic_bed(&mut self, ctx: &mut GameContext, dt: f64) {
         let target = self.traffic_bed_target();
-        let blend = if dt > 0.0 {
-            (dt / BED_SMOOTH_S).min(1.0)
-        } else {
-            1.0
-        };
-        self.traffic_bed_volume += (target - self.traffic_bed_volume) * blend;
-        if self.traffic_bed_volume < BED_FLOOR {
-            if self.traffic_bed_volume > 0.0 && target < BED_FLOOR {
-                ctx.audio.stop_loop_with(CH_TRAFFIC_BED, 800);
-                self.traffic_bed_volume = 0.0;
-            }
-            return;
-        }
-        ctx.audio.start_loop_with(
-            CH_TRAFFIC_BED,
-            "traffic/highway_bed",
-            self.traffic_bed_volume,
-            800,
-        );
+        sync_freeway_bed(ctx.audio.as_mut(), &mut self.traffic_bed_volume, target, dt);
     }
+}
+
+pub(crate) fn freeway_bed_target(presence: f64, ramp_rolled_ft: Option<f64>) -> f64 {
+    // Down the ramp the freeway falls behind; at its end it is still
+    // there, faintly, past the crossroad.
+    let away = (ramp_rolled_ft.unwrap_or(0.0) / 1200.0).clamp(0.0, 1.0);
+    TRAFFIC_BED_PEAK * presence * (1.0 - 0.7 * away)
+}
+
+pub(crate) fn sync_freeway_bed(audio: &mut dyn Audio, volume: &mut f64, target: f64, dt: f64) {
+    let blend = if dt > 0.0 {
+        (dt / BED_SMOOTH_S).min(1.0)
+    } else {
+        1.0
+    };
+    *volume += (target - *volume) * blend;
+    if *volume < BED_FLOOR {
+        if *volume > 0.0 && target < BED_FLOOR {
+            audio.stop_loop_with(CH_TRAFFIC_BED, 800);
+            *volume = 0.0;
+        }
+        return;
+    }
+    audio.start_loop_with(CH_TRAFFIC_BED, "traffic/highway_bed", *volume, 800);
 }

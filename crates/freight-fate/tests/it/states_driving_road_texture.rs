@@ -522,3 +522,32 @@ fn turbocharger_spools_under_load_and_stays_silent_on_trainer_day_cab() {
     neutral_drive.update_audio(&mut app.ctx, 0.05);
     assert!(plays(&neutral_log, "vehicle/turbo_blowoff").is_empty());
 }
+
+#[test]
+fn tread_and_spray_follow_rolling_wheels_beneath_the_grate_hum() {
+    use freight_fate::audio::{CH_TIRE_SPRAY, CH_TREAD_HUM};
+
+    let mut app = TestApp::new();
+    let (mut drive, log) = a_drive(&mut app, "Kenosha", "Chicago", 5.0);
+    drive.road_texture.spans.clear();
+    drive.road_texture.surface = RoadSurface::held(false);
+    drive.road_texture.song = TireSong::Held(HeldSong::Quiet);
+    drive.trip.truck.start_engine();
+    drive.trip.truck.rpm = 1800.0;
+    drive.trip.truck.velocity_mps = 0.0;
+    drive.trip.weather.current = WeatherKind::HeavyRain;
+    drive.update_audio(&mut app.ctx, 1.0);
+    assert!(!log.borrow().loops.contains_key(&CH_TREAD_HUM));
+    assert!(!log.borrow().loops.contains_key(&CH_TIRE_SPRAY));
+
+    drive.trip.truck.stop_engine();
+    cruise(&mut drive, &mut app, HIGHWAY_MPS, 1.0, 0.5);
+    let open_road = log.borrow().loops[&CH_TREAD_HUM].volume;
+    assert!(open_road > 0.6);
+    assert!(log.borrow().loops[&CH_TIRE_SPRAY].volume > 0.0);
+
+    drive.road_texture.song = TireSong::Held(HeldSong::Hum);
+    cruise(&mut drive, &mut app, HIGHWAY_MPS, 1.0, 0.5);
+    assert!(song(&log).is_some());
+    assert!(log.borrow().loops[&CH_TREAD_HUM].volume < open_road * 0.5);
+}

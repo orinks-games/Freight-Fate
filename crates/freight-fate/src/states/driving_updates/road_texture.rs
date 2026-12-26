@@ -14,6 +14,7 @@ use ff_core::sim::road_texture::{
 };
 
 use crate::app::GameContext;
+use crate::audio::tire_bed::TireBed;
 use crate::audio::{BANK_JITTER, CH_BRIDGE_DECK, CH_ROAD_SONG};
 use crate::states::driving::DrivingState;
 
@@ -63,6 +64,7 @@ pub struct RoadTexture {
     pub surface: RoadSurface,
     /// What the tires are singing.
     pub song: TireSong,
+    tire_bed: TireBed,
     pub hits: AxleHits,
     /// The route's jointed spans (`Trip::bridge_joint_spans`).
     pub spans: Vec<JointSpan>,
@@ -84,6 +86,7 @@ impl RoadTexture {
         RoadTexture {
             surface,
             song,
+            tire_bed: TireBed::default(),
             hits: AxleHits::default(),
             spans,
             since_joint_s: f64::INFINITY,
@@ -94,6 +97,29 @@ impl RoadTexture {
 }
 
 impl DrivingState {
+    /// Background tires sit beneath the surface-specific seams, grates and
+    /// grooves. Only the main road loop carries the lane offset.
+    pub(super) fn update_tire_bed(&mut self, ctx: &mut GameContext, dt: f64) {
+        let speed = self.trip.truck.velocity_mps;
+        let tread_gain = if self.road_texture.song.mix(speed).is_some()
+            || self.on_bridge_span(self.trip.position_mi)
+        {
+            0.4
+        } else if self.road_texture.surface.seam_factor().is_some() {
+            0.7
+        } else {
+            1.0
+        };
+        self.road_texture.tire_bed.sync(
+            ctx.audio.as_mut(),
+            speed,
+            self.trip.weather.effects(),
+            tread_gain,
+            self.cab.outside_lift(),
+            dt,
+        );
+    }
+
     /// Called from `update_audio` each frame. `dt` is real seconds, and the
     /// seam distances are real wheel travel, not the trip model's compressed
     /// route distance, so a stretch sounds the same at every pace.

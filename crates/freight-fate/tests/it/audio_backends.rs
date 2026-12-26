@@ -1114,7 +1114,7 @@ fn test_hearken_road_noise_rate_changes_with_speed() {
     };
     r.engine.set_road_noise(15.0);
     let rate = r.hearken().road_noise_rate().unwrap();
-    assert!((rate - 0.85).abs() < 1e-6);
+    assert!((rate - 0.93).abs() < 1e-6);
 }
 
 #[path = "audio_backend_jake.rs"]

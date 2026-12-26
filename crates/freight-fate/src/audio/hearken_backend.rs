@@ -42,7 +42,8 @@ use super::hearken_powertrain::{Powertrain, EXTERIOR_BUS, RELEASE_BUS, SPOOL_BUS
 use super::hearken_radio::{RadioConnect, RadioPlaying};
 use super::{
     KeyProbe, RadioVoicing, CH_BRIDGE_DECK, CH_RADIO_FX, CH_RAIN_GLASS, CH_REVERSE, CH_ROAD,
-    CH_ROAD_SONG, CH_TRAFFIC_BED, CH_WEATHER, CH_WEATHER_B, ENGINE_RPM_IDLE,
+    CH_ROAD_SONG, CH_TIRE_SPRAY, CH_TRAFFIC_BED, CH_TREAD_HUM, CH_WEATHER, CH_WEATHER_B,
+    ENGINE_RPM_IDLE,
 };
 
 /// The radio's own sounds (its hiss bed, pickets and static) ride this bus
@@ -101,7 +102,14 @@ pub(super) fn loop_bus(channel: u32) -> Bus {
         SPOOL_BUS
     } else if matches!(
         channel,
-        CH_ROAD | CH_ROAD_SONG | CH_BRIDGE_DECK | CH_TRAFFIC_BED | CH_WEATHER | CH_WEATHER_B
+        CH_ROAD
+            | CH_TREAD_HUM
+            | CH_TIRE_SPRAY
+            | CH_ROAD_SONG
+            | CH_BRIDGE_DECK
+            | CH_TRAFFIC_BED
+            | CH_WEATHER
+            | CH_WEATHER_B
     ) {
         EXTERIOR_BUS
     } else {
@@ -295,6 +303,7 @@ pub struct HearkenBackend {
     pub(super) engine_last_throttle: f64,
     /// The driver window's lift on the tire loop, 1.0 with it up.
     pub(super) road_lift: f64,
+    road_pan: f64,
     pub(super) engine_duck: f64,
     pub(super) fades: FadeScheduler,
     pub(super) key_filter: Option<KeyProbe>,
@@ -404,6 +413,7 @@ impl HearkenBackend {
             engine_last_rpm: ENGINE_RPM_IDLE,
             engine_last_throttle: 0.0,
             road_lift: 1.0,
+            road_pan: 0.0,
             engine_duck: 1.0,
             fades: FadeScheduler::new(),
             key_filter: None,
@@ -601,7 +611,12 @@ impl HearkenBackend {
         let bus = self
             .new_traffic_bus(channel)
             .unwrap_or_else(|| loop_bus(channel));
-        let Some(sound) = self.start_sfx(key, bus, Start::LOOP.volume(0.0)) else {
+        let pan = if channel == CH_ROAD {
+            self.road_pan as f32
+        } else {
+            0.0
+        };
+        let Some(sound) = self.start_sfx(key, bus, Start::LOOP.volume(0.0).pan(pan)) else {
             return;
         };
         if Self::is_weather_channel(channel) {
@@ -650,9 +665,13 @@ impl HearkenBackend {
     }
 
     pub(super) fn set_loop_pan(&mut self, channel: u32, pan: f64) {
+        let pan = pan.clamp(-1.0, 1.0);
+        if channel == CH_ROAD {
+            // Keep the lane offset when a stop silences the road loop.
+            self.road_pan = pan;
+        }
         if let Some(entry) = self.loops.get(&channel) {
-            self.audio
-                .set_pan_over(entry.sound, pan.clamp(-1.0, 1.0) as f32, 0);
+            self.audio.set_pan_over(entry.sound, pan as f32, 0);
         }
     }
 
@@ -804,18 +823,13 @@ impl HearkenBackend {
     }
 
     pub(super) fn set_road_noise(&mut self, speed_mps: f64) {
-        let gain = (speed_mps / 30.0).min(1.0);
+        let gain = (speed_mps.abs() / 30.0).min(1.0);
         if gain < 0.02 {
             self.stop_loop(CH_ROAD, 500);
             return;
         }
         self.start_loop(CH_ROAD, "vehicle/road", gain * self.road_lift, 400);
-        let Some(entry) = self.loops.get_mut(&CH_ROAD) else {
-            return;
-        };
-        let rate = 0.4 + 0.9 * (speed_mps / 30.0).min(1.0);
-        entry.rate = Some(rate);
-        self.audio.set_pitch_over(entry.sound, rate as f32, 120);
+        self.set_loop_rate(CH_ROAD, 0.80 + 0.26 * gain);
     }
 
     // -- volume control ---------------------------------------------------------
