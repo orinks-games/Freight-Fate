@@ -55,10 +55,7 @@ impl Offline {
         let renderer = renderer.as_mut().expect("offline renderer started");
         renderer.on_start_processing();
         renderer.process(&mut interleaved, 2);
-        interleaved
-            .chunks_exact(2)
-            .map(|frame| [frame[0], frame[1]])
-            .collect()
+        interleaved.as_chunks::<2>().0.to_vec()
     }
 
     fn change_sample_rate(&self, rate: u32) {

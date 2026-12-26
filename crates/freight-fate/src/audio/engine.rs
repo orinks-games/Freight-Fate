@@ -428,10 +428,11 @@ impl Audio for AudioEngine {
                 ("cab/switch_radio", "radio"),
             ] {
                 let candidate = format!("controls/{truck}/{kind}");
-                let resolved = self
-                    .asset_exists(&candidate)
-                    .then_some(candidate)
-                    .unwrap_or_default();
+                let resolved = if self.asset_exists(&candidate) {
+                    candidate
+                } else {
+                    String::new()
+                };
                 self.resolved_control_keys
                     .insert(semantic.to_string(), resolved);
             }

@@ -324,8 +324,12 @@ mod tests {
                     Some(96000)
                 );
                 let samples: Vec<_> = wav[44..]
-                    .chunks_exact(4)
-                    .map(|s| f64::from(i16::from_le_bytes([s[0], s[1]])))
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
+                    .map(|&[left_low, left_high, ..]| {
+                        f64::from(i16::from_le_bytes([left_low, left_high]))
+                    })
                     .collect();
                 let mut phase = (0.0, 0.0);
                 for (i, x) in samples.iter().enumerate() {
