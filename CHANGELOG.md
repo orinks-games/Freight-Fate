@@ -175,6 +175,7 @@
 
 ### Improved
 
+- **You can hear your trailer being exchanged, loaded or unloaded.** Press Enter or A to finish early. The same time goes on your logbook.
 - **You stay in the cab when you park at a rest stop.** Press T or hold the right bumper and press D-pad down to open services.
 - **Before you sleep in the cab, you hear how much fuel you’ll use.** Leaving heat or air conditioning off in extreme weather makes sleep less restful.
 - **The APU now runs the cab fan, heat and air conditioning with the engine off.** Press Alt+U while parked and Alt+Z to change fan speed.

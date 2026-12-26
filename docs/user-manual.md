@@ -451,6 +451,10 @@ Your record affects those opportunities. A citation costs four reputation points
 
 Before you can deliver the load, you have to collect it. That first drive is an empty drive: you're traveling from wherever your truck is parked to the pickup, without cargo. Stop at the gate and check in before loading or collecting the trailer. Check-in uses 15 on-duty minutes. Live loading takes about 60 minutes of game time, which passes in a short wait.
 
+Loading or unloading plays for seven seconds. Listen for the pallet jack and forklift, the tanker valves, or the cattle moving up and down the ramp. A trailer swap takes eight seconds. You can hear the air lines disconnect and the fifth wheel lock onto the next trailer.
+
+To finish early, press Enter or A on the controller, or use the usual select gesture on a touch screen. Skipping the sound keeps the same time on your logbook.
+
 ### Drop and hook, and the walk-around
 
 A staged trailer takes about 25 minutes to hook. Before taking it, use Walk around the trailer to check its lamps, brakes, and tires. If you refuse a defective trailer, the yard needs about half an hour to replace it. Taking it anyway means you'll be carrying that defect into any inspection.

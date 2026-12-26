@@ -178,7 +178,9 @@ Cab recordings include the driver’s window, climate controls, wipers, rain on 
 | Rest stop at night | `poi/rest_stop_night.ogg` | Parked rest-stop ambience loop |
 | Weigh station lane | `poi/weigh_station_lane.ogg` | Parked weigh-station lane ambience loop |
 | Facility gate | `poi/facility_gate.ogg` | ElevenLabs-generated loading-dock gate ambience loop |
-| Dock and deliver | `poi/dock_and_deliver.ogg` | Destination docking action cue |
+| Trailer exchanges | `poi/{swap_loaded,swap_empty}.ogg` | Original fifth wheel, landing gear and air line takes generated with OpenAI Sound for Freight Fate. Mixed into two eight-second exchanges with MIT KEMAR positioning. |
+| Loading and unloading | `poi/{freight,bulk,cattle}_{load,unload}.ogg` | Original dock, tanker and cattle takes generated with OpenAI Sound for Freight Fate. Edited into six seven-second scenes moving toward or away from the cab with MIT KEMAR positioning. |
+| Dock and deliver (fallback) | `poi/dock_and_deliver.ogg` | Destination docking action cue |
 | Main menu, night | `ambient/menu_night_lot.ogg` | ElevenLabs-generated truck-stop-at-night ambience loop |
 | Main menu, owner-operator by day | `ambient/menu_yard.ogg` | ElevenLabs-generated loop of one rig idling in a truck yard |
 | Main menu, company driver by day | `ambient/menu_dispatch_office.ogg` | ElevenLabs-generated trucking dispatch office ambience loop |
