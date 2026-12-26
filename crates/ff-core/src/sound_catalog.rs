@@ -28,9 +28,7 @@
 mod cab_and_road;
 pub mod demo;
 
-use cab_and_road::{CAB_EQUIPMENT, MONO_DIRECTIONS, ROAD_WEATHER, WINDSHIELD};
-
-use crate::models::freight_handling::FreightHandling;
+use cab_and_road::{MONO_DIRECTIONS, WINDSHIELD};
 
 /// The stop bar's continuous tone. It has to be unmistakable -- it is the cue a
 /// driver stops the truck by -- but at 0.85 it sat well above every
@@ -411,18 +409,6 @@ const AIR: SoundCategory = SoundCategory {
              is rough on the load.",
         ),
         SoundEntry::new(
-            "Brake pedal air",
-            &[Cue::new("vehicle/brake_air").volume(0.55)],
-            "A short burst of air as the service brake is applied while rolling.",
-        ),
-        SoundEntry::new(
-            "Service brake air release",
-            &[Cue::new("vehicle/brake_hiss_bed")
-                .volume(0.175)
-                .fade_loop_ms(560)],
-            "The short sigh of air as the service brake pedal is released.",
-        ),
-        SoundEntry::new(
             "Tire screech",
             &[Cue::new("vehicle/tire_screech").volume(0.9)],
             "The tires have lost their grip on the road. Ease off the brake, \
@@ -484,21 +470,6 @@ const ENGINE_BRAKE: SoundCategory = SoundCategory {
              grade.",
         )
         .when("Manual transmission only."),
-        SoundEntry::new(
-            "Gear change",
-            &[Cue::new("vehicle/gear_shift")],
-            "The sound of the transmission taking a gear.",
-        ),
-        SoundEntry::new(
-            "Manual range split",
-            &[Cue::new("cab/splitter_click")],
-            "The pneumatic click when the manual transmission switches between low and high ranges.",
-        ),
-        SoundEntry::new(
-            "Reverse beeper",
-            &[Cue::new("vehicle/reverse").volume(0.4).hold_s(2.4)],
-            "The repeating exterior beeper while the truck backs up.",
-        ),
         // The assist earcons are synthesized in
         // states/driving_core/assist_cues.rs and played at full volume,
         // centred (driving_events/cruise.rs, driving_updates/curve_servo.rs).
@@ -566,8 +537,11 @@ const RAMPS: SoundCategory = SoundCategory {
         ),
         SoundEntry::new(
             "Crossing traffic",
-            &[Cue::new("traffic/car_cross").pan(-0.4)],
-            "A car heard off to one side at the ramp intersection.",
+            &[Cue::new("traffic/car_loop")
+                .volume(0.80)
+                .rate(0.95)
+                .hold_s(3.0)],
+            "A car engine at the crossroad ahead.",
         ),
     ],
 };
@@ -801,46 +775,6 @@ const LOAD: SoundCategory = SoundCategory {
     name: "The load",
     entries: &[
         SoundEntry::new(
-            "Drop and hook at pickup",
-            &[Cue::new(FreightHandling::SwapLoaded.cue()).stoppable()],
-            "At the drop yard, you leave an empty trailer and hook the loaded one.",
-        ),
-        SoundEntry::new(
-            "Drop and hook at delivery",
-            &[Cue::new(FreightHandling::SwapEmpty.cue()).stoppable()],
-            "At the receiver's drop yard, you leave the loaded trailer and hook an empty.",
-        ),
-        SoundEntry::new(
-            "Loading at the dock",
-            &[Cue::new(FreightHandling::FreightLoad.cue()).stoppable()],
-            "The shipper puts freight on the trailer while you wait at the dock.",
-        ),
-        SoundEntry::new(
-            "Unloading at the dock",
-            &[Cue::new(FreightHandling::FreightUnload.cue()).stoppable()],
-            "The receiver takes freight off the trailer while you wait at the dock.",
-        ),
-        SoundEntry::new(
-            "Loading a tank trailer",
-            &[Cue::new(FreightHandling::BulkLoad.cue()).stoppable()],
-            "The shipper pumps liquid cargo into the tank trailer.",
-        ),
-        SoundEntry::new(
-            "Unloading a tank trailer",
-            &[Cue::new(FreightHandling::BulkUnload.cue()).stoppable()],
-            "The receiver pumps liquid cargo out of the tank trailer.",
-        ),
-        SoundEntry::new(
-            "Loading cattle",
-            &[Cue::new(FreightHandling::CattleLoad.cue()).stoppable()],
-            "Cattle walk up the chute into the trailer.",
-        ),
-        SoundEntry::new(
-            "Unloading cattle",
-            &[Cue::new(FreightHandling::CattleUnload.cue()).stoppable()],
-            "Cattle walk out of the trailer at the receiver's chute.",
-        ),
-        SoundEntry::new(
             "Surge",
             &[Cue::new("vehicle/liquid_wash").volume(0.55).hold_s(3.0)],
             "Liquid running back and forth inside a tank trailer. It builds \
@@ -876,8 +810,6 @@ pub const CATALOG: &[SoundCategory] = &[
     ENFORCEMENT,
     LOAD,
     WINDSHIELD,
-    CAB_EQUIPMENT,
-    ROAD_WEATHER,
     MONO_DIRECTIONS,
 ];
 

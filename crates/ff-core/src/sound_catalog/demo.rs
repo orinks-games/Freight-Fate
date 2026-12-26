@@ -11,13 +11,15 @@
 //! started it, and routing every held demo cue through that one mechanism is what
 //! makes that true here without a second watchdog to get wrong.
 //!
-//! Short one-shots finish on their own. Their measured length prevents
-//! overlapping replays of the same entry. Longer, stoppable one-shots
-//! keep a handle so selecting another cue or leaving can stop them.
+//! A one-shot is the opposite case: it is handed to the mixer and there is no
+//! handle to take it back with. So the demo tracks how long its own cues will
+//! sound for (`asset_length_s` measures the clips) and refuses to start the
+//! same entry again while they are still sounding. Two copies of the yawn a
+//! half-second apart sound different from a single cue on the road.
 //!
 //! Port of `freight_fate/sound_demo.py`. The audio facade is reached through
-//! [`DemoAudio`]. The clip-length lookup is injected, so this sequencer needs
-//! no audio device.
+//! [`DemoAudio`] (with an injected clip-length lookup) so this sequencer
+//! needs no audio device.
 
 use super::{Cue, SoundEntry};
 
@@ -38,16 +40,6 @@ pub trait DemoAudio {
     fn set_loop_rate(&mut self, _channel: i32, _rate: f64) {}
     /// Fire a one-shot.
     fn play(&mut self, key: &str, volume: f64, pan: f64);
-    /// Play a centered loop and immediately start its release.
-    fn play_fading_loop(&mut self, key: &str, volume: f64, _fade_ms: u32) {
-        self.play(key, volume, 0.0);
-    }
-    /// Start a one-shot whose playback can be stopped.
-    fn play_stoppable(&mut self, key: &str, volume: f64, pan: f64) {
-        self.play(key, volume, pan);
-    }
-    fn keep_stoppable(&mut self, _key: &str) {}
-    fn stop_stoppable(&mut self, _key: &str) {}
     /// Whether `key` resolves to anything this build can play.
     fn has_asset(&self, key: &str) -> bool;
 }
@@ -64,7 +56,6 @@ pub struct SoundDemo {
     hold_volume: f64,
     hold_until: f64,
     sounding_until: f64,
-    stoppable_key: Option<&'static str>,
 }
 
 impl SoundDemo {
@@ -78,7 +69,6 @@ impl SoundDemo {
             hold_volume: 1.0,
             hold_until: 0.0,
             sounding_until: 0.0,
-            stoppable_key: None,
         }
     }
 
@@ -96,16 +86,14 @@ impl SoundDemo {
 
     /// Play `entry` from the top, cancelling whatever was running.
     ///
-    /// A repeat restarts a stoppable cue and leaves a short one-shot alone
-    /// until it finishes.
+    /// A repeat of the entry already sounding is ignored rather than layered
+    /// on top of itself: the mixer gives back no handle for a one-shot, so
+    /// the only way not to double it is not to start it.
     pub fn start(&mut self, audio: &mut dyn DemoAudio, entry: &SoundEntry) {
         if let Some(current) = &self.entry {
             // The Python compared by identity; catalog names are unique, so
             // the name is the same test here.
-            if current.name == entry.name
-                && self.elapsed < self.sounding_until
-                && self.stoppable_key.is_none()
-            {
+            if current.name == entry.name && self.elapsed < self.sounding_until {
                 return;
             }
         }
@@ -143,17 +131,13 @@ impl SoundDemo {
             && self.hold_key.is_empty()
             && self.elapsed >= self.sounding_until
         {
-            self.release_stoppable(audio);
             self.entry = None;
-        } else if let Some(key) = self.stoppable_key {
-            audio.keep_stoppable(key);
         }
     }
 
     /// End the demo now and release anything it was holding.
     pub fn stop(&mut self, audio: &mut dyn DemoAudio) {
         self.release(audio);
-        self.release_stoppable(audio);
         self.entry = None;
         self.pending.clear();
         self.elapsed = 0.0;
@@ -176,8 +160,6 @@ impl SoundDemo {
             };
             let tail = if cue.hold_s > 0.0 {
                 cue.hold_s
-            } else if cue.fade_loop_ms > 0 {
-                f64::from(cue.fade_loop_ms) / 1000.0
             } else {
                 (self.asset_length_s)(key)
             };
@@ -207,21 +189,7 @@ impl SoundDemo {
             self.hold_until = self.elapsed + cue.hold_s;
             return;
         }
-        if cue.fade_loop_ms > 0 {
-            audio.play_fading_loop(key, cue.volume, cue.fade_loop_ms);
-        } else if cue.stoppable {
-            self.release_stoppable(audio);
-            audio.play_stoppable(key, cue.volume, cue.pan);
-            self.stoppable_key = Some(key);
-        } else {
-            audio.play(key, cue.volume, cue.pan);
-        }
-    }
-
-    fn release_stoppable(&mut self, audio: &mut dyn DemoAudio) {
-        if let Some(key) = self.stoppable_key.take() {
-            audio.stop_stoppable(key);
-        }
+        audio.play(key, cue.volume, cue.pan);
     }
 
     /// `cue.key` where it exists, else its fallback, else nothing.

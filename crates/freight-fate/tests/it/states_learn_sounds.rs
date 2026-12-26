@@ -11,7 +11,7 @@ use crate::states_main_menu_support::*;
 use ff_core::sound_catalog::{Cue, SoundCategory, SoundEntry, CATALOG};
 use freight_fate::app::testing::TestApp;
 use freight_fate::audio::{Audio, AudioError, SustainLoopSpec, VolumeUpdate, JAKE_RECORDED_KEY};
-use freight_fate::states::base::{InputEvent, Key, Menu, Mods, State};
+use freight_fate::states::base::{Key, Menu, State};
 use freight_fate::states::driving_core::siren::SIGNATURE_KEY;
 use freight_fate::states::driving_menu_states::DriveRef;
 use freight_fate::states::driving_pause_states::PauseMenuState;
@@ -26,7 +26,6 @@ struct DemoCalls {
     holds: Vec<(String, f64)>,
     rates: Vec<(u32, f64)>,
     released: usize,
-    stopped: Vec<String>,
 }
 
 type DemoLog = Rc<RefCell<DemoCalls>>;
@@ -122,9 +121,7 @@ impl Audio for DemoAudio {
     fn cue_held(&self, _name: &str) -> bool {
         false
     }
-    fn release_cue(&mut self, name: &str) {
-        self.log.borrow_mut().stopped.push(name.to_string());
-    }
+    fn release_cue(&mut self, _name: &str) {}
     fn engine_start_with(&mut self, _play_start_sound: bool) {}
     fn engine_stop_with(&mut self, _shutdown_sound: bool) {}
     fn update(&mut self, _dt: f64) {}
@@ -232,23 +229,15 @@ fn test_enter_plays_the_entrys_cue_with_its_volume_and_pan() {
 }
 
 #[test]
-fn learn_blower_steps_play_at_the_live_rates() {
+fn windshield_rain_reference_uses_its_live_rate() {
     use freight_fate::audio::CH_ALERT;
 
     let mut app = TestApp::new();
     let log = DemoAudio::install(&mut app);
-    let category = CATALOG
-        .iter()
-        .find(|c| c.name == "Cab and trailer equipment")
-        .unwrap();
+    let category = CATALOG.iter().find(|c| c.name == "Windshield").unwrap();
     app.push_state(LearnSoundCategoryState::new(*category));
-    select::<Cat>(&mut app, "Cab blower speeds");
-    app.tick(1.6);
-    app.tick(1.6);
-    assert_eq!(
-        log.borrow().rates,
-        [(CH_ALERT, 0.85), (CH_ALERT, 1.0), (CH_ALERT, 1.15)]
-    );
+    select::<Cat>(&mut app, "Light rain on the windshield");
+    assert_eq!(log.borrow().rates, [(CH_ALERT, 0.92)]);
 }
 
 #[test]
@@ -256,49 +245,15 @@ fn held_weather_reference_follows_weather_volume_with_gameplay_cues_muted() {
     let Some(mut r) = recordings_rig() else {
         return;
     };
+    const KEY: &str = ff_core::cab_sounds::RAIN_GLASS_LIGHT_KEY;
+    ff_core::cab_sounds::register_missing_cab_sounds(|key| r.engine.has_asset(key));
     r.engine
         .set_volumes(&VolumeUpdate::default().master(1.0).sfx(0.0).weather(0.4));
-    r.engine.hold_alert_with("weather/rain_light", 0.5, 0);
-    let channel = r.channel("weather/rain_light");
+    r.engine.hold_alert_with(KEY, 0.5, 0);
+    let channel = r.channel(KEY);
     assert!((r.rec.last_mix(channel).unwrap().gain - 0.2).abs() < 1e-6);
     r.engine.set_volumes(&VolumeUpdate::default().weather(0.0));
     assert_eq!(r.rec.last_mix(channel).unwrap().gain, 0.0);
-}
-
-#[test]
-fn freight_sample_restarts_on_a_fresh_press_and_stops_on_move_and_back() {
-    let mut app = TestApp::new();
-    let log = DemoAudio::install(&mut app);
-    let category = CATALOG.iter().find(|c| c.name == "The load").unwrap();
-    app.push_state(LearnSoundCategoryState::new(*category));
-    select::<Cat>(&mut app, "Drop and hook at pickup");
-    app.dispatch_to_state(&InputEvent::KeyDown {
-        key: Key::Return,
-        mods: Mods::NONE,
-        text: None,
-        repeat: true,
-    });
-    assert!(
-        log.borrow().stopped.is_empty(),
-        "held Enter restarted playback"
-    );
-
-    key(&mut app, Key::Return);
-    key(&mut app, Key::Down);
-    key(&mut app, Key::Return);
-    key(&mut app, Key::Escape);
-    let samples: Vec<String> = played(&log)
-        .into_iter()
-        .filter(|key| key.starts_with("poi/swap_"))
-        .collect();
-    assert_eq!(
-        samples,
-        ["poi/swap_loaded", "poi/swap_loaded", "poi/swap_empty"]
-    );
-    assert_eq!(
-        log.borrow().stopped,
-        ["poi/swap_loaded", "poi/swap_loaded", "poi/swap_empty"]
-    );
 }
 
 #[test]

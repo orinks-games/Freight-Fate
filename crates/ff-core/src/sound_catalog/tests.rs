@@ -140,8 +140,6 @@ const EXPECTED_CATEGORIES: &[&str] = &[
     "Enforcement",
     "The load",
     "Windshield",
-    "Cab and trailer equipment",
-    "Weather and road surface",
     "Mono directions",
 ];
 
@@ -152,29 +150,15 @@ fn test_all_categories_are_present_in_order() {
 }
 
 #[test]
-fn informative_cab_weather_and_mono_cues_have_playable_reference_samples() {
+fn new_actionable_cues_have_playable_reference_samples() {
     let keys = catalog_keys();
     for key in [
-        "cab/wiper_swipe_low_a",
-        "cab/wiper_swipe_high_a",
         "cab/wiper_squeak_low_a",
-        "cab/wiper_squeak_high_a",
-        "cab/fan",
-        "vehicle/apu_diesel",
-        "vehicle/reefer_unit",
-        "vehicle/reefer_compressor",
-        "vehicle/tread_hum",
-        "vehicle/tire_spray",
         "cab/rain_glass_light",
+        "cab/rain_glass_medium",
         "cab/rain_glass_ice",
-        "weather/rain_ice",
-        "weather/snow_wind",
-        "vehicle/brake_air",
-        "vehicle/gear_shift",
-        "vehicle/reverse",
-        "vehicle/brake_hiss_bed",
-        "cab/splitter_click",
-        "traffic/car_cross",
+        "vehicle/brake_squeal",
+        "traffic/car_loop",
         "guide/mono_left",
         "guide/mono_right",
     ] {
@@ -190,19 +174,44 @@ fn informative_cab_weather_and_mono_cues_have_playable_reference_samples() {
 }
 
 #[test]
-fn maneuver_references_use_the_live_cue_shapes() {
-    let reverse = entry_by_name("Reverse beeper").unwrap().plays[0];
-    assert_eq!(reverse.volume, 0.4);
-    assert!(reverse.hold_s > 0.0);
-    let hiss = entry_by_name("Service brake air release").unwrap().plays[0];
-    assert_eq!(hiss.fade_loop_ms, 560);
-    assert_eq!(hiss.volume, 0.175);
-    let splitter = entry_by_name("Manual range split").unwrap().plays[0];
-    assert_eq!(splitter.volume, 1.0);
-    assert_eq!(splitter.hold_s, 0.0);
+fn crossing_traffic_reference_uses_the_live_cue_shape() {
     let crossing = entry_by_name("Crossing traffic").unwrap().plays[0];
-    assert_eq!(crossing.volume, 1.0);
-    assert_eq!(crossing.pan, -0.4);
+    assert_eq!(crossing.key, "traffic/car_loop");
+    assert_eq!(crossing.volume, 0.8);
+    assert_eq!(crossing.rate, 0.95);
+    assert_eq!(crossing.pan, 0.0);
+    assert!(crossing.hold_s > 0.0);
+}
+
+#[test]
+fn routine_sounds_are_excluded_from_the_reference() {
+    use crate::models::freight_handling::FreightHandling;
+
+    let keys = catalog_keys();
+    for key in [
+        "vehicle/apu_start",
+        "vehicle/apu_diesel",
+        "vehicle/apu_stop",
+        "cab/fan",
+        "vehicle/reefer_compressor",
+        "vehicle/turbo_spool",
+        "vehicle/reverse",
+        "vehicle/brake_hiss_bed",
+        "vehicle/gear_shift",
+        "cab/splitter_click",
+        "cab/wiper_swipe",
+        "cab/wiper_squeak_high_a",
+        "cab/rain_glass_heavy",
+        "weather/rain_heavy",
+        "vehicle/tread_hum",
+        "vehicle/tire_spray",
+    ]
+    .into_iter()
+    .chain(FreightHandling::ALL.map(FreightHandling::cue))
+    {
+        assert!(is_excluded(key), "{key} is missing an exclusion");
+        assert!(!keys.contains(key), "{key} is still in the reference");
+    }
 }
 
 #[test]

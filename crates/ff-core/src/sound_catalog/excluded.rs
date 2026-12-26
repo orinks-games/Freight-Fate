@@ -4,6 +4,14 @@
 const DRIVER_WINDOW: &str =
     "The driver window, right after the key that moved it, which says what changed.";
 
+const FREIGHT_HANDLING: &str =
+    "Loading, unloading, or swapping a trailer while waiting at a facility.";
+const EQUIPMENT: &str = "Ordinary cab or trailer equipment operation.";
+const MANEUVER: &str = "Routine response to a driving control.";
+const WIPERS: &str = "Routine wiper motion or a variation of the dry wiper squeak.";
+const ROAD_WEATHER: &str =
+    "Ambient road or weather sound. Distinct windshield conditions have their own entries.";
+
 // What is deliberately not taught, and why. An exclusion is a decision on the
 // record, not a gap: the completeness test fails on any played cue that is
 // neither catalogued above nor listed here. A trailing "/*" excludes a whole
@@ -13,6 +21,49 @@ const DRIVER_WINDOW: &str =
 // bed itself, by its everyday name) and as Where you sit in the lane (its
 // pan, which is what teaches a decision).
 pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
+    ("poi/swap_loaded", FREIGHT_HANDLING),
+    ("poi/swap_empty", FREIGHT_HANDLING),
+    ("poi/freight_load", FREIGHT_HANDLING),
+    ("poi/freight_unload", FREIGHT_HANDLING),
+    ("poi/bulk_load", FREIGHT_HANDLING),
+    ("poi/bulk_unload", FREIGHT_HANDLING),
+    ("poi/cattle_load", FREIGHT_HANDLING),
+    ("poi/cattle_unload", FREIGHT_HANDLING),
+    ("cab/fan", EQUIPMENT),
+    ("vehicle/apu_start", EQUIPMENT),
+    ("vehicle/apu_stop", EQUIPMENT),
+    ("vehicle/apu_diesel", EQUIPMENT),
+    ("vehicle/reefer_engage", EQUIPMENT),
+    ("vehicle/reefer_unit", EQUIPMENT),
+    ("vehicle/reefer_compressor", EQUIPMENT),
+    ("vehicle/turbo_spool", EQUIPMENT),
+    ("vehicle/turbo_blowoff", EQUIPMENT),
+    ("vehicle/brake_hiss_bed", MANEUVER),
+    ("vehicle/gear_shift", MANEUVER),
+    ("vehicle/reverse", MANEUVER),
+    ("cab/splitter_click", MANEUVER),
+    ("cab/wiper_swipe", WIPERS),
+    ("cab/wiper_swipe_low_a", WIPERS),
+    ("cab/wiper_swipe_low_b", WIPERS),
+    ("cab/wiper_swipe_high_a", WIPERS),
+    ("cab/wiper_swipe_high_b", WIPERS),
+    ("cab/wiper_squeak_high_a", WIPERS),
+    ("cab/wiper_squeak_high_b", WIPERS),
+    ("vehicle/tread_hum", ROAD_WEATHER),
+    ("vehicle/tire_spray", ROAD_WEATHER),
+    ("weather/rain_light", ROAD_WEATHER),
+    ("weather/rain_heavy", ROAD_WEATHER),
+    ("weather/rain_ice", ROAD_WEATHER),
+    ("weather/snow_wind", ROAD_WEATHER),
+    ("weather/wind", ROAD_WEATHER),
+    ("weather/thunder", ROAD_WEATHER),
+    ("weather/cab_roof_light", ROAD_WEATHER),
+    ("weather/cab_roof_heavy", ROAD_WEATHER),
+    ("weather/cab_roof_ice", ROAD_WEATHER),
+    (
+        "cab/rain_glass_heavy",
+        "A heavier variation of the windshield rain reference.",
+    ),
     (
         "action/*",
         "Replacement files for logical driving cues and menu feedback.",
@@ -70,18 +121,6 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     (
         "weather/fog_horn",
         "Legacy fog bed. Fog is now conveyed by driving callouts.",
-    ),
-    (
-        "weather/cab_roof_light",
-        "Recording used for the light rain outside lesson.",
-    ),
-    (
-        "weather/cab_roof_heavy",
-        "Recording used for the heavy rain outside lesson.",
-    ),
-    (
-        "weather/cab_roof_ice",
-        "Recording used for the freezing rain outside lesson.",
     ),
     // Includes occasional wildlife calls as well as the continuous outside beds.
     ("ambient/*", "Scene, not a cue: no decision attached."),
@@ -267,8 +306,8 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     // vehicle sounds like a vehicle where it is, and the bed under them is
     // the road being as busy as it is.
     (
-        "traffic/car_loop",
-        "A vehicle near the cab sounds like one, where it is.",
+        "traffic/car_cross",
+        "A cross-traffic reaction that accompanies a spoken violation report.",
     ),
     ("traffic/pickup_loop", "As the car loop."),
     ("traffic/box_truck_loop", "As the car loop."),

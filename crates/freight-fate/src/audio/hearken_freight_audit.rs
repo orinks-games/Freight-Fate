@@ -4,7 +4,6 @@ use std::fmt::Write as _;
 use std::path::Path;
 
 use ff_core::models::freight_handling::FreightHandling;
-use ff_core::sound_catalog::demo::DemoAudio;
 use ff_core::sound_catalog::demo::SoundDemo;
 use ff_core::sound_catalog::{catalog_entries, Cue, SoundEntry, CATALOG};
 use hearken::audio::{GainCurve, KiraBackend, PanLaw, Sound, Start};
@@ -18,6 +17,171 @@ const SAMPLE_RATE: u32 = 48_000;
 const BLOCK: usize = 2432;
 const BLOCK_SECONDS: f64 = BLOCK as f64 / SAMPLE_RATE as f64;
 const MIN_RMS: f64 = 0.0002;
+const BRAKE_RELEASE_KEY: &str = "vehicle/brake_hiss_bed";
+const BRAKE_RELEASE_MS: u32 = 560;
+
+// These fixtures preserve audition coverage for routine sounds outside the reference.
+const AUDIT_ONLY: &[SoundEntry] = &[
+    SoundEntry::new(
+        "Wet wipers, low",
+        &[
+            Cue::new("cab/wiper_swipe_low_a")
+                .volume(0.28)
+                .fallback("cab/wiper_swipe"),
+            Cue::new("cab/wiper_swipe_low_b")
+                .volume(0.28)
+                .delay_s(1.4)
+                .fallback("cab/wiper_swipe"),
+        ],
+        "",
+    ),
+    SoundEntry::new(
+        "Wet wipers, high",
+        &[
+            Cue::new("cab/wiper_swipe_high_a")
+                .volume(0.40)
+                .fallback("cab/wiper_swipe"),
+            Cue::new("cab/wiper_swipe_high_b")
+                .volume(0.40)
+                .delay_s(0.75)
+                .fallback("cab/wiper_swipe"),
+        ],
+        "",
+    ),
+    SoundEntry::new(
+        "Dry wipers, high",
+        &[
+            Cue::new("cab/wiper_squeak_high_a")
+                .volume(0.55)
+                .fallback("cab/wiper_squeak"),
+            Cue::new("cab/wiper_squeak_high_b")
+                .volume(0.55)
+                .delay_s(0.75)
+                .fallback("cab/wiper_squeak"),
+        ],
+        "",
+    ),
+    SoundEntry::new(
+        "Storm rain on the windshield",
+        &[Cue::new("cab/rain_glass_heavy")
+            .volume(0.50)
+            .rate(0.95)
+            .hold_s(3.0)],
+        "",
+    ),
+    SoundEntry::new(
+        "Cab blower speeds",
+        &[
+            Cue::new("cab/fan").volume(0.25).rate(0.85).hold_s(1.5),
+            Cue::new("cab/fan").volume(0.40).delay_s(1.6).hold_s(1.5),
+            Cue::new("cab/fan")
+                .volume(0.60)
+                .rate(1.15)
+                .delay_s(3.2)
+                .hold_s(1.6),
+        ],
+        "",
+    ),
+    SoundEntry::new(
+        "Auxiliary power unit",
+        &[
+            Cue::new("vehicle/apu_start").volume(0.35),
+            Cue::new("vehicle/apu_diesel")
+                .volume(0.235)
+                .delay_s(1.05)
+                .hold_s(3.0),
+            Cue::new("vehicle/apu_stop").volume(0.35).delay_s(4.05),
+        ],
+        "",
+    ),
+    SoundEntry::new(
+        "Reefer holding temperature",
+        &[Cue::new("vehicle/reefer_unit").volume(0.18).hold_s(3.0)],
+        "",
+    ),
+    SoundEntry::new(
+        "Reefer compressor working",
+        &[
+            Cue::new("vehicle/reefer_engage").volume(0.22),
+            Cue::new("vehicle/reefer_compressor")
+                .volume(0.26)
+                .hold_s(3.0),
+        ],
+        "",
+    ),
+    SoundEntry::new(
+        "Turbo boost and release",
+        &[
+            Cue::new("vehicle/turbo_spool").volume(0.28).hold_s(2.0),
+            Cue::new("vehicle/turbo_blowoff").volume(0.40).delay_s(2.06),
+        ],
+        "",
+    ),
+    SoundEntry::new(
+        "Tire tread hum",
+        &[Cue::new("vehicle/tread_hum")
+            .volume(0.70)
+            .rate(1.06)
+            .hold_s(3.0)],
+        "",
+    ),
+    SoundEntry::new(
+        "Tire spray",
+        &[Cue::new("vehicle/tire_spray")
+            .volume(0.44)
+            .rate(1.07)
+            .hold_s(3.0)],
+        "",
+    ),
+    SoundEntry::new(
+        "Light rain outside",
+        &[Cue::new("weather/rain_light").hold_s(3.0)],
+        "",
+    ),
+    SoundEntry::new(
+        "Heavy rain outside",
+        &[Cue::new("weather/rain_heavy").hold_s(3.0)],
+        "",
+    ),
+    SoundEntry::new(
+        "Freezing rain outside",
+        &[Cue::new("weather/rain_ice").hold_s(3.0)],
+        "",
+    ),
+    SoundEntry::new(
+        "Snow wind",
+        &[Cue::new("weather/snow_wind").hold_s(3.0)],
+        "",
+    ),
+    SoundEntry::new(
+        "Strong wind",
+        &[Cue::new("weather/wind").volume(0.9).hold_s(3.0)],
+        "",
+    ),
+    SoundEntry::new("Thunder", &[Cue::new("weather/thunder")], ""),
+    SoundEntry::new(
+        "Brake pedal air",
+        &[Cue::new("vehicle/brake_air").volume(0.55)],
+        "",
+    ),
+    SoundEntry::new(
+        "Service brake air release",
+        &[Cue::new(BRAKE_RELEASE_KEY).volume(0.175)],
+        "",
+    ),
+    SoundEntry::new("Gear change", &[Cue::new("vehicle/gear_shift")], ""),
+    SoundEntry::new(
+        "Cross-traffic violation reaction",
+        &[Cue::new("traffic/car_cross").pan(-0.4)],
+        "",
+    ),
+    SoundEntry::new("Manual range split", &[Cue::new("cab/splitter_click")], ""),
+    SoundEntry::new(
+        "Reverse beeper",
+        &[Cue::new("vehicle/reverse").volume(0.4).hold_s(2.4)],
+        "",
+    ),
+];
 
 fn frame_count(seconds: f64) -> usize {
     (seconds * f64::from(SAMPLE_RATE)).round() as usize
@@ -32,6 +196,11 @@ fn offline_mixer() -> AudioEngine {
     AudioEngine::with_backend(Box::new(HearkenBackend::with_backend(Box::new(kira))))
 }
 
+fn start_brake_release(audio: &mut AudioEngine, key: &str, gain: f64) {
+    audio.start_loop_with(super::CH_BRAKE, key, gain, 0);
+    audio.stop_loop_with(super::CH_BRAKE, BRAKE_RELEASE_MS);
+}
+
 #[test]
 fn brake_release_fades_from_audible_gain_when_started_and_stopped_together() {
     let key = "test_brake_release_gain";
@@ -41,7 +210,7 @@ fn brake_release_fades_from_audible_gain_when_started_and_stopped_together() {
         "wav",
     );
     let mut audio = offline_mixer();
-    DemoAudioBridge::new(&mut audio).play_fading_loop(key, 0.175, 560);
+    start_brake_release(&mut audio, key, 0.175);
     ff_core::assets_pack::unregister_generated_sound(key);
     let output = render(&mut audio, frame_count(0.7));
     assert!(peak(&output[..frame_count(0.1)]) > 0.01);
@@ -58,6 +227,15 @@ fn start_cue(key: &str, sfx: f64) -> AudioEngine {
 
 fn render_reference(entry: &SoundEntry) -> Option<Vec<[f32; 2]>> {
     let mut audio = offline_mixer();
+    if let [cue] = entry.plays {
+        if cue.key == BRAKE_RELEASE_KEY {
+            if !audio.has_asset(cue.key) {
+                return None;
+            }
+            start_brake_release(&mut audio, cue.key, cue.volume);
+            return Some(render(&mut audio, frame_count(0.71)));
+        }
+    }
     let mut demo = SoundDemo::new(asset_length_s);
     let mut bridge = DemoAudioBridge::new(&mut audio);
     if !demo.can_play(&bridge, entry) {
@@ -90,10 +268,11 @@ fn render_original(cue: &Cue, limit_s: f64) -> Option<Vec<[f32; 2]>> {
             )
         })
     })?;
+    let fades = cue.key == BRAKE_RELEASE_KEY;
     let seconds = if cue.hold_s > 0.0 {
         cue.hold_s.min(limit_s)
-    } else if cue.fade_loop_ms > 0 {
-        (f64::from(cue.fade_loop_ms) / 1000.0).min(limit_s)
+    } else if fades {
+        (f64::from(BRAKE_RELEASE_MS) / 1000.0).min(limit_s)
     } else {
         super::probe_clip(bytes.clone())
             .ok()?
@@ -103,7 +282,7 @@ fn render_original(cue: &Cue, limit_s: f64) -> Option<Vec<[f32; 2]>> {
     };
     let mut audio = offline_mixer();
     let category = one_shot_category(cue.key);
-    let start = if cue.hold_s > 0.0 || cue.fade_loop_ms > 0 {
+    let start = if cue.hold_s > 0.0 || fades {
         Start::LOOP
     } else {
         Start::ONCE
@@ -116,8 +295,8 @@ fn render_original(cue: &Cue, limit_s: f64) -> Option<Vec<[f32; 2]>> {
     if sound == Sound::NONE {
         return None;
     }
-    if cue.fade_loop_ms > 0 {
-        pool.stop(sound, cue.fade_loop_ms);
+    if fades {
+        pool.stop(sound, BRAKE_RELEASE_MS);
     }
     let mut output = render(&mut audio, frame_count(seconds));
     audio.hearken_mut().unwrap().audio.stop(sound, 120);
@@ -140,10 +319,11 @@ fn render_soundscape_listening_auditions_when_requested() {
         return;
     };
     let out_dir = std::path::PathBuf::from(out_dir).join("learn_game_sounds");
-    let reference = out_dir.join("lessons");
+    let reference = out_dir.join("reference");
     let compare = out_dir.join("action_comparison");
     let menus = out_dir.join("menu_repeats");
-    for dir in [&reference, &compare, &menus] {
+    let audit_only = out_dir.join("audit_only");
+    for dir in [&reference, &compare, &menus, &audit_only] {
         std::fs::create_dir_all(dir).expect("create soundscape audition directory");
     }
     ff_core::cab_sounds::register_missing_cab_sounds(|key| {
@@ -151,24 +331,26 @@ fn render_soundscape_listening_auditions_when_requested() {
     });
     let mut map = String::from(
         "Reference samples are excerpts from Learn game sounds at default game volumes.\n\
+         Audit-only samples use representative game levels.\n\
          Action comparisons match gain and pan between game and original files. Collision uses the full-strength impact gain. Original files bypass replacement lookup.\n",
     );
-    for group in CATALOG.iter().filter(|group| {
-        matches!(
-            group.name,
-            "Windshield"
-                | "Cab and trailer equipment"
-                | "Weather and road surface"
-                | "Mono directions"
-        )
-    }) {
-        for entry in group.entries {
-            if let Some(wav) = render_reference(entry) {
-                let name = audition_filename(entry.name);
-                write_wav(&reference.join(format!("{name}.wav")), &wav);
-            } else {
-                writeln!(map, "Reference unavailable: {}", entry.name).unwrap();
-            }
+    let reference_entries = CATALOG
+        .iter()
+        .filter(|group| matches!(group.name, "Windshield" | "Mono directions"))
+        .flat_map(|group| group.entries)
+        .chain(
+            catalog_entries()
+                .filter(|entry| matches!(entry.name, "Crossing traffic" | "Hot brake squeal")),
+        );
+    let auditions = reference_entries
+        .map(|entry| (&reference, entry))
+        .chain(AUDIT_ONLY.iter().map(|entry| (&audit_only, entry)));
+    for (path, entry) in auditions {
+        if let Some(wav) = render_reference(entry) {
+            let name = audition_filename(entry.name);
+            write_wav(&path.join(format!("{name}.wav")), &wav);
+        } else {
+            writeln!(map, "Sample unavailable: {}", entry.name).unwrap();
         }
     }
     let cab_actions = [
@@ -199,11 +381,13 @@ fn render_soundscape_listening_auditions_when_requested() {
         .chain(["traffic/car_cross"])
     {
         let (_, stem) = key.split_once('/').expect("sound key includes its folder");
-        let Some(cue) = catalog_entries()
+        let Some(cue) = AUDIT_ONLY
+            .iter()
+            .chain(catalog_entries())
             .flat_map(|entry| entry.plays)
             .find(|cue| cue.key == key)
         else {
-            writeln!(map, "Reference not defined: {key}").unwrap();
+            writeln!(map, "Comparison cue not defined: {key}").unwrap();
             continue;
         };
         let cue = if key == FULL_COLLISION.key {

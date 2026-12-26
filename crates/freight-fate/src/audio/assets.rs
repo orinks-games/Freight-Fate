@@ -708,10 +708,14 @@ mod tests {
                 "{logical}"
             );
             assert!(has_shipped_asset_in(None, &roots, logical, SFX_EXTENSIONS));
-            assert!(
-                references.contains(logical),
-                "missing reference for {logical}"
-            );
+            if ALERT_ACTION_KEYS.contains(&logical) {
+                assert!(
+                    references.contains(logical),
+                    "missing reference for {logical}"
+                );
+            } else {
+                assert!(ff_core::sound_catalog::is_excluded(logical));
+            }
         }
     }
 
