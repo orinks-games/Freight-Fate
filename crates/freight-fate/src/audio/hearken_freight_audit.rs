@@ -39,7 +39,7 @@ fn start_cue(key: &str, sfx: f64) -> AudioEngine {
     audio
 }
 
-fn render_lesson(entry: &SoundEntry) -> Option<Vec<[f32; 2]>> {
+fn render_reference(entry: &SoundEntry) -> Option<Vec<[f32; 2]>> {
     let mut audio = offline_mixer();
     let mut demo = SoundDemo::new(asset_length_s);
     let mut bridge = DemoAudioBridge::new(&mut audio);
@@ -64,16 +64,16 @@ fn render_lesson(entry: &SoundEntry) -> Option<Vec<[f32; 2]>> {
 
 /// Render the original file from the normal asset reader, before logical
 /// replacement lookup. A legacy clip need not be present in a new pack.
-fn render_original(cue: &Cue) -> Option<Vec<[f32; 2]>> {
+fn render_original(cue: &Cue, limit_s: f64) -> Option<Vec<[f32; 2]>> {
     let (bytes, _) = asset_bytes(cue.key, SFX_EXTENSIONS)?;
     let seconds = if cue.hold_s > 0.0 {
-        cue.hold_s
+        cue.hold_s.min(limit_s)
     } else {
         super::probe_clip(bytes.clone())
             .ok()?
             .length_s
             .unwrap_or(1.0)
-            .clamp(0.05, 3.0)
+            .clamp(0.05, limit_s)
     };
     let mut audio = offline_mixer();
     let category = one_shot_category(cue.key);
@@ -91,9 +91,7 @@ fn render_original(cue: &Cue) -> Option<Vec<[f32; 2]>> {
         return None;
     }
     let mut output = render(&mut audio, frame_count(seconds));
-    if cue.hold_s > 0.0 {
-        audio.hearken_mut().unwrap().audio.stop(sound, 120);
-    }
+    audio.hearken_mut().unwrap().audio.stop(sound, 120);
     output.extend(render(&mut audio, frame_count(0.15)));
     Some(output)
 }
@@ -113,17 +111,17 @@ fn render_soundscape_listening_auditions_when_requested() {
         return;
     };
     let out_dir = std::path::PathBuf::from(out_dir).join("learn_game_sounds");
-    let lessons = out_dir.join("lessons");
+    let reference = out_dir.join("lessons");
     let compare = out_dir.join("action_comparison");
     let menus = out_dir.join("menu_repeats");
-    for dir in [&lessons, &compare, &menus] {
+    for dir in [&reference, &compare, &menus] {
         std::fs::create_dir_all(dir).expect("create soundscape audition directory");
     }
     ff_core::cab_sounds::register_missing_cab_sounds(|key| {
         super::has_shipped_asset(key, SFX_EXTENSIONS)
     });
     let mut map = String::from(
-        "Lessons are short excerpts from Learn game sounds, at the game's default volumes.\n\
+        "Reference samples are excerpts from Learn game sounds at default game volumes.\n\
          Action comparisons use the same lesson gain and pan. Original files bypass replacement lookup.\n",
     );
     for group in CATALOG.iter().filter(|group| {
@@ -136,11 +134,11 @@ fn render_soundscape_listening_auditions_when_requested() {
         )
     }) {
         for entry in group.entries {
-            if let Some(wav) = render_lesson(entry) {
+            if let Some(wav) = render_reference(entry) {
                 let name = audition_filename(entry.name);
-                write_wav(&lessons.join(format!("{name}.wav")), &wav);
+                write_wav(&reference.join(format!("{name}.wav")), &wav);
             } else {
-                writeln!(map, "Lesson unavailable: {}", entry.name).unwrap();
+                writeln!(map, "Reference unavailable: {}", entry.name).unwrap();
             }
         }
     }
@@ -170,10 +168,10 @@ fn render_soundscape_listening_auditions_when_requested() {
             .find(|cue| cue.key == key)
             .unwrap_or_else(|| panic!("no Learn cue for {key}"));
         let entry = SoundEntry::new("Action comparison", std::slice::from_ref(cue), "");
-        if let Some(wav) = render_lesson(&entry) {
+        if let Some(wav) = render_reference(&entry) {
             write_wav(&compare.join(format!("{stem}_game.wav")), &wav);
         }
-        if let Some(wav) = render_original(cue) {
+        if let Some(wav) = render_original(cue, 3.0) {
             write_wav(&compare.join(format!("{stem}_original.wav")), &wav);
         } else {
             writeln!(map, "Original unavailable: {key}").unwrap();
@@ -205,22 +203,59 @@ fn render_soundscape_listening_auditions_when_requested() {
         write_wav(&menus.join(format!("{stem}.wav")), &wav);
     }
 
-    writeln!(map, "\nOriginal urgent cues (original_urgent_cues.wav):").unwrap();
+    writeln!(
+        map,
+        "\nOriginal alerts and menu cues (original_urgent_cues.wav):"
+    )
+    .unwrap();
+    crate::states::driving_core::assist_cues::register_assist_cues();
     let mut urgent = Vec::new();
-    for cue in [
-        Cue::new("ui/error"),
-        Cue::new("ui/warning"),
-        Cue::new("vehicle/overspeed_chime").volume(0.65),
-        Cue::new("vehicle/low_air_buzzer").volume(0.70),
-        Cue::new("events/weigh_station_warning").volume(0.70),
+    for key in [
+        "ui/menu_move",
+        "ui/menu_select",
+        "ui/menu_back",
+        "ui/notify",
+        "ui/error",
+        "ui/warning",
+        "events/hazard_warning",
+        "events/hazard_clear",
+        "events/traffic_slowing",
+        "events/turn_ahead",
+        "events/turn_left",
+        "events/turn_right",
+        "events/inspection_warning",
+        "events/weigh_station_warning",
+        "events/scale_green",
+        "events/scale_red",
+        "events/spike_strip",
+        "events/police_siren",
+        "events/construction_zone",
+        "vehicle/lane_centered",
+        "vehicle/collision",
+        "vehicle/overspeed_chime",
+        "vehicle/low_air_buzzer",
+        "assist/blind_spot_chirp",
+        "assist/keeper_lock",
+        "assist/curve_servo",
+        "driver/yawn",
     ] {
-        if let Some(wav) = render_original(&cue) {
+        let cue = catalog_entries()
+            .flat_map(|entry| entry.plays)
+            .find(|cue| cue.key == key)
+            .copied()
+            .unwrap_or_else(|| Cue::new(key));
+        if let Some(wav) = render_original(&cue, 1.4) {
             let start = urgent.len() as f64 / f64::from(SAMPLE_RATE);
             urgent.extend(wav);
             let end = urgent.len() as f64 / f64::from(SAMPLE_RATE);
-            writeln!(map, "{start:.2} to {end:.2} s  {}", cue.key).unwrap();
+            let source = if ff_core::assets_pack::generated_sound(key).is_some() {
+                " (built-in sound)"
+            } else {
+                ""
+            };
+            writeln!(map, "{start:.2} to {end:.2} s  {key}{source}").unwrap();
         } else {
-            writeln!(map, "Original unavailable: {}", cue.key).unwrap();
+            writeln!(map, "Original unavailable: {key}").unwrap();
         }
     }
     if !urgent.is_empty() {

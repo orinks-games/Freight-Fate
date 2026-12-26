@@ -20,7 +20,7 @@ use crate::app::{GameContext, Say};
 use crate::audio::{asset_length_s, Audio};
 use crate::bindings::{MenuCommand, TouchForm};
 use crate::impl_state_for_menu;
-use crate::states::base::{Menu, MenuCore, MenuItem};
+use crate::states::base::{default_handle_event, InputEvent, Key, Menu, MenuCore, MenuItem};
 use crate::states::driving_core::assist_cues::register_assist_cues;
 use crate::states::driving_core::siren::register_enforcement_sounds;
 
@@ -53,6 +53,21 @@ impl DemoAudio for DemoAudioBridge<'_> {
 
     fn play(&mut self, key: &str, volume: f64, pan: f64) {
         self.0.get_mut().play_with(key, volume, pan);
+    }
+
+    fn play_stoppable(&mut self, key: &str, volume: f64, pan: f64) {
+        self.0.get_mut().play_if_idle(key, volume, pan);
+    }
+
+    fn keep_stoppable(&mut self, key: &str) {
+        let audio = self.0.get_mut();
+        if audio.cue_held(key) {
+            audio.hold_cue(key);
+        }
+    }
+
+    fn stop_stoppable(&mut self, key: &str) {
+        self.0.get_mut().release_cue_with(key, 60);
     }
 
     fn has_asset(&self, key: &str) -> bool {
@@ -264,6 +279,22 @@ impl Menu for LearnSoundCategoryState {
         ctx.update_music_rotation(dt);
         let mut audio = DemoAudioBridge::new(ctx.audio.as_mut());
         self.demo.update(&mut audio, dt);
+    }
+
+    fn handle_event(&mut self, ctx: &mut GameContext, event: &InputEvent) {
+        if event.key_repeat()
+            && event
+                .key_down()
+                .is_some_and(|(key, _, _)| matches!(key, Key::Return | Key::KpEnter | Key::Space))
+            && self
+                .category
+                .entries
+                .get(self.menu.index)
+                .is_some_and(|entry| entry.plays.iter().any(|cue| cue.stoppable))
+        {
+            return;
+        }
+        default_handle_event(self, ctx, event);
     }
 
     /// Stop any running demo before speaking the newly selected entry.

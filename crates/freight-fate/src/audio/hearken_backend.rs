@@ -118,7 +118,7 @@ pub(super) fn loop_bus(channel: u32) -> Bus {
     }
 }
 
-/// Held lessons keep the alert watchdog, but use the live cue's mix and bus.
+/// Held reference samples keep the alert watchdog and use the live cue's mix and bus.
 fn loop_mix_channel(channel: u32, key: &str) -> u32 {
     if channel != CH_ALERT {
         return channel;

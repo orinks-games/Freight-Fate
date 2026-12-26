@@ -25,10 +25,10 @@
 //! Port of `freight_fate/sound_catalog.py`. The demo sequencer that plays an
 //! entry (`freight_fate/sound_demo.py`) is the [`demo`] submodule.
 
+mod cab_and_road;
 pub mod demo;
-mod lessons;
 
-use lessons::{CAB_EQUIPMENT, MONO_DIRECTIONS, ROAD_WEATHER, WINDSHIELD};
+use cab_and_road::{CAB_EQUIPMENT, MONO_DIRECTIONS, ROAD_WEATHER, WINDSHIELD};
 
 use crate::models::freight_handling::FreightHandling;
 
@@ -413,7 +413,7 @@ const AIR: SoundCategory = SoundCategory {
         SoundEntry::new(
             "Brake pedal air",
             &[Cue::new("vehicle/brake_air").volume(0.55)],
-            "A short air sound when you apply the service brake while rolling. Ease off once you have slowed enough for the road ahead.",
+            "A short burst of air as the service brake is applied while rolling.",
         ),
         SoundEntry::new(
             "Tire screech",
@@ -475,7 +475,7 @@ const ENGINE_BRAKE: SoundCategory = SoundCategory {
         SoundEntry::new(
             "Gear change",
             &[Cue::new("vehicle/gear_shift")],
-            "The gear change sounds as the transmission takes a gear. In manual, listen to the engine or check its RPM before shifting again.",
+            "The sound of the transmission taking a gear.",
         ),
         // The assist earcons are synthesized in
         // states/driving_core/assist_cues.rs and played at full volume,
@@ -775,42 +775,42 @@ const LOAD: SoundCategory = SoundCategory {
     entries: &[
         SoundEntry::new(
             "Drop and hook at pickup",
-            &[Cue::new(FreightHandling::SwapLoaded.cue())],
+            &[Cue::new(FreightHandling::SwapLoaded.cue()).stoppable()],
             "At the drop yard, you leave an empty trailer and hook the loaded one.",
         ),
         SoundEntry::new(
             "Drop and hook at delivery",
-            &[Cue::new(FreightHandling::SwapEmpty.cue())],
+            &[Cue::new(FreightHandling::SwapEmpty.cue()).stoppable()],
             "At the receiver's drop yard, you leave the loaded trailer and hook an empty.",
         ),
         SoundEntry::new(
             "Loading at the dock",
-            &[Cue::new(FreightHandling::FreightLoad.cue())],
+            &[Cue::new(FreightHandling::FreightLoad.cue()).stoppable()],
             "The shipper puts freight on the trailer while you wait at the dock.",
         ),
         SoundEntry::new(
             "Unloading at the dock",
-            &[Cue::new(FreightHandling::FreightUnload.cue())],
+            &[Cue::new(FreightHandling::FreightUnload.cue()).stoppable()],
             "The receiver takes freight off the trailer while you wait at the dock.",
         ),
         SoundEntry::new(
             "Loading a tank trailer",
-            &[Cue::new(FreightHandling::BulkLoad.cue())],
+            &[Cue::new(FreightHandling::BulkLoad.cue()).stoppable()],
             "The shipper pumps liquid cargo into the tank trailer.",
         ),
         SoundEntry::new(
             "Unloading a tank trailer",
-            &[Cue::new(FreightHandling::BulkUnload.cue())],
+            &[Cue::new(FreightHandling::BulkUnload.cue()).stoppable()],
             "The receiver pumps liquid cargo out of the tank trailer.",
         ),
         SoundEntry::new(
             "Loading cattle",
-            &[Cue::new(FreightHandling::CattleLoad.cue())],
+            &[Cue::new(FreightHandling::CattleLoad.cue()).stoppable()],
             "Cattle walk up the chute into the trailer.",
         ),
         SoundEntry::new(
             "Unloading cattle",
-            &[Cue::new(FreightHandling::CattleUnload.cue())],
+            &[Cue::new(FreightHandling::CattleUnload.cue()).stoppable()],
             "Cattle walk out of the trailer at the receiver's chute.",
         ),
         SoundEntry::new(

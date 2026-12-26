@@ -152,7 +152,7 @@ fn test_all_categories_are_present_in_order() {
 }
 
 #[test]
-fn informative_cab_weather_and_mono_cues_have_playable_lessons() {
+fn informative_cab_weather_and_mono_cues_have_playable_reference_samples() {
     let keys = catalog_keys();
     for key in [
         "cab/wiper_swipe_low_a",
@@ -174,7 +174,7 @@ fn informative_cab_weather_and_mono_cues_have_playable_lessons() {
         "guide/mono_left",
         "guide/mono_right",
     ] {
-        assert!(keys.contains(key), "{key} is missing a lesson");
+        assert!(keys.contains(key), "{key} is missing a reference sample");
         assert!(!is_excluded(key), "{key} is also excluded");
     }
     for name in ["Mono direction left", "Mono direction right"] {

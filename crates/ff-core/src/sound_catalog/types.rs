@@ -11,6 +11,7 @@ pub struct Cue {
     pub delay_s: f64,
     pub hold_s: f64,
     pub rate: f64,
+    pub stoppable: bool,
     pub fallback: &'static str,
 }
 
@@ -24,6 +25,7 @@ impl Cue {
             delay_s: 0.0,
             hold_s: 0.0,
             rate: 1.0,
+            stoppable: false,
             fallback: "",
         }
     }
@@ -54,6 +56,12 @@ impl Cue {
         self
     }
 
+    /// Keep a handle for a long one-shot so another selection can stop it.
+    pub const fn stoppable(mut self) -> Self {
+        self.stoppable = true;
+        self
+    }
+
     pub const fn fallback(mut self, fallback: &'static str) -> Self {
         self.fallback = fallback;
         self
@@ -65,7 +73,7 @@ pub struct SoundEntry {
     /// the canonical spoken noun, from docs/ontology.md
     pub name: &'static str,
     pub plays: &'static [Cue],
-    /// what it tells you, and what to do about it
+    /// Explanation of the sound and what it identifies.
     pub meaning: &'static str,
     /// the setting or situation that gates it, if any
     pub when: &'static str,
