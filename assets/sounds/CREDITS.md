@@ -5,8 +5,8 @@ the tables below: original effects created for Freight Fate (no third-party
 recordings or samples), weather and road loops produced with ElevenLabs sound
 effects tooling, driving sounds cut from
 commercially licensed sample libraries (see "Licensed Driving Sounds" below),
-and the outside beds (insects, birds, river), which are OpenGameArt
-recordings under CC0 or CC BY, credited per file below.
+and outdoor recordings from OpenGameArt (insects, birds, river) under
+CC0 or CC BY, credited per file below.
 A number of in-cab cues were shared by Darren Duff early in the project; he
 holds no license for that material (owner ruling 2026-07-22), so every Duff
 row below is scheduled for replacement, not attribution -- most are already
@@ -200,7 +200,7 @@ Cab recordings include the driver’s window, climate controls, wipers, rain on 
 | Dock gate | `facility/dock_gate.ogg` | Gate latch and a short roll of the door, generated with OpenAI Sound for Freight Fate. Edited together with softer peaks for check-in and delivery. |
 | Rest stop at night | `poi/rest_stop_night.ogg` | Generated with OpenAI Sound for Freight Fate. Distant traffic passing the parked trucks at night. Mixed for continuous stereo playback. |
 | Weigh station lane | `poi/weigh_station_lane.ogg` | Generated with OpenAI Sound for Freight Fate. Truck tires rolling across the scale with quieter traffic in the next lane. Mixed for continuous stereo playback. |
-| Facility gate | `poi/facility_gate.ogg` | Generated with OpenAI Sound for Freight Fate. A yard tractor turning on gravel near the gate. Mixed for continuous stereo playback. |
+| Facility gate | `poi/facility_gate.ogg` | A distant yard tractor and occasional metal sounds at a freight gate, generated with OpenAI Sound for Freight Fate. Mixed without the gravel pass so the yard stays dry in clear weather. |
 | Trailer exchanges | `poi/{swap_loaded,swap_empty}.ogg` | Original fifth wheel, landing gear and air line takes generated with OpenAI Sound for Freight Fate. Mixed into two eight-second exchanges with MIT KEMAR positioning. |
 | Loading and unloading | `poi/{freight,bulk,cattle}_{load,unload}.ogg` | Original dock, tanker and cattle takes generated with OpenAI Sound for Freight Fate. Edited into six seven-second scenes moving toward or away from the cab with MIT KEMAR positioning. |
 | Truck refueling | `vehicle/fuel_pump.ogg` | OpenAI Sound recordings of a nozzle, liquid flow and tank resonance, edited into a short fill with the spring shutoff. The mix uses the MIT KEMAR measurements. |
@@ -211,8 +211,8 @@ Cab recordings include the driver’s window, climate controls, wipers, rain on 
 | Truck stop by day | `ambient/truck_stop.ogg` | Generated with OpenAI Sound for Freight Fate. Truck plaza in daylight with nearby tractors pulling in and distant highway traffic. Mixed for continuous stereo playback. |
 | Warehouse interior | `ambient/warehouse.ogg` | Generated with OpenAI Sound for Freight Fate. Pallet wheels, a dock plate and a roller door inside a loading bay. Mixed for continuous stereo playback. |
 | Roadside wildlife | `ambient/{song_near,hedge_chirp,morning_dove,owl_distant,frog_bank,reed_call}.ogg` | Individual bird and frog calls generated with OpenAI Sound for Freight Fate. Edited as mono sources so Hearken can position each call relative to the moving truck. |
-| Insects at night | `ambient/insects.ogg` | "Crickets Ambient Noise - loopable" by Wolfgang_, CC0 1.0 (https://opengameart.org/content/crickets-ambient-noise-loopable); looped and levelled by `sound-test/outside_ambience.sh` |
-| Insects at night, window up | `ambient/insects_sealed.ogg` | The same recording, low-cut, filtered to sound through a closed cab window and raised in level, by `sound-test/outside_ambience.sh` |
+| Insects at night | `ambient/insects.ogg` | Individual chirps from “Crickets Ambient Noise - loopable” by Wolfgang_, CC0 1.0 (https://opengameart.org/content/crickets-ambient-noise-loopable), combined with original cricket calls generated with OpenAI Sound for Freight Fate. Different groups answer across a 43-second stereo loop, positioned with the MIT KEMAR measurements. |
+| Insects at night, window up | `ambient/insects_sealed.ogg` | The same calls at the same times, filtered through closed glass and mixed lower to leave room for rain and wipers. |
 | Birds by day | `ambient/birds_day.ogg` | Birds recording from "Park ambiences" by Thimras, CC0 1.0 (https://opengameart.org/content/park-ambiences); trimmed to 45 seconds, high-passed at 250 Hz, looped and levelled by `sound-test/outside_ambience.sh` |
 | Birds by day, window up | `ambient/birds_day_sealed.ogg` | The same recording, filtered to sound through a closed cab window |
 | River under a bridge | `ambient/river.ogg` | "Stream Sounds" (stream1) by kurt (https://opengameart.org/content/stream-sounds), licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/); looped and levelled by `sound-test/outside_ambience.sh` |

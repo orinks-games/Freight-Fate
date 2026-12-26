@@ -331,6 +331,8 @@
 - **Relayed pickups now keep highway driving until the shipper's streets begin, then hand off to speed keeper and slow for corners.**
 - **Changing the Speech voice or quitting no longer crashes on Windows with SAPI voices, third-party voices included.**
 - **Birds and insects fade as you pick up speed.** Slow down or open the driver’s window to hear more outside.
+- **On warm nights, crickets answer one another across the road.** You can still hear them through the closed window, with quieter gaps between calls.
+- **The yard tractor is quieter during trailer exchanges.** The gravel sound that could pass for rain is gone.
 - **Reworked driving audio to remove idle-sounding passing traffic, throttle-release engine fade, abrupt trooper pass-bys, and lingering cruise turbo whistle.**
 - **Braking to a stop no longer rattles through automatic downshifts, and shutting off the engine no longer plays an extra shift clunk.**
 - **Automatic upshifts under power now clunk once, with a softer cue so the rev drop stays clear, and highway ambience no longer has repeating beeps.** Crossing a ramp light on yellow no longer chimes green.
