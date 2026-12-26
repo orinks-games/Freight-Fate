@@ -106,6 +106,25 @@ pub(super) fn driving_recording(key: &str) -> Option<&'static str> {
         "cab/wiper_squeak_low_b" => Some("cab/blade_dry_low_b"),
         "cab/wiper_squeak_high_a" => Some("cab/blade_dry_high_a"),
         "cab/wiper_squeak_high_b" => Some("cab/blade_dry_high_b"),
+        "vehicle/edge_clip" => Some("action/edge_clip"),
+        "vehicle/edge_strip" => Some("action/edge_strip"),
+        "vehicle/edge_shoulder" => Some("action/edge_shoulder"),
+        "vehicle/lane_line_cross" => Some("action/lane_line_cross"),
+        "vehicle/rumble_strip" => Some("action/rumble_strip"),
+        "vehicle/transverse_strips" => Some("action/transverse_strips"),
+        "vehicle/turn_signal" => Some("action/turn_signal"),
+        "vehicle/turn_signal_off" => Some("action/turn_signal_off"),
+        "vehicle/air_pressurize" => Some("action/air_pressurize"),
+        "vehicle/air_dryer_purge_cab" => Some("action/air_dryer_purge_cab"),
+        "vehicle/low_air_buzzer" => Some("action/low_air_buzzer"),
+        "vehicle/brake_set" => Some("action/brake_set"),
+        "vehicle/brake_release" => Some("action/brake_release"),
+        "vehicle/brake_air" => Some("action/brake_air"),
+        "vehicle/ebrake" => Some("action/ebrake"),
+        "vehicle/tire_screech" => Some("action/tire_screech"),
+        "vehicle/gear_grind" => Some("action/gear_grind"),
+        "vehicle/gear_shift" => Some("action/gear_shift"),
+        "vehicle/air_dryer_purge" => Some("action/air_dryer_purge_cab"),
         _ => None,
     }
 }
@@ -251,10 +270,27 @@ static LENGTHS: Lazy<Mutex<VersionedCache<f64>>> = Lazy::new(|| Mutex::new(Versi
 /// The licensed stereo engine cuts are WAV recordings and never fall through
 /// to an older format with the same key.
 pub fn playback_bytes(key: &str, extensions: &[&str]) -> Option<AssetBytes> {
+    let pack = assets_pack::open_default();
+    playback_bytes_from(pack.as_deref(), &asset_roots(), key, extensions)
+}
+
+fn playback_bytes_from(
+    pack: Option<&CombinedPack>,
+    roots: &[PathBuf],
+    key: &str,
+    extensions: &[&str],
+) -> Option<AssetBytes> {
     if is_stereo_cab_loop(key) {
-        return asset_bytes(key, &["wav"]);
+        return asset_bytes_from(pack, roots, key, &["wav"]);
     }
-    asset_bytes(key, extensions)
+    if extensions.contains(&"ogg") {
+        if let Some(asset) =
+            driving_recording(key).and_then(|alias| asset_bytes_from(pack, roots, alias, &["ogg"]))
+        {
+            return Some(asset);
+        }
+    }
+    asset_bytes_from(pack, roots, key, extensions)
 }
 
 fn u16_at(data: &[u8], at: usize) -> Option<u16> {
@@ -383,7 +419,7 @@ pub fn asset_length_s(key: &str) -> f64 {
     if let Some(cached) = LENGTHS.lock().unwrap_or_else(|e| e.into_inner()).get(key) {
         return *cached;
     }
-    let seconds = match asset_bytes(key, SFX_EXTENSIONS) {
+    let seconds = match super::hearken_clips::FfClips::sfx(key) {
         None => 0.0,
         Some((data, ext)) => {
             if ext == "ogg" {
@@ -510,6 +546,35 @@ mod tests {
             None,
             &roots,
             "cab/wiper_swipe_low_b",
+            SFX_EXTENSIONS
+        ));
+    }
+
+    #[test]
+    fn action_recording_precedes_the_legacy_key_when_installed() {
+        let temp = tempfile::tempdir().unwrap();
+        let roots = [temp.path().to_path_buf()];
+        let logical = "vehicle/air_dryer_purge";
+        std::fs::create_dir(temp.path().join("vehicle")).unwrap();
+        std::fs::write(temp.path().join("vehicle/air_dryer_purge.wav"), b"legacy").unwrap();
+        let load = |key| playback_bytes_from(None, &roots, key, SFX_EXTENSIONS);
+        assert_eq!(load(logical).unwrap().0.as_ref(), b"legacy");
+
+        std::fs::create_dir(temp.path().join("action")).unwrap();
+        std::fs::write(
+            temp.path().join("action/air_dryer_purge_cab.ogg"),
+            b"recorded",
+        )
+        .unwrap();
+        assert_eq!(load(logical).unwrap().0.as_ref(), b"recorded");
+        assert_eq!(
+            load("vehicle/air_dryer_purge_cab").unwrap().0.as_ref(),
+            b"recorded"
+        );
+        assert!(has_shipped_asset_in(
+            None,
+            &roots,
+            "vehicle/air_dryer_purge_cab",
             SFX_EXTENSIONS
         ));
     }
