@@ -23,9 +23,17 @@ const FUEL_PUMP_KEY: &str = "vehicle/fuel_pump";
 const BRAKE_RELEASE_KEY: &str = "vehicle/brake_hiss_bed";
 const BRAKE_RELEASE_MS: u32 = 560;
 
+#[cfg(test)]
+mod refueling_audit {
+    use super::{Cue, SoundEntry, FUEL_PUMP_KEY};
+
+    pub(super) const ENTRY: SoundEntry =
+        SoundEntry::new("Diesel refueling", &[Cue::new(FUEL_PUMP_KEY)], "");
+}
+
 // These fixtures preserve audition coverage for routine sounds outside the reference.
 const AUDIT_ONLY: &[SoundEntry] = &[
-    SoundEntry::new("Diesel refueling", &[Cue::new(FUEL_PUMP_KEY)], ""),
+    refueling_audit::ENTRY,
     SoundEntry::new(
         "Wet wipers, low",
         &[

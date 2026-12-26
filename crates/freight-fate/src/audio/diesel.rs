@@ -348,21 +348,24 @@ fn smoothstep(low: f64, high: f64, value: f64) -> f64 {
 }
 
 #[cfg(test)]
-pub(super) const AUDITION_BANKS: [(&str, &str, Bank); 8] = [
-    ("fleet", "rig", Bank::Fleet),
-    ("classic", "old_longnose", Bank::Classic),
-    ("city", "trainer_day_cab", Bank::City),
-    ("mountain", "mountain_spec_hauler", Bank::Mountain),
-    ("aero", "aero_cruiser", Bank::Aero),
-    ("heavy", "heavy_hauler", Bank::HeavyHauler),
-    ("vocational", "yard_mule", Bank::Vocational),
-    ("touring", "interstate_condo", Bank::Touring),
-];
+pub(super) use tests::AUDITION_BANKS;
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::audio::backend::AudioBackend;
     use hearken::audio::KiraBackend;
+
+    pub(in crate::audio) const AUDITION_BANKS: [(&str, &str, Bank); 8] = [
+        ("fleet", "rig", Bank::Fleet),
+        ("classic", "old_longnose", Bank::Classic),
+        ("city", "trainer_day_cab", Bank::City),
+        ("mountain", "mountain_spec_hauler", Bank::Mountain),
+        ("aero", "aero_cruiser", Bank::Aero),
+        ("heavy", "heavy_hauler", Bank::HeavyHauler),
+        ("vocational", "yard_mule", Bank::Vocational),
+        ("touring", "interstate_condo", Bank::Touring),
+    ];
 
     #[test]
     fn every_catalogue_truck_has_a_credible_bank() {
