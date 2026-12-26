@@ -483,6 +483,7 @@ impl DrivingState {
 
         DrivingState {
             audio_view: crate::audio::AudioView::default(),
+            world_audio_blend: Default::default(),
             job,
             route: route.clone(),
             phase,

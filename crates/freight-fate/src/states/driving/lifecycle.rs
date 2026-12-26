@@ -305,6 +305,7 @@ impl DrivingState {
     /// menu popping back to the road) is deliberately silent.
     pub fn enter_drive(&mut self, ctx: &mut GameContext) {
         ctx.audio.set_audio_view(self.audio_view);
+        self.sync_world_audio_view(ctx, 0.0);
         if self.entered_once {
             return;
         }

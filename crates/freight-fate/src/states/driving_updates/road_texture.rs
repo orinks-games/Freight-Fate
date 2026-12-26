@@ -115,7 +115,9 @@ impl DrivingState {
             speed,
             self.trip.weather.effects(),
             tread_gain,
-            self.cab.outside_lift(),
+            self.world_audio_blend
+                .mix()
+                .road_weather_lift(self.cab.glass()),
             dt,
         );
     }

@@ -20,8 +20,6 @@ use crate::audio::{
 use crate::states::driving::DrivingState;
 use crate::states::driving_traffic_sounds::TRAFFIC_BED_PEAK;
 
-/// The open window is on the driver's side, the same lean as its wind rush.
-const OPEN_PAN: f64 = -0.5;
 /// How quickly a bed's loops go when there is nothing left to play.
 const STOP_FADE_MS: u32 = 100;
 
@@ -76,7 +74,9 @@ impl DrivingState {
         let river = self.trip.river.water.is_over().then_some(RIVER);
         o.river = o.river.next(river, dt, WATER_FADE_IN_S, WATER_FADE_OUT_S);
 
-        let glass = self.cab.glass();
+        let mix = self.world_audio_blend.mix();
+        let exposure = mix.nature_exposure(self.cab.glass());
+        let pan = mix.nature_pan();
         let speed = self.trip.truck.velocity_mps;
         let (nature, river) = (o.nature, o.river);
         play_bed(
@@ -84,7 +84,8 @@ impl DrivingState {
             (CH_NATURE_SEALED, CH_NATURE_OPEN),
             nature,
             NATURE_LEVEL,
-            glass,
+            exposure,
+            pan,
             speed,
         );
         // The tires do not cover the river: it is short, and it is the point.
@@ -93,7 +94,8 @@ impl DrivingState {
             (CH_WATER_SEALED, CH_WATER_OPEN),
             river,
             WATER_LEVEL,
-            glass,
+            exposure,
+            pan,
             speed,
         );
         let environment = self.wildlife_context(ctx, now);
@@ -135,7 +137,10 @@ impl DrivingState {
             enabled: !ctx.co_driver_fast_forward,
             speed_mps: self.trip.truck.velocity_mps,
             traffic: self.traffic_bed_target() / TRAFFIC_BED_PEAK,
-            glass: self.cab.glass(),
+            glass: self
+                .world_audio_blend
+                .mix()
+                .nature_exposure(self.cab.glass()),
         }
     }
 }
@@ -171,7 +176,8 @@ fn play_bed(
     (sealed_ch, open_ch): (u32, u32),
     fader: BedFader,
     level: f64,
-    glass: f64,
+    exposure: f64,
+    pan: f64,
     speed: f64,
 ) {
     let Some(bed) = fader.bed else {
@@ -181,9 +187,9 @@ fn play_bed(
     };
     let Bed { open, sealed, .. } = bed;
     let (open_mask, sealed_mask) = bed.road_masks(speed);
-    let mix = bed_mix(level * fader.level, glass, open_mask, sealed_mask);
+    let mix = bed_mix(level * fader.level, exposure, open_mask, sealed_mask);
     // Same key as last frame: the backend only moves the level.
     ctx.audio.start_loop_with(sealed_ch, sealed, mix.sealed, 0);
     ctx.audio.start_loop_with(open_ch, open, mix.open, 0);
-    ctx.audio.set_loop_pan(open_ch, OPEN_PAN);
+    ctx.audio.set_loop_pan(open_ch, pan);
 }

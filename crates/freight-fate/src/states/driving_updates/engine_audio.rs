@@ -547,7 +547,10 @@ impl DrivingState {
             shifting,
             clutch_out,
             turbo_level: t.specs.turbo_level,
-            window_open: self.cab.glass(),
+            window_open: self
+                .world_audio_blend
+                .mix()
+                .turbo_exposure(self.cab.glass()),
             dt,
         });
         if out.spool_level > 0.0 {

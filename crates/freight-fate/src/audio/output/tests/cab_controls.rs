@@ -3,16 +3,18 @@ use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
+use ff_core::cab_sounds::WIND_RUSH_KEY;
 use ff_core::models::jobs::{Job, CARGO_CATALOG};
 use ff_core::models::profile::Profile;
-use ff_core::sim::cab::{Window, GLASS_TRAVEL_S};
+use ff_core::sim::cab::{Window, Wipers, GLASS_TRAVEL_S};
+use ff_core::sim::turbo::TURBO_SPOOL_KEY;
 use ff_core::sim::weather::WeatherKind;
 use ff_core::wav::pcm16_wav;
 
 use super::{Offline, OutputWidth, RATE};
 use crate::app::testing::TestApp;
 use crate::app::GameContext;
-use crate::audio::{Audio, AudioEngine};
+use crate::audio::{Audio, AudioEngine, AudioView, HearkenBackend};
 use crate::states::base::{InputEvent, Key};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::DRIVE_PHASE_DELIVERY;
@@ -38,41 +40,7 @@ struct CabAudition {
 
 impl CabAudition {
     fn new(keys: &'static [&'static str]) -> Self {
-        let mut app = TestApp::new();
-        let mut profile = Profile::named_in("Cab audio audit", "Buffalo");
-        profile.tutorial_done = true;
-        app.ctx.profile = Some(profile);
-        let route = app
-            .ctx
-            .world
-            .supported_route("Buffalo", "Rochester", None)
-            .expect("route lookup")
-            .expect("the Thruway route exists");
-        let job = Job::new(
-            &CARGO_CATALOG["general"],
-            12.0,
-            "Buffalo",
-            "yard",
-            "Rochester",
-            route.miles(),
-            900.0,
-            12.0,
-        );
-        let mut drive = DrivingState::new(
-            &mut app.ctx,
-            job,
-            route,
-            Some(99),
-            DRIVE_PHASE_DELIVERY,
-            Some(10.0),
-        );
-        drive.trip.truck.velocity_mps = 0.0;
-        drive.trip.truck.engine_on = false;
-        drive.trip.weather.current = WeatherKind::Clear;
-        drive.cab.set_window(false);
-        app.ctx.settings.auto_wipers = false;
-        app.ctx.settings.auto_climate = false;
-
+        let (mut app, drive) = stage_drive();
         let (offline, mut backend) = Offline::open(OutputWidth::default());
         let sample = Rc::new(Cell::new(0));
         let events = Rc::new(RefCell::new(Vec::new()));
@@ -134,6 +102,45 @@ impl CabAudition {
         }
         std::fs::write(dir.join(format!("{stem}.txt")), map).expect("write cab control map");
     }
+}
+
+fn stage_drive() -> (TestApp, DrivingState) {
+    let mut app = TestApp::new();
+    let mut profile = Profile::named_in("Cab audio audit", "Buffalo");
+    profile.tutorial_done = true;
+    app.ctx.profile = Some(profile);
+    let route = app
+        .ctx
+        .world
+        .supported_route("Buffalo", "Rochester", None)
+        .expect("route lookup")
+        .expect("the Thruway route exists");
+    let job = Job::new(
+        &CARGO_CATALOG["general"],
+        12.0,
+        "Buffalo",
+        "yard",
+        "Rochester",
+        route.miles(),
+        900.0,
+        12.0,
+    );
+    let mut drive = DrivingState::new(
+        &mut app.ctx,
+        job,
+        route,
+        Some(99),
+        DRIVE_PHASE_DELIVERY,
+        Some(10.0),
+    );
+    drive.trip.truck.velocity_mps = 0.0;
+    drive.trip.truck.engine_on = false;
+    drive.trip.weather.current = WeatherKind::Clear;
+    drive.cab.set_window(false);
+    app.ctx.settings.auto_wipers = false;
+    app.ctx.settings.auto_climate = false;
+
+    (app, drive)
 }
 
 #[test]
@@ -222,4 +229,166 @@ fn render_steering_signals_when_requested() {
         "steering_signals",
         "Sustained left steering 0.50–3.50 s, right 5.00–8.00 s. No engine bed.",
     );
+}
+
+#[test]
+fn driving_window_changes_the_driver_mix_and_keeps_exterior_beds_and_wipers() {
+    use hearken::audio::RecordingBackend;
+
+    const WORLD: [&str; 6] = [
+        "vehicle/road",
+        "vehicle/tread_hum",
+        "vehicle/tire_spray",
+        "weather/rain_heavy",
+        "weather/wind",
+        TURBO_SPOOL_KEY,
+    ];
+    let (mut app, mut drive) = stage_drive();
+    let (backend, recording) = RecordingBackend::new();
+    app.ctx.audio = Box::new(AudioEngine::with_backend(Box::new(
+        HearkenBackend::with_backend(Box::new(backend)),
+    )));
+    drive.radio.enabled = false;
+    drive.trip.weather.current = WeatherKind::HeavyRain;
+    drive.cab.set_wipers(Wipers::Low);
+    let truck = &mut drive.trip.truck;
+    truck.start_engine();
+    truck.set_air_ready(false);
+    truck.transmission.gear = truck.transmission.num_gears();
+    truck.transmission.clutch = 0.0;
+    truck.velocity_mps = 27.0;
+    truck.throttle = 1.0;
+    truck.rpm = 1_480.0;
+    assert!(truck.transmitted_load() > 0.5);
+
+    let tick = |drive: &mut DrivingState, app: &mut TestApp, count| {
+        for _ in 0..count {
+            drive.update_audio(&mut app.ctx, 0.1);
+            app.ctx.audio.update(0.1);
+        }
+    };
+    let snapshot = || {
+        WORLD.map(|key| {
+            let channel = recording
+                .channel_of(key)
+                .unwrap_or_else(|| panic!("missing {key}"));
+            (channel, recording.last_mix(channel).unwrap().gain)
+        })
+    };
+    let press_z = |drive: &mut DrivingState, app: &mut TestApp| {
+        drive.handle_key_event(&mut app.ctx, &InputEvent::key(Key::Z));
+        tick(drive, app, 23);
+    };
+    tick(&mut drive, &mut app, 140);
+    let driver_closed = snapshot();
+    press_z(&mut drive, &mut app);
+    assert_eq!(drive.cab.window(), Window::Down);
+    let driver_open = snapshot();
+    for (key, ((_, closed), (_, open))) in WORLD
+        .into_iter()
+        .zip(driver_closed.into_iter().zip(driver_open))
+    {
+        assert!(
+            closed > 0.01 && open > closed * 1.15,
+            "{key}: {closed} to {open}"
+        );
+    }
+
+    for view in [AudioView::Hood, AudioView::Chase] {
+        drive.cycle_audio_view(&mut app.ctx);
+        assert_eq!(drive.audio_view, view);
+        let first_event = recording.played().len();
+        tick(&mut drive, &mut app, 4);
+        let exterior = snapshot();
+        press_z(&mut drive, &mut app);
+        assert_eq!(drive.cab.window(), Window::Up);
+        let after = snapshot();
+        press_z(&mut drive, &mut app);
+        assert_eq!(drive.cab.window(), Window::Down);
+        for (((first_id, before), (after_id, shut)), (restored_id, open)) in
+            exterior.into_iter().zip(after).zip(snapshot())
+        {
+            assert_eq!((after_id, restored_id), (first_id, first_id));
+            assert!((before - shut).abs() < 0.0001 && (before - open).abs() < 0.0001);
+        }
+        let played = recording.played();
+        let events = &played[first_event..];
+        assert!(
+            events.iter().any(|key| key.starts_with("cab/wiper")),
+            "{view:?}"
+        );
+        assert!(
+            events.iter().any(|key| key == "cab/window_lower_switch"),
+            "{view:?}"
+        );
+    }
+    let exterior_reference = snapshot();
+    app.ctx.audio.stop_world();
+    drive.forget_stopped_loops();
+    drive.trip.truck.velocity_mps = 0.0;
+    tick(&mut drive, &mut app, 4);
+    assert_eq!(drive.cab.window(), Window::Down);
+    assert_eq!(drive.audio_view, AudioView::Chase);
+    drive.trip.truck.velocity_mps = 27.0;
+    tick(&mut drive, &mut app, 30);
+    for ((_, resumed), (_, reference)) in snapshot().into_iter().zip(exterior_reference) {
+        assert!(
+            (resumed - reference).abs() < 0.003,
+            "{resumed} vs {reference}"
+        );
+    }
+    drive.cycle_audio_view(&mut app.ctx);
+    tick(&mut drive, &mut app, 4);
+    for ((_, restored), (_, expected)) in snapshot().into_iter().zip(driver_open) {
+        assert!(
+            (restored - expected).abs() < 0.003,
+            "{restored} vs {expected}"
+        );
+    }
+}
+
+#[test]
+fn render_wet_road_window_views_when_requested() {
+    let Some(dir) = audit_dir() else {
+        return;
+    };
+    use ff_core::cab_sounds::register_cab_sounds;
+    register_cab_sounds();
+    let dir = dir.join("wet_road_window_views");
+    std::fs::create_dir_all(&dir).unwrap();
+    const KEYS: &[&str] = &[
+        "vehicle/road",
+        "vehicle/tread_hum",
+        "vehicle/tire_spray",
+        "weather/rain_heavy",
+        "weather/wind",
+        WIND_RUSH_KEY,
+        "cab/window_lower_switch",
+        "cab/window_lower",
+        "cab/window_bottom",
+    ];
+    for (name, view) in [
+        ("driver", AudioView::Driver),
+        ("hood", AudioView::Hood),
+        ("chase", AudioView::Chase),
+    ] {
+        let mut audit = CabAudition::new(KEYS);
+        audit.drive.radio.enabled = false;
+        audit.drive.trip.truck.velocity_mps = 27.0;
+        audit.drive.trip.weather.current = WeatherKind::HeavyRain;
+        audit.drive.audio_view = view;
+        audit.app.ctx.audio.set_audio_view(view);
+        let update = DrivingState::update_audio;
+        audit.until(4.0, update);
+        audit
+            .drive
+            .handle_key_event(&mut audit.app.ctx, &InputEvent::key(Key::Z));
+        audit.until(8.0, update);
+        assert_eq!(audit.drive.cab.window(), Window::Down);
+        audit.write(
+            &dir,
+            name,
+            "Wet interstate at 60 mph in heavy rain. Driver's window lowered at 4 seconds.",
+        );
+    }
 }

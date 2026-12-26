@@ -22,6 +22,8 @@ fn capture_automatic_launch(
     use ff_core::sim::vehicle::TruckState;
 
     let mut truck = TruckState::new(build_truck_specs(model, &NO_UPGRADES));
+    let world_mix = audio.hearken().unwrap().powertrain.view().world_mix();
+    audio.set_outside_lift(world_mix.road_weather_lift(0.0));
     truck.transmission.automatic = true;
     truck.start_engine();
     truck.set_air_ready(false);
@@ -107,7 +109,7 @@ fn capture_automatic_launch(
             shifting,
             clutch_out: truck.transmission.in_neutral(),
             turbo_level: truck.specs.turbo_level,
-            window_open: 0.0,
+            window_open: world_mix.turbo_exposure(0.0),
             dt,
         });
         if boost.spool_level > 0.0 {

@@ -43,6 +43,7 @@ mod hearken_traffic;
 mod null;
 mod output;
 pub(crate) mod tire_bed;
+pub(crate) mod world_view;
 pub mod youtube;
 
 pub use assets::{

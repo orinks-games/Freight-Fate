@@ -311,7 +311,11 @@ impl CabInserts {
             AudioView::Hood => (0.0, 0.0, 0.0, 0.0, 0.15),
             AudioView::Chase => (0.55, 0.60, 0.0, 0.0, 0.10),
         };
-        let tone_control = if view == AudioView::Chase { 0.0 } else { glass };
+        let tone_control = if view == AudioView::Driver {
+            glass
+        } else {
+            0.0
+        };
         self.set_window(tone_control, VIEW_RAMP_MS);
         self.engine.set_amount(engine, VIEW_RAMP_MS);
         self.diesel.set_amount(engine, VIEW_RAMP_MS);
@@ -398,10 +402,16 @@ impl Powertrain {
         self.diesel_view_ramp_remaining_ms = f64::from(VIEW_RAMP_MS);
         self.day.set_view(view, self.glass);
         self.sleeper.set_view(view, self.glass);
-        let (engine, spool, release, outside, air, rush) = match view {
-            AudioView::Driver => (1.0, 1.0, 1.0, 1.0, 1.0, 1.0),
-            AudioView::Hood => (1.0, 1.0, 0.78, 0.74, 0.84, 0.20),
-            AudioView::Chase => (0.58, 0.56, 1.0, 1.0, 1.0, 0.18),
+        let in_cab = view == AudioView::Driver;
+        let cab_amount = if in_cab { 1.0 } else { 0.0 };
+        self.traffic_pass.set_amount(cab_amount, VIEW_RAMP_MS);
+        if in_cab {
+            self.traffic_pass.set_window(self.glass, VIEW_RAMP_MS);
+        }
+        let (engine, spool, release, outside, air) = match view {
+            AudioView::Driver => (1.0, 1.0, 1.0, 1.0, 1.0),
+            AudioView::Hood => (1.0, 1.0, 0.78, 0.74, 0.84),
+            AudioView::Chase => (0.58, 0.56, 1.0, 1.0, 1.0),
         };
         let old_ramp = audio.fades.volume_ms;
         audio.fades.volume_ms = VIEW_RAMP_MS;
@@ -413,7 +423,7 @@ impl Powertrain {
             (RELEASE_BUS, release),
             (EXTERIOR_BUS, outside),
             (AIR_DETAIL_BUS, air),
-            (CAB_RUSH_BUS, rush),
+            (CAB_RUSH_BUS, cab_amount),
         ] {
             if audio.bus_volume(bus) != gain {
                 audio.set_bus_volume(bus, gain);
@@ -429,8 +439,8 @@ impl Powertrain {
             // An outgoing source retains the insert it started with.
             self.day.set_window(glass, ramp_ms);
             self.sleeper.set_window(glass, ramp_ms);
+            self.traffic_pass.set_window(glass, ramp_ms);
         }
-        self.traffic_pass.set_window(glass, ramp_ms);
     }
 }
 

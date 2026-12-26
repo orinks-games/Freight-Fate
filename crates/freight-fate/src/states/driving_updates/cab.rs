@@ -133,7 +133,7 @@ impl DrivingState {
         let before = self.cab.window();
         self.cab.step(dt);
         self.sync_window_audio(ctx, before);
-        ctx.audio.set_outside_lift(self.cab.outside_lift());
+        self.sync_world_audio_view(ctx, dt);
         self.apply_radio_voicing(ctx);
 
         let speed = self.trip.truck.velocity_mps;
@@ -223,6 +223,15 @@ impl DrivingState {
 
         self.cab_equipment_audio
             .sync(ctx.audio.as_mut(), &self.trip.truck, self.cab.fan, dt);
+    }
+
+    pub(in crate::states) fn sync_world_audio_view(&mut self, ctx: &mut GameContext, dt: f64) {
+        self.world_audio_blend.advance(self.audio_view, dt);
+        ctx.audio.set_outside_lift(
+            self.world_audio_blend
+                .mix()
+                .road_weather_lift(self.cab.glass()),
+        );
     }
 
     /// The radio through the cab's speakers (or clean, as Settings says),
