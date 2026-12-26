@@ -41,8 +41,8 @@ use super::hearken_clips::{clip_sample_rate, FfClips};
 use super::hearken_powertrain::{Powertrain, EXTERIOR_BUS, RELEASE_BUS, SPOOL_BUS};
 use super::hearken_radio::{RadioConnect, RadioPlaying};
 use super::{
-    KeyProbe, RadioVoicing, CH_BRIDGE_DECK, CH_RADIO_FX, CH_REVERSE, CH_ROAD, CH_ROAD_SONG,
-    CH_TRAFFIC_BED, CH_WEATHER, CH_WEATHER_B, ENGINE_RPM_IDLE,
+    KeyProbe, RadioVoicing, CH_BRIDGE_DECK, CH_RADIO_FX, CH_RAIN_GLASS, CH_REVERSE, CH_ROAD,
+    CH_ROAD_SONG, CH_TRAFFIC_BED, CH_WEATHER, CH_WEATHER_B, ENGINE_RPM_IDLE,
 };
 
 /// The radio's own sounds (its hiss bed, pickets and static) ride this bus
@@ -575,13 +575,23 @@ impl HearkenBackend {
     pub(super) fn start_loop(&mut self, channel: u32, key: &str, volume: f64, fade_ms: u32) {
         if let Some(current) = self.loops.get(&channel) {
             if current.key == key {
-                if let Some(entry) = self.loops.get_mut(&channel) {
-                    entry.gain = volume;
+                if channel == CH_WEATHER || channel == CH_WEATHER_B || channel == CH_RAIN_GLASS {
+                    if let Some(entry) = self.loops.get_mut(&channel) {
+                        entry.gain = volume;
+                    }
+                    self.apply_loop_volume(channel, fade_ms);
+                } else {
+                    self.set_loop_volume(channel, volume);
                 }
-                self.apply_loop_volume(channel, fade_ms);
                 return;
             }
-            self.stop_loop(channel, fade_ms.min(300));
+            let transition_fade =
+                if channel == CH_WEATHER || channel == CH_WEATHER_B || channel == CH_RAIN_GLASS {
+                    fade_ms
+                } else {
+                    fade_ms.min(300)
+                };
+            self.stop_loop(channel, transition_fade);
         }
         let bus = self
             .new_traffic_bus(channel)

@@ -763,5 +763,80 @@ mod tests {
             }
             engine.engine_stop(false);
         }
+
+        // The family comparison uses the same TruckState auto-shift/load
+        // contour as the heavy-hauler pass above; it is intentionally not a
+        // hand-authored RPM staircase.
+        for (label, model) in [
+            ("fleet", "rig"),
+            ("classic", "old_longnose"),
+            ("city", "trainer_day_cab"),
+            ("mountain", "mountain_spec_hauler"),
+            ("aero", "aero_cruiser"),
+            ("heavy", "heavy_hauler"),
+        ] {
+            use ff_core::models::trucks::{build_truck_specs, NO_UPGRADES};
+            use ff_core::sim::vehicle::TruckState;
+            let mut truck = TruckState::new(build_truck_specs(model, &NO_UPGRADES));
+            truck.transmission.automatic = true;
+            truck.start_engine();
+            truck.set_air_ready(false);
+            let mut engine = make_truck(0.0, model, true);
+            let mut out = Vec::new();
+            let mut load = 0.0;
+            for tick in 0..440 {
+                truck.throttle = if (40..370).contains(&tick) { 0.95 } else { 0.0 };
+                truck.auto_shift();
+                truck.update(dt);
+                let demand = if truck.transmission.shifting() {
+                    truck.throttle
+                } else {
+                    truck.transmitted_load()
+                };
+                load += (demand - load) * dt / 0.18;
+                engine.update(dt);
+                engine.set_engine_rpm(truck.rpm, load.clamp(0.0, 1.0));
+                if tick == 90 {
+                    engine.play(SWITCH_ROCKER_KEY, 0.52, 0.0);
+                } else if tick == 180 {
+                    engine.play(SWITCH_CRUISE_KEY, 0.50, 0.0);
+                } else if tick == 270 {
+                    engine.play(SWITCH_RADIO_KEY, 0.48, 0.0);
+                }
+                out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+            }
+            write_wav(&format!("diesel_{label}_physical_launch.wav"), &out);
+        }
+
+        // One offline progression pass for listening to the weather state
+        // changes and the one-shot thunder without a road or speech layer.
+        {
+            let mut engine = make_engine(0.0);
+            let mut out = Vec::new();
+            let phases = [
+                ("weather/rain_light", 0.25),
+                ("weather/rain_heavy", 0.85),
+                ("weather/rain_heavy", 1.0),
+                ("weather/snow_wind", 0.75),
+            ];
+            for (index, (key, level)) in phases.into_iter().enumerate() {
+                engine.start_loop(CH_WEATHER, key, level, 1200);
+                engine.start_loop(CH_WEATHER_B, "weather/wind", level * 0.7, 1500);
+                if index == 2 {
+                    engine.play("weather/thunder", 0.8, 0.0);
+                }
+                for _ in 0..100 {
+                    engine.update(dt);
+                    out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+                }
+            }
+            engine.stop_loop(CH_WEATHER, 1200);
+            engine.stop_loop(CH_WEATHER_B, 1500);
+            for _ in 0..40 {
+                engine.update(dt);
+                out.extend_from_slice(&engine.audio.render(step_frames).unwrap());
+            }
+            write_wav("weather_progression_dry_light_heavy_thunder_snow.wav", &out);
+        }
     }
 }

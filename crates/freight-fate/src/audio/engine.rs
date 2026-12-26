@@ -49,6 +49,10 @@ pub struct AudioEngine {
     // See `Audio::set_cues_muted`.
     cues_muted: bool,
     selected_truck: Option<String>,
+    // Semantic switch key -> resolved truck recording, or an empty string
+    // for a known-but-missing recording. Caching misses is important: a
+    // missing optional asset must not trigger a filesystem probe on every
+    // button press.
     resolved_control_keys: HashMap<String, String>,
 }
 
@@ -172,18 +176,10 @@ impl AudioEngine {
     }
 
     fn truck_switch_key(&self, key: &str) -> Option<String> {
-        let kind = match key {
-            "cab/switch_rocker" => "rocker",
-            "cab/switch_detent" => "detent",
-            "cab/switch_cruise" => "cruise",
-            "cab/switch_radio" => "radio",
-            _ => return None,
-        };
-        self.resolved_control_keys.get(key).cloned().or_else(|| {
-            self.selected_truck
-                .as_deref()
-                .map(|truck| format!("controls/{truck}/{kind}"))
-        })
+        self.resolved_control_keys
+            .get(key)
+            .filter(|resolved| !resolved.is_empty())
+            .cloned()
     }
 
     /// Discover a numbered round-robin bank (`base_01`..) once, cached.
@@ -416,10 +412,12 @@ impl Audio for AudioEngine {
                 ("cab/switch_radio", "radio"),
             ] {
                 let candidate = format!("controls/{truck}/{kind}");
-                if self.asset_exists(&candidate) {
-                    self.resolved_control_keys
-                        .insert(semantic.to_string(), candidate);
-                }
+                let resolved = self
+                    .asset_exists(&candidate)
+                    .then_some(candidate)
+                    .unwrap_or_default();
+                self.resolved_control_keys
+                    .insert(semantic.to_string(), resolved);
             }
         }
         self.backend.select_truck_engine(truck);

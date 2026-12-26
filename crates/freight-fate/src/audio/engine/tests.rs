@@ -1,5 +1,7 @@
 use super::*;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc;
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use hearken::audio::{Call, Recorder, RecordingBackend};
@@ -18,6 +20,10 @@ fn truck_controls_have_four_stable_unique_keys_and_unknowns_keep_semantic_keys()
             "cab/switch_cruise",
             "cab/switch_radio",
         ] {
+            let kind = control.strip_prefix("cab/switch_").unwrap();
+            engine
+                .resolved_control_keys
+                .insert(control.to_owned(), format!("controls/{truck}/{kind}"));
             let key = engine.truck_switch_key(control).unwrap();
             assert!(key.starts_with(&format!("controls/{truck}/")));
             keys.insert(key);
@@ -25,11 +31,25 @@ fn truck_controls_have_four_stable_unique_keys_and_unknowns_keep_semantic_keys()
     }
     assert_eq!(keys.len(), ff_core::models::trucks::TRUCK_CATALOG.len() * 4);
     engine.selected_truck = None;
+    engine.resolved_control_keys.clear();
     assert_eq!(engine.truck_switch_key("cab/switch_rocker"), None);
     assert_eq!(engine.truck_switch_key("cab/other"), None);
     engine.select_truck_engine("not_a_catalogue_truck");
     assert_eq!(engine.selected_truck, None);
     assert!(engine.resolved_control_keys.is_empty());
+
+    let probes = Arc::new(AtomicUsize::new(0));
+    let seen = Arc::clone(&probes);
+    let mut cached = AudioEngine::with_backend(Box::new(NullBackend::new()));
+    cached.set_asset_probe(Some(Box::new(move |_| {
+        seen.fetch_add(1, Ordering::Relaxed);
+        false
+    })));
+    cached.select_truck_engine("rig");
+    assert_eq!(probes.load(Ordering::Relaxed), 4);
+    assert_eq!(cached.truck_switch_key("cab/switch_rocker"), None);
+    assert_eq!(cached.truck_switch_key("cab/switch_rocker"), None);
+    assert_eq!(probes.load(Ordering::Relaxed), 4, "misses must be cached");
 }
 
 /// A facade over a Hearken backend whose device is still opening, the
