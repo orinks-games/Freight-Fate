@@ -592,7 +592,7 @@ impl HearkenBackend {
                     } else {
                         self.apply_loop_volume(channel, 0);
                     }
-                } else {
+                } else if current.gain != volume {
                     self.set_loop_volume(channel, volume);
                 }
                 return;

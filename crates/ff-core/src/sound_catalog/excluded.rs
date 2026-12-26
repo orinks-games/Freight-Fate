@@ -114,6 +114,18 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
         "Turbocharger pressure release on lift-off or shift: texture, not a decision.",
     ),
     ("vehicle/truck_door", "A door."),
+    (
+        "vehicle/apu_diesel",
+        "The running APU confirmed by the cab switch.",
+    ),
+    (
+        "vehicle/reefer_unit",
+        "The running reefer confirmed by the cab switch.",
+    ),
+    (
+        "vehicle/reefer_compressor",
+        "The reefer's working cycle, reported in the truck status.",
+    ),
     // Listed one by one rather than as "cab/*": the windshield's frost, fog
     // and clear cues live in the same folder and ARE taught.
     ("cab/window_motor", DRIVER_WINDOW),
@@ -125,6 +137,7 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ("cab/window_seal", DRIVER_WINDOW),
     ("cab/wind", "The wind through the open window, same reason."),
     ("cab/fan", "The fan, right after the key that set it."),
+    ("cab/blower", "Replacement recording for the cab fan."),
     ("cab/ac_clutch", "As the fan."),
     (
         "cab/splitter_click",
@@ -161,6 +174,38 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ("cab/wiper_swipe_high_b", "As the wiper swipe."),
     ("cab/wiper_swipe_low_a", "As the wiper swipe."),
     ("cab/wiper_swipe_low_b", "As the wiper swipe."),
+    (
+        "cab/blade_wet_low_a",
+        "Replacement recording for the wiper swipe.",
+    ),
+    (
+        "cab/blade_wet_low_b",
+        "Replacement recording for the wiper swipe.",
+    ),
+    (
+        "cab/blade_wet_high_a",
+        "Replacement recording for the wiper swipe.",
+    ),
+    (
+        "cab/blade_wet_high_b",
+        "Replacement recording for the wiper swipe.",
+    ),
+    (
+        "cab/blade_dry_low_a",
+        "Replacement recording for the wiper squeak.",
+    ),
+    (
+        "cab/blade_dry_low_b",
+        "Replacement recording for the wiper squeak.",
+    ),
+    (
+        "cab/blade_dry_high_a",
+        "Replacement recording for the wiper squeak.",
+    ),
+    (
+        "cab/blade_dry_high_b",
+        "Replacement recording for the wiper squeak.",
+    ),
     ("cab/rain_glass_light", "Rain on the glass names itself."),
     ("cab/rain_glass_medium", "Rain on the glass names itself."),
     ("cab/rain_glass_heavy", "Rain on the glass names itself."),

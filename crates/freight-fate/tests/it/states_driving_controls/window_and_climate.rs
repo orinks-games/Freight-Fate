@@ -188,6 +188,64 @@ fn test_the_fan_steps_round_and_blows_with_engine_or_apu_power() {
 }
 
 #[test]
+fn parked_hotel_audio_follows_the_reefer_phase_apu_switch_and_fuel() {
+    use ff_core::sim::vehicle::ReeferMode;
+    use freight_fate::audio::{CH_APU, CH_CAB_FAN, CH_REEFER, CH_REEFER_COMPRESSOR};
+
+    let mut app = TestApp::new();
+    app.ctx.settings.auto_climate = false;
+    let audio = app.record_audio();
+    let mut d = a_drive(&mut app);
+    d.trip.truck.stop_engine();
+    d.trip.truck.fuel_gal = 50.0;
+    d.trip.truck.trailer_attached = true;
+    d.trip.truck.cargo_kg = 10_000.0;
+    d.trip.truck.set_cargo_needs_reefer(true);
+    d.trip.truck.stop_reefer();
+    d.trip.truck.ambient_temp_c = 30.0;
+
+    d.handle_key_event(&mut app.ctx, &alt(Key::U));
+    d.handle_key_event(&mut app.ctx, &alt(Key::Z));
+    d.handle_key_event(&mut app.ctx, &alt(Key::R));
+    d.update_cab_audio(&mut app.ctx, 0.1);
+
+    {
+        let log = audio.borrow();
+        assert!(!d.trip.truck.engine_on);
+        assert_eq!(log.loops[&CH_APU].key, "vehicle/apu_diesel");
+        assert_eq!(log.loops[&CH_APU].pan, 0.0);
+        assert_eq!(log.loops[&CH_CAB_FAN].key, "cab/fan");
+        assert_eq!(log.loops[&CH_REEFER].key, "vehicle/reefer_unit");
+        assert!(!log.loops.contains_key(&CH_REEFER_COMPRESSOR));
+    }
+
+    d.trip.truck.advance_hotel_power(0.0, 4000.0);
+    assert_eq!(d.trip.truck.reefer_mode(), ReeferMode::Cooling);
+    d.update_cab_audio(&mut app.ctx, 0.1);
+    assert_eq!(audio.borrow().loops[&CH_REEFER_COMPRESSOR].key, "vehicle/reefer_compressor");
+
+    d.trip.truck.advance_hotel_power(0.0, 2000.0);
+    assert_eq!(d.trip.truck.reefer_mode(), ReeferMode::Holding);
+    d.update_cab_audio(&mut app.ctx, 0.1);
+    assert!(!audio.borrow().loops.contains_key(&CH_REEFER_COMPRESSOR));
+    assert!(audio.borrow().loops.contains_key(&CH_REEFER));
+
+    d.handle_key_event(&mut app.ctx, &alt(Key::R));
+    d.update_cab_audio(&mut app.ctx, 0.1);
+    assert!(!audio.borrow().loops.contains_key(&CH_REEFER));
+    assert!(audio.borrow().loops.contains_key(&CH_APU));
+
+    d.handle_key_event(&mut app.ctx, &alt(Key::R));
+    d.trip.truck.fuel_gal = 0.00001;
+    let events = d.trip.truck.advance_hotel_power(1.0, 1.0);
+    assert!(events.apu_starved && events.reefer_starved);
+    d.update_cab_audio(&mut app.ctx, 0.1);
+    for channel in [CH_APU, CH_CAB_FAN, CH_REEFER, CH_REEFER_COMPRESSOR] {
+        assert!(!audio.borrow().loops.contains_key(&channel));
+    }
+}
+
+#[test]
 fn test_shift_z_flips_heat_and_air_conditioning_and_the_clutch_clicks_in() {
     let mut app = TestApp::new();
     let audio = app.record_audio();

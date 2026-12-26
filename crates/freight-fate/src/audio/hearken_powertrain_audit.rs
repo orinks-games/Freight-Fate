@@ -451,3 +451,149 @@ fn render_audition_wavs_when_requested() {
         write_wav("cab_window_ab_closed_open_closed.wav", &out);
     }
 }
+
+
+#[test]
+fn render_cab_recording_auditions_when_requested() {
+    use std::fmt::Write as _;
+
+    use crate::audio::{Audio as _, AudioEngine};
+    use crate::states::driving_updates::cab::{sync_hotel_and_blower, sync_windshield_sound};
+    use ff_core::sim::cab::{CabState, FanSpeed, Wipers};
+    use ff_core::sim::vehicle::TruckState;
+    use ff_core::sim::weather::WeatherKind;
+
+    let Ok(out_dir) = std::env::var("FREIGHT_FATE_AUDIT_DIR") else {
+        return;
+    };
+    let out_dir = std::path::PathBuf::from(out_dir);
+    std::fs::create_dir_all(&out_dir).expect("create audit dir");
+    ff_core::cab_sounds::register_cab_sounds();
+
+    const SAMPLE_RATE: u32 = 48_000;
+    const BLOCK: usize = 2432;
+    let dt = BLOCK as f64 / f64::from(SAMPLE_RATE);
+    let new_audio = || {
+        AudioEngine::with_backend(Box::new(HearkenBackend::with_backend(Box::new(
+            KiraBackend::offline(SAMPLE_RATE).expect("open offline Kira"),
+        ))))
+    };
+    let render = |audio: &mut AudioEngine, out: &mut Vec<[f32; 2]>| {
+        audio.update(dt);
+        let frames = audio
+            .hearken_mut()
+            .expect("offline audition backend")
+            .audio
+            .render(BLOCK)
+            .expect("render audition block");
+        out.extend_from_slice(&frames);
+    };
+    let write_wav = |name: &str, frames: &[[f32; 2]]| {
+        let pcm = frames
+            .iter()
+            .flatten()
+            .map(|sample| (sample.clamp(-1.0, 1.0) * 32767.0) as i16)
+            .collect::<Vec<_>>();
+        let wav = ff_core::wav::pcm16_wav(&pcm, 2, SAMPLE_RATE);
+        std::fs::write(out_dir.join(name), wav).expect("write audition wav");
+    };
+    let add_interval = |map: &mut String, start: usize, end: usize, label: &str| {
+        let seconds = |frames: usize| frames as f64 / f64::from(SAMPLE_RATE);
+        writeln!(map, "{:.2}–{:.2} s  {label}", seconds(start), seconds(end)).unwrap();
+    };
+    for key in [
+        "cab/blower",
+        "cab/blade_wet_low_a", "cab/blade_wet_low_b",
+        "cab/blade_wet_high_a", "cab/blade_wet_high_b",
+        "cab/blade_dry_low_a", "cab/blade_dry_low_b",
+        "cab/blade_dry_high_a", "cab/blade_dry_high_b",
+        "vehicle/apu_diesel", "vehicle/reefer_unit", "vehicle/reefer_compressor",
+    ] {
+        assert!(FfClips::sfx(key).is_some(), "missing audition recording {key}");
+    }
+
+    let mut audio = new_audio();
+    let mut truck = TruckState::default();
+    truck.fuel_gal = 100.0;
+    truck.trailer_attached = true;
+    truck.cargo_kg = 10_000.0;
+    truck.ambient_temp_c = 30.0;
+    let mut time_map = String::from("cab_parked_power.wav (tractor off)
+");
+    let mut frames = Vec::new();
+    for (blocks, apu, fan, reefer, thermal, sfx, label) in [
+        (20, false, FanSpeed::Off, false, 0.0, 0.8, "Silent"),
+        (60, true, FanSpeed::Off, false, 0.0, 0.8, "APU fades in"),
+        (40, true, FanSpeed::Low, false, 0.0, 0.8, "Blower low over APU"),
+        (40, true, FanSpeed::Medium, false, 0.0, 0.8, "Blower medium over APU"),
+        (40, true, FanSpeed::High, false, 0.0, 0.8, "Blower high over APU"),
+        (40, true, FanSpeed::Off, false, 0.0, 0.8, "Blower off, APU alone"),
+        (30, false, FanSpeed::Off, false, 0.0, 0.8, "APU fades out"),
+        (60, false, FanSpeed::Off, true, 0.0, 0.8, "Reefer holding at setpoint"),
+        (70, false, FanSpeed::Off, true, 4000.0, 0.8, "Reefer cooling, compressor fades in"),
+        (40, false, FanSpeed::Off, true, 0.0, 0.0, "Sound effects muted during cooling"),
+        (40, false, FanSpeed::Off, true, 0.0, 0.8, "Sound effects restored during cooling"),
+        (50, false, FanSpeed::Off, true, 2000.0, 0.8, "Compressor fades out at setpoint, reefer holding"),
+        (50, false, FanSpeed::Off, false, 0.0, 0.8, "Reefer fades out"),
+    ] {
+        if apu {
+            assert!(truck.start_apu());
+        } else {
+            truck.stop_apu();
+        }
+        truck.set_cargo_needs_reefer(reefer);
+        truck.advance_hotel_power(0.0, thermal);
+        if audio.sfx_volume() != sfx {
+            audio.set_volumes(&VolumeUpdate { sfx: Some(sfx), ..VolumeUpdate::default() });
+        }
+        let start = frames.len();
+        for _ in 0..blocks {
+            sync_hotel_and_blower(&mut audio, &truck, fan);
+            render(&mut audio, &mut frames);
+        }
+        if sfx == 0.0 {
+            assert!(frames[frames.len() - BLOCK..].iter().flatten().all(|sample| sample.abs() < 1e-6));
+        }
+        add_interval(&mut time_map, start, frames.len(), label);
+    }
+    write_wav("cab_parked_power.wav", &frames);
+
+    let mut audio = new_audio();
+    audio.select_truck_engine("rig");
+    audio.set_radio_voicing(Some(RadioVoicing {
+        window: 0.0,
+        cab_speakers: false,
+    }));
+    audio.engine_start_with(false);
+    audio.set_engine_rpm_with(1350.0, 0.35);
+    let mut cab = CabState::for_outside(Some(18.0), true);
+    audio.set_outside_lift(cab.outside_lift());
+    frames.clear();
+    time_map.push_str("
+cab_wipers_over_rain_and_engine.wav
+");
+    for (blocks, weather, wipers, label) in [
+        (55, WeatherKind::HeavyRain, Wipers::Off, "Rain and running engine before wipers"),
+        (120, WeatherKind::HeavyRain, Wipers::Low, "Wet low wipers"),
+        (90, WeatherKind::HeavyRain, Wipers::High, "Wet high wipers"),
+        (45, WeatherKind::Clear, Wipers::Off, "Rain fades, engine alone"),
+        (90, WeatherKind::Clear, Wipers::Low, "Dry low wipers"),
+        (90, WeatherKind::Clear, Wipers::High, "Dry high wipers"),
+        (35, WeatherKind::Clear, Wipers::Off, "Last pass completes, engine alone"),
+    ] {
+        let start = frames.len();
+        cab.set_wipers(wipers);
+        if weather == WeatherKind::Clear {
+            cab.set_windshield_clarity(1.0);
+        }
+        for _ in 0..blocks {
+            audio.set_weather((weather == WeatherKind::HeavyRain).then_some("weather/rain_heavy"));
+            let step = cab.step_windshield(weather, 23.0, Some(18.0), true, true, dt);
+            sync_windshield_sound(&mut audio, &cab, weather, step);
+            render(&mut audio, &mut frames);
+        }
+        add_interval(&mut time_map, start, frames.len(), label);
+    }
+    write_wav("cab_wipers_over_rain_and_engine.wav", &frames);
+    std::fs::write(out_dir.join("cab_audition_times.txt"), time_map).expect("write cab audit map");
+}

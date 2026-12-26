@@ -5,14 +5,18 @@
 use ff_core::cab_sounds::{
     FAN_KEY, WINDOW_MOTOR_KEY, WIND_RUSH_KEY, WIPER_SQUEAK_KEY, WIPER_SWIPE_KEY,
 };
-use ff_core::sim::cab::{recommended_climate, CabState, FanSpeed, Window, WiperPass, Wipers};
+use ff_core::sim::cab::{
+    recommended_climate, CabState, FanSpeed, Window, WindshieldStep, WiperPass, Wipers,
+};
+use ff_core::sim::vehicle::{ReeferMode, TruckState};
 use ff_core::sim::weather::WeatherKind;
 use ff_core::speech_pacing::SpeechCategory;
 use ff_core::speech_text::SpokenMessage;
 
 use crate::app::{GameContext, SayEvent};
 use crate::audio::{
-    RadioVoicing, CH_CAB_FAN, CH_CAB_WIND, CH_CAB_WINDOW, CH_RAIN_GLASS, WINDOW_TRAVEL_TAIL,
+    Audio, RadioVoicing, CH_APU, CH_CAB_FAN, CH_CAB_WIND, CH_CAB_WINDOW, CH_RAIN_GLASS, CH_REEFER,
+    CH_REEFER_COMPRESSOR, WINDOW_TRAVEL_TAIL,
 };
 use crate::speech::EventPriority;
 use crate::states::driving::DrivingState;
@@ -205,35 +209,7 @@ impl DrivingState {
                     .key("windshield_glass"),
             );
         }
-        if let Some(pass) = windshield_step.pass {
-            let cycle = self.cab.windshield.wiper_cycle_key(pass);
-            let has_cycle = crate::audio::has_shipped_asset(cycle, crate::audio::SFX_EXTENSIONS);
-            let (key, gain) = if has_cycle {
-                // Leave room for passing traffic. Louder rain on the glass can
-                // mask the blades, and the dry squeak is a warning in any weather.
-                let gain = match (pass, weather) {
-                    (WiperPass::DrySqueak, _) | (_, WeatherKind::Thunderstorm) => 0.55,
-                    (_, WeatherKind::HeavyRain) => 0.40,
-                    _ => 0.28,
-                };
-                (cycle, gain)
-            } else {
-                // Keep the original level for older packs and generated cues.
-                let key = match pass {
-                    WiperPass::WetSwipe => WIPER_SWIPE_KEY,
-                    WiperPass::DrySqueak => WIPER_SQUEAK_KEY,
-                };
-                (key, 0.55)
-            };
-            ctx.audio.play_with(key, gain, 0.0);
-        }
-        match windshield_step.rain_glass {
-            Some((key, gain, rate)) => {
-                ctx.audio.start_loop_with(CH_RAIN_GLASS, key, gain, 400);
-                ctx.audio.set_loop_rate(CH_RAIN_GLASS, rate);
-            }
-            None => ctx.audio.stop_loop_with(CH_RAIN_GLASS, 400),
-        }
+        sync_windshield_sound(ctx.audio.as_mut(), &self.cab, weather, windshield_step);
 
         let rush = self.cab.wind_rush_gain(speed);
         if rush < 0.01 {
@@ -246,15 +222,7 @@ impl DrivingState {
                 .set_loop_rate(CH_CAB_WIND, CabState::wind_rush_rate(speed));
         }
 
-        // The blower runs off the engine or parked APU: with both off the fan
-        // is silent, and it comes back at the chosen speed when either starts.
-        match self.cab.fan.mix() {
-            Some((gain, rate)) if blower_powered => {
-                ctx.audio.start_loop_with(CH_CAB_FAN, FAN_KEY, gain, 400);
-                ctx.audio.set_loop_rate(CH_CAB_FAN, rate);
-            }
-            _ => ctx.audio.stop_loop_with(CH_CAB_FAN, 400),
-        }
+        sync_hotel_and_blower(ctx.audio.as_mut(), &self.trip.truck, self.cab.fan);
     }
 
     /// The radio through the cab's speakers (or clean, as Settings says),
@@ -270,5 +238,77 @@ impl DrivingState {
             window: self.cab.glass(),
         };
         ctx.audio.set_radio_voicing(Some(voicing));
+    }
+}
+
+/// One logical sound per blade pass, plus the continuous rain on the glass.
+pub(crate) fn sync_windshield_sound(
+    audio: &mut dyn Audio,
+    cab: &CabState,
+    weather: WeatherKind,
+    windshield_step: WindshieldStep,
+) {
+    if let Some(pass) = windshield_step.pass {
+        let cycle = cab.windshield.wiper_cycle_key(pass);
+        let has_cycle = crate::audio::has_shipped_asset(cycle, crate::audio::SFX_EXTENSIONS);
+        let (key, gain) = if has_cycle {
+            // Leave room for passing traffic. Louder rain on the glass can
+            // mask the blades, and the dry squeak is a warning in any weather.
+            let gain = match (pass, weather) {
+                (WiperPass::DrySqueak, _) | (_, WeatherKind::Thunderstorm) => 0.55,
+                (_, WeatherKind::HeavyRain) => 0.40,
+                _ => 0.28,
+            };
+            (cycle, gain)
+        } else {
+            // Keep the original level for older packs and generated cues.
+            let key = match pass {
+                WiperPass::WetSwipe => WIPER_SWIPE_KEY,
+                WiperPass::DrySqueak => WIPER_SQUEAK_KEY,
+            };
+            (key, 0.55)
+        };
+        audio.play_with(key, gain, 0.0);
+    }
+    match windshield_step.rain_glass {
+        Some((key, gain, rate)) => {
+            audio.start_loop_with(CH_RAIN_GLASS, key, gain, 400);
+            audio.set_loop_rate(CH_RAIN_GLASS, rate);
+        }
+        None => audio.stop_loop_with(CH_RAIN_GLASS, 400),
+    }
+}
+
+/// Hotel equipment keeps sounding at the wheel with tractor ignition off.
+pub(crate) fn sync_hotel_and_blower(audio: &mut dyn Audio, truck: &TruckState, fan: FanSpeed) {
+    const CAB_LOOP_FADE_MS: u32 = 400;
+    let blower_powered = truck.cab_blower_powered();
+    match fan.mix() {
+        Some((gain, rate)) if blower_powered => {
+            audio.start_loop_with(CH_CAB_FAN, FAN_KEY, gain, CAB_LOOP_FADE_MS);
+            audio.set_loop_rate(CH_CAB_FAN, rate);
+        }
+        _ => audio.stop_loop_with(CH_CAB_FAN, CAB_LOOP_FADE_MS),
+    }
+
+    let working = matches!(
+        truck.reefer_mode(),
+        ReeferMode::Cooling | ReeferMode::Heating
+    );
+    for (channel, key, gain, running) in [
+        (CH_APU, "vehicle/apu_diesel", 0.235, truck.apu_on),
+        (CH_REEFER, "vehicle/reefer_unit", 0.18, truck.reefer_on),
+        (
+            CH_REEFER_COMPRESSOR,
+            "vehicle/reefer_compressor",
+            0.26,
+            truck.reefer_on && working,
+        ),
+    ] {
+        if running && audio.has_asset(key) {
+            audio.start_loop_with(channel, key, gain, CAB_LOOP_FADE_MS);
+        } else {
+            audio.stop_loop_with(channel, CAB_LOOP_FADE_MS);
+        }
     }
 }

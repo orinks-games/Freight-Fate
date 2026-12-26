@@ -14,7 +14,9 @@ use std::sync::Arc;
 
 use hearken::audio::ClipSource;
 
-use super::assets::{asset_bytes, playback_bytes, AssetBytes, MUSIC_EXTENSIONS, SFX_EXTENSIONS};
+use super::assets::{
+    asset_bytes, cab_recording, playback_bytes, AssetBytes, MUSIC_EXTENSIONS, SFX_EXTENSIONS,
+};
 use super::{is_stereo_cab_loop, STEREO_HIGH_COAST, STEREO_HIGH_PULL};
 
 pub(super) const CAB_SAMPLE_RATE: u32 = 48_000;
@@ -87,6 +89,9 @@ impl FfClips {
     /// An effect or loop: the bytes BASS played for `key`, and their
     /// extension.
     pub fn sfx(key: &str) -> Option<AssetBytes> {
+        if let Some(clip) = cab_recording(key).and_then(|alias| asset_bytes(alias, &["ogg"])) {
+            return Some(clip);
+        }
         if let Some(replacement) = Self::weather_replacement(key) {
             if let Some(clip) = asset_bytes(replacement, SFX_EXTENSIONS) {
                 return Some(clip);

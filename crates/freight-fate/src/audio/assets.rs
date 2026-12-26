@@ -91,18 +91,46 @@ pub fn asset_path(key: &str, extensions: &[&str]) -> Option<PathBuf> {
     asset_path_in(&asset_roots(), key, extensions)
 }
 
+/// Recordings that replace a logical cab effect, leaving old packs and
+/// generated fallbacks available under the original logical key.
+pub(super) fn cab_recording(key: &str) -> Option<&'static str> {
+    match key {
+        "cab/fan" => Some("cab/blower"),
+        "cab/wiper_swipe_low_a" => Some("cab/blade_wet_low_a"),
+        "cab/wiper_swipe_low_b" => Some("cab/blade_wet_low_b"),
+        "cab/wiper_swipe_high_a" => Some("cab/blade_wet_high_a"),
+        "cab/wiper_swipe_high_b" => Some("cab/blade_wet_high_b"),
+        "cab/wiper_squeak_low_a" => Some("cab/blade_dry_low_a"),
+        "cab/wiper_squeak_low_b" => Some("cab/blade_dry_low_b"),
+        "cab/wiper_squeak_high_a" => Some("cab/blade_dry_high_a"),
+        "cab/wiper_squeak_high_b" => Some("cab/blade_dry_high_b"),
+        _ => None,
+    }
+}
+
 /// Whether `key` exists in the shipped pack or loose sound roots (ignoring any
 /// runtime-synthesized fallback in the generated-sound registry).
 pub fn has_shipped_asset(key: &str, extensions: &[&str]) -> bool {
     let pack = assets_pack::open_default();
-    if let Some(pack) = pack.as_deref() {
-        for ext in extensions {
-            if pack.has(&format!("{key}.{ext}")) {
-                return true;
-            }
-        }
-    }
-    asset_path(key, extensions).is_some()
+    has_shipped_asset_in(pack.as_deref(), &asset_roots(), key, extensions)
+}
+
+fn has_shipped_asset_in(
+    pack: Option<&CombinedPack>,
+    roots: &[PathBuf],
+    key: &str,
+    extensions: &[&str],
+) -> bool {
+    let present = |key: &str, extensions: &[&str]| {
+        pack.is_some_and(|pack| {
+            extensions
+                .iter()
+                .any(|ext| pack.has(&format!("{key}.{ext}")))
+        }) || asset_path_in(roots, key, extensions).is_some()
+    };
+    (extensions.contains(&"ogg")
+        && cab_recording(key).is_some_and(|alias| present(alias, &["ogg"])))
+        || present(key, extensions)
 }
 
 /// Stereo is a complete, calibrated stepped ladder or legacy five-band ring of
@@ -465,6 +493,18 @@ mod tests {
         ff_core::assets_pack::register_generated_sound(engine, wav(22050, 2, 10), "wav");
         assert_eq!(cache.get(engine), None);
         ff_core::assets_pack::unregister_generated_sound(engine);
+    }
+
+    #[test]
+    fn installed_wiper_recording_counts_as_a_full_cycle_with_no_legacy_file() {
+        let temp = tempfile::tempdir().unwrap();
+        let roots = [temp.path().to_path_buf()];
+        std::fs::create_dir(temp.path().join("cab")).unwrap();
+        let logical = "cab/wiper_swipe_low_a";
+        assert!(!has_shipped_asset_in(None, &roots, logical, SFX_EXTENSIONS));
+        std::fs::write(temp.path().join("cab/blade_wet_low_a.ogg"), b"recording").unwrap();
+        assert!(has_shipped_asset_in(None, &roots, logical, SFX_EXTENSIONS));
+        assert!(!has_shipped_asset_in(None, &roots, "cab/wiper_swipe_low_b", SFX_EXTENSIONS));
     }
 
     #[test]

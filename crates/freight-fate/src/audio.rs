@@ -110,6 +110,10 @@ pub const CH_DIFF: u32 = 34;
 pub const CH_RAIN_GLASS: u32 = 35;
 /// Driver window travel, interrupted by a reversal or either end stop.
 pub const CH_CAB_WINDOW: u32 = 36;
+/// Parked cab power and trailer refrigeration are independent of tractor ignition.
+pub const CH_APU: u32 = 37;
+pub const CH_REEFER: u32 = 38;
+pub const CH_REEFER_COMPRESSOR: u32 = 39;
 pub const CH_OUTSIDE: [u32; 4] = [
     CH_NATURE_SEALED,
     CH_NATURE_OPEN,
@@ -124,7 +128,7 @@ pub const CH_OUTSIDE: [u32; 4] = [
 // stop bar's held tone mid-warning. Guidance a blind driver is steering by
 // must never be stealable: keep this one past the last named slot.
 pub const RESERVED: u32 = CH_SURGE + 1;
-pub const NUM_CHANNELS: u32 = CH_CAB_WINDOW + 1;
+pub const NUM_CHANNELS: u32 = CH_REEFER_COMPRESSOR + 1;
 // (CH_LANE_GUIDE landed at 20 after RESERVED was set to CH_SURGE + 1 = 20; the
 // reservation only ever mattered to the pygame mixer, so the value is kept as
 // the Python module had it.)
