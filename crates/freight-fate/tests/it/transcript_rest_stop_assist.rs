@@ -442,19 +442,22 @@ fn test_selected_stop_assist_reaches_full_stop_and_sleep_menu() {
     // The real exit at this mile has a ramp a mile long since the October
     // 2026 exits re-read: two minutes at the ramp's 31, so give it three
     // and a bit.
-    let mut opened = false;
     for _ in 0..12_000 {
         top_frame(&mut harness);
-        if harness.state_is::<RestStopState>() {
-            opened = true;
+        if harness.read_drive(|d| d.stop_waiting() == Some(false) && d.ramp_mi.is_none()) {
             break;
         }
     }
     assert!(
-        opened,
-        "selected-stop assistance did not open the rest menu\n{}",
+        harness.read_drive(|d| d.stop_waiting() == Some(false) && d.ramp_mi.is_none()),
+        "selected-stop assistance did not park at the rest stop\n{}",
         harness.transcript_text()
     );
+    assert!(harness.state_is::<DrivingState>());
+    for _ in 0..180 {
+        top_frame(&mut harness);
+    }
+    assert!(harness.state_is::<DrivingState>());
 
     assert!(harness.read_drive(|d| d.truck().speed_mph()) <= 0.5);
     assert!(harness.read_drive(|d| d.truck().parking_brake));
@@ -468,6 +471,16 @@ fn test_selected_stop_assist_reaches_full_stop_and_sleep_menu() {
     assert!(spoken(&harness)
         .iter()
         .any(|line| line.contains("Stopped at Prairie View Rest Area")));
+    assert_eq!(
+        spoken(&harness)
+            .iter()
+            .filter(|line| line.contains("Stopped at Prairie View Rest Area"))
+            .count(),
+        1,
+        "arrival should be spoken once while the cab waits"
+    );
+    press_t(&mut harness);
+    assert!(harness.state_is::<RestStopState>());
     assert_eq!(
         harness.with_state::<RestStopState, _>(|state, _| state.menu().title.clone()),
         "Prairie View Rest Area"

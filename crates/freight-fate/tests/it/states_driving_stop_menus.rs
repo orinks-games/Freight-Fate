@@ -5,7 +5,7 @@
 //!
 //! Ported from `tests/test_driving_features.py`:
 //! `test_facility_menu_waits_for_full_stop`,
-//! `test_exit_flow_reaches_the_rest_stop_menu`,
+//! `test_exit_flow_parks_in_the_cab_until_rest_is_pressed`,
 //! `test_rest_stop_menu_can_save_active_drive`,
 //! `test_opening_a_route_stop_secures_the_truck`,
 //! `test_poi_menu_uses_curated_roadside_assistance_label`,
@@ -25,7 +25,7 @@ use ff_core::sim::weather::WeatherKind;
 
 use freight_fate::controller::ControllerButton;
 use freight_fate::playtest::harness::{key_event, PlaytestHarness, StartDelivery};
-use freight_fate::states::base::{InputEvent, Key, Menu, State};
+use freight_fate::states::base::{InputEvent, Key, Menu, Mods, State};
 use freight_fate::states::career_stats::fully_rested;
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_menu_states::{DriveRef, FacilityArrivalState};
@@ -439,9 +439,13 @@ fn test_assist_off_pickup_waits_for_the_players_parking_brake() {
 // -- the rest stop -------------------------------------------------------------------------
 
 #[test]
-fn test_exit_flow_reaches_the_rest_stop_menu() {
+fn test_exit_flow_parks_in_the_cab_until_rest_is_pressed() {
     let mut harness = a_drive("Exit Flow");
-    let stop_mi = harness.read_drive(|d| d.trip.stops[0].at_mi);
+    let stop_mi = harness.with_drive(|d, _| {
+        let stop = &mut d.trip.stops[0];
+        stop.stop_type = "public_rest_area".to_string();
+        stop.at_mi
+    });
     harness.with_drive(|drive, _| {
         drive.trip.position_mi = stop_mi - 2.0;
         drive.truck_mut().velocity_mps = 15.0; // ~34 mph: slow enough for the ramp
@@ -481,30 +485,160 @@ fn test_exit_flow_reaches_the_rest_stop_menu() {
         drive.truck_mut().velocity_mps = 0.0; // ...braked to a stop
     });
     frame(&mut harness);
-    let arriving = harness
-        .app
-        .ctx
-        .state()
-        .expect("a state")
-        .borrow()
-        .lines(&harness.app.ctx);
+    assert!(harness.state_is::<DrivingState>());
+    assert!(harness.read_drive(|d| d.truck().parking_brake));
+    assert_eq!(harness.read_drive(|d| d.truck().speed_mph()), 0.0);
+    assert!(harness.read_drive(|d| d.ramp_mi.is_none()));
+    assert!(harness.read_drive(|d| d.stop_waiting().is_some()));
+    let parked = harness.read_drive(|d| d.status_text.clone());
     assert!(
-        arriving
-            .first()
-            .is_some_and(|line| line.contains("Pulling into stop")),
-        "{arriving:#?}"
+        parked.contains("Press T to open stop services."),
+        "{parked}"
     );
-    harness.key(key_event(Key::Down, None));
-    harness.finish_timed_state();
+
+    harness.with_drive(|d, _| {
+        d.trip.truck.fuel_gal = 60.0;
+        d.trip.truck.engine_on = true;
+        d.trip.truck.trailer_attached = true;
+        d.trip.truck.cargo_kg = 10_000.0;
+        d.trip.truck.set_cargo_needs_reefer(true);
+    });
+    press(&mut harness, Key::E);
+    harness.key(InputEvent::key_mods(Key::U, Mods::ALT));
+    harness.key(InputEvent::key_mods(Key::Z, Mods::ALT));
+    harness.key(InputEvent::key_mods(Key::R, Mods::ALT));
+    assert!(harness.state_is::<DrivingState>());
+    assert!(!harness.read_drive(|d| d.truck().engine_on));
+    assert!(harness.read_drive(|d| d.truck().apu_on));
+    assert!(!harness.read_drive(|d| d.truck().reefer_on));
+    assert_eq!(
+        harness.read_drive(|d| d.cab.fan),
+        ff_core::sim::cab::FanSpeed::Low
+    );
+
+    press(&mut harness, Key::T);
     assert!(
         harness.state_is::<RestStopState>() || harness.state_is::<ParkingFullState>(),
-        "the ramp reached no stop menu"
+        "the rest control reached no stop menu"
     );
     let rows = harness.menu_labels();
     assert_eq!(
         harness.focused_label().as_deref(),
         rows.first().map(|s| s.as_str()),
         "the stop menu opens on its first row"
+    );
+}
+
+fn park_at_test_rest_area(harness: &mut PlaytestHarness) -> RoadStop {
+    harness.with_drive(|drive, ctx| {
+        let at = drive.trip.position_mi;
+        let mut stop = RoadStop::new("Test Rest Area", at + 0.25, "public_rest_area");
+        stop.actions = vec!["save".to_string(), "break".to_string()];
+        // This nearby fuel stop is closer to the highway odometer. The
+        // arrival at the rest area must take precedence over that lookup.
+        drive
+            .trip
+            .stops
+            .push(RoadStop::new("Other Pumps", at, "fuel_station"));
+        drive.trip.stops.push(stop.clone());
+        drive.truck_mut().velocity_mps = 0.0;
+        drive.open_poi_stop(ctx, &stop, true, None);
+        stop
+    })
+}
+
+#[test]
+fn parked_rest_opens_with_the_controller_rest_chord_and_reopens_the_same_visit() {
+    let mut harness = a_drive("Controller Parked Rest");
+    let stop = park_at_test_rest_area(&mut harness);
+    assert!(harness.state_is::<DrivingState>());
+    harness.app.ctx.controller.modifier = true;
+    press_pad(&mut harness, ControllerButton::DPadDown);
+    assert!(harness.state_is::<RestStopState>());
+    let opened = harness.with_state::<RestStopState, _>(|menu, _| menu.stop.key());
+    assert_eq!(opened, stop.key());
+    harness.with_drive(|drive, _| drive.stop_visit(&stop).fueled = true);
+
+    harness.key(key_event(Key::Escape, None));
+    assert!(harness.state_is::<DrivingState>());
+    press(&mut harness, Key::T);
+    assert!(harness.state_is::<RestStopState>());
+    let reopened = harness.with_state::<RestStopState, _>(|menu, _| menu.stop.key());
+    assert_eq!(reopened, stop.key());
+    assert!(harness.read_drive(|drive| drive.stop_visit.fueled));
+}
+
+#[test]
+fn parked_rest_uses_the_rebound_touch_answer() {
+    use freight_fate::bindings::TouchCommand;
+    use freight_fate::touch::{Gesture, RoadOffer};
+
+    let mut harness = a_drive("Touch Parked Rest");
+    harness.app.dispatch_gesture(Gesture::KeyboardDisconnected);
+    harness.app.dispatch_gesture(Gesture::Tap);
+    assert!(harness.app.ctx.touch_hints());
+    harness
+        .app
+        .ctx
+        .bindings
+        .set_touch_command(Gesture::DoubleTap, TouchCommand::Nothing);
+    harness
+        .app
+        .ctx
+        .bindings
+        .set_touch_command(Gesture::ThreeFingerSwipeUp, TouchCommand::AnswerRoad);
+    park_at_test_rest_area(&mut harness);
+
+    let offer = harness.with_drive(|drive, ctx| drive.road_offer(ctx));
+    assert_eq!(offer, RoadOffer::Stop);
+    let parked = harness.read_drive(|d| d.status_text.clone());
+    assert!(
+        parked.contains("Flick up with three fingers to open stop services."),
+        "{parked}"
+    );
+    harness.app.dispatch_gesture(Gesture::DoubleTap);
+    assert!(harness.state_is::<DrivingState>());
+    harness.app.dispatch_gesture(Gesture::ThreeFingerSwipeUp);
+    assert!(harness.state_is::<RestStopState>());
+}
+
+#[test]
+fn arrived_route_stop_and_parking_brake_resume_from_the_arrival_save() {
+    let mut harness = a_drive("Resume Parked Rest");
+    let stop = harness.read_drive(|drive| {
+        drive
+            .trip
+            .stops
+            .iter()
+            .find(|stop| {
+                matches!(
+                    stop.stop_type.as_str(),
+                    "truck_stop" | "travel_center" | "public_rest_area" | "truck_parking"
+                )
+            })
+            .expect("the route has a rest stop")
+            .clone()
+    });
+    let snapshot = harness.with_drive(|drive, ctx| {
+        drive.trip.position_mi = stop.at_mi;
+        drive.truck_mut().velocity_mps = 0.0;
+        drive.open_poi_stop(ctx, &stop, true, None);
+        drive.snapshot(ctx)
+    });
+    assert_eq!(
+        snapshot["parked_stop"]["key"].as_str(),
+        Some(stop.key().as_str())
+    );
+    let mut restored = DrivingState::from_snapshot(&mut harness.app.ctx, &snapshot)
+        .expect("parked arrival resumes");
+    assert!(restored.truck().parking_brake);
+    assert_eq!(restored.stop_waiting(), Some(false));
+    let lines = restored.status_lines(&mut harness.app.ctx);
+    assert!(
+        lines
+            .iter()
+            .any(|line| line.contains(&stop.name) && line.contains("open stop services")),
+        "{lines:?}"
     );
 }
 

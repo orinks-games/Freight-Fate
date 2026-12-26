@@ -343,12 +343,15 @@ impl DrivingState {
     /// scale. A truck stopped on the highway near a stop is not waiting at
     /// it: the rest stop command would open it too, but nothing asked.
     pub fn stop_waiting(&self) -> Option<bool> {
-        let ramp = self.ramp_stop.as_ref()?;
         if self.pull_over.is_some()
             || self.trip.truck.speed_mph() > crate::states::driving_core::DOCKING_MAX_MPH
         {
             return None;
         }
+        if self.at_parked_poi() {
+            return Some(false);
+        }
+        let ramp = self.ramp_stop.as_ref()?;
         self.trip.nearest_stop_within(1.5)?;
         Some(ramp.stop_type == "weigh_station")
     }
@@ -359,6 +362,11 @@ impl DrivingState {
         if self.road_offer(ctx) != RoadOffer::Stop {
             self.stop_offer_line_said = false;
             live::set_stop_offer_open(false);
+            return;
+        }
+        if self.at_parked_poi() {
+            // The parked arrival already gave the active input's instruction.
+            live::set_stop_offer_open(true);
             return;
         }
         // The offer begins at docking speed, but the line waits for a

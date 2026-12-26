@@ -6,10 +6,10 @@ use ff_core::sim::stop_lot::StopLot;
 use ff_core::sim::trip_models::RoadStop;
 use ff_core::speech_pacing::SpeechCategory;
 
-use crate::app::{GameContext, Say};
+use crate::app::{GameContext, Say, SayEvent};
 use crate::bindings::{Action, TouchCommand, TouchForm};
 use crate::states::base::TimedMessageState;
-use crate::states::driving::{DrivingState, StopVisit};
+use crate::states::driving::{DrivingState, ParkedStop, StopVisit};
 use crate::states::driving_core::*;
 use crate::states::driving_rest_states::RestFocus;
 use crate::states::driving_updates::live;
@@ -135,8 +135,13 @@ impl DrivingState {
             self.say_plain(ctx, message);
             return;
         }
-        let stop = self.trip.nearest_stop_within(1.5).cloned();
         if self.trip.truck.speed_mph() <= DOCKING_MAX_MPH {
+            if let Some((stop, focus)) = self.parked_poi() {
+                let stop = stop.clone();
+                self.open_poi_stop(ctx, &stop, false, Some(focus));
+                return;
+            }
+            let stop = self.trip.nearest_stop_within(1.5).cloned();
             let Some(stop) = stop else {
                 if self.in_departure_yard() {
                     if !secure_truck_for_stopped_menu(self, ctx) {
@@ -427,7 +432,59 @@ impl DrivingState {
         self.selected_stop_assist_said = false;
     }
 
-    /// `_open_poi_stop(stop, *, settle=False, preferred_rest=None)`.
+    /// The precise stop reached by its ramp or street chain. The return to
+    /// the highway trip can pin the odometer nearer another stop's exit.
+    pub(crate) fn at_parked_poi(&self) -> bool {
+        const LOT_DEPARTURE_MI: f64 = 0.05;
+        self.parked_stop.as_ref().is_some_and(|parked| {
+            (self.trip.position_mi - parked.anchor_mi).abs() <= LOT_DEPARTURE_MI
+        })
+    }
+
+    pub(crate) fn parked_poi(&self) -> Option<(&RoadStop, RestFocus)> {
+        let parked = self.parked_stop.as_ref()?;
+        if !self.at_parked_poi() {
+            return None;
+        }
+        let stop = self
+            .trip
+            .stops
+            .iter()
+            .find(|stop| stop.key() == parked.key)?;
+        Some((stop, parked.focus))
+    }
+
+    pub(crate) fn clear_departed_poi(&mut self) {
+        if self.parked_stop.is_some() && !self.at_parked_poi() {
+            self.parked_stop = None;
+        }
+    }
+
+    pub(crate) fn parked_stop_prompt(&self, ctx: &GameContext) -> Option<String> {
+        let (stop, _) = self.parked_poi()?;
+        Some(Self::stop_services_prompt(ctx, stop))
+    }
+
+    fn stop_services_prompt(ctx: &GameContext, stop: &RoadStop) -> String {
+        let name = stop.spoken_name();
+        if ctx.touch_hints() {
+            ctx.touch_line(
+                TouchCommand::AnswerRoad,
+                TouchForm::Opening,
+                &format!("Stopped at {name}. Double tap to open stop services."),
+                |gesture| format!("Stopped at {name}. {gesture} to open stop services."),
+            )
+            .or_else(|| {
+                ctx.touch_instruction(Action::Rest)
+                    .map(|gesture| format!("Stopped at {name}. {gesture} to open stop services."))
+            })
+            .unwrap_or_else(|| format!("Stopped at {name}."))
+        } else {
+            let rest = ctx.control_hint("rest");
+            format!("Stopped at {name}. Press {rest} to open stop services.")
+        }
+    }
+
     /// The lot at `stop` if the truck pulled in now. The one rule the
     /// player's stop menu and the co-driver both read.
     pub fn lot_at(&self, stop: &RoadStop) -> StopLot {
@@ -515,9 +572,15 @@ impl DrivingState {
             return;
         }
 
-        // A line about reaching the stop is spent once its menu opens: held
-        // or cut off, it was said again over the menu (phone walk E2).
-        live::set_stop_menu_open(true);
+        let wait_in_cab = settle
+            && !self.co_driver_driving()
+            && matches!(
+                stop.stop_type.as_str(),
+                "truck_stop" | "travel_center" | "public_rest_area" | "truck_parking"
+            );
+        // Retire approach prompts as soon as the truck parks or the menu opens.
+        live::set_stop_menu_open(!wait_in_cab);
+        live::set_stop_offer_open(wait_in_cab);
         if settle {
             // A POI stop that pulls in through this wait is a menu-driven
             // stop like a roadside inspection: the frame loop that eases
@@ -527,9 +590,29 @@ impl DrivingState {
             self.settle_engine_to_idle(ctx);
             let pull_in = self.hand_work_min(ctx, STOP_PULL_IN_MIN);
             advance_on_duty_clock(self, ctx, pull_in, None, "");
+            if wait_in_cab {
+                self.parked_stop = Some(ParkedStop {
+                    key: stop.key(),
+                    anchor_mi: self.trip.position_mi,
+                    focus: preferred_rest,
+                });
+            }
             let snapshot = self.snapshot(ctx);
             profile_mut_of(ctx).active_trip = Some(snapshot);
             ctx.save_profile();
+
+            if wait_in_cab {
+                let message = Self::stop_services_prompt(ctx, stop);
+                self.set_status(message.clone());
+                ctx.say_event_with(
+                    message,
+                    SayEvent::queued()
+                        .priority(crate::speech::EventPriority::Important)
+                        .category(SpeechCategory::Navigation)
+                        .valid(live::stop_offer_open),
+                );
+                return;
+            }
 
             let name = stop.spoken_name();
             let stop = stop.clone();
@@ -551,6 +634,11 @@ impl DrivingState {
             return;
         }
 
+        if let Some(parked) = &mut self.parked_stop {
+            if parked.key == stop.key() {
+                parked.focus = RestFocus::Default;
+            }
+        }
         if self.lot_at(stop).is_full() {
             self.push_parking_full_state(ctx, stop, preferred_rest);
             return;

@@ -402,6 +402,10 @@ impl DrivingState {
                 };
                 ctx.say_with(text, Say::queued());
             }
+            if let Some(message) = self.parked_stop_prompt(ctx) {
+                self.set_status(message.clone());
+                ctx.say_with(message, Say::queued());
+            }
         } else {
             // The clock and the engine, and nothing else: where to was just
             // said by the accept or departure line, and the weather, the

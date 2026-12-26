@@ -202,6 +202,9 @@ impl DrivingState {
                 }
             }
         }
+        if let Some(parked) = self.parked_stop_prompt(ctx) {
+            lines.push(parked);
+        }
         if let Some(windshield) = self.cab.windshield_status_line() {
             lines.push(windshield.to_string());
         }

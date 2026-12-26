@@ -300,7 +300,7 @@ fn test_opening_a_stop_spends_the_line_about_reaching_it() {
     let stop = travel_center("Summit Rest Area", at);
     live::set_stop_menu_open(false);
     drive_and_ctx(&drive, &mut app, |driving, ctx| {
-        driving.open_poi_stop(ctx, &stop, true, None);
+        driving.open_poi_stop(ctx, &stop, false, None);
     });
     assert!(live::stop_menu_open());
 }

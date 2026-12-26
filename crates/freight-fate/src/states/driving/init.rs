@@ -495,6 +495,7 @@ impl DrivingState {
             start_engine_wear,
             rig_buffs: RigBuffs::new(),
             stop_visit: Default::default(),
+            parked_stop: None,
             road_tally: ff_core::sim::road_tally::RoadTally::starting_at(
                 crate::states::driving_updates::road_tally::career_inspections(ctx),
             ),

@@ -44,7 +44,8 @@ mod services;
 const REST_STOP_INTRO_HELP: &str = "Select a choice.";
 
 /// One-time menu focus when the driver arrives at a selected rest stop.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum RestFocus {
     Default,
     Break,

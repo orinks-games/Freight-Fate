@@ -250,6 +250,11 @@ impl DrivingState {
         );
         out.insert("rig_buffs".to_string(), json!(self.rig_buffs));
         out.insert("stop_visit".to_string(), json!(self.stop_visit));
+        if let Some(parked) = &self.parked_stop {
+            if self.parked_poi().is_some() {
+                out.insert("parked_stop".to_string(), json!(parked));
+            }
+        }
         out.insert("road_tally".to_string(), json!(self.road_tally));
         out.insert("drove_automatic".to_string(), json!(self.drove_automatic));
         out.insert(
@@ -708,6 +713,13 @@ impl DrivingState {
             if state.begin_departure_chain(ctx, false) {
                 state.trip.restore(position_mi, game_minutes);
             }
+        }
+        state.parked_stop = data
+            .get("parked_stop")
+            .cloned()
+            .and_then(|value| serde_json::from_value(value).ok());
+        if state.parked_poi().is_none() {
+            state.parked_stop = None;
         }
         state.departure_checked = true;
         // Everything behind the resume point was heard before the save.

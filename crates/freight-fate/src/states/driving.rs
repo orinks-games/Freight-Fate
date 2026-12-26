@@ -101,6 +101,14 @@ pub struct StopVisit {
     pub full_weigh_h: Option<f64>,
 }
 
+/// The exact route stop the player reached, with its initial services-menu focus.
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub(crate) struct ParkedStop {
+    pub key: String,
+    pub anchor_mi: f64,
+    pub focus: crate::states::driving_rest_states::RestFocus,
+}
+
 pub struct DrivingState {
     // ---- driving.py: identity -----------------------------------------------------------
     pub job: Job,
@@ -129,6 +137,7 @@ pub struct DrivingState {
     pub rig_buffs: RigBuffs,
     /// See [`StopVisit`]; read and written through `stop_visit`.
     pub stop_visit: StopVisit,
+    pub(crate) parked_stop: Option<ParkedStop>,
     /// What the drive met on the road, for the delivery the road journal
     /// posts (`ff_core::sim::road_tally`).
     pub road_tally: ff_core::sim::road_tally::RoadTally,
