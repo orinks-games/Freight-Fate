@@ -59,7 +59,7 @@ impl CabRoom {
                 1_950.0,
             ),
         };
-        room_params(left, right, tail_start, decay, damping, 0.20)
+        room_params(left, right, tail_start, decay, damping, 0.20, 0.05)
     }
 
     fn exterior(self) -> CabSpeakersParams {
@@ -77,7 +77,9 @@ impl CabRoom {
                 1_750.0,
             ),
         };
-        exterior_filter(room_params(left, right, tail_start, 0.045, damping, 0.12))
+        exterior_filter(room_params(
+            left, right, tail_start, 0.045, damping, 0.12, 0.06,
+        ))
     }
 }
 
@@ -113,11 +115,19 @@ fn room_params(
     tail_start_ms: f32,
     tail_rt60_s: f32,
     tail_lowpass_hz: f32,
+    early_wet: f32,
     room_wet: f32,
 ) -> CabSpeakersParams {
+    // Hearken shares a wet control between the taps and feedback tail.
+    // Keep the first returns at their calibrated level while reducing the
+    // diffuse field, which can reinforce steady engine notes in mono.
+    let early_gain = early_wet / room_wet;
     let taps = |side: [(f32, f32); 3]| {
         side.into_iter()
-            .map(|(ms, gain)| Reflection { ms, gain })
+            .map(|(ms, gain)| Reflection {
+                ms,
+                gain: gain * early_gain,
+            })
             .collect()
     };
     CabSpeakersParams {
@@ -286,6 +296,7 @@ impl Powertrain {
             8.0,
             0.14,
             3_300.0,
+            0.095,
             0.095,
         )));
         let powertrain = Self {
