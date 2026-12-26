@@ -432,6 +432,7 @@ impl SettingsCategoryState {
 
     pub(super) fn cycle_listening_mode(&mut self, ctx: &mut GameContext, direction: i64) {
         let mode = ctx.settings.listening_mode().next(direction);
+        ctx.stop_listening_preview();
         ctx.settings.set_listening_mode(mode);
         ctx.apply_listening_mode();
         crate::speech::apply_driving_event_pan(ctx.speech.as_mut(), &ctx.settings);

@@ -315,7 +315,7 @@ pub struct GameContext {
     music_rotation_track: Option<String>,
     music_rotation_elapsed_s: f64,
     music_rotation_duration_s: f64,
-    listening_preview_until: Option<Instant>,
+    listening_preview: Option<(&'static str, Instant)>,
     /// Renders synthesized pieces off the loop; shut down in `App::shutdown`.
     pub synth_worker: SynthWorker,
 
@@ -432,7 +432,7 @@ impl GameContext {
             music_rotation_track: None,
             music_rotation_elapsed_s: 0.0,
             music_rotation_duration_s: 0.0,
-            listening_preview_until: None,
+            listening_preview: None,
             synth_worker: SynthWorker::start(),
             real_weather: None,
             real_traffic: None,
@@ -1000,10 +1000,7 @@ impl GameContext {
 
     pub(crate) fn preview_listening_mode(&mut self) {
         let now = Instant::now();
-        if self
-            .listening_preview_until
-            .is_some_and(|until| now < until)
-        {
+        if self.listening_preview.is_some_and(|(_, until)| now < until) {
             return;
         }
         let key = match self.settings.listening_mode() {
@@ -1014,9 +1011,28 @@ impl GameContext {
             self.say("The listening test sound is unavailable.");
             return;
         }
-        self.audio.play_with(key, 1.0, 0.0);
+        self.stop_listening_preview();
+        self.audio.play_if_idle(key, 1.0, 0.0);
         // Leave room for the mixer to start the 4.5-second clip.
-        self.listening_preview_until = Some(Instant::now() + Duration::from_millis(4600));
+        self.listening_preview = Some((key, Instant::now() + Duration::from_millis(4600)));
+    }
+
+    pub(crate) fn keep_listening_preview(&mut self) {
+        if let Some((key, until)) = self.listening_preview {
+            if Instant::now() >= until {
+                self.stop_listening_preview();
+            } else if self.audio.cue_held(key) {
+                self.audio.hold_cue(key);
+            }
+        }
+    }
+
+    pub(crate) fn stop_listening_preview(&mut self) {
+        if let Some((key, _)) = self.listening_preview.take() {
+            // Release the tracking slot immediately so the next mode can
+            // use the same recording while this short fade finishes.
+            self.audio.release_cue_with(key, 25);
+        }
     }
 
     /// Reflect the Discord presence setting (e.g. after a settings change).

@@ -88,8 +88,16 @@ fn listening_preview_is_explicit_and_uses_one_centered_clip_per_mode() {
         }
         key(&mut app, Key::Return);
         key(&mut app, Key::Escape);
+        assert_eq!(audio.borrow().released_cues, [(preview.to_string(), 25)]);
         select::<SettingsState>(&mut app, "Audio");
-        select::<Cat>(&mut app, "Test listening mode");
+        move_to::<Cat>(&mut app, "Test listening mode");
+        app.dispatch_to_state(&InputEvent::KeyDown {
+            key: Key::Return,
+            mods: freight_fate::states::base::Mods::NONE,
+            text: None,
+            repeat: true,
+        });
+        key(&mut app, Key::Return);
         let heard: Vec<_> = audio
             .borrow()
             .played
@@ -97,8 +105,58 @@ fn listening_preview_is_explicit_and_uses_one_centered_clip_per_mode() {
             .filter(|(key, ..)| key.starts_with("traffic/listen_"))
             .cloned()
             .collect();
-        assert_eq!(heard, [(preview.to_string(), 1.0, 0.0)], "{mode:?}");
+        assert_eq!(
+            heard,
+            [
+                (preview.to_string(), 1.0, 0.0),
+                (preview.to_string(), 1.0, 0.0)
+            ],
+            "{mode:?}"
+        );
     }
+}
+
+#[test]
+fn paused_listening_preview_can_compare_speakers_and_mono_without_waiting() {
+    let mut app = TestApp::new();
+    crate::states_driving_menus_support::a_drive(&mut app);
+    app.handle_event(&InputEvent::key(Key::Escape));
+    app.ctx.settings.set_listening_mode(ListeningMode::Speakers);
+    let audio = app.record_audio();
+    select::<PauseMenuState>(&mut app, "Settings");
+    select::<SettingsState>(&mut app, "Audio");
+    select::<Cat>(&mut app, "Test listening mode");
+
+    move_to::<Cat>(&mut app, "Listening mode");
+    assert_eq!(
+        audio.borrow().released_cues,
+        [("traffic/listen_speakers".to_string(), 25)]
+    );
+    key(&mut app, Key::Right);
+    assert_eq!(app.ctx.settings.listening_mode(), ListeningMode::Mono);
+    assert_eq!(
+        audio
+            .borrow()
+            .played
+            .iter()
+            .filter(|(key, ..)| key.starts_with("traffic/listen_"))
+            .count(),
+        1,
+        "changing mode must not automatically preview it"
+    );
+    select::<Cat>(&mut app, "Test listening mode");
+    assert_eq!(
+        audio
+            .borrow()
+            .played
+            .iter()
+            .filter(|(key, ..)| key == "traffic/listen_speakers")
+            .count(),
+        2,
+        "Mono can immediately use the same recording again"
+    );
+    key(&mut app, Key::Escape);
+    assert_eq!(audio.borrow().released_cues.len(), 2);
 }
 
 #[test]

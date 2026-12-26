@@ -16,10 +16,12 @@ use ff_core::settings::{lane_keeping_to_legacy, Settings};
 use crate::app::{active_log_path, GameContext, Say};
 use crate::bindings::MenuCommand;
 use crate::impl_state_for_menu;
-use crate::states::base::{InputEvent, Key, Menu, MenuCore, MenuItem};
+use crate::states::base::{InputEvent, Key, Label, Menu, MenuCore, MenuItem};
 
 use super::settings_items::{row_key, ControlsHardware};
 use super::speech_voices::{rows_signature, RowsAction, RowsEvent, RowsSignature, RowsWait};
+
+pub(super) const LISTENING_PREVIEW_ROW: &str = "Test listening mode";
 
 /// Top-level settings: a category picker that opens per-category submenus.
 ///
@@ -268,6 +270,13 @@ pub struct SettingsCategoryState {
 }
 
 impl SettingsCategoryState {
+    fn preview_has_focus(&self) -> bool {
+        self.category == "audio"
+            && self.menu.items.get(self.menu.index).is_some_and(
+                |item| matches!(&item.label, Label::Text(label) if label == LISTENING_PREVIEW_ROW),
+            )
+    }
+
     pub const TITLES: [(&'static str, &'static str); 8] = [
         ("assistance", "Driving assistance"),
         ("difficulty", "Difficulty and hours of service"),
@@ -565,6 +574,9 @@ impl Menu for SettingsCategoryState {
 
     fn update(&mut self, ctx: &mut GameContext, dt: f64) {
         ctx.update_music_rotation(dt);
+        if self.preview_has_focus() {
+            ctx.keep_listening_preview();
+        }
         if self.rows_wait != RowsWait::Idle {
             let settled = ctx.speech.settled();
             self.step_rows_wait(ctx, RowsEvent::Frame { dt, settled });
@@ -575,6 +587,17 @@ impl Menu for SettingsCategoryState {
     }
 
     fn handle_event(&mut self, ctx: &mut GameContext, event: &InputEvent) {
+        if self.category == "audio" && matches!(event, InputEvent::WindowFocusLost) {
+            ctx.stop_listening_preview();
+        }
+        if event.key_repeat()
+            && self.preview_has_focus()
+            && event
+                .key_down()
+                .is_some_and(|(key, _, _)| matches!(key, Key::Return | Key::KpEnter | Key::Space))
+        {
+            return;
+        }
         if event.key_down().is_some() {
             self.step_rows_wait(ctx, RowsEvent::OtherInput);
         }
@@ -608,6 +631,9 @@ impl Menu for SettingsCategoryState {
     }
 
     fn announce_entry(&mut self, ctx: &mut GameContext) {
+        if self.category == "audio" {
+            ctx.stop_listening_preview();
+        }
         // Entry speaks the landing row through ``ctx.say`` rather than
         // ``speak_current``, so a row-specific notice attached only to the
         // latter is never heard by a player whose row is the one they land
@@ -621,6 +647,9 @@ impl Menu for SettingsCategoryState {
     }
 
     fn speak_current(&mut self, ctx: &mut GameContext) {
+        if self.category == "audio" && !self.preview_has_focus() {
+            ctx.stop_listening_preview();
+        }
         let text = self.current_text(ctx);
         ctx.say_with(text, Say::new().review(false));
         self.maybe_say_lane_keeping_rename(ctx);
@@ -649,6 +678,12 @@ impl Menu for SettingsCategoryState {
         save_settings(&ctx.settings);
         ctx.audio.play("ui/menu_back");
         ctx.pop_state();
+    }
+
+    fn exit(&mut self, ctx: &mut GameContext) {
+        if self.category == "audio" {
+            ctx.stop_listening_preview();
+        }
     }
 }
 

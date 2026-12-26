@@ -1,5 +1,6 @@
 //! Audio menu rows and their matching Left/Right actions.
 
+use super::super::settings::LISTENING_PREVIEW_ROW;
 use super::{
     adjust, back_row, cue_loudness_label, dyn_label, on_off, pct, radio_sound_name, row,
     touch_help, Adjust, Row, SettingsCategoryState, STREAMER_SAFE_HELP, STREAMER_SAFE_HELP_PHONE,
@@ -61,7 +62,7 @@ impl SettingsCategoryState {
                 "Headphones is the default. Speakers uses a stereo mix for speakers. \
                  Mono plays the same game sound through both channels.",
             ),
-            MenuItem::new("Test listening mode", |_s: &mut SettingsCategoryState, ctx| {
+                MenuItem::new(LISTENING_PREVIEW_ROW, |_s: &mut SettingsCategoryState, ctx| {
                 ctx.preview_listening_mode();
             })
             .help(
