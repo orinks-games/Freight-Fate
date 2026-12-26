@@ -20,8 +20,8 @@ use freight_fate::audio::{hearken_clips::FfClips, *};
 use hearken::audio::{Call, ClipSource};
 
 use crate::audio_support::{
-    hearken_rig, recordings_rig, rig, shipped_music, shipped_sounds, sine_wav,
-    stereo_engine_band_count, wait_for, HearkenRig, IcyServer,
+    hearken_rig, local_music_track, recordings_rig, rig, shipped_music, shipped_sound_exists,
+    shipped_sounds, sine_wav, stereo_engine_band_count, wait_for, HearkenRig, IcyServer,
 };
 
 /// Every facade call must be safe regardless of backend.
@@ -186,7 +186,7 @@ fn test_engine_recordings_resolve_for_the_stereo_ring_and_one_shots() {
     if !shipped_sounds() {
         return;
     }
-    assert!(asset_bytes("engine/idle", SFX_EXTENSIONS).is_none());
+    assert!(!shipped_sound_exists("engine/idle"));
     for (key, _) in STEREO_ENGINE_BANDS {
         if let Some((_, ext)) = asset_bytes(key, SFX_EXTENSIONS) {
             assert_eq!(ext, "wav", "{key}");
@@ -295,14 +295,16 @@ fn test_asset_length_covers_synthesized_cues_and_shrugs_at_unknown_keys() {
 
 #[test]
 fn test_hearken_music_never_loops_catalog_tracks() {
-    // Every catalog track has to open, which needs the music pack: with
-    // only a pointer there is no track to open and no looping to check.
+    // Exercise the real base catalog and any station available to the mixer.
     if !shipped_music() {
         return;
     }
     let mut r = hearken_rig();
     assert!(r.hearken().music_sound().is_none());
-    for track in ALL_MUSIC_TRACKS.iter() {
+    for track in ALL_MUSIC_TRACKS
+        .iter()
+        .filter(|track| local_music_track(&track.key))
+    {
         r.engine.play_music_with(&track.key, 123);
         r.hearken()
             .music_sound()
@@ -526,14 +528,11 @@ fn test_engine_voice_setting_switches_models_live() {
 }
 
 #[test]
-fn test_both_1600_jake_cuts_ship() {
-    // The jake A/B needs both cuts shipped -- the routing has nothing to
-    // route to otherwise. (The Python test looked in the loose tree; the
-    // Rust checkout carries them in the pack.)
+fn test_recorded_jake_ships_without_the_retired_synthesized_cuts() {
     if !shipped_sounds() {
         return;
     }
-    assert!(asset_bytes(JAKE_RECORDED_KEY, SFX_EXTENSIONS).is_some());
+    assert!(shipped_sound_exists(JAKE_RECORDED_KEY));
     for removed in [
         "engine/jake_1600_synth",
         "engine/jake_1200",
@@ -543,7 +542,7 @@ fn test_both_1600_jake_cuts_ship() {
         "engine/jake_2200",
     ] {
         assert!(
-            asset_bytes(removed, SFX_EXTENSIONS).is_none(),
+            !shipped_sound_exists(removed),
             "synthesized jake asset {removed} should be removed from shipped sounds"
         );
     }

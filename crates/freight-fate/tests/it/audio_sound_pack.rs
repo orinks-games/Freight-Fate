@@ -17,7 +17,7 @@ use freight_fate::audio::{
     SFX_EXTENSIONS,
 };
 
-use crate::audio_support::shipped_sounds;
+use crate::audio_support::{shipped_sound_exists, shipped_sounds};
 
 fn write_fixture_sounds(tmp: &Path) -> PathBuf {
     let sounds = tmp.join("sounds");
@@ -118,7 +118,7 @@ fn test_default_pack_has_no_legacy_engine_samples() {
         "engine/high",
     ] {
         assert!(
-            asset_bytes(key, SFX_EXTENSIONS).is_none(),
+            !shipped_sound_exists(key),
             "{key} remained in the default pack"
         );
     }
