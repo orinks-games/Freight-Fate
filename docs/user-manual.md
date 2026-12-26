@@ -64,7 +64,7 @@ Open How to play for the built-in guide. You can read a whole page or read a lit
 
 ### Learn game sounds
 
-Use Learn game sounds when you want to get familiar with a road cue before hearing it during a drive. Select a sound to hear it and read its explanation. You can also open this screen from the pause menu.
+Open Learn game sounds from the main or pause menu. Pick a category, move to a sound and press Enter or A to play it. Press again to hear it again. F1 or Back gives more detail on request.
 
 ### Practice keys and buttons
 
@@ -196,7 +196,7 @@ On a controller, D-pad down signals for the exit, and the left stick steers into
 
 Read the settlement before looking for the next job. It shows your earnings, cargo condition, and career changes, including anything that cost you money.
 
-If you need a moment to check something, Escape pauses the drive; on a controller, Start does. Learn game sounds is available on the main and pause menus, so you can hear a cue and learn what it means before meeting it on the road. Practice keys and buttons, on the same menus, names what each key or button does. Lower music, radio, or ambience if it makes the driving sounds hard to hear.
+Escape pauses the drive. On a controller, press Start. Learn game sounds on the main and pause menus lets you hear individual cues. Practice keys and buttons on the same menus names what each control does. Lower music, radio or ambience if it makes the driving sounds hard to hear.
 
 ## Menu controls
 
@@ -1190,7 +1190,7 @@ Escape pauses the drive and opens its menu. On a controller, Start pauses, and S
 | Trip status | Review your load, destination, progress, hours used, and air pressure. |
 | Call dispatch | While stopped: report a delay, or ask about hours, the road ahead, truck trouble or the load. Dispatch can send the roadside mechanic. |
 | Controls and help | Open the how-to-play reference at the driving keys, page by page, without leaving the drive. |
-| Learn game sounds | Hear any sound the road uses and what it means. |
+| Learn game sounds | Play a sound by name. |
 | Call a roadside mechanic | Patch severe truck damage enough to continue, at a high cost. |
 | Install snow chains | While stopped with chains in the side box: hang the chains. Takes real minutes, more in the dark, logged as on-duty work. |
 | Remove snow chains | While stopped with chains mounted: take them off before bare pavement grinds them apart. |
@@ -1323,6 +1323,8 @@ If one sound is covering another, adjust that sound's volume rather than lowerin
 | --- | --- |
 | Master volume | Overall game volume. |
 | Gameplay cues volume | Horn, alerts, traffic, wipers, the cab fan, APU, trailer refrigeration, wind at the open window, facility and other gameplay sounds. |
+| Listening mode | Headphones, the default, places nearby sounds around you. Speakers uses a narrower stereo mix. Mono sends the same game audio to both ears. Your choice stays on this device. |
+| Test listening mode | Play a passing vehicle at your Gameplay cues volume. It crosses from left to right in Headphones and Speakers, and stays centered in Mono. |
 | Lane and edge cue volume | Make rumble strips, shoulder sounds, the lane locator, and hairpin warning bars easier to hear. This works alongside Gameplay cues volume and adjusts only these road cues. Quieter keeps them below the engine, Standard brings them to its level, and Louder helps them stand out. Assistance presets leave your choice unchanged. |
 | Steering guide | Which way to steer when the engine sound moves to one side. Steer toward the engine, the default, or steer away from the engine, for drivers used to that from audio racing games. |
 | Lane guide sound | What leans toward the side to steer: the engine, the default, or a soft tone panned the same way, for setups where the engine is hard to place. |
@@ -1347,7 +1349,9 @@ On iPhone and iPad, music and podcasts from other apps play alongside the
 game. The truck keeps driving if you lock the screen or switch apps, so
 pause before leaving if you want it to stop. Calls still pause the drive.
 
-Nearby traffic moves around the cab as vehicles approach, pass and fall behind. Headphones make front and rear positions easier to distinguish. Lane guidance, speech and the radio keep their usual positions.
+In Headphones, nearby traffic moves around the cab as vehicles approach, pass and fall behind. In Speakers, listen for a change in volume and a more compact movement between speakers.
+
+In Mono, one low tap means left and two higher taps mean right. For steering, the taps follow your Steering guide setting. At a road edge or with a vehicle in your blind spot, the taps mark the side of the hazard. You can hear both patterns under Mono directions in Learn game sounds.
 
 On quiet rural roads, roll the window down and listen as you pass a bird or a frog by the water. You might hear a dove at dawn or an owl after dark near woods or a quiet stop. The calls fall silent in heavy traffic, on fast roads and in bad weather.
 
