@@ -164,8 +164,7 @@ fn render_driver_window_travel_when_requested() {
     let events = audit.events.borrow();
     let heard: Vec<_> = events.iter().map(|&(_, key)| key).collect();
     assert_eq!(heard, KEYS);
-    for pair in events.chunks_exact(3) {
-        let ((press, switch), (travel, motor), (stop, end)) = (pair[0], pair[1], pair[2]);
+    for &[(press, switch), (travel, motor), (stop, end)] in events.as_chunks::<3>().0 {
         assert_eq!(press, travel, "switch and motor should start together");
         let motion = (stop - press) as f64 / f64::from(RATE);
         assert!((motion - GLASS_TRAVEL_S).abs() <= DT + 1e-9);
