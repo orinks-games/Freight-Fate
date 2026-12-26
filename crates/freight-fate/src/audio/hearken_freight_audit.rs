@@ -539,50 +539,121 @@ fn render_brake_pressure_audition_when_requested() {
     }
 
     let mut frames = Vec::new();
-    let mut play_until = |audio: &mut AudioEngine, seconds: f64| {
-        let target = frame_count(seconds);
-        while frames.len() < target {
-            let count = (target - frames.len()).min(BLOCK);
-            audio.update(count as f64 / f64::from(SAMPLE_RATE));
-            frames.extend(render(audio, count));
-        }
-    };
-
-    play_until(&mut audio, 0.75);
+    render_until(&mut audio, &mut frames, 0.75);
     audio.start_loop_with(CH_AIR, "vehicle/air_pressurize", AIR_FILL_VOLUME, 400);
-    play_until(&mut audio, 3.75);
+    render_until(&mut audio, &mut frames, 10.75);
     audio.stop_loop_with(CH_AIR, 700);
     audio.play_with(purge, 0.65, 0.0);
     audio.set_engine_rpm_with(650.0, 0.0);
 
-    play_until(&mut audio, 5.0);
+    render_until(&mut audio, &mut frames, 12.0);
     audio.play_with("vehicle/brake_release", 0.65, 0.0);
-    play_until(&mut audio, 6.4);
+    render_until(&mut audio, &mut frames, 13.4);
     // Half service brake while rolling, then release after stopping.
     audio.play_bank_with("vehicle/brake_clunk", "vehicle/brake_air", 0.525, 0.0);
-    play_until(&mut audio, 7.4);
+    render_until(&mut audio, &mut frames, 14.4);
     start_brake_release(&mut audio, BRAKE_RELEASE_KEY, 0.175);
-    play_until(&mut audio, 9.0);
+    render_until(&mut audio, &mut frames, 16.0);
     audio.play_with("vehicle/brake_set", 0.65, 0.0);
-    play_until(&mut audio, 10.3);
+    let set_length = asset_length_s("vehicle/brake_set");
+    assert!(set_length > 0.0, "parking brake set duration was unknown");
+    let idle_start = 16.0 + set_length + 0.25;
+    let idle_end = idle_start + 20.0;
+    render_until(&mut audio, &mut frames, idle_end);
 
+    assert_eq!(
+        audio.hearken().unwrap().running_bank,
+        Some(super::diesel::Bank::Fleet),
+        "fleet engine fell back to another bank",
+    );
     assert!(
         rms(&frames[..frame_count(0.75)]) > MIN_RMS,
         "fleet engine was silent"
     );
+    let idle = &frames[frame_count(idle_start)..];
+    assert!(rms(idle) > MIN_RMS, "steady idle was silent");
+    let legacy_repeat = idle_repeat_error(idle);
+
     std::fs::create_dir_all(&out_dir).expect("create brake pressure audition directory");
     write_wav(&out_dir.join("brake_pressure_sequence.wav"), &frames);
     std::fs::write(
         out_dir.join("brake_pressure_sequence.txt"),
-        "0.00 s  Fleet running at fast idle\n\
-         0.75 s  Compressor builds pressure\n\
-         3.75 s  Cutout and air dryer purge, idle settles\n\
-         5.00 s  Parking brake releases\n\
-         6.40 s  Half service brake application\n\
-         7.40 s  Service brake releases at rest\n\
-         9.00 s  Parking brake sets\n",
+        format!(
+            "0.00 s  Fleet running at fast idle\n\
+             0.75 s  Compressor builds pressure\n\
+             10.75 s  Cutout and air dryer purge, idle settles\n\
+             12.00 s  Parking brake releases\n\
+             13.40 s  Half service brake application\n\
+             14.40 s  Service brake releases at rest\n\
+             16.00 s  Parking brake sets\n\
+             {idle_start:.2} to {idle_end:.2} s  Steady 650 RPM idle\n\
+             Normalized RMS difference at the legacy loop lag: {legacy_repeat:.4}\n",
+        ),
     )
     .expect("write brake pressure listening map");
+}
+
+// Measure the 650 RPM mix against one old two-second source period at
+// native 1200 RPM. Interpolate its fractional output-frame offset.
+fn idle_repeat_error(samples: &[[f32; 2]]) -> f64 {
+    let lag = 2.0 * f64::from(SAMPLE_RATE) * 1200.0 / 650.0;
+    let frames = lag as usize;
+    let fraction = lag.fract() as f32;
+    let (difference, signal) = samples
+        .iter()
+        .zip(samples[frames..].windows(2))
+        .flat_map(|(now, later)| {
+            std::array::from_fn::<_, 2, _>(|channel| {
+                let same_phase =
+                    later[0][channel] + fraction * (later[1][channel] - later[0][channel]);
+                (
+                    f64::from(now[channel] - same_phase),
+                    f64::from(now[channel]),
+                )
+            })
+        })
+        .fold((0.0, 0.0), |(error, energy), (delta, sample)| {
+            (error + delta * delta, energy + sample * sample)
+        });
+    (difference / signal).sqrt()
+}
+
+#[test]
+fn render_parked_engine_family_auditions_when_requested() {
+    use super::diesel::Bank;
+
+    let Some(out_dir) = std::env::var_os("FREIGHT_FATE_AUDIT_DIR") else {
+        return;
+    };
+    let out_dir = std::path::PathBuf::from(out_dir).join("parked_engine_families");
+    std::fs::create_dir_all(&out_dir).expect("create parked engine audition directory");
+    for (name, truck, bank) in [
+        ("fleet", "rig", Bank::Fleet),
+        ("classic", "old_longnose", Bank::Classic),
+        ("city", "trainer_day_cab", Bank::City),
+        ("mountain", "mountain_spec_hauler", Bank::Mountain),
+        ("aero", "aero_cruiser", Bank::Aero),
+        ("heavy", "heavy_hauler", Bank::HeavyHauler),
+    ] {
+        let mut audio = offline_mixer();
+        audio.select_truck_engine(truck);
+        audio.engine_start_with(false);
+        audio.set_engine_rpm_with(650.0, 0.0);
+        let mut frames = Vec::new();
+        render_until(&mut audio, &mut frames, 16.0);
+        assert_eq!(audio.hearken().unwrap().running_bank, Some(bank), "{truck}");
+        assert!(rms(&frames) > MIN_RMS, "{truck} engine was silent");
+        write_wav(&out_dir.join(format!("{name}_{truck}.wav")), &frames);
+    }
+}
+
+fn render_until(audio: &mut AudioEngine, frames: &mut Vec<[f32; 2]>, seconds: f64) {
+    let target = frame_count(seconds);
+    while frames.len() < target {
+        let count = (target - frames.len()).min(BLOCK);
+        audio.update(count as f64 / f64::from(SAMPLE_RATE));
+        frames.extend(render(audio, count));
+    }
 }
 
 fn render(audio: &mut AudioEngine, frames: usize) -> Vec<[f32; 2]> {

@@ -10,6 +10,7 @@
 //! the siren signature, a synthesized music piece) is heard the first time it
 //! is asked for after it exists.
 
+use std::borrow::Cow;
 use std::sync::Arc;
 
 use hearken::audio::ClipSource;
@@ -134,6 +135,9 @@ impl ClipSource for FfClips {
                 let (bytes, _) = Self::sfx(band)?;
                 return cab_band_with_preroll(band, &bytes, frames);
             }
+            if band.starts_with("diesel/") {
+                return None;
+            }
         }
         if is_stereo_cab_loop(key) {
             let (bytes, _) = Self::sfx(key)?;
@@ -141,7 +145,11 @@ impl ClipSource for FfClips {
         }
         if super::diesel::is_layer(key) {
             let (bytes, _) = Self::sfx(key)?;
-            return (cab_start_frames(&bytes) == Some(96_000)).then_some(bytes);
+            diesel_loop_samples(key, &bytes)?;
+            return Some(bytes);
+        }
+        if key.starts_with("diesel/character/") {
+            return None;
         }
         FfClips::sfx(key).map(|(bytes, _ext)| bytes)
     }
@@ -181,17 +189,21 @@ pub(super) fn cab_start_frames(bytes: &[u8]) -> Option<usize> {
     (frames <= CAB_START_MAX_FRAMES).then_some(frames)
 }
 
+pub(super) fn diesel_loop_samples<'a>(key: &str, bytes: &'a [u8]) -> Option<&'a [u8]> {
+    let samples = cab_wav_samples(bytes)?;
+    super::diesel::valid_layer_frames(key, samples.len() / CAB_FRAME_BYTES).then_some(samples)
+}
+
 fn cab_band_with_preroll(key: &str, bytes: &[u8], frames: usize) -> Option<Arc<[u8]>> {
     if !(1..=CAB_START_MAX_FRAMES).contains(&frames) {
         return None;
     }
     let samples = if super::diesel::is_layer(key) {
-        if cab_start_frames(bytes)? != 96_000 {
-            return None;
-        }
-        cab_wav_samples(bytes)?.to_vec()
+        Cow::Borrowed(diesel_loop_samples(key, bytes)?)
+    } else if is_stereo_cab_loop(key) {
+        Cow::Owned(cab_loop_samples(key, bytes)?)
     } else {
-        cab_loop_samples(key, bytes)?
+        return None;
     };
     let silence_bytes = frames * CAB_FRAME_BYTES;
     let mut out =
@@ -471,15 +483,42 @@ mod tests {
         let pcm: Vec<i16> = (0..12_000).flat_map(|i| [100 + i, -100 - i]).collect();
         let wav = ff_core::wav::pcm16_wav(&pcm, 2, CAB_SAMPLE_RATE);
         assert_eq!(cab_start_frames(&wav), Some(12_000));
-        let prepared = cab_band_with_preroll("engine_stereo/test", &wav, intro_frames).unwrap();
+        let prepared = cab_band_with_preroll("engine_stereo/idle", &wav, intro_frames).unwrap();
         let samples = cab_wav_samples(&prepared).unwrap();
         let silence_end = intro_frames * CAB_FRAME_BYTES;
         assert!(samples[..silence_end].iter().all(|&byte| byte == 0));
         assert_eq!(
             &samples[silence_end..],
-            cab_loop_samples("engine_stereo/test", &wav)
+            cab_loop_samples("engine_stereo/idle", &wav)
                 .unwrap()
                 .as_slice()
+        );
+    }
+
+    #[test]
+    fn diesel_preroll_leaves_new_and_legacy_loop_frames_intact() {
+        const KEY: &str = "diesel/fleet/idle";
+        let intro_frames = 9_600;
+        for length in [23 * 9_600, 96_000] {
+            let mut pcm = vec![0; length * 2];
+            pcm[..2].copy_from_slice(&[123, -456]);
+            pcm[(length - 1) * 2..].copy_from_slice(&[-321, 654]);
+            let wav = ff_core::wav::pcm16_wav(&pcm, 2, CAB_SAMPLE_RATE);
+            let prepared = cab_band_with_preroll(KEY, &wav, intro_frames).unwrap();
+            let samples = cab_wav_samples(&prepared).unwrap();
+            let silence_end = intro_frames * CAB_FRAME_BYTES;
+            assert_eq!(samples.len(), (intro_frames + length) * CAB_FRAME_BYTES);
+            assert!(samples[..silence_end].iter().all(|&byte| byte == 0));
+            assert_eq!(
+                &samples[silence_end..],
+                diesel_loop_samples(KEY, &wav).unwrap()
+            );
+        }
+
+        let wrong_layer = ff_core::wav::pcm16_wav(&vec![0; 19 * 9_600 * 2], 2, CAB_SAMPLE_RATE);
+        assert!(cab_band_with_preroll(KEY, &wrong_layer, intro_frames).is_none());
+        assert!(
+            cab_band_with_preroll("diesel/character/unknown", &wrong_layer, intro_frames).is_none()
         );
     }
 

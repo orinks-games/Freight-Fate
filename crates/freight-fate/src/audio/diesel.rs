@@ -1,11 +1,11 @@
-//! Model-specific engine recordings. Each loop spans the same 40 crank
-//! revolutions at 1,200 rpm. Keep their playheads together through every
-//! shift, including when a layer is inaudible.
+//! Model-specific engine recordings share a crank phase at 1,200 rpm.
+//! Keep every layer running at the same rate through shifts, including
+//! when inaudible. Each recording wraps after its own whole firing cycles.
 use ff_core::engine_audio::IgnitionEvent;
 use hearken::audio::{LoopRegion, Sound, Start};
 
 use super::hearken_backend::{BandRole, EngineBand, HearkenBackend};
-use super::hearken_clips::{cab_start_frames, CAB_SAMPLE_RATE};
+use super::hearken_clips::{cab_start_frames, diesel_loop_samples, CAB_SAMPLE_RATE};
 use super::hearken_powertrain::DIESEL_BUS;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -59,8 +59,29 @@ const AERO: [&str; 4] = [
 
 const BANK_LAYERS: [&[&str; 4]; 6] = [&FLEET, &CLASSIC, &CITY, &MOUNTAIN, &AERO, &HEAVY];
 
+// Four crank revolutions at the recording's native RPM and sample rate.
+const CYCLE_FRAMES: usize = 9_600;
+const LEGACY_LAYER_FRAMES: usize = 96_000;
+const LAYER_CYCLES: [usize; 4] = [23, 19, 17, 13];
+const CHARACTER_CYCLES: usize = 11;
+
+fn remastered_layer_frames(key: &str) -> Option<usize> {
+    if let Some(truck) = key.strip_prefix("diesel/character/") {
+        return Bank::for_truck(truck).map(|_| CHARACTER_CYCLES * CYCLE_FRAMES);
+    }
+    let layer = BANK_LAYERS
+        .iter()
+        .find_map(|bank| bank.iter().position(|&candidate| candidate == key))?;
+    Some(LAYER_CYCLES[layer] * CYCLE_FRAMES)
+}
+
 pub(super) fn is_layer(key: &str) -> bool {
-    BANK_LAYERS.iter().any(|bank| bank.contains(&key)) || key.starts_with("diesel/character/")
+    remastered_layer_frames(key).is_some()
+}
+
+pub(super) fn valid_layer_frames(key: &str, frames: usize) -> bool {
+    remastered_layer_frames(key)
+        .is_some_and(|expected| frames == expected || frames == LEGACY_LAYER_FRAMES)
 }
 
 impl Bank {
@@ -196,9 +217,7 @@ impl HearkenBackend {
             .map(Bank::character_key)
             .and_then(|key| {
                 let bytes = self.sfx_bytes(&key)?;
-                if cab_start_frames(&bytes) != Some(96_000) {
-                    return None;
-                }
+                diesel_loop_samples(&key, &bytes)?;
                 let name = match prefix {
                     Some(frames) => format!("{key}@{frames}"),
                     None => key,
@@ -314,31 +333,65 @@ mod tests {
     }
 
     #[test]
-    fn shipped_layers_share_the_same_firing_cycle_and_duration() {
+    fn layer_frame_validation_accepts_only_its_period_and_the_legacy_length() {
+        for bank in BANK_LAYERS {
+            for (&key, cycles) in bank.iter().zip([23, 19, 17, 13]) {
+                let frames = cycles * 9_600;
+                assert!(valid_layer_frames(key, frames));
+                assert!(valid_layer_frames(key, 96_000));
+                assert!(!valid_layer_frames(key, frames - 1));
+                assert!(!valid_layer_frames(key, frames + 9_600));
+            }
+        }
+
+        let character = "diesel/character/rig";
+        assert!(valid_layer_frames(character, 11 * 9_600));
+        assert!(valid_layer_frames(character, 96_000));
+        assert!(!valid_layer_frames(character, 13 * 9_600));
+        for key in [
+            "diesel/character/",
+            "diesel/character/unknown",
+            "diesel/character/rig/idle",
+            "diesel/fleet/start",
+            "diesel/missing/idle",
+        ] {
+            assert!(!is_layer(key), "{key}");
+            assert!(!valid_layer_frames(key, 96_000), "{key}");
+        }
+    }
+
+    #[test]
+    fn shipped_layers_have_their_own_period_and_keep_the_shared_firing_phase() {
         let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/sounds");
         for bank in BANK_LAYERS {
-            for key in *bank {
+            for (&key, cycles) in bank.iter().zip([23, 19, 17, 13]) {
                 let wav = std::fs::read(root.join(format!("{key}.wav"))).unwrap();
-                assert_eq!(
-                    super::super::hearken_clips::cab_start_frames(&wav),
-                    Some(96000)
-                );
-                let samples: Vec<_> = wav[44..]
-                    .as_chunks::<4>()
-                    .0
-                    .iter()
-                    .map(|&[left_low, left_high, ..]| {
-                        f64::from(i16::from_le_bytes([left_low, left_high]))
-                    })
-                    .collect();
+                let samples = diesel_loop_samples(key, &wav).unwrap();
+                let (frames, rest) = samples.as_chunks::<4>();
+                assert!(rest.is_empty(), "{key}");
+                assert_eq!(frames.len(), cycles * 9_600, "{key}");
+                if key.ends_with("/idle") {
+                    let old_period = LEGACY_LAYER_FRAMES;
+                    assert!(
+                        frames[..old_period] != frames[old_period..2 * old_period],
+                        "{key} still exactly repeats the old two-second source period",
+                    );
+                }
                 let mut phase = (0.0, 0.0);
-                for (i, x) in samples.iter().enumerate() {
+                for (i, &[left_low, left_high, ..]) in frames.iter().enumerate() {
+                    let x = f64::from(i16::from_le_bytes([left_low, left_high]));
                     let (s, c) = (std::f64::consts::TAU * i as f64 / 800.0).sin_cos();
                     phase.0 += c * x;
                     phase.1 -= s * x;
                 }
                 assert!((phase.1.atan2(phase.0) - 0.73).abs() < 0.2, "{key}");
             }
+        }
+        for truck in ff_core::models::trucks::TRUCK_CATALOG.keys() {
+            let key = Bank::character_key(truck);
+            let wav = std::fs::read(root.join(format!("{key}.wav"))).unwrap();
+            let samples = diesel_loop_samples(&key, &wav).unwrap();
+            assert_eq!(samples.len() / 4, 11 * 9_600, "{key}");
         }
     }
 
