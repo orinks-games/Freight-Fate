@@ -183,6 +183,7 @@
 - **You can hear the clutch take up as the truck pulls away.** Closing the window softens the turbo release between gears.
 - **Each truck has its own diesel sound at idle and under load.** You can hear the starter turn over more clearly before the engine catches.
 - **The compressor hums while the tanks fill.** Listen for a short burst from the air dryer and a separate clunk when you release the parking brake.
+- **Pressing the foot brake makes a soft click and a short puff of air.** Six variations play as you brake. Lifting your foot lets the air out with a separate hiss.
 - **The tires hum at highway speeds and throw up spray on wet roads.** You can hear distant traffic build on a busy freeway.
 - **The diesel settles into a steadier idle.** The engine, turbo and rear axle ease off when the wheels slip or the governor cuts fuel.
 - **Listen for wildlife as you pass a quiet stretch of road.** You may hear birds at dawn, owls after dark or frogs near warm rivers.
