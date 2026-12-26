@@ -355,6 +355,17 @@ impl DrivingState {
         }
     }
 
+    fn start_tap_lane_signal(&self, ctx: &mut GameContext, direction: i64) {
+        if self.exit_blinker_on() {
+            return;
+        }
+        if !self.steer_cue_active {
+            self.play_signal_engage(ctx);
+        }
+        let pan = if direction > 0 { -0.6 } else { 0.6 };
+        ctx.audio.play_if_idle("vehicle/turn_signal", 0.8, pan);
+    }
+
     /// `_tap_lane_change(direction)`.
     ///
     /// Assist-off lane change: a timed drift across the line, +1 moves left,
@@ -449,10 +460,7 @@ impl DrivingState {
                         },
                     );
                     self.lane_signal_timer = 0.0;
-                    let pan = if direction > 0 { -0.6 } else { 0.6 };
-                    if !self.exit_blinker_on() {
-                        ctx.audio.play_if_idle("vehicle/turn_signal", 0.8, pan);
-                    }
+                    self.start_tap_lane_signal(ctx, direction);
                     let side_word = if direction > 0 { "left" } else { "right" };
                     let prefix = blocked.trim_end_matches('.');
                     ctx.say(&format!(
@@ -481,10 +489,7 @@ impl DrivingState {
         self.keeping_lane_change = false;
         self.lane_change_timer = LANE_TAP_CHANGE_S;
         self.lane_signal_timer = 0.0;
-        let pan = if direction > 0 { -0.6 } else { 0.6 };
-        if !self.exit_blinker_on() {
-            ctx.audio.play_if_idle("vehicle/turn_signal", 0.8, pan);
-        }
+        self.start_tap_lane_signal(ctx, direction);
         ctx.say(&format!(
             "Changing to the {} lane.",
             lane_label(target, lane_count)

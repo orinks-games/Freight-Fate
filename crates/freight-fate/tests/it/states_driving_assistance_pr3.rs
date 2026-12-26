@@ -182,6 +182,26 @@ fn assisted_lane_change_on_all_signals_waits_for_gap_and_glides() {
         harness.read_drive(|d| d.assisted_lane_change),
         AssistedLaneChange::Idle
     );
+    let audio = audio.borrow();
+    let signal_events: Vec<_> = audio
+        .played
+        .iter()
+        .filter(|(key, _, _)| {
+            matches!(key.as_str(), "action/signal_engage" | "vehicle/turn_signal")
+        })
+        .collect();
+    assert_eq!(
+        signal_events[0],
+        &("action/signal_engage".into(), 0.55, 0.0)
+    );
+    assert_eq!(signal_events[1], &("vehicle/turn_signal".into(), 0.8, -0.6));
+    assert_eq!(
+        signal_events
+            .iter()
+            .filter(|(key, _, _)| key == "action/signal_engage")
+            .count(),
+        1,
+    );
 }
 
 #[test]

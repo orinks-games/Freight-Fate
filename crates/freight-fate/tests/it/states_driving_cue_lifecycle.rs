@@ -1,5 +1,7 @@
 use super::*;
 
+const SIGNAL_ENGAGE: &str = "action/signal_engage";
+
 #[test]
 fn steering_blinker_releases_when_wheel_centers_but_exit_blinker_persists() {
     for exit_ready in [false, true] {
@@ -59,6 +61,7 @@ fn test_holding_the_arrow_plays_the_blinker_panned_to_the_lane() {
     assert!(tape.calls().is_empty()); // a nudge of the wheel is not a move
 
     d.update_steering_lane_cue(&mut app.ctx, 0.2);
+    assert_eq!(tape.calls()[0], (SIGNAL_ENGAGE.to_string(), 0.55, 0.0));
     let (key, _, pan) = tape.last();
     assert_eq!(key, "vehicle/turn_signal");
     assert!((pan - 0.6).abs() < 1e-9);
@@ -69,6 +72,13 @@ fn test_holding_the_arrow_plays_the_blinker_panned_to_the_lane() {
     let (key, _, pan) = tape.last();
     assert_eq!(key, "vehicle/turn_signal");
     assert!((pan - 0.95).abs() < 1e-9);
+    assert_eq!(
+        tape.keys()
+            .iter()
+            .filter(|key| *key == SIGNAL_ENGAGE)
+            .count(),
+        1,
+    );
 }
 
 #[test]
@@ -96,10 +106,7 @@ fn test_letting_go_of_the_wheel_cancels_the_signal() {
     let mut d = a_steering_drive(&mut app);
     let tape = CueAudio::install(&mut app);
     arm(&mut d, &mut app, 1.0);
-    assert_eq!(
-        tape.keys().first().map(String::as_str),
-        Some("vehicle/turn_signal")
-    );
+    assert_eq!(tape.keys(), [SIGNAL_ENGAGE, "vehicle/turn_signal"]);
 
     tape.clear();
     d.lane.steering = 0.0; // straightened out: the move is over
@@ -246,7 +253,7 @@ fn exit_blinker_works_with_assistance_locator_and_at_a_stop() {
         d.trip.truck.velocity_mps = 0.0;
         signal_for_the_exit(&mut d);
         d.update_steering_lane_cue(&mut app.ctx, 0.0);
-        assert_eq!(tape.keys(), vec!["vehicle/turn_signal".to_string()]);
+        assert_eq!(tape.keys(), [SIGNAL_ENGAGE, "vehicle/turn_signal"]);
         if mode == "off" {
             d.trip.truck.velocity_mps = 25.0;
             d.update_lane_locator_audio(&mut app.ctx, 0.9);
@@ -263,6 +270,7 @@ fn exit_blinker_stops_on_ramp_cancel_or_miss_and_resumes_after_pause() {
         let tape = CueAudio::install(&mut app);
         signal_for_the_exit(&mut d);
         d.update_steering_lane_cue(&mut app.ctx, 0.0);
+        assert_eq!(tape.keys(), [SIGNAL_ENGAGE, "vehicle/turn_signal"]);
         app.ctx.audio.update(0.5);
         assert!(!app.ctx.audio.cue_held("vehicle/turn_signal"));
         tape.clear();

@@ -796,6 +796,7 @@ fn test_full_lane_changes_use_blinker_and_keep_crossing_confirmation() {
         tape.clear();
         app.clear_speech();
         d.tap_lane_change(&mut app.ctx, direction);
+        assert_eq!(tape.calls()[0], ("action/signal_engage".into(), 0.55, 0.0));
         assert_eq!(tape.last(), ("vehicle/turn_signal".into(), 0.8, pan));
         d.update_tap_lane_change(&mut app.ctx, 0.6);
         assert_eq!(tape.last(), ("vehicle/turn_signal".into(), 0.8, pan));
@@ -807,6 +808,13 @@ fn test_full_lane_changes_use_blinker_and_keep_crossing_confirmation() {
         assert_eq!(d.lane_change_target, None);
         assert!(!app.ctx.audio.cue_held("vehicle/turn_signal"));
         assert!(tape.keys().contains(&"vehicle/lane_line_cross".into()));
+        assert_eq!(
+            tape.keys()
+                .iter()
+                .filter(|key| *key == "action/signal_engage")
+                .count(),
+            1,
+        );
         assert!(!tape.keys().contains(&SIGNAL.into()));
         assert!(app.event_lines().iter().any(|line| line.contains("In the")));
         let count = tape.calls().len();

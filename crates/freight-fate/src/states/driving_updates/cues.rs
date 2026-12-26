@@ -323,6 +323,15 @@ impl DrivingState {
         self.steer_cue_hold_s >= STEER_CUE_ARM_S
     }
 
+    /// The steering-column switch has its own centered sound.
+    pub(in crate::states) fn play_signal_engage(&self, ctx: &mut GameContext) {
+        const KEY: &str = "action/signal_engage";
+        if ctx.audio.has_asset(KEY) {
+            let volume = 1.0f64.min(0.55 * self.cue_loudness(ctx));
+            ctx.audio.play_if_idle(KEY, volume, 0.0);
+        }
+    }
+
     /// Hear where you are in the lane while you steer across it.
     ///
     /// The lane locator answers "where am I" on demand. This answers it for
@@ -366,6 +375,14 @@ impl DrivingState {
                 ctx.audio.play_with("vehicle/turn_signal_off", volume, 0.0);
             }
             return;
+        }
+        // A held signal that resumes after the audio watchdog lapsed
+        // starts ticking again without moving the switch.
+        if !self.steer_cue_active
+            && self.lane_change_target.is_none()
+            && self.assisted_lane_change.waiting_target().is_none()
+        {
+            self.play_signal_engage(ctx);
         }
         let resumed = !ctx.audio.cue_held("vehicle/turn_signal");
         ctx.audio.hold_cue(STEER_CUE_HOLD);
