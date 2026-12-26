@@ -2,7 +2,7 @@
 //! radio's speaker delay or room effect. Gain, pitch and ducking still
 //! follow the existing engine controls.
 
-use hearken::audio::{Audio, Bus, CabSpeakers, CabSpeakersParams, CabTone, Insert};
+use hearken::audio::{Audio, Bus, CabSpeakers, CabSpeakersParams, CabTone, Insert, Reflection};
 
 use super::backend::Category;
 use super::hearken_backend::{bus_of, BandRole};
@@ -44,17 +44,54 @@ fn insert(audio: &mut Audio, bus: Bus, params: CabSpeakersParams) -> CabSpeakers
     handle
 }
 
+/// A short, dry truck-cab response: the direct recording stays dominant while
+/// the glass, dash and bunk add a few measurable early arrivals. This is
+/// intentionally shared only by the powertrain/exterior buses below; UI,
+/// speech, sirens and traffic keep their direction-critical direct image.
+fn cab_room() -> CabSpeakersParams {
+    CabSpeakersParams {
+        width: 1.0,
+        far_db: 0.0,
+        far_delay_ms: 0.0,
+        reflections_left: vec![
+            Reflection {
+                ms: 1.8,
+                gain: 0.13,
+            },
+            Reflection {
+                ms: 4.7,
+                gain: -0.09,
+            },
+            Reflection {
+                ms: 8.1,
+                gain: 0.06,
+            },
+        ],
+        reflections_right: vec![
+            Reflection {
+                ms: 2.6,
+                gain: 0.12,
+            },
+            Reflection {
+                ms: 5.9,
+                gain: -0.08,
+            },
+            Reflection {
+                ms: 11.5,
+                gain: 0.05,
+            },
+        ],
+        tail_start_ms: 8.0,
+        tail_rt60_s: 0.14,
+        tail_lowpass_hz: 3_300.0,
+        room_wet: 0.24,
+        ..CabSpeakersParams::default()
+    }
+}
+
 impl Powertrain {
     pub(super) fn new(audio: &mut Audio) -> Self {
-        let direct = CabSpeakersParams {
-            width: 1.0,
-            far_db: 0.0,
-            far_delay_ms: 0.0,
-            room_wet: 0.0,
-            reflections_left: Vec::new(),
-            reflections_right: Vec::new(),
-            ..CabSpeakersParams::default()
-        };
+        let direct = cab_room();
         // The Mack recordings are already in-cab cuts, so keep the closed
         // window warm without double-muffling the firing-order pitch cues.
         let engine = insert(
@@ -176,6 +213,21 @@ impl Powertrain {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn cab_room_keeps_reflections_short_and_restrained() {
+        let params = cab_room();
+        assert_eq!(params.reflections_left.len(), 3);
+        assert_eq!(params.reflections_right.len(), 3);
+        assert!(params
+            .reflections_left
+            .iter()
+            .chain(&params.reflections_right)
+            .all(|reflection| reflection.ms <= 12.0));
+        assert!((0.20..=0.32).contains(&params.room_wet));
+        assert!((0.13..=0.15).contains(&params.tail_rt60_s));
+        assert_eq!(params.tail_lowpass_hz, 3_300.0);
+    }
     use crate::audio::hearken_backend::{loop_bus, one_shot_bus};
     use crate::audio::{
         HearkenBackend, RadioVoicing, CH_BRIDGE_DECK, CH_HORN, CH_RAIN_GLASS, CH_ROAD,
