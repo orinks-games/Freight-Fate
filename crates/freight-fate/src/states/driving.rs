@@ -1002,6 +1002,7 @@ pub struct DrivingState {
     pub brake_air_hissed: bool, // rising-edge guard for the brake-apply hiss
     pub pending_low_air_buzzer: bool, // cold-start buzzer, held past the crank
     pub brake_peak_application: f64, // hardest press this application, shapes the release
+    pub(super) brake_audio_before_secure: Option<f64>, // pedal level without the parking hold
     pub overrev_s: f64,         // continuous seconds at damaging RPM
     pub overrev_warn_due: f64,  // repeats push it out further
 

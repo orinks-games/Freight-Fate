@@ -914,6 +914,7 @@ impl DrivingState {
             brake_air_hissed: false,
             pending_low_air_buzzer: false,
             brake_peak_application: 0.0,
+            brake_audio_before_secure: None,
             overrev_s: 0.0,
             overrev_warn_due: OVERREV_GRACE_S,
             lane_change_target: None,

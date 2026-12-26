@@ -341,17 +341,20 @@ impl DrivingState {
             .max(selected_stop_brake)
             .max(self.curve_servo.as_ref().map_or(0.0, |servo| servo.brake))
             .clamp(0.0, 1.0);
-        {
-            let t = &mut self.trip.truck;
-            if braking_ramp {
-                t.brake = 1.0f64.min(t.brake + ramp * 1.5);
+        let update_brake = |brake: f64| {
+            let brake = if braking_ramp {
+                1.0f64.min(brake + ramp * 1.5)
             } else {
-                t.brake = assist_floor.max(t.brake - ramp * 3.0);
-            }
+                assist_floor.max(brake - ramp * 3.0)
+            };
             if pad_brake > 0.05 && !backing {
-                t.brake = t.brake.max(pad_brake);
+                brake.max(pad_brake)
+            } else {
+                brake
             }
-        }
+        };
+        self.trip.truck.brake = update_brake(self.trip.truck.brake);
+        self.brake_audio_before_secure = self.brake_audio_before_secure.map(update_brake);
         let braking = braking_ramp || (pad_brake > 0.05 && !backing);
         // "not backing" matters more here than it looks: in automatic, holding
         // the left trigger from a stop is the gesture that shifts to reverse,
@@ -432,9 +435,21 @@ impl DrivingState {
         // length, and at a level, set by how hard the brakes were applied.
         // The release plays at any speed: braking to a halt then letting off
         // is exactly when a real rig gives its loudest pssht.
-        if self.trip.truck.brake >= 0.05 {
+        // During the parking helper's injected hold, follow the same pedal
+        // ramp and assist floor from before securing. Rejoin the physics
+        // level as soon as it agrees, including on an emergency application.
+        let physical_brake = self.trip.truck.brake;
+        let audible_brake = if emergency {
+            physical_brake
+        } else {
+            self.brake_audio_before_secure
+                .unwrap_or(physical_brake)
+                .min(physical_brake)
+        };
+        self.brake_audio_before_secure = (audible_brake < physical_brake).then_some(audible_brake);
+        if audible_brake >= 0.05 {
             if !self.brake_air_hissed && !emergency && self.trip.truck.velocity_mps.abs() > 1.0 {
-                let force = self.trip.truck.brake.clamp(0.0, 1.0);
+                let force = audible_brake.clamp(0.0, 1.0);
                 ctx.audio.play_bank_with(
                     "vehicle/brake_clunk",
                     "vehicle/brake_air",
@@ -443,8 +458,8 @@ impl DrivingState {
                 );
             }
             self.brake_air_hissed = true;
-            self.brake_peak_application = self.brake_peak_application.max(self.trip.truck.brake);
-        } else if self.trip.truck.brake < 0.02 {
+            self.brake_peak_application = self.brake_peak_application.max(audible_brake);
+        } else if audible_brake < 0.02 {
             let peak = self.brake_peak_application;
             // Locked spec levels (0.07-0.12 mix, "all quiet under the
             // engine"): a light release is a barely-there sigh below the

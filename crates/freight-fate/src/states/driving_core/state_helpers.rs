@@ -312,6 +312,8 @@ pub fn secure_truck_for_stopped_menu_at(
     }
     truck.velocity_mps = 0.0;
     truck.throttle = 0.0;
+    // Securing the truck changes the physics pedal without a service brake press.
+    driving.brake_audio_before_secure.get_or_insert(truck.brake);
     truck.brake = 1.0;
     truck.set_parking_brake();
     driving.cancel_cruise_for_parking_brake(ctx);
