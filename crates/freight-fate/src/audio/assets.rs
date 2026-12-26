@@ -152,6 +152,11 @@ fn recording_alias(key: &str) -> Option<&'static str> {
         "events/ramp_light_red" => Some("action/ramp_light_red"),
         "events/construction_zone" => Some("action/construction_zone"),
         "events/spike_strip" => Some("action/spike_strip"),
+        "driver/yawn" => Some("action/yawn"),
+        "events/police_siren" => Some("action/police_siren"),
+        "cab/fog_cue" => Some("action/fog_cue"),
+        "cab/frost_cue" => Some("action/frost_cue"),
+        "cab/glass_clear" => Some("action/glass_clear"),
         "vehicle/collision" => Some("action/collision"),
         "vehicle/brake_squeal" => Some("action/brake_squeal"),
         "vehicle/lane_centered" => Some("action/lane_centered"),
@@ -512,6 +517,11 @@ pub(super) const ALERT_ACTION_KEYS: &[&str] = &[
     "events/ramp_light_red",
     "events/construction_zone",
     "events/spike_strip",
+    "driver/yawn",
+    "events/police_siren",
+    "cab/fog_cue",
+    "cab/frost_cue",
+    "cab/glass_clear",
     "vehicle/collision",
     "vehicle/brake_squeal",
     "vehicle/lane_centered",
@@ -700,6 +710,11 @@ mod tests {
         let references = ff_core::sound_catalog::catalog_keys();
         for &logical in ALERT_ACTION_KEYS.iter().chain(MANEUVER_ACTION_KEYS) {
             let (_, stem) = logical.split_once('/').unwrap();
+            let legacy = temp.path().join(format!("{logical}.wav"));
+            std::fs::create_dir_all(legacy.parent().unwrap()).unwrap();
+            std::fs::write(legacy, b"legacy").unwrap();
+            let (raw, _) = asset_bytes_from(None, &roots, logical, SFX_EXTENSIONS).unwrap();
+            assert_eq!(load(logical).unwrap().0, raw, "{logical}");
             let filename = format!("action/{stem}.ogg");
             std::fs::write(temp.path().join(filename), logical.as_bytes()).unwrap();
             assert_eq!(

@@ -260,14 +260,20 @@ fn render_reference(entry: &SoundEntry) -> Option<Vec<[f32; 2]>> {
 /// Render the original file from the normal asset reader, before logical
 /// replacement lookup. A legacy clip need not be present in a new pack.
 fn render_original(cue: &Cue, limit_s: f64) -> Option<Vec<[f32; 2]>> {
-    let (bytes, _) = asset_bytes(cue.key, SFX_EXTENSIONS).or_else(|| {
-        (cue.key == ff_core::cab_sounds::SPLITTER_CLICK_KEY).then(|| {
-            (
-                ff_core::cab_sounds::splitter_click_wav().into(),
-                "wav".to_string(),
-            )
-        })
-    })?;
+    use ff_core::cab_sounds as cab;
+
+    let bytes = asset_bytes(cue.key, SFX_EXTENSIONS)
+        .map(|(bytes, _)| bytes)
+        .or_else(|| {
+            let wav = match cue.key {
+                cab::SPLITTER_CLICK_KEY => cab::splitter_click_wav(),
+                cab::FROST_CUE_KEY => cab::frost_cue_wav(),
+                cab::FOG_CUE_KEY => cab::fog_cue_wav(),
+                cab::GLASS_CLEAR_KEY => cab::glass_clear_wav(),
+                _ => return None,
+            };
+            Some(wav.into())
+        })?;
     let fades = cue.key == BRAKE_RELEASE_KEY;
     let seconds = if cue.hold_s > 0.0 {
         cue.hold_s.min(limit_s)
@@ -496,6 +502,87 @@ fn render_soundscape_listening_auditions_when_requested() {
         write_wav(&out_dir.join("original_urgent_cues.wav"), &urgent);
     }
     std::fs::write(out_dir.join("listening_map.txt"), map).expect("write soundscape listening map");
+}
+
+#[test]
+fn render_brake_pressure_audition_when_requested() {
+    use crate::audio::CH_AIR;
+    use crate::states::driving_updates::AIR_FILL_VOLUME;
+
+    let Some(out_dir) = std::env::var_os("FREIGHT_FATE_AUDIT_DIR") else {
+        return;
+    };
+    let out_dir = std::path::PathBuf::from(out_dir).join("learn_game_sounds");
+    let mut audio = offline_mixer();
+    audio.select_truck_engine("rig");
+    audio.engine_start_with(false);
+    audio.set_engine_rpm_with(850.0, 0.0);
+
+    let purge = if audio.has_asset("vehicle/air_dryer_purge_cab") {
+        "vehicle/air_dryer_purge_cab"
+    } else {
+        "vehicle/air_dryer_purge"
+    };
+    for key in [
+        "diesel/fleet/idle",
+        "vehicle/air_pressurize",
+        purge,
+        "vehicle/brake_release",
+        "vehicle/brake_air",
+        BRAKE_RELEASE_KEY,
+        "vehicle/brake_set",
+    ] {
+        assert!(
+            audio.has_asset(key),
+            "missing brake pressure audition cue: {key}"
+        );
+    }
+
+    let mut frames = Vec::new();
+    let mut play_until = |audio: &mut AudioEngine, seconds: f64| {
+        let target = frame_count(seconds);
+        while frames.len() < target {
+            let count = (target - frames.len()).min(BLOCK);
+            audio.update(count as f64 / f64::from(SAMPLE_RATE));
+            frames.extend(render(audio, count));
+        }
+    };
+
+    play_until(&mut audio, 0.75);
+    audio.start_loop_with(CH_AIR, "vehicle/air_pressurize", AIR_FILL_VOLUME, 400);
+    play_until(&mut audio, 3.75);
+    audio.stop_loop_with(CH_AIR, 700);
+    audio.play_with(purge, 0.65, 0.0);
+    audio.set_engine_rpm_with(650.0, 0.0);
+
+    play_until(&mut audio, 5.0);
+    audio.play_with("vehicle/brake_release", 0.65, 0.0);
+    play_until(&mut audio, 6.4);
+    // Half service brake while rolling, then release after stopping.
+    audio.play_bank_with("vehicle/brake_clunk", "vehicle/brake_air", 0.525, 0.0);
+    play_until(&mut audio, 7.4);
+    start_brake_release(&mut audio, BRAKE_RELEASE_KEY, 0.175);
+    play_until(&mut audio, 9.0);
+    audio.play_with("vehicle/brake_set", 0.65, 0.0);
+    play_until(&mut audio, 10.3);
+
+    assert!(
+        rms(&frames[..frame_count(0.75)]) > MIN_RMS,
+        "fleet engine was silent"
+    );
+    std::fs::create_dir_all(&out_dir).expect("create brake pressure audition directory");
+    write_wav(&out_dir.join("brake_pressure_sequence.wav"), &frames);
+    std::fs::write(
+        out_dir.join("brake_pressure_sequence.txt"),
+        "0.00 s  Fleet running at fast idle\n\
+         0.75 s  Compressor builds pressure\n\
+         3.75 s  Cutout and air dryer purge, idle settles\n\
+         5.00 s  Parking brake releases\n\
+         6.40 s  Half service brake application\n\
+         7.40 s  Service brake releases at rest\n\
+         9.00 s  Parking brake sets\n",
+    )
+    .expect("write brake pressure listening map");
 }
 
 fn render(audio: &mut AudioEngine, frames: usize) -> Vec<[f32; 2]> {

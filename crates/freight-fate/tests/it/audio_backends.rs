@@ -238,7 +238,11 @@ fn test_asset_length_matches_a_real_decode_of_the_same_clip() {
     ff_core::cab_sounds::register_missing_cab_sounds(|key| has_shipped_asset(key, SFX_EXTENSIONS));
     let mut clips = FfClips;
     for (key, recording) in [
-        ("driver/yawn", None),
+        ("driver/yawn", Some("action/yawn")),
+        ("events/police_siren", Some("action/police_siren")),
+        ("cab/fog_cue", Some("action/fog_cue")),
+        ("cab/frost_cue", Some("action/frost_cue")),
+        ("cab/glass_clear", Some("action/glass_clear")),
         ("events/spike_strip", Some("action/spike_strip")),
         ("vehicle/signal_tone", None),
         ("vehicle/turn_signal_off", Some("action/turn_signal_off")),
@@ -262,6 +266,13 @@ fn test_asset_length_matches_a_real_decode_of_the_same_clip() {
             .unwrap_or_else(|error| panic!("decoding {key}: {error}"))
             .length_s
             .unwrap_or_else(|| panic!("missing decoded length for {key}"));
+        if key == "events/police_siren" && asset_bytes("action/police_siren", &["ogg"]).is_some() {
+            let loop_end = freight_fate::states::driving_core::siren::SIREN_LOOP_END_S;
+            assert!(
+                decoded > loop_end,
+                "replacement siren ends before its release tail"
+            );
+        }
         let measured = asset_length_s(key);
         assert!(
             (measured - decoded).abs() <= 0.01,
