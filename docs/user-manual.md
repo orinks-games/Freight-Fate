@@ -1327,7 +1327,7 @@ If one sound is covering another, adjust that sound's volume rather than lowerin
 | Steering guide | Which way to steer when the engine sound moves to one side. Steer toward the engine, the default, or steer away from the engine, for drivers used to that from audio racing games. |
 | Lane guide sound | What leans toward the side to steer: the engine, the default, or a soft tone panned the same way, for setups where the engine is hard to place. |
 | Weather sounds volume | Rain, wind, thunder, snow, and fog sounds. |
-| Outside sounds volume | Birds by day, insects at night, and the rivers you pass. Raising the driver window muffles them. |
+| Outside sounds volume | Birds, insects, frogs and rivers. Raising the driver’s window muffles them. |
 | Road noise volume | The roll of the tires, the hum at highway speeds and the spray on wet pavement. |
 | Road surface volume | The thump of pavement seams and bridge joints under the wheels, and the tires humming on steel grate decks. |
 | Engine sounds volume | Engine start, shutdown, and running engine sounds, with the turbo and the rear axle's whine. |
@@ -1348,6 +1348,8 @@ game. The truck keeps driving if you lock the screen or switch apps, so
 pause before leaving if you want it to stop. Calls still pause the drive.
 
 Nearby traffic moves around the cab as vehicles approach, pass and fall behind. Headphones make front and rear positions easier to distinguish. Lane guidance, speech and the radio keep their usual positions.
+
+On quiet rural roads, roll the window down and listen as you pass a bird or a frog by the water. You might hear a dove at dawn or an owl after dark near woods or a quiet stop. The calls fall silent in heavy traffic, on fast roads and in bad weather.
 
 Passing vehicles and wipers use measurements by Bill Gardner and Keith Martin, [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html), MIT Media Lab, 1994.
 

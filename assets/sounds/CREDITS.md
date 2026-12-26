@@ -186,6 +186,7 @@ Cab recordings include the driver’s window, climate controls, wipers, rain on 
 | Main menu, company driver by day | `ambient/menu_dispatch_office.ogg` | ElevenLabs-generated trucking dispatch office ambience loop |
 | Truck stop by day | `ambient/truck_stop.ogg` | ElevenLabs-generated daytime truck-stop lot ambience loop |
 | Warehouse interior | `ambient/warehouse.ogg` | ElevenLabs-generated warehouse dock interior ambience loop |
+| Roadside wildlife | `ambient/{song_near,hedge_chirp,morning_dove,owl_distant,frog_bank,reed_call}.ogg` | Individual bird and frog calls generated with OpenAI Sound for Freight Fate. Edited as mono sources so Hearken can position each call relative to the moving truck. |
 | Insects at night | `ambient/insects.ogg` | "Crickets Ambient Noise - loopable" by Wolfgang_, CC0 1.0 (https://opengameart.org/content/crickets-ambient-noise-loopable); looped and levelled by `sound-test/outside_ambience.sh` |
 | Insects at night, window up | `ambient/insects_sealed.ogg` | The same recording, low-cut, filtered to sound through a closed cab window and raised in level, by `sound-test/outside_ambience.sh` |
 | Birds by day | `ambient/birds_day.ogg` | Birds recording from "Park ambiences" by Thimras, CC0 1.0 (https://opengameart.org/content/park-ambiences); trimmed to 45 seconds, high-passed at 250 Hz, looped and levelled by `sound-test/outside_ambience.sh` |
