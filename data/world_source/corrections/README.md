@@ -253,7 +253,7 @@ One JSON record per line.
 ## exit_signs.jsonl
 
 One JSON record per line. Each record pins what one exit's sign says, on one
-leg, in the direction the leg is stored. Keep the file sorted by `leg`, then
+leg, for one direction of travel. Keep the file sorted by `leg`, then
 `exit_ref`. `cargo tools exit-sign-corrections --write` applies it, and
 `--check` fails when the map no longer says what it pins.
 
@@ -261,6 +261,7 @@ leg, in the direction the leg is stored. Keep the file sorted by `leg`, then
 |---|---|
 | `leg` | The leg, as `"from_id:to_id"`. |
 | `exit_ref` | The exit number as stored. A record that matches no exit on its leg is an error. |
+| `ways` | `forward` (driving the leg from `from_id` to `to_id`) or `reverse` (driving it back). With no `ways`, the record is `forward`: every line written before 2026-12-24 pins the stored direction. The record matches only an exit signed for that direction, or one signed both ways. |
 | `via` | The road the exit is for, as the sign names it, or `""` when the sign names only streets or towns. |
 | `destinations` | The places and streets the sign names, in the sign's order. |
 | `source` | What was read and where: the ramp way ids and the map extract's date. A value worked out from what was read is marked `derived:` with the reason. |
@@ -282,12 +283,13 @@ when a kept record is missing from the map.
 |---|---|
 | `leg` | The leg, as `"from_id:to_id"`. |
 | `exit` | The whole interchange record as it stood before the read: mile, number, sign and ramps. |
+| `ways` | `forward` or `reverse`, as in `exit_signs.jsonl`; no `ways` means `forward`. The kept record is signed for that direction only, and its ramp facts for the other direction are dropped. |
 | `replaces` | The `exit_ref` the new read put at that spot, or `""` when it put nothing there. |
 | `source` | Where the old record came from: the map extract's date, or the commit it was read at. |
 | `reason` | Why no source settles the change, such as no agency exit list for the road. |
 
 Applying removes the exit named by `replaces` within 1 mile of the kept
-record, then puts the kept record in mile order. A `replaces` that matches no
+record, on the same direction, then puts the kept record in mile order. A `replaces` that matches no
 exit within that reach is an error. A kept record already in the map is left
 as it is.
 

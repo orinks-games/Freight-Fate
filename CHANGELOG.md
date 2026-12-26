@@ -142,6 +142,9 @@
 - **Taking the wheel back from a sleeping shift now reads the shift summary.** You hear how far your co-driver drove, fuel and customs, as at a normal hand-back.
 - **Waiting with the parking brake set now drops to normal clock speed when an hours notice comes due.**
 - **Relaxed and Standard hold highway speed through small towns along the way.** Real time still plays every posted limit.
+- **Speed limits, exit signs, lane counts and truck restrictions follow December's road data across the map.**
+- **Missouri's rural Interstates now post 75 mph.** The map follows the state's 2026 change on I-29, I-35, I-49 and I-55.
+- **Interstate 88 in New York uses its new mile-based exit numbers.**
 - **Roads now have every lane the real road has, not three at most.** Inner lanes are counted from the right, such as the second lane.
 - **Route numbers are spoken as words.** Streets, exits and highway names say "Oregon 99", "State Route 17" and "Highway 401" instead of the letter codes.
 - **Some deliveries now leave the highway at an exit with no number.** The GPS names it by its sign: "exit for Mississippi 6 East toward Downtown Tupelo".
@@ -213,6 +216,7 @@
 - **Street calls no longer cut each other off.** The early warning for a turn is skipped when the turn call follows right behind it, and "Stop at the entrance." is no longer said at the ramp light.
 - **The I-5 state line call now names Vancouver, Washington, when you cross between Washington and Oregon.**
 - **Merge and location lines now say the signed direction on nine three-digit Interstates.** I-680 and I-880 in California say north and south, as signed.
+- **Exit signs follow your direction of travel.** Each exit names only what its own ramp signs, and exits from the other side are gone.
 - **Exit lines no longer give a compass direction as a place.** "Toward East" is gone, and the direction stays with its road.
 - **The nearest town key no longer names a town across wide water with no bridge,** and unnamed truck lots are named for the nearest town.
 - **Mountain passes are now named only where the road goes over them.** Trail passes beside the highway stay quiet.
@@ -254,6 +258,7 @@
 
 - **Freight Fate now runs on Android 8.0 and newer.**
 - **Freight Fate now requires iOS or iPadOS 15 or later.**
+- **The iPhone, iPad, and Android app icon is now a truck against an orange sun,** replacing the orange FF placeholder.
 - **On Android, letters typed on a keyboard now reach the driver name and other text fields, and each is spoken.** With TalkBack suspended, text fields have a talking keyboard: slide to hear keys, lift to type.
 - **On Android, the Back gesture goes back in the game instead of leaving it,** the same as a two-finger scrub.
 - **On Android, the first-day briefing explains how to go back and save your career before returning to the main menu.**
@@ -275,6 +280,7 @@
 - **On phones and tablets, changing lanes now plays a light haptic tick when Touch haptics is on.**
 - **On iPhone, iPad, and Android, the screen stays locked in portrait.** Rotating the device no longer turns the screen or flips swipe directions.
 - **On phones, menus, captions and the driving dashboard now stay clear of the status bar and navigation bar.**
+- **Menus on phones and tablets no longer end with a line naming keyboard keys.** Keyboard play still shows it.
 
 ## 1.9.9 - 2026-12-22
 

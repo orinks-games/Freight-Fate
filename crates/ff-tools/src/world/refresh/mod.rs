@@ -41,6 +41,7 @@ pub mod cut;
 pub mod gate;
 pub mod layers;
 pub mod legview;
+pub mod method_change;
 pub mod report;
 pub mod resolution;
 pub mod rules;

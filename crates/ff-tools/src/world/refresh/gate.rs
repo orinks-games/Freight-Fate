@@ -21,6 +21,7 @@ use sha2::{Digest, Sha256};
 
 use super::layers::{Covers, LEDGERS, RESOLUTIONS_FILE};
 use super::legview as lv;
+use super::method_change::MethodChange;
 use super::resolution::{self, FlagState, Resolution};
 use super::rules::{self, Flag};
 use super::tree::Tree;
@@ -135,12 +136,16 @@ pub enum Status {
     /// value. Fails the run on any rule. Names the ledger that can hold the
     /// old value, when one can.
     StillShips(FlagState, Option<&'static str>),
+    /// A method-change record of this date accepts the flag on a sample
+    /// (see [`super::method_change`]).
+    MethodChange(String),
 }
 
 impl Status {
     pub fn word(&self) -> String {
         match self {
             Status::Pinned(l) => format!("pinned by {l}"),
+            Status::MethodChange(d) => format!("accepted by the {d} method change"),
             Status::State(s) => s.word().to_string(),
             Status::StillShips(s, Some(l)) => format!(
                 "{}, but the map still holds the refused reading; pin the old value in {l}",
@@ -169,7 +174,7 @@ impl Found {
         match self.status {
             Status::State(s) => self.flag.rule.blocking && s.blocks(),
             Status::StillShips(..) => true,
-            Status::Pinned(_) => false,
+            Status::Pinned(_) | Status::MethodChange(_) => false,
         }
     }
 
@@ -288,9 +293,13 @@ fn changed_miles(base: &Value, new: &Value) -> (f64, f64) {
 /// Run every rule over every leg of `new`, against the same leg in `base`.
 pub fn compare(base: &Tree, new: &Tree) -> Result<GateResult> {
     let pins = pins(new)?;
-    let resolutions = match new.read(&format!("corrections/{RESOLUTIONS_FILE}"))? {
-        Some(text) => resolution::parse(&text, &format!("corrections/{RESOLUTIONS_FILE}"))?,
-        None => Vec::new(),
+    let label = format!("corrections/{RESOLUTIONS_FILE}");
+    let (resolutions, methods) = match new.read(&label)? {
+        Some(text) => (
+            resolution::parse(&text, &label)?,
+            resolution::method_changes(&text, &label)?,
+        ),
+        None => (Vec::new(), Vec::new()),
     };
     let mut flags: Vec<Flag> = Vec::new();
     let mut stats = Stats::default();
@@ -356,7 +365,7 @@ pub fn compare(base: &Tree, new: &Tree) -> Result<GateResult> {
     let found = flags
         .into_iter()
         .map(|flag| {
-            let status = status(&flag, &pins, &resolutions);
+            let status = status_with(&flag, &pins, &resolutions, &methods);
             Found {
                 id: flag_id(&flag),
                 flag,
@@ -373,8 +382,20 @@ pub fn compare(base: &Tree, new: &Tree) -> Result<GateResult> {
     })
 }
 
-/// A flag's standing: a resolution decides it first, then a pin.
+/// A flag's standing with no method-change record.
+#[cfg(test)]
 pub fn status(flag: &Flag, pins: &[Pin], resolutions: &[Resolution]) -> Status {
+    status_with(flag, pins, resolutions, &[])
+}
+
+/// A flag's standing: a resolution decides it first, then a pin, then a
+/// method-change record.
+pub fn status_with(
+    flag: &Flag,
+    pins: &[Pin],
+    resolutions: &[Resolution],
+    methods: &[MethodChange],
+) -> Status {
     if let Some(r) = resolutions.iter().find(|r| {
         r.covers(
             flag.rule.name,
@@ -397,6 +418,9 @@ pub fn status(flag: &Flag, pins: &[Pin], resolutions: &[Resolution]) -> Status {
         if let Some(p) = pins.iter().find(|p| p.covers(flag)) {
             return Status::Pinned(p.ledger);
         }
+    }
+    if let Some(m) = methods.iter().find(|m| m.covers(flag)) {
+        return Status::MethodChange(m.date.clone());
     }
     Status::State(FlagState::Open)
 }
