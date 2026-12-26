@@ -36,6 +36,8 @@ pub trait DemoAudio {
     fn release_alert(&mut self);
     /// Pan one loop slot.
     fn set_loop_pan(&mut self, channel: i32, pan: f64);
+    /// Set the rate of a held loop once it is playing.
+    fn set_loop_rate(&mut self, _channel: i32, _rate: f64) {}
     /// Fire a one-shot.
     fn play(&mut self, key: &str, volume: f64, pan: f64);
     /// Whether `key` resolves to anything this build can play.
@@ -181,6 +183,7 @@ impl SoundDemo {
             self.release(audio); // one held cue at a time: the alert channel is one channel
             audio.hold_alert(key, cue.volume);
             audio.set_loop_pan(CH_ALERT, cue.pan);
+            audio.set_loop_rate(CH_ALERT, cue.rate);
             self.hold_key = key.to_string();
             self.hold_volume = cue.volume;
             self.hold_until = self.elapsed + cue.hold_s;

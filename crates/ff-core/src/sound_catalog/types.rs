@@ -10,6 +10,7 @@ pub struct Cue {
     pub pan: f64,
     pub delay_s: f64,
     pub hold_s: f64,
+    pub rate: f64,
     pub fallback: &'static str,
 }
 
@@ -22,6 +23,7 @@ impl Cue {
             pan: 0.0,
             delay_s: 0.0,
             hold_s: 0.0,
+            rate: 1.0,
             fallback: "",
         }
     }
@@ -43,6 +45,12 @@ impl Cue {
 
     pub const fn hold_s(mut self, hold_s: f64) -> Self {
         self.hold_s = hold_s;
+        self
+    }
+
+    /// Set the speed of a held recording, as the live loop does.
+    pub const fn rate(mut self, rate: f64) -> Self {
+        self.rate = rate;
         self
     }
 

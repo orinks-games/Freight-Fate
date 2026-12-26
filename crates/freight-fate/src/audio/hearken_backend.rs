@@ -42,8 +42,8 @@ use super::hearken_powertrain::{Powertrain, EXTERIOR_BUS, RELEASE_BUS, SPOOL_BUS
 use super::hearken_radio::{RadioConnect, RadioPlaying};
 use super::output::{self, OutputWidth};
 use super::{
-    KeyProbe, RadioVoicing, CH_BRIDGE_DECK, CH_RADIO_FX, CH_RAIN_GLASS, CH_REVERSE, CH_ROAD,
-    CH_ROAD_SONG, CH_TIRE_SPRAY, CH_TRAFFIC_BED, CH_TREAD_HUM, CH_WEATHER, CH_WEATHER_B,
+    KeyProbe, RadioVoicing, CH_ALERT, CH_BRIDGE_DECK, CH_RADIO_FX, CH_RAIN_GLASS, CH_REVERSE,
+    CH_ROAD, CH_ROAD_SONG, CH_TIRE_SPRAY, CH_TRAFFIC_BED, CH_TREAD_HUM, CH_WEATHER, CH_WEATHER_B,
     ENGINE_RPM_IDLE,
 };
 
@@ -115,6 +115,22 @@ pub(super) fn loop_bus(channel: u32) -> Bus {
         EXTERIOR_BUS
     } else {
         bus_of(loop_category(channel))
+    }
+}
+
+/// Held lessons keep the alert watchdog, but use the live cue's mix and bus.
+fn loop_mix_channel(channel: u32, key: &str) -> u32 {
+    if channel != CH_ALERT {
+        return channel;
+    }
+    match key {
+        "vehicle/road" => CH_ROAD,
+        "vehicle/tread_hum" => CH_TREAD_HUM,
+        "vehicle/tire_spray" => CH_TIRE_SPRAY,
+        ff_core::sim::turbo::TURBO_SPOOL_KEY => super::CH_TURBO,
+        key if key.starts_with("cab/rain_glass_") => CH_RAIN_GLASS,
+        key if key.starts_with("weather/") => CH_WEATHER,
+        _ => channel,
     }
 }
 
@@ -577,7 +593,7 @@ impl HearkenBackend {
         }
         let bus = self
             .new_traffic_bus(channel)
-            .unwrap_or_else(|| loop_bus(channel));
+            .unwrap_or_else(|| loop_bus(loop_mix_channel(channel, key)));
         let pan = if channel == CH_ROAD {
             self.road_pan
         } else {
@@ -792,7 +808,8 @@ impl HearkenBackend {
             self.sustains.remove(&channel);
             return;
         }
-        let level = level(&self.buses, loop_category(channel), entry.gain);
+        let category = loop_category(loop_mix_channel(channel, &entry.key));
+        let level = level(&self.buses, category, entry.gain);
         self.audio.set_volume_over(entry.sound, level, fade_ms);
     }
 

@@ -74,6 +74,7 @@ fn listening_preview_is_explicit_and_uses_one_centered_clip_per_mode() {
         open_settings_category(&mut app, "Audio");
         move_to::<Cat>(&mut app, "Test listening mode");
         key(&mut app, Key::Right);
+        key(&mut app, Key::Left);
         assert!(!audio
             .borrow()
             .played

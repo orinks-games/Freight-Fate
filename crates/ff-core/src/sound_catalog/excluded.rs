@@ -14,6 +14,10 @@ const DRIVER_WINDOW: &str =
 // pan, which is what teaches a decision).
 pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     (
+        "action/*",
+        "Replacement recordings taught through their logical vehicle sound cues.",
+    ),
+    (
         "engine_stereo/start",
         "An engine starting, immediately after you started it.",
     ),
@@ -59,10 +63,25 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
         "engine/shutdown",
         "An engine stopping, immediately after you stopped it.",
     ),
-    ("weather/*", "Rain, wind, snow and thunder name themselves."),
     (
-        "weather/cab_roof_*",
-        "Optional weather replacement recording.",
+        "weather/rain_loop",
+        "Legacy rain bed superseded by the named rain cues.",
+    ),
+    (
+        "weather/fog_horn",
+        "Legacy fog bed. Fog is now conveyed by driving callouts.",
+    ),
+    (
+        "weather/cab_roof_light",
+        "Recording used for the light rain outside lesson.",
+    ),
+    (
+        "weather/cab_roof_heavy",
+        "Recording used for the heavy rain outside lesson.",
+    ),
+    (
+        "weather/cab_roof_ice",
+        "Recording used for the freezing rain outside lesson.",
     ),
     // Includes occasional wildlife calls as well as the continuous outside beds.
     ("ambient/*", "Scene, not a cue: no decision attached."),
@@ -106,38 +125,10 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
         "vehicle/bridge_deck",
         "Hollow resonance of a concrete bridge deck: texture, not a decision.",
     ),
-    (
-        "vehicle/turbo_spool",
-        "Turbocharger spool under engine load: texture, not a decision.",
-    ),
-    (
-        "vehicle/turbo_blowoff",
-        "Turbocharger pressure release on lift-off or shift: texture, not a decision.",
-    ),
     ("vehicle/truck_door", "A door."),
     (
         "vehicle/asphalt",
         "Replacement recording for the road noise lesson.",
-    ),
-    (
-        "vehicle/tread_hum",
-        "Rolling tire tread under the main road noise.",
-    ),
-    (
-        "vehicle/tire_spray",
-        "Water thrown by the tires during wet-weather driving.",
-    ),
-    (
-        "vehicle/apu_diesel",
-        "The running APU confirmed by the cab switch.",
-    ),
-    (
-        "vehicle/reefer_unit",
-        "The running reefer confirmed by the cab switch.",
-    ),
-    (
-        "vehicle/reefer_compressor",
-        "The reefer's working cycle, reported in the truck status.",
     ),
     // Listed one by one rather than as "cab/*": the windshield's frost, fog
     // and clear cues live in the same folder and ARE taught.
@@ -149,7 +140,6 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ("cab/window_bottom", DRIVER_WINDOW),
     ("cab/window_seal", DRIVER_WINDOW),
     ("cab/wind", "The wind through the open window, same reason."),
-    ("cab/fan", "The fan, right after the key that set it."),
     ("cab/blower", "Replacement recording for the cab fan."),
     ("cab/ac_clutch", "As the fan."),
     (
@@ -173,20 +163,6 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
         "Radio button or dial click right after operating the cab radio.",
     ),
     ("controls/*", "The selected truck's own dash control sound."),
-    (
-        "cab/wiper_swipe",
-        "The wipers at the speed you or Automatic wipers set: texture, not \
-         a decision.",
-    ),
-    ("cab/wiper_squeak", "As the wiper swipe."),
-    ("cab/wiper_squeak_high_a", "As the wiper swipe."),
-    ("cab/wiper_squeak_high_b", "As the wiper swipe."),
-    ("cab/wiper_squeak_low_a", "As the wiper swipe."),
-    ("cab/wiper_squeak_low_b", "As the wiper swipe."),
-    ("cab/wiper_swipe_high_a", "As the wiper swipe."),
-    ("cab/wiper_swipe_high_b", "As the wiper swipe."),
-    ("cab/wiper_swipe_low_a", "As the wiper swipe."),
-    ("cab/wiper_swipe_low_b", "As the wiper swipe."),
     (
         "cab/blade_wet_low_a",
         "Replacement recording for the wiper swipe.",
@@ -218,13 +194,6 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     (
         "cab/blade_dry_high_b",
         "Replacement recording for the wiper squeak.",
-    ),
-    ("cab/rain_glass_light", "Rain on the glass names itself."),
-    ("cab/rain_glass_medium", "Rain on the glass names itself."),
-    ("cab/rain_glass_heavy", "Rain on the glass names itself."),
-    (
-        "cab/rain_glass_ice",
-        "Freezing rain on the glass names itself.",
     ),
     (
         "cab/drops_light",
@@ -269,10 +238,6 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     (
         "vehicle/brake_hiss_bed",
         "The air letting off after you released the brake pedal.",
-    ),
-    (
-        "vehicle/gear_shift",
-        "A gear change in a truck that is changing gear.",
     ),
     ("vehicle/shift_manual", "Banked gear changes, same reason."),
     ("vehicle/shift_auto", "Banked gear changes, same reason."),

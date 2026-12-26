@@ -140,12 +140,49 @@ const EXPECTED_CATEGORIES: &[&str] = &[
     "Enforcement",
     "The load",
     "Windshield",
+    "Cab and trailer equipment",
+    "Weather and road surface",
+    "Mono directions",
 ];
 
 #[test]
 fn test_all_categories_are_present_in_order() {
     let names: Vec<&str> = CATALOG.iter().map(|c| c.name).collect();
     assert_eq!(names, EXPECTED_CATEGORIES);
+}
+
+#[test]
+fn informative_cab_weather_and_mono_cues_have_playable_lessons() {
+    let keys = catalog_keys();
+    for key in [
+        "cab/wiper_swipe_low_a",
+        "cab/wiper_swipe_high_a",
+        "cab/wiper_squeak_low_a",
+        "cab/wiper_squeak_high_a",
+        "cab/fan",
+        "vehicle/apu_diesel",
+        "vehicle/reefer_unit",
+        "vehicle/reefer_compressor",
+        "vehicle/tread_hum",
+        "vehicle/tire_spray",
+        "cab/rain_glass_light",
+        "cab/rain_glass_ice",
+        "weather/rain_ice",
+        "weather/snow_wind",
+        "vehicle/brake_air",
+        "vehicle/gear_shift",
+        "guide/mono_left",
+        "guide/mono_right",
+    ] {
+        assert!(keys.contains(key), "{key} is missing a lesson");
+        assert!(!is_excluded(key), "{key} is also excluded");
+    }
+    for name in ["Mono direction left", "Mono direction right"] {
+        let entry = entry_by_name(name).unwrap();
+        assert_eq!(entry.plays.len(), 1);
+        assert_eq!(entry.plays[0].pan, 0.0);
+        assert_eq!(entry.plays[0].hold_s, 0.0);
+    }
 }
 
 #[test]

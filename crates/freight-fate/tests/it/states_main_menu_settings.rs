@@ -1151,20 +1151,21 @@ fn test_every_row_answers_the_arrow_keys() {
     let mut app = TestApp::new();
     for category in ["assistance", "difficulty", "world", "controls", "audio"] {
         app.push_state(SettingsCategoryState::new(category));
-        // Rows that open another screen on Enter hold no value for the
-        // arrows to step; they sit after every adjustable row so the two
-        // lists still line up.
-        let opens_a_screen = ["Back", "Keyboard shortcuts", "Controller buttons"];
-        // Radio stations opens its list on Enter only, so brushing an arrow
-        // never starts a download; it sits among the audio rows, and its
-        // adjust entry is a no-op that keeps the two lists lined up.
-        let radio_stations_row = freight_fate::states::radio_stations_menu::TITLE;
-        let rows: Vec<String> = labels::<Cat>(&app)
-            .into_iter()
-            .filter(|label| !opens_a_screen.contains(&label.as_str()))
-            .collect();
+        // Action rows have no value for arrows to step. Keep their indices
+        // in the list so adjustable rows still match the actual menu.
+        let action_rows = [
+            "Back",
+            "Keyboard shortcuts",
+            "Controller buttons",
+            freight_fate::states::radio_stations_menu::TITLE,
+            "Test listening mode",
+        ];
+        let rows = labels::<Cat>(&app);
         let mut deaf = Vec::new();
         for (i, row) in rows.iter().enumerate() {
+            if action_rows.contains(&row.as_str()) {
+                continue;
+            }
             set_index::<Cat>(&mut app, i);
             let mut answered = false;
             for direction in [1, -1] {
@@ -1176,7 +1177,7 @@ fn test_every_row_answers_the_arrow_keys() {
                     break;
                 }
             }
-            if !answered && row != radio_stations_row {
+            if !answered {
                 deaf.push(row.clone());
             }
         }

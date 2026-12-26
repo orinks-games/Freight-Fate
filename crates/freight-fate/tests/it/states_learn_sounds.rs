@@ -24,6 +24,7 @@ use freight_fate::states::main_menu::MainMenuState;
 struct DemoCalls {
     played: Vec<(String, f64, f64)>,
     holds: Vec<(String, f64)>,
+    rates: Vec<(u32, f64)>,
     released: usize,
 }
 
@@ -97,6 +98,9 @@ impl Audio for DemoAudio {
     fn start_loop_with(&mut self, _channel: u32, _key: &str, _volume: f64, _fade_ms: u32) {}
     fn set_loop_volume(&mut self, _channel: u32, _volume: f64) {}
     fn set_loop_pan(&mut self, _channel: u32, _pan: f64) {}
+    fn set_loop_rate(&mut self, channel: u32, rate: f64) {
+        self.log.borrow_mut().rates.push((channel, rate));
+    }
     fn stop_loop_with(&mut self, _channel: u32, _fade_ms: u32) {}
     fn start_sustain_loop_with(
         &mut self,
@@ -222,6 +226,40 @@ fn test_enter_plays_the_entrys_cue_with_its_volume_and_pan() {
         .borrow()
         .played
         .contains(&(cue.key.to_string(), cue.volume, cue.pan)));
+}
+
+#[test]
+fn learn_blower_steps_play_at_the_live_rates() {
+    use freight_fate::audio::CH_ALERT;
+
+    let mut app = TestApp::new();
+    let log = DemoAudio::install(&mut app);
+    let category = CATALOG
+        .iter()
+        .find(|c| c.name == "Cab and trailer equipment")
+        .unwrap();
+    app.push_state(LearnSoundCategoryState::new(*category));
+    select::<Cat>(&mut app, "Cab blower speeds");
+    app.tick(1.6);
+    app.tick(1.6);
+    assert_eq!(
+        log.borrow().rates,
+        [(CH_ALERT, 0.85), (CH_ALERT, 1.0), (CH_ALERT, 1.15)]
+    );
+}
+
+#[test]
+fn held_weather_lessons_follow_weather_volume_with_gameplay_cues_muted() {
+    let Some(mut r) = recordings_rig() else {
+        return;
+    };
+    r.engine
+        .set_volumes(&VolumeUpdate::default().master(1.0).sfx(0.0).weather(0.4));
+    r.engine.hold_alert_with("weather/rain_light", 0.5, 0);
+    let channel = r.channel("weather/rain_light");
+    assert!((r.rec.last_mix(channel).unwrap().gain - 0.2).abs() < 1e-6);
+    r.engine.set_volumes(&VolumeUpdate::default().weather(0.0));
+    assert_eq!(r.rec.last_mix(channel).unwrap().gain, 0.0);
 }
 
 #[test]

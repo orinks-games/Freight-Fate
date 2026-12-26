@@ -26,6 +26,9 @@
 //! entry (`freight_fate/sound_demo.py`) is the [`demo`] submodule.
 
 pub mod demo;
+mod lessons;
+
+use lessons::{CAB_EQUIPMENT, MONO_DIRECTIONS, ROAD_WEATHER, WINDSHIELD};
 
 use crate::models::freight_handling::FreightHandling;
 
@@ -408,6 +411,11 @@ const AIR: SoundCategory = SoundCategory {
              is rough on the load.",
         ),
         SoundEntry::new(
+            "Brake pedal air",
+            &[Cue::new("vehicle/brake_air").volume(0.55)],
+            "A short air sound when you apply the service brake while rolling. Ease off once you have slowed enough for the road ahead.",
+        ),
+        SoundEntry::new(
             "Tire screech",
             &[Cue::new("vehicle/tire_screech").volume(0.9)],
             "The tires have lost their grip on the road. Ease off the brake, \
@@ -464,6 +472,11 @@ const ENGINE_BRAKE: SoundCategory = SoundCategory {
              grade.",
         )
         .when("Manual transmission only."),
+        SoundEntry::new(
+            "Gear change",
+            &[Cue::new("vehicle/gear_shift")],
+            "The gear change sounds as the transmission takes a gear. In manual, listen to the engine or check its RPM before shifting again.",
+        ),
         // The assist earcons are synthesized in
         // states/driving_core/assist_cues.rs and played at full volume,
         // centred (driving_events/cruise.rs, driving_updates/curve_servo.rs).
@@ -827,43 +840,6 @@ const LOAD: SoundCategory = SoundCategory {
     ],
 };
 
-// The glass cues are synthesized in cab_sounds.rs and played once per
-// change at 0.6, centred, with the spoken line the windshield readout uses
-// (states/driving_updates/cab.rs). Under quiet driving speech the sound is
-// the whole message.
-const WINDSHIELD: SoundCategory = SoundCategory {
-    name: "Windshield",
-    entries: &[
-        SoundEntry::new(
-            "Windshield frosting",
-            &[Cue::new("cab/frost_cue").volume(0.6)],
-            "A dry crackle with small icy pings. Frost is forming on the \
-             glass, and the road gets harder to see. Run the heat with the \
-             fan on and the window up to clear it.",
-        )
-        .when(
-            "Below freezing, with the fan off, on air conditioning, or with \
-             the driver window open. Automatic climate keeps it away.",
-        ),
-        SoundEntry::new(
-            "Windshield fogging",
-            &[Cue::new("cab/fog_cue").volume(0.6)],
-            "A soft, misty swell. The inside of the glass is fogging up. Turn \
-             the fan on, with heat or air conditioning, to clear it.",
-        )
-        .when(
-            "Cold, wet weather with the fan off. Automatic climate keeps it \
-             away.",
-        ),
-        SoundEntry::new(
-            "Windshield clear",
-            &[Cue::new("cab/glass_clear").volume(0.6)],
-            "A rush of air and a gentle rising two-note tone. The frost or \
-             fog has cleared, and the road is easy to see again.",
-        ),
-    ],
-};
-
 pub const CATALOG: &[SoundCategory] = &[
     LANE,
     AIR,
@@ -873,6 +849,9 @@ pub const CATALOG: &[SoundCategory] = &[
     ENFORCEMENT,
     LOAD,
     WINDSHIELD,
+    CAB_EQUIPMENT,
+    ROAD_WEATHER,
+    MONO_DIRECTIONS,
 ];
 
 /// Every entry, in catalog order.
