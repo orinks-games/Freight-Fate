@@ -29,7 +29,7 @@ pub(super) fn lockstep_reply(on: bool) -> String {
 }
 
 fn tool_text(text: String) -> Value {
-    json!({"content": [{"type": "text", "text": text}]})
+    json!({"content": [{"type": "text", "text": text}], "isError": false})
 }
 
 fn tool_error(text: String) -> Value {
@@ -513,7 +513,13 @@ fn tools_list() -> Value {
             "Everything audible since the last listen: spoken lines on both channels \
              (exactly what the verbosity setting allowed), earcons and cues with their \
              stereo side, sound beds, horn, radio, weather, and where the engine pitch \
-             went. This is the whole game; there is no screen.",
+             went. Use screen separately for the visible lines.",
+            json!({}),
+            &[],
+        ),
+        tool(
+            "screen",
+            "Inspector: the visible lines of the current window, without consuming speech.",
             json!({}),
             &[],
         ),
@@ -1105,6 +1111,7 @@ pub fn build_command(name: &str, args: &Map<String, Value>) -> Result<Command, S
             Ok(Command::AppEvent { event })
         }
         "listen" => Ok(Command::Listen),
+        "screen" => Ok(Command::Screen),
         "menu" => Ok(Command::Menu),
         "observe" => Ok(Command::Observe),
         "start_at" => {

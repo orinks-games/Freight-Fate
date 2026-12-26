@@ -439,7 +439,7 @@ fn a_pedal_is_lifted_by_the_loop_not_the_client() {
         "and lifted with no release call"
     );
     assert_eq!(answered.len(), 1, "the reply arrived once the pedal was up");
-    assert!(answered[0]["result"]["isError"].is_null(), "{answered:?}");
+    assert_eq!(answered[0]["result"]["isError"], false, "{answered:?}");
 }
 
 #[test]
@@ -681,6 +681,7 @@ fn the_tool_list_carries_the_driving_tools() {
         .map(|tool| tool["name"].as_str().unwrap_or_default().to_string())
         .collect();
     for name in [
+        "screen",
         "pedal",
         "wait_for",
         "select",

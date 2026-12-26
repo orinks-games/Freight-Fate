@@ -299,6 +299,7 @@ pub enum Command {
         start: bool,
     },
     Listen,
+    Screen,
     Menu,
     Observe,
     /// Fire a catalog hazard on the live drive by name (`Trip::stage_hazard`),
@@ -1173,6 +1174,9 @@ impl AgentPolicy {
                 }
                 Command::Listen => {
                     let _ = reply.send(Ok(drain_ears(&self.ears)));
+                }
+                Command::Screen => {
+                    let _ = reply.send(Ok(input.screen_lines().join("\n")));
                 }
                 Command::Menu => {
                     let _ = reply.send(match input.menu_rows() {

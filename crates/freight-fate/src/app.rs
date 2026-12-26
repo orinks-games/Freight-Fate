@@ -917,6 +917,11 @@ impl PlayerInputFrame<'_> {
         }
     }
 
+    /// Snapshot for Hearken's screen inspector without consuming speech.
+    pub fn screen_lines(&self) -> Vec<String> {
+        self.app.visible_lines()
+    }
+
     /// The rows of the menu on screen and which has focus, read the same
     /// way the playtest harness reads them (off the rendered lines), or
     /// `None` when the current screen is not a menu. A value snapshot, in
