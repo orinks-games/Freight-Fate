@@ -58,3 +58,57 @@ fn audio_view_changes_the_live_spectra_and_keeps_the_same_sources() {
         unregister_generated_sound(key);
     }
 }
+
+#[test]
+fn automatic_shift_samples_keep_sfx_gain_and_use_the_selected_cab_room() {
+    use crate::audio::backend::{one_shot_category, AudioBackend};
+
+    for clip in 1..=8 {
+        let key = format!("vehicle/shift_cab_{clip:02}");
+        let category = one_shot_category(&key);
+        assert_eq!(category, Category::Sfx);
+        assert_eq!(one_shot_bus(&key, category), AUTO_SHIFT_BUS);
+    }
+    for key in [
+        "vehicle/gear_shift",
+        "vehicle/shift_auto_01",
+        "vehicle/brake_set",
+        "vehicle/shift_cab_09",
+    ] {
+        assert_eq!(
+            one_shot_bus(key, one_shot_category(key)),
+            bus_of(Category::Sfx)
+        );
+    }
+
+    let (backend, _) = RecordingBackend::new();
+    let mut engine = HearkenBackend::with_backend(Box::new(backend));
+    let insert = |engine: &HearkenBackend| match engine.pool().bus_insert(AUTO_SHIFT_BUS) {
+        Some(Insert::CabSpeakers(handle)) => handle.clone(),
+        _ => panic!("missing automatic shift room"),
+    };
+    engine.select_truck_engine("trainer_day_cab");
+    let day = insert(&engine);
+    engine.select_truck_engine("rig");
+    let sleeper = insert(&engine);
+    assert!(day.params().reflections_left[0].ms < sleeper.params().reflections_left[0].ms);
+    for room in [&day, &sleeper] {
+        for hz in [150.0, 500.0, 1_200.0, 3_600.0] {
+            let db = response(room, hz);
+            assert!(
+                db.abs() < 2.0,
+                "automatic shift coloration at {hz} Hz: {db:.2} dB"
+            );
+        }
+    }
+    for (view, expected) in [
+        (AudioView::Hood, 0.15),
+        (AudioView::Chase, 0.10),
+        (AudioView::Driver, 1.0),
+    ] {
+        engine.set_audio_view(view);
+        assert!((day.amount() - expected).abs() < 1e-6);
+        assert!((sleeper.amount() - expected).abs() < 1e-6);
+        assert!(std::ptr::eq(sleeper.params(), insert(&engine).params()));
+    }
+}

@@ -39,7 +39,7 @@ use hearken::audio::{
 use super::backend::{loop_category, one_shot_category, Buses, Category, VolumeUpdate};
 use super::hearken_clips::{clip_sample_rate, FfClips};
 use super::hearken_powertrain::{
-    Powertrain, AIR_DETAIL_BUS, CAB_RUSH_BUS, EXTERIOR_BUS, RELEASE_BUS, SPOOL_BUS,
+    Powertrain, AIR_DETAIL_BUS, AUTO_SHIFT_BUS, CAB_RUSH_BUS, EXTERIOR_BUS, RELEASE_BUS, SPOOL_BUS,
     TRAFFIC_PASS_BUS,
 };
 use super::hearken_radio::{RadioConnect, RadioPlaying};
@@ -171,6 +171,11 @@ pub(super) fn one_shot_bus(key: &str, category: Category) -> Bus {
         "vehicle/air_dryer_purge_cab" | "vehicle/air_dryer_purge" | "vehicle/brake_air"
     ) {
         AIR_DETAIL_BUS
+    } else if matches!(
+        key.strip_prefix("vehicle/shift_cab_").map(str::as_bytes),
+        Some([b'0', b'1'..=b'8'])
+    ) {
+        AUTO_SHIFT_BUS
     } else if key.starts_with("traffic/") {
         TRAFFIC_PASS_BUS
     } else if key.starts_with("weather/") || category == Category::Road {

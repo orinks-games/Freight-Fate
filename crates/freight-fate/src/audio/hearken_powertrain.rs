@@ -14,6 +14,7 @@ pub(super) const RELEASE_BUS: Bus = Bus("turbo_release");
 pub(super) const EXTERIOR_BUS: Bus = Bus("cab_exterior");
 pub(super) const TRAFFIC_PASS_BUS: Bus = Bus("cab_traffic_pass");
 pub(super) const DIESEL_BUS: Bus = Bus("cab_diesel_bank");
+pub(super) const AUTO_SHIFT_BUS: Bus = Bus("cab_auto_shift");
 const PULL_BUS: Bus = Bus("engine_pull");
 pub(super) const AIR_DETAIL_BUS: Bus = Bus("air_detail");
 pub(super) const CAB_RUSH_BUS: Bus = Bus("cab_window_rush");
@@ -103,6 +104,7 @@ struct CabInserts {
     spool: CabSpeakers,
     release: CabSpeakers,
     exterior: CabSpeakers,
+    auto_shift: CabSpeakers,
 }
 
 fn tone(high_shelf_hz: f32, high_shelf_db: f32, makeup_db: f32) -> CabTone {
@@ -259,6 +261,17 @@ impl CabInserts {
         // Beds reach the cab through the glass, with fewer room returns
         // than the engine and a different reflected path.
         let exterior = CabSpeakers::new(room.exterior());
+        // The automatic actuator is close to the driver. Only a quiet
+        // cab return sits under the direct puff, regardless of the glass.
+        let auto_shift = CabSpeakers::new(CabSpeakersParams {
+            highpass_hz: 20.0,
+            lowpass_hz: 14_500.0,
+            mid_db: 0.0,
+            room_wet: direct.room_wet * 0.5,
+            sealed: tone(4_500.0, -0.5, 0.0),
+            open: tone(4_500.0, -0.5, 0.0),
+            ..direct
+        });
         Self {
             engine,
             diesel,
@@ -266,6 +279,7 @@ impl CabInserts {
             spool,
             release,
             exterior,
+            auto_shift,
         }
     }
 
@@ -277,6 +291,7 @@ impl CabInserts {
             (SPOOL_BUS, &self.spool),
             (RELEASE_BUS, &self.release),
             (EXTERIOR_BUS, &self.exterior),
+            (AUTO_SHIFT_BUS, &self.auto_shift),
         ] {
             audio.set_bus_insert(bus, Some(Insert::CabSpeakers(handle.clone())));
         }
@@ -286,10 +301,10 @@ impl CabInserts {
         // The exterior views never write the cab's glass state. At the
         // hood the recording is direct. In chase, blend some darker
         // forward-engine tone back in to soften high harmonics at distance.
-        let (engine, spool, release, exterior) = match view {
-            AudioView::Driver => (1.0, 1.0, 1.0, 1.0),
-            AudioView::Hood => (0.0, 0.0, 0.0, 0.0),
-            AudioView::Chase => (0.55, 0.60, 0.0, 0.0),
+        let (engine, spool, release, exterior, auto_shift) = match view {
+            AudioView::Driver => (1.0, 1.0, 1.0, 1.0, 1.0),
+            AudioView::Hood => (0.0, 0.0, 0.0, 0.0, 0.15),
+            AudioView::Chase => (0.55, 0.60, 0.0, 0.0, 0.10),
         };
         let tone_control = if view == AudioView::Chase { 0.0 } else { glass };
         self.set_window(tone_control, VIEW_RAMP_MS);
@@ -299,6 +314,7 @@ impl CabInserts {
         self.spool.set_amount(spool, VIEW_RAMP_MS);
         self.release.set_amount(release, VIEW_RAMP_MS);
         self.exterior.set_amount(exterior, VIEW_RAMP_MS);
+        self.auto_shift.set_amount(auto_shift, VIEW_RAMP_MS);
     }
     fn set_window(&self, glass: f32, ramp_ms: u32) {
         self.engine.set_window(glass, ramp_ms);
