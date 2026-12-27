@@ -34,6 +34,12 @@ Rain](https://freesound.org/people/thestoryshop/sounds/251491/) by thestoryshop
   Both the light and heavy roof layers include material from Borgory.
 - `weather/crosswind.ogg` and `weather/snow_gust.ogg` use separate wind
   edits. `weather/distant_roll.ogg` is a single thunder event.
+- OpenAI Sound generated the rain on the loading canopy in
+  `weather/dock_canopy.ogg` and on open concrete in `weather/yard_rain.ogg`.
+  The canopy mix includes short reflections from the dock.
+- `vehicle/slipstream.ogg` uses a separate OpenAI Sound take of air flowing
+  around the cab. All three stereo loops were filtered and crossfaded for
+  Freight Fate.
 
 The original project sound effects, and the ElevenLabs-generated assets
 (original project assets subject to the applicable ElevenLabs terms for the

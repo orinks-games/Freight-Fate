@@ -93,7 +93,7 @@ pub fn loop_category(channel: u32) -> Category {
         Category::Outside
     } else if matches!(
         channel,
-        CH_ROAD | super::CH_TREAD_HUM | super::CH_TIRE_SPRAY
+        CH_ROAD | super::CH_TREAD_HUM | super::CH_TIRE_SPRAY | super::CH_SLIPSTREAM
     ) {
         // Its own volume since 2.0; it rode the cues before, and like them
         // it never ducks.

@@ -118,7 +118,6 @@ const BOTH_SIDES_ENTRIES: &[&str] = &[
     "Lane line crossed",
     "Lane locator",
     "Signal tone",
-    "Police car going by",
     "Blind spot chirp",
 ];
 
@@ -361,15 +360,9 @@ fn test_the_enforcement_entries_match_what_the_road_plays() {
     // The warning and the pass are different cues and must stay so.
     //
     // The catalog once taught the pass as the thing "heard before it can see
-    // you". It is not: it fires a twentieth of a mile PAST the post. The cue
-    // that arrives first is the marker, and these two entries are only worth
-    // having if each keeps the recipe of the thing it names.
-    //
-    // The road's own constants (driving_siren.SIGNATURE_KEY /
-    // PASS_MARKER_LEAD_S, driving_enforcement.PASS_BASE_VOLUME / PASS_PAN)
-    // are pinned by value here until the states port lands.
+    // you". It is not: it fires a twentieth of a mile PAST the post. The
+    // warning belongs to the earlier marker; this entry is only the vehicle.
     const SIGNATURE_KEY: &str = "enforcement/signature";
-    const PASS_MARKER_LEAD_S: f64 = 0.2;
     const PASS_BASE_VOLUME: f64 = 0.7;
     const PASS_PAN: f64 = 0.55;
 
@@ -386,27 +379,12 @@ fn test_the_enforcement_entries_match_what_the_road_plays() {
     assert_eq!(marker.plays[0].pan, 0.0, "the pre-post marker is centered");
 
     let passing = by_name("Police car going by");
-    assert_eq!(
-        passing.plays.len() % 2,
-        0,
-        "the pass is marker-then-vehicle pairs"
-    );
-    for pair in passing.plays.chunks(2) {
-        let (lead, behind) = (pair[0], pair[1]);
-        assert_eq!(
-            lead.key, SIGNATURE_KEY,
-            "the marker leads the whoosh, never the other way"
-        );
-        assert_eq!(behind.key, "traffic/trooper_pass");
-        assert!(((behind.delay_s - lead.delay_s) - PASS_MARKER_LEAD_S).abs() < 1e-3);
-        assert_eq!(
-            lead.pan, behind.pan,
-            "both halves of one pass come from one side"
-        );
-        assert_eq!(lead.pan.abs(), PASS_PAN);
-        assert_eq!(lead.volume, PASS_BASE_VOLUME);
-        assert_eq!(behind.volume, PASS_BASE_VOLUME);
-    }
+    assert_eq!(passing.plays.len(), 1);
+    let pass = &passing.plays[0];
+    assert_eq!(pass.key, "traffic/trooper_pass");
+    assert_eq!(pass.delay_s, 0.0);
+    assert_eq!(pass.pan, -PASS_PAN);
+    assert_eq!(pass.volume, PASS_BASE_VOLUME);
 }
 
 #[test]

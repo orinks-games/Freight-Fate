@@ -353,7 +353,7 @@ fn test_hearken_road_noise_tracks_speed() {
 }
 
 #[test]
-fn road_lane_position_survives_a_stop_and_road_noise_volume_mutes_all_three_layers() {
+fn road_lane_position_survives_a_stop_and_road_noise_volume_mutes_all_layers() {
     let mut r = hearken_rig();
     if !shipped_sounds() {
         return;
@@ -375,6 +375,7 @@ fn road_lane_position_survives_a_stop_and_road_noise_volume_mutes_all_three_laye
     for (channel, key) in [
         (CH_TREAD_HUM, "test/road_tread_mute"),
         (CH_TIRE_SPRAY, "test/road_spray_mute"),
+        (CH_SLIPSTREAM, "test/road_air_mute"),
     ] {
         register_generated_sound(key, sine_wav(0.1, 2), "wav");
         r.engine.start_loop_with(channel, key, 0.7, 0);
@@ -388,11 +389,12 @@ fn road_lane_position_survives_a_stop_and_road_noise_volume_mutes_all_three_laye
         "vehicle/road",
         "test/road_tread_mute",
         "test/road_spray_mute",
+        "test/road_air_mute",
     ] {
         assert_eq!(r.rec.last_mix(r.channel(key)).unwrap().gain, 0.0, "{key}");
     }
     r.engine.stop_world();
-    for channel in [CH_ROAD, CH_TREAD_HUM, CH_TIRE_SPRAY] {
+    for channel in [CH_ROAD, CH_TREAD_HUM, CH_TIRE_SPRAY, CH_SLIPSTREAM] {
         assert!(r.engine.backend().loop_entry(channel).is_none());
     }
 }

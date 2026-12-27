@@ -1,7 +1,7 @@
 //! The enforcement earcons: the signature marker, the marked-unit pass and
 //! the weigh-station approach bed.
 
-use ff_core::sim::enforcement_posts::{EnforcementPost, KIND_FIXED_SCALE, KIND_SCALE_APRON};
+use ff_core::sim::enforcement_posts::KIND_FIXED_SCALE;
 
 use crate::app::GameContext;
 use crate::audio::CH_SCALE;
@@ -42,29 +42,12 @@ impl DrivingState {
         self.play_enforcement_marker(ctx, 0.75, 0.0);
     }
 
-    /// The oncoming pass: marker first, vehicle 200 ms behind it.
-    ///
-    /// Both backends apply pan once at trigger, so a real Doppler sweep is not
-    /// buildable from code -- the sweep has to be baked into the asset, and the
-    /// pan here is a static confirmation of side, never the carrier of the
-    /// meaning. The two-element shape is what makes it survive: the civilian
-    /// and trooper pass clips differ only by a chirp buried inside the whoosh,
-    /// which is gone under engine, road, weather and radio, but a marker
-    /// arriving first at its own level is not.
-    pub fn play_marked_unit_pass(&mut self, ctx: &mut GameContext, post: &EnforcementPost) {
-        let side = if post.kind == KIND_FIXED_SCALE || post.kind == KIND_SCALE_APRON {
-            PASS_PAN
-        } else {
-            -PASS_PAN
-        };
+    /// The marker already warned the driver on approach. Scale posts have
+    /// their own sound, so the remaining pass is always on the left.
+    fn play_marked_unit_pass(&mut self, ctx: &mut GameContext) {
         let volume = PASS_BASE_VOLUME * 1.4f64.min(self.ambience_scale());
-        self.play_enforcement_marker(ctx, 1.0f64.min(volume), side);
-        self.schedule_sound(
-            PASS_MARKER_LEAD_S,
-            "traffic/trooper_pass",
-            1.0f64.min(volume),
-            side,
-        );
+        ctx.audio
+            .play_with("traffic/trooper_pass", volume.min(1.0), -PASS_PAN);
     }
 
     /// Fire a pass earcon for every post the truck has just gone by.
@@ -107,8 +90,7 @@ impl DrivingState {
             if post.is_scale() {
                 continue; // the scale bed already covers the approach
             }
-            let post = post.clone();
-            self.play_marked_unit_pass(ctx, &post);
+            self.play_marked_unit_pass(ctx);
         }
     }
 

@@ -118,6 +118,9 @@
 
 ### Changed
 
+- **Air rushing around the cab stays steady through gear changes at highway speed.** Automatic shifts sound smoother in both directions.
+- **On headphones, passing traffic moves past the cab more quickly at highway speeds.**
+- **Rain patters overhead at a covered dock and splashes on the pavement in an open yard.** Birds and insects grow quieter in town.
 - **Engine sound now defaults to Truck-specific.** Choose Recorded Mack for the stereo cab recordings or Classic for the original engine.
 - **The truck keeps driving while the Tab status menu or the Radio app is open.** Status screens, Driver apps, the newspaper and the radio no longer pause the drive.
 - **Shift+M opens the Radio app at the wheel, and Escape returns to driving.** Favorites, Search stations and the station lists come first, and Stations in range shows 25 stations at a time.
@@ -216,6 +219,12 @@
 
 ### Fixed
 
+- **You hear one warning before a staffed enforcement post.** The police car passes without repeating the chime.
+- **Quitting skips a wait of up to half a second for the game’s freeze detector.**
+- **Automatic transmissions return to top gear after a climb when the engine can carry the load.**
+- **Your co-driver stops switching between two cruise speeds when a speed limit falls between them.**
+- **Your co-driver passes slower traffic early when the lane is clear and follows when it’s blocked.** The same applies at faster pacing with full assists and cruise.
+- **Your co-driver tells you when a full parking lot prevents a driver change.**
 - **Holding the parking brake key changes the brake just once.** Setting it after you lift your foot off the brake pedal no longer plays a second hiss.
 - **On warm nights, crickets answer one another across the road.** You can still hear them through the closed window, with quieter gaps between calls.
 - **The yard tractor is quieter during trailer exchanges.** The gravel sound that could pass for rain is gone.

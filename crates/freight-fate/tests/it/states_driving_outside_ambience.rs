@@ -172,6 +172,14 @@ fn test_day_plays_birds_and_dusk_swaps_them_for_insects() {
         on(&log, CH_NATURE_SEALED).unwrap().key,
         "ambient/birds_day_sealed"
     );
+    let rural = on(&log, CH_NATURE_SEALED).unwrap().volume;
+    drive.surface_chain = true;
+    run(&mut drive, &mut app, 0.25);
+    let edge = on(&log, CH_NATURE_SEALED).unwrap().volume;
+    run(&mut drive, &mut app, 2.0);
+    let city = on(&log, CH_NATURE_SEALED).unwrap();
+    assert!(rural > edge && edge > city.volume && city.volume > 0.0);
+    assert_eq!(city.key, "ambient/birds_day_sealed");
     // Dusk: the birds fade out before the insects come in.
     drive.trip.start_hour = 19.5;
     run(&mut drive, &mut app, 1.0);

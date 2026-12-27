@@ -187,13 +187,21 @@ pub fn traffic_sound_pan(across_ft: f64, along_ft: f64) -> f64 {
     (0.85 * across_ft / spread).clamp(-0.85, 0.85)
 }
 
-/// Retain the same lane separation as stereo at a distance. Pan alone
-/// cannot distinguish an overtaking car from one still up the road.
+/// Keep the wider lane cue for city, crossing and opposing traffic.
 pub fn traffic_azimuth(across_ft: f64, along_ft: f64) -> f64 {
+    passing_azimuth(across_ft, along_ft, 0.0)
+}
+
+/// At highway speed a car one lane over reaches 45 degrees about 29 feet
+/// from the cab instead of 80. Ease into that shorter sweep as both vehicles
+/// get up to speed. The speaker pan and the actual closing speed stay intact.
+fn passing_azimuth(across_ft: f64, along_ft: f64, flow_mph: f64) -> f64 {
     if across_ft == 0.0 && along_ft == 0.0 {
         return 0.0;
     }
-    across_ft.atan2(along_ft * PAN_ALONG_SHARE).to_degrees()
+    let highway = ((flow_mph - 35.0) / 20.0).clamp(0.0, 1.0);
+    let share = PAN_ALONG_SHARE + (0.42 - PAN_ALONG_SHARE) * highway;
+    across_ft.atan2(along_ft * share).to_degrees()
 }
 
 /// Stereo balance turns down the far side. The two-ear filter already
@@ -317,7 +325,11 @@ impl DrivingState {
                     * behind_share(along)
                     * rolling_share(vehicle.speed_mph),
                 pan: traffic_sound_pan(across, along),
-                azimuth: traffic_azimuth(across, along),
+                azimuth: if on_ramp || vehicle.oncoming || is_lead {
+                    traffic_azimuth(across, along)
+                } else {
+                    passing_azimuth(across, along, truck_mph.min(vehicle.speed_mph))
+                },
                 rate: traffic_sound_rate(vehicle.speed_mph, approach),
                 adjacent_pass_blend: if !on_ramp && !vehicle.oncoming {
                     adjacent_pass_blend(across, distance)

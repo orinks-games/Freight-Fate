@@ -36,8 +36,9 @@ use freight_fate::app::testing::{AudioLog, TestApp};
 use freight_fate::states::driving::DrivingState;
 use freight_fate::states::driving_core::*;
 use freight_fate::states::driving_enforcement::{
-    DEFERRED_STOP_MAX_MI, PASS_TRIGGER_MI, POST_MARKER_LEAD_MI, SCALE_BED_CLOSED_MAX_VOLUME,
-    SCALE_BED_OPEN_MAX_VOLUME, SCALE_BED_START_MI, SCALE_NOTICE_SAMPLE, WEIGH_STATION_REMINDER_MI,
+    DEFERRED_STOP_MAX_MI, PASS_PAN, PASS_TRIGGER_MI, POST_MARKER_LEAD_MI,
+    SCALE_BED_CLOSED_MAX_VOLUME, SCALE_BED_OPEN_MAX_VOLUME, SCALE_BED_START_MI,
+    SCALE_NOTICE_SAMPLE, WEIGH_STATION_REMINDER_MI,
 };
 use freight_fate::states::driving_events::stop_plan::StopPlanPurpose;
 use freight_fate::states::driving_menu_states::StopPurposeState;
@@ -206,19 +207,19 @@ fn test_the_marked_unit_pass_actually_plays() {
 
     drive.update_enforcement_watch(&mut app.ctx, 0.1);
 
-    // The marker leads; the vehicle whoosh is scheduled behind it.
-    assert!(played(&log).iter().any(|key| key == SIGNATURE_KEY));
-    drive.service_pending_sounds(&mut app.ctx, 1.0);
-    assert!(played(&log).iter().any(|key| key == "traffic/trooper_pass"));
-}
-
-#[test]
-fn test_the_marker_leads_the_whoosh_rather_than_being_buried_in_it() {
-    // traffic/trooper_pass and traffic/car_pass are both tyre-whoosh clips
-    // differing only by a subtle chirp inside the whoosh. A two-element
-    // signature -- marker first, at its own level, then the vehicle --
-    // survives where a garnished one does not.
-    const { assert!(PASS_MARKER_LEAD_S >= 0.15) };
+    // Even crossing both in one update, warn once in the center, then
+    // play just the vehicle on the left.
+    let sounds = log.borrow();
+    let cues: Vec<_> = sounds
+        .played
+        .iter()
+        .filter(|(key, _, _)| key == SIGNATURE_KEY || key == "traffic/trooper_pass")
+        .map(|(key, _, pan)| (key.as_str(), *pan))
+        .collect();
+    assert_eq!(
+        cues,
+        [(SIGNATURE_KEY, 0.0), ("traffic/trooper_pass", -PASS_PAN)]
+    );
 }
 
 #[test]
@@ -1549,7 +1550,8 @@ fn test_the_pass_earcon_fires_just_past_the_post() {
 
     drive.trip.position_mi = 5.0 + PASS_TRIGGER_MI + 0.01;
     drive.update_marked_unit_passes(&mut app.ctx, 5.0);
-    assert!(played(&log).iter().any(|key| key == SIGNATURE_KEY));
+    assert!(!played(&log).iter().any(|key| key == SIGNATURE_KEY));
+    assert!(played(&log).iter().any(|key| key == "traffic/trooper_pass"));
 }
 
 // -- what the officer says they saw ---------------------------------------------------

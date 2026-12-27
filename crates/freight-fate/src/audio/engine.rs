@@ -706,6 +706,7 @@ impl Audio for AudioEngine {
         for ch in [
             CH_ROAD,
             CH_TREAD_HUM,
+            super::CH_SLIPSTREAM,
             CH_TIRE_SPRAY,
             CH_TIRE_MATERIAL,
             CH_WEATHER,

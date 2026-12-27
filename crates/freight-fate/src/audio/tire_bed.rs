@@ -5,7 +5,7 @@ use ff_core::sim::road_texture::song::{Grooves, Underfoot};
 use ff_core::sim::road_texture::RoadSurface;
 use ff_core::sim::weather::WeatherEffects;
 
-use super::{Audio, CH_TIRE_MATERIAL, CH_TIRE_SPRAY, CH_TREAD_HUM};
+use super::{Audio, CH_SLIPSTREAM, CH_TIRE_MATERIAL, CH_TIRE_SPRAY, CH_TREAD_HUM};
 
 const TREAD_START_MPS: f64 = 8.9408; // 20 mph
 const TREAD_CRUISE_MPS: f64 = 29.0576; // 65 mph
@@ -84,7 +84,12 @@ impl TireBed {
         // pack we leave the full tread in place.
         self.tread_reduction +=
             (reduction - self.tread_reduction) * -(-dt.max(0.0) / 0.18).exp_m1();
+        // Air around the mirrors builds with road speed. Keep a steady
+        // reference through shifts, bridges and changes of pavement. The
+        // open driver's window has a separate, directional rush.
+        let airflow = 0.67 * (speed / TREAD_CRUISE_MPS).min(1.15).powi(2);
         for (channel, key, gain, rate) in [
+            (CH_SLIPSTREAM, "vehicle/slipstream", airflow, 1.0),
             (
                 CH_TREAD_HUM,
                 TREAD_KEY,
@@ -156,6 +161,7 @@ mod tests {
             0.1,
         );
         let cruise = log.borrow().loops[&CH_TREAD_HUM].clone();
+        let air = log.borrow().loops[&CH_SLIPSTREAM].clone();
         assert!((cruise.volume - 0.7).abs() < 1e-8);
         assert!((cruise.rate - TREAD_CRUISE_MPS / 27.5).abs() < 1e-8);
         bed.sync(
@@ -167,11 +173,13 @@ mod tests {
             0.1,
         );
         assert!((log.borrow().loops[&CH_TREAD_HUM].volume - 0.7 * 0.4 * 1.3).abs() < 1e-8);
+        assert!((log.borrow().loops[&CH_SLIPSTREAM].volume - air.volume * 1.3).abs() < 1e-8);
         bed.sync(&mut audio, 40.0, effects(WeatherKind::Clear), 1.0, 1.0, 0.1);
         assert_eq!(log.borrow().loops[&CH_TREAD_HUM].rate, 1.25);
         assert!(!log.borrow().loops.contains_key(&CH_TIRE_SPRAY));
         bed.sync(&mut audio, 0.0, effects(WeatherKind::Clear), 1.0, 1.0, 0.1);
         assert!(!log.borrow().loops.contains_key(&CH_TREAD_HUM));
+        assert!(!log.borrow().loops.contains_key(&CH_SLIPSTREAM));
     }
 
     #[test]

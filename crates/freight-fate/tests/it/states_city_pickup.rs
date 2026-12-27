@@ -13,8 +13,10 @@ use ff_core::models::trailer_yard::{
     preloaded_trailer, DROP_HOOK_MIN, LIVE_LOAD_MIN, TRAILER_SWAP_MIN,
 };
 use ff_core::sim::vehicle::{TrailerSet, TruckState, KG_PER_TON};
+use ff_core::sim::weather::WeatherKind;
 use freight_fate::app::testing::TestApp;
 use freight_fate::app::GameContext;
+use freight_fate::audio::{CH_RAIN_GLASS, CH_WEATHER};
 use freight_fate::states::base::{InputEvent, Key, Mods, TimedMessageState};
 use freight_fate::states::city::CityMenuState;
 use freight_fate::states::city_pickup::{
@@ -1285,6 +1287,52 @@ fn test_accepting_job_starts_drivable_pickup_leg() {
         .collect();
     assert!(!dispatch.is_empty());
     assert!(dispatch.last().unwrap().contains(" empty to "));
+}
+
+#[test]
+fn test_pickup_rain_carries_from_deadhead_through_loading_and_resume() {
+    let mut app = TestApp::new();
+    accept_pickup_drive(&mut app);
+    let audio = app.record_audio();
+    with_state_mut::<DrivingState, _>(&mut app, |drive, _| {
+        drive.job.origin_type = "warehouse".to_owned();
+        drive.trip.weather.forced = Some(WeatherKind::Rain);
+        drive.trip.weather.current = WeatherKind::Rain;
+        drive.trip.truck.set_parking_brake();
+    });
+    arrive_at_pickup(&mut app, 0.0);
+
+    let rain = audio.borrow().loops[&CH_WEATHER].clone();
+    assert_eq!(rain.key, "weather/dock_canopy");
+    assert!(!audio.borrow().loops.contains_key(&CH_RAIN_GLASS));
+
+    key(&mut app, Key::Return); // check in
+    key(&mut app, Key::Return); // load
+    assert!(is::<TimedMessageState>(&app));
+    assert_eq!(audio.borrow().loops[&CH_WEATHER], rain);
+    finish_timed_state(&mut app);
+
+    let snapshot = profile(&app).active_trip.clone().unwrap();
+    assert_eq!(snapshot["dock_precipitation"], "rain");
+    let resumed = PickupFacilityState::from_snapshot(&app.ctx, &snapshot).unwrap();
+    app.pop_state();
+    assert!(!audio.borrow().loops.contains_key(&CH_WEATHER));
+    app.push_state(resumed);
+    assert_eq!(audio.borrow().loops[&CH_WEATHER], rain);
+
+    let profile = profile_mut(&mut app);
+    profile.business_status = LEASED_OWNER_OPERATOR.to_owned();
+    profile.owned_trucks = vec!["rig".to_owned()];
+    select::<PickupFacilityState>(&mut app, "Depart for destination");
+    assert!(is::<RouteSelectState>(&app));
+    assert!(!audio.borrow().loops.contains_key(&CH_WEATHER));
+    key(&mut app, Key::Escape);
+    assert!(is::<PickupFacilityState>(&app));
+    assert_eq!(audio.borrow().loops[&CH_WEATHER], rain);
+
+    select::<PickupFacilityState>(&mut app, "Cancel pickup and return to terminal");
+    assert!(is::<CityMenuState>(&app));
+    assert!(!audio.borrow().loops.contains_key(&CH_WEATHER));
 }
 
 #[test]

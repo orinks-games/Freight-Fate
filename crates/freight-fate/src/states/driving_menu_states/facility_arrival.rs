@@ -20,6 +20,7 @@ use crate::discord_presence::PresenceState;
 use crate::impl_state_for_menu;
 use crate::states::base::{Menu, MenuCore, MenuItem, TimedMessageState};
 use crate::states::city_pickup::sync_facility_engine_audio;
+use crate::states::dock_weather::{DockPrecipitation, DockRain};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::{
     advance_on_duty_clock_at, carrier_accessorial_charges, has_weigh_station_transponder, hos,
@@ -31,6 +32,7 @@ use crate::states::driving_menu_states::{keep_rows, settlement_hours, DriveRef};
 pub struct FacilityArrivalState {
     menu: MenuCore<Self>,
     driving: DriveRef,
+    dock_rain: Option<DockRain>,
 }
 
 const FACILITY_INTRO_HELP: &str = "Arrows navigate, Enter selects.";
@@ -42,6 +44,7 @@ impl FacilityArrivalState {
                 .with_open_sound(Some("facility/dock_gate"))
                 .with_intro_help(FACILITY_INTRO_HELP),
             driving: DriveRef::active(ctx),
+            dock_rain: None,
         }
     }
 
@@ -52,6 +55,7 @@ impl FacilityArrivalState {
                 .with_open_sound(Some("facility/dock_gate"))
                 .with_intro_help(FACILITY_INTRO_HELP),
             driving,
+            dock_rain: None,
         }
     }
 
@@ -72,7 +76,8 @@ impl FacilityArrivalState {
     }
 
     fn announce_over_drive(&mut self, ctx: &mut GameContext, driving: &mut DrivingState) {
-        ctx.set_ambient(Some(facility_ambient_key(&driving.job.destination_type)));
+        let precipitation = DockPrecipitation::from_trip(&mut driving.trip.weather);
+        self.play_facility_beds(ctx, &driving.job.destination_type, precipitation);
         // "Pulling into X." was the line just before (owner, 2026-11-04);
         // the menu opens on its first row.
         let current = self.current_text(ctx);
@@ -83,6 +88,16 @@ impl FacilityArrivalState {
             text => format!(" {text}"),
         };
         ctx.say(&format!("{current}{doubles}"));
+    }
+
+    fn play_facility_beds(
+        &mut self,
+        ctx: &mut GameContext,
+        facility_type: &str,
+        precipitation: DockPrecipitation,
+    ) {
+        ctx.set_ambient(Some(facility_ambient_key(facility_type)));
+        self.dock_rain = DockRain::enter(ctx, Some(precipitation), facility_type);
     }
 
     pub fn facility(&self, ctx: &mut GameContext) -> String {
@@ -308,9 +323,10 @@ impl FacilityArrivalState {
                 "Unloading cargo.",
             )
         };
-        ctx.replace_state(TimedMessageState::freight_handling(
-            title, &message, status, handling, complete,
-        ));
+        ctx.replace_state(
+            TimedMessageState::freight_handling(title, &message, status, handling, complete)
+                .with_dock_rain(self.dock_rain.take()),
+        );
     }
 
     /// Whether the loaded trailer dropped here still carries its write-up.
@@ -497,15 +513,31 @@ impl Menu for FacilityArrivalState {
     }
 
     fn announce_entry(&mut self, ctx: &mut GameContext) {
-        let destination_type = self
-            .driving
-            .read(|d| d.job.destination_type.clone())
-            .unwrap_or_default();
-        ctx.set_ambient(Some(facility_ambient_key(&destination_type)));
+        if let Some((destination_type, precipitation)) = self.driving.read(|d| {
+            (
+                d.job.destination_type.clone(),
+                DockPrecipitation::from_trip(&mut d.trip.weather),
+            )
+        }) {
+            self.play_facility_beds(ctx, &destination_type, precipitation);
+        } else {
+            ctx.set_ambient(Some(facility_ambient_key("")));
+        }
         let facility = self.facility(ctx);
         let current = self.current_text(ctx);
         let doubles = self.doubles_clause();
         ctx.say(&format!("At {facility}. {current}{doubles}"));
+    }
+
+    fn on_app_return(&mut self, ctx: &mut GameContext) {
+        if let Some(rain) = &self.dock_rain {
+            rain.play(ctx);
+        }
+        self.speak_current(ctx);
+    }
+
+    fn exit(&mut self, ctx: &mut GameContext) {
+        DockRain::stop(&mut self.dock_rain, ctx);
     }
 
     fn presence(&self, _ctx: &GameContext) -> Option<PresenceState> {

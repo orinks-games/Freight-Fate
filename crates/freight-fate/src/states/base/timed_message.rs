@@ -1,6 +1,7 @@
 use super::{InputEvent, Key, State};
 use crate::app::{GameContext, Say};
 use crate::bindings::{MenuCommand, TouchForm};
+use crate::states::dock_weather::DockRain;
 use ff_core::models::freight_handling::{FreightHandling, LEGACY_FREIGHT_CUE};
 
 const SKIP_ARM_S: f64 = 0.30;
@@ -59,6 +60,7 @@ pub struct TimedMessageState {
     on_complete: Option<OnComplete>,
     complete: bool,
     timed_cue: Option<TimedCue>,
+    dock_rain: Option<DockRain>,
 }
 
 impl TimedMessageState {
@@ -81,6 +83,7 @@ impl TimedMessageState {
             on_complete: Some(Box::new(on_complete)),
             complete: false,
             timed_cue: None,
+            dock_rain: None,
         }
     }
 
@@ -95,6 +98,12 @@ impl TimedMessageState {
         state.sound_key = None;
         state.timed_cue = Some(TimedCue::Ready(handling));
         state
+    }
+
+    /// Keep the receiver's rain running while this screen replaces its menu.
+    pub(crate) fn with_dock_rain(mut self, dock_rain: Option<DockRain>) -> Self {
+        self.dock_rain = dock_rain;
+        self
     }
 
     pub fn complete_text(mut self, text: &str) -> Self {
@@ -141,6 +150,7 @@ impl TimedMessageState {
         if !self.complete_text.is_empty() {
             ctx.say_with(self.complete_text.clone(), Say::queued());
         }
+        DockRain::stop(&mut self.dock_rain, ctx);
         if let Some(on_complete) = self.on_complete.take() {
             on_complete(ctx);
         }
@@ -174,8 +184,11 @@ impl State for TimedMessageState {
         self.announce(ctx, &self.message);
     }
 
-    /// The message again, without its sound.
+    /// Read the message again and restore the weather bed if this screen owns it.
     fn on_app_return(&mut self, ctx: &mut GameContext) {
+        if let Some(rain) = &self.dock_rain {
+            rain.play(ctx);
+        }
         self.announce(ctx, &self.message);
     }
 
@@ -185,6 +198,7 @@ impl State for TimedMessageState {
 
     fn exit(&mut self, ctx: &mut GameContext) {
         self.stop_cue(ctx);
+        DockRain::stop(&mut self.dock_rain, ctx);
     }
 
     fn handle_event(&mut self, ctx: &mut GameContext, event: &InputEvent) {

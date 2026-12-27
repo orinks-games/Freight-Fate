@@ -662,7 +662,13 @@ impl Audio for RecordingAudio {
         self.log.borrow_mut().engine_rpm.push((rpm, throttle));
     }
     fn set_road_noise(&mut self, _speed_mps: f64) {}
-    fn set_weather_with(&mut self, _key: Option<&str>, _intensity: f64) {}
+    fn set_weather_with(&mut self, key: Option<&str>, intensity: f64) {
+        if let Some(key) = key {
+            self.start_loop_with(crate::audio::CH_WEATHER, key, intensity, 0);
+        } else {
+            self.stop_loop_with(crate::audio::CH_WEATHER, 0);
+        }
+    }
     fn set_wind(&mut self, _intensity: f64) {}
     fn set_ambient_with(&mut self, key: Option<&str>, volume: f64) {
         self.log.borrow_mut().ambient = key.filter(|_| volume > 0.0).map(str::to_string);
@@ -678,6 +684,8 @@ impl Audio for RecordingAudio {
     fn stop_world(&mut self) {
         let mut log = self.log.borrow_mut();
         log.ambient = None;
+        log.loops.remove(&crate::audio::CH_WEATHER);
+        log.loops.remove(&crate::audio::CH_RAIN_GLASS);
         log.loops.remove(&crate::audio::CH_WILDLIFE);
     }
     fn play_music_with(&mut self, track: &str, fade_ms: u32) {

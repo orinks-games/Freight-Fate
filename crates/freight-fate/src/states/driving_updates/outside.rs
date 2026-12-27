@@ -32,6 +32,7 @@ pub struct OutsideAudio {
     pub nature: BedFader,
     pub river: BedFader,
     river_gain: f64,
+    nature_mask: f64,
     temperature_c: Option<f64>,
     wildlife: Wildlife,
 }
@@ -68,6 +69,7 @@ impl DrivingState {
             temperature_c: self.outside.temperature_c,
             weather: self.trip.weather.current,
         };
+        let environment = self.wildlife_context(ctx, now);
         let o = &mut self.outside;
         o.scene = o.scene.next(now);
         let want = scene_bed(o.scene);
@@ -92,12 +94,27 @@ impl DrivingState {
         let exposure = mix.nature_exposure(self.cab.glass());
         let pan = mix.nature_pan();
         let speed = self.trip.truck.velocity_mps;
+        // Let the same birds recede into town or under passing traffic.
+        // Keep the night chorus audible as a time-of-day cue, including
+        // through closed glass. The two window recordings stay in step.
+        let activity = if environment.rural {
+            environment.traffic.clamp(0.0, 1.0) * 0.65
+        } else {
+            1.0
+        };
+        let change = dt.max(0.0) / 2.0;
+        o.nature_mask += (activity - o.nature_mask).clamp(-change, change);
+        let depth = if o.nature.bed == Some(ff_core::sim::outside::INSECTS) {
+            0.25
+        } else {
+            0.62
+        };
         let (nature, river) = (o.nature, o.river);
         play_bed(
             ctx,
             (CH_NATURE_SEALED, CH_NATURE_OPEN),
             nature,
-            NATURE_LEVEL,
+            NATURE_LEVEL * (1.0 - depth * o.nature_mask),
             exposure,
             pan,
             speed,
@@ -112,7 +129,6 @@ impl DrivingState {
             pan,
             speed,
         );
-        let environment = self.wildlife_context(ctx, now);
         sync_wildlife(
             ctx.audio.as_mut(),
             &mut self.outside.wildlife,

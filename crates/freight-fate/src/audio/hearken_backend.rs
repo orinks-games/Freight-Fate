@@ -113,6 +113,7 @@ pub(super) fn loop_bus(channel: u32) -> Bus {
         channel,
         CH_ROAD
             | CH_TREAD_HUM
+            | super::CH_SLIPSTREAM
             | CH_TIRE_SPRAY
             | CH_TIRE_MATERIAL
             | CH_ROAD_SONG
@@ -151,6 +152,7 @@ fn loop_mix_channel(channel: u32, key: &str) -> u32 {
     match key {
         "vehicle/road" => CH_ROAD,
         "vehicle/tread_hum" => CH_TREAD_HUM,
+        "vehicle/slipstream" => super::CH_SLIPSTREAM,
         "vehicle/tire_spray" => CH_TIRE_SPRAY,
         "vehicle/concrete_roll" | "vehicle/grooved_roll" | "vehicle/gravel_roll" => {
             CH_TIRE_MATERIAL

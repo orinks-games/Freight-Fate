@@ -110,11 +110,11 @@ fn test_a_car_alongside_on_the_left_is_heard_on_the_left() {
 fn a_passing_car_stays_on_its_side_and_moves_from_behind_to_ahead() {
     let mut app = TestApp::new();
     let (mut drive, log) = a_freeway_drive(&mut app);
-    for (ft, expected) in [(-80.0, -135.0), (0.0, -90.0), (80.0, -45.0)] {
+    // At highway speed the middle half of the sweep occupies about one rig length.
+    for (ft, expected) in [(-30.0, -136.4), (0.0, -90.0), (30.0, -43.6)] {
         drive.trip.traffic_manager.vehicles = vec![car("overtaking", ft, 70.0, 1, "car", &drive)];
         let v = drive.heard_traffic().remove(0);
-        assert!((v.azimuth - expected).abs() < 0.01, "{v:?}");
-        assert!((v.azimuth + traffic_azimuth(12.0, ft)).abs() < 0.01);
+        assert!((v.azimuth - expected).abs() < 0.1, "{v:?}");
         drive.update_traffic_sounds(&mut app.ctx, FRAME);
         let heard = sounds(&log);
         assert_eq!(heard.len(), 1);
@@ -124,6 +124,11 @@ fn a_passing_car_stays_on_its_side_and_moves_from_behind_to_ahead() {
         let expected_gain = v.effective_gain(1.0);
         assert!((heard[0].volume - expected_gain).abs() < 0.001);
     }
+    // In slower traffic keep the wide side cue for judging a gap.
+    drive.trip.truck.velocity_mps = 25.0 / 2.23694;
+    drive.trip.traffic_manager.vehicles = vec![car("city", 80.0, 30.0, 1, "car", &drive)];
+    let city = drive.heard_traffic().remove(0);
+    assert!((city.azimuth + 45.0).abs() < 0.01);
     assert_eq!(traffic_azimuth(0.0, 0.0), 0.0);
     assert_eq!(traffic_azimuth(0.0, -30.0).abs(), 180.0);
     assert_eq!(traffic_headphone_gain(0.0), 1.0);

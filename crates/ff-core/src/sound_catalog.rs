@@ -628,12 +628,8 @@ const HAZARDS: SoundCategory = SoundCategory {
 // the vehicle is to the cruiser or the scale; each entry below picks a
 // representative level rather than the whole range.
 //
-// The marker and the pass are two entries, not one, because they are two
-// different pieces of information. The marker is the warning the whole
-// enforcement contract rests on -- it arrives before a post can observe you.
-// The pass is the marker with a vehicle behind it, and it arrives AFTER the
-// post is behind you (states/driving_enforcement.PASS_TRIGGER_MI), so it
-// cannot be a warning about anything.
+// The centered marker gives advance warning. Only the vehicle goes by
+// once the truck has passed the staffed post.
 const ENFORCEMENT: SoundCategory = SoundCategory {
     name: "Enforcement",
     entries: &[
@@ -642,50 +638,15 @@ const ENFORCEMENT: SoundCategory = SoundCategory {
             // _play_enforcement_marker's own level for the pre-post warning,
             // centered: the marker says "a post is here", never which side.
             &[Cue::new("enforcement/signature").volume(0.75)],
-            "A short pair of rising tones, twice over, straight ahead. An \
-             enforcement post is about to be close enough to watch you, and \
-             this arrives before it can see anything. Be at the limit the \
-             moment you hear it: what you do after this tone is all an \
-             officer sitting there has to go on.",
+            "A centered chime warns of an enforcement post ahead.",
         )
-        .when(
-            "Always. Nothing turns it off. Every post that can cost you \
-             anything sounds this first, and the radio is pulled down out of \
-             the way so you can hear it.",
-        ),
+        .when("Before an officer can observe you. The radio dips for this warning."),
         SoundEntry::new(
             "Police car going by",
-            // Marker first at PASS_BASE_VOLUME, vehicle PASS_MARKER_LEAD_S
-            // behind it at the same pan; PASS_PAN is positive at a scale and
-            // negative at every other post.
-            &[
-                Cue::new("enforcement/signature").volume(0.7).pan(-0.55),
-                Cue::new("traffic/trooper_pass")
-                    .volume(0.7)
-                    .pan(-0.55)
-                    .delay_s(0.2),
-                Cue::new("enforcement/signature")
-                    .volume(0.7)
-                    .pan(0.55)
-                    .delay_s(2.6),
-                Cue::new("traffic/trooper_pass")
-                    .volume(0.7)
-                    .pan(0.55)
-                    .delay_s(2.8),
-            ],
-            "The marker again, with a vehicle going past a fifth of a second \
-             behind it. You have just passed an enforcement post and a marked \
-             car is around it. This one is news, not a warning: it sounds \
-             once you are already by, and it means an officer was sitting \
-             there. The demo plays it on the left, the \
-             side an ordinary post is on, and then on the right, the side a \
-             weigh station is on.",
+            &[Cue::new("traffic/trooper_pass").volume(0.7).pan(-0.55)],
+            "A police car passes on the left after you go by a staffed post.",
         )
-        .when(
-            "Past a post with an officer in it. An empty post is silent. \
-             Never past a scale that is being worked: there the weigh \
-             station approach sound carries the warning instead.",
-        ),
+        .when("After a staffed post. Weigh stations have their own approach sound."),
         SoundEntry::new(
             "Siren",
             &[Cue::new("events/police_siren")

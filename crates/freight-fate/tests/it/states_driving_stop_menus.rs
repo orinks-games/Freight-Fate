@@ -23,6 +23,7 @@ use ff_core::sim::hos;
 use ff_core::sim::trip_models::RoadStop;
 use ff_core::sim::weather::WeatherKind;
 
+use freight_fate::audio::{CH_RAIN_GLASS, CH_WEATHER};
 use freight_fate::controller::ControllerButton;
 use freight_fate::playtest::harness::{key_event, PlaytestHarness, StartDelivery};
 use freight_fate::states::base::{InputEvent, Key, Menu, Mods, State};
@@ -174,6 +175,7 @@ fn test_facility_menu_waits_for_full_stop() {
     harness.with_drive(|drive, _| {
         drive.truck_mut().velocity_mps = 0.0;
         drive.truck_mut().set_parking_brake();
+        drive.trip.weather.forced = Some(WeatherKind::Thunderstorm);
     });
     frame(&mut harness);
     let arriving = harness
@@ -193,6 +195,9 @@ fn test_facility_menu_waits_for_full_stop() {
     harness.finish_timed_state();
 
     assert!(harness.state_is::<FacilityArrivalState>());
+    let rain = log.borrow().loops[&CH_WEATHER].clone();
+    assert_eq!(rain.key, "weather/yard_rain");
+    assert!(!log.borrow().loops.contains_key(&CH_RAIN_GLASS));
     assert_eq!(
         log.borrow().played.last().map(|(key, ..)| key.clone()),
         Some("facility/dock_gate".to_string())
@@ -261,6 +266,7 @@ fn test_facility_menu_waits_for_full_stop() {
             .is_some_and(|line| line.contains("Unloading cargo")),
         "{unloading:#?}"
     );
+    assert_eq!(log.borrow().loops[&CH_WEATHER], rain);
     harness.app.tick(6.75);
     assert_eq!(
         harness.read_drive(|d| d.trip.game_minutes),
@@ -268,6 +274,7 @@ fn test_facility_menu_waits_for_full_stop() {
     );
     harness.finish_timed_state();
     assert!(!harness.state_is::<FacilityArrivalState>());
+    assert!(!log.borrow().loops.contains_key(&CH_WEATHER));
     assert_eq!(
         harness
             .app
