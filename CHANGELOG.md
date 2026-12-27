@@ -177,6 +177,7 @@
 
 ### Fixed
 
+- **Choosing Alpha keeps you on Alpha.** If you installed a beta, you can switch back when a newer alpha is available. The update prompt names the channel.
 - **Owner-operator cloud backups are no longer refused after a load pays detention.** Detention pay now counts in your lifetime earnings.
 - **The game no longer closes when your Windows sound device disconnects or changes mid-drive.** Audio and speech now recover on the new output device.
 - **Holding a key as you leave a menu no longer operates the truck.** Press it again to use it while driving.

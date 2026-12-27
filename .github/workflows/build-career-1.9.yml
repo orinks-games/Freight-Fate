@@ -69,7 +69,7 @@ on:
         type: boolean
         default: false
       branch:
-        description: "Optional branch override; beta uses dev, alpha uses feat/career-2.0"
+        description: "Optional branch override. Beta uses dev and Alpha uses feat/soundscape."
         type: string
         default: ""
       channel:
@@ -127,7 +127,7 @@ jobs:
         if: github.event_name != 'push'
         with:
           channel: ${{ inputs.channel || 'beta' }}
-          channel-branches: '{"beta":"dev","alpha":"feat/career-2.0"}'
+          channel-branches: '{"beta":"dev","alpha":"feat/soundscape"}'
           branch: ${{ inputs.branch }}
 
       - name: Name the career branch
@@ -205,7 +205,7 @@ jobs:
         if: steps.early.outputs.skip != 'true'
         with:
           shared-key: tools-light
-          save-if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/feat/career-2.0' }}
+          save-if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/feat/soundscape' }}
 
       - name: Build the release tooling
         if: steps.early.outputs.skip != 'true'

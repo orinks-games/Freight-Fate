@@ -174,6 +174,11 @@ fn test_build_info_stamp_marks_stable_and_nightly_channels() {
     let career_two = build_info_from_dict(&json!({"tag": "2.0-tester-20261218"}), "2.0.0.dev0");
     assert_eq!(resolve_channel("", Some(&career_two)), "beta");
     assert_eq!(resolve_channel("stable", Some(&career_two)), "stable");
+
+    let alpha = build_info_from_dict(&json!({"tag": "alpha-20261227034458"}), "2.0.0");
+    assert_eq!(resolve_channel("", Some(&alpha)), "alpha");
+    assert_eq!(resolve_channel("beta", Some(&alpha)), "beta");
+    assert_eq!(resolve_channel("alpha", Some(&career_two)), "alpha");
 }
 
 #[test]
@@ -357,8 +362,8 @@ fn an_update_is_named_and_its_notes_are_speakable() {
     assert_eq!(stable.notes, ["Changes", "Cruise control. K sets cruise."]);
     assert_eq!(stable.download_size(), 1_000_000);
     assert_eq!(
-        updater::update_title("1.9.6-dev.202610300537"),
-        "Freight Fate 1.9 tester snapshot 2026-10-30"
+        updater::update_title("1.9.6-dev.202610300537", "dev"),
+        "Freight Fate 1.9 beta 2026-10-30"
     );
 }
 
@@ -552,13 +557,16 @@ fn signed_career_two_offers_reach_testers_without_moving_stable_players_to_beta(
         .map(|info| info.update.version().to_owned())
     };
     let beta = "2.0.1-dev.202612180015";
-    for (channel, current) in [
-        ("alpha", "2.0.1-alpha.202612171021"),
-        ("beta", "1.9.9-dev.202612171508"),
-    ] {
-        assert_eq!(offer(channel, current, "1.9.8").as_deref(), Some(beta));
-        assert_eq!(offer(channel, current, "2.0.1").as_deref(), Some("2.0.1"));
-    }
+    // No alpha in this feed. A newer beta must not fill in for it.
+    assert_eq!(offer("alpha", "2.0.1-alpha.202612171021", "1.9.8"), None);
+    assert_eq!(
+        offer("alpha", "2.0.1-dev.202612270343.alpha", "2.0.1"),
+        None
+    );
+    let old_beta = "1.9.9-dev.202612171508";
+    assert_eq!(offer("beta", old_beta, "1.9.8").as_deref(), Some(beta));
+    assert_eq!(offer("dev", old_beta, "1.9.8").as_deref(), Some(beta));
+    assert_eq!(offer("beta", old_beta, "2.0.1").as_deref(), Some("2.0.1"));
     assert_eq!(offer("stable", "1.9.8", "1.9.8"), None);
     assert_eq!(offer("beta", beta, "2.0.1").as_deref(), Some("2.0.1"));
 }
@@ -607,17 +615,24 @@ fn automatic_offer_defaults_to_later_and_ignores_held_enter() {
 }
 
 #[test]
-fn channel_tiers_choose_the_newest_signed_build_without_downgrades() {
-    struct Channels(SecretKey);
+fn a_newer_beta_cannot_replace_the_soundscape_and_alpha_subscribers_can_return() {
+    // The two builds published on December 27, in release order.
+    const ALPHA: &str = "2.0.1-dev.202612270343.alpha";
+    const BETA: &str = "2.0.1-dev.202612270654";
+    const NEXT_ALPHA: &str = "2.0.1-dev.202612271500.alpha";
+    struct Channels {
+        key: SecretKey,
+        alpha: &'static str,
+    }
     impl UpdateSource for Channels {
         fn find(&self, q: &Query, _: &dyn Fetch) -> Result<Option<Found>, SourceError> {
             let version = match q.channel.as_str() {
-                "alpha" => "2.0.1-alpha.202611010900",
-                "beta" => "1.9.9-dev.202611010900",
+                "alpha" => self.alpha,
+                "beta" => BETA,
                 _ => "1.9.8",
             };
             Ok(Some(Found {
-                manifest: hearken_update::manifest::sign(&manifest(version, &q.channel), &self.0)
+                manifest: hearken_update::manifest::sign(&manifest(version, &q.channel), &self.key)
                     .unwrap()
                     .into_bytes(),
                 location: "https://example.test/update.json".into(),
@@ -628,39 +643,54 @@ fn channel_tiers_choose_the_newest_signed_build_without_downgrades() {
             "channel fixtures".into()
         }
     }
-    let source = Channels(SecretKey::generate().unwrap());
+    let mut source = Channels {
+        key: SecretKey::generate().unwrap(),
+        alpha: ALPHA,
+    };
+    let mut app = TestApp::new();
     let install = Install::Folder {
         dir: std::env::temp_dir(),
         exe: "FreightFate.exe".into(),
     };
     let never = AtomicBool::new(false);
-    for (channel, expected) in [
-        ("stable", "1.9.8"),
-        ("beta", "1.9.9-dev.202611010900"),
-        ("alpha", "2.0.1-alpha.202611010900"),
+    for (published_alpha, channel, current, expected) in [
+        (ALPHA, "stable", "1.9.7", Some("1.9.8")),
+        (ALPHA, "beta", "1.9.7", Some(BETA)),
+        (ALPHA, "alpha", "2.0.1-alpha.202612171021", Some(ALPHA)),
+        (ALPHA, "alpha", ALPHA, None),
+        (ALPHA, "alpha", BETA, None),
+        (ALPHA, "beta", ALPHA, Some(BETA)),
+        (NEXT_ALPHA, "alpha", BETA, Some(NEXT_ALPHA)),
+        (NEXT_ALPHA, "alpha", ALPHA, Some(NEXT_ALPHA)),
+        (NEXT_ALPHA, "beta", BETA, None),
+        (NEXT_ALPHA, "alpha", "3.0.0", None),
     ] {
-        let update = updater::check_with(
-            &source,
-            &NoNetwork,
-            &running_on(&source.0, "1.9.7"),
-            &install,
-            channel,
-            &never,
-        )
-        .unwrap()
-        .unwrap();
-        assert_eq!(update.tag, expected);
+        source.alpha = published_alpha;
+        let mut running = running_on(&source.key, current);
+        if current == BETA {
+            running.channel = "beta".into();
+        } else if current.contains("alpha") {
+            running.channel = "alpha".into();
+        }
+        let update =
+            updater::check_with(&source, &NoNetwork, &running, &install, channel, &never).unwrap();
+        assert_eq!(
+            update.as_ref().map(|u| u.tag.as_str()),
+            expected,
+            "{channel} selected on {current} with {published_alpha} available"
+        );
+        if let Some(offer) = update.filter(|_| channel != "stable") {
+            app.clear_speech();
+            let mut prompt = UpdatePromptState::at_start(offer);
+            Menu::enter(&mut prompt, &mut app.ctx);
+            let heard = app.main_lines().join(" ");
+            assert!(
+                heard.contains(&format!("Freight Fate 2.0 {channel} 2026-12-27")),
+                "{heard}"
+            );
+        }
     }
-    assert!(updater::check_with(
-        &source,
-        &NoNetwork,
-        &running_on(&source.0, "3.0.0"),
-        &install,
-        "alpha",
-        &never
-    )
-    .unwrap()
-    .is_none());
+    app.shutdown();
 }
 
 #[test]

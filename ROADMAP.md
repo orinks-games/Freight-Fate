@@ -9774,6 +9774,7 @@ a public build leaks.
 ## Updater and local save protection
 
 - [x] Add stable, beta and alpha subscriptions and configurable branch builds for alpha.
+- [x] Keep Alpha subscribers on Alpha until they switch channels. A player who installed Beta with Alpha selected can return on the next newer Alpha (2026-12-27).
 - [x] Default automatic update offers to Remind me later and suppress held activation.
 - [x] Provision and back up the persistent sealing key; enable sealed careers in future release builds.
 - [x] Verify packaged migration before release. Checked 2026-11-13 on the Linux x64 packages: a career made in the 1.9.5 release opened in the beta snapshot of 2026-11-12, was sealed, saved and reopened, and its backup matched the 1.9.5 file byte for byte.

@@ -73,14 +73,14 @@ pub fn update_version(label: &str, crate_version: &str, commit_stamp: &str) -> R
                 "the commit time {commit_stamp:?} is not YYYYMMDDHHMM"
             ));
         }
-        // Keep the established tester ordering: beta sorts below dev in
-        // SemVer, so renaming that prerelease would strand existing copies.
-        let prerelease = if label.starts_with("alpha-") {
-            "alpha"
+        // Switching from beta to alpha must still permit a newer alpha.
+        // Compare timestamps first. The selected channel controls eligibility.
+        let suffix = if label.starts_with("alpha-") {
+            ".alpha"
         } else {
-            "dev"
+            ""
         };
-        let version = format!("{major}.{minor}.{}-{prerelease}.{commit_stamp}", patch + 1);
+        let version = format!("{major}.{minor}.{}-dev.{commit_stamp}{suffix}", patch + 1);
         return Version::parse(&version)
             .map(|_| version.clone())
             .ok_or_else(|| format!("{version} is not a version"));
@@ -493,10 +493,14 @@ mod tests {
     fn alpha_branch_builds_and_legacy_beta_manifests_are_separate() {
         assert_eq!(channel_of("alpha-20261101090000"), "alpha");
         assert_eq!(channel_of("1.9-tester-20261101"), "beta");
-        assert_eq!(
-            update_version("alpha-20261101090000", "2.0.0", "202611010900").unwrap(),
-            "2.0.1-alpha.202611010900"
-        );
+        let alpha = update_version("alpha-20261227033500", "2.0.0", "202612270333").unwrap();
+        assert_eq!(alpha, "2.0.1-dev.202612270333.alpha");
+        let version = |s: &str| Version::parse(s).unwrap();
+        let prior_beta = update_version("2.0-tester-20261226", "2.0.0", "202612261442").unwrap();
+        let next_beta = update_version("2.0-tester-20261228", "2.0.0", "202612281215").unwrap();
+        assert!(version(&alpha).is_newer_than(&version(&prior_beta)));
+        assert!(version(&next_beta).is_newer_than(&version(&alpha)));
+        assert!(version("2.0.1").is_newer_than(&version(&alpha)));
         let dir = tempfile::tempdir().unwrap();
         std::fs::write(
             dir.path().join("FreightFate-test-linux-x64.tar.gz"),

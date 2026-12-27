@@ -1,10 +1,14 @@
 # Release channels and sealed careers
 
-Players choose stable, beta or alpha in Settings. Existing dev preferences follow beta. Beta accepts newer beta and stable builds; alpha accepts newer alpha, beta and stable builds. The chosen subscription persists after installing a steadier build. All candidates must pass the existing signature, game, platform and version checks. Old copies still receive separately signed dev manifests alongside beta manifests.
+Choose the update channel under Settings, Updates. Stable follows stable releases. Beta offers newer betas and stable releases, including for players with a legacy `dev` preference. Alpha offers only newer alphas until the player switches channels. All offers must pass the signature, game, platform and version checks. Older copies can still use the separately signed `dev` manifests published with each beta.
+
+Earlier alphas also offered newer betas. A player who accepted one keeps their Alpha preference. Publish a soundscape alpha with a newer update version than that beta so those players can return without a downgrade.
 
 ## Branch builds
 
-The snapshot workflow accepts a channel and optional branch. It uses Hearken's shared `update-source` action, copied locally with commit provenance until the new engine commit is published. The resolver validates names and mappings without checking out or publishing anything; the existing prepare job pins the selected source commit for all platforms. Beta defaults to dev; alpha defaults to feat/career-2.0 (the actual remote branch name). Dev builds (each push to dev, and a nightly fallback) publish as Beta prereleases and never take GitHub's Latest slot. Stable releases still require an explicit version tag, publish signed stable-channel manifests, and become GitHub's Latest release. The `1.9-tester-YYYYMMDD` tags remain for compatibility with older installed updaters. Alpha uses separate timestamped release tags, so it cannot replace the daily beta snapshot. The updater installs signed release archives, never a Git checkout.
+For a soundscape alpha, run the snapshot workflow from `feat/soundscape` and select Alpha. The workflow on that branch defaults to `feat/soundscape` for Alpha and `dev` for Beta. The branch override is optional. Check the workflow ref as well as the source branch as older workflow versions can default to a different branch.
+
+Hearken's `update-source` action validates the channel mapping and branch name. The prepare job pins the selected source commit for all platforms. Pushes to `dev` and the nightly fallback can publish Beta prereleases. Alpha uses separate timestamped tags. Only stable releases use GitHub's Latest slot. The updater installs signed release archives.
 
 Before publishing alpha, integrate this updater, packaging code and the identical workflow into the chosen source branch. The workflow's existing stale-file check enforces this. Use a dry run first. Set the source branch workspace version to its intended upcoming release line (for example, 2.0.0) before publishing alpha. An alpha built with an older package version will not be offered over newer stable or beta versions. Selecting a channel does not migrate careers between incompatible release lines or permit a version downgrade.
 
