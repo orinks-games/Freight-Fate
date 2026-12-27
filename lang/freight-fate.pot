@@ -36243,6 +36243,11 @@ msgid ""
 "signal {signal_verb} for {name}, in {distance_text}{ramp_ending_clause}"
 msgstr ""
 
+#. placeholders: {distance_text}
+#: crates/freight-fate/src/states/driving_controls/info.rs
+msgid "stop at the customs booth in {distance_text}"
+msgstr ""
+
 #. placeholders: {shut}, {keep}
 #: crates/freight-fate/src/states/driving_controls/info.rs
 msgid "{shut} lane closed, merge {keep}"

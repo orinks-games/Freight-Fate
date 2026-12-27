@@ -370,6 +370,8 @@ pub struct DrivingObservation {
     pub chain_control: ff_core::sim::chain_control::ChainControl,
     /// The load's border papers.
     pub bond: ff_core::sim::bond::BondState,
+    /// The current or next customs stop on a cross-border drive.
+    pub booth_approach: Option<(ff_core::sim::booth::BoothApproach, f64)>,
     /// The full night a rest stop offers now: 8 hours only under Canadian
     /// rules on a road that stays in Canada.
     pub full_night: ff_core::sim::hos::FullNight,
@@ -1654,6 +1656,7 @@ impl App {
             structure: drive.trip.structure_at_mile(drive.trip.position_mi),
             chain_control: drive.trip.chain_control,
             bond: drive.trip.bond,
+            booth_approach: drive.booth_status(),
             full_night: self
                 .ctx
                 .profile

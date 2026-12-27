@@ -31298,7 +31298,9 @@ msgstr "Postazione doganale tra {short_distance_text}."
 #. placeholders: {short_distance_text}
 msgid "Customs booth in {short_distance_text}. Stop at the booth."
 msgstr ""
-"Postazione doganale tra {short_distance_text}. Fermati alla postazione."
+"Postazione doganale tra {short_distance_text}. Fermati alla "
+"postazione.Postazione doganale tra {short_distance_text}. Fermati alla "
+"postazione."
 
 #. one sentence of a longer line
 msgid "Stop at the booth."
@@ -32784,6 +32786,10 @@ msgid ""
 "signal {signal_verb} for {name}, in {distance_text}{ramp_ending_clause}"
 msgstr ""
 "freccia {signal_verb} per {name}, tra {distance_text}{ramp_ending_clause}"
+
+#. placeholders: {distance_text}
+msgid "stop at the customs booth in {distance_text}"
+msgstr "tra {distance_text} fermati alla postazione doganale"
 
 #. placeholders: {shut}, {keep}
 msgid "{shut} lane closed, merge {keep}"

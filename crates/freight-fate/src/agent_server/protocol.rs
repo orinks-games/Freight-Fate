@@ -413,7 +413,8 @@ fn tools_list() -> Value {
              available, used, or none with no load on) and, while the trip has \
              ended at a facility gate, gate (arriving, rolling, \
              rolling_after_creep, creeping, stopped, stopped_told, holding or \
-             open), on a load with a co-driver co_driver_shift (bunk, driving, \
+             open), booth_approach on international roads (ahead, noticed, reminded, \
+             stopped, ran or cleared, with miles remaining), on a load with a co-driver co_driver_shift (bunk, driving, \
              ending_rested, ending_last_lot, ending_hours_short or shoulder: where \
              their shift stands) and co_driver_left (the driving time or duty \
              window their own logbook has left, in minutes, or hours off) and off_wheel_restart_rest_left (the off-duty minutes the restart still needs on the logbook off the wheel), off_wheel_rules (us, alaska, canada_south_60 or canada_north_60: the rules that logbook is under) and, once the co-driver has handed back, co_driver_handback (why: gate, hours up, ...), parked_rest (held while the truck has sat parked with the engine off since a rest, so a handover keeps the off-duty count; otherwise broken), and jake_zone (what the driver has heard about the no \
@@ -555,7 +556,9 @@ fn tools_list() -> Value {
              (paint, chlorine_cylinders, blasting_explosives, ...), and hour sets the \
              Eastern career clock at the start (default 9; 24 and up are later days, \
              day 0 is a Wednesday). lead_mi starts the truck that many miles before \
-             the feature instead of the finder's own lead. A scenario that staged the \
+             the feature instead of the finder's own lead. At a border, set lead_mi \
+             to 1 for the port notice or 0.5 for the stop reminder. Use speed_mph \
+             for a low-speed approach. A scenario that staged the \
              co-driver's hours (co_driver_*) makes the staged load a team load with \
              them aboard. Listen after staging for the truck's actual starting \
              condition.",
@@ -576,6 +579,7 @@ fn tools_list() -> Value {
                 "hour": {"type": "number", "description": "career clock at the start, Eastern hours from day 0 (a Wednesday), default 9"},
                 "cattle": {"type": "object", "description": "with cargo_type livestock: stage the load. Fields: hours_aboard (number), footing (settled, restless, scrambling, one_down), exemption (not_in_force, near_pickup, counting, near_delivery), heat (cool, hot_moving, hot_standing)"},
                 "lead_mi": {"type": "number", "description": "miles before the feature to start, default the finder's own"},
+                "speed_mph": {"type": "number", "minimum": 0, "maximum": 85, "description": "initial rolling speed in mph, default 62; ignored at a parked departure"},
                 "weather": {"type": "string", "description": "force the simulated sky for this and later drives: snow, ice, cloudy, clear, rain, heavy_rain, thunderstorm, fog or wind; free unlocks it"},
             }),
             &["feature"],
@@ -1200,6 +1204,12 @@ pub fn build_command(name: &str, args: &Map<String, Value>) -> Result<Command, S
             }
             if lead.is_some() {
                 opts.lead = lead;
+            }
+            if let Some(value) = args.get("speed_mph") {
+                opts.speed = value
+                    .as_f64()
+                    .filter(|v| (0.0..=85.0).contains(v))
+                    .ok_or_else(|| "speed_mph must be between 0 and 85".to_string())?;
             }
             // The career clock at the start: 9 AM unless asked (the outside
             // beds, night driving).

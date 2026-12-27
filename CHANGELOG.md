@@ -177,6 +177,7 @@
 
 ### Fixed
 
+- **Customs stop warnings survive busy speech and resuming a trip.** Press U to check the distance to the booth.
 - **Choosing Alpha keeps you on Alpha.** If you installed a beta, you can switch back when a newer alpha is available. The update prompt names the channel.
 - **Owner-operator cloud backups are no longer refused after a load pays detention.** Detention pay now counts in your lifetime earnings.
 - **The game no longer closes when your Windows sound device disconnects or changes mid-drive.** Audio and speech now recover on the new output device.

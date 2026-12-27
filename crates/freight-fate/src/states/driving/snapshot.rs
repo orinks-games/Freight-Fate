@@ -8,6 +8,7 @@ use ff_core::models::jobs::{
     remaining_route_hos_plan, ACTIVE_TRIP_FAIRNESS_SLACK, DEADLINE_DISPATCH_MIN_SLACK_H,
 };
 use ff_core::pyfmt::round_py_n;
+use ff_core::sim::booth::BoothApproach;
 use ff_core::sim::hos::limits;
 use ff_core::sim::hos::HosClock;
 
@@ -303,6 +304,14 @@ impl DrivingState {
         out.insert("fatigue".to_string(), json!(profile_of(ctx).fatigue));
         out.insert("hos_fine_count".to_string(), json!(self.hos_fine_count));
         out.insert("enforcement_events".to_string(), json!(enforcement_events));
+        if let Some(booth) = self
+            .trip
+            .border_booths
+            .iter()
+            .find(|b| b.approach.awaiting_clearance())
+        {
+            out.insert("customs_due".to_string(), json!(booth.key));
+        }
         out.insert("bond".to_string(), json!(self.trip.bond.key()));
         out.insert(
             "out_of_service_count".to_string(),
@@ -752,6 +761,12 @@ impl DrivingState {
         }
         state.hos_fine_count = i(data, "hos_fine_count", 0);
         state.enforcement_events = strings(data, "enforcement_events").into_iter().collect();
+        // Old saves marked a queued warning as heard, even though the
+        // speech queue and the real-time approach did not survive a save.
+        // A live approach starts afresh.
+        state.enforcement_events.retain(|key| {
+            !key.starts_with("border-notice:") && !key.starts_with("border-reminder:")
+        });
         state.out_of_service_count = i(data, "out_of_service_count", 0);
         state.speeding_tickets = i(data, "speeding_tickets", 0);
         state.ticket_fines_paid = f(data, "ticket_fines_paid", 0.0);
@@ -786,6 +801,25 @@ impl DrivingState {
             .unwrap_or_default();
         state.jake_zone_grace_used = strings(data, "jake_zone_grace_used").into_iter().collect();
         state.restore_pull_over(data.get("pull_over"));
+        let due = data.get("customs_due").and_then(Value::as_str);
+        for booth in &mut state.trip.border_booths {
+            if !state
+                .enforcement_events
+                .contains(&format!("border-booth:{}", booth.key))
+            {
+                continue;
+            }
+            if due == Some(booth.key.as_str()) {
+                booth.approach = if state.pull_over.is_some() {
+                    BoothApproach::Ran
+                } else {
+                    BoothApproach::Stopped
+                };
+                state.pending_border_clearance = Some(booth.clone());
+            } else {
+                booth.approach = BoothApproach::Cleared;
+            }
+        }
         state.jake_zone_fines = i(data, "jake_zone_fines", 0);
         state.jake_fines_paid = f(data, "jake_fines_paid", 0.0);
         state.gate_miss_count = i(data, "gate_miss_count", 0);

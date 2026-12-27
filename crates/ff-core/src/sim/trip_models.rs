@@ -1285,6 +1285,7 @@ impl TollCharge {
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct BorderBooth {
+    pub approach: crate::sim::booth::BoothApproach,
     pub key: String,
     pub name: String,
     pub at_mi: f64,

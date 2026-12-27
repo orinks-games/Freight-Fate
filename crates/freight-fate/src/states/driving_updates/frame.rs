@@ -110,6 +110,9 @@ impl DrivingState {
     pub fn update_frame(&mut self, ctx: &mut GameContext, dt: f64) {
         // Set again by the app after a frame run under the status screens.
         self.ran_under_screen = false;
+        if self.resumed && self.resume_customs_if_due(ctx) {
+            return;
+        }
         // The Python `State.update` this mixin overrode advanced the menu
         // music bed; a drive clears the rotation on entry, so the call is a
         // no-op here and stays only because every `State::update` owes it.
@@ -807,14 +810,6 @@ impl DrivingState {
             // Past the gore even if a busy cab kept the scale check from
             // running this frame: the real-time hold ends at the scale.
             self.trip.scale_reminder_hold_mi = None;
-        }
-        if self
-            .trip
-            .border_reminder_hold_mi
-            .is_some_and(|mi| self.trip.position_mi >= mi)
-        {
-            // At the booth: the real-time hold for its reminder ends here.
-            self.trip.border_reminder_hold_mi = None;
         }
         if self.check_border_booth_crossing(ctx, pos_before) {
             return;

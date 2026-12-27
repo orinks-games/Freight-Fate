@@ -70,6 +70,8 @@ pub struct Say {
     pub interrupt: bool,
     pub review: bool,
     pub category: Option<SpeechCategory>,
+    /// A road instruction this readout has just given at the current distance.
+    pub covers_group: Option<&'static str>,
 }
 
 impl Default for Say {
@@ -85,6 +87,7 @@ impl Say {
             interrupt: true,
             review: true,
             category: None,
+            covers_group: None,
         }
     }
 
@@ -92,8 +95,7 @@ impl Say {
     pub const fn queued() -> Self {
         Self {
             interrupt: false,
-            review: true,
-            category: None,
+            ..Self::new()
         }
     }
 
@@ -353,6 +355,7 @@ impl GameContext {
             mut interrupt,
             review,
             category,
+            covers_group,
         } = say;
         if self.result_leads {
             interrupt = false;
@@ -438,8 +441,11 @@ impl GameContext {
         self.speech.say(&text, interrupt);
         self.note_main_said();
         self.log_mostly_heard_cut();
+        if let Some(group) = covers_group {
+            self.discard_held_group(group);
+        }
         if let Some(cut) = cut {
-            self.hand_back_after_readout(cut);
+            self.hand_back_after_readout(cut, covers_group);
         }
         if review {
             self.message_log.add(&text, MessageCategory::General);
@@ -827,13 +833,13 @@ impl GameContext {
             receipt,
             review,
             keep,
-            group: _,
+            group,
         } = line;
         let key = key.as_deref();
         self.note_road_line_delivered();
         transcript!("[event] {}", text);
         if keep {
-            self.note_kept_delivered(&text);
+            self.note_kept_delivered(&text, group);
         }
         self.event_pacer.note_spoken(&text, key);
         let mut cut = None;

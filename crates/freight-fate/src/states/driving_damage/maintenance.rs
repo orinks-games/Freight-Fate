@@ -196,6 +196,7 @@ impl DrivingState {
     }
 
     pub fn prepare_warning_speech_pause(&mut self, ctx: &mut GameContext) {
+        self.prepare_customs_pause(ctx);
         self.settle_last_hos_stop_warning(ctx, true);
         self.settle_maintenance_warnings(ctx, true);
     }
