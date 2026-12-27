@@ -216,6 +216,8 @@
 
 ### Fixed
 
+- **This alpha restores the new truck sounds if you installed the beta.** Owner-operator detention pay still counts toward lifetime earnings.
+- **Alpha now offers only newer alphas.** The update prompt names the channel.
 - **Choosing Alpha as your update channel now finds a newer alpha even if you already have the 2.0 beta.**
 - **You hear one warning before a staffed enforcement post.** The police car passes without repeating the chime.
 - **Quitting skips a wait of up to half a second.**

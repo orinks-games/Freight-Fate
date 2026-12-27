@@ -10,7 +10,8 @@
 //!   into `hearken-update` (the `HEARKEN_UPDATE_*` variables). A build
 //!   without a key, such as `cargo run`, never updates itself.
 //! - **Channels**: `stable` follows tagged releases, `beta` the tester
-//!   snapshots (`2.0-tester-YYYYMMDD`), and `alpha` early branch builds.
+//!   snapshots (`2.0-tester-YYYYMMDD`) and stable releases. `alpha` follows
+//!   only the early branch builds until the player changes channels.
 //!   Existing `dev` subscriptions migrate to beta. A snapshot's update version is the
 //!   next patch after the Cargo version, as a pre-release stamped with its
 //!   commit's time (`1.9.6-dev.202610300537`), so each newer snapshot sorts
@@ -261,7 +262,7 @@ fn stamp_str(value: Option<&Value>) -> String {
     }
 }
 
-/// Recognize current and legacy tester stamps when channel metadata is missing.
+/// Recognize current and legacy beta stamps when channel metadata is missing.
 fn is_snapshot_tag(tag: &str) -> bool {
     let date = tag
         .strip_prefix("2.0-tester-")
@@ -281,7 +282,12 @@ pub fn build_info_from_dict(data: &Value, version: &str) -> BuildInfo {
     }
     let mut channel = stamp_str(map.get("channel"));
     if !CHANNELS.contains(&channel.as_str()) {
-        channel = if is_snapshot_tag(&tag) {
+        channel = if tag
+            .strip_prefix("alpha-")
+            .is_some_and(|stamp| stamp.len() == 14 && stamp.bytes().all(|b| b.is_ascii_digit()))
+        {
+            "alpha".to_string()
+        } else if is_snapshot_tag(&tag) {
             "dev".to_string()
         } else {
             "stable".to_string()
@@ -363,25 +369,28 @@ pub fn blocked_line(why: Blocked) -> &'static str {
     }
 }
 
-/// The update version a snapshot's spoken title is made from:
-/// `1.9.6-dev.202610300537` is the 1.9 tester snapshot of 2026-10-30.
+/// Both current snapshot channels use a dev timestamp. Older alphas
+/// used an alpha timestamp instead.
 fn snapshot_date(version: &str) -> Option<String> {
     let (_, pre) = version.split_once('-')?;
-    let stamp = pre.strip_prefix("dev.")?;
+    let stamp = pre
+        .strip_prefix("dev.")
+        .or_else(|| pre.strip_prefix("alpha."))?;
     let date = stamp.get(..8)?;
     date.bytes()
         .all(|b| b.is_ascii_digit())
         .then(|| format!("{}-{}-{}", &date[..4], &date[4..6], &date[6..]))
 }
 
-/// The spoken name of an update: "Freight Fate version 1.9.6", or for a
-/// snapshot "Freight Fate 1.9 tester snapshot 2026-10-30".
-pub fn update_title(version: &str) -> String {
+/// Name the offered build from its signed channel. Two snapshots on the
+/// same day can contain different features.
+pub fn update_title(version: &str, channel: &str) -> String {
     match snapshot_date(version) {
         Some(date) => {
             let mut parts = version.split(['.', '-']);
             let (major, minor) = (parts.next().unwrap_or("1"), parts.next().unwrap_or("9"));
-            format!("Freight Fate {major}.{minor} tester snapshot {date}")
+            let label = if channel == "dev" { "beta" } else { channel };
+            format!("Freight Fate {major}.{minor} {label} {date}")
         }
         None => format!("Freight Fate version {}", version.trim_start_matches('v')),
     }
@@ -499,7 +508,7 @@ impl UpdateInfo {
     pub fn new(update: Update) -> Self {
         let version = update.version().to_string();
         Self {
-            title: update_title(&version),
+            title: update_title(&version, &update.manifest.channel),
             notes: update.manifest.note_lines(),
             tag: version,
             update,
@@ -547,7 +556,9 @@ pub fn check_with(
     cancelled: &AtomicBool,
 ) -> Result<Option<UpdateInfo>, String> {
     let channels: &[&str] = match channel {
-        "alpha" => &["alpha", "beta", "stable"],
+        // An alpha can carry features missing from a newer build of dev.
+        // Follow the selected channel even when a past update installed a beta.
+        "alpha" => &["alpha"],
         "beta" | "dev" => &["beta", "stable"],
         _ => &["stable"],
     };

@@ -73,9 +73,8 @@ pub fn update_version(label: &str, crate_version: &str, commit_stamp: &str) -> R
                 "the commit time {commit_stamp:?} is not YYYYMMDDHHMM"
             ));
         }
-        // Alpha subscribers also see beta. Compare the timestamp before the
-        // channel, since any "alpha." prefix sorts below even the oldest
-        // "dev." beta on the same patch. The signed channel controls eligibility.
+        // Switching from beta to alpha must still permit a newer alpha.
+        // Compare timestamps first. The selected channel controls eligibility.
         let suffix = if label.starts_with("alpha-") {
             ".alpha"
         } else {

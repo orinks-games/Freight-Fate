@@ -1395,6 +1395,19 @@ Driving speech controls how much the game announces automatically. Standard incl
 | Speech volume | Appears only when the current voice source supports volume changes. |
 | Speech voice | Appears only when selectable voices are available. |
 
+### Update channel
+
+In Settings, open Updates and select Update channel. Use Left or Right to
+choose Stable releases, Beta or Alpha. Stable receives finished releases.
+Beta receives betas and newer stable releases. Alpha receives only alphas
+until you change channels.
+
+If a beta replaced your soundscape alpha, select Alpha and choose **Check
+for updates**. You can install the next alpha that's newer than your copy.
+Changing channels never installs an older build.
+
+AG Now, the App Store and TestFlight manage updates for their own copies.
+
 ### Online menu
 
 You can browse public driver information without sharing your own. Connect an account when you want private cloud backups or a public profile, then choose which sharing options to keep enabled. Profile sharing and cloud backup can be switched off independently.
