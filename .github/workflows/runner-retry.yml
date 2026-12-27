@@ -54,11 +54,16 @@ jobs:
             exit 0
           fi
 
+          # A snapshot's Mac build gets one attempt. A missing runner can
+          # cancel it before the job's continue-on-error takes effect.
+          optional_mac=$(jq -r '.jobs[] | select(.name == "Build (optional macOS)" and .conclusion == "cancelled") | .id' <<<"$jobs")
           noshow=0
           for job in $(jq -r '.jobs[] | select(.conclusion == "cancelled") | .id' <<<"$jobs"); do
+            if [ "$job" = "$optional_mac" ]; then continue; fi
             if gh api "repos/$REPO/check-runs/$job/annotations" \
               --jq '.[].message' | grep -q 'was not acquired by Runner'; then
               noshow=$((noshow + 1))
+              retry_job=$job
             fi
           done
           if [ "$noshow" -eq 0 ]; then
@@ -74,4 +79,10 @@ jobs:
           fi
 
           echo "Run $RUN_ID: $noshow job(s) never got a runner. Re-running its failed jobs (attempt $ATTEMPT)."
-          gh api -X POST "repos/$REPO/actions/runs/$RUN_ID/rerun-failed-jobs"
+          if [ -n "$optional_mac" ]; then
+            # Re-run just the required job and its dependents. A second
+            # no-show, if any, can use the next bounded retry.
+            gh api -X POST "repos/$REPO/actions/jobs/$retry_job/rerun"
+          else
+            gh api -X POST "repos/$REPO/actions/runs/$RUN_ID/rerun-failed-jobs"
+          fi
