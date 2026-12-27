@@ -35,7 +35,8 @@
 //! The same clearance reading answers the L key on demand, so a driver who
 //! missed the line -- or who wants to know before committing -- can ask.
 
-use ff_core::sim::traffic_manager::TrafficVehicle;
+use ff_core::sim::traffic_clock::{TRAFFIC_CLOCK_CLOSING_MPH, TRAFFIC_CLOCK_REACT_S};
+use ff_core::sim::traffic_manager::{TrafficVehicle, SLOW_LEAD_CLOSING_MPH};
 use ff_core::sim::trip_models::{OpenSide, RoadStop, TripEvent};
 use ff_core::speech_pacing::SpeechCategory;
 
@@ -352,6 +353,59 @@ impl DrivingState {
 
     // -- full lane keeping goes around what is in the lane --------------------
 
+    /// Start a pass when cruise needs to react, while the lead is still far
+    /// enough away to clear the original lane at the selected pace.
+    pub(crate) fn start_paced_traffic_pass(&mut self, ctx: &GameContext) {
+        // A player setting cruise at 1x is asking to follow. At faster
+        // pacing, the ordinary hazard call can come too late for the
+        // assists to move over. A co-driver chooses passes at any pace.
+        if (self.trip.time_scale <= 1.0 && !self.co_driver_driving())
+            || !ctx.settings.lane_is_automated()
+            || self.cruise_mph.is_none()
+            || self.passing.is_some()
+            || self.hazard_deadline.is_some()
+            || self.lining_up_for_exit()
+            || !self.lane_keeping_may_change_lanes()
+            || self.lane_keep_availability.is_dropped_out()
+            || self.assisted_lane_change.waiting_target().is_some()
+            || self.lane.steering.abs() > 0.25
+            || self.trip.real_time_override().is_some()
+        {
+            return;
+        }
+        let Some(lead) = self.trip.traffic_context() else {
+            return;
+        };
+        // A stopped queue keeps its existing braking and hazard response.
+        // At the unheld pace there must still be time to finish the move,
+        // even though cruise will start looking into the destination lane.
+        let scale = self.trip.time_scale_before_traffic();
+        let change_gap_mi =
+            lead.closing_mph * scale * (LANE_TAP_CHANGE_S + TRAFFIC_CLOCK_REACT_S) / 3600.0;
+        if lead.lead.speed_mph <= 5.0
+            || lead.lead.intent == "braking"
+            || lead.closing_mph < SLOW_LEAD_CLOSING_MPH
+            || lead.gap_mi <= change_gap_mi
+            || self
+                .traffic_following_cap(ctx, &lead)
+                .is_none_or(|cap| cap > scale)
+        {
+            return;
+        }
+        let Some(step) = self.trip.open_side_at(None).pass_step() else {
+            return;
+        };
+        let home = self.lane.lane;
+        let target = home + step;
+        if self.lane_closes_ahead(target) {
+            return;
+        }
+        self.begin_lane_change(target);
+        self.passing = Some((home, target));
+        self.pass_clear_mi = None;
+        self.pass_clear_vehicle = Some(lead.lead.key);
+    }
+
     /// Lane keeping on full answers a hazard confined to the truck's lane by
     /// changing into the lane the call found open, instead of braking for
     /// it: the truck is the one steering, so it takes the gap a driver would
@@ -385,6 +439,7 @@ impl DrivingState {
         }
         self.begin_lane_change(home + step);
         self.passing = Some((home, home + step));
+        self.pass_clear_vehicle = None;
         // A thing in the lane stays where it is: the truck holds the passing
         // lane until its whole length is by it.
         self.pass_clear_mi = (!vehicle).then(|| {
@@ -473,6 +528,7 @@ impl DrivingState {
         // WI-29, 2026-10-27).
         self.passing = (open > lane).then_some((lane, open));
         self.pass_clear_mi = None;
+        self.pass_clear_vehicle = None;
         self.begin_lane_change(open);
         let name = lane_label(open, self.lane.lane_count);
         ctx.say_event_with(
@@ -531,6 +587,7 @@ impl DrivingState {
         if home > passed_in {
             // Passed on the right: already where keeping right puts it.
             self.passing = None;
+            self.pass_clear_vehicle = None;
             return;
         }
         if !ctx.settings.lane_is_automated()
@@ -540,11 +597,26 @@ impl DrivingState {
         {
             self.passing = None;
             self.pass_clear_mi = None;
+            self.pass_clear_vehicle = None;
             return;
         }
+        let overtaking = !self.lining_up_for_exit()
+            && self.pass_clear_vehicle.as_ref().is_some_and(|key| {
+                self.trip.traffic_manager.vehicles.iter().any(|vehicle| {
+                    &vehicle.key == key
+                        && vehicle.lane == home
+                        && vehicle.position_mi + real_length_mi(&vehicle.vehicle_class)
+                            >= self.trip.position_mi
+                        && self.cruise_mph.is_some_and(|set| {
+                            self.cruise_held_mph.unwrap_or(set) - vehicle.speed_mph
+                                > TRAFFIC_CLOCK_CLOSING_MPH
+                        })
+                })
+            });
         let beside_it = self
             .pass_clear_mi
-            .is_some_and(|clear| self.trip.position_mi < clear);
+            .is_some_and(|clear| self.trip.position_mi < clear)
+            || overtaking;
         if beside_it {
             // Still beside what it went around: the left lane is excused.
             self.keep_right_excused_s = KEEP_RIGHT_EXCUSE_S;
@@ -557,6 +629,7 @@ impl DrivingState {
             return;
         }
         self.pass_clear_mi = None;
+        self.pass_clear_vehicle = None;
         if !self.pass_return_open(home) {
             // Held by traffic, which is lane keeping's call and not the
             // driver's: the left lane is excused while it lasts.
@@ -613,6 +686,7 @@ impl DrivingState {
             // The pass never happened, so the hazard call is the driver's
             // again and the automatic brake answers it.
             self.passing = None;
+            self.pass_clear_vehicle = None;
         }
         // Each lane's line whole, so a translation can say the lane the way
         // its own language does rather than slot a bare "left" into a frame.
@@ -707,7 +781,8 @@ impl DrivingState {
         self.pass_returning = false;
         self.exit_drop_in = false;
         self.lane_change_timer = LANE_TAP_CHANGE_S;
-        self.lane_signal_timer = 0.0;
+        // Announce the direction on the first frame of the glide.
+        self.lane_signal_timer = LANE_SIGNAL_CLICK_S;
     }
 
     // -- the on-demand readout ------------------------------------------------

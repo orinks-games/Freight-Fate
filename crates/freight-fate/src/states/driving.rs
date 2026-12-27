@@ -1024,6 +1024,8 @@ pub struct DrivingState {
     // shoulder, a closure) holds the move back until the truck is past this
     // point, so it does not drop straight back onto what it went around.
     pub pass_clear_mi: Option<f64>,
+    /// Keep the passing lane until the moving lead is behind the truck.
+    pub(crate) pass_clear_vehicle: Option<String>,
     /// Lane keeping is moving back after a pass: the landing line is the
     /// tail of going around traffic, not a lane change the driver made.
     pub pass_returning: bool,

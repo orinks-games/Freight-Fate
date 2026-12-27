@@ -549,6 +549,10 @@ impl DrivingState {
         // retain their explicit destination intent below.
         self.trip.traffic_manager.player_lane = self.lane.lane;
         self.trip.traffic_manager.player_lane_target = self.lane_change_target;
+        if !braking && !hand_accelerating && !clutch_disengaged {
+            self.start_paced_traffic_pass(ctx);
+            self.trip.traffic_manager.player_lane_target = self.lane_change_target;
+        }
         self.trip.traffic_manager.player_signal_lane = if let Some(target) = self.lane_change_target
         {
             Some(target)

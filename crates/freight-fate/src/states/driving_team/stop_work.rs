@@ -107,7 +107,8 @@ impl DrivingState {
         let shift = team.shift;
         let hours_up = shift.hours_ending();
         let rested = shift == TeamShift::EndingRested || self.player_rest_complete(ctx);
-        let can_park = stop.parking != "none" && !self.lot_full_now(stop);
+        let full_lot = self.lot_full_now(stop);
+        let can_park = stop.parking != "none" && !full_lot;
         let rest_left = self.player_rest_left_min(ctx).filter(|left| *left > 0.0);
         // Their hours are up with the player's rest owed: the rest is slept
         // out here, unless the player's own hours reach the receiver.
@@ -122,7 +123,7 @@ impl DrivingState {
             // They hand back, then the stop's menu opens for the player.
             // At a full lot "has parked" would be untrue: the player is
             // handed the full-lot screen to choose where to sleep.
-            let reason = if hours_up && self.lot_full_now(stop) {
+            let reason = if hours_up && full_lot {
                 "parking"
             } else if hours_up {
                 self.co_driver_lot_reason(ctx)
@@ -185,6 +186,11 @@ impl DrivingState {
         let line = if paid > 0.0 {
             let cost = format!("The fuel cost {}.", money_text(paid));
             format!("{line} {cost}")
+        } else {
+            line
+        };
+        let line = if rested && full_lot && purpose == Some(StopPurpose::ShiftEnd) {
+            format!("{line} The lot was full, so {co_driver_name} drove on.")
         } else {
             line
         };

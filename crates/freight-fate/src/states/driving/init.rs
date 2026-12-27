@@ -925,6 +925,7 @@ impl DrivingState {
             lane_signal_timer: 0.0,
             passing: None,
             pass_clear_mi: None,
+            pass_clear_vehicle: None,
             pass_returning: false,
             exit_drop_in: false,
             keeping_lane_change: false,

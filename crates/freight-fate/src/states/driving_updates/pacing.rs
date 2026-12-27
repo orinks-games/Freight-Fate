@@ -10,10 +10,12 @@
 
 use ff_core::sim::driving_modes::mode_name;
 use ff_core::sim::season::real_clock_game_hours;
-use ff_core::sim::traffic_clock::{closing_cap, TrafficClock, TrafficClockEvent};
+use ff_core::sim::traffic_clock::{
+    closing_cap, TrafficClock, TrafficClockEvent, TRAFFIC_CLOCK_REACT_S,
+};
 use ff_core::sim::trip_models::{
-    merge_traffic_target_mph, RoadStop, MERGE_RECOVERY_MAX_MI, MERGE_RECOVERY_MAX_REAL_S,
-    PACE_CHANGE_MAX_MPH,
+    merge_traffic_target_mph, RoadStop, TrafficContext, MERGE_RECOVERY_MAX_MI,
+    MERGE_RECOVERY_MAX_REAL_S, PACE_CHANGE_MAX_MPH,
 };
 use ff_core::speech_pacing::SpeechCategory;
 use ff_core::speech_text::SpokenMessage;
@@ -228,8 +230,9 @@ impl DrivingState {
         let Some(reason) = self.trip.real_time_override() else {
             // Not a pin to real time, but a hold all the same: what a log
             // reader needs when pacing sags behind slow traffic.
-            return matches!(self.trip.traffic_clock, TrafficClock::Closing { .. })
-                .then(|| self.trip.traffic_clock.label().to_string());
+            return (matches!(self.trip.traffic_clock, TrafficClock::Closing { .. })
+                && self.trip.effective_time_scale() < self.trip.time_scale_before_traffic())
+            .then(|| self.trip.traffic_clock.label().to_string());
         };
         if reason == "controlled ramp" {
             if let Some(ramp) = self.controlled_ramp_reason() {
@@ -263,11 +266,12 @@ impl DrivingState {
             None
         };
         let odometer = self.trip.truck.odometer_mi;
+        let scale = self.trip.effective_time_scale();
         if reason != self.clock_pacing.override_reason {
             let pacing = &self.clock_pacing;
             if let (Some(old), true) = (&pacing.override_reason, pacing.override_logged) {
                 log::info!(
-                    "clock override ended: {old} after {:.0} s and {:.2} mi, back to pacing {}",
+                    "clock override ended: {old} after {:.0} s and {:.2} mi, effective x{scale:.2} (pacing {})",
                     pacing.override_held_s,
                     odometer - pacing.override_start_odometer_mi,
                     pace_text(self.trip.time_scale),
@@ -288,7 +292,7 @@ impl DrivingState {
         if !self.clock_pacing.override_logged && held >= CLOCK_OVERRIDE_LOG_HOLD_S {
             self.clock_pacing.override_logged = true;
             log::info!(
-                "clock override started: {name}, real time instead of pacing {} at mile {:.2}, \
+                "clock override started: {name}, effective x{scale:.2} (pacing {}) at mile {:.2}, \
                  {:.0} mph",
                 pace_text(self.trip.time_scale),
                 self.trip.position_mi,
@@ -298,7 +302,7 @@ impl DrivingState {
         if !self.clock_pacing.override_warned && held >= CLOCK_OVERRIDE_LONG_S {
             self.clock_pacing.override_warned = true;
             log::warn!(
-                "clock override still on after {held:.0} s: {name}, at mile {:.2}, {:.0} mph",
+                "clock override still on after {held:.0} s: {name}, effective x{scale:.2} at mile {:.2}, {:.0} mph",
                 self.trip.position_mi,
                 self.trip.truck.speed_mph(),
             );
@@ -338,20 +342,40 @@ impl DrivingState {
         if self.trip.time_scale <= 1.0 {
             return None;
         }
-        let context = self.trip.traffic_context()?;
-        // Lane keeping on full goes round a slower vehicle where a lane is
-        // open, and does it on the hazard call, whose deadline is already
-        // real seconds: holding the clock for a vehicle the truck will pass
-        // costs the pace and buys nothing.
-        let will_pass = ctx.settings.lane_is_automated()
-            && self.lane_keeping_may_change_lanes()
-            && !self.lining_up_for_exit()
-            && self.trip.open_side_at(None).is_open();
-        if will_pass {
-            return None;
-        }
+        let following = self
+            .trip
+            .traffic_context()
+            .and_then(|context| self.traffic_following_cap(ctx, &context));
+        following
+            .into_iter()
+            .chain(self.paced_pass_clock_cap())
+            .reduce(f64::min)
+    }
+
+    pub(crate) fn traffic_following_cap(
+        &self,
+        ctx: &GameContext,
+        context: &TrafficContext,
+    ) -> Option<f64> {
         let headway_mi = self.acc_gap_seconds(ctx) * context.lead.speed_mph.max(5.0) / 3600.0;
         let approach_mi = (context.gap_mi - headway_mi).max(0.0);
         closing_cap(approach_mi, context.closing_mph, ACC_FOLLOW_DECEL_MPS2)
+    }
+
+    /// Cruise sees the destination lane as soon as a lane change starts.
+    /// Keep enough time to clear the origin too if the lead brakes mid-move.
+    fn paced_pass_clock_cap(&self) -> Option<f64> {
+        self.lane_change_target?;
+        let key = self.pass_clear_vehicle.as_ref()?;
+        let lead = self
+            .trip
+            .traffic_manager
+            .vehicles
+            .iter()
+            .find(|vehicle| &vehicle.key == key && vehicle.lane == self.lane.lane)?;
+        let closing_mph = self.trip.truck.speed_mph() - lead.speed_mph;
+        let gap_mi = lead.position_mi - self.trip.position_mi;
+        let required_s = self.lane_change_timer.max(0.0) + TRAFFIC_CLOCK_REACT_S;
+        (closing_mph > 0.0).then(|| (gap_mi * 3600.0 / (required_s * closing_mph)).max(1.0))
     }
 }
