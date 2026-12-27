@@ -304,7 +304,7 @@ jobs:
           echo "FF_TOOLS=$PWD/target/debug/ff-tools" >> "$GITHUB_ENV"
 
       - name: Ship the accepted community stations
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: community-stations
           path: data
@@ -443,7 +443,7 @@ jobs:
           echo "FF_TOOLS=$PWD/target/debug/ff-tools" >> "$GITHUB_ENV"
 
       - name: Ship the accepted community stations
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: community-stations
           path: data
@@ -555,7 +555,7 @@ jobs:
           echo "FF_TOOLS=$PWD/target/debug/ff-tools" >> "$GITHUB_ENV"
 
       - name: Ship the accepted community stations
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: community-stations
           path: data
@@ -715,7 +715,7 @@ jobs:
           echo "FF_TOOLS=$PWD/target/debug/ff-tools" >> "$GITHUB_ENV"
 
       - name: Ship the accepted community stations
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: community-stations
           path: data
@@ -805,7 +805,7 @@ jobs:
 
       # The release-notes, community-station, translation-kit and snapshot
       # commands, built once in Prepare without the world feature.
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: ff-tools
           path: ${{ runner.temp }}/ff-tools
@@ -816,7 +816,7 @@ jobs:
           echo "FF_TOOLS=$RUNNER_TEMP/ff-tools/ff-tools" >> "$GITHUB_ENV"
 
       # Stable includes Mac. A snapshot's optional Mac has a separate artifact.
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           pattern: release-*
           merge-multiple: true
@@ -976,11 +976,11 @@ jobs:
           ref: ${{ needs.prepare.outputs.commit_sha }}
           sparse-checkout: .github/scripts
           persist-credentials: false
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: ff-tools
           path: ${{ runner.temp }}/ff-tools
-      - uses: actions/download-artifact@v7
+      - uses: actions/download-artifact@v8
         with:
           name: snapshot-macOS-arm64
           path: mac-assets
