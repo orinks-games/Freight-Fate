@@ -45,6 +45,7 @@ const SECTION_ORDER: &[&str] = &[
     "Removed",
     "Deprecated",
     "Security",
+    "Known issues",
 ];
 const INTERNAL_SECTIONS: &[&str] = &[
     "Build",

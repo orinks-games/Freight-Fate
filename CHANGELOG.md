@@ -13,10 +13,14 @@
 
 ### Highlights
 
+- **You hear the diesel work harder uphill even at a steady speed.** The engine and turbo respond to your gear, throttle and load.
+- **Press Alt+V to listen from the driver’s seat, over the hood or behind the truck.**
+- **Choose Headphones, Speakers or Mono in Audio settings.** Headphones is the default.
+- **Passing vehicles move alongside the cab, and the tires sound different on asphalt, concrete and wet roads.**
+- **You stay in the cab when you park at a rest stop.** Press T when you’re ready for services.
 - **The map now covers Alaska and Canada, from Deadhorse to St. John's.** Ferries carry the truck to Southeast Alaska, Vancouver Island and Newfoundland.
 - **More than 500 new roads link nearby cities across the lower 48,** and 36 towns join the map.
 - **You can start a career in Canada.** Trucks stop for customs at the border, and distances, fuel, prices and hours rules follow the country you are in.
-- **Each truck has its own engine sound.** You can also choose the recorded Mack or Classic engine in Audio settings.
 - **Rain, snow, frost and fog cloud the windshield until the wipers and cab heat clear it.**
 - **Hours of service start on Relaxed.** Realistic adds weekly hours and the 34-hour restart.
 - **Driving physics starts on Chill,** where bends, hard stops and slick roads cost less.
@@ -27,9 +31,19 @@
 - **The truck keeps driving while the Tab status menu or the Radio app is open.**
 - **Every Freight Fate radio station is its own download,** and the game download is about 114 megabytes smaller.
 
+### Known issues
+
+- **A manual downshift may trigger an over-rev warning only after clutch release.** If unsure, keep the clutch down and choose a higher gear.
+- **On a loaded climb, it can be hard to hear when the engine is struggling in too high a gear.**
+- **Some traffic warnings come too late even for full braking.** The game can say “Clear” as you pass through the vehicle ahead.
+- **On Windows, opening a second copy can fail silently.** Check Alt+Tab for an existing Freight Fate window.
+- **Quitting right after startup can take an extra second or two while the newspaper finishes loading.**
+
 ### Added
 
-- **Each truck has its own switches and knobs.** Listen for different clicks as you change cruise control, radio and engine brake settings.
+- **Each truck draws on one of eight diesel sounds.** Work trucks have a rougher idle, while highway sleepers sound smoother under load.
+- **Cab switches and knobs sound different from truck to truck.** A sleeper’s bunk softens the reflections you hear in a day cab.
+- **Alt+V cycles through Driver’s seat, Hood and Outside chase.** On a controller, open Pause, Driving commands, Truck, then Cycle audio view.
 - **The map now reaches Alaska,** from Tok and Fairbanks to Deadhorse, Anchorage, the Kenai Peninsula and Valdez, with real freight sites and highways.
 - **Skagway and Haines cross into the Yukon,** and Whittier is reached through the Anton Anderson Memorial Tunnel, with its one-lane gate and toll.
 - **Alaska Marine Highway ferries carry trucks to Juneau, Ketchikan, Haines and Skagway.** Some loads ride them, and an empty truck can cross too.
@@ -118,10 +132,12 @@
 
 ### Changed
 
-- **Air rushing around the cab stays steady through gear changes at highway speed.** Automatic shifts sound smoother in both directions.
-- **On headphones, passing traffic moves past the cab more quickly at highway speeds.**
-- **Rain patters overhead at a covered dock and splashes on the pavement in an open yard.** Birds and insects grow quieter in town.
-- **Engine sound now defaults to Truck-specific.** Choose Recorded Mack for the stereo cab recordings or Classic for the original engine.
+- **Engine sound defaults to Truck-specific.** You can still choose Recorded Mack or Classic in Audio settings.
+- **Listening mode starts on Headphones.** In Audio settings, switch to Speakers or Mono and try Test listening mode.
+- **The main menu starts in a dispatch office.** Owner-operators hear the yard by day, and everyone hears a truck stop after dark.
+- **You can hear trailer exchanges, loading and unloading.** Press Enter or A to finish early without changing the logged time.
+- **Parking at a rest stop leaves you in the cab.** Press T or hold the right bumper and press D-pad down for services.
+- **You hear how much fuel you’ll use before sleeping.** Extreme heat or cold makes sleep less restful without climate control.
 - **The truck keeps driving while the Tab status menu or the Radio app is open.** Status screens, Driver apps, the newspaper and the radio no longer pause the drive.
 - **Shift+M opens the Radio app at the wheel, and Escape returns to driving.** Favorites, Search stations and the station lists come first, and Stations in range shows 25 stations at a time.
 - **A radio tune that crosses into another category names it first.** Stepping past your last favorite says "Terrestrial" before the station.
@@ -154,10 +170,10 @@
 - **Some deliveries now leave the highway at an exit with no number.** The GPS names it by its sign: "exit for Mississippi 6 East toward Downtown Tupelo".
 - **Travel centers and truck parking lots are now for fuel, parking and rest only.** They never ship or receive freight.
 - **Museums by the road are now said as you pass them.** "Gwinnett History Museum ahead" is now "Passing Gwinnett History Museum."
-- **Automatic trucks now shift the low gears near 1,800 RPM and skip gears pulling away on level ground, as a Mack mDRIVE does.** Gearshifts and the engine brake are real truck recordings.
-- **Manual gear changes use recordings from inside two Mack trucks.** A shorter, quieter click marks the range change, and neutral plays the gear lever sound on keyboard, controller and touch.
-- **Bridge crossings now play a concrete deck bed, recorded steel-grate hum, and clearer water ambience.** Highway seams now use recorded bumps.
-- **Freeway traffic, passing vehicles and ramp cross traffic now use real recordings.** You can hear vehicles approach, pass the cab and fall behind, and headphones make it easier to tell front from back.
+- **Automatic trucks can skip gears when pulling away on level ground.** In low gears they normally shift near 1,800 RPM.
+- **Manual gear changes use recordings from inside two Mack trucks.** A quieter click marks the range change.
+- **Bridge joints sound under each axle.** Steel grates hum under the tires and the river fades behind you as you cross.
+- **Cars, pickups, motorcycles and trucks have new sounds.** On headphones you can follow a vehicle from behind you, past the cab and ahead.
 - **Traffic glides smoothly between lanes, passes on two-lane highways, yields to your turn signal, and launches in waves from red lights.**
 - **The drivers list keeps you on duty while you work.** Loading, a long drive in real time and the terminal between loads no longer take you off, and only a pause over a minute shows as paused.
 - **Traffic stop lines say who saw what.** "A trooper saw you following too close" replaces "a trooper on this highway enforcement saw following too close."
@@ -169,68 +185,45 @@
 
 ### Improved
 
-- **Automatic braking eases in when there’s room.** You still have time to change lanes or brake for a hazard. If there’s little time left, the assist can apply full brake pressure right away.
-- **Passing traffic has new sounds.** Listen for the differences between a motorcycle, a pickup and a loaded semi. The vehicles you hear on the highway keep their place in the traffic around you.
-- **The main menu has three new backgrounds.** Start in the dispatch office, hear a truck idling in the yard as an owner-operator, or settle into a truck stop after dark.
-- **The Windows alpha has a smaller download.** Each recorded sound ships once, and the sound credits stay available as a text file.
-- **Listen for the road changing under your tires.** Concrete has a different roll from asphalt. On some stretches the tires sing above the slab bumps. Bridge joints sound under each axle, and the river fades behind you as you leave the far bank.
-- **The turn signal has a softer tick and tock.** You hear the lever when it moves. The CB squelch comes from the dashboard in the driver's seat, and the FM radio has a shorter burst of static.
-- **The driving aids and mono direction taps have fresh sounds.** You can hear the updated turn signal, cruise following and curve assistance cues in Learn game sounds.
-- **Switching back to the driver's seat is faster on headphones.** The game keeps the cab's binaural filters ready while you listen outside.
-- **You can hear the diesel work harder uphill, even at a steady speed.** The turbo winds down as the road levels out.
-- **Switches and parking brakes sound different in day cabs and sleepers.** Wipers sweep across the windshield and back in stereo.
-- **Press Alt+V to hear the truck from the driver’s seat, over the hood or from behind.** On a controller, open Pause, Driving commands, Truck, then Cycle audio view. Each new drive starts in the cab.
-- **Over the hood, you hear the injectors working.** Switch to the outside chase view to hear the exhaust growl as the truck pulls. Each of the eight truck-specific diesel engines has its own pair of sounds.
-- **The automatic gearbox lets out a soft puff of air as each gear engages.** The sound varies from shift to shift. The turbo winds down separately when you lift off under load.
-- **Eight more trucks have a different engine sound.** The Yard Mule and three other work trucks have a rougher diesel idle. The Interstate Condo and three other sleepers have a smoother growl under load.
-- **The cab changes what you hear.** In a day cab the engine reflects off the wall just behind you. In a sleeper the bunk softens that reflection.
-- **Press Z to hear the window motor in modern cabs.** The Old Longnose, Hand-Me-Down Sleeper, Plain Jane Conventional and Yard Mule keep their air-operated windows. Press Z again while the glass is moving to reverse it.
-- **You can hear your trailer being exchanged, loaded or unloaded.** Press Enter or A to finish early. The same time goes on your logbook.
-- **You can hear the cattle shift their weight behind the cab.** Hooves scramble and the gate rattles when they lose their footing. Both spoken warnings stay on. Open The load in Learn game sounds to hear all five cues.
-- **When you refuel the truck, you hear the nozzle click into place, diesel flow into the tank and the pump click off.**
-- **You stay in the cab when you park at a rest stop.** Press T or hold the right bumper and press D-pad down to open services.
-- **You can hear the lot as soon as you park.** The same trucks keep rumbling outside while you use services. Roll down the window to hear more of the yard, warehouse or weigh station. Use Outside sounds volume to turn down the background without quieting the driving cues.
-- **You hear a quieter gate latch when you check in or deliver a load.**
-- **Before you sleep in the cab, you hear how much fuel you’ll use.** Leaving heat or air conditioning off in extreme weather makes sleep less restful.
-- **The APU now runs the cab fan, heat and air conditioning with the engine off.** Press Alt+U while parked and Alt+Z to change fan speed.
-- **Refrigerated loads warm and cool with the weather.** Hear the trailer unit work behind you and press Tab to check the temperature and whether it’s cooling, heating or holding.
-- **You can hear the clutch take up as the truck pulls away.** Closing the window softens the turbo release between gears.
-- **Each truck has its own diesel sound at idle and under load.** You can hear the starter turn over more clearly before the engine catches.
-- **The compressor hums while the tanks fill.** Listen for a short burst from the air dryer and a separate clunk when you release the parking brake.
-- **Pressing the foot brake makes a soft click and a short puff of air.** Six variations play as you brake. Lifting your foot lets the air out with a separate hiss.
-- **The turn signal lever clicks by the steering wheel.** The repeating tick tells you which way you're signaling. The lever clicks again when the signal cancels.
-- **A passing car sounds loudest alongside your cab.** You can follow it from behind you to ahead of you on the same side.
-- **The tires hum at highway speeds and throw up spray on wet roads.** You can hear distant traffic build on a busy freeway.
-- **The diesel settles into a steadier idle.** The engine, turbo and rear axle ease off when the wheels slip or the governor cuts fuel.
-- **Listen for wildlife as you pass a quiet stretch of road.** You may hear birds at dawn, owls after dark or frogs near warm rivers.
-- **Choose Headphones, Speakers or Mono in Audio settings.** Headphones is the default. Try Test listening mode to hear a vehicle pass. In Mono, one low tap means left and two higher taps mean right.
-- **Menu scrolling has a lighter click.** Choosing an item makes a deeper click so you can hear the difference as you move quickly.
-- **Hear the hot brake warning, windshield sounds and Mono directions in Learn game sounds.** Choose a name and press Enter or A to play it.
-- **Listen for ice crackling on the windshield and a soft rush of air when it fogs.** Two rising notes tell you the glass has cleared. A new yawn signals fatigue, and two short siren calls lead into a longer wail when a patrol car pulls you over.
-- **You can tell left and right turns apart in one ear.** Listen for one lower chime for left and two higher chimes for right.
-- **The APU cranks before it settles into an idle.** A short clunk behind you marks the trailer compressor starting.
-- **Turbocharged trucks have a whistle tuned to their engine and a softer rush of air when you ease off the throttle.** Lower the window to hear more from the driver’s seat. In the outside views, moving the window leaves the engine, tires and weather at the same level.
-- **Freezing rain makes sharper taps on the glass and roof.** The sound changes smoothly as the storm passes.
-- **Wet blades brush water across the windshield.** On dry glass they drag and squeak. They finish the return stroke before changing speed.
+- **With Automatic emergency braking on, the brakes ease in when there’s room.** Close obstacles can still trigger full pressure immediately.
+- **You can hear the diesel pull harder uphill at a steady speed.** The turbo winds down when you ease off the throttle.
+- **You can hear the clutch take up as you pull away.** Automatic shifts have a short puff of air.
+- **The hood view brings out the injectors.** In Outside chase, you hear more of the exhaust as the truck pulls.
+- **Press Z to hear the window move.** Modern cabs use electric motors and older trucks keep their air-operated windows.
+- **The brake compressor, air dryer and parking brake each have a distinct sound.** The foot brake hisses as you lift your foot.
+- **The turn signal lever clicks by the steering wheel.** The repeating tick comes from the side you’re signaling toward.
+- **The CB squelch comes from the dashboard.** Tuning the FM radio gives a shorter burst of static.
+- **Concrete seams thump under the tires.** On some stretches of concrete, you’ll also hear a faint, higher tire hum.
+- **Rain drums overhead at a covered dock and splashes on pavement in an open yard.**
+- **Freezing rain taps sharply on the glass.** The wipers sweep across the windshield and back, squeaking more as it dries.
+- **Wildlife follows the time of day and your surroundings.** Listen for dawn birds, nighttime owls and frogs near rivers.
+- **You can hear the truck stop around you while using services.** Lower the window to hear more of the lot.
+- **The APU powers the fan, heat and air conditioning with the engine off.** Press Alt+U while parked and Alt+Z for fan speed.
+- **Refrigerated loads warm and cool with the weather.** Press Tab to check temperature and whether the trailer unit is heating, cooling or holding.
+- **When you refuel, you hear the nozzle latch, diesel flow and the pump click off.**
+- **Cattle scramble and rattle the gate when they lose their footing.** Both spoken warnings still play.
+- **In Mono, road edges and blind spots have direction cues.** One low tap means left and two higher taps mean right.
+- **Learn game sounds now includes cattle, windshield, brake and driving assistance cues.** Choose a sound and press Enter or A to hear it.
+- **Scrolling through a menu makes a lighter click than choosing an item.**
+- **The Windows alpha ships one copy of each sound.** The sound credits are still in the game folder.
 - **Manual revs stay full volume and spool down gradually on clutch press.**
 - **The driver’s window sounds different going up and down.** Reverse it midway and you’ll only hear the stop it reaches.
 - **Light rain taps on the windshield and roof, and heavy rain drums over the cab.** Snow brushes against the cab in gusts, and the wind no longer repeats the same howl.
 - **You can hear the wipers sweep across the windshield and back.** They are quieter in light rain, so passing traffic comes through, and louder in heavy rain.
 - **The air horn sounds lower and fuller, and it leaves enough air for the brakes.** Tap twice for two short blasts or hold for a longer one.
-- **Sound effects, weather sounds and cab alerts no longer clip, and their levels now match.** Every gear shift plays at the same level, and the assist chimes and cab sounds were remade.
+- **Weather, gear changes and driving alerts play at more consistent levels.**
 - **Birds and insects fade as you pick up speed.** Slow down or open the driver’s window to hear more outside.
 
 ### Fixed
 
 - **You hear one warning before a staffed enforcement post.** The police car passes without repeating the chime.
-- **Quitting skips a wait of up to half a second for the game’s freeze detector.**
+- **Quitting skips a wait of up to half a second.**
 - **Automatic transmissions return to top gear after a climb when the engine can carry the load.**
-- **Your co-driver stops switching between two cruise speeds when a speed limit falls between them.**
-- **Your co-driver passes slower traffic early when the lane is clear and follows when it’s blocked.** The same applies at faster pacing with full assists and cruise.
+- **Your co-driver passes slower traffic early when the lane is clear and follows when it’s blocked.**
+- **Your co-driver holds a steadier speed when the limit falls.**
 - **Your co-driver tells you when a full parking lot prevents a driver change.**
-- **Holding the parking brake key changes the brake just once.** Setting it after you lift your foot off the brake pedal no longer plays a second hiss.
-- **On warm nights, crickets answer one another across the road.** You can still hear them through the closed window, with quieter gaps between calls.
-- **The yard tractor is quieter during trailer exchanges.** The gravel sound that could pass for rain is gone.
+- **Holding the parking brake key changes the brake just once.** Setting it after braking no longer plays a second hiss.
+- **The yard tractor is quieter during trailer exchanges.** Its gravel sound no longer resembles rain.
 - **Owner-operator cloud backups are no longer refused after a load pays detention.** Detention pay now counts in your lifetime earnings.
 - **The game no longer closes when your Windows sound device disconnects or changes mid-drive.** Audio and speech now recover on the new output device.
 - **Holding a key as you leave a menu no longer operates the truck.** Press it again to use it while driving.
