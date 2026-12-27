@@ -604,22 +604,28 @@ fn lockstep_holds_the_world_between_calls_and_lets_a_wait_run() {
     // lane keeping off that was the truck across half a lane before its
     // answer to a cue landed (agent drive, 2026-09-23). Lockstep holds the
     // world whenever no call is working, and a wait still runs its frames.
-    let script = [
-        call(1, "lockstep", r#"{"on":true}"#),
-        call(2, "wait", r#"{"seconds":0.1}"#),
-    ]
-    .join("\n");
     let mut app = TestApp::new();
-    let (tx, server, mut agent) = wake(script);
+    let (tx, server, mut agent) = wake(call(1, "lockstep", r#"{"on":true}"#));
+    let (reply, wait_result) = mpsc::channel();
     let mut held = Vec::new();
     app.run_with_player_input(Some(600), |input, _dt| {
         let running = agent.step(input, FRAME);
         held.push(input.world_is_held());
+        // The loop drains all available commands in a frame. Leave an
+        // actual idle frame before the wait regardless of server timing.
+        if held.len() == 1 {
+            tx.send(freight_fate::agent_server::Request::for_test(
+                Command::Wait { seconds: 0.1 },
+                reply.clone(),
+            ))
+            .unwrap();
+        }
         running
     });
     drop(tx);
     let answered = results(&server.join().unwrap());
-    assert_eq!(answered.len(), 2, "both calls answered: {answered:?}");
+    assert_eq!(answered.len(), 1, "lockstep answered: {answered:?}");
+    wait_result.try_recv().expect("wait answered").unwrap();
     assert!(held[0], "idle after switching on: the world waits");
     let ran = held.iter().filter(|h| !**h).count();
     assert!(
