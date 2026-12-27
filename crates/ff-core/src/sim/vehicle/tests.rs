@@ -2077,6 +2077,16 @@ fn test_auto_downshift_blips_the_engine_up_toward_the_lower_gears_speed() {
         "the blip must be under way at 0.2 s: {start} -> {}",
         t.rpm
     );
+
+    // Under braking the new gear's road speed is coming down to meet us.
+    let mut braking = mid_shift(15.0, 8, 7);
+    braking.throttle = 0.0;
+    braking.brake = 0.2;
+    drive_dt(&mut braking, 0.2, DT);
+    assert!(braking.rpm > start && braking.rpm < t.rpm);
+    let until_engagement = braking.transmission.shift_timer - DT;
+    drive_dt(&mut braking, until_engagement, DT);
+    assert!(approx_rel(braking.rpm, braking.coupled_rpm(None), 0.03));
 }
 
 #[test]

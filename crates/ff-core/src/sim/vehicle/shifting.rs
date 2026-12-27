@@ -40,11 +40,11 @@ pub(crate) const SKIP_LAUNCH_MIN_ACCEL_MPS2: f64 = 1.35;
 
 impl TruckState {
     /// Wheel force the engine would make in `gear` at the current road speed
-    /// and pedal, capped by what the drive axles can put down.
-    fn skip_landing_force(&self, gear: i32) -> f64 {
+    /// and requested throttle, capped by what the drive axles can put down.
+    fn landing_force(&self, gear: i32, throttle: f64) -> f64 {
         let rpm = self.coupled_rpm(Some(gear));
         (self.torque_at(rpm)
-            * self.throttle
+            * throttle
             * self.health_factor()
             * self.engine_wear_factor()
             * self.transmission.ratio_for(gear).abs()
@@ -56,7 +56,7 @@ impl TruckState {
     /// Acceleration the whole rig would keep in `gear` on the road it is on:
     /// the low-box skip test against `SKIP_LAUNCH_MIN_ACCEL_MPS2`.
     pub(crate) fn skip_landing_accel(&self, gear: i32) -> f64 {
-        (self.skip_landing_force(gear) - self.resistance_force()) / self.gross_mass_kg()
+        (self.landing_force(gear, self.throttle) - self.resistance_force()) / self.gross_mass_kg()
     }
 
     /// Run automatic shifting from road-speed-coupled RPM (immune to the
@@ -107,7 +107,24 @@ impl TruckState {
         }
         let current_gear = tr.gear.max(1);
         let progressive = PROGRESSIVE_UPSHIFT_RPM[(current_gear - 1) as usize];
-        let load_raise = 150.0 * load_fraction;
+        // After a climb, cargo weight alone could hold ninth indefinitely
+        // at cruise. Use the economy point once top gear can carry the rig
+        // near peak torque with power to spare, without another downshift.
+        let top = tr.num_gears();
+        let can_cruise_in_top = tr.gear == top - 1
+            && tr.gear_hold_timer >= minimum_shift_interval_s
+            && !braking
+            && !jaking
+            && !descent_hold
+            && self.grade.abs() <= 0.01
+            && (0.05..=0.60).contains(&self.throttle)
+            && self.coupled_rpm(Some(top)) >= self.specs.peak_torque_rpm
+            && self.landing_force(top, 0.80) >= self.resistance_force();
+        let load_raise = if can_cruise_in_top {
+            0.0
+        } else {
+            150.0 * load_fraction
+        };
         let grade_raise = (self.grade.max(0.0) * 3000.0).min(200.0);
         // Under power, hold the LOW gears toward peak power before upshifting.
         // Without this the box short-shifted at ~1000 rpm even at full throttle,
@@ -160,7 +177,7 @@ impl TruckState {
                 let pulls = if low_box {
                     self.skip_landing_accel(skip_gear) >= SKIP_LAUNCH_MIN_ACCEL_MPS2
                 } else {
-                    self.skip_landing_force(skip_gear) >= self.resistance_force() * 1.05
+                    self.landing_force(skip_gear, self.throttle) >= self.resistance_force() * 1.05
                 };
                 if pulls {
                     upshift_steps = 2;
@@ -312,6 +329,24 @@ impl TruckState {
 #[cfg(test)]
 mod tests {
     use crate::sim::vehicle::{TruckSpecs, TruckState};
+
+    #[test]
+    fn a_loaded_truck_returns_to_top_gear_when_the_climb_ends() {
+        let mut truck = TruckState::new(TruckSpecs::default());
+        truck.start_engine();
+        truck.set_air_ready(false);
+        truck.transmission.automatic = true;
+        truck.transmission.gear = truck.transmission.num_gears() - 1;
+        truck.transmission.gear_hold_timer = 10.0;
+        truck.cargo_kg = 12_000.0;
+        truck.velocity_mps = 60.0 * 0.44704;
+        truck.rpm = truck.coupled_rpm(None);
+        truck.throttle = 0.45;
+        truck.grade = 0.044;
+        assert_eq!(truck.auto_shift(), None);
+        truck.grade = 0.0;
+        assert_eq!(truck.auto_shift(), Some(truck.transmission.num_gears()));
+    }
 
     #[test]
     fn sustained_descent_holds_gear_longer_to_prevent_hunting() {

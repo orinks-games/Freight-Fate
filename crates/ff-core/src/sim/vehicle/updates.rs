@@ -156,18 +156,33 @@ impl TruckState {
             let rpm_per_s = |net_torque_nm: f64| {
                 net_torque_nm.max(0.0) / ENGINE_ROTATING_INERTIA_KG_M2 * 60.0 / (2.0 * PI)
             };
-            if self.rpm < sync {
-                // The blip: fueled up, unloaded, against its own friction.
+            let delta = sync - self.rpm;
+            let rate = if delta > 0.0 {
                 let fuel_nm =
                     SHIFT_SYNC_FUEL_FRACTION * self.torque_at(self.rpm).max(drag_nm * 2.0);
-                let rate = rpm_per_s(fuel_nm - drag_nm);
-                self.rpm = sync.min(self.rpm + rate * dt);
+                rpm_per_s(fuel_nm - drag_nm)
             } else {
-                // The fall: throttle closed, the engine brake pulling it down.
                 let brake_nm = SHIFT_SYNC_BRAKE_FRACTION * s.engine_brake_torque_nm;
-                let rate = rpm_per_s(drag_nm + brake_nm);
-                self.rpm = sync.max(self.rpm - rate * dt);
+                rpm_per_s(drag_nm + brake_nm)
+            };
+            // Ease off as the shafts approach sync instead of spending most
+            // of the shift at the new rpm. Keep each engine's torque limit
+            // and the driver's own manual blip. The falling target under
+            // braking needs less fuel than a powered downshift.
+            let mut step = rate * dt;
+            if tr.automatic {
+                let taper = if delta <= 0.0 {
+                    2.0
+                } else if self.brake > 0.01 && self.throttle <= 0.05 {
+                    1.6
+                } else {
+                    // Assumed calibration: start at the mean rate on a weak
+                    // engine and up to three times that on a strong one.
+                    (rate / 930.0).clamp(1.0, 3.0)
+                };
+                step = step.min(delta.abs() * taper * dt / tr.shift_timer);
             }
+            self.rpm += delta.signum() * step.min(delta.abs());
             return;
         }
         if coupled {
