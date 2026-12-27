@@ -948,6 +948,7 @@ impl DrivingState {
             hazard_debris: None,
             hazard_strike_pct: 0.0,
             hazard_lead_mph: None,
+            hazard_lead_key: None,
             hazard_lane: 0,
             left_lane_s: 0.0,
             keep_right_nags: 0,

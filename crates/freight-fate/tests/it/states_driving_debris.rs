@@ -30,7 +30,10 @@ use ff_core::speech_text::{
 };
 
 use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
-use freight_fate::states::driving_core::HAZARD_CREEP_MPH;
+use freight_fate::states::driving_core::{HAZARD_CREEP_MPH, HAZARD_MIN_REACTION_S};
+
+use crate::states_driving_hazard_dodge::drawn_hazard;
+use crate::transcript_cruise_support::{bench_road, frame};
 
 const MPH_PER_MPS: f64 = 2.2369362920544;
 const DT: f64 = 1.0 / 60.0;
@@ -267,6 +270,50 @@ fn tread_with_a_lane_open_asks_the_steering_driver_for_one_tap() {
 }
 
 // -- big debris --------------------------------------------------------------------------
+
+#[test]
+fn a_tarp_with_no_open_lane_gets_progressive_service_braking() {
+    let tarp = drawn_hazard(1, "shredded truck tarp");
+    assert_eq!(tarp.data.dodgeable, Some(false));
+    for scale in [1.0, 20.0] {
+        let mut harness = a_drive("Tarp Assist");
+        harness.with_drive(move |d, ctx| {
+            bench_road(d, 75.0, 0.0, scale);
+            ctx.settings.time_scale = scale;
+            ctx.settings.automatic_emergency_braking = true;
+        });
+        at_mph(&mut harness, 65.0);
+        let damage_before = harness.read_drive(|d| d.truck().damage_pct);
+        arm(&mut harness, tarp.clone());
+
+        let mut last = 0.0;
+        let mut ramp_frames = 0;
+        for tick in 0..(60 * 30) {
+            frame(&mut harness, DT);
+            let (live, pedal, emergency) =
+                harness.read_drive(|d| (d.hazard_deadline.is_some(), d.aeb_brake, d.aeb_emergency));
+            if !live {
+                break;
+            }
+            if (f64::from(tick) + 2.0) * DT < HAZARD_MIN_REACTION_S {
+                assert_eq!(pedal, 0.0, "{scale}x took the driver's reaction time");
+            }
+            assert!(pedal >= last, "{scale}x released the pedal mid-stop");
+            assert!(!emergency, "{scale}x used emergency braking for a tarp");
+            if pedal > last && pedal < 1.0 {
+                ramp_frames += 1;
+            }
+            last = pedal;
+        }
+        assert!(ramp_frames > 1, "{scale}x jumped straight to full service");
+        assert!(harness.read_drive(|d| d.hazard_deadline.is_none()));
+        assert_eq!(
+            harness.read_drive(|d| d.truck().damage_pct),
+            damage_before,
+            "{scale}x hit the tarp"
+        );
+    }
+}
 
 #[test]
 fn big_debris_with_no_lane_open_aims_at_30_and_is_taken_for_free_under_it() {

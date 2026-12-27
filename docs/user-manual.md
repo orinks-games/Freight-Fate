@@ -46,6 +46,8 @@ Start at the [main menu](#main-menu), then follow [your first delivery](#quick-s
 
 After choosing your driving assistance, you'll reach the main menu. Choose New career to create your first driver, or explore the help, sounds, settings, and online screens before starting.
 
+The menu sounds like a dispatch office when you first start. It follows the career you have open, or the newest one you can load. During the day, company drivers hear the office and owner-operators hear the truck yard. After dark, both hear a truck stop.
+
 ### New career
 
 Choose New career to start a new driver. You'll enter a name, choose your career start, and select a home terminal. The [first-delivery walkthrough](#quick-start) explains these choices and takes you through finding your first load at the terminal.
@@ -851,6 +853,8 @@ A passing vehicle grows louder as it draws alongside, then fades as it moves ahe
 On an on-ramp, mainline traffic stays to your left and grows more distant as the ramp moves away. The distant freeway sound also follows traffic activity, so a busy highway sounds different from a quiet stretch at night. Use Learn game sounds if you'd like to hear a cue on its own before meeting it on the road.
 
 ### Traffic reports and hazards
+
+With automatic emergency braking on, the truck builds brake pressure over about a second when there’s room. If you’re closing fast on a slower vehicle, the assist uses the gap ahead to decide when to brake. It can apply full pressure immediately for a close obstacle. You can always brake harder yourself.
 
 Open the [Traffic app](#traffic-app) for the current traffic situation, or listen to the GPS announcements as you drive. A report with no slowdown ahead doesn't promise that every lane is clear. Keep checking the road and nearby vehicles.
 

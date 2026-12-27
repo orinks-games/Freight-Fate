@@ -415,6 +415,14 @@ impl DrivingState {
         // which is what the older callers meant by it.
         let in_lane = event.data.in_lane.unwrap_or(dodgeable);
         let lead_mph = hazard_lead_speed(event);
+        let lead_key = event.data.traffic.as_ref().and_then(|traffic| {
+            self.trip
+                .traffic_manager
+                .vehicles
+                .iter()
+                .any(|vehicle| vehicle.key == traffic.lead.key && vehicle.lane == self.lane.lane)
+                .then(|| traffic.lead.key.clone())
+        });
         let animal = event.data.animal.unwrap_or(false);
         let brake_to_mph = event.data.brake_to_mph;
         let shape = HazardShape {
@@ -437,7 +445,14 @@ impl DrivingState {
             // call's own lead, plus the lane change it may be answered with.
             window.max(HAZARD_MIN_REACTION_S) + if dodgeable { LANE_TAP_CHANGE_S } else { 0.0 }
         } else {
-            self.hazard_deadline_for(window, Some(shape))
+            let deadline = self.hazard_deadline_for(window, Some(shape));
+            if ctx.settings.automatic_emergency_braking {
+                deadline
+            } else {
+                // Without the assist, the driver already has the full
+                // reaction and stopping budget. There's no pedal to ramp.
+                deadline - AEB_EASE_IN_S
+            }
         };
         let strike_pct = event.data.strike_pct.unwrap_or(0.0);
         if self.hazard_deadline.is_none() {
@@ -452,6 +467,7 @@ impl DrivingState {
             self.hazard_debris = debris;
             self.hazard_strike_pct = strike_pct;
             self.hazard_lead_mph = lead_mph;
+            self.hazard_lead_key = lead_key;
             self.hazard_deadline = Some(new_deadline);
             self.hazard_lane = self.lane.lane;
             self.hazard_arm_mi = self.trip.position_mi;
@@ -471,6 +487,7 @@ impl DrivingState {
             self.hazard_debris = debris;
             self.hazard_strike_pct = strike_pct;
             self.hazard_lead_mph = lead_mph;
+            self.hazard_lead_key = lead_key;
             self.hazard_deadline = Some(new_deadline);
             self.hazard_lane = self.lane.lane;
             self.hazard_arm_mi = self.trip.position_mi;
@@ -497,6 +514,7 @@ impl DrivingState {
                 self.hazard_dodgeable = dodgeable;
                 self.hazard_brake_to_mph = brake_to_mph;
                 self.hazard_lead_mph = lead_mph;
+                self.hazard_lead_key = lead_key;
             } else {
                 // The slower demand wins, and a thing that is not moving has
                 // no lead speed at all, so it takes the group back to the
@@ -505,6 +523,9 @@ impl DrivingState {
                     (Some(live), Some(folded)) => Some(live.min(folded)),
                     _ => None,
                 };
+                if self.hazard_lead_key != lead_key {
+                    self.hazard_lead_key = None;
+                }
                 // Either one that needs the near stop takes the group there:
                 // the object is still there whatever else arrived. A thing
                 // in the lane with its own brake-to speed (a mattress) does

@@ -1101,6 +1101,8 @@ pub struct DrivingState {
     // None for debris, animals and anything else that is not going
     // anywhere. See hazard_target_mph.
     pub hazard_lead_mph: Option<f64>,
+    // Identity of a live lead vehicle when it is the group's braking target.
+    pub hazard_lead_key: Option<String>,
     pub hazard_lane: i64,
     pub left_lane_s: f64,
     pub keep_right_nags: i64,

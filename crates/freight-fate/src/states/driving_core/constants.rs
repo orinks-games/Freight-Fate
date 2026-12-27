@@ -208,14 +208,12 @@ pub const EXIT_TAPER_MI: f64 = 300.0 / 5280.0;
 pub const EXIT_BLINKER_MI: f64 = EXIT_COUNTDOWN_MILESTONES_MI[2];
 pub const EXIT_CANCEL_GUARD_MI: f64 = 1.0; // inside this, X keeps the signal; a second press cancels
 pub const EXIT_TAP_HOLD_S: f64 = 0.35; // a Right press this short is a tap, not held steering
-pub const AEB_BUDGET_MARGIN: f64 = 1.2; // emergency braking leads the physics budget by this factor
-pub const AEB_LEAD_S: f64 = 0.5; // plus this flat lead, covering brake heat added during the stop
-                                 // The assist brakes on the SERVICE brakes, and the escalation to the emergency
-                                 // application is judged on what the truck is actually doing rather than on what
-                                 // a full application ought to deliver. The measured deceleration is smoothed
-                                 // over this long, is not judged at all until the pedal has been down for one
-                                 // smoothing constant, and the shortfall has to hold for the confirm window --
-                                 // one noisy frame is not a losing stop.
+pub const AEB_BUDGET_MARGIN: f64 = 1.2; // full service braking leads the physics budget by this factor
+pub const AEB_LEAD_S: f64 = 0.5; // flat lead for brake heat added during the stop
+pub const AEB_EASE_IN_S: f64 = 1.0; // extra lead for building service pressure
+
+// Judge escalation after a full service application, using measured
+// deceleration and requiring a sustained shortfall.
 pub const AEB_DECEL_SMOOTHING_S: f64 = 0.4;
 pub const AEB_ESCALATE_CONFIRM_S: f64 = 0.5;
 // Floor on the driver's own time between hearing a hazard warning and the

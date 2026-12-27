@@ -78,12 +78,17 @@ impl DrivingState {
         )
     }
 
-    /// Time-to-hazard at which automatic braking has to take the truck.
+    /// Time-to-hazard at which the assist must use full service braking.
     ///
     /// The physics budget plus its lead: braking heats the brakes, so the
     /// stop the budget just predicted gets slower while it happens.
-    pub fn aeb_engage_s(&self, target_mph: f64) -> f64 {
+    fn aeb_full_service_s(&self, target_mph: f64) -> f64 {
         self.brake_budget_s(target_mph) * AEB_BUDGET_MARGIN + AEB_LEAD_S
+    }
+
+    /// Time-to-hazard at which the assist starts building brake pressure.
+    pub fn aeb_engage_s(&self, target_mph: f64) -> f64 {
+        self.aeb_full_service_s(target_mph) + AEB_EASE_IN_S
     }
 
     /// Time-to-hazard that leaves the driver `window_s` of their own.
@@ -135,14 +140,14 @@ impl DrivingState {
     /// out from under them is the assist overriding the very move it asked
     /// for. Only while the move can still land: a dodge that no longer
     /// beats the hazard is not a plan, and braking is what is left.
-    pub fn dodge_still_beats_the_hazard(&self) -> bool {
+    fn dodge_still_beats_the_hazard(&self, lead_contact_s: f64) -> bool {
         if self.lane_change_target.is_none() || !self.hazard_dodgeable {
             return false;
         }
         let Some(deadline) = self.hazard_deadline else {
             return false;
         };
-        self.lane_change_timer <= deadline
+        self.lane_change_timer <= deadline.min(lead_contact_s)
     }
 
     /// Put the assist's held application back on the pedal before physics.
@@ -205,7 +210,7 @@ impl DrivingState {
         let Some(last) = last else {
             return;
         };
-        if self.aeb_brake <= 0.0 || dt <= 0.0 {
+        if self.aeb_brake < 1.0 || dt <= 0.0 {
             return;
         }
         self.aeb_hold_s += dt;
@@ -227,7 +232,7 @@ impl DrivingState {
     /// there. Then, and only then, the assist uses the hardest stop the rig
     /// has: the same one the B key gives the driver, and what the driver
     /// facing an unavoidable collision would do.
-    pub fn service_braking_is_losing(&mut self, dt: f64) -> bool {
+    fn service_braking_is_losing(&mut self, target_mph: f64, dt: f64) -> bool {
         if self.aeb_emergency {
             return true; // earned once, held to the end of the stop
         }
@@ -239,8 +244,7 @@ impl DrivingState {
             self.aeb_losing_s = 0.0;
             return false;
         }
-        let over_mps =
-            0.0f64.max((self.trip.truck.speed_mph() - self.hazard_target_mph(None)) / MPH_PER_MPS);
+        let over_mps = 0.0f64.max((self.trip.truck.speed_mph() - target_mph) / MPH_PER_MPS);
         let left_s = deadline.max(0.0);
         if self.aeb_decel_mps2 * left_s >= over_mps * AEB_BUDGET_MARGIN {
             self.aeb_losing_s = 0.0;
@@ -570,6 +574,7 @@ impl DrivingState {
         let pct = size_pct * (self.trip.truck.speed_mph() / 65.0).clamp(0.2, 1.2);
         self.hazard_deadline = None;
         self.hazard_lead_mph = None;
+        self.hazard_lead_key = None;
         self.hazard_in_lane = false;
         self.hazard_animal = false;
         self.hazard_brake_to_mph = None;
@@ -616,6 +621,7 @@ impl DrivingState {
         let co_driver_news = self.co_driver_driving();
         self.hazard_deadline = None;
         self.hazard_lead_mph = None;
+        self.hazard_lead_key = None;
         self.hazard_in_lane = false;
         self.hazard_animal = false;
         self.hazard_brake_to_mph = None;
@@ -726,6 +732,7 @@ impl DrivingState {
         // truck that is long gone. Same for what it was: a hazard that spans
         // the road must not inherit the near stop the last object asked for.
         self.hazard_lead_mph = None;
+        self.hazard_lead_key = None;
         self.hazard_in_lane = false;
         self.hazard_animal = false;
         self.hazard_brake_to_mph = None;
@@ -784,7 +791,30 @@ impl DrivingState {
         if self.hazard_deadline.is_none() {
             return;
         }
-        let target = self.hazard_target_mph(None);
+        let mut target = self.hazard_target_mph(None);
+        let mut lead_contact_s = f64::INFINITY;
+        if let Some(key) = self
+            .hazard_lead_key
+            .as_ref()
+            .filter(|_| ctx.settings.automatic_emergency_braking)
+        {
+            let Some(lead) = self
+                .trip
+                .traffic_manager
+                .vehicles
+                .iter()
+                .find(|vehicle| &vehicle.key == key && vehicle.lane == self.lane.lane)
+            else {
+                self.clear_hazard(ctx);
+                return;
+            };
+            target = HAZARD_CREEP_MPH.max(lead.speed_mph);
+            let closing_mph = self.trip.truck.speed_mph() - lead.speed_mph;
+            if closing_mph > 0.0 {
+                let gap_mi = (lead.position_mi - self.trip.position_mi).max(0.0);
+                lead_contact_s = gap_mi * 3600.0 / (closing_mph * self.trip.effective_time_scale());
+            }
+        }
         if self.trip.truck.speed_mph() <= target {
             self.clear_hazard(ctx);
             return;
@@ -800,13 +830,34 @@ impl DrivingState {
         // lane keeping on full has already moved over (owner, 2026-11-09).
         let assist_may_act = ctx.settings.automatic_emergency_braking
             && self.hazard_debris != Some(DebrisClass::Small)
-            && !self.dodge_still_beats_the_hazard();
+            && !self.dodge_still_beats_the_hazard(lead_contact_s);
+        let full_service_s = self.aeb_full_service_s(target);
+        // A truck taking closing speed off at a steady rate covers half as
+        // much gap as it would at its current closing speed. An unused lane
+        // may delay the start of easing, but buys no extra stopping room.
+        let lead_room_s = 2.0 * lead_contact_s;
+        let lead_ease_s = if self.hazard_dodgeable {
+            AEB_EASE_IN_S
+        } else {
+            2.0 * AEB_EASE_IN_S
+        };
         if !assist_may_act {
             // A driver mid-drift has answered the warning, and an assist the
             // driver has switched off has no truck to take.
             self.release_hazard_brake();
-        } else if self.aeb_brake > 0.0 || deadline <= self.aeb_engage_s(target) {
-            if self.aeb_brake <= 0.0 {
+        } else if deadline > 0.0
+            && (self.aeb_brake > 0.0
+                || deadline <= full_service_s + AEB_EASE_IN_S
+                || lead_room_s <= full_service_s + lead_ease_s)
+        {
+            // Build one continuous application. If the old full-service
+            // budget is all that remains, skip straight to full pressure.
+            let brake = if deadline.min(lead_room_s) <= full_service_s {
+                1.0
+            } else {
+                (self.aeb_brake + dt / AEB_EASE_IN_S).min(1.0)
+            };
+            if self.aeb_brake < 1.0 && brake >= 1.0 {
                 // Seed the measurement with the stop the budget has just
                 // promised, so the smoothing starts from an honest prior
                 // instead of climbing out of a standstill and reading the
@@ -816,31 +867,26 @@ impl DrivingState {
                 self.aeb_hold_s = 0.0;
                 self.aeb_losing_s = 0.0;
             }
-            // Full SERVICE braking, and once it is on it stays on until the
-            // hazard is answered. Deciding it afresh every frame is what fanned
-            // the pedal: the assist's own braking retreats the very threshold
-            // that engaged it, so it let go, the threshold came back, and the
-            // air system was charged a whole brake application every time round
-            // -- which is how ordinary assisted driving ran the tanks down.
-            self.aeb_brake = 1.0;
+            self.aeb_brake = brake;
             // And the emergency application stays a genuine last resort, judged
             // on the deceleration the truck is actually making rather than on
             // the one a full application ought to deliver.
             // The same in Chill as in Realistic: holding the emergency
             // application back would trade a load shift for a collision,
             // which costs the freight more and the truck besides.
-            if self.service_braking_is_losing(dt) && !self.hazard_animal {
+            if self.service_braking_is_losing(target, dt) && !self.hazard_animal {
                 self.aeb_emergency = true;
             }
             self.apply_hazard_brake();
             if !self.automatic_braking_announced {
                 self.automatic_braking_announced = true;
-                // Kept out of the reviewable log: this line interrupts the
-                // hazard warning, and the review keys exist to give that
-                // warning back, not the assist that talked over it.
+                // A close lead can need braking on the warning frame.
+                // Let the driver hear the warning first. Drop a held
+                // confirmation once the hazard has cleared.
                 ctx.say_event_with(
                     "Automatic braking.",
-                    SayEvent::new()
+                    SayEvent::queued()
+                        .valid(live::hazard_active)
                         .review(false)
                         // The assist reporting that IT acted, not a demand on
                         // the driver -- the braking is audible and the hazard
@@ -880,6 +926,7 @@ impl DrivingState {
         }
         if self.hazard_deadline.unwrap_or(0.0) <= 0.0 {
             self.hazard_deadline = None;
+            self.hazard_lead_key = None;
             self.refresh_live_facts(); // same reason as `finish_hazard_clear`
             self.release_hazard_brake();
             ctx.audio.play("vehicle/collision");

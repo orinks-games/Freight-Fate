@@ -91,6 +91,7 @@ fn test_automatic_emergency_braking_engages_once_and_cancels_cruise() {
     // the rig has while the assist is on the normal brakes.
     let mut harness = start_drive("AEB Once");
     harness.clear_speech();
+    raise_hazard(&mut harness, hazard("Brake now!", 2.5, false));
     harness.with_drive(|d, _| {
         d.truck_mut().velocity_mps = 25.0;
         d.speed_control_armed = true;
@@ -110,6 +111,13 @@ fn test_automatic_emergency_braking_engages_once_and_cancels_cruise() {
         1
     );
     assert!(!said.iter().any(|s| s == "Emergency braking engaged."));
+    // The confirmation must queue behind the warning, even on the same frame.
+    let calls = harness.app.event_calls();
+    assert!(calls.contains(&("Brake now!".into(), true)), "{calls:?}");
+    assert!(
+        calls.contains(&("Automatic braking.".into(), false)),
+        "{calls:?}"
+    );
     // Paused, not disarmed: the session survives the hazard so cruise
     // resumes once the truck is rolling and off the brakes. Disarming left
     // the truck coasting to 5 km/h on open I-90 with the driver believing
@@ -305,8 +313,8 @@ fn test_the_assist_does_not_slam_on_mid_lane_change() {
         d.truck_mut().velocity_mps = 25.0;
         d.hazard_dodgeable = true;
         d.hazard_lane = d.lane.lane;
-        // Past the engage point, but the dodge still lands before the hazard.
-        d.hazard_deadline = Some(d.aeb_engage_s(d.hazard_target_mph(None)));
+        // Full service is due, but the dodge still lands before the hazard.
+        d.hazard_deadline = Some(d.brake_budget_s(d.hazard_target_mph(None)));
         d.lane_change_target = Some(d.lane.lane + 1);
         d.lane_change_timer = LANE_TAP_CHANGE_S * 0.4;
         d.update_hazard(ctx, 0.01);

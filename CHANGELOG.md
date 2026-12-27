@@ -169,10 +169,10 @@
 
 ### Improved
 
+- **Automatic braking eases in when there’s room.** You still have time to change lanes or brake for a hazard. If there’s little time left, the assist can apply full brake pressure right away.
 - **Passing traffic has new sounds.** Listen for the differences between a motorcycle, a pickup and a loaded semi. The vehicles you hear on the highway keep their place in the traffic around you.
 - **The main menu has three new backgrounds.** Start in the dispatch office, hear a truck idling in the yard as an owner-operator, or settle into a truck stop after dark.
-
-- **The soundscape alpha has a smaller download.** Each recorded sound ships once, and the sound credits stay available as a text file.
+- **The Windows alpha has a smaller download.** Each recorded sound ships once, and the sound credits stay available as a text file.
 - **Listen for the road changing under your tires.** Concrete has a different roll from asphalt. On some stretches the tires sing above the slab bumps. Bridge joints sound under each axle, and the river fades behind you as you leave the far bank.
 - **The turn signal has a softer tick and tock.** You hear the lever when it moves. The CB squelch comes from the dashboard in the driver's seat, and the FM radio has a shorter burst of static.
 - **The driving aids and mono direction taps have fresh sounds.** You can hear the updated turn signal, cruise following and curve assistance cues in Learn game sounds.
