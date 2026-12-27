@@ -20,7 +20,8 @@ name: Freight Fate builds
 # differs from CAREER_BRANCH's, and a scheduled run skips the night when the
 # newest snapshot already sits on dev's head. A build that fails (a network
 # or Apple hiccup) is rebuilt by that fallback, or by hand; nothing here
-# retries it.
+# retries it. The one exception is a job no hosted runner ever picked up:
+# runner-retry.yml re-runs those.
 #
 # Stable releases: push a `v*.*.*` tag. That trigger drops `--prerelease`,
 # takes the version from the tag, and writes notes via
