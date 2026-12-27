@@ -608,12 +608,14 @@ fn automatic_offer_defaults_to_later_and_ignores_held_enter() {
 
 #[test]
 fn channel_tiers_choose_the_newest_signed_build_without_downgrades() {
+    const BETA: &str = "2.0.1-dev.202612261442";
+    const ALPHA: &str = "2.0.1-dev.202612270333.alpha";
     struct Channels(SecretKey);
     impl UpdateSource for Channels {
         fn find(&self, q: &Query, _: &dyn Fetch) -> Result<Option<Found>, SourceError> {
             let version = match q.channel.as_str() {
-                "alpha" => "2.0.1-alpha.202611010900",
-                "beta" => "1.9.9-dev.202611010900",
+                "alpha" => ALPHA,
+                "beta" => BETA,
                 _ => "1.9.8",
             };
             Ok(Some(Found {
@@ -634,15 +636,16 @@ fn channel_tiers_choose_the_newest_signed_build_without_downgrades() {
         exe: "FreightFate.exe".into(),
     };
     let never = AtomicBool::new(false);
-    for (channel, expected) in [
-        ("stable", "1.9.8"),
-        ("beta", "1.9.9-dev.202611010900"),
-        ("alpha", "2.0.1-alpha.202611010900"),
+    for (channel, current, expected) in [
+        ("stable", "1.9.7", "1.9.8"),
+        ("beta", "1.9.7", BETA),
+        ("alpha", "2.0.1-alpha.202612171021", ALPHA),
+        ("alpha", BETA, ALPHA),
     ] {
         let update = updater::check_with(
             &source,
             &NoNetwork,
-            &running_on(&source.0, "1.9.7"),
+            &running_on(&source.0, current),
             &install,
             channel,
             &never,

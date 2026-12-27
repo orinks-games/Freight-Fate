@@ -224,19 +224,10 @@ fn version_code(label: &str) -> u32 {
     major * 1_000_000 + minor.min(99) * 10_000 + patch.min(99) * 100 + extra
 }
 
-/// `versionCode` for a release or snapshot label, anchored to `crate_version`
-/// so snapshots never block upgrading to the next stable APK:
-/// - a beta snapshot (`1.9-tester-YYYYMMDD` on `1.9.8`) gets `1_090_801`
-///   (above `v1.9.8` and below `v1.9.9`);
-/// - an alpha snapshot (`alpha-YYYYMMDDHHMMSS` on `2.0.0`) gets `1_999_999`
-///   (above any `1.9.x` build and below `v2.0.0`);
-/// - Android allows installing an equal `versionCode` in place across same-track
-///   snapshots.
+/// Snapshots of the same patch share a version code so players can switch
+/// between alpha and beta in place. The next stable patch still orders above both.
 fn version_code_for(label: &str, crate_version: &str) -> u32 {
-    if label.starts_with("alpha-") {
-        return version_code(crate_version).saturating_sub(1).max(1);
-    }
-    if label.contains("-tester-") {
+    if super::is_snapshot_label(label) {
         return version_code(crate_version).saturating_add(1);
     }
     version_code(label)
@@ -934,12 +925,11 @@ mod tests {
         assert_eq!(version_code_for("1.9-tester-20261217", "1.9.8"), 1_090_801);
         assert!(version_code_for("1.9-tester-20261217", "1.9.8") > version_code("v1.9.8"));
         assert!(version_code_for("1.9-tester-20261217", "1.9.8") < version_code("v1.9.9"));
-        assert_eq!(version_code_for("alpha-20261216015956", "2.0.0"), 1_999_999);
-        assert!(version_code_for("alpha-20261216015956", "2.0.0") > version_code("v1.9.9"));
-        assert!(version_code_for("alpha-20261216015956", "2.0.0") < version_code("v2.0.0"));
+        let alpha = version_code_for("alpha-20261227033500", "2.0.0");
+        assert!(alpha > 1_999_999); // The December 17 alpha, before the 2.0 beta.
         let beta = version_code_for("2.0-tester-20261218", "2.0.0");
         assert_eq!(beta, 2_000_001);
-        assert!(beta > version_code_for("alpha-20261217144357", "2.0.0"));
+        assert_eq!(alpha, beta);
         assert!(beta > version_code_for("1.9-tester-20261217", "1.9.8"));
         assert!(beta < version_code_for("v2.0.1", "2.0.1"));
     }

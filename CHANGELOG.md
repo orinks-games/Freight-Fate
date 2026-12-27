@@ -216,6 +216,7 @@
 
 ### Fixed
 
+- **Choosing Alpha as your update channel now finds a newer alpha even if you already have the 2.0 beta.**
 - **You hear one warning before a staffed enforcement post.** The police car passes without repeating the chime.
 - **Quitting skips a wait of up to half a second.**
 - **Automatic transmissions return to top gear after a climb when the engine can carry the load.**
@@ -304,6 +305,7 @@
 
 ### Mobile
 
+- **Android no longer treats this alpha as a downgrade from the 2.0 beta.**
 - **Freight Fate now runs on Android 8.0 and newer.**
 - **Freight Fate now requires iOS or iPadOS 15 or later.**
 - **The iPhone, iPad, and Android app icon is now a truck against an orange sun,** replacing the orange FF placeholder.
