@@ -1,5 +1,6 @@
 use ff_core::achievements::{increment_stat, int_stat};
 use ff_core::models::business_constants::LEASED_OWNER_OPERATOR;
+use ff_core::sim::booth::{BoothApproach, BoothEvent};
 use ff_core::sim::trip_models::BorderBooth;
 
 use freight_fate::playtest::{key_event, PlaytestHarness, RouteSetup};
@@ -411,6 +412,13 @@ fn active_speeding_stop_is_preserved_and_customs_opens_afterward() {
                 .map(|pending| pending.key.as_str()),
             Some(booth.key.as_str())
         );
+        let snapshot = drive.snapshot(ctx);
+        let back = DrivingState::from_snapshot(ctx, &snapshot).expect("resume the traffic stop");
+        assert_eq!(back.pull_over_kind, "speeding");
+        assert_eq!(
+            back.pending_border_clearance.unwrap().approach,
+            BoothApproach::Ran
+        );
     });
 
     harness.with_drive(|drive, ctx| {
@@ -522,7 +530,7 @@ fn the_booth_reminder_holds_the_clock_to_real_time_until_the_booth() {
     let booth = booth_named(&harness, "Alcan Port of Entry");
     harness.with_drive(|drive, ctx| {
         drive.trip.time_scale = 10.0;
-        drive.trip.position_mi = booth.at_mi - 0.45;
+        drive.trip.position_mi = booth.at_mi - 0.499;
         // Under the call speed of the bends at the Alcan booth, so only the
         // booth pins the clock. The bends are real: the archived road turns
         // about 37 degrees at the 141st meridian (62.6146, -140.9996) and
@@ -531,7 +539,7 @@ fn the_booth_reminder_holds_the_clock_to_real_time_until_the_booth() {
         // level; the elevation model reads it mountainous.
         drive.trip.truck.velocity_mps = mph_to_mps(45.0);
         drive.check_border_approach(ctx);
-        assert_eq!(drive.trip.border_reminder_hold_mi, Some(booth.at_mi));
+        assert_eq!(drive.trip.border_reminder_hold_mi(), Some(booth.at_mi));
         assert_eq!(drive.trip.real_time_override(), Some("border booth"));
         assert!(drive.trip.effective_time_scale() <= 1.0);
 
@@ -553,6 +561,203 @@ fn the_booth_reminder_holds_the_clock_to_real_time_until_the_booth() {
         drive.trip.position_mi = booth.at_mi + 0.01;
         assert_ne!(drive.trip.real_time_override(), Some("border booth"));
     });
+}
+
+/// A busy road voice can outlast the eight-second budget for ordinary
+/// directions. When the short call is due it replaces a waiting port name.
+#[test]
+fn a_busy_voice_still_gets_the_current_customs_call_in_either_direction() {
+    for (from, to, separate_voice, close) in [
+        ("bellingham_wa_us", "abbotsford_bc_ca", true, true),
+        ("bellingham_wa_us", "abbotsford_bc_ca", true, false),
+        ("abbotsford_bc_ca", "bellingham_wa_us", false, true),
+        ("abbotsford_bc_ca", "bellingham_wa_us", false, false),
+    ] {
+        let mut h = border_drive(from, to);
+        h.app.ctx.settings.sapi_events = separate_voice;
+        h.app.ctx.settings.driving_speech = "urgent_only".into();
+        h.clear_speech();
+        h.app.ctx.say_event("Limit 35.");
+        h.app.speech_mut().set_voice_speaking(Some(true));
+        h.app.ctx.update_event_voice_report();
+        h.with_drive(|drive, ctx| {
+            let booth = drive.trip.border_booths[0].at_mi;
+            drive.trip.position_mi = booth - 0.55;
+            drive.check_border_approach(ctx);
+            if close {
+                drive.trip.position_mi = booth - 0.49;
+                drive.check_border_approach(ctx);
+            }
+        });
+        assert!(h.app.ctx.held_event_count() > 0);
+        for _ in 0..18 {
+            h.advance_clock(0.5);
+            h.app.ctx.update_event_voice_report();
+        }
+        let heard = h.transcript_text();
+        let notice = heard
+            .matches("Every truck stops at the customs booth.")
+            .count();
+        let stop = heard.matches("Stop at the booth.").count();
+        assert_eq!(
+            (notice, stop),
+            if close { (0, 1) } else { (1, 0) },
+            "{from}: {heard}"
+        );
+    }
+}
+
+#[test]
+fn upcoming_gives_the_remaining_distance_to_an_uncleared_booth() {
+    let mut h = border_drive("bellingham_wa_us", "abbotsford_bc_ca");
+    h.clear_speech();
+    h.with_drive(|drive, ctx| {
+        drive.trip.position_mi = drive.trip.border_booths[0].at_mi - 0.05;
+        drive.speak_upcoming(ctx, 15.0);
+    });
+    let heard = h.transcript_text();
+    assert!(
+        heard.contains("stop at the customs booth in 250 feet"),
+        "{heard}"
+    );
+    h.clear_speech();
+    h.with_drive(|drive, ctx| {
+        // All assists can clear the booth just short of its map point.
+        let booth = drive.trip.border_booths[0].clone();
+        drive.trip.update_booth(&booth, BoothEvent::Stop);
+        drive.trip.update_booth(&booth, BoothEvent::Clear);
+        drive.speak_upcoming(ctx, 15.0);
+    });
+    assert!(!h.transcript_text().contains("customs booth"));
+}
+
+#[test]
+fn resuming_inside_the_reminder_restores_the_warning_and_stopping_time() {
+    let mut h = border_drive("bellingham_wa_us", "abbotsford_bc_ca");
+    let snapshot = h.with_drive(|drive, ctx| {
+        let booth = drive.trip.border_booths[0].at_mi;
+        drive.trip.position_mi = booth - 0.49;
+        drive.check_border_approach(ctx);
+        drive.trip.position_mi = booth - 0.05;
+        // Earlier builds saved both markers even if speech was waiting.
+        let key = &drive.trip.border_booths[0].key;
+        drive
+            .enforcement_events
+            .insert(format!("border-notice:{key}"));
+        drive
+            .enforcement_events
+            .insert(format!("border-reminder:{key}"));
+        drive.snapshot(ctx)
+    });
+    h.clear_speech();
+    h.with_drive(|_, ctx| {
+        let mut resumed = DrivingState::from_snapshot(ctx, &snapshot).expect("resume the approach");
+        resumed.trip.truck.velocity_mps = mph_to_mps(25.0);
+        resumed.check_border_approach(ctx);
+        resumed.check_border_approach(ctx);
+        assert_eq!(resumed.trip.real_time_override(), Some("border booth"));
+    });
+    let heard = h.transcript_text();
+    assert_eq!(
+        heard
+            .matches("Customs booth in 250 feet. Stop at the booth.")
+            .count(),
+        1,
+        "{heard}"
+    );
+}
+
+#[test]
+fn a_save_at_the_officer_still_owes_the_inspection_until_the_papers_are_handed_over() {
+    let mut h = border_drive("bellingham_wa_us", "abbotsford_bc_ca");
+    let booth = h.read_drive(|d| d.trip.border_booths[0].clone());
+    arrive_at_booth_slowly(&mut h, &booth);
+    h.expect_state::<BorderClearanceState>("at customs");
+    let resumed = h.with_drive(|drive, ctx| {
+        let snapshot = drive.snapshot(ctx);
+        DrivingState::from_snapshot(ctx, &snapshot).expect("resume at the booth")
+    });
+    h.clear_speech();
+    h.start_drive_state(resumed);
+    h.advance_frame_clock();
+    h.with_drive(|drive, ctx| drive.update_frame(ctx, 1.0 / 60.0));
+    h.expect_state::<BorderClearanceState>("still at customs");
+    assert!(h
+        .transcript_text()
+        .contains("The officer asks for your passport"));
+    clear_booth(&mut h);
+    h.with_drive(|drive, ctx| {
+        let snapshot = drive.snapshot(ctx);
+        let back = DrivingState::from_snapshot(ctx, &snapshot).expect("cleared");
+        assert!(back.pending_border_clearance.is_none());
+        assert_eq!(back.trip.border_booths[0].approach, BoothApproach::Cleared);
+    });
+}
+
+#[test]
+fn pausing_during_a_held_reminder_does_not_lose_it() {
+    let mut h = border_drive("abbotsford_bc_ca", "bellingham_wa_us");
+    h.app.ctx.settings.sapi_events = true;
+    h.app.ctx.say_event("Limit 50.");
+    h.app.speech_mut().set_voice_speaking(Some(true));
+    h.app.ctx.update_event_voice_report();
+    h.with_drive(|d, ctx| {
+        d.trip.position_mi = d.trip.border_booths[0].at_mi - 0.49;
+        d.check_border_approach(ctx);
+        assert_eq!(ctx.held_event_count(), 1);
+        d.prepare_warning_speech_pause(ctx);
+        ctx.pause_event_speech();
+        ctx.resume_event_speech();
+    });
+    h.clear_speech();
+    h.app.speech_mut().set_voice_speaking(Some(false));
+    h.advance_clock(1.0);
+    h.app.ctx.update_event_voice_report();
+    h.with_drive(|d, ctx| d.check_border_approach(ctx));
+    h.advance_clock(1.0);
+    h.app.ctx.update_event_voice_report();
+    assert!(h.transcript_text().contains("Stop at the booth."));
+}
+
+#[test]
+fn an_interrupted_port_name_cannot_follow_the_stop_instruction() {
+    let mut h = border_drive("bellingham_wa_us", "abbotsford_bc_ca");
+    h.app.ctx.settings.sapi_events = false;
+    h.app.ctx.say_event("Limit 35.");
+    h.app.speech_mut().set_voice_speaking(Some(false));
+    h.advance_clock(3.0);
+    h.app.ctx.update_event_voice_report();
+    h.with_drive(|d, ctx| {
+        d.trip.position_mi = d.trip.border_booths[0].at_mi - 0.52;
+        d.check_border_approach(ctx);
+    });
+    assert!(h.transcript_text().contains("Every truck stops"));
+    h.advance_clock(0.7);
+    h.app.speech_mut().set_voice_speaking(Some(true));
+    h.app.ctx.update_event_voice_report();
+    h.with_drive(|d, ctx| {
+        ctx.player_asked(|ctx| d.speak_upcoming(ctx, 15.0));
+        assert_eq!(
+            ctx.held_event_count(),
+            1,
+            "the readout interrupted the port name"
+        );
+        d.trip.position_mi = d.trip.border_booths[0].at_mi - 0.49;
+        d.check_border_approach(ctx);
+        assert_eq!(
+            ctx.held_event_count(),
+            1,
+            "only the stop instruction is still due"
+        );
+        // Once U gives the same instruction at a fresher distance,
+        // the voice should not read the older distance after it.
+        d.trip.position_mi = d.trip.border_booths[0].at_mi - 0.2;
+        ctx.player_asked(|ctx| d.speak_upcoming(ctx, 15.0));
+        assert_eq!(ctx.held_event_count(), 0);
+    });
+    assert!(h
+        .transcript_text()
+        .contains("stop at the customs booth in 0.2 miles"));
 }
 
 /// Tok to Haines runs through the Yukon: a home load in bond, with the

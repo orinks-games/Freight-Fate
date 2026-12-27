@@ -65,8 +65,8 @@ pub(crate) struct VoiceWatch {
     /// The previous frame's pacer time, to measure readout time.
     last_frame_at: Option<f64>,
     /// The latest kept lines handed to the voice, so one a readout cuts
-    /// off is held again as kept.
-    kept_said: std::collections::VecDeque<String>,
+    /// off stays in its countdown group when held again.
+    kept_said: std::collections::VecDeque<(String, Option<&'static str>)>,
 }
 
 /// How many delivered kept lines `VoiceWatch::kept_said` remembers.
@@ -328,7 +328,20 @@ impl GameContext {
     /// drives, 2026-11-03). Held, it goes once the voice is quiet, after
     /// the Brake line if one came. A voice that cannot report gets the
     /// line queued behind the readout, as before.
-    pub(super) fn hand_back_after_readout(&mut self, cut: Cut) {
+    pub(super) fn hand_back_after_readout(&mut self, cut: Cut, covers_group: Option<&str>) {
+        let kept = self
+            .voice_watch
+            .kept_said
+            .iter()
+            .rev()
+            .find(|(said, _)| *said == cut.0);
+        let keep = kept.is_some();
+        let group = kept.and_then(|(_, group)| *group);
+        // The readout itself can give the driver the same instruction
+        // with a fresher distance. Never replay the earlier one after it.
+        if group.is_some() && group == covers_group {
+            return;
+        }
         if !self.event_pacer.voice_reporting() {
             self.requeue_cut_event(cut);
             return;
@@ -336,7 +349,11 @@ impl GameContext {
         let (text, priority) = cut;
         log::info!(target: TRANSCRIPT_TARGET, "[pacer] cut line held for the readout: {text}");
         self.note_handed_back(&text);
-        let keep = self.voice_watch.kept_said.contains(&text);
+        // A newer call may already be waiting when a readout cuts off
+        // the one that was speaking. Never replace it with the older one.
+        if group.is_some_and(|group| self.holds_group(group)) {
+            return;
+        }
         self.hold_event(EventLine {
             text,
             priority,
@@ -347,17 +364,17 @@ impl GameContext {
             receipt: false,
             review: false,
             keep,
-            group: None,
+            group,
         });
     }
 
     /// Remember a kept line handed to the voice (see `hand_back_after_readout`).
-    pub(super) fn note_kept_delivered(&mut self, text: &str) {
+    pub(super) fn note_kept_delivered(&mut self, text: &str, group: Option<&'static str>) {
         let said = &mut self.voice_watch.kept_said;
         if said.len() == KEPT_SAID_MAX {
             said.pop_front();
         }
-        said.push_back(text.to_string());
+        said.push_back((text.to_string(), group));
     }
 
     /// A road line went to the voice: from here the wait is on the road,
@@ -379,6 +396,12 @@ impl GameContext {
         self.held_events
             .iter()
             .any(|held| held.line.group == Some(group))
+    }
+
+    /// A stop can open short of its map point. Its approach is over.
+    pub(crate) fn discard_held_group(&mut self, group: &str) {
+        self.held_events
+            .retain(|held| held.line.group != Some(group));
     }
 
     /// How many road lines are waiting for the voice to fall quiet.

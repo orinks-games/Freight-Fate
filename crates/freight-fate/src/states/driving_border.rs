@@ -7,6 +7,7 @@ use ff_core::models::enforcement::{
 use ff_core::pyfmt::fmt_grouped;
 use ff_core::pyrandom::PyRandom;
 use ff_core::sim::bond::BoothPapers;
+use ff_core::sim::booth::{BoothApproach, BoothEvent, REMINDER_MI};
 use ff_core::sim::hos;
 use ff_core::sim::trip_models::BorderBooth;
 use ff_core::speech_pacing::SpeechCategory;
@@ -33,6 +34,7 @@ use crate::states::driving_updates::live;
 /// half-mile reminder, room to brake from highway speed.
 pub(crate) const BOOTH_ASSIST_LOOKAHEAD_MI: f64 = 1.5;
 const METERS_PER_MILE: f64 = 1609.344;
+pub(super) const BOOTH_APPROACH_GROUP: &str = "customs_approach";
 
 /// How far past a change of country the units wait for the crossing call
 /// to carry their line, and how long a crossing call holds them against a
@@ -93,6 +95,36 @@ impl DrivingState {
         line
     }
 
+    /// The inspection or escort still in progress takes precedence over
+    /// a later crossing on an in-bond load.
+    pub(crate) fn booth_status(&self) -> Option<(BoothApproach, f64)> {
+        let booths = &self.trip.border_booths;
+        let booth = booths
+            .iter()
+            .find(|b| b.approach.awaiting_clearance())
+            .or_else(|| self.customs_booth_ahead())
+            .or_else(|| {
+                booths
+                    .iter()
+                    .rev()
+                    .find(|b| b.approach == BoothApproach::Cleared)
+            })?;
+        Some((
+            booth.approach,
+            (booth.at_mi - self.trip.position_mi).max(0.0),
+        ))
+    }
+
+    /// Pause empties the voice queue. Repeat only a call still waiting
+    /// there, at the actual distance when the drive continues.
+    pub(crate) fn prepare_customs_pause(&mut self, ctx: &GameContext) {
+        if ctx.holds_group(BOOTH_APPROACH_GROUP) {
+            for booth in &mut self.trip.border_booths {
+                booth.approach = booth.approach.next(BoothEvent::SpeechPaused);
+            }
+        }
+    }
+
     pub fn check_border_approach(&mut self, ctx: &mut GameContext) {
         // The booth's notice and reminder are the player's. The co-driver
         // stops and clears customs with neither (`driving_team::customs`);
@@ -100,58 +132,61 @@ impl DrivingState {
         if self.co_driver_driving() {
             return;
         }
-        let position = self.trip.position_mi;
-        let lookahead = self.scale_notice_lookahead_mi(ctx).max(2.0);
-        let booths = self.trip.border_booths.clone();
-
-        for booth in booths {
-            let ahead = booth.at_mi - position;
-            if ahead <= 0.0 {
-                continue;
-            }
-            let notice_key = format!("border-notice:{}", booth.key);
-            if ahead <= lookahead && !self.enforcement_events.contains(&notice_key) {
-                self.enforcement_events.insert(notice_key);
-                self.refresh_live_facts();
-                ctx.audio
-                    .play_with("events/weigh_station_warning", 0.7, 0.0);
-                let text = format!(
+        let Some(index) = self.trip.next_booth_index() else {
+            return;
+        };
+        let notice_mi = self.scale_notice_lookahead_mi(ctx).max(2.0);
+        let booth = &mut self.trip.border_booths[index];
+        let at_mi = booth.at_mi;
+        let ahead = at_mi - self.trip.position_mi;
+        let before = booth.approach;
+        let after = before.next(BoothEvent::Approach {
+            ahead_mi: ahead,
+            notice_mi,
+        });
+        if before == after {
+            return;
+        }
+        // A held port name gives way to the stop instruction. Neither
+        // should expire just because the road voice was busy.
+        let opts = SayEvent::queued()
+            .category(SpeechCategory::Navigation)
+            .keep()
+            .group(BOOTH_APPROACH_GROUP);
+        let (text, opts) = match after {
+            BoothApproach::Noticed => (
+                format!(
                     "{} in {}, {}. Every truck stops at the customs booth.",
                     booth.name,
                     ctx.settings.short_distance_text(ahead),
                     booth.agency
-                );
-                let at_mi = booth.at_mi;
-                ctx.say_event_with(
-                    text,
-                    SayEvent::queued()
-                        .priority(EventPriority::Important)
-                        .category(SpeechCategory::Navigation)
+                ),
+                opts.priority(EventPriority::Important)
+                    .valid(move || live::position_mi() < at_mi - REMINDER_MI),
+            ),
+            BoothApproach::Reminded => {
+                // A resumed drive or hand-back can start only feet away.
+                // Short imperial distances bottom out at a quarter mile.
+                let short_distance_text = if ahead < 0.25 {
+                    ctx.settings.distance_text(ahead, true)
+                } else {
+                    ctx.settings.short_distance_text(ahead)
+                };
+                (
+                    format!("Customs booth in {short_distance_text}. Stop at the booth."),
+                    opts.priority(EventPriority::Critical)
                         .valid(move || live::position_mi() < at_mi),
-                );
+                )
             }
-
-            let reminder_key = format!("border-reminder:{}", booth.key);
-            if ahead <= 0.5 && !self.enforcement_events.contains(&reminder_key) {
-                self.enforcement_events.insert(reminder_key);
-                // From here to the booth the clock runs real above the
-                // bypass speed (`Trip::real_time_override`), so the half
-                // mile is half a mile of stopping room at any pacing.
-                self.trip.border_reminder_hold_mi = Some(booth.at_mi);
-                self.refresh_live_facts();
-                let at_mi = booth.at_mi;
-                ctx.say_event_with(
-                    format!(
-                        "Customs booth in {}. Stop at the booth.",
-                        ctx.settings.short_distance_text(0.5)
-                    ),
-                    SayEvent::queued()
-                        .priority(EventPriority::Important)
-                        .category(SpeechCategory::Navigation)
-                        .valid(move || live::position_mi() < at_mi),
-                );
-            }
+            _ => return,
+        };
+        booth.approach = after;
+        self.refresh_live_facts();
+        if before == BoothApproach::Ahead {
+            ctx.audio
+                .play_with("events/weigh_station_warning", 0.7, 0.0);
         }
+        ctx.say_event_with(text, opts);
     }
 
     /// Whether the truck stops itself at customs booths: the setting that
@@ -230,17 +265,8 @@ impl DrivingState {
     /// The first booth ahead within `lookahead` miles that the truck has
     /// not yet stopped at, run or been cleared through.
     fn next_booth_ahead(&self, lookahead: f64) -> Option<BorderBooth> {
-        let position = self.trip.position_mi;
-        self.trip
-            .border_booths
-            .iter()
-            .find(|booth| {
-                booth.at_mi >= position
-                    && booth.at_mi - position <= lookahead
-                    && !self
-                        .enforcement_events
-                        .contains(&format!("border-booth:{}", booth.key))
-            })
+        self.customs_booth_ahead()
+            .filter(|booth| booth.at_mi - self.trip.position_mi <= lookahead)
             .cloned()
     }
 
@@ -251,11 +277,7 @@ impl DrivingState {
             .border_booths
             .iter()
             .find(|booth| {
-                previous_mi < booth.at_mi
-                    && booth.at_mi <= position
-                    && !self
-                        .enforcement_events
-                        .contains(&format!("border-booth:{}", booth.key))
+                previous_mi < booth.at_mi && booth.at_mi <= position && booth.approach.approaching()
             })
             .cloned();
         let Some(booth) = booth else {
@@ -274,6 +296,8 @@ impl DrivingState {
             return true;
         }
 
+        self.trip.update_booth(&booth, BoothEvent::Run);
+        ctx.discard_held_group(BOOTH_APPROACH_GROUP);
         if self.enforcement_bypassed(ctx) {
             if self.pull_over.is_some() {
                 self.pending_border_clearance = Some(booth);
@@ -319,6 +343,20 @@ impl DrivingState {
         true
     }
 
+    /// A background save can land while the officer is still waiting.
+    /// An active pull-over returns here through its own roadside menu.
+    pub(crate) fn resume_customs_if_due(&mut self, ctx: &mut GameContext) -> bool {
+        if self.pull_over.is_some() {
+            return false;
+        }
+        let Some(booth) = self.pending_border_clearance.take() else {
+            return false;
+        };
+        self.stop_for_border(ctx);
+        self.open_border_clearance(ctx, booth);
+        true
+    }
+
     fn stop_for_border(&mut self, ctx: &mut GameContext) {
         // A booth is a stop on the way, not an arrival: nothing departs from
         // it, so the arrival kind of pause was never lifted and cruise stayed
@@ -333,6 +371,7 @@ impl DrivingState {
     }
 
     pub fn open_border_clearance(&mut self, ctx: &mut GameContext, booth: BorderBooth) {
+        self.trip.update_booth(&booth, BoothEvent::Stop);
         self.pending_border_clearance = None;
         // The co-driver clears customs alone (owner ruling, 2026-11-28):
         // no officer's questions, one note for the player.
@@ -343,6 +382,7 @@ impl DrivingState {
         let papers = self.trip.booth_papers(&booth);
         let mut state = BorderClearanceState::new(ctx, booth, papers);
         state.enter(ctx);
+        ctx.discard_held_group(BOOTH_APPROACH_GROUP);
         push_over_drive(ctx, state);
     }
 
@@ -359,6 +399,7 @@ impl DrivingState {
             0.0
         };
         let minutes = BORDER_PRIMARY_MIN + extra_minutes;
+        self.trip.update_booth(booth, BoothEvent::Clear);
         self.trip.clear_booth(booth);
         advance_on_duty_clock(
             self,

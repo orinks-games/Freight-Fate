@@ -406,12 +406,6 @@ pub struct Trip {
     /// reminder buys the driver real seconds to signal at any pacing. Set by
     /// the game; past the milepost, or on a ramp, it holds nothing.
     pub scale_reminder_hold_mi: Option<f64>,
-    /// The milepost of a customs booth whose half-mile reminder has been
-    /// spoken. From that line to the booth the clock runs real while the
-    /// truck is over the bypass speed, so "Stop at the booth" leaves room
-    /// to stop at any pacing. Set by the game; past the booth it holds
-    /// nothing.
-    pub border_reminder_hold_mi: Option<f64>,
     pub exit_approach_release_s: f64,
     /// How hard the clock is held while the truck closes on a slower
     /// vehicle in its lane; the driving state feeds it every frame
@@ -636,7 +630,6 @@ impl Trip {
             lane_steers: None,
             exit_approach_mi: None,
             scale_reminder_hold_mi: None,
-            border_reminder_hold_mi: None,
             exit_approach_release_s: 0.0,
             traffic_clock: Default::default(),
             announced_chain_law: HashSet::new(),
@@ -875,11 +868,7 @@ impl Trip {
             // seconds are counted on the real clock either way.
             return Some("scale reminder");
         }
-        if self
-            .border_reminder_hold_mi
-            .is_some_and(|booth_mi| self.position_mi < booth_mi)
-            && self.truck.speed_mph() > SCALE_BYPASS_MPH
-        {
+        if self.border_reminder_hold_mi().is_some() && self.truck.speed_mph() > SCALE_BYPASS_MPH {
             // The customs booth's half-mile reminder, the same law as the
             // scale's: at relaxed pacing the half mile went by in three real
             // seconds, so a truck braking on "Stop at the booth" from 55 ran

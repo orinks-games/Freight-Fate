@@ -398,6 +398,18 @@ fn fatigue_state_line(
         None => "none".to_string(),
     };
     let rest_call = o.rest_call.map_or("none", |state| state.key());
+    let booth = o.booth_approach.map_or(String::new(), |(state, gap)| {
+        use ff_core::sim::booth::BoothApproach;
+        let phase = match state {
+            BoothApproach::Ahead => "ahead",
+            BoothApproach::Noticed => "noticed",
+            BoothApproach::Reminded => "reminded",
+            BoothApproach::Stopped => "stopped",
+            BoothApproach::Ran => "ran",
+            BoothApproach::Cleared => "cleared",
+        };
+        format!("; booth_approach {phase} ({gap:.3} mi)")
+    });
     // The facility gate's stop, only while the trip has ended at a gate.
     let gate = o
         .gate
@@ -431,7 +443,7 @@ fn fatigue_state_line(
         "STATE: alertness {}; nod {} ({timer:.2} {unit}); nod_misses {}; lift_owed {lift}; \
          rest_call {rest_call}; runaway {}{gate}{arrival}{co_driver}; jake_zone {}; touch_mode {}; recognizer {recognizer}; road_offer {}; \
          touch_clutch {}; lane {}; lane_push {}; window {}; wipers {}; fan {} ({}); glass {} ({:.2}, issue {}, frost {:.2}, fog {:.2}); outside {} ({}, {}); water {} (last water named: {}); bridge {}; road_surface {}, {}; \
-         tire song {}; structure {}; chain_control {}; bond {}; full_night {}; chains {}; abs {}; drive_traction {}; climb {}; trailer_sway {}; mirror_glance {}; \
+         tire song {}; structure {}; chain_control {}; bond {}{booth}; full_night {}; chains {}; abs {}; drive_traction {}; climb {}; trailer_sway {}; mirror_glance {}; \
          predictive_cruise {}; assisted_lane_change {}; lane_keep_availability {}; driving_physics {}; town_pass {}; in_passed_town {}; chain_worker {}; chain_stop {}; chain_wear {:.3} at {:.2} mph; \
          air {:.1} psi; brake {:.2}{}; jake {}; turbo {}; driveline {}; weather_service {}; weather_station {}; weather_source {}; weather_check {}; local_area {}{}; app {}.",
         o.alertness.key(),

@@ -495,6 +495,7 @@ impl Trip {
         }
         let offset = stop_offset_for_direction(checkpoint.at_mi, leg.miles, forward);
         Some(BorderBooth {
+            approach: Default::default(),
             key: format!(
                 "border:{leg_index}:{}:{}",
                 py_str_float(checkpoint.at_mi),

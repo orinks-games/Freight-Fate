@@ -3,11 +3,13 @@
 //! readouts it shares with these are in [`super::status`].
 
 use ff_core::data::curves::RouteCurve;
+use ff_core::sim::booth::BoothApproach;
 use ff_core::sim::trip::Trip;
 use ff_core::sim::trip_models::RoadStop;
 
 use crate::app::{GameContext, Say};
 use crate::states::driving::DrivingState;
+use crate::states::driving_border::BOOTH_APPROACH_GROUP;
 use crate::states::driving_core::*;
 
 use super::{SAFE_SPEED_CURVE_MI, UPCOMING_MAX_CLAUSES};
@@ -672,9 +674,9 @@ impl DrivingState {
     /// exit is on the status screen, the posted limit and the bend under the
     /// wheels are S, the safe number is D, the grade is G, and the route with
     /// its planned stop is R. What is left is what nothing else says -- the
-    /// ramp control ahead, the next imposed limit, the next stop, and the next
-    /// bend that will demand slowing (owner report, 2026-08-15: the drive is
-    /// far too chatty).
+    /// ramp control ahead, a customs stop, the next imposed limit, the next
+    /// stop, and the next bend that will demand slowing (owner report,
+    /// 2026-08-15: the drive is far too chatty).
     ///
     /// Enforcement is deliberately absent. Patrols and their CB reports reach
     /// the player on the CB, where the owner ruled they belong; U is the road,
@@ -684,6 +686,7 @@ impl DrivingState {
     /// stop bar, so it leads the readout with the light's phase.
     pub fn speak_upcoming(&mut self, ctx: &mut GameContext, within_mi: f64) {
         let pos = self.trip.position_mi;
+        let mut readout = Say::new();
         let mut parts: Vec<String> = Vec::new();
         if let Some(light) = self.ramp_light_query_text(ctx) {
             parts.push(light.trim_end_matches('.').to_lowercase());
@@ -699,6 +702,20 @@ impl DrivingState {
                 ctx.settings.distance_text(stop.at_mi - pos, true),
                 Self::ramp_ending_clause(&self.ramp_control_for(ctx, stop, None))
             ));
+        }
+        // The booth is a mandatory stop on the road. It has no exit and
+        // is absent from the highway services listed below.
+        if let Some(booth) = self
+            .customs_booth_ahead()
+            .filter(|b| b.at_mi - pos <= within_mi)
+        {
+            parts.push(format!(
+                "stop at the customs booth in {}",
+                ctx.settings.distance_text(booth.at_mi - pos, true)
+            ));
+            if booth.approach == BoothApproach::Reminded {
+                readout.covers_group = Some(BOOTH_APPROACH_GROUP);
+            }
         }
         let is_armed = |at_mi: f64| {
             armed
@@ -859,7 +876,7 @@ impl DrivingState {
         // later addition has to take something out rather than quietly growing
         // the readout back into a paragraph.
         parts.truncate(UPCOMING_MAX_CLAUSES);
-        ctx.say(&format!("Coming up: {}.", parts.join(". ")));
+        ctx.say_with(format!("Coming up: {}.", parts.join(". ")), readout);
     }
 
     /// ", where the ramp ends at a traffic light", or "" for a free-flowing

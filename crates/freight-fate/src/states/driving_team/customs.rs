@@ -88,17 +88,7 @@ impl DrivingState {
     /// The first customs booth ahead the truck has not stopped at, run or
     /// been cleared through.
     pub(crate) fn customs_booth_ahead(&self) -> Option<&BorderBooth> {
-        let here = self.trip.position_mi;
-        self.trip
-            .border_booths
-            .iter()
-            .filter(|booth| {
-                booth.at_mi > here
-                    && !self
-                        .enforcement_events
-                        .contains(&format!("border-booth:{}", booth.key))
-            })
-            .min_by(|a, b| a.at_mi.total_cmp(&b.at_mi))
+        self.trip.border_booths.get(self.trip.next_booth_index()?)
     }
 
     /// The co-driver at a customs booth, the truck stopped: the clearance

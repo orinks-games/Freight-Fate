@@ -286,7 +286,12 @@ impl Trip {
         self.stops = self.place_stops();
         self.zones = self.place_zones();
         self.traffic_pressures = self.place_traffic_pressures();
-        let (navigation_cues, border_booths) = self.build_navigation_cues_and_border_booths();
+        let (navigation_cues, mut border_booths) = self.build_navigation_cues_and_border_booths();
+        for booth in &mut border_booths {
+            if let Some(old) = self.border_booths.iter().find(|old| old.key == booth.key) {
+                booth.approach = old.approach;
+            }
+        }
         self.navigation_cues = navigation_cues;
         self.border_booths = border_booths;
         self.bridges = self.place_bridges();

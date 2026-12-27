@@ -216,6 +216,7 @@
 
 ### Fixed
 
+- **Customs stop warnings survive busy speech and resuming a trip.** Press U to check the distance to the booth.
 - **This alpha restores the new truck sounds if you installed the beta.** Owner-operator detention pay still counts toward lifetime earnings.
 - **Alpha now offers only newer alphas.** The update prompt names the channel.
 - **Choosing Alpha as your update channel now finds a newer alpha even if you already have the 2.0 beta.**
