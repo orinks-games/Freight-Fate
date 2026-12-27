@@ -7,9 +7,8 @@
 //! [`STALL_AFTER`], and again when the loop moves on. The log is then the
 //! report: which part of the frame, after which event, for how long.
 
-use std::sync::atomic::{AtomicBool, AtomicU64, AtomicU8, Ordering};
-use std::sync::Arc;
-use std::thread::JoinHandle;
+use std::sync::atomic::{AtomicU64, AtomicU8, Ordering};
+use std::sync::{mpsc, Arc};
 use std::time::{Duration, Instant};
 
 /// How long one part of a frame may hold the loop before it is logged.
@@ -19,6 +18,8 @@ pub const STALL_AFTER: Duration = Duration::from_secs(5);
 
 /// How often the watch thread looks.
 const LOOK_EVERY: Duration = Duration::from_millis(500);
+/// A report may itself be waiting for the log when the driver quits.
+const STOP_BUDGET: Duration = Duration::from_millis(50);
 
 /// The part of a frame the loop is in.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -96,7 +97,6 @@ struct Shared {
     /// Milliseconds after `start` of the last mark.
     marked_ms: AtomicU64,
     phase: AtomicU8,
-    stop: AtomicBool,
 }
 
 impl Shared {
@@ -109,7 +109,9 @@ impl Shared {
 /// the frame, [`LoopWatch::shutdown`] when the loop ends.
 pub struct LoopWatch {
     shared: Arc<Shared>,
-    thread: Option<JoinHandle<()>>,
+    // Dropping the last sender also wakes the thread on an early exit.
+    stop: Option<mpsc::Sender<()>>,
+    stopped: mpsc::Receiver<()>,
 }
 
 impl LoopWatch {
@@ -128,19 +130,19 @@ impl LoopWatch {
             start: Instant::now(),
             marked_ms: AtomicU64::new(0),
             phase: AtomicU8::new(Phase::BetweenFrames as u8),
-            stop: AtomicBool::new(false),
         });
         let watched = Arc::clone(&shared);
         let look = LOOK_EVERY
             .min(stall_after / 2)
             .max(Duration::from_millis(1));
-        let thread = std::thread::Builder::new()
+        let (stop, wake) = mpsc::channel();
+        let (done, stopped) = mpsc::channel();
+        std::thread::Builder::new()
             .name("loop-watch".into())
             .spawn(move || {
                 // The mark the current stall was reported against.
                 let mut stuck_at: Option<(u64, Phase, Duration)> = None;
-                while !watched.stop.load(Ordering::Acquire) {
-                    std::thread::sleep(look);
+                while let Err(mpsc::RecvTimeoutError::Timeout) = wake.recv_timeout(look) {
                     let marked = watched.marked_ms.load(Ordering::Acquire);
                     let phase = Phase::from_u8(watched.phase.load(Ordering::Acquire));
                     let held = Duration::from_millis(watched.now_ms().saturating_sub(marked));
@@ -150,18 +152,20 @@ impl LoopWatch {
                             stuck_at = None;
                         }
                         Some((at, phase, _)) => stuck_at = Some((at, phase, held)),
-                        None if held >= stall_after && !watched.stop.load(Ordering::Acquire) => {
+                        None if held >= stall_after => {
                             report(Report::Stuck { phase, held });
                             stuck_at = Some((marked, phase, held));
                         }
                         None => {}
                     }
                 }
+                let _ = done.send(());
             })
             .ok()?;
         Some(Self {
             shared,
-            thread: Some(thread),
+            stop: Some(stop),
+            stopped,
         })
     }
 
@@ -173,27 +177,19 @@ impl LoopWatch {
             .store(self.shared.now_ms(), Ordering::Release);
     }
 
-    /// Stop watching. The thread wakes at most [`LOOK_EVERY`] later, so the
-    /// join is bounded by that. Safe to call more than once.
+    /// Wake immediately, including before the first look. A slow reporter
+    /// can finish in the background. Repeated calls never wait again.
     pub fn shutdown(&mut self) {
-        self.shared.stop.store(true, Ordering::Release);
-        if let Some(thread) = self.thread.take() {
-            let _ = thread.join();
+        if let Some(stop) = self.stop.take() {
+            let _ = stop.send(());
+            let _ = self.stopped.recv_timeout(STOP_BUDGET);
         }
-    }
-}
-
-impl Drop for LoopWatch {
-    /// Signal only: the thread ends on its next look, without a join here.
-    fn drop(&mut self) {
-        self.shared.stop.store(true, Ordering::Release);
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::sync::mpsc;
 
     fn watch(stall_after_ms: u64) -> (LoopWatch, mpsc::Receiver<Report>) {
         let (tx, rx) = mpsc::channel();
@@ -241,9 +237,13 @@ mod tests {
     }
 
     #[test]
-    fn shutdown_twice_is_harmless() {
-        let (mut watch, _rx) = watch(1000);
+    fn shutdown_wakes_the_watch_and_is_safe_to_repeat() {
+        let (mut watch, reports) = watch(1000);
         watch.shutdown();
         watch.shutdown();
+        assert_eq!(
+            reports.recv_timeout(LOOK_EVERY / 2).unwrap_err(),
+            mpsc::RecvTimeoutError::Disconnected
+        );
     }
 }

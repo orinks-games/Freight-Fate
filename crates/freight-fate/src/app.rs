@@ -2507,9 +2507,6 @@ impl App {
                 self.ctx.running = false;
             }
         }
-        if let Some(mut watch) = self.loop_watch.take() {
-            watch.shutdown();
-        }
         self.shutdown();
     }
 
@@ -2519,6 +2516,10 @@ impl App {
         // a player actually waits on reads as hours (Jessie's log, 2026-09-01:
         // "quit: saved 13292556 ms" for a save that took 700).
         boot_timing::mark("quit: requested");
+        if let Some(mut watch) = self.loop_watch.take() {
+            watch.shutdown();
+            boot_timing::mark("quit: loop watch");
+        }
         // No career save here. Every exit from the terminal (Escape, "Quit to
         // main menu", the close button's confirmation) saves on its way out,
         // a drive can only be saved at a stop, and the title has nothing new.
