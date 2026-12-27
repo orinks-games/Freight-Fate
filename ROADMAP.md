@@ -41,7 +41,9 @@ that does not block it. The [release gate record](#release-gate-record)
 keeps the cutover checklist, the closed blockers and the owner decisions.
 The [2.0 progress and plan](#20-in-progress-featcareer-20----the-working-week-and-home) follows it;
 its [at a glance](#20-at-a-glance-trimmed-2026-12-07) list holds the 2.0 release gates,
-what 2.0 keeps and what was cut.
+what 2.0 keeps and what was cut. [Plans after 2.0](#plans-after-20) cover
+online features for 2.1 through 2.4 (tentative) and the campaign and
+European map for 3.0.
 The [detailed roadmap](docs/roadmap-details.md) preserves the implementation
 record and full pending backlog. Section links below keep existing roadmap
 bookmarks usable.
@@ -5142,7 +5144,7 @@ in the sections below stay open and do not block 2.0.
 
 **Where 2.0 ends** (owner, 2026-12-09). 2.0 is the work below. Then
 features freeze: the alphas become betas, and betas take bug fixes only.
-Each release after 2.0 carries one feature.
+Each subsequent 2.x release carries one feature.
 
 **In 2.0**
 
@@ -5191,16 +5193,23 @@ Each release after 2.0 carries one feature.
   names the state or province ("in Halifax, Nova Scotia"), and Career
   stats opens on a Location line. Done 2026-12-22.
 
-**After 2.0** (owner, 2026-12-09)
+### Plans after 2.0
 
-- 2.1: the local short-haul board
+#### 2.1 through 2.4 online features (tentative)
+
+Online features are the likely focus of these four releases (owner,
+2026-12-27). The choice of features for each release is still open.
+The following work stays on the roadmap with its timing under review.
+
+- The local short-haul board was the 2.1 target
   ([working week](#working-week-and-home-terminal)).
-- 2.2: each truck's own engine sound, gearing, power curve and top speed
-  ([trucks](#trucks-that-drive-differently)).
-- 2.3: seasonal roads and stops first, then ice roads and more winter
-  roads, resting in the cold, and the two northern catalog trucks
-  ([winter cab](#winter-cab-wipers-and-ice-roads-designed-november-22);
-  ice roads are in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09)).
+- The 2.2 plan called for [trucks that drive differently](#trucks-that-drive-differently).
+  The 2.0 soundscape alpha already includes truck-specific engine sounds.
+  The plan also covers gearing, power curves and top speeds.
+- The 2.3 plan put seasonal roads and stops first, then ice roads and
+  more winter roads, resting in the cold, and the two northern catalog trucks
+  ([winter cab](#winter-cab-wipers-and-ice-roads-designed-november-22)).
+  See the [ice roads plan](docs/roadmap-details.md#not-for-20-owner-2026-12-09).
   Seasonal roads (owner, 2026-12-25) are the Dempster to Inuvik, the
   Taylor Highway to Eagle and the Top of the World Highway to Dawson City.
   River ferries run in summer and ice crossings in winter, and lodges and
@@ -5208,18 +5217,34 @@ Each release after 2.0 carries one feature.
   because both read the same open and closed dates. What was built before
   the work was paused on 2026-12-09 is in the
   [detailed roadmap](docs/roadmap-details.md#seasonal-roads-and-stops-planned-for-23-owner-2026-12-25).
-- 2.4: hours of service, Canadian cycle 2 and the US 7-day cycles
-  ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
+- The 2.4 plan covered hours of service under Canadian cycle 2 and the
+  US 7-day cycles ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
   Cycle 1 and 70 hours in 8 days are legal on their own.
-- 2.5: home time. Dispatch plans a load for the driver's return from home,
-  and a company truck is serviced while the driver is home (owner,
-  2026-12-12).
-- Later: Driving School finished, headlights as a control, realistic
-  hiring and probation (the 11 decisions in its plan wait until then),
-  each carrier's own home-time promise (it ships with realistic hiring),
-  city streets slices 2 to 4, and a chassis trailer. 3.0 holds nothing yet.
 
-**Owner decisions** (2026-12-09)
+#### 2.5 home time
+
+Dispatch plans a load for the driver's return from home,
+and a company truck is serviced while the driver is home (owner, 2026-12-12).
+
+#### 3.0 campaign and Europe
+
+- [ ] **Campaign** (owner, 2026-12-27). Give players an optional series
+      of linked assignments alongside the open career. Build on Great Lakes
+      training, dispatch trust and the choice to stay a company driver or
+      buy a truck. Decisions on one run should change the work offered later.
+- [ ] **Europe** (owner, 2026-12-27). Add a European freight map that
+      includes the United Kingdom. Players choose their map when starting a
+      career. The [map plan](docs/roadmap-details.md#world) covers the
+      rollout and the research needed for each country.
+
+#### Still to schedule
+
+Finish Driving School, add a headlight control, realistic hiring and
+probation (the 11 decisions in its plan wait until then), each carrier's
+own home-time promise (with realistic hiring), city streets slices 2 to 4
+and a chassis trailer.
+
+### 2.0 owner decisions (2026-12-09)
 
 - Cruise and the speed keeper do not brake for a bend when Curve
   assistance is off; they let go and the driver brakes.
@@ -5904,8 +5929,8 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) Taylor Highway to Eagle and the Top of the World
       Highway to Dawson City are left out until the map has a seasonal road
       rule: both close in winter, and Little Gold Creek and Poker Creek open
-      only in summer. Planned for 2.3 with the seasonal roads (owner,
-      2026-12-25).
+      only in summer. The [seasonal roads plan](#plans-after-20) originally
+      targeted 2.3 (owner, 2026-12-25).
 - [x] **Stops and fuel on the Alaska routes (2026-11-22).** Brief 5's
       list (`docs/stops/canada-alaska.json`) is placed on the rebuilt and
       split legs, and `docs/stops/alaska-routes.json` adds the town diesel a
@@ -5992,8 +6017,8 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       jurisdiction-aware; remaining Canadian HOS provisions, other Canadian
       statutory truck-speed caps, and broader CAD/foreign exchange remain
       open. Listed Alaska spring-breakup limits are modeled, but the corridor
-      does not establish full Canadian regulatory compliance. Full Canada and
-      Europe remain planned.
+      does not establish full Canadian regulatory compliance. Full Canada
+      remains planned. [Europe is planned for 3.0](#30-campaign-and-europe).
 - [x] **Alaska freight follows the real lanes (2026-11-25).** One lane
       table in `jobs::cross_border` decides every board, relay and playtest
       offer: home, border, home transit (the lower 48 and Alaska through
@@ -6169,13 +6194,13 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] **Canadian daily rules.** Daily limits and daily off-duty
       requirements, Canadian split sleeper, adverse-driving extensions, and
       deferral are not modeled.
-- [ ] **Canadian cycle 2, for 2.4** (owner approved 2026-11-28; moved to 2.4
-      on 2026-12-09). 120 hours on duty in 14 days, 24 hours off in a row
+- [ ] **Canadian cycle 2** (owner approved 2026-11-28, originally slated
+      for 2.4 on 2026-12-09). 120 hours on duty in 14 days, 24 hours off in a row
       before passing 70 hours on duty (80 north of 60), 72 hours off in a
       row to reset, 36 hours off to switch from cycle 1 to cycle 2 and 72
       to switch back (SOR/2005-313 ss. 24 to 29 and 49 to 54).
-- [ ] **US 7-day cycles, for 2.4** (approved by the owner
-      2026-11-28; moved to 2.4 on 2026-12-09). The lower 48 runs
+- [ ] **US 7-day cycles** (owner approved 2026-11-28, originally slated
+      for 2.4 on 2026-12-09). The lower 48 runs
       only 70 hours in 8 days and Alaska only 80 hours in 8 days. Missing: 60 hours in 7
       days (49 CFR 395.3(b)(1), for a carrier that does not run every day
       of the week) and Alaska's 70 hours in 7 days (395.1(h)). The carrier's
@@ -6944,11 +6969,12 @@ Honesty debts for this v1 slice (do not paper over):
 
 ### Trucks that drive differently
 
-- [ ] Trucks that drive differently (player report, 2026-10-14): models
-      already differ in torque, weight, drag, tank and thirst, but every one
-      shares the same gearbox, RPM band, governed speed and engine recording,
-      so they feel alike. Give each its own gearing, power curve, top
-      speed and engine sound. This is 2.2 (owner, 2026-12-09).
+- [ ] Trucks that drive differently. In the 2026-10-14 player report,
+      trucks differed in torque, weight, drag, tank size and fuel use but
+      shared a gearbox, RPM band, governed speed and engine recording.
+      The 2.0 soundscape alpha adds truck-specific engine sounds. Give each
+      model its own gearing, power curve and top speed. The original target
+      was 2.2 (owner, 2026-12-09).
 
 ### Achievements for 2.0 (waves 1 and 2 built)
 
@@ -7623,8 +7649,8 @@ a carrier slice (owner, 2026-10-26).
       unconfirmed stops are left out: Contact Creek (diesel unconfirmed), Coal
       River (summer only), Buckinghorse River, Continental Divide and Yukon River Camp, and
       the seasonal BC rest areas. A `season` field the game honours would
-      let them in for the months they are open. Planned for 2.3 with the
-      seasonal roads (owner, 2026-12-25).
+      let them in for the months they are open. The seasonal roads plan
+      originally targeted 2.3 (owner, 2026-12-25).
 - [x] Stops, third pass over Canada and Alaska (2026-12-09): 18 BC
       provincial rest areas with trucks accommodated and open year round,
       the Moosomin truck rest area on Highway 1 in Saskatchewan (opened
@@ -8212,7 +8238,7 @@ a carrier slice (owner, 2026-10-26).
       a seasonal road rule and the Yukon ferry at Dawson), the
       Trans-Labrador Highway, the James Bay Road, and Newfoundland, which
       needs the Marine Atlantic ferry. The Dempster and the Top of the World
-      are planned for 2.3 with the seasonal roads (owner, 2026-12-25).
+      were in the original 2.3 seasonal roads plan (owner, 2026-12-25).
 - [x] The north, east half, first pass (2026-11-22): Thompson on Highway 6
       from Winnipeg, with Ashern and Grand Rapids as fuel towns; Baie-Comeau
       and Sept-Îles on Route 138, reached from Saguenay on Route 172 so no

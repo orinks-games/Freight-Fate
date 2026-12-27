@@ -9989,10 +9989,12 @@ Deliver -> Earn and level up -> Repeat
       fallbacks, legal routing, border-crossing behavior). **Map sequence
       locked:** (1) minimal Canada ALCAN through-freight corridor to put
       Alaska on the continuous truck graph, (2) map Alaska, (3) rest of
-      Canada, (4) Europe (#195; Europe as one map with the United Kingdom inside it, a
-      633-city target and a first batch of about 160; a career belongs to one
-      map, chosen at creation; the locale questions a second map raises are
-      in issue 196). Scaffold plan (cut before world_data bulk):
+      Canada, (4) [Europe in 3.0](../ROADMAP.md#30-campaign-and-europe)
+      (owner, 2026-12-27).
+      Europe is one map including the United Kingdom (#195), with a first
+      batch of about 160 cities toward a target of 633. Players choose one
+      map per career at creation. Issue 196 covers the locale questions a
+      second map raises. Scaffold plan (cut before world_data bulk):
       `docs/alcan-corridor-scaffold-plan.md`. Do not jump to full Canada or
       Europe before Alaska is mapped.
 
@@ -10741,8 +10743,9 @@ cut from streets slice 4 too; the rest of that slice stays in 2.0.
 
 Some northern roads, border ports, river crossings and stops are open only
 part of the year. The owner put them in 2.3, ahead of the ice roads,
-because both read the same open and closed dates (2026-12-25). The work
-started as map brief 4 and was paused on 2026-12-09 as likely feature
+because both read the same open and closed dates (2026-12-25). The 2.3
+target is [under review](../ROADMAP.md#plans-after-20) as of 2026-12-27.
+The work started as map brief 4 and was paused on 2026-12-09 as likely feature
 creep. No pull request was opened.
 
 The paused work is on branch `claude/project-thread-3y1pev` (head
