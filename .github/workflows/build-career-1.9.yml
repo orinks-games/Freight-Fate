@@ -1,47 +1,14 @@
 name: Freight Fate builds
 
-# Beta snapshots follow dev; alpha builds may follow a feature branch.
-# Explicit version tags remain the stable release path (see CAREER_BRANCH).
-#
-# A push to dev is the snapshot's main start (2026-11-09): the run uses dev's
-# own copy of this file and publishes the day's `2.0-tester-YYYYMMDD` once
-# every platform's package passes. Another push while it runs cancels it and
-# starts over on the newer commit; the snapshot a tester sees is always the
-# newest dev that built. A push whose commits add no curated changelog entry
-# and carry no `nightly: build` marker stops in Prepare, so a docs-only merge
-# costs a minute of one Linux runner and nothing more. So does one whose
-# every commit since the newest snapshot says `[skip desktop]` (an
-# iPhone-only change); see .github/scripts/skip-tag.sh.
-#
-# The schedule is the fallback. A scheduled run executes the copy of this
-# file on the DEFAULT branch (main), whatever the checked-out code is, so
-# after changing it here push the same file to main or the fallback quietly
-# keeps the old job list. The Prepare job fails a scheduled run whose file
-# differs from CAREER_BRANCH's, and a scheduled run skips the night when the
-# newest snapshot already sits on dev's head. A build that fails (a network
-# or Apple hiccup) is rebuilt by that fallback, or by hand; nothing here
-# retries it. The one exception is a job no hosted runner ever picked up:
-# runner-retry.yml re-runs those.
-#
-# Stable releases: push a `v*.*.*` tag. That trigger drops `--prerelease`,
-# takes the version from the tag, and writes notes via
-# `cargo tools release-notes stable`. Do not tag from this workflow.
-#
-# Runners (2026-10-17): GitHub's hosted runners, as in rust.yml. This
-# repository is public, so they cost nothing; Linux packages on 22.04 (x86_64
-# and ARM64) for the glibc floor.
-#
-# Shape (2026-12-17): seven jobs. Prepare, one Build per platform (including
-# Android arm64), Release.
-# This workflow builds and packages; it runs no tests. The full suite, the
-# whole-map sweeps included, is the Tests workflow (tests.yml), each night
-# and on request, and a session runs `cargo test-all`, clippy and the
-# adversarial battery before a PR is ready and before a stable release. The
-# Linux builds boot their own tarball and AppImage on seven distributions
-# before uploading them.
-#
-# The game is built on the Hearken engine, a public git dependency; every
-# job that compiles goes through .github/actions/rust-setup.
+# Pushes to dev publish Beta when the changelog has new entries. A dispatch
+# can select Alpha from feat/soundscape. The nightly fallback runs this file
+# from main, so keep its release workflow in sync with both source branches.
+# Windows, both Linux builds and Android gate a snapshot. Mac builds once in
+# parallel and may attach to that exact release later. A v*.*.* tag still
+# requires all platforms. Only the owner pushes stable tags.
+# Use [skip macos] on a dev push to leave Mac for a separate build. The
+# dispatch option does the same. Neither can reduce the stable checks.
+# The full test suite runs separately in tests.yml.
 
 on:
   # The snapshot's main start. Only dev: a feature branch is built by hand
@@ -54,16 +21,15 @@ on:
     # version block).
     tags:
       - "v*.*.*"
-  # The fallback, once a day. GitHub starts a scheduled run hours after its
-  # cron time (the 02:37 start has been landing between 09:00 and 10:30 UTC
-  # through October and November 2026) and sometimes drops one outright
-  # (2026-10-12). With the push start carrying the snapshot, this one has
-  # work only when a push build failed or dev changed without a push event;
-  # it skips the night otherwise.
+  # The daily fallback covers a failed push build or a missed push event.
   schedule:
     - cron: "37 2 * * *"
   workflow_dispatch:
     inputs:
+      skip_macos:
+        description: "Leave the Mac package for a separate snapshot build"
+        type: boolean
+        default: false
       dry_run:
         description: "Skip release creation"
         type: boolean
@@ -84,11 +50,7 @@ concurrency:
   # A dry run has a group of its own, so testing this file on a branch never
   # cancels a build that publishes, and a publishing build never cancels it.
   group: career-snapshot-${{ inputs.channel || 'beta' }}${{ inputs.dry_run && '-dry-run' || '' }}
-  # A push or a dispatch cancels the build in flight: the newer commit is
-  # the one testers should get, and publishing replaces the day's release
-  # wholesale, so a cancelled run leaves the last published snapshot
-  # standing. A scheduled start queues behind a running build instead, so
-  # the fallback can never kill a late push build.
+  # New pushes supersede older builds. The daily fallback waits its turn.
   cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
@@ -158,20 +120,13 @@ jobs:
             /data/radio_community.json
 
       - name: Refuse to run a stale copy of this workflow
-        # GITHUB_WORKFLOW_SHA is the commit the running workflow file came
-        # from: main on a schedule, the pushed commit on a push, the
-        # dispatched ref otherwise. HEAD is the career branch, so a push to
-        # dev passes trivially. A scheduled run on a stale main file must fail here
-        # rather than ship a snapshot missing whole platforms. So must a
-        # dispatch that would publish: on 2026-10-19 one from main built every
-        # platform for 25 minutes, then its Release job refused the assets
-        # main's stale copy still expected (the update archives dev dropped).
-        # A dry run only warns, so the file can be iterated on a branch first.
+        # Compare the scheduled or dispatched workflow with the source that
+        # will ship. Only dry runs may use a different copy.
         env:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           git fetch --quiet origin "$GITHUB_WORKFLOW_SHA"
-          if git diff --quiet "$GITHUB_WORKFLOW_SHA" HEAD -- .github/workflows/build-career-1.9.yml; then
+          if git diff --quiet "$GITHUB_WORKFLOW_SHA" HEAD -- .github/workflows/build-career-1.9.yml .github/scripts/attach-snapshot-macos.sh; then
             exit 0
           fi
           msg="$GITHUB_REF_NAME's .github/workflows/build-career-1.9.yml differs from $CAREER_BRANCH's; push the branch's copy to main."
@@ -251,11 +206,7 @@ jobs:
             exit 0
           fi
 
-          # A push to dev and the scheduled fallback both build only when
-          # the commits since the newest snapshot add a curated changelog
-          # entry or ask for a build in a commit message. The newest
-          # snapshot may be today's, cut by an earlier push: then only what
-          # landed since that push counts, and a docs-only merge stops here.
+          # A second push today must still add a new entry or request a build.
           LAST_TAG=$(git tag --list "2.0-tester-*" --sort=-version:refname | head -1)
           if [ -z "$LAST_TAG" ]; then
             echo "should_build=true" >> "$GITHUB_OUTPUT"
@@ -387,9 +338,15 @@ jobs:
           compression-level: 0
 
   build_macos:
-    name: Build (macOS Apple Silicon)
+    name: ${{ needs.prepare.outputs.is_prerelease == 'true' && 'Build (optional macOS)' || 'Build (macOS Apple Silicon)' }}
     needs: prepare
-    if: needs.prepare.outputs.should_build == 'true'
+    if: >-
+      needs.prepare.outputs.should_build == 'true' &&
+      (needs.prepare.outputs.is_prerelease == 'false' ||
+       (inputs.skip_macos != true && !contains(github.event.head_commit.message, '[skip macos]')))
+    continue-on-error: ${{ needs.prepare.outputs.is_prerelease == 'true' }}
+    outputs:
+      artifact: ${{ steps.package.outputs.artifact-id }}
     runs-on: macos-26
     # Notarization waits up to 45 minutes (`cargo tools build-release`) and starts
     # about 16 minutes in, so the job outlasts it and a slow Apple queue ends
@@ -492,12 +449,8 @@ jobs:
           path: data
 
       - name: Build the macOS release
-        # --smoke boots the PACKAGED app for five frames with dummy drivers:
-        # real dylib loading, real data, real boot. The old non-launch mode
-        # existed because hosted runners hung before first log -- the boot
-        # probes (speech, audio device) that 2026-08-30 moved onto worker
-        # threads; with them gone the launch proof is back. Bounded at 120 s
-        # inside the builder, which dumps the game log on failure.
+        # Launch the packaged app for five frames with dummy drivers. The
+        # builder enforces a two-minute timeout and prints the log on failure.
         env:
           HEARKEN_SEAL_KEY: ${{ secrets.HEARKEN_SEAL_KEY }}
         run: '"$FF_TOOLS" build-release --smoke --tag "${{ needs.prepare.outputs.tag }}"'
@@ -520,9 +473,11 @@ jobs:
           fi
           rm -f "${MACOS_NOTARY_KEY_PATH:-/nonexistent}"
 
+      # A fast Mac job must still stay out of the release-* snapshot download.
       - uses: actions/upload-artifact@v7
+        id: package
         with:
-          name: release-macOS-arm64
+          name: ${{ needs.prepare.outputs.is_prerelease == 'true' && 'snapshot-macOS-arm64' || 'release-macOS-arm64' }}
           path: dist/FreightFate-*-macos-arm64.zip
           if-no-files-found: error
           compression-level: 0
@@ -824,12 +779,14 @@ jobs:
           compression-level: 0
 
   release:
-    name: Release
-    needs: [prepare, build_windows, build_macos, build_linux, build_android]
-    if: needs.prepare.outputs.should_build == 'true'
+    name: Release snapshot
+    needs: [prepare, build_windows, build_linux, build_android]
+    if: needs.prepare.outputs.should_build == 'true' && needs.prepare.outputs.is_prerelease == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
-    steps:
+    outputs:
+      release_id: ${{ steps.publish.outputs.release_id }}
+    steps: &publish_steps
       # History for the release notes, plus what the notes, the translation
       # kit and the version read; blobless and sparse, as in Prepare.
       - uses: actions/checkout@v6
@@ -858,52 +815,12 @@ jobs:
           chmod +x "$RUNNER_TEMP/ff-tools/ff-tools"
           echo "FF_TOOLS=$RUNNER_TEMP/ff-tools/ff-tools" >> "$GITHUB_ENV"
 
-      # The four platforms' archives in one step, side by side.
+      # Stable includes Mac. A snapshot's optional Mac has a separate artifact.
       - uses: actions/download-artifact@v7
         with:
           pattern: release-*
           merge-multiple: true
           path: release-assets
-
-      - name: Verify release archives
-        shell: bash
-        run: |
-          shopt -s nullglob
-          windows_archives=(release-assets/FreightFate-*-windows-portable.zip)
-          if [ "${#windows_archives[@]}" -ne 1 ]; then
-            echo "Expected exactly one Windows portable archive; found ${#windows_archives[@]}." >&2
-            exit 1
-          fi
-          macos_archives=(release-assets/FreightFate-*-macos-arm64.zip)
-          if [ "${#macos_archives[@]}" -ne 1 ]; then
-            echo "Expected exactly one Apple Silicon macOS archive; found ${#macos_archives[@]}." >&2
-            exit 1
-          fi
-          linux_archives=(release-assets/FreightFate-*-linux-x64.tar.gz)
-          if [ "${#linux_archives[@]}" -ne 1 ]; then
-            echo "Expected exactly one Linux tarball; found ${#linux_archives[@]}." >&2
-            exit 1
-          fi
-          linux_appimages=(release-assets/FreightFate-*-linux-x86_64.AppImage)
-          if [ "${#linux_appimages[@]}" -ne 1 ]; then
-            echo "Expected exactly one Linux AppImage; found ${#linux_appimages[@]}." >&2
-            exit 1
-          fi
-          linux_arm64_archives=(release-assets/FreightFate-*-linux-arm64.tar.gz)
-          if [ "${#linux_arm64_archives[@]}" -ne 1 ]; then
-            echo "Expected exactly one Linux ARM64 tarball; found ${#linux_arm64_archives[@]}." >&2
-            exit 1
-          fi
-          linux_arm64_appimages=(release-assets/FreightFate-*-linux-aarch64.AppImage)
-          if [ "${#linux_arm64_appimages[@]}" -ne 1 ]; then
-            echo "Expected exactly one Linux ARM64 AppImage; found ${#linux_arm64_appimages[@]}." >&2
-            exit 1
-          fi
-          android_apks=(release-assets/FreightFate-*-android-arm64.apk)
-          if [ "${#android_apks[@]}" -ne 1 ]; then
-            echo "Expected exactly one Android APK; found ${#android_apks[@]}." >&2
-            exit 1
-          fi
 
       - name: Prepare and verify release notes and checksums
         env:
@@ -918,8 +835,22 @@ jobs:
           # The translator's kit is one download beside the game archives,
           # not a folder inside each of them.
           "$FF_TOOLS" translation-kit --label "$TAG" --out release-assets
-          (cd release-assets && sha256sum FreightFate-*-windows-portable.zip FreightFate-*-macos-arm64.zip FreightFate-*-linux-x64.tar.gz FreightFate-*-linux-x86_64.AppImage FreightFate-*-linux-arm64.tar.gz FreightFate-*-linux-aarch64.AppImage FreightFate-*-android-arm64.apk FreightFate-*-translation-kit.zip > checksums.txt)
-          (cd release-assets && sha256sum -c checksums.txt)
+          (
+            cd release-assets
+            formats=(windows-portable.zip linux-x64.tar.gz linux-x86_64.AppImage
+                     linux-arm64.tar.gz linux-aarch64.AppImage android-arm64.apk translation-kit.zip)
+            if [ "$IS_PRERELEASE" = "false" ]; then formats+=(macos-arm64.zip); fi
+            packages=()
+            for suffix in "${formats[@]}"; do
+              file="FreightFate-$TAG-$suffix"
+              test -s "$file" || { echo "Missing $file" >&2; exit 1; }
+              packages+=("$file")
+            done
+            found=(*)
+            test "${#found[@]}" = "${#packages[@]}" || { echo "Unexpected release files" >&2; exit 1; }
+            sha256sum "${packages[@]}" > checksums.txt
+            sha256sum -c checksums.txt
+          )
 
           if [ "$IS_PRERELEASE" = "true" ]; then
             if [ "$CHANNEL" = "alpha" ]; then
@@ -950,11 +881,7 @@ jobs:
           "$FF_TOOLS" release-notes check-size --input notes.md --max-characters 120000
           test -s release-assets/checksums.txt
 
-      # The in-game updater's files: for each archive, a manifest signed
-      # with the game's update key (update-<channel>-<platform>.json) and,
-      # for a zip, a signed file index, so a player downloads only the
-      # files that changed. The secret is given to this step only. Before
-      # Cargo.toml has an update-key this writes nothing.
+      # Sign manifests and ZIP indexes for the archives present at publication.
       - name: Sign the update manifests
         env:
           HEARKEN_UPDATE_SECRET: ${{ secrets.HEARKEN_UPDATE_SECRET }}
@@ -963,6 +890,7 @@ jobs:
           "$FF_TOOLS" update-manifests --dir release-assets --tag "$TAG" --notes notes.md
 
       - name: Publish beta or alpha release
+        id: publish
         if: ${{ inputs.dry_run != true && needs.prepare.outputs.is_prerelease == 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -980,6 +908,8 @@ jobs:
           gh release create "$TAG" release-assets/* --notes-file notes.md \
             --title "Freight Fate $LABEL $(date -u +%Y-%m-%d)" \
             --prerelease --latest=false --target "$COMMIT_SHA"
+          id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" --jq .id)
+          echo "release_id=$id" >> "$GITHUB_OUTPUT"
 
       # Keep the release page to the last week of tester snapshots; testers
       # can still roll back that far. Tags stay (the notes step reads the
@@ -1025,3 +955,42 @@ jobs:
           gh release create "$TAG" "${assets[@]}" --notes-file notes.md \
             --title "Freight Fate $VERSION" \
             --latest --target "$COMMIT_SHA"
+
+  stable_release:
+    name: Release stable
+    needs: [prepare, build_windows, build_macos, build_linux, build_android]
+    if: needs.prepare.outputs.should_build == 'true' && needs.prepare.outputs.is_prerelease == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps: *publish_steps
+
+  attach_snapshot_macos:
+    name: Verify and attach snapshot for Mac
+    needs: [prepare, release, build_macos]
+    if: needs.prepare.outputs.is_prerelease == 'true' && needs.build_macos.outputs.artifact != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.prepare.outputs.commit_sha }}
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: ff-tools
+          path: ${{ runner.temp }}/ff-tools
+      - uses: actions/download-artifact@v7
+        with:
+          name: snapshot-macOS-arm64
+          path: mac-assets
+      - name: Verify the archive, sign the updater and attach to the original release
+        env:
+          COMMIT_SHA: ${{ needs.prepare.outputs.commit_sha }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          CHANNEL: ${{ needs.prepare.outputs.channel }}
+          RELEASE_ID: ${{ needs.release.outputs.release_id }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+          GH_TOKEN: ${{ github.token }}
+          HEARKEN_UPDATE_SECRET: ${{ secrets.HEARKEN_UPDATE_SECRET }}
+        run: bash .github/scripts/attach-snapshot-macos.sh
