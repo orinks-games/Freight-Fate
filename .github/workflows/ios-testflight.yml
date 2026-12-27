@@ -423,7 +423,7 @@ jobs:
 
       - name: Upload to TestFlight
         if: ${{ env.UPLOAD == 'true' }}
-        uses: apple-actions/upload-testflight-build@155ea93be9ee6d5186c71f660a612f5eddb14510 # v5
+        uses: apple-actions/upload-testflight-build@665328adbecbc3ad929d3da710696d928b8a7ba9 # v5
         with:
           app-path: build/ios/FreightFate.ipa
           app-type: ios
