@@ -31445,7 +31445,9 @@ msgstr "Stanowisko celne za {short_distance_text}."
 #. placeholders: {short_distance_text}
 msgid "Customs booth in {short_distance_text}. Stop at the booth."
 msgstr ""
-"Stanowisko celne za {short_distance_text}. Zatrzymaj się przy stanowisku."
+"Stanowisko celne za {short_distance_text}. Zatrzymaj się przy "
+"stanowisku.Stanowisko celne za {short_distance_text}. Zatrzymaj się przy "
+"stanowisku."
 
 #. one sentence of a longer line
 msgid "Stop at the booth."
@@ -32944,6 +32946,10 @@ msgid ""
 "signal {signal_verb} for {name}, in {distance_text}{ramp_ending_clause}"
 msgstr ""
 "sygnał {signal_verb}: {name}, za {distance_text}{ramp_ending_clause}"
+
+#. placeholders: {distance_text}
+msgid "stop at the customs booth in {distance_text}"
+msgstr "za {distance_text} zatrzymaj się przy stanowisku celnym"
 
 #. placeholders: {shut}, {keep}
 msgid "{shut} lane closed, merge {keep}"

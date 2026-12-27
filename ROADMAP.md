@@ -6682,15 +6682,14 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       Realistic too; the scale's rule keeps the stop the driver's there. The
       co-driver is left out (a clearance needs the player). Regression:
       `states_driving_border_assist`.
-- [ ] (Found along the way) The customs booth approach is an implicit state
-      machine: three string keys in the enforcement events (notice,
-      reminder, booth), the pending clearance and the reminder's real-time
-      hold. Make it one `BoothApproach` enum in `ff-core` (Ahead, Noticed,
-      Reminded, Stopped, Ran, Cleared) so the agent server's `status` reports
-      it and a scenario can set it. No defect came from it yet. Left open
-      by the All assists booth stop (2026-11-28): the enum, its table, the
-      status key and the scenario tag would have more than doubled that
-      change, which keeps to the existing keys.
+- [x] (Found along the way) Customs booth warnings (2026-12-27).
+      A busy voice keeps the stop instruction in both directions. Resuming
+      near the booth restores the warning and the time to brake. An
+      unfinished inspection reopens with the officer. U reports the
+      remaining distance. `BoothApproach` tracks each port separately,
+      from the first call through clearance. The agent's `status` reports
+      `booth_approach`. Stage a border with `start_at` and `lead_mi` for
+      the notice or reminder. Regression coverage in `states_driving_border`.
 
 Automated evidence: the four `test_alcan_phase_a_*` cases (including the
 Tok–Delta Junction–Fairbanks split), `test_alcan_phase_b1_tok_cutoff_glenn_to_anchorage`,
