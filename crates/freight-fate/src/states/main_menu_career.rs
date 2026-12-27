@@ -1,9 +1,12 @@
-//! Career start, home region, and home city menu states (port of
-//! `freight_fate/states/main_menu_career.py`).
+//! Career start, home country, home region, and home city menu states
+//! (port of `freight_fate/states/main_menu_career.py`).
 
 use std::collections::BTreeMap;
 
-use ff_core::data::regions::{canada_picker_group, canada_picker_label, region_label};
+use ff_core::data::regions::{
+    canada_picker_group, canada_picker_kind, canada_picker_label, region_label,
+    CanadianDivisionKind,
+};
 use ff_core::models::carriers::{home_terminal_city_for, is_offerable_home_city};
 use ff_core::models::profile::{
     find_save_path, is_pre_1_9_save_file, newer_career_file, Profile, DEFAULT_CITY,
@@ -41,7 +44,8 @@ pub fn region_menu_name(region: &str) -> String {
 
 /// Choose among the carriers that hire in the picked home city.
 ///
-/// The last step of a new career: region, then home city, then this list.
+/// The last step of a new career: country, region, then home city, then
+/// this list.
 /// Only carriers that hire there are listed (nationals across the lower 48,
 /// regionals within their hiring radius), and each row says where the truck
 /// starts -- the carrier's nearest terminal, where new hires do orientation
@@ -124,6 +128,7 @@ impl CareerStartState {
         ctx.pop_state_with(true, false); // this carrier picker
         ctx.pop_state_with(true, false); // city picker
         ctx.pop_state_with(true, false); // region picker
+        ctx.pop_state_with(true, false); // country picker
         ctx.pop_state_with(true, false); // name entry
         let loaded_over = if existing.contains(&name.to_lowercase()) {
             format!("Loaded over existing driver named {name}. ")
@@ -207,42 +212,218 @@ impl Menu for CareerStartState {
 
 impl_state_for_menu!(CareerStartState);
 
+/// The country a new career's home is in: the first of the new-career
+/// pickers.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum HomeCountry {
+    UnitedStates,
+    Canada,
+}
+
+impl HomeCountry {
+    /// The country a picker row key ([`picker_region`]) belongs to.
+    pub fn of_region(region: &str) -> Self {
+        if canada_picker_label(region).is_some() {
+            HomeCountry::Canada
+        } else {
+            HomeCountry::UnitedStates
+        }
+    }
+
+    /// The country a city is in.
+    pub fn of_city(city: &ff_core::data::world_models::City) -> Self {
+        if city.country.eq_ignore_ascii_case("CA") {
+            HomeCountry::Canada
+        } else {
+            HomeCountry::UnitedStates
+        }
+    }
+}
+
+/// Pick the country where a brand-new career begins.
+///
+/// The first of four levels: the country opens a [`HomeTerminalState`]
+/// listing that country's regions (the United States) or provinces and
+/// territories (Canada), then a [`HomeCityState`], then the carriers that
+/// hire there. The focus starts on the country of [`DEFAULT_CITY`].
+pub struct HomeCountryState {
+    menu: MenuCore<Self>,
+    pub driver_name: String,
+    cities_by_region: BTreeMap<String, Vec<String>>,
+}
+
+impl HomeCountryState {
+    pub fn new(ctx: &GameContext, driver_name: &str) -> Self {
+        let cities_by_region = offerable_cities_by_region(ctx);
+        let mut menu = MenuCore::new("Home country")
+            .with_intro_help(
+                "Up and Down, Home and End, or a typed letter pick a country. Enter opens it, Escape goes back.",
+            )
+            .with_touch_help(
+                "Flick right or left to pick a country. Double tap opens it. Flick down with two fingers to go back.",
+            );
+        let default = ctx
+            .world
+            .cities
+            .get(DEFAULT_CITY)
+            .map(HomeCountry::of_city)
+            .unwrap_or(HomeCountry::UnitedStates);
+        let state = Self {
+            menu: MenuCore::default(),
+            driver_name: driver_name.to_string(),
+            cities_by_region,
+        };
+        if let Some(index) = state.countries().iter().position(|c| *c == default) {
+            menu.index = index;
+        }
+        Self { menu, ..state }
+    }
+
+    /// The countries with an offerable home city, in menu order.
+    pub fn countries(&self) -> Vec<HomeCountry> {
+        [HomeCountry::UnitedStates, HomeCountry::Canada]
+            .into_iter()
+            .filter(|c| self.regions_in(*c).next().is_some())
+            .collect()
+    }
+
+    fn regions_in(&self, country: HomeCountry) -> impl Iterator<Item = &String> + '_ {
+        self.cities_by_region
+            .keys()
+            .filter(move |r| HomeCountry::of_region(r) == country)
+    }
+
+    /// Every city the new-career pickers offer, in both countries.
+    pub fn offered_cities(&self) -> Vec<String> {
+        self.cities_by_region.values().flatten().cloned().collect()
+    }
+
+    fn pick(&mut self, ctx: &mut GameContext, country: HomeCountry) {
+        ctx.push_state(HomeTerminalState::new(ctx, &self.driver_name, country));
+    }
+
+    /// The Canada row's label and help: how many provinces and territories
+    /// have a home city.
+    fn canada_row(&self) -> (String, String) {
+        let (mut p, mut t) = (0, 0);
+        for region in self.regions_in(HomeCountry::Canada) {
+            match canada_picker_kind(region) {
+                Some(CanadianDivisionKind::Territory) => t += 1,
+                _ => p += 1,
+            }
+        }
+        canada_country_row(p, t)
+    }
+}
+
+/// The Canada row of the Home country menu for `p` provinces and `t`
+/// territories with a home city. Each count is a whole sentence, so a
+/// catalog has every form.
+fn canada_country_row(p: usize, t: usize) -> (String, String) {
+    let n = p + t;
+    let label = match (n, t) {
+        (1, 0) => "Canada, 1 province".to_string(),
+        (n, 0) => format!("Canada, {n} provinces"),
+        (n, _) => format!("Canada, {n} provinces and territories"),
+    };
+    let help = match (p, t) {
+        (1, 0) => "Home cities in 1 province.".to_string(),
+        (p, 0) => format!("Home cities in {p} provinces."),
+        (1, 1) => "Home cities in 1 province and 1 territory.".to_string(),
+        (1, t) => format!("Home cities in 1 province and {t} territories."),
+        (p, 1) => format!("Home cities in {p} provinces and 1 territory."),
+        (p, t) => format!("Home cities in {p} provinces and {t} territories."),
+    };
+    (label, help)
+}
+
+impl Menu for HomeCountryState {
+    fn menu(&self) -> &MenuCore<Self> {
+        &self.menu
+    }
+
+    fn menu_mut(&mut self) -> &mut MenuCore<Self> {
+        &mut self.menu
+    }
+
+    fn announce_entry(&mut self, ctx: &mut GameContext) {
+        ctx.say("Home country for your new career.");
+        let current = self.current_text(ctx);
+        ctx.say_with(current, Say::queued().review(false));
+    }
+
+    fn build_items(&mut self, _ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
+        self.countries()
+            .into_iter()
+            .map(|country| {
+                let (label, help) = match country {
+                    HomeCountry::UnitedStates => {
+                        let n = self.regions_in(country).count();
+                        (
+                            format!("United States, {n} regions"),
+                            format!("{n} home regions where a carrier is hiring."),
+                        )
+                    }
+                    HomeCountry::Canada => self.canada_row(),
+                };
+                MenuItem::new(label, move |s: &mut Self, ctx| s.pick(ctx, country)).help(help)
+            })
+            .collect()
+    }
+}
+
+impl_state_for_menu!(HomeCountryState);
+
 /// Pick the region of the country where a brand-new career begins.
 ///
-/// Region selection is the first of three levels: choosing a region opens a
-/// [`HomeCityState`] listing only that region's offerable home cities, then
-/// the carriers that hire there. Only cities where some carrier hires
-/// (`is_offerable_home_city`) are listed; Alaska has its own row
-/// ([`ALASKA_PICKER_REGION`]) and Canada a row per province group; a region
-/// with no offerable city is left out.
+/// Region selection is the second of four levels: choosing a region opens
+/// a [`HomeCityState`] listing only that region's offerable home cities,
+/// then the carriers that hire there. Only cities where some carrier hires
+/// (`is_offerable_home_city`) are listed. In the United States, Alaska has
+/// its own row ([`ALASKA_PICKER_REGION`]); Canada lists one row per
+/// province or territory. A region with no offerable city is left out.
 pub struct HomeTerminalState {
     menu: MenuCore<Self>,
     pub driver_name: String,
+    pub country: HomeCountry,
     cities_by_region: BTreeMap<String, Vec<String>>,
     regions: Vec<String>,
 }
 
 impl HomeTerminalState {
-    pub fn new(ctx: &GameContext, driver_name: &str) -> Self {
-        let cities_by_region = offerable_cities_by_region(ctx);
+    pub fn new(ctx: &GameContext, driver_name: &str, country: HomeCountry) -> Self {
+        let cities_by_region: BTreeMap<String, Vec<String>> = offerable_cities_by_region(ctx)
+            .into_iter()
+            .filter(|(region, _)| HomeCountry::of_region(region) == country)
+            .collect();
         let mut regions: Vec<String> = cities_by_region.keys().cloned().collect();
         regions.sort_by_key(|r| region_menu_name(r));
+        let mut menu = match country {
+            HomeCountry::UnitedStates => MenuCore::new("Home region").with_intro_help(
+                "Up and Down, Home and End, or a typed letter pick a region. Enter opens its home cities, Escape goes back.",
+            ),
+            HomeCountry::Canada => MenuCore::new("Home province or territory")
+                .with_intro_help(
+                    "Up and Down, Home and End, or a typed letter pick a province or territory. Enter opens its home cities, Escape goes back.",
+                )
+                .with_touch_help(
+                    "Flick right or left to pick a province or territory. Double tap opens its home cities. Flick down with two fingers to go back.",
+                ),
+        };
         let default = ctx.world.cities.get(DEFAULT_CITY).map(picker_region);
-        let mut menu = MenuCore::new("Home region").with_intro_help(
-            "Up and Down, Home and End, or a typed letter pick a region. Enter opens its home cities, Escape goes back.",
-        );
         if let Some(index) = default.and_then(|d| regions.iter().position(|r| *r == d)) {
             menu.index = index;
         }
         Self {
             menu,
             driver_name: driver_name.to_string(),
+            country,
             cities_by_region,
             regions,
         }
     }
 
-    /// Every city this picker offers, across all regions.
+    /// Every city this picker offers, across its regions.
     pub fn offered_cities(&self) -> Vec<String> {
         self.cities_by_region.values().flatten().cloned().collect()
     }
@@ -257,14 +438,42 @@ impl HomeTerminalState {
     }
 }
 
+/// A Canadian row's help: the province or territory, which it is, and how
+/// many home cities it has. Whole sentences, so a catalog has each form.
+fn canadian_row_help(region: &str, count: usize) -> String {
+    let name = region_menu_name(region);
+    let territory = canada_picker_kind(region) == Some(CanadianDivisionKind::Territory);
+    match (territory, region == "ca_northwest_territories", count) {
+        (_, true, 1) => {
+            "The Northwest Territories, a territory. 1 home city where a carrier is hiring."
+                .to_string()
+        }
+        (_, true, count) => format!(
+            "The Northwest Territories, a territory. {count} home cities where a carrier is hiring."
+        ),
+        (true, false, 1) => {
+            format!("{name}, a territory. 1 home city where a carrier is hiring.")
+        }
+        (true, false, count) => {
+            format!("{name}, a territory. {count} home cities where a carrier is hiring.")
+        }
+        (false, false, 1) => {
+            format!("{name}, a province. 1 home city where a carrier is hiring.")
+        }
+        (false, false, count) => {
+            format!("{name}, a province. {count} home cities where a carrier is hiring.")
+        }
+    }
+}
+
 /// The home region picker's row for Alaska. The map files Alaska under the
 /// Pacific Northwest for weather, so a player looking for Anchorage found it
 /// only inside that region; the picker gives it a row of its own.
 pub const ALASKA_PICKER_REGION: &str = "alaska";
 
 /// The region a home city is listed under in the picker: Alaska and each
-/// Canadian province group have rows of their own, worked out from the
-/// state or province; every other city its weather region.
+/// Canadian province or territory have rows of their own, worked out from
+/// the state or province; every other city its weather region.
 pub(crate) fn picker_region(city: &ff_core::data::world_models::City) -> String {
     if city.state_code.eq_ignore_ascii_case("AK") {
         ALASKA_PICKER_REGION.to_string()
@@ -312,7 +521,10 @@ impl Menu for HomeTerminalState {
     }
 
     fn announce_entry(&mut self, ctx: &mut GameContext) {
-        ctx.say("Home region for your new career.");
+        ctx.say(match self.country {
+            HomeCountry::UnitedStates => "Home region for your new career.",
+            HomeCountry::Canada => "Home province or territory for your new career.",
+        });
         let current = self.current_text(ctx);
         ctx.say_with(current, Say::queued().review(false));
     }
@@ -333,6 +545,10 @@ impl Menu for HomeTerminalState {
                     format!("{place}, {count} cities"),
                     format!("{place}, {count} home cities where a carrier is hiring."),
                 )
+            };
+            let help = match self.country {
+                HomeCountry::UnitedStates => help,
+                HomeCountry::Canada => canadian_row_help(region, count),
             };
             let r = region.clone();
             items.push(
@@ -408,6 +624,13 @@ impl Menu for HomeCityState {
                 continue;
             };
             let place = city.spoken_qualified();
+            // A region spans states, so its rows name the state; inside one
+            // province or territory the city name is the row, and the help
+            // keeps the full place.
+            let label = match HomeCountry::of_region(&self.region) {
+                HomeCountry::Canada => city.name.clone(),
+                HomeCountry::UnitedStates => place.clone(),
+            };
             let count = hiring_carrier_count_for_home_city(ctx.world, key);
             let noun = if count == 1 {
                 "carrier hires"
@@ -416,7 +639,7 @@ impl Menu for HomeCityState {
             };
             let k = key.clone();
             items.push(
-                MenuItem::new(place.clone(), move |s: &mut Self, ctx| s.pick(ctx, &k))
+                MenuItem::new(label, move |s: &mut Self, ctx| s.pick(ctx, &k))
                     .help(format!("Home in {place}. {count} {noun} here.")),
             );
         }

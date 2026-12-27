@@ -43,6 +43,12 @@ pub struct LinkWay {
     pub destination_fr: String,
     pub destination_ref_en: String,
     pub destination_ref_fr: String,
+    /// `destination:street`: the street the ramp lands on, as the sign
+    /// prints it beside the places.
+    pub destination_street: String,
+    /// `destination:ref:to`: the roads a sign marks "To" (reached by way of
+    /// the road the ramp lands on).
+    pub destination_ref_to: String,
     /// `maxspeed:advisory` resolved for travel along the way's node order,
     /// and against it.
     pub advisory_along: Option<f64>,
@@ -58,8 +64,24 @@ pub struct Control {
     pub kind: &'static str,
 }
 
-/// Per junction node, the node before and after it on each road through it.
-pub type Neighbours = HashMap<i64, Vec<(Option<i64>, Option<i64>)>>;
+/// One motorway or trunk way through a junction node: the node before and
+/// after it in the direction traffic moves (either may be absent at a way
+/// end), and whether traffic moves both ways on the way (an undivided
+/// road, or a trunk with no `oneway` tag), so either way of travel passes.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Through {
+    pub before: Option<i64>,
+    pub after: Option<i64>,
+    pub two_way: bool,
+    /// The way's `ref` (its road numbers, `;`-separated), or empty.
+    pub road: String,
+    /// The way is a `motorway_link`: a junction on a connector the leg
+    /// drives (US 23 to I-96 West by Brighton, exit 147).
+    pub link: bool,
+}
+
+/// Per junction node, each road through it.
+pub type Neighbours = HashMap<i64, Vec<Through>>;
 
 /// Everything the exit bake reads from OpenStreetMap.
 #[derive(Debug, Default)]
@@ -79,6 +101,29 @@ pub struct RawNetwork {
     /// For each junction node, the motorway and trunk ways through it as the
     /// node before and after it (either may be absent at a way end).
     pub junction_neighbours: Neighbours,
+    /// `highway=trunk_link` ways. Kept apart from `links`, which hold the
+    /// ramp graph the ramp facts walk: a trunk link is a public road there
+    /// (a ramp ends where it meets one). Only the sign read walks them, for
+    /// an exit whose ramp is tagged a trunk link (Quebec's A-20 exit 35).
+    pub trunk_links: Vec<LinkWay>,
+    /// Motorway ways that start at a junction node and carry destination
+    /// tags: an exit ramp tagged `highway=motorway` (I-24 exit 178 at
+    /// Chattanooga), keyed by that junction node. Read for its sign only.
+    pub branches: HashMap<i64, Vec<LinkWay>>,
+    /// The motorway ways running on from each node where one starts, in
+    /// travel order: how far a branch goes after its first way.
+    pub motorway_onward: HashMap<i64, Vec<Vec<i64>>>,
+    /// Trunk-link nodes on a motorway or trunk way: where a trunk-link
+    /// ramp leaves or rejoins the road.
+    pub trunk_link_gores: HashSet<i64>,
+    /// Exit junctions that only ramp ways carry: a connector's own exits,
+    /// whose ramps leave a ramp rather than a motorway (see
+    /// [`Through::link`]).
+    pub link_junctions: HashSet<i64>,
+    /// The `ref` of each way asked for by id (the ways the legs' lane
+    /// segments say the archived route follows), for telling the leg's own
+    /// road from a parallel one.
+    pub way_roads: HashMap<i64, String>,
     pub locs: HashMap<i64, (f64, f64)>,
 }
 
@@ -172,11 +217,77 @@ fn tagged_nodes_of(block: &PrimitiveBlock) -> Vec<TaggedNode> {
 
 enum MotorwayWay {
     Link(LinkWay),
-    Motorway(Vec<i64>),
-    Trunk(Vec<i64>),
+    TrunkLink(LinkWay),
+    Motorway(MainWay),
+    Trunk(MainWay),
+    /// Any other road asked for by id: its `ref`.
+    Road(i64, String),
 }
 
-fn motorway_ways_of(block: &PrimitiveBlock) -> Vec<MotorwayWay> {
+/// A motorway or trunk way, as the junction pass reads it.
+struct MainWay {
+    id: i64,
+    road: String,
+    refs: Vec<i64>,
+    oneway: Oneway,
+    /// Its sign tags, when it carries any (see [`RawNetwork::branches`]).
+    sign: Option<LinkWay>,
+}
+
+/// The sign and advisory tags of a ramp way.
+fn link_way(refs: Vec<i64>, tags: &[(&str, &str)]) -> LinkWay {
+    let get = |key: &str| {
+        tags.iter()
+            .find(|(k, _)| *k == key)
+            .map(|(_, v)| *v)
+            .unwrap_or("")
+    };
+    let advisory = |suffix: &str| {
+        [
+            format!("maxspeed:advisory:{suffix}"),
+            "maxspeed:advisory".into(),
+        ]
+        .iter()
+        .find_map(|key| parse_advisory_mph(get(key)))
+    };
+    LinkWay {
+        refs,
+        oneway: Oneway::parse(get("oneway")),
+        destination: crate::world::spoken_name::spoken_name(
+            get("destination"),
+            Some(get("destination:en")),
+        ),
+        destination_ref: get("destination:ref").trim().to_string(),
+        destination_en: get("destination:lang:en").trim().to_string(),
+        destination_fr: get("destination:lang:fr").trim().to_string(),
+        destination_ref_en: get("destination:ref:lang:en").trim().to_string(),
+        destination_ref_fr: get("destination:ref:lang:fr").trim().to_string(),
+        destination_street: get("destination:street").trim().to_string(),
+        destination_ref_to: get("destination:ref:to").trim().to_string(),
+        advisory_along: advisory("forward"),
+        advisory_against: advisory("backward"),
+    }
+}
+
+impl LinkWay {
+    /// Whether the way carries any sign tag the read uses.
+    pub fn signed(&self) -> bool {
+        [
+            &self.destination,
+            &self.destination_ref,
+            &self.destination_en,
+            &self.destination_fr,
+            &self.destination_ref_en,
+            &self.destination_ref_fr,
+            &self.destination_street,
+            &self.destination_ref_to,
+        ]
+        .iter()
+        .any(|t| !t.trim().is_empty())
+    }
+}
+
+fn motorway_ways_of(block: &PrimitiveBlock, wanted_ways: &HashSet<i64>) -> Vec<MotorwayWay> {
     let mut out = Vec::new();
     for group in block.groups() {
         for way in group.ways() {
@@ -188,39 +299,34 @@ fn motorway_ways_of(block: &PrimitiveBlock) -> Vec<MotorwayWay> {
                 }
                 tags.push((k, v));
             }
+            let road = || {
+                tags.iter()
+                    .find(|(k, _)| *k == "ref")
+                    .map(|(_, v)| v.trim().to_string())
+                    .unwrap_or_default()
+            };
+            let main = |tags: &[(&str, &str)]| {
+                let sign = link_way(way.refs().collect(), tags);
+                MainWay {
+                    id: way.id(),
+                    road: road(),
+                    refs: way.refs().collect(),
+                    oneway: sign.oneway,
+                    sign: sign.signed().then_some(sign),
+                }
+            };
             match highway {
-                "motorway" => out.push(MotorwayWay::Motorway(way.refs().collect())),
-                "trunk" => out.push(MotorwayWay::Trunk(way.refs().collect())),
+                "motorway" => out.push(MotorwayWay::Motorway(main(&tags))),
+                "trunk" => out.push(MotorwayWay::Trunk(main(&tags))),
                 "motorway_link" => {
-                    let get = |key: &str| {
-                        tags.iter()
-                            .find(|(k, _)| *k == key)
-                            .map(|(_, v)| *v)
-                            .unwrap_or("")
-                    };
-                    let advisory = |suffix: &str| {
-                        [
-                            format!("maxspeed:advisory:{suffix}"),
-                            "maxspeed:advisory".into(),
-                        ]
-                        .iter()
-                        .find_map(|key| parse_advisory_mph(get(key)))
-                    };
-                    out.push(MotorwayWay::Link(LinkWay {
-                        refs: way.refs().collect(),
-                        oneway: Oneway::parse(get("oneway")),
-                        destination: crate::world::spoken_name::spoken_name(
-                            get("destination"),
-                            Some(get("destination:en")),
-                        ),
-                        destination_ref: get("destination:ref").trim().to_string(),
-                        destination_en: get("destination:lang:en").trim().to_string(),
-                        destination_fr: get("destination:lang:fr").trim().to_string(),
-                        destination_ref_en: get("destination:ref:lang:en").trim().to_string(),
-                        destination_ref_fr: get("destination:ref:lang:fr").trim().to_string(),
-                        advisory_along: advisory("forward"),
-                        advisory_against: advisory("backward"),
-                    }));
+                    out.push(MotorwayWay::Link(link_way(way.refs().collect(), &tags)))
+                }
+                "trunk_link" => out.push(MotorwayWay::TrunkLink(link_way(
+                    way.refs().collect(),
+                    &tags,
+                ))),
+                _ if wanted_ways.contains(&way.id()) => {
+                    out.push(MotorwayWay::Road(way.id(), road()))
                 }
                 _ => {}
             }
@@ -286,7 +392,7 @@ fn timed<T>(label: &str, path: &Path, f: impl FnOnce() -> Result<T>) -> Result<T
 
 /// Read the ramp network from every extract. Overlapping extracts are fine:
 /// node ids are global, so a node or way seen twice is kept once.
-pub fn read_network(paths: &[impl AsRef<Path>]) -> Result<RawNetwork> {
+pub fn read_network(paths: &[impl AsRef<Path>], wanted_ways: &HashSet<i64>) -> Result<RawNetwork> {
     let mut net = RawNetwork::default();
     let mut seen_junction: HashSet<i64> = HashSet::new();
     let mut seen_control: HashSet<i64> = HashSet::new();
@@ -318,29 +424,117 @@ pub fn read_network(paths: &[impl AsRef<Path>]) -> Result<RawNetwork> {
     let mut motorway_nodes: HashSet<i64> = HashSet::new();
     let mut trunk_nodes: HashSet<i64> = HashSet::new();
     let mut seen_links: HashSet<Vec<i64>> = HashSet::new();
+    let mut seen_trunk_links: HashSet<Vec<i64>> = HashSet::new();
     for path in paths {
         let path = path.as_ref();
         let ways = timed("motorway and ramp ways", path, || {
-            each_block(path, motorway_ways_of)
+            each_block(path, |b| motorway_ways_of(b, wanted_ways))
         })?;
         for way in ways {
             let motorway = matches!(way, MotorwayWay::Motorway(_));
             match way {
                 MotorwayWay::Link(link) => {
                     if link.refs.len() >= 2 && seen_links.insert(link.refs.clone()) {
+                        // A ramp drawn as one-way runs in its node order
+                        // unless tagged against it.
+                        let reversed = link.oneway == Oneway::Reverse;
+                        let two_way = link.oneway == Oneway::Both;
+                        let refs = &link.refs;
+                        for (i, id) in refs.iter().enumerate() {
+                            if !junction_ids.contains(id) {
+                                continue;
+                            }
+                            let before = i.checked_sub(1).map(|b| refs[b]);
+                            let after = refs.get(i + 1).copied();
+                            let (before, after) = if reversed {
+                                (after, before)
+                            } else {
+                                (before, after)
+                            };
+                            let through = Through {
+                                before,
+                                after,
+                                two_way,
+                                road: String::new(),
+                                link: true,
+                            };
+                            let entry = net.junction_neighbours.entry(*id).or_default();
+                            if !entry.contains(&through) {
+                                entry.push(through);
+                            }
+                        }
                         net.links.push(link);
                     }
                 }
-                MotorwayWay::Motorway(refs) | MotorwayWay::Trunk(refs) => {
+                MotorwayWay::TrunkLink(link) => {
+                    if link.refs.len() >= 2 && seen_trunk_links.insert(link.refs.clone()) {
+                        net.trunk_links.push(link);
+                    }
+                }
+                MotorwayWay::Road(id, road) => {
+                    net.way_roads.insert(id, road);
+                }
+                MotorwayWay::Motorway(MainWay {
+                    id,
+                    road,
+                    refs,
+                    oneway,
+                    sign,
+                })
+                | MotorwayWay::Trunk(MainWay {
+                    id,
+                    road,
+                    refs,
+                    oneway,
+                    sign,
+                }) => {
+                    if wanted_ways.contains(&id) {
+                        net.way_roads.insert(id, road.clone());
+                    }
+                    // A motorway is one-way unless tagged otherwise; a trunk
+                    // is two-way unless tagged one-way.
+                    let (two_way, reversed) = match oneway {
+                        Oneway::Forward => (false, false),
+                        Oneway::Reverse => (false, true),
+                        Oneway::Both => (true, false),
+                        Oneway::Untagged => (!motorway, false),
+                    };
                     for (i, id) in refs.iter().enumerate() {
                         if junction_ids.contains(id) {
                             let before = i.checked_sub(1).map(|b| refs[b]);
                             let after = refs.get(i + 1).copied();
+                            let (before, after) = if reversed {
+                                (after, before)
+                            } else {
+                                (before, after)
+                            };
+                            let through = Through {
+                                before,
+                                after,
+                                two_way,
+                                road: road.clone(),
+                                link: false,
+                            };
                             let entry = net.junction_neighbours.entry(*id).or_default();
-                            if !entry.contains(&(before, after)) {
-                                entry.push((before, after));
+                            if !entry.contains(&through) {
+                                entry.push(through);
                             }
                         }
+                    }
+                    if let Some(sign) = sign.filter(|_| motorway && !reversed) {
+                        if refs.len() >= 2 && junction_ids.contains(&refs[0]) {
+                            let at = net.branches.entry(refs[0]).or_default();
+                            if !at.iter().any(|b| b.refs == sign.refs) {
+                                at.push(sign);
+                            }
+                        }
+                    }
+                    if motorway && refs.len() >= 2 && !two_way {
+                        let mut along = refs.clone();
+                        if reversed {
+                            along.reverse();
+                        }
+                        net.motorway_onward.entry(along[0]).or_default().push(along);
                     }
                     if motorway {
                         motorway_nodes.extend(refs);
@@ -353,6 +547,14 @@ pub fn read_network(paths: &[impl AsRef<Path>]) -> Result<RawNetwork> {
     }
     // The extracts' block order is not fixed, so sort for a stable bake.
     net.links.sort_by(|a, b| a.refs.cmp(&b.refs));
+    net.trunk_links.sort_by(|a, b| a.refs.cmp(&b.refs));
+    for at in net.branches.values_mut() {
+        at.sort_by(|a, b| a.refs.cmp(&b.refs));
+    }
+    for at in net.motorway_onward.values_mut() {
+        at.sort();
+        at.dedup();
+    }
     let link_nodes: HashSet<i64> = net.links.iter().flat_map(|w| w.refs.clone()).collect();
     net.mainline = link_nodes
         .iter()
@@ -363,6 +565,18 @@ pub fn read_network(paths: &[impl AsRef<Path>]) -> Result<RawNetwork> {
         .iter()
         .copied()
         .filter(|n| trunk_nodes.contains(n))
+        .collect();
+    net.trunk_link_gores = net
+        .trunk_links
+        .iter()
+        .flat_map(|w| w.refs.iter().copied())
+        .filter(|n| motorway_nodes.contains(n) || trunk_nodes.contains(n))
+        .collect();
+    net.link_junctions = net
+        .junction_neighbours
+        .iter()
+        .filter(|(_, ts)| ts.iter().all(|t| t.link))
+        .map(|(id, _)| *id)
         .collect();
     drop(motorway_nodes);
     drop(trunk_nodes);
@@ -381,10 +595,17 @@ pub fn read_network(paths: &[impl AsRef<Path>]) -> Result<RawNetwork> {
     }
 
     let mut wanted = link_nodes;
-    for pairs in net.junction_neighbours.values() {
-        for (a, b) in pairs {
-            wanted.extend(a.iter().chain(b.iter()));
+    for through in net.junction_neighbours.values() {
+        for t in through {
+            wanted.extend(t.before.iter().chain(t.after.iter()));
         }
+    }
+    for way in net
+        .trunk_links
+        .iter()
+        .chain(net.branches.values().flatten())
+    {
+        wanted.extend(way.refs.iter().copied());
     }
     for path in paths {
         let path = path.as_ref();

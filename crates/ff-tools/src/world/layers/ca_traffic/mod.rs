@@ -16,7 +16,15 @@
 //!
 //! ```text
 //! cargo tools ca-traffic [--only from:to;...] [--refresh] [--write]
+//! cargo tools ca-traffic --stored [--only from:to;...] [--write]
 //! ```
+//!
+//! `--stored` reads no table: it keeps each leg's stored count rows and
+//! sets only their `lanes` again from the leg's lane record, the one part
+//! of a row that moves when `osm-lanes` and `leg-lanes` re-read a leg. The
+//! map refresh runs it this way, so a provincial server that is down or has
+//! moved cannot fail a monthly run; the counts themselves are re-read
+//! yearly, when a province publishes a new table.
 
 pub mod matching;
 pub mod sources;
@@ -28,6 +36,7 @@ use matching::{assemble, leg_routes, Agency, Count, Vote};
 use crate::cli::{Args, Spec};
 use crate::pyjson::{Object, Value};
 use crate::util::Result;
+use crate::world::layers::hpms::traffic::lane_floor;
 use crate::world::layers::hpms::{today, Client};
 use crate::world::layers::{corridor_mut, highway, leg_id, leg_miles, Only, Route, Run};
 
@@ -35,7 +44,7 @@ use crate::world::layers::{corridor_mut, highway, leg_id, leg_miles, Only, Route
 /// leg is left to the estimate (a border approach, a bridge end).
 pub const UNREAD_TOLERANCE_MI: f64 = 10.0;
 
-const USAGE: &str = "usage: ca-traffic [--only from:to;from:to] [--refresh] [--write]";
+const USAGE: &str = "usage: ca-traffic [--only from:to;from:to] [--refresh | --stored] [--write]";
 
 /// A province that publishes no placeable table, and why, for the report.
 pub const UNREAD: &[(&str, &str)] = &[
@@ -124,11 +133,19 @@ pub fn main(argv: &[String]) -> Result<i32> {
         argv,
         &Spec {
             values: &["only"],
-            flags: &["write", "refresh"],
+            flags: &["write", "refresh", "stored"],
         },
     )
     .map_err(|e| format!("{e}\n{USAGE}"))?;
     let only = Only::parse(&args);
+    if args.flag("stored") {
+        if args.flag("refresh") {
+            return Err(format!(
+                "--stored reads no table, so it takes no --refresh\n{USAGE}"
+            ));
+        }
+        return stored_main(&only, args.flag("write"));
+    }
     let refresh = args.flag("refresh");
     let accessed = today();
 
@@ -284,6 +301,74 @@ pub fn main(argv: &[String]) -> Result<i32> {
     run.finish(args.flag("write"))
 }
 
+/// `--stored`: every Canadian leg's stored count rows, with `lanes` set
+/// again the way a read sets it, from the leg's lane record and the count.
+fn stored_main(only: &Only, write: bool) -> Result<i32> {
+    println!("Reading no table: the stored counts, with lanes from each leg's lane record.");
+    let mut run = Run::load()?;
+    let world = run.world.clone();
+    let (mut changed, mut same, mut none) = (0, 0, 0);
+    for leg in run.legs_mut()?.iter_mut() {
+        let id = leg_id(leg);
+        if !only.wants(&id) || !crate::world::country::leg_touches(&world, leg, "CA") {
+            continue;
+        }
+        let Some(rows) = leg
+            .get("corridor")
+            .and_then(|c| c.get("traffic_aadt"))
+            .and_then(Value::as_array)
+            .filter(|r| !r.is_empty())
+            .cloned()
+        else {
+            none += 1;
+            continue;
+        };
+        let divided = matches!(leg.get("divided"), Some(Value::Bool(true)));
+        let relaned = relane(&rows, divided, |m| lanes_at(leg, m));
+        if relaned == rows {
+            same += 1;
+        } else {
+            changed += 1;
+            corridor_mut(leg)?.insert("traffic_aadt", Value::Array(relaned));
+        }
+    }
+    println!(
+        "{changed} legs' lanes changed, {same} the same, {none} with no stored counts \
+         left to the estimate. No count was read; meta.ca_traffic_bake is unchanged."
+    );
+    run.finish(write)
+}
+
+/// Stored count rows with each row's `lanes` set again from `lanes_at`
+/// and the lane floor its count needs, as [`matching::assemble`] does. A
+/// row that then repeats the one before it (same count and lanes) is
+/// dropped, as a read would not have written it. Counts and sources stay.
+fn relane(rows: &[Value], divided: bool, lanes_at: impl Fn(f64) -> i64) -> Vec<Value> {
+    let mut out: Vec<Value> = Vec::new();
+    let mut last: Option<(f64, i64)> = None;
+    for row in rows {
+        let (Some(at_mi), Some(aadt)) = (
+            row.get("at_mi").and_then(Value::as_f64),
+            row.get("aadt").and_then(Value::as_f64),
+        ) else {
+            out.push(row.clone());
+            last = None;
+            continue;
+        };
+        let lanes = lanes_at(at_mi).max(lane_floor(aadt, divided)).max(1);
+        if last == Some((aadt, lanes)) {
+            continue;
+        }
+        last = Some((aadt, lanes));
+        let mut row = row.clone();
+        if let Value::Object(o) = &mut row {
+            o.insert("lanes", Value::from(lanes));
+        }
+        out.push(row);
+    }
+    out
+}
+
 /// True when two values differ at most in the dates an "Accessed
 /// YYYY-MM-DD" names inside their strings.
 fn same_but_dates(old: &Value, new: &Value) -> bool {
@@ -405,6 +490,42 @@ mod tests {
             "lanes" => 1_i64,
             "source" => format!("Read: a provincial table. Accessed {date}: https://example.org").as_str(),
         })])
+    }
+
+    fn row(at_mi: f64, aadt: f64, lanes: i64) -> Value {
+        Value::Object(crate::pyobj! {
+            "at_mi" => at_mi,
+            "aadt" => aadt,
+            "lanes" => lanes,
+            "source" => "Read: Ontario MTO AADT 2019. Accessed 2026-12-09: https://example.org",
+        })
+    }
+
+    #[test]
+    fn stored_rows_take_new_lanes_and_keep_their_counts() {
+        let rows = [
+            row(0.0, 20_000.0, 1),
+            row(10.0, 22_000.0, 1),
+            row(20.0, 120_000.0, 2),
+        ];
+        // The lane record now says two lanes each way to mile 15, then one.
+        let lanes = |m: f64| if m < 15.0 { 2 } else { 1 };
+        let out = relane(&rows, true, lanes);
+        let got: Vec<(f64, i64)> = out
+            .iter()
+            .map(|r| {
+                (
+                    r.get("aadt").and_then(Value::as_f64).unwrap(),
+                    r.get("lanes").and_then(Value::as_i64).unwrap(),
+                )
+            })
+            .collect();
+        // The 120,000 count keeps its floor of three lanes on a divided road.
+        assert_eq!(got, [(20_000.0, 2), (22_000.0, 2), (120_000.0, 3)]);
+        assert_eq!(out[0].get("source"), rows[0].get("source"));
+        // Lanes that make two rows the same leave one.
+        let flat = relane(&[row(0.0, 5_000.0, 1), row(5.0, 5_000.0, 2)], false, |_| 1);
+        assert_eq!(flat.len(), 1);
     }
 
     #[test]

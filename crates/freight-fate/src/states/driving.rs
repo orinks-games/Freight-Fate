@@ -1218,6 +1218,9 @@ pub struct DrivingState {
 
     // ---- driving.py: lifecycle -----------------------------------------------------------
     pub entered_once: bool,
+    /// This frame ran under the status screens (see
+    /// `State::keeps_drive_running`), so the covered-music tick skips it.
+    pub ran_under_screen: bool,
     /// The input device `trip.exit_hint` was chosen for.
     pub exit_hint_device: &'static str,
     /// The co-driver for this load, once one has been paired.

@@ -435,6 +435,8 @@ fn tools_list() -> Value {
              chain_stop (none, install, remove, tighten or repair: the roadside \
              chain stop the assist or the co-driver is making), chain_wear (the set's \
              wear in percent, at the truck's exact speed in mph), air (the air supply in psi), weather_service (nws, eccc or none: the live weather service for the truck's position), weather_station (the live report's station, its distance and how the condition was decided, or none), \
+             weather_source (live, loading, last_known, fallback or simulated: the source the trip last reported), \
+             weather_check (untried, first_check, rechecking, answered, held, too_old, failed or none: where the live weather checks for the truck's position stand), \
              brake (the service brake demand, 0 to 1, with \"cruise snubbing\" while \
              cruise holds the drums on), jake (the engine brake stage, 0 for off), and app (active, inactive or \
              background: where a phone app is, moved by app_event, with \

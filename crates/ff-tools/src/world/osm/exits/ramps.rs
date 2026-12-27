@@ -10,6 +10,8 @@
 
 use std::collections::HashSet;
 
+use ff_core::data::pavement::Ways;
+
 use super::discover::{gores_near, heading, ExitNodes, Snapper};
 use super::topo::Topo;
 
@@ -112,6 +114,20 @@ fn gore_forward(topo: &Topo, gore: i64, snapper: &Snapper) -> Option<bool> {
     Some(road.0 * ramp.0 + road.1 * ramp.1 >= 0.0)
 }
 
+/// The gores within [`FAR_END_M`] of an exit's junctions whose ramps serve
+/// its way of travel, nearest first: an exit read for one way takes only
+/// that side's ramps, the other side being the other way's record.
+pub fn side_gores(topo: &Topo, exit: &ExitNodes, snapper: &Snapper) -> Vec<(f64, i64)> {
+    gores_near(topo, exit, FAR_END_M)
+        .into_iter()
+        .filter(|(_, gore)| match exit.ways {
+            Ways::Both => true,
+            Ways::Forward => gore_forward(topo, *gore, snapper) == Some(true),
+            Ways::Reverse => gore_forward(topo, *gore, snapper) == Some(false),
+        })
+        .collect()
+}
+
 /// Read every ramp fact for one exit.
 pub fn ramp_facts(
     topo: &Topo,
@@ -121,7 +137,7 @@ pub fn ramp_facts(
 ) -> RampFacts {
     let mut facts = RampFacts::default();
     counts.exits += 1;
-    let gores = gores_near(topo, exit, FAR_END_M);
+    let gores = side_gores(topo, exit, snapper);
     if gores.is_empty() {
         counts.no_gore += 1;
     }
@@ -302,6 +318,7 @@ mod tests {
             at_mi: 34.5,
             exit_ref: "34".into(),
             name: String::new(),
+            ways: Ways::Both,
             nodes: vec![(2, 30.500, east)],
         };
         let facts = ramp_facts(&topo, &one, &snapper, &mut counts);
@@ -316,5 +333,20 @@ mod tests {
         assert_eq!(facts.backward.terminal.map(|t| t.0), Some(21));
         assert_eq!(facts.far_end, Some("surface"));
         assert_eq!(counts.both_terminals, 1);
+        // Read for one way of travel, an exit takes only that side's ramp.
+        let forward = ExitNodes {
+            ways: Ways::Forward,
+            ..both.clone()
+        };
+        let facts = ramp_facts(&topo, &forward, &snapper, &mut counts);
+        assert_eq!(facts.forward.terminal.map(|t| t.0), Some(11));
+        assert!(facts.backward.terminal.is_none());
+        let reverse = ExitNodes {
+            ways: Ways::Reverse,
+            ..both
+        };
+        let facts = ramp_facts(&topo, &reverse, &snapper, &mut counts);
+        assert!(facts.forward.terminal.is_none());
+        assert_eq!(facts.backward.terminal.map(|t| t.0), Some(21));
     }
 }

@@ -216,6 +216,12 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "exit-keep-corrections",
+        "put back the old exit records the kept exits ledger holds (--write, --check)",
+        world::layers::exits_kept::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "osm-refresh",
         "re-read the monthly OpenStreetMap layers from one cut, keep the pins, and gate the result",
         world::refresh::main,

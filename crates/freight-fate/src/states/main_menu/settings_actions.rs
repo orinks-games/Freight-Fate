@@ -397,6 +397,7 @@ impl SettingsCategoryState {
             "radio_volume" => &mut s.radio_volume,
             "weather_volume" => &mut s.weather_volume,
             "outside_volume" => &mut s.outside_volume,
+            "road_noise_volume" => &mut s.road_noise_volume,
             "road_surface_volume" => &mut s.road_surface_volume,
             "engine_volume" => &mut s.engine_volume,
             "ui_volume" => &mut s.ui_volume,

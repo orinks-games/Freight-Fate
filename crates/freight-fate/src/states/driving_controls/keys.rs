@@ -267,6 +267,8 @@ impl DrivingState {
                 // The AMT's manual-mode button: flips the transmission
                 // setting; the existing manual shift controls take over.
                 ctx.settings.automatic_transmission = !ctx.settings.automatic_transmission;
+                ctx.audio
+                    .play_with(ff_core::cab_sounds::SWITCH_ROCKER_KEY, 0.95, 0.0);
             }
             Action::Rest => {
                 if self.manual_facility_arrival_ready(ctx) {
@@ -347,6 +349,7 @@ impl DrivingState {
             Action::RadioCategoryPrev => self.jump_radio_category(ctx, -1),
             Action::RadioNowPlaying => self.speak_radio_now_playing(ctx),
             Action::RadioStatus => self.speak_radio_status(ctx),
+            Action::RadioApp => self.push_radio_app(ctx),
             Action::Accelerate | Action::Brake | Action::EmergencyBrake | Action::Straighten => {}
         }
     }

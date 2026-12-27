@@ -45,6 +45,8 @@ const SKIP_CALLS: &[&str] = &[
     "set",
     // A damage hit's cause goes to the log only.
     "add_damage_from",
+    // A feed request names its link for the log, never spoken.
+    "get_json",
 ];
 
 const FORMAT_MACROS: &[&str] = &["format", "write", "writeln", "format_args"];
@@ -87,6 +89,8 @@ const SKIP_PATH_PARTS: &[&str] = &[
     // Water kind words matched in map names; the crossing line is
     // translated by its "Crossing the " or "Crossing " lead-in.
     "/data/water_names",
+    // Live weather's retries and check states: log lines and status keys.
+    "/real_weather/retry", "/real_weather/check_state", "/real_weather/worker",
     // The carry-over state machine: save keys, never spoken.
     "/models/carryover.rs",
     // The profile's test modules: fixture names and keys.

@@ -44,6 +44,7 @@ pub mod boot_timing;
 mod career_badges;
 mod co_driver;
 pub mod context;
+mod covered_drive;
 #[cfg(windows)]
 mod crash_log;
 pub mod held_keys;
@@ -205,10 +206,6 @@ pub struct App {
     // join the SDL batch in `frame`, so they retain the normal held-key,
     // controller, speech and state-dispatch behavior.
     queued_player_input: Vec<InputEvent>,
-    /// Keys currently held via `queue_player_input` (e.g. autonomous road
-    /// observer) so SDL keyboard-state reconciliation does not drop them on
-    /// frames without new queued events.
-    queued_held_keys: std::collections::HashSet<crate::states::base::Key>,
     /// The role each held pad bumper was pressed as, under the Second layer
     /// bumper row (see `controller::bumpers`).
     bumper_roles: crate::controller::bumpers::BumperRoles,
@@ -340,6 +337,15 @@ pub struct DrivingObservation {
     /// "Barrie-Oro, 6.1 mi, code, station 6151064" ("none" with no live
     /// report or no station).
     pub weather_station: String,
+    /// The weather source as the trip last reported it (live, loading,
+    /// last_known, fallback or simulated) and where the live checks for the
+    /// truck's position stand (untried, first_check, rechecking, answered,
+    /// held, too_old, failed, or none).
+    pub weather_source: &'static str,
+    pub weather_check: &'static str,
+    /// The local area Alt+5 would name: its case (named, unspoken, none,
+    /// missing) and the name where there is one.
+    pub local_area: (&'static str, String),
     /// What is alive outside, and the bed playing for it ("none" if quiet).
     pub outside: ff_core::sim::outside::OutsideScene,
     pub outside_bed: &'static str,
@@ -680,6 +686,11 @@ impl PlayerInputFrame<'_> {
 
     pub fn driving_observation(&self) -> Option<DrivingObservation> {
         self.app.driving_observation()
+    }
+
+    /// The volume buses as they stand, for `observe`.
+    pub fn audio_mix(&self) -> Option<crate::audio::Buses> {
+        self.app.ctx.audio.mix()
     }
 
     /// The crossing of the load under way, for `status`: at the wheel on
@@ -1346,7 +1357,6 @@ impl App {
             clock: FrameClock::new(true),
             initial_state: None,
             queued_player_input: Vec::new(),
-            queued_held_keys: std::collections::HashSet::new(),
             bumper_roles: Default::default(),
             operator_keys_ignored: false,
             world_held: false,
@@ -1439,15 +1449,6 @@ impl App {
     }
 
     fn queue_player_input(&mut self, event: InputEvent) {
-        match &event {
-            InputEvent::KeyDown { key, .. } => {
-                self.queued_held_keys.insert(*key);
-            }
-            InputEvent::KeyUp { key, .. } => {
-                self.queued_held_keys.remove(key);
-            }
-            _ => {}
-        }
         self.queued_player_input.push(event);
     }
 
@@ -1619,6 +1620,12 @@ impl App {
             frost_level: drive.cab.windshield_frost(),
             fog_level: drive.cab.windshield_fog(),
             weather_service: drive.trip.weather.live_service(),
+            weather_source: drive.trip.weather_source_status,
+            weather_check: drive.trip.weather.live_check_key(),
+            local_area: {
+                let (kind, name, _) = drive.local_area_report(self.ctx.world);
+                (kind, name)
+            },
             weather_station: drive.trip.weather.live_report().map_or_else(
                 || "none".to_string(),
                 ff_core::sim::weather_report::describe_station,
@@ -2067,7 +2074,6 @@ impl App {
                 log::info!("window focus lost");
                 #[cfg(windows)]
                 win_keys::clear_physical_state();
-                self.queued_held_keys.clear();
                 self.ctx.release_toggle_pedal();
                 self.ctx.input.clear();
                 self.dispatch_to_state(event);
@@ -2204,9 +2210,17 @@ impl App {
             profile.live_calendar = live_calendar;
         }
         self.co_driver_step(dt);
+        let ran_covered = self.run_covered_drive(dt);
         if let Some(state) = self.ctx.state() {
-            state.borrow_mut().update(&mut self.ctx, dt);
-            self.ctx.run_deferred();
+            // A drive that ran under the screens and closed them has had
+            // its frame.
+            if !ran_covered
+                .as_ref()
+                .is_some_and(|drive| std::rc::Rc::ptr_eq(drive, &state))
+            {
+                state.borrow_mut().update(&mut self.ctx, dt);
+                self.ctx.run_deferred();
+            }
             // A screen with no presence of its own (Settings, help, the
             // drivers list over the pause menu) is still wherever the state
             // under it is. Reading the top alone signed a paused driver off
@@ -2316,6 +2330,7 @@ impl App {
         if self.operator_keys_ignored {
             events = without_operator_keys(events);
         }
+        let used_queued_input = !self.queued_player_input.is_empty();
         events.append(&mut self.queued_player_input);
         // Clock the held-key tracker before this frame's events: a screen
         // reader's re-injected press-and-release pairs are told apart from a
@@ -2347,12 +2362,11 @@ impl App {
                 probe.note(&self.ctx.input, event);
             }
         }
-        if !self.operator_keys_ignored {
+        if !self.operator_keys_ignored && !used_queued_input {
             if let Some(shell) = self.shell.as_ref() {
-                let queued_held = &self.queued_held_keys;
-                self.ctx.input.reconcile_held(|key| {
-                    queued_held.contains(&key) || shell.is_key_down(key).unwrap_or(true)
-                });
+                self.ctx
+                    .input
+                    .reconcile_held(|key| shell.is_key_down(key).unwrap_or(true));
             }
         }
         if let Some(probe) = self.key_probe.as_mut() {

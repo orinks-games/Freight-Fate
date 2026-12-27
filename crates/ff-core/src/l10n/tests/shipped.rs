@@ -662,18 +662,18 @@ fn shipped_catalogs_keep_loose_frames_off_whole_lines() {
     // and a carrier name was cut in two. Those entries are marked "leave
     // empty" in every language; these lines pin what they broke.
     for (code, tr) in shipped_catalogs() {
+        // Every catalog now translates the whole curve call: it must keep
+        // the direction its own "Sharp left" carries, never lose it.
         let curve = tr.translate("Sharp left, half a mile. Advise 35 miles per hour.");
-        if code == "pt_BR" {
-            assert!(
-                curve.starts_with("Curva fechada à esquerda, meia milha."),
-                "{code} failed to translate curve pacenote: {curve}"
-            );
-        } else {
-            assert!(
-                curve.starts_with("Sharp left, half a mile."),
-                "{code} lost the curve direction: {curve}"
-            );
-        }
+        let sharp_left = tr.translate("Sharp left");
+        assert!(
+            sharp_left != "Sharp left" && curve.contains(&*sharp_left),
+            "{code} lost the curve direction: {curve}"
+        );
+        assert!(
+            !curve.contains("Sharp") && !curve.contains("half a mile"),
+            "{code} left the curve call half English: {curve}"
+        );
         let start = tr.translate("Truck starts at Northstar Freight Lines Chicago terminal.");
         assert!(
             start.contains("Northstar Freight Lines Chicago terminal"),

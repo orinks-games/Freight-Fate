@@ -157,7 +157,13 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 ///
 /// 25: a facility street carries each change of limit along it
 /// (`limit_changes`).
-pub const FORMAT_VERSION: u32 = 25;
+///
+/// 26: a county run says whether it is spoken (`spoken`) and names the
+/// province a Canadian run lies in (`province`).
+///
+/// 27: an interchange says which direction of travel it is signed for
+/// (`ways`).
+pub const FORMAT_VERSION: u32 = 27;
 
 const HEADER_LEN: usize = 32;
 

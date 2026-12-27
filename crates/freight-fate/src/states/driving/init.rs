@@ -1014,6 +1014,7 @@ impl DrivingState {
             livestock_departure_said: false,
             livestock_hint_said: false,
             entered_once: false,
+            ran_under_screen: false,
             exit_hint_device: "",
             team: None,
             pending_team: None,

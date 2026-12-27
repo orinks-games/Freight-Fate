@@ -162,11 +162,19 @@ pub fn render(head: &Head, steps: &[Step], gate: Option<&GateResult>) -> String 
     let st = &g.stats;
     s.push_str("\n## Flags\n\n");
     let open_blocking = g.failing();
+    let still_ships = g
+        .found
+        .iter()
+        .filter(|f| matches!(f.status, Status::StillShips(..)))
+        .count();
     let _ = writeln!(
         s,
-        "{} flags. {open_blocking} are open on a blocking rule and fail the run. \
-         {} corrections ledger records were read as pins.\n",
+        "{} flags. {open_blocking} fail the run: {} open on a blocking rule, and \
+         {still_ships} refused readings the map still holds, which need the old value \
+         pinned in the layer's ledger. {} corrections ledger records were read as pins, \
+         each for its own layer only.\n",
         g.found.len(),
+        open_blocking - still_ships,
         g.pins
     );
     s.push_str(

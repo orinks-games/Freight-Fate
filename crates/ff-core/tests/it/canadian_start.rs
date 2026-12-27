@@ -3,7 +3,7 @@
 //! when it has a first load, the North regional serves the territories, and
 //! the owner-operator start has a Canadian twin leased to Longspur.
 
-use ff_core::data::regions::canada_picker_group;
+use ff_core::data::regions::{canada_picker_group, canada_picker_label};
 use ff_core::data::world::World;
 use ff_core::models::carriers::{carrier, carrier_catalog, has_first_load, is_offerable_home_city};
 use ff_core::models::start_options::{
@@ -151,6 +151,10 @@ fn every_canadian_city_has_a_province_row_and_no_us_city_has_one() {
     for (key, city) in &world.cities {
         let row = canada_picker_group(&city.state_code.to_ascii_uppercase());
         assert_eq!(row.is_some(), is_ca(world, key), "{key}");
+        // The row speaks the name the city data speaks for its province.
+        if let Some(row) = row {
+            assert_eq!(canada_picker_label(row), Some(city.state.as_str()), "{key}");
+        }
     }
 }
 

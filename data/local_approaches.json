@@ -70600,6 +70600,46 @@
         "Final gate or dock path is not turn-level sourced yet."
       ]
     },
+    "facility:forks-wa-us:lumber_paper:riverside-forest-products-forks-sawmill": {
+      "approach_miles": 2.2,
+      "city": "forks_wa_us",
+      "distance_to_road_mi": 0.15,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 47.97258,
+      "lon": -124.39987,
+      "name": "Riverside Forest Products Forks Sawmill",
+      "road": "Industrial Center",
+      "role": "lumber_paper",
+      "source_note": "Read: Riverside Forest Products' notice of construction to the Olympic Region Clean Air Agency for its Forks sawmill, phase 1 (https://www.orcaa.org/wp-content/uploads/Landau_Riverside-Forks-Sawmill-Phase-1-NOC-Application-120825.pdf, dated 2025-12-08, read 2026-12-22): 143 Sitkum-Sol Duc Road, Forks, WA 98331, at the Forks Industrial Park; green dimension lumber from hemlock and Douglas fir, logs arriving by truck (about 55 log trucks a day), chips and shavings leaving by truck. Open: Forks Forum and Peninsula Daily News report Riverside hiring 30 to 40 sawmill production and machine operator staff at the mill site in October 2026 (https://www.forksforum.com/2026/09/17/riverside-forest-products-to-host-hiring-event-in-forks/, read 2026-12-22); the start of production itself is not reported. Position read: the centroid of OpenStreetMap way 1424400340 (landuse=industrial, name Forks Industrial Park; OpenStreetMap planet file of 2026-12-14). Roles derived from the application: lumber out, chips out as bulk, logs in as bulk.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use Industrial Center for the local approach.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:forks-wa-us:retail_distribution:forks-outfitters-thriftway": {
+      "approach_miles": 2.1,
+      "city": "forks_wa_us",
+      "distance_to_road_mi": 0.06,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 47.94148,
+      "lon": -124.38697,
+      "name": "Forks Outfitters Thriftway",
+      "road": "South Forks Avenue (US 101)",
+      "role": "retail_distribution",
+      "source_note": "Read: OpenStreetMap node 710300426 (shop=supermarket, name Thriftway, check_date 2026-06-20; OpenStreetMap planet file of 2026-12-14) on South Forks Avenue (US 101); the store is listed as Forks Outfitters Thriftway Food Store, 950 S Forks Ave, Forks, WA 98331 (https://www.mapquest.com/us/washington/forks-outfitters-thriftway-food-store-651800839, read 2026-12-22). Roles derived: a grocery and general store receives dry and chilled freight and ships nothing.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use South Forks Avenue (US 101) for the local approach.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
     "facility:fort-collins-co-us:company_yard:fort-collins-company-yard": {
       "approach_miles": 2.3,
       "city": "fort_collins_co_us",
@@ -116900,183 +116940,83 @@
         "Final gate or dock path is not turn-level sourced yet."
       ]
     },
-    "facility:port-angeles-wa-us:cold_storage:port-angeles-cold-storage": {
-      "approach_miles": 2.5,
+    "facility:port-angeles-wa-us:lumber_paper:interfor-port-angeles-sawmill": {
+      "approach_miles": 5.3,
       "city": "port_angeles_wa_us",
-      "distance_to_road_mi": 0.0,
-      "estimated": true,
-      "fallback": true,
-      "fallback_reason": "Facility coordinate is representative, so approach is an estimated local road context rather than a real driveway or gate.",
-      "lat": 48.0991,
-      "lon": -123.4109,
-      "name": "Port Angeles Cold Storage",
-      "road": "a service road",
-      "role": "cold_storage",
-      "source_note": "Representative cold-storage facility; guided by FAF food flows and USDA refrigerated transport context. Generated offline as a representative Port Angeles metro-market facility; not a claim about a specific real-world shipper.",
-      "source_type": "representative_target_generated_context",
-      "target_type": "facility",
-      "turn_segments": [
-        "Use a service road for the local approach.",
-        "Final gate or dock path is not turn-level sourced yet."
-      ]
-    },
-    "facility:port-angeles-wa-us:company_yard:port-angeles-company-yard": {
-      "approach_miles": 2.8,
-      "city": "port_angeles_wa_us",
-      "distance_to_road_mi": 0.0,
-      "estimated": true,
-      "fallback": true,
-      "fallback_reason": "Facility coordinate is representative, so approach is an estimated local road context rather than a real driveway or gate.",
-      "lat": 48.1421,
-      "lon": -123.4121,
-      "name": "Port Angeles Company Yard",
-      "road": "a service road",
-      "role": "company_yard",
-      "source_note": "Representative company terminal or yard for the metro service area. Generated offline as a representative Port Angeles metro-market facility; not a claim about a specific real-world shipper.",
-      "source_type": "representative_target_generated_context",
-      "target_type": "facility",
-      "turn_segments": [
-        "Use a service road for the local approach.",
-        "Final gate or dock path is not turn-level sourced yet."
-      ]
-    },
-    "facility:port-angeles-wa-us:cross_dock:port-angeles-cross-dock": {
-      "approach_miles": 2.1,
-      "city": "port_angeles_wa_us",
-      "distance_to_road_mi": 0.0,
-      "estimated": true,
-      "fallback": true,
-      "fallback_reason": "Facility coordinate is representative, so approach is an estimated local road context rather than a real driveway or gate.",
-      "lat": 48.1141,
-      "lon": -123.4549,
-      "name": "Port Angeles Cross-Dock",
-      "road": "a service road",
-      "role": "cross_dock",
-      "source_note": "Representative cross-dock facility; guided by FAF metro logistics and border/gateway flows. Generated offline as a representative Port Angeles metro-market facility; not a claim about a specific real-world shipper.",
-      "source_type": "representative_target_generated_context",
-      "target_type": "facility",
-      "turn_segments": [
-        "Use a service road for the local approach.",
-        "Final gate or dock path is not turn-level sourced yet."
-      ]
-    },
-    "facility:port-angeles-wa-us:dry_warehouse:port-angeles-dry-warehouse": {
-      "approach_miles": 2.1,
-      "city": "port_angeles_wa_us",
-      "distance_to_road_mi": 0.0,
-      "estimated": true,
-      "fallback": true,
-      "fallback_reason": "Facility coordinate is representative, so approach is an estimated local road context rather than a real driveway or gate.",
-      "lat": 48.1187,
-      "lon": -123.4087,
-      "name": "Port Angeles Dry Warehouse",
-      "road": "a service road",
-      "role": "dry_warehouse",
-      "source_note": "Representative dry warehouse; guided by FAF metro-market freight flows. Generated offline as a representative Port Angeles metro-market facility; not a claim about a specific real-world shipper.",
-      "source_type": "representative_target_generated_context",
-      "target_type": "facility",
-      "turn_segments": [
-        "Use a service road for the local approach.",
-        "Final gate or dock path is not turn-level sourced yet."
-      ]
-    },
-    "facility:port-angeles-wa-us:farm_elevator:port-angeles-grain-elevator": {
-      "approach_miles": 2.1,
-      "city": "port_angeles_wa_us",
-      "distance_to_road_mi": 0.0,
-      "estimated": true,
-      "fallback": true,
-      "fallback_reason": "Facility coordinate is representative, so approach is an estimated local road context rather than a real driveway or gate.",
-      "lat": 48.1009,
-      "lon": -123.4267,
-      "name": "Port Angeles Grain Elevator",
-      "road": "a service road",
-      "role": "farm_elevator",
-      "source_note": "Representative farm elevator or ag terminal; guided by USDA grain truck indicators and FAF agriculture flows. Generated offline as a representative Port Angeles metro-market facility; not a claim about a specific real-world shipper.",
-      "source_type": "representative_target_generated_context",
-      "target_type": "facility",
-      "turn_segments": [
-        "Use a service road for the local approach.",
-        "Final gate or dock path is not turn-level sourced yet."
-      ]
-    },
-    "facility:port-angeles-wa-us:food_processor:port-angeles-food-processing-plant": {
-      "approach_miles": 2.1,
-      "city": "port_angeles_wa_us",
-      "distance_to_road_mi": 0.0,
-      "estimated": true,
-      "fallback": true,
-      "fallback_reason": "Facility coordinate is representative, so approach is an estimated local road context rather than a real driveway or gate.",
-      "lat": 48.1325,
-      "lon": -123.4457,
-      "name": "Port Angeles Food Processing Plant",
-      "road": "a service road",
-      "role": "food_processor",
-      "source_note": "Representative food processor; guided by FAF food flows and USDA agricultural transport context. Generated offline as a representative Port Angeles metro-market facility; not a claim about a specific real-world shipper.",
-      "source_type": "representative_target_generated_context",
-      "target_type": "facility",
-      "turn_segments": [
-        "Use a service road for the local approach.",
-        "Final gate or dock path is not turn-level sourced yet."
-      ]
-    },
-    "facility:port-angeles-wa-us:grocery_retail_dc:port-angeles-grocery-distribution-center": {
-      "approach_miles": 2.1,
-      "city": "port_angeles_wa_us",
-      "distance_to_road_mi": 0.0,
-      "estimated": true,
-      "fallback": true,
-      "fallback_reason": "Facility coordinate is representative, so approach is an estimated local road context rather than a real driveway or gate.",
-      "lat": 48.1211,
-      "lon": -123.4457,
-      "name": "Port Angeles Grocery Distribution Center",
-      "road": "a service road",
-      "role": "grocery_retail_dc",
-      "source_note": "Representative grocery and retail DC; guided by FAF commodity and metro-market framing. Generated offline as a representative Port Angeles metro-market facility; not a claim about a specific real-world shipper.",
-      "source_type": "representative_target_generated_context",
-      "target_type": "facility",
-      "turn_segments": [
-        "Use a service road for the local approach.",
-        "Final gate or dock path is not turn-level sourced yet."
-      ]
-    },
-    "facility:port-angeles-wa-us:lumber_paper:port-angeles-lumber-and-paper-yard": {
-      "approach_miles": 2.1,
-      "city": "port_angeles_wa_us",
-      "distance_to_road_mi": 0.0,
-      "estimated": true,
-      "fallback": true,
-      "fallback_reason": "Facility coordinate is representative, so approach is an estimated local road context rather than a real driveway or gate.",
-      "lat": 48.1179,
-      "lon": -123.4265,
-      "name": "Port Angeles Lumber and Paper Yard",
-      "road": "a service road",
+      "distance_to_road_mi": 0.15,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 48.10416,
+      "lon": -123.51812,
+      "name": "Interfor Port Angeles Sawmill",
+      "road": "South Dry Creek Road",
       "role": "lumber_paper",
-      "source_note": "Representative lumber or paper facility; guided by FAF commodity framing. Generated offline as a representative Port Angeles metro-market facility; not a claim about a specific real-world shipper.",
-      "source_type": "representative_target_generated_context",
+      "source_note": "Read: Interfor's Port Angeles Division page (https://interfor.com/location/port-angeles/, read 2026-12-22): 243701 Highway 101, Port Angeles, WA; kiln-dried precision end trimmed studs shipped by truck and rail, operations jobs posted through December 2026. Position read from OpenStreetMap way 608958764 (craft=sawmill, name Interfor; OpenStreetMap planet file of 2026-12-14), on US 101 west of town. Roles derived: a sawmill ships lumber and takes in logs, carried as bulk.",
+      "source_type": "osm_nearest_road",
       "target_type": "facility",
       "turn_segments": [
-        "Use a service road for the local approach.",
+        "Use South Dry Creek Road for the local approach.",
         "Final gate or dock path is not turn-level sourced yet."
       ]
     },
-    "facility:port-angeles-wa-us:port_terminal:port-angeles-port-terminal": {
-      "approach_miles": 2.1,
+    "facility:port-angeles-wa-us:port:port-of-port-angeles-terminal-3-and-log-yard": {
+      "approach_miles": 2.2,
       "city": "port_angeles_wa_us",
-      "distance_to_road_mi": 0.0,
-      "estimated": true,
-      "fallback": true,
-      "fallback_reason": "Facility coordinate is representative, so approach is an estimated local road context rather than a real driveway or gate.",
-      "lat": 48.1123,
-      "lon": -123.4351,
-      "name": "Port Angeles Port Terminal",
-      "road": "a service road",
-      "role": "port_terminal",
-      "source_note": "Representative port terminal; guided by MARAD and BTS port performance datasets. Generated offline as a representative Port Angeles metro-market facility; not a claim about a specific real-world shipper.",
-      "source_type": "representative_target_generated_context",
+      "distance_to_road_mi": 0.15,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 48.13095,
+      "lon": -123.46166,
+      "name": "Port of Port Angeles Terminal 3 and Log Yard",
+      "road": "Marine Drive",
+      "role": "port",
+      "source_note": "Read: Port of Port Angeles report of 2026-08-12 (https://portofpa.com/2026-august-port-report/, read 2026-12-22): Terminal 3 is the Port's main cargo terminal, loading forest products for export and log barges for domestic mills, with general cargo and a heavy-lift pier; the Port's tariff page lists log yard rates as of 2026-04-02 (https://portofpa.com/marine/terminal-facilities/tariff/, read 2026-12-22); office 338 W. First Street, Port Angeles, WA 98362. Position read: the centroid of OpenStreetMap way 878897478 (industrial=lumber_yard, name Port of Port Angeles - Log Yard; OpenStreetMap planet file of 2026-12-14) beside the marine terminals. Roles derived: logs and forest products arrive by truck for the ships and barges; general and heavy-lift cargo moves both ways.",
+      "source_type": "osm_nearest_road",
       "target_type": "facility",
       "turn_segments": [
-        "Use a service road for the local approach.",
+        "Use Marine Drive for the local approach.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:port-angeles-wa-us:retail_distribution:safeway-port-angeles": {
+      "approach_miles": 2.1,
+      "city": "port_angeles_wa_us",
+      "distance_to_road_mi": 0.04,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 48.11604,
+      "lon": -123.43533,
+      "name": "Safeway Port Angeles",
+      "road": "West 4th Street",
+      "role": "retail_distribution",
+      "source_note": "Read: OpenStreetMap way 144150076 (shop=supermarket, brand Safeway, designation Safeway 1492, 110 East 3rd Street, Port Angeles, WA 98362; OpenStreetMap planet file of 2026-12-14); pin is the centroid of the building. Roles derived: a supermarket receives dry and chilled food and ships nothing.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use West 4th Street for the local approach.",
+        "Final gate or dock path is not turn-level sourced yet."
+      ]
+    },
+    "facility:port-angeles-wa-us:shopping_mall:walmart-supercenter-port-angeles": {
+      "approach_miles": 4.1,
+      "city": "port_angeles_wa_us",
+      "distance_to_road_mi": 0.08,
+      "estimated": false,
+      "fallback": false,
+      "fallback_reason": "",
+      "lat": 48.11112,
+      "lon": -123.36216,
+      "name": "Walmart Supercenter Port Angeles",
+      "road": "East Kolonels Way",
+      "role": "shopping_mall",
+      "source_note": "Read: OpenStreetMap way 254436241 (building=retail, brand Walmart, name Walmart Supercenter, 3411 East Kolonels Way, Port Angeles, WA 98362, check_date 2024-10-13; OpenStreetMap planet file of 2026-12-14); pin from the building's position. Roles derived: store deliveries of dry and chilled freight, as the mall type receives; it ships nothing.",
+      "source_type": "osm_nearest_road",
+      "target_type": "facility",
+      "turn_segments": [
+        "Use East Kolonels Way for the local approach.",
         "Final gate or dock path is not turn-level sourced yet."
       ]
     },
@@ -151662,7 +151602,7 @@
     }
   },
   "coverage": {
-    "approaches": 7583,
+    "approaches": 7580,
     "by_type": {
       "city_service": {
         "estimated": 695,
@@ -151672,17 +151612,17 @@
         "total": 1869
       },
       "facility": {
-        "estimated": 5128,
-        "fallback": 5128,
-        "named_road": 584,
-        "osm_road": 586,
-        "total": 5714
+        "estimated": 5119,
+        "fallback": 5119,
+        "named_road": 590,
+        "osm_road": 592,
+        "total": 5711
       }
     },
-    "estimated": 5823,
-    "fallback": 5823,
-    "named_road": 1758,
-    "osm_road": 1760
+    "estimated": 5814,
+    "fallback": 5814,
+    "named_road": 1764,
+    "osm_road": 1766
   },
   "generated": {
     "accessed": "2026-06-27",
@@ -151706,18 +151646,15 @@
     "search_radius_mi": 1.25,
     "source_policy": "Build-time only; runtime reads this compact checked-in file.",
     "us": {
-      "accessed": "2026-12-11",
-      "extract_date": "2026-11-30",
-      "extract_file": "b13-towns-new.osm.pbf",
-      "facilities": 7,
+      "accessed": "2026-12-22",
+      "extract_date": "2026-12-14",
+      "extract_file": "raw.osm.pbf",
+      "facilities": 6,
       "fallback": 0,
       "family": "OpenStreetMap extract plus checked-in world facilities",
-      "osm_road": 7,
+      "osm_road": 6,
       "provinces": [
-        "New York",
-        "North Carolina",
-        "Pennsylvania",
-        "Texas"
+        "Washington"
       ],
       "search_radius_mi": 1.25
     }
@@ -152099,13 +152036,6 @@
       "bytes": 735188828,
       "file": "/home/user/osm/b13-towns-new.osm.pbf",
       "modified": 1797032787.1753533,
-      "state": "Washington"
-    },
-    {
-      "available": true,
-      "bytes": 735188828,
-      "file": "/home/user/osm/b13-towns-new.osm.pbf",
-      "modified": 1797032787.1753533,
       "state": "British Columbia"
     },
     {
@@ -152156,6 +152086,13 @@
       "file": "/home/user/osm/b13-towns-new.osm.pbf",
       "modified": 1797032787.1753533,
       "state": "Texas"
+    },
+    {
+      "available": true,
+      "bytes": 118663110,
+      "file": "/home/user/osm/raw.osm.pbf",
+      "modified": 1797984384.0184553,
+      "state": "Washington"
     }
   ],
   "version": 1

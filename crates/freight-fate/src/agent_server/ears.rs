@@ -301,6 +301,9 @@ impl Audio for TeeAudio {
     fn weather_volume(&self) -> f64 {
         self.inner.weather_volume()
     }
+    fn mix(&self) -> Option<crate::audio::Buses> {
+        self.inner.mix()
+    }
     fn engine_volume(&self) -> f64 {
         self.inner.engine_volume()
     }

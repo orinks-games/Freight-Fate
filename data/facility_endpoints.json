@@ -20,16 +20,16 @@
         "total": 111
       },
       "cold_storage": {
-        "fallback": 297,
+        "fallback": 296,
         "screen_passed": 44,
         "source_backed": 66,
-        "total": 363
+        "total": 362
       },
       "company_yard": {
         "fallback": 99,
-        "screen_passed": 477,
-        "source_backed": 656,
-        "total": 755
+        "screen_passed": 476,
+        "source_backed": 655,
+        "total": 754
       },
       "construction_materials_yard": {
         "fallback": 48,
@@ -40,8 +40,8 @@
       "cross_dock": {
         "fallback": 108,
         "screen_passed": 393,
-        "source_backed": 528,
-        "total": 636
+        "source_backed": 527,
+        "total": 635
       },
       "distribution": {
         "fallback": 4,
@@ -52,20 +52,20 @@
       "dry_warehouse": {
         "fallback": 120,
         "screen_passed": 342,
-        "source_backed": 505,
-        "total": 625
+        "source_backed": 504,
+        "total": 624
       },
       "farm_elevator": {
-        "fallback": 269,
+        "fallback": 268,
         "screen_passed": 42,
         "source_backed": 42,
-        "total": 311
+        "total": 310
       },
       "food_processor": {
-        "fallback": 318,
+        "fallback": 317,
         "screen_passed": 197,
         "source_backed": 203,
-        "total": 521
+        "total": 520
       },
       "food_terminal": {
         "fallback": 3,
@@ -74,10 +74,10 @@
         "total": 6
       },
       "grocery_retail_dc": {
-        "fallback": 537,
+        "fallback": 536,
         "screen_passed": 70,
         "source_backed": 86,
-        "total": 623
+        "total": 622
       },
       "industrial_park": {
         "fallback": 6,
@@ -99,9 +99,9 @@
       },
       "lumber_paper": {
         "fallback": 65,
-        "screen_passed": 56,
-        "source_backed": 56,
-        "total": 121
+        "screen_passed": 57,
+        "source_backed": 57,
+        "total": 122
       },
       "manufacturing": {
         "fallback": 0,
@@ -129,15 +129,15 @@
       },
       "port": {
         "fallback": 3,
-        "screen_passed": 39,
-        "source_backed": 55,
-        "total": 58
+        "screen_passed": 40,
+        "source_backed": 56,
+        "total": 59
       },
       "port_terminal": {
         "fallback": 1,
-        "screen_passed": 40,
-        "source_backed": 83,
-        "total": 84
+        "screen_passed": 39,
+        "source_backed": 82,
+        "total": 83
       },
       "rail": {
         "fallback": 5,
@@ -146,16 +146,16 @@
         "total": 27
       },
       "retail_distribution": {
-        "fallback": 17,
-        "screen_passed": 19,
-        "source_backed": 19,
-        "total": 36
+        "fallback": 18,
+        "screen_passed": 20,
+        "source_backed": 20,
+        "total": 38
       },
       "shopping_mall": {
         "fallback": 0,
-        "screen_passed": 23,
-        "source_backed": 23,
-        "total": 23
+        "screen_passed": 24,
+        "source_backed": 24,
+        "total": 24
       },
       "steel_industrial": {
         "fallback": 30,
@@ -188,14 +188,14 @@
         "total": 38
       }
     },
-    "facilities": 5697,
-    "fallback": 2221,
+    "facilities": 5694,
+    "fallback": 2218,
     "gate_yard_dock_hints": 0,
     "nearest_road_context": 0,
     "screen": {
       "not_screened": 0,
-      "passed": 2647,
-      "refused": 829,
+      "passed": 2649,
+      "refused": 827,
       "trade_assumed": 216
     },
     "source_backed": 3476,
@@ -43600,6 +43600,56 @@
       "source_ref": "way/629667852",
       "source_type": "osm_facility_endpoint",
       "state": "Wisconsin",
+      "turn_level_geometry": false,
+      "yard_hint": false
+    },
+    "forks-wa-us:lumber_paper:riverside-forest-products-forks-sawmill": {
+      "approach_miles": 2.1,
+      "approach_road": "local facility access road",
+      "city": "forks_wa_us",
+      "dock_hint": false,
+      "endpoint_name": "Forks Industrial Park",
+      "endpoint_screen": "passed",
+      "facility_id": "forks-wa-us:lumber_paper:riverside-forest-products-forks-sawmill",
+      "facility_name": "Riverside Forest Products Forks Sawmill",
+      "facility_type": "lumber_paper",
+      "fallback": false,
+      "fallback_reason": "",
+      "gate_hint": false,
+      "lat": 47.973286,
+      "lon": -124.398984,
+      "mapping": "the object the curated site's own source note cites",
+      "match_kind": "read",
+      "nearest_road_context": false,
+      "source_backed": true,
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for forks_wa_us, Washington; matched to lumber_paper by the object the curated site's own source note cites (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-22.",
+      "source_ref": "way/1424400340",
+      "source_type": "osm_facility_endpoint",
+      "state": "Washington",
+      "turn_level_geometry": false,
+      "yard_hint": false
+    },
+    "forks-wa-us:retail_distribution:forks-outfitters-thriftway": {
+      "approach_miles": 0.0,
+      "approach_road": "",
+      "city": "forks_wa_us",
+      "dock_hint": false,
+      "endpoint_name": "Forks Outfitters Thriftway",
+      "facility_id": "forks-wa-us:retail_distribution:forks-outfitters-thriftway",
+      "facility_name": "Forks Outfitters Thriftway",
+      "facility_type": "retail_distribution",
+      "fallback": true,
+      "fallback_reason": "Curated site: no mapped object within 1 mile of the pin carries its name.",
+      "gate_hint": false,
+      "lat": 47.94148,
+      "lon": -124.38697,
+      "mapping": "",
+      "nearest_road_context": false,
+      "source_backed": false,
+      "source_note": "Stand-in: the approach ends at the curated pin for Forks Outfitters Thriftway, not at a mapped object; the site's kind there is assumed.",
+      "source_ref": "",
+      "source_type": "representative_fallback",
+      "state": "Washington",
       "turn_level_geometry": false,
       "yard_hint": false
     },
@@ -104208,238 +104258,105 @@
       "turn_level_geometry": false,
       "yard_hint": false
     },
-    "port-angeles-wa-us:cold_storage:port-angeles-cold-storage": {
+    "port-angeles-wa-us:lumber_paper:interfor-port-angeles-sawmill": {
       "approach_miles": 2.1,
-      "approach_road": "local facility access road",
-      "city": "port_angeles_wa_us",
-      "dock_hint": false,
-      "endpoint_name": "Port Angeles Cold Storage",
-      "estimated": true,
-      "facility_id": "port-angeles-wa-us:cold_storage:port-angeles-cold-storage",
-      "facility_name": "Port Angeles Cold Storage",
-      "facility_type": "cold_storage",
-      "fallback": true,
-      "fallback_reason": "Re-geocode within city bounds found no high-confidence OSM name+type match inside 6.4 mi; estimated near city pending better source evidence.",
-      "gate_hint": false,
-      "lat": 48.0991,
-      "lon": -123.4109,
-      "mapping": "",
-      "nearest_road_context": false,
-      "source_backed": false,
-      "source_note": "Estimated-near-city placement for Port Angeles Cold Storage in port_angeles_wa_us; prior source-backed pin sat past 8 approach miles and no in-bound OSM match was found; accessed 2026-09-16.",
-      "source_ref": "",
-      "source_type": "representative_fallback",
-      "state": "Washington",
-      "turn_level_geometry": false,
-      "yard_hint": false
-    },
-    "port-angeles-wa-us:company_yard:port-angeles-company-yard": {
-      "approach_miles": 3.5,
-      "approach_road": "local facility access road",
-      "city": "port_angeles_wa_us",
-      "dock_hint": false,
-      "endpoint_name": "Mariupul Storage",
-      "endpoint_screen": "passed",
-      "facility_id": "port-angeles-wa-us:company_yard:port-angeles-company-yard",
-      "facility_name": "Port Angeles Company Yard",
-      "facility_type": "company_yard",
-      "fallback": false,
-      "fallback_reason": "",
-      "gate_hint": false,
-      "lat": 48.119757,
-      "lon": -123.463561,
-      "mapping": "building=warehouse tag",
-      "match_kind": "read",
-      "nearest_road_context": false,
-      "replaced": {
-        "accessed": "2026-09-17",
-        "endpoint_name": "MacDiarmid Hall",
-        "reason": "The sourced endpoint is a historic object, not a freight site."
-      },
-      "source_backed": true,
-      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to company_yard by building=warehouse tag (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-09-17.",
-      "source_ref": "way/801426241",
-      "source_type": "osm_facility_endpoint",
-      "state": "Washington",
-      "turn_level_geometry": false,
-      "yard_hint": false
-    },
-    "port-angeles-wa-us:cross_dock:port-angeles-cross-dock": {
-      "approach_miles": 2.1,
-      "approach_road": "local facility access road",
-      "city": "port_angeles_wa_us",
-      "dock_hint": false,
-      "endpoint_name": "Port Angeles Light",
-      "endpoint_screen": "refused",
-      "endpoint_screen_reason": "The sourced endpoint is a power-grid object, not a freight site.",
-      "facility_id": "port-angeles-wa-us:cross_dock:port-angeles-cross-dock",
-      "facility_name": "Port Angeles Cross-Dock",
-      "facility_type": "cross_dock",
-      "fallback": false,
-      "fallback_reason": "",
-      "gate_hint": false,
-      "lat": 48.112071,
-      "lon": -123.459449,
-      "mapping": "logistics/warehouse/freight tags or name; industrial landuse with freight naming; port/container terminal tags or name",
-      "nearest_road_context": false,
-      "source_backed": true,
-      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to cross_dock by logistics/warehouse/freight tags or name; industrial landuse with freight naming; port/container terminal tags or name; road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-06-27.",
-      "source_ref": "way/1324009954",
-      "source_type": "osm_facility_endpoint",
-      "state": "Washington",
-      "turn_level_geometry": false,
-      "yard_hint": false
-    },
-    "port-angeles-wa-us:dry_warehouse:port-angeles-dry-warehouse": {
-      "approach_miles": 2.1,
-      "approach_road": "local facility access road",
-      "city": "port_angeles_wa_us",
-      "dock_hint": false,
-      "endpoint_name": "Washington Substation",
-      "endpoint_screen": "refused",
-      "endpoint_screen_reason": "The sourced endpoint is a power-grid object, not a freight site.",
-      "facility_id": "port-angeles-wa-us:dry_warehouse:port-angeles-dry-warehouse",
-      "facility_name": "Port Angeles Dry Warehouse",
-      "facility_type": "dry_warehouse",
-      "fallback": false,
-      "fallback_reason": "",
-      "gate_hint": false,
-      "lat": 48.111263,
-      "lon": -123.418588,
-      "mapping": "logistics/warehouse/freight tags or name; port/container terminal tags or name",
-      "nearest_road_context": false,
-      "source_backed": true,
-      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to dry_warehouse by logistics/warehouse/freight tags or name; port/container terminal tags or name; road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-06-27.",
-      "source_ref": "way/390358098",
-      "source_type": "osm_facility_endpoint",
-      "state": "Washington",
-      "turn_level_geometry": false,
-      "yard_hint": false
-    },
-    "port-angeles-wa-us:farm_elevator:port-angeles-grain-elevator": {
-      "approach_miles": 0.0,
-      "approach_road": "",
-      "city": "port_angeles_wa_us",
-      "dock_hint": false,
-      "endpoint_name": "Port Angeles Grain Elevator",
-      "facility_id": "port-angeles-wa-us:farm_elevator:port-angeles-grain-elevator",
-      "facility_name": "Port Angeles Grain Elevator",
-      "facility_type": "farm_elevator",
-      "fallback": true,
-      "fallback_reason": "No high-confidence source-backed OSM facility endpoint found within 32 miles in washington-latest.osm.pbf.",
-      "gate_hint": false,
-      "lat": 48.1009,
-      "lon": -123.4267,
-      "mapping": "",
-      "nearest_road_context": false,
-      "source_backed": false,
-      "source_note": "Representative fallback for Port Angeles Grain Elevator in port_angeles_wa_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
-      "source_ref": "",
-      "source_type": "representative_fallback",
-      "state": "Washington",
-      "turn_level_geometry": false,
-      "yard_hint": false
-    },
-    "port-angeles-wa-us:food_processor:port-angeles-food-processing-plant": {
-      "approach_miles": 0.0,
-      "approach_road": "",
-      "city": "port_angeles_wa_us",
-      "dock_hint": false,
-      "endpoint_name": "Port Angeles Food Processing Plant",
-      "facility_id": "port-angeles-wa-us:food_processor:port-angeles-food-processing-plant",
-      "facility_name": "Port Angeles Food Processing Plant",
-      "facility_type": "food_processor",
-      "fallback": true,
-      "fallback_reason": "No high-confidence source-backed OSM facility endpoint found within 32 miles in washington-latest.osm.pbf.",
-      "gate_hint": false,
-      "lat": 48.1325,
-      "lon": -123.4457,
-      "mapping": "",
-      "nearest_road_context": false,
-      "source_backed": false,
-      "source_note": "Representative fallback for Port Angeles Food Processing Plant in port_angeles_wa_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
-      "source_ref": "",
-      "source_type": "representative_fallback",
-      "state": "Washington",
-      "turn_level_geometry": false,
-      "yard_hint": false
-    },
-    "port-angeles-wa-us:grocery_retail_dc:port-angeles-grocery-distribution-center": {
-      "approach_miles": 0.0,
-      "approach_road": "",
-      "city": "port_angeles_wa_us",
-      "dock_hint": false,
-      "endpoint_name": "Port Angeles Grocery Distribution Center",
-      "facility_id": "port-angeles-wa-us:grocery_retail_dc:port-angeles-grocery-distribution-center",
-      "facility_name": "Port Angeles Grocery Distribution Center",
-      "facility_type": "grocery_retail_dc",
-      "fallback": true,
-      "fallback_reason": "No high-confidence source-backed OSM facility endpoint found within 32 miles in washington-latest.osm.pbf.",
-      "gate_hint": false,
-      "lat": 48.1211,
-      "lon": -123.4457,
-      "mapping": "",
-      "nearest_road_context": false,
-      "source_backed": false,
-      "source_note": "Representative fallback for Port Angeles Grocery Distribution Center in port_angeles_wa_us; not a claim about a specific real-world shipper, gate, yard, or dock.",
-      "source_ref": "",
-      "source_type": "representative_fallback",
-      "state": "Washington",
-      "turn_level_geometry": false,
-      "yard_hint": false
-    },
-    "port-angeles-wa-us:lumber_paper:port-angeles-lumber-and-paper-yard": {
-      "approach_miles": 5.4,
       "approach_road": "local facility access road",
       "city": "port_angeles_wa_us",
       "dock_hint": false,
       "endpoint_name": "Interfor",
       "endpoint_screen": "passed",
-      "facility_id": "port-angeles-wa-us:lumber_paper:port-angeles-lumber-and-paper-yard",
-      "facility_name": "Port Angeles Lumber and Paper Yard",
+      "facility_id": "port-angeles-wa-us:lumber_paper:interfor-port-angeles-sawmill",
+      "facility_name": "Interfor Port Angeles Sawmill",
       "facility_type": "lumber_paper",
       "fallback": false,
       "fallback_reason": "",
       "gate_hint": false,
-      "lat": 48.104058,
-      "lon": -123.517536,
+      "lat": 48.104164,
+      "lon": -123.518125,
       "mapping": "craft=sawmill tag",
       "match_kind": "read",
       "nearest_road_context": false,
       "source_backed": true,
-      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to lumber_paper by craft=sawmill tag (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-09-20.",
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to lumber_paper by craft=sawmill tag (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-22.",
       "source_ref": "way/608958764",
       "source_type": "osm_facility_endpoint",
       "state": "Washington",
       "turn_level_geometry": false,
       "yard_hint": false
     },
-    "port-angeles-wa-us:port_terminal:port-angeles-port-terminal": {
-      "approach_miles": 2.2,
+    "port-angeles-wa-us:port:port-of-port-angeles-terminal-3-and-log-yard": {
+      "approach_miles": 2.1,
       "approach_road": "local facility access road",
       "city": "port_angeles_wa_us",
       "dock_hint": false,
       "endpoint_name": "Port of Port Angeles - Log Yard",
       "endpoint_screen": "passed",
-      "facility_id": "port-angeles-wa-us:port_terminal:port-angeles-port-terminal",
-      "facility_name": "Port Angeles Port Terminal",
-      "facility_type": "port_terminal",
+      "facility_id": "port-angeles-wa-us:port:port-of-port-angeles-terminal-3-and-log-yard",
+      "facility_name": "Port of Port Angeles Terminal 3 and Log Yard",
+      "facility_type": "port",
       "fallback": false,
       "fallback_reason": "",
       "gate_hint": false,
-      "lat": 48.130874,
-      "lon": -123.461333,
+      "lat": 48.130884,
+      "lon": -123.461563,
       "mapping": "port words in the name",
       "match_kind": "read",
       "nearest_road_context": false,
-      "replaced": {
-        "accessed": "2026-09-17",
-        "endpoint_name": "14th & Laurel Substation",
-        "reason": "The sourced endpoint is a power-grid object, not a freight site."
-      },
       "source_backed": true,
-      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to port_terminal by port words in the name (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-09-17.",
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to port by port words in the name (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-22.",
       "source_ref": "way/878897478",
+      "source_type": "osm_facility_endpoint",
+      "state": "Washington",
+      "turn_level_geometry": false,
+      "yard_hint": false
+    },
+    "port-angeles-wa-us:retail_distribution:safeway-port-angeles": {
+      "approach_miles": 2.1,
+      "approach_road": "local facility access road",
+      "city": "port_angeles_wa_us",
+      "dock_hint": false,
+      "endpoint_name": "Safeway",
+      "endpoint_screen": "passed",
+      "facility_id": "port-angeles-wa-us:retail_distribution:safeway-port-angeles",
+      "facility_name": "Safeway Port Angeles",
+      "facility_type": "retail_distribution",
+      "fallback": false,
+      "fallback_reason": "",
+      "gate_hint": false,
+      "lat": 48.11601,
+      "lon": -123.435247,
+      "mapping": "the object the curated site's own source note cites",
+      "match_kind": "read",
+      "nearest_road_context": false,
+      "source_backed": true,
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to retail_distribution by the object the curated site's own source note cites (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-22.",
+      "source_ref": "way/144150076",
+      "source_type": "osm_facility_endpoint",
+      "state": "Washington",
+      "turn_level_geometry": false,
+      "yard_hint": false
+    },
+    "port-angeles-wa-us:shopping_mall:walmart-supercenter-port-angeles": {
+      "approach_miles": 2.1,
+      "approach_road": "local facility access road",
+      "city": "port_angeles_wa_us",
+      "dock_hint": false,
+      "endpoint_name": "Walmart Supercenter",
+      "endpoint_screen": "passed",
+      "facility_id": "port-angeles-wa-us:shopping_mall:walmart-supercenter-port-angeles",
+      "facility_name": "Walmart Supercenter Port Angeles",
+      "facility_type": "shopping_mall",
+      "fallback": false,
+      "fallback_reason": "",
+      "gate_hint": false,
+      "lat": 48.110904,
+      "lon": -123.362338,
+      "mapping": "the object the curated site's own source note cites",
+      "match_kind": "read",
+      "nearest_road_context": false,
+      "source_backed": true,
+      "source_note": "Source-backed freight facility endpoint from a local OpenStreetMap extract for port_angeles_wa_us, Washington; matched to shopping_mall by the object the curated site's own source note cites (trade read); road snapping, gates, yards, and docks are not claimed by this layer; accessed 2026-12-22.",
+      "source_ref": "way/254436241",
       "source_type": "osm_facility_endpoint",
       "state": "Washington",
       "turn_level_geometry": false,
@@ -149843,14 +149760,12 @@
       "threshold_mi": 8.0
     },
     "resweep": {
-      "accessed": "2026-12-11",
+      "accessed": "2026-12-22",
       "last_batch": {
-        "filled_fallback": 7,
+        "fallback_unfilled": 4,
+        "filled_fallback": 2,
         "states": [
-          "New York",
-          "North Carolina",
-          "Pennsylvania",
-          "Texas"
+          "Washington"
         ]
       },
       "matcher": "matcher::match_roles gated by screen::screen_endpoint",
@@ -149923,20 +149838,17 @@
     "road_policy": "This layer does not snap sourced endpoints to roads. Runtime may combine it with local_approaches.json for existing nearest-road context.",
     "source_policy": "Build-time only; runtime reads this compact checked-in file.",
     "us": {
-      "accessed": "2026-12-11",
-      "extract_date": "2026-11-30",
-      "extract_file": "b13-towns-new.osm.pbf",
-      "facilities": 7,
-      "fallback": 0,
+      "accessed": "2026-12-22",
+      "extract_date": "2026-12-14",
+      "extract_file": "raw.osm.pbf",
+      "facilities": 6,
+      "fallback": 1,
       "family": "OpenStreetMap extract plus checked-in world facilities",
       "provinces": [
-        "New York",
-        "North Carolina",
-        "Pennsylvania",
-        "Texas"
+        "Washington"
       ],
       "radius_mi": 6.4,
-      "source_backed": 7
+      "source_backed": 5
     }
   },
   "sources": [
@@ -150316,13 +150228,6 @@
       "bytes": 735188828,
       "file": "/home/user/osm/b13-towns-new.osm.pbf",
       "modified": 1797032787.1753533,
-      "state": "Washington"
-    },
-    {
-      "available": true,
-      "bytes": 735188828,
-      "file": "/home/user/osm/b13-towns-new.osm.pbf",
-      "modified": 1797032787.1753533,
       "state": "British Columbia"
     },
     {
@@ -150373,6 +150278,13 @@
       "file": "/home/user/osm/b13-towns-new.osm.pbf",
       "modified": 1797032787.1753533,
       "state": "Texas"
+    },
+    {
+      "available": true,
+      "bytes": 118663110,
+      "file": "/home/user/osm/raw.osm.pbf",
+      "modified": 1797984384.0184553,
+      "state": "Washington"
     }
   ],
   "version": 1

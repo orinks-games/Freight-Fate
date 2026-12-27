@@ -85,57 +85,59 @@
   },
   "ramp_length_bake": {
     "kind": "derived",
-    "measure": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-10-19: https://www.openstreetmap.org/",
+    "measure": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
     "starts_at": "the OSM node where the motorway_link way leaves the motorway way: at or near the gore (painted-gore start to physical nose, by mapper). The deceleration lane or taper lies before it and is not included.",
     "ends_at": "the nearest surface-road node or dead end along the link ways, else the merge onto another motorway",
     "tool": "cargo tools osm-exits",
     "inputs": {
       "extracts": [
-        "us-highways.osm.pbf"
+        "roads.osm.pbf"
       ],
       "snapshot": "OpenStreetMap planet file",
-      "extract_date": "2026-10-19"
+      "extract_date": "2026-12-14"
     },
-    "exits": 19109,
-    "exits_with_length": 18895,
-    "coverage_ratio": 0.9888,
-    "exits_with_both_terminals": 14621,
-    "both_terminals_ratio": 0.7651,
-    "directional_terminals": 32431,
-    "directional_lengths": 34506,
+    "exits": 52351,
+    "exits_with_length": 50360,
+    "coverage_ratio": 0.962,
+    "exits_with_both_terminals": 172,
+    "both_terminals_ratio": 0.0033,
+    "directional_terminals": 47220,
+    "directional_lengths": 50558,
     "percentiles_ft": {
-      "p5": 806.4,
-      "p25": 1186.9,
-      "p50": 1503.9,
-      "p75": 1920.3,
-      "p95": 3571.1
+      "p5": 796.2,
+      "p25": 1196.2,
+      "p50": 1527.0,
+      "p75": 1969.2,
+      "p95": 3682.7
     },
     "screen": {
       "min_ft": 300.0,
       "max_ft": 7920.0,
-      "gores_measured": 34599,
-      "dropped_too_short": 165,
-      "dropped_too_long": 83,
+      "gores_measured": 50814,
+      "dropped_too_short": 210,
+      "dropped_too_long": 155,
       "no_terminal_reached": 0
     },
     "far_end": {
-      "exits_read": 19040,
-      "motorway": 819,
-      "surface": 18097,
-      "no_gore": 105,
-      "control_none_derived": 819,
-      "controls_read_at_terminal": 10374,
-      "controls_read_exit_wide": 392
+      "exits_read": 52382,
+      "motorway": 2887,
+      "surface": 47795,
+      "no_gore": 1655,
+      "control_none_derived": 2887,
+      "controls_read_at_terminal": 25711,
+      "controls_read_exit_wide": 2638
     },
     "kept": {
       "hand_set_facts": 0,
-      "chain_terminals_kept": 195,
-      "exits_kept_for_links": 225
+      "chain_terminals_kept": 175,
+      "exits_kept_for_links": 189,
+      "chain_ends_kept_one_way": 254,
+      "exits_kept_still_mapped": 4
     },
     "search_m": {
       "junction_corridor": 200.0,
       "gore": 500.0,
-      "sign_gore": 350.0,
+      "sign_gore": 150.0,
       "terminal_control": 120.0,
       "wide_control": 1400.0
     }
@@ -269,5 +271,99 @@
       }
     },
     "accessed": "2026-12-10"
+  },
+  "ca_regions_bake": {
+    "kind": "read: the local area each Canadian mile lies in, from the boundary files named in each run's source",
+    "provinces": {
+      "Alberta": {
+        "miles": 5892.0,
+        "spoken_share": 0.982,
+        "unspoken_share": 0.018,
+        "missing_share": 0.0,
+        "carried_share": 0.0002
+      },
+      "British Columbia": {
+        "miles": 9414.4,
+        "spoken_share": 1.0,
+        "unspoken_share": 0.0,
+        "missing_share": 0.0,
+        "carried_share": 0.0008
+      },
+      "Manitoba": {
+        "miles": 3038.1,
+        "spoken_share": 0.72,
+        "unspoken_share": 0.28,
+        "missing_share": 0.0,
+        "carried_share": 0.0001
+      },
+      "New Brunswick": {
+        "miles": 1922.3,
+        "spoken_share": 1.0,
+        "unspoken_share": 0.0,
+        "missing_share": 0.0,
+        "carried_share": 0.0118
+      },
+      "Newfoundland and Labrador": {
+        "miles": 1487.0,
+        "spoken_share": 0.0,
+        "unspoken_share": 1.0,
+        "missing_share": 0.0,
+        "carried_share": 0.0006
+      },
+      "Northwest Territories": {
+        "miles": 734.8,
+        "spoken_share": 0.0,
+        "unspoken_share": 1.0,
+        "missing_share": 0.0,
+        "carried_share": 0.0
+      },
+      "Nova Scotia": {
+        "miles": 918.6,
+        "spoken_share": 1.0,
+        "unspoken_share": 0.0,
+        "missing_share": 0.0,
+        "carried_share": 0.0032
+      },
+      "Ontario": {
+        "miles": 9131.6,
+        "spoken_share": 1.0,
+        "unspoken_share": 0.0,
+        "missing_share": 0.0,
+        "carried_share": 0.0011
+      },
+      "Prince Edward Island": {
+        "miles": 197.4,
+        "spoken_share": 1.0,
+        "unspoken_share": 0.0,
+        "missing_share": 0.0,
+        "carried_share": 0.0846
+      },
+      "Quebec": {
+        "miles": 4999.1,
+        "spoken_share": 0.994,
+        "unspoken_share": 0.006,
+        "missing_share": 0.0,
+        "carried_share": 0.0
+      },
+      "Saskatchewan": {
+        "miles": 3074.4,
+        "spoken_share": 1.0,
+        "unspoken_share": 0.0,
+        "missing_share": 0.0,
+        "carried_share": 0.0003
+      },
+      "Yukon": {
+        "miles": 2025.8,
+        "spoken_share": 0.0,
+        "unspoken_share": 1.0,
+        "missing_share": 0.0,
+        "carried_share": 0.0
+      }
+    },
+    "carried": {
+      "kind": "assumed: a sample every 0.1 mi that falls in no outline (open water, the line itself, a gap between two files) keeps the run before it; carried_share is that fill's share of each province's miles, and samples_share its share of all samples",
+      "samples_share": 0.0014
+    },
+    "accessed": "2026-12-23"
   }
 }

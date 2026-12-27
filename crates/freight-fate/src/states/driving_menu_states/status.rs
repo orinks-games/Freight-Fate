@@ -74,6 +74,12 @@ impl Menu for DrivingStatusState {
         &mut self.menu
     }
 
+    /// The truck drives on under status and everything opened from it, so
+    /// a long read (the newspaper, the map) costs no road time.
+    fn keeps_drive_running(&self) -> bool {
+        true
+    }
+
     fn build_items(&mut self, _ctx: &mut GameContext) -> Vec<MenuItem<Self>> {
         let mut items: Vec<MenuItem<Self>> = SCREENS
             .iter()
@@ -98,7 +104,7 @@ impl Menu for DrivingStatusState {
         );
         items.push(
             MenuItem::new("Back to driving", |s: &mut Self, ctx| s.go_back(ctx))
-                .help("Close status and resume driving."),
+                .help("Close status and return to driving."),
         );
         items
     }

@@ -62,7 +62,7 @@ impl GameCenterMenuState {
         }
     }
 
-    fn open_dashboard(&mut self, ctx: &mut GameContext, page: DashboardPage, label: &str) {
+    fn open_dashboard(&mut self, ctx: &mut GameContext, page: DashboardPage) {
         if !ctx.services.game_center.is_available() {
             ctx.say("Game Center is only available on iPhone and iPad.");
             return;
@@ -71,8 +71,17 @@ impl GameCenterMenuState {
             ctx.say("Sign in to Game Center first.");
             return;
         }
+        // Whole lines: an "Opening {label}." frame took other "Opening ..."
+        // lines apart in translation.
+        let line = match page {
+            DashboardPage::Achievements => "Opening Game Center achievements.",
+            DashboardPage::Leaderboards | DashboardPage::Leaderboard(_) => {
+                "Opening Game Center leaderboards."
+            }
+            DashboardPage::Default | DashboardPage::LocalPlayerProfile => "Opening Game Center.",
+        };
         ctx.services.game_center.show_dashboard(page);
-        ctx.say(&format!("Opening {label}."));
+        ctx.say(line);
     }
 
     fn sync_now(&mut self, ctx: &mut GameContext) {
@@ -115,15 +124,15 @@ impl Menu for GameCenterMenuState {
             )
             .help("Your Game Center account status. Activate to sign in."),
             MenuItem::new("Open Game Center", |s: &mut Self, ctx| {
-                s.open_dashboard(ctx, DashboardPage::Default, "Game Center");
+                s.open_dashboard(ctx, DashboardPage::Default);
             })
             .help("Open the Apple Game Center dashboard."),
             MenuItem::new("Game Center achievements", |s: &mut Self, ctx| {
-                s.open_dashboard(ctx, DashboardPage::Achievements, "Game Center achievements");
+                s.open_dashboard(ctx, DashboardPage::Achievements);
             })
             .help("View your unlocked Freight Fate achievements in Game Center."),
             MenuItem::new("Game Center leaderboards", |s: &mut Self, ctx| {
-                s.open_dashboard(ctx, DashboardPage::Leaderboards, "Game Center leaderboards");
+                s.open_dashboard(ctx, DashboardPage::Leaderboards);
             })
             .help("Compare your miles, deliveries, earnings, level, and streaks."),
             MenuItem::new("Sync progress now", |s: &mut Self, ctx| {

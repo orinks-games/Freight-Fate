@@ -302,6 +302,9 @@ pub struct ControllerManager {
     /// connected. On a phone the hardware keyboard follows the system's
     /// connect and disconnect notices, and without one no hint names a key.
     input: InputDevice,
+    /// The pedals and stick read as untouched: the drive is running under
+    /// the status screens, where the pad moves the menu.
+    wheel_hidden: bool,
     /// Set while a gesture is played as key presses, so those presses do
     /// not count as the keyboard being used.
     pub touch_keys: bool,
@@ -365,6 +368,7 @@ impl ControllerManager {
         let mut manager = Self {
             slot: Rc::clone(&slot),
             input: InputDevice::new(crate::device::phone()),
+            wheel_hidden: false,
             touch_keys: false,
             instance_id: None,
             name: String::new(),
@@ -1018,8 +1022,18 @@ impl ControllerManager {
 
     // -- analog reads for the driving loop ------------------------------------
 
+    /// Hide the pedals and stick from the driving loop, or show them again
+    /// (see `wheel_hidden`).
+    pub fn hide_wheel(&mut self, hidden: bool) {
+        self.wheel_hidden = hidden;
+    }
+
+    fn wheel_live(&self) -> bool {
+        self.active() && !self.wheel_hidden
+    }
+
     pub fn steering(&self) -> f64 {
-        if self.active() {
+        if self.wheel_live() {
             self.steer_target
         } else {
             0.0
@@ -1027,7 +1041,7 @@ impl ControllerManager {
     }
 
     pub fn throttle(&self) -> f64 {
-        if self.active() {
+        if self.wheel_live() {
             self.throttle
         } else {
             0.0
@@ -1035,7 +1049,7 @@ impl ControllerManager {
     }
 
     pub fn brake(&self) -> f64 {
-        if self.active() {
+        if self.wheel_live() {
             self.brake
         } else {
             0.0
@@ -1046,7 +1060,7 @@ impl ControllerManager {
     /// detection (e.g. the reverse shift gesture) must read this so a quick
     /// tap registers -- the smoothed reads above lag behind the trigger.
     pub fn throttle_target(&self) -> f64 {
-        if self.active() {
+        if self.wheel_live() {
             self.throttle_target
         } else {
             0.0
@@ -1054,7 +1068,7 @@ impl ControllerManager {
     }
 
     pub fn brake_target(&self) -> f64 {
-        if self.active() {
+        if self.wheel_live() {
             self.brake_target
         } else {
             0.0
@@ -1062,7 +1076,7 @@ impl ControllerManager {
     }
 
     pub fn clutch(&self) -> f64 {
-        if self.active() {
+        if self.wheel_live() {
             self.clutch
         } else {
             0.0

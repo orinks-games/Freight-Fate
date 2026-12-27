@@ -73,44 +73,120 @@ pub fn region_label(region: &str) -> Option<&'static str> {
         .map(|(_, label)| *label)
 }
 
-/// The home region picker's rows for Canada, by province or territory code:
-/// the groups the Canadian regional carriers cover. `City::region` stays the
-/// nearest US region (it drives weather and markets); a Canadian home city
-/// is listed under one of these rows instead, never under a US region.
-pub const CANADA_PICKER_GROUPS: &[(&str, &str, &[&str])] = &[
-    ("ca_alberta", "Alberta", &["AB"]),
+/// Whether a Canadian division is a province or a territory.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CanadianDivisionKind {
+    Province,
+    Territory,
+}
+
+/// Canada's ten provinces and three territories: code, picker row key,
+/// name, and kind. The names are the ones the city data speaks
+/// (`City::state`, from `data/world_data/geo.json`). The home picker lists
+/// one row per division that has an offerable home city; `City::region`
+/// stays the nearest US region (it drives weather and markets), so a
+/// Canadian city is listed under its province or territory, never under a
+/// US region.
+pub const CANADIAN_DIVISIONS: &[(&str, &str, &str, CanadianDivisionKind)] = &[
     (
-        "ca_atlantic",
-        "Atlantic provinces",
-        &["NB", "NS", "PE", "NL"],
+        "AB",
+        "ca_alberta",
+        "Alberta",
+        CanadianDivisionKind::Province,
     ),
-    ("ca_british_columbia", "British Columbia", &["BC"]),
-    ("ca_ontario", "Ontario", &["ON"]),
-    ("ca_quebec", "Quebec", &["QC"]),
-    ("ca_prairies", "Saskatchewan and Manitoba", &["SK", "MB"]),
     (
-        "ca_north",
-        "Yukon and Northwest Territories",
-        &["YT", "NT", "NU"],
+        "BC",
+        "ca_british_columbia",
+        "British Columbia",
+        CanadianDivisionKind::Province,
     ),
+    (
+        "MB",
+        "ca_manitoba",
+        "Manitoba",
+        CanadianDivisionKind::Province,
+    ),
+    (
+        "NB",
+        "ca_new_brunswick",
+        "New Brunswick",
+        CanadianDivisionKind::Province,
+    ),
+    (
+        "NL",
+        "ca_newfoundland_and_labrador",
+        "Newfoundland and Labrador",
+        CanadianDivisionKind::Province,
+    ),
+    (
+        "NS",
+        "ca_nova_scotia",
+        "Nova Scotia",
+        CanadianDivisionKind::Province,
+    ),
+    (
+        "ON",
+        "ca_ontario",
+        "Ontario",
+        CanadianDivisionKind::Province,
+    ),
+    (
+        "PE",
+        "ca_prince_edward_island",
+        "Prince Edward Island",
+        CanadianDivisionKind::Province,
+    ),
+    ("QC", "ca_quebec", "Quebec", CanadianDivisionKind::Province),
+    (
+        "SK",
+        "ca_saskatchewan",
+        "Saskatchewan",
+        CanadianDivisionKind::Province,
+    ),
+    (
+        "NT",
+        "ca_northwest_territories",
+        "Northwest Territories",
+        CanadianDivisionKind::Territory,
+    ),
+    (
+        "NU",
+        "ca_nunavut",
+        "Nunavut",
+        CanadianDivisionKind::Territory,
+    ),
+    ("YT", "ca_yukon", "Yukon", CanadianDivisionKind::Territory),
 ];
+
+fn canadian_division_by_key(
+    key: &str,
+) -> Option<&'static (
+    &'static str,
+    &'static str,
+    &'static str,
+    CanadianDivisionKind,
+)> {
+    CANADIAN_DIVISIONS.iter().find(|(_, k, _, _)| *k == key)
+}
 
 /// The picker row key for a Canadian province or territory code, or `None`
 /// for a code outside Canada.
 pub fn canada_picker_group(state_code: &str) -> Option<&'static str> {
     let code = state_code.trim().to_ascii_uppercase();
-    CANADA_PICKER_GROUPS
+    CANADIAN_DIVISIONS
         .iter()
-        .find(|(_, _, codes)| codes.contains(&code.as_str()))
-        .map(|(key, _, _)| *key)
+        .find(|(c, _, _, _)| *c == code)
+        .map(|(_, key, _, _)| *key)
 }
 
 /// The spoken name of a Canadian picker row key.
 pub fn canada_picker_label(key: &str) -> Option<&'static str> {
-    CANADA_PICKER_GROUPS
-        .iter()
-        .find(|(k, _, _)| *k == key)
-        .map(|(_, label, _)| *label)
+    canadian_division_by_key(key).map(|(_, _, name, _)| *name)
+}
+
+/// Whether a Canadian picker row key is a province or a territory.
+pub fn canada_picker_kind(key: &str) -> Option<CanadianDivisionKind> {
+    canadian_division_by_key(key).map(|(_, _, _, kind)| *kind)
 }
 
 /// States that fall entirely within one region, keyed by 2-letter code (the
@@ -359,26 +435,51 @@ mod tests {
 
     #[test]
     fn every_canadian_code_has_one_picker_row_and_no_us_code_has_one() {
-        for (code, row) in [
-            ("AB", "ca_alberta"),
-            ("BC", "ca_british_columbia"),
-            ("SK", "ca_prairies"),
-            ("MB", "ca_prairies"),
-            ("ON", "ca_ontario"),
-            ("QC", "ca_quebec"),
-            ("NB", "ca_atlantic"),
-            ("NS", "ca_atlantic"),
-            ("PE", "ca_atlantic"),
-            ("NL", "ca_atlantic"),
-            ("YT", "ca_north"),
-            ("NT", "ca_north"),
+        let codes: Vec<&str> = CANADIAN_DIVISIONS.iter().map(|(c, _, _, _)| *c).collect();
+        assert_eq!(codes.len(), 13);
+        for code in [
+            "AB", "BC", "MB", "NB", "NL", "NS", "ON", "PE", "QC", "SK", "NT", "NU", "YT",
         ] {
-            assert_eq!(super::canada_picker_group(code), Some(row), "{code}");
+            let row = super::canada_picker_group(code).expect(code);
             assert!(super::canada_picker_label(row).is_some(), "{row}");
+            // One row per division: no two codes share a row.
+            assert_eq!(
+                CANADIAN_DIVISIONS
+                    .iter()
+                    .filter(|(_, key, _, _)| *key == row)
+                    .count(),
+                1,
+                "{code}"
+            );
         }
         for code in ["WA", "AK", "ME", "NY", "MT"] {
             assert_eq!(super::canada_picker_group(code), None, "{code}");
         }
+    }
+
+    #[test]
+    fn ten_provinces_and_three_territories() {
+        let count = |kind| {
+            CANADIAN_DIVISIONS
+                .iter()
+                .filter(|(_, _, _, k)| *k == kind)
+                .count()
+        };
+        assert_eq!(count(CanadianDivisionKind::Province), 10);
+        assert_eq!(count(CanadianDivisionKind::Territory), 3);
+        for code in ["NT", "NU", "YT"] {
+            let row = super::canada_picker_group(code).unwrap();
+            assert_eq!(
+                super::canada_picker_kind(row),
+                Some(CanadianDivisionKind::Territory)
+            );
+        }
+        let ab = super::canada_picker_group("ab").unwrap();
+        assert_eq!(
+            super::canada_picker_kind(ab),
+            Some(CanadianDivisionKind::Province)
+        );
+        assert_eq!(super::canada_picker_label(ab), Some("Alberta"));
     }
 
     #[test]

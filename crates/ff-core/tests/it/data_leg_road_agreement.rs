@@ -985,11 +985,15 @@ fn indianapolis_nashville_kentucky_exits_count_down() {
     let mut exits: Vec<_> = corridor_records(leg, "interchanges")
         .iter()
         .filter(|interchange| is_interstate_65(interchange, leg))
+        // Southbound, as the leg is stored: the drive back's records count up.
+        .filter(|interchange| text(interchange, "ways") != Some("reverse"))
         .filter_map(|interchange| {
             let at_mi = number(interchange, "at_mi")?;
             let exit_ref = text(interchange, "exit_ref")?;
+            // Tennessee's exit 121 read on the southbound carriageway sits
+            // 0.6 mile before the leg's own state line mile.
             if at_mi <= into_kentucky
-                || at_mi >= into_tennessee
+                || at_mi >= into_tennessee - 1.0
                 || exit_ref.is_empty()
                 || !exit_ref.chars().all(|character| character.is_ascii_digit())
             {

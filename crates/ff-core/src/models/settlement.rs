@@ -151,6 +151,18 @@ pub fn wallet_delta(charges: &[SettlementCharge], toll_expense: f64) -> f64 {
     -(charge_total(charges) + toll_expense)
 }
 
+/// The part of the ledger that pays the driver: detention, the only charge
+/// that runs the other way. An owner-operator's wallet takes it through
+/// [`wallet_delta`], so lifetime earnings have to book it too. Cloud upload
+/// screening holds money to starting cash plus lifetime earnings, and
+/// detention left out of earnings was cash the career could not account for.
+pub fn ledger_income(charges: &[SettlementCharge]) -> f64 {
+    charges
+        .iter()
+        .filter(|charge| charge.amount < 0.0)
+        .fold(0.0, |total, charge| total - charge.amount)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -203,8 +215,14 @@ mod tests {
             CARRIER_PAID,
             "held past free time",
         );
-        assert_eq!(wallet_delta(&[detention], 0.0), 90.0);
+        assert_eq!(wallet_delta(std::slice::from_ref(&detention), 0.0), 90.0);
         assert_eq!(wallet_delta(&[], 0.0), 0.0);
+        // Only detention is income; lumpers, washouts and tolls are not.
+        assert_eq!(ledger_income(&charges), 0.0);
+        let mut both = charges.clone();
+        both.push(detention);
+        assert_eq!(ledger_income(&both), 90.0);
+        assert_eq!(ledger_income(&[]), 0.0);
     }
 
     #[test]

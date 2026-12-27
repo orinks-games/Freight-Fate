@@ -184,7 +184,7 @@ pub fn scan_destination_exit(
         } else {
             0.0
         };
-        for ix in leg.interchanges() {
+        for ix in leg.interchanges_toward(forward) {
             if !ix.can_be_destination_exit() {
                 continue;
             }
@@ -237,8 +237,7 @@ pub fn scan_destination_exit(
                 .iter()
                 .any(|part| part.to_lowercase().contains(&destination));
             let siblings: Vec<String> = leg
-                .interchanges()
-                .iter()
+                .interchanges_toward(forward)
                 .filter(|other| other.at_mi != ix.at_mi)
                 .flat_map(|other| other.destinations.iter().cloned())
                 .collect();

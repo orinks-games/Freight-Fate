@@ -520,8 +520,17 @@ impl Leg {
         &self.corridor().toll_events
     }
 
+    /// Every exit record on the leg, both directions of travel.
     pub fn interchanges(&self) -> &[Interchange] {
         &self.corridor().interchanges
+    }
+
+    /// The exits a driver passes travelling the leg one way: forward is
+    /// A->B. A record signed for the other carriageway is left out.
+    pub fn interchanges_toward(&self, forward: bool) -> impl Iterator<Item = &Interchange> {
+        self.interchanges()
+            .iter()
+            .filter(move |ix| ix.holds(forward))
     }
 
     pub fn speed_limits(&self) -> &[SpeedLimitSample] {

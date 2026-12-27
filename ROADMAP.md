@@ -62,6 +62,7 @@ bookmarks usable.
 - [x] (Found along the way) Music or a podcast from another app stopped when the game started on iPhone (player report, 2026-12-03). The iPhone and iPad sound session now always mixes with other apps; there is no switch. Android requests no audio focus and desktop shares the device.
 - [x] (Found along the way) iPhone and iPad: the drive and its sound keep running with the screen locked or another app open. Calls, audio interruptions and unplugging headphones still pause the drive. The game checkpoints the background drive for recovery.
 - [ ] (Found along the way) Check background driving on an iPhone: lock the screen, switch to another app, listen to other audio alongside the cab, take a call with VoiceOver on, and reopen after swiping the game away.
+- [ ] (Found along the way) Alt+5 does not name First Nations reserves in Canada, and the census is checked against current lists only on the roads built so far; see [Canadian regions](#december-22-canadian-regions-on-alt5).
 - [x] (Found along the way) A scenario's `market_seed` set the seed but kept the multipliers a fresh career drew from an unseeded one, so one board script paid differently on each run of one build (360 and 392 dollars for the same Haines load). A scenario now builds the market from its seed. Fixed 2026-12-01.
 - [x] (Found along the way) Drivers stay on duty through pauses, the pickup dock, the terminal between loads and real-time hauls (2026-11-29); see [November 29](#november-29-duty-status-as-a-state-machine-found-along-the-way).
 - [x] (Found along the way) On Android no typed letter reached a text field, so a new career could only be named Driver (Pixel 10 Pro, 2026-11-30). SDL's Android Java sends a typed character's press and release before its `TextInput`, and the pump paired text only with a press immediately before it. Android now takes the iOS soft-keyboard pairing (`translate_events_with`). Fixed 2026-11-30.
@@ -269,7 +270,7 @@ bookmarks usable.
 - [ ] (Found along the way, 2026-12-09) Route names that do not match the road: 41 legs named for a US or state route ride a parallel Interstate or toll road for 5 miles or more (Casper to Lusk on I-25, Wilmington to Salisbury on DE 1), and 590 runs at a leg's end leave its named Interstate for the city. Decide whether the name should follow the road; speaking the road under the truck from the audit's per-leg runs would settle all of them.
 - [ ] (Found along the way, 2026-12-09) Toll roads with no toll on the leg: the router says these legs use a toll road, and the leg charges nothing. Austin to Houston (290 Toll, Manor Expressway), Kansas City to Denver (the Kansas Turnpike), Manchester to Hartford, Worcester to Hartford, Washington to Philadelphia, Orlando to Tampa and Coral Springs to Palm Bay (the Sawgrass Expressway and Florida's Turnpike). Read each operator's 5-axle rate and place the booths.
 - [ ] (Found along the way, 2026-12-09) Springfield to Hartford rides US 5 for 3.8 miles near Springfield (miles 4.1 to 8.0) after its re-route off the Hartford carpool lanes; every pin on I-91 there leaves the router with no path. Grenada to Oxford (MS 32 for 15 miles) and Mount Sterling to Hazard (KY 11 and 15 beside the Mountain Parkway) were tried and put back: the router would not hold MS 7 or the Parkway.
-- [ ] (Found along the way, 2026-12-09) Run `cargo tools audit-routes --check` in the monthly map refresh. It is a check, not a layer tool, so it has no row in the refresh's layer table yet; a re-tagged road can move a leg's road off its name without any layer changing.
+- [x] (Found along the way, 2026-12-09) Run `cargo tools audit-routes --check` in the monthly map refresh: a re-tagged road can move a leg's road off its name without any layer changing. `osm-refresh` runs it after the layers since 2026-12-23.
 - [ ] (Found along the way, 2026-11-23) Cape Charles to Norfolk lacks bridge water sound across most of the Chesapeake crossing: the reverse leg has only a short Chesapeake Bay Bridge-Tunnel span, while the remaining catalogued spans are forward-only. Verify reverse spans from a current source before adding positions; do not copy forward offsets.
 - [ ] (Found along the way) The terrain class reads at most 800 HPMS sections per leg, so a long leg is judged on whichever 800 the server returns first: Harrisburg to Pittsburgh across the Alleghenies reads level. Count every section in the leg's own corridor instead.
 - [x] (Found along the way) What the road is made of, and where it leaves the ground, is on the map (2026-11-20; the owner asked whether pavement data could make the planned road seams accurate). `cargo tools hpms-pavement` reads FHWA HPMS surface type and bridges, tunnels and causeways along every leg's archived road, each way; the road seams and bridge joints use it. Coverage and method: [November 20](#november-20-pavement-and-structures-from-hpms-found-along-the-way).
@@ -2001,9 +2002,8 @@ Everything found before 2026-09-25 moved to
       the Hearken-based tree has run yet; the audio session category is
       Playback since 2026-11-22 and wants the silent switch tried on a
       device), and VoiceOver's scrub and
-      on-screen-keyboard typing on hardware. For the App Store: a real app
-      icon (TestFlight has a placeholder), a privacy manifest, and a title
-      screen or review note for the blank game screen.
+      on-screen-keyboard typing on hardware. For the App Store: a privacy
+      manifest, and a title screen or review note for the blank game screen.
 - [x] Gear skipping follows the load (player report, 2026-10-13): the
       automatic skips a gear when the one two up still pulls the load, so
       an empty or part-loaded truck skips more and a full one takes every
@@ -4988,12 +4988,15 @@ What stands between the 1.9.7 tag and 2.0 on the beta channel, on top of
         branch (598 in Spanish), nearly all 2.0's own lines (Alaska,
         Canada, cattle, the home terminal). Translate before the beta.
         Done 2026-12-11 with the release gate.
-  - [ ] 58 of 1,349 legs carry no county lines: the Alaska, British
+  - [x] 58 of 1,349 legs carry no county lines: the Alaska, British
         Columbia and Yukon legs, and Bellingham to Blaine both ways. The
         county layer reads only the archived U.S. route shapes, which these
         2.0 legs do not have (the Alaska legs keep their route points in
         the corridor instead), and Canada needs its census divisions. The
         sync filled the six 2.0 legs that do have an archived route.
+        Done 2026-12-23: every leg that touches Canada carries runs from
+        the archived routes, Canada's at each province's own level
+        ([Canadian regions](#december-22-canadian-regions-on-alt5)).
   - [ ] Four toll legs keep 2.0's researched fares with dev's re-placed
         toll points (Indiana Toll Road legs 8 and 25, Pennsylvania
         Turnpike legs 13 and 19). Check the Pennsylvania entry plaza 2.0
@@ -5093,13 +5096,22 @@ in the sections below stay open and do not block 2.0.
       game never speaks are marked to stay empty: agent status words, data
       check messages, source notes and weather feed keywords. No language
       has an empty spoken line left.
+      Reopened 2026-12-24: 658 lines per language were empty again, about
+      260 of them phone gesture lines, and a Spanish Canadian start spoke
+      six English lines. Refilled the same day: about 600 a language
+      translated, the carrier lane areas and the garage, weather change,
+      hours and radio source lines made whole, and 84 never-matched lines
+      marked to stay empty.
 - [ ] Workspace version 2.0.0 in the merge commit, with the 2.0 preview
       heading in the release notes ([first nightly](#the-first-20-nightly)).
 - [x] The branch's unreleased changelog lines curated, and the manual's
       hours-of-service and home-terminal pages
       ([first nightly](#the-first-20-nightly)). Done 2026-12-11: 374
       Unreleased bullets folded to 281; later PRs fold their own before the
-      alpha.
+      alpha. Condensed for the stable notes 2026-12-24: 339 bullets to 238
+      under a Highlights block, checked against 1.9.9 so nothing a stable
+      player already has is listed as new. The section stays under
+      Unreleased until the release.
 - [x] A loaded truck that stops on an icy uphill ramp can pull away again,
       or the game says why it cannot (2026-12-11). In the Seattle yard a
       tap on ice left the truck at about 1 mph, under the 2 mph where speed
@@ -5150,6 +5162,9 @@ Each release after 2.0 carries one feature.
 - Plain hours of service readouts: one sentence for the limit that comes
   first, "work day" and "weekly hours" in place of duty window and cycle,
   and none of either under Relaxed (owner, 2026-12-09).
+- Alt+5 names the local area in Canada at each province's own level
+  (owner, 2026-12-22, from Liam Erven's stream; built 2026-12-23,
+  [Canadian regions](#december-22-canadian-regions-on-alt5)).
 - Real bends on the Alaska legs, as the BC and Yukon legs have
   ([map audit](#map-audit-seven-layers-one-planet-cut-rust-tools)). Done:
   they came with the Alaska rebuild of 2026-11-22 (checked 2026-12-09).
@@ -5159,6 +5174,22 @@ Each release after 2.0 carries one feature.
   ([freight review](#november-22-freight-review-doubles-laredo-cattle-reefer-hazmat));
   a lane change is a sideswipe only when a vehicle is alongside (done
   2026-12-09, [moved to 2.0](#found-along-the-way-in-19-moved-to-20)).
+- The truck keeps driving while the Tab status menu is open (owner,
+  2026-12-23). Built 2026-12-23: the status screens, Driver apps and the
+  newspaper leave the drive running on the assists, and the keys there
+  move only the menu. A screen the road puts up (a planned stop, a
+  border booth, the delivery), a hazard that needs the brakes and a nod
+  at the wheel close the status screens first; a bend call or a new limit
+  is heard over them. The Escape
+  pause menu and the F2 command list still stop the drive.
+  The Radio app keeps it running too, however it is opened (owner,
+  2026-12-23).
+- [ ] Found along the way (2026-12-23): a status screen's lines are read
+      when it opens, so miles to go and the clock on an open screen fall
+      behind while the truck drives. Reopening it reads them again.
+- Where you are between drives (owner, 2026-12-22): the Continue row
+  names the state or province ("in Halifax, Nova Scotia"), and Career
+  stats opens on a Location line. Done 2026-12-22.
 
 **After 2.0** (owner, 2026-12-09)
 
@@ -5166,10 +5197,17 @@ Each release after 2.0 carries one feature.
   ([working week](#working-week-and-home-terminal)).
 - 2.2: each truck's own engine sound, gearing, power curve and top speed
   ([trucks](#trucks-that-drive-differently)).
-- 2.3: ice roads and more winter roads, resting in the cold, and the two
-  northern catalog trucks
+- 2.3: seasonal roads and stops first, then ice roads and more winter
+  roads, resting in the cold, and the two northern catalog trucks
   ([winter cab](#winter-cab-wipers-and-ice-roads-designed-november-22);
   ice roads are in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09)).
+  Seasonal roads (owner, 2026-12-25) are the Dempster to Inuvik, the
+  Taylor Highway to Eagle and the Top of the World Highway to Dawson City.
+  River ferries run in summer and ice crossings in winter, and lodges and
+  rest areas close for their season. They come before the ice roads
+  because both read the same open and closed dates. What was built before
+  the work was paused on 2026-12-09 is in the
+  [detailed roadmap](docs/roadmap-details.md#seasonal-roads-and-stops-planned-for-23-owner-2026-12-25).
 - 2.4: hours of service, Canadian cycle 2 and the US 7-day cycles
   ([ALCAN and Alaska](#alcan-and-alaska-b3-road-graph-international-systems-partial)).
   Cycle 1 and 70 hours in 8 days are legal on their own.
@@ -5235,8 +5273,11 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
   TWIC drayage and a retail store facility type.
 - Old 1.9 ideas: layered readout keys, a clutchless manual, tracker
   modules, billboards that react to cargo and weather, and Big Buck's.
-- Census divisions as Canadian county lines, and the skipped Canadian
-  billboards (Brock's Monument and the West sheet lines).
+- The skipped Canadian billboards (Brock's Monument and the West sheet
+  lines). Census divisions as Canadian county lines were cut here on
+  2026-12-09; the owner's ask of 2026-12-22 replaces that cut, and the
+  [Canadian regions on Alt+5](#december-22-canadian-regions-on-alt5)
+  are in 2.0.
 - Town limits from land use: judge a business district from the map,
   where a state's town figure needs one (Iowa, Oregon and Alaska assume
   one today; brief C ruling, 2026-12-11).
@@ -5326,6 +5367,18 @@ is in the [detailed roadmap](docs/roadmap-details.md#not-for-20-owner-2026-12-09
       final." and "En the Abbotsford metro freight market. Detente." The
       countdown and the ramp line are built from pieces with no whole
       template, and the place name keeps its English "the".
+- [ ] (Found along the way) On a phone with a menu gesture moved, the
+      menu and How to play lines that name it stay English in every
+      language (2026-12-24). The game fills the gesture into an English
+      template before the line is spoken, so no translation matches the
+      filled line; the 73 templates are marked to stay empty. Translating
+      them needs the template translated first and the gesture words
+      filled in the player's language.
+- [ ] (Found along the way) A few lines built around a gesture list stay
+      half English (2026-12-24): "the two-finger double tap list" inside
+      "Everything else is on ...", the lane-change gesture clause after
+      "Lane keeping is on full.", and the short curve calls without a
+      period ("Sharp left, half a mile") on the visual display.
 - [ ] (Found along the way) The deadline plan's sleep count stays English
       in every language (2026-12-11). ", 2 8-hour sleeps" puts the English
       plural "s" in a hole of its own, so a translation would end in an
@@ -5401,6 +5454,64 @@ are built. `docs/eld-home-terminal-design.md` remains a design reference,
 but its Python paths, missing-home-field description, and old migration
 proposal predate the current Rust implementation. Use the status below
 for what is actually on this branch.
+
+### December 22 Canadian regions on Alt+5
+
+Liam Erven's stream of 2026-12-20 pressed Alt+5 in Canada and heard
+nothing useful. The owner asked on 2026-12-22 for proper Canadian
+regional information. That ask replaces his 2026-12-09 cut of Canadian
+county lines.
+
+- [x] Alt+5 names the area at the level people there use where a US driver
+      would say county (director's rulings, 2026-12-22; built 2026-12-23).
+      British Columbia speaks its regional districts by the names the
+      Province gives them. Alberta, Saskatchewan and Manitoba speak their
+      municipalities: counties, municipal districts, rural municipalities,
+      cities, towns and villages, never a numbered census division. Ontario speaks
+      its counties, regions and districts, and its single-tier cities from
+      the province's own list ("the City of Toronto", "the City of
+      Kingston"). Quebec speaks its regional county municipalities from the
+      province's own boundaries, and the municipality inside a territory
+      equivalent to one by its name ("Laval", "Montréal", "Québec City"). New Brunswick, Nova Scotia and Prince
+      Edward Island speak their counties. Yukon, the Northwest Territories
+      and Newfoundland and Labrador have no county level and say so.
+- [x] Each province has its own line where nothing is known ("No regional
+      district known here.", "No municipality known here."). Ground on
+      record with no municipality (a First Nations reserve, unorganized
+      land) is not a gap: "No municipality here.", or in Quebec "No regional
+      county municipality here." (director's rulings, 2026-12-23).
+- [x] Villages are named, checked against Alberta's 2026 municipal codes
+      and Elections Saskatchewan's directory of communities; three villages
+      in the 2021 census have dissolved since (Hythe, Findlater, Plunkett)
+      and read as the municipality that took each in. Alberta's counties use Alberta's own form ("the
+      County of Newell"). Numbers are spelled ("Improvement District
+      Number 9, Banff").
+- [x] A run never answers across the border or a provincial line: each
+      Canadian run names its province, and the key checks it against the
+      ground under the truck. A load screen refuses a run that contradicts
+      its leg. Bake format 26.
+- [x] Sources, all kind read, each named in the run's source: Statistics
+      Canada's 2021 census divisions and subdivisions (Esri Canada's
+      copies), Quebec's Découpages administratifs 1:100 000, B.C.'s ABMS
+      Regional Districts layer for names, and Ontario's list of
+      municipalities. B.C.'s census lines were checked against the
+      Province's own layer on 116 legs: the same areas in the same order
+      except on the four Fort Nelson legs, where the Province's layer has no
+      Northern Rockies Regional Municipality, and no line more than 1.7
+      miles apart (Kelowna to Merritt).
+- [x] Named share of Canadian miles (`meta.ca_regions_bake`): British
+      Columbia, Saskatchewan, Ontario, New Brunswick, Nova Scotia and
+      Prince Edward Island 100 percent; Quebec 99; Alberta 98; Manitoba 72.
+      The rest is First Nations reserves and unorganized land (Manitoba's
+      unorganized north on Highway 6 is most of its share).
+- [ ] (Found along the way) First Nations reserves and settlements are
+      on record but not named. Naming them waits for a ruling.
+- [ ] (Found along the way) The 2021 census is checked against current
+      provincial lists only for the villages on the game's roads, and only
+      in Alberta and Saskatchewan. A new road there needs the same check.
+- [ ] (Found along the way) A truck in the first or last tenth of a mile
+      past a provincial line or the border can hear the missing line,
+      where the crossing and the area line are placed a sample apart.
 
 ### September 30 implementation and verification audit
 
@@ -5793,7 +5904,8 @@ branch. The older Phase A/B plan checklists are not a live completion list.
 - [ ] (Found along the way) Taylor Highway to Eagle and the Top of the World
       Highway to Dawson City are left out until the map has a seasonal road
       rule: both close in winter, and Little Gold Creek and Poker Creek open
-      only in summer.
+      only in summer. Planned for 2.3 with the seasonal roads (owner,
+      2026-12-25).
 - [x] **Stops and fuel on the Alaska routes (2026-11-22).** Brief 5's
       list (`docs/stops/canada-alaska.json`) is placed on the rebuilt and
       split legs, and `docs/stops/alaska-routes.json` adds the town diesel a
@@ -5849,11 +5961,11 @@ branch. The older Phase A/B plan checklists are not a live completion list.
       leg's lanes and divided from its lane record (read miles only) for
       every leg touching Canada and every Alaska leg: 294 legs changed, the
       Watson Lake legs are one lane each way (2026-12-09).
-- [ ] (Found along the way) After any `osm-lanes` re-read, run `leg-lanes`
+- [x] (Found along the way) After any `osm-lanes` re-read, run `leg-lanes`
       and then `ca-traffic` again: the leg values come from the lane record,
-      and the count rows fall back to the leg's lanes. `osm-refresh` does not
-      run them yet, because its layer table takes only tools that read a cut
-      file.
+      and the count rows fall back to the leg's lanes. `osm-refresh` runs
+      both after `osm-lanes` since 2026-12-23 (`ca-traffic --stored`, which
+      keeps the stored counts and needs no network).
 - [ ] (Found along the way) 39 legs keep their old leg-level lanes because
       under half their miles carry an OSM lanes tag (Yellowhead and
       Highway 16 west of Prince George, Glenn Highway to Delta Junction,
@@ -7207,15 +7319,171 @@ and Alaska after the merge.
       planet itself (it takes a cut; each cut's README has the osmium
       recipe), run the check for
       postings above the legal maximum (a named slot in its gate tests;
-      speed limit stage 3 brings the test and its cited table), run exits and restrictions through the command on a fresh cut (the
-      first dry run, 2026-12-09, covered speed limits and lanes only), and
+      speed limit stage 3 brings the test and its cited table), and
       check a sample of 2 to 5 mile low postings to measure what
-      the long-low flag misses (gate plan, Part 3).
-- [ ] Run it once by hand and review the report with the owner, then a
-      monthly routine in the project runs it, drives one changed leg on
-      the agent server with Facility streets off, and opens the PR against
-      dev. A GitHub Actions workflow is the later option; it needs the
-      runner's disk cleared or a streaming reader, and a token whose PRs
+      the long-low flag misses (gate plan, Part 3). Exits and restrictions
+      went through the command on a fresh cut in the first full dry run
+      (2026-12-23, the planet of 2026-12-14).
+- [x] Fixes from the first full dry run (2026-12-23, the planet of
+      2026-12-14):
+  - [x] A ledger pin covers only flags of its own layer: a speed limit
+        line covers speed limit rules on its span, an exit sign line the
+        sign at its exit number, a landmark or village line a place name.
+        Before, a pin on a leg covered every flag on that leg.
+  - [x] A rejected or "kept, no source" flag whose reading is still in the
+        tree fails the run. The report names the ledger that can hold the
+        old value, or says that no ledger holds that layer yet.
+  - [x] `osm-exit-routes` runs monthly, so a default run names Canadian
+        roads again and re-applies `exit_signs.jsonl`. The roads cut must
+        keep `r/route=road`.
+  - [x] `leg-lanes --write` and `ca-traffic --stored --write` run after
+        `osm-lanes` (`--stored` keeps the stored counts and sets only the
+        lanes again), and `audit-routes --check` runs after the layers.
+  - [x] Exit sign text keeps initialisms (NASA, USFS, SEPTA), and an
+        underscore in a name becomes a space.
+  - [x] A sign or place name that changes only its spelling, in the same
+        words, is a report-only `name-respelled` flag.
+  - [x] An old numbered exit stays whole when the cut still maps a
+        junction with its number within 1 km and the new read has no exit
+        with that number on the leg (15 exits on 14 legs).
+  - [x] The lanes read leaves a gap where it would read a frontage road
+        beside the opposite carriageway of the leg's road (Big Spring to
+        Abilene, miles 62.4 to 63.6, read I-20 as one lane).
+  - [x] `corrections/exits_kept.jsonl` keeps a whole old exit record that
+        no source settles; it goes on after the exit reads and before
+        `exit_signs.jsonl`.
+  - [x] A speed limit that rises is a blocking `limit-raised` flag (a rise
+        of 10 mph or more over a quarter mile, or any rise over a mile).
+  - [x] The lane rules read each direction as the game plays it: Oconee
+        Street in Athens is two lanes on the leg and one driven back.
+- [ ] (Found along the way, 2026-12-23) The lane, speed limit and
+      restriction matchers take a road named after a route for the route
+      itself: Autoroute Transcanadienne beside A-40 (Montreal to Ottawa,
+      miles 23.4 to 25.4), and the I-20 frontage road at Big Spring, which
+      only the lanes read now skips.
+- [ ] (Found along the way, 2026-12-23) The restrictions read accepts any
+      motorway-class way within reach, not the leg's own road (New Haven to
+      Hartford, mile 37.2).
+- [ ] (Found along the way, 2026-12-23) The one-lane-interstate rule goes by
+      the leg's label, so it fires on ramps and town streets an Interstate
+      leg drives (20 of 22 in the first dry run were right).
+- [ ] (Found along the way, 2026-12-23) US-181 at Portland, Texas reads
+      40 mph with no 40 mph way within 90 m (Victoria to Corpus Christi).
+      Where the reading comes from is not known yet.
+- [ ] (Found along the way, 2026-12-23) An Illinois DOT posting that follows
+      an OpenStreetMap posting of the same number loses its agency mark at
+      load (Dubuque to Rockford, 0.65 mile from mile 45.65). The loader keeps
+      the first of two equal postings and drops the second, with its
+      source. Not a few-line fix: it is game code, and the spoken limit
+      lines depend on that merge.
+- [ ] (Found along the way, 2026-12-23) Real exits OpenStreetMap maps that
+      neither the old nor the new tree holds: I-10 exit 92, I-580 exit 50,
+      I-70 exit 218 and I-690 exit 12A. Their junctions lie more than 200 m
+      off the archived line, or on a way the read skips.
+- [ ] (Found along the way, 2026-12-23) New Brunswick's traffic count table
+      (gnb.socrata.com, dataset gdx2-xdus) answers 410 Gone, so a yearly
+      `ca-traffic` re-read fails until its address is updated.
+- [ ] (Found along the way, 2026-12-23) `ca-traffic` carries on when the
+      HPMS read fails on a cross-border leg's US side, and writes the leg
+      without it.
+- [ ] (Found along the way, 2026-12-23) `osm-refresh --layers exits` alone
+      leaves `exit_signs.jsonl` unapplied, because that ledger goes on after
+      `exit-routes`.
+- [x] The first full refresh (2026-12-23, the planet of 2026-12-14): speed
+      limits, exits, lanes, truck restrictions and exit road names re-read
+      over the whole map. The gate raised 686 flags, and two readers
+      checked each against the owning agency. What changed:
+  - Missouri's 75 mph zones on I-29, I-35, I-49 and I-55, held to the ends
+    MoDOT's list of 2026-10-21 gives. Where the two readers placed a zone
+    end differently, the lower limit holds.
+  - I-88 in New York is renumbered by mile (NYSDOT, 2026-09-24), 22 exits.
+  - 70 speed limit lines joined the ledger. 19 of them hold the limit the
+    map had, because no agency source backs the rise: Highway 2 between
+    Ponoka and Wetaskiwin (Alberta's 120 km/h trial), I-80 west of Lincoln
+    (a work zone until 2027), US-50 at Silver Springs and CA-71 in Pomona.
+  - 199 exit signs are pinned, 12 exits keep their old record, and 38
+    truck restriction readings have a verdict (24 confirmed, 6 rejected,
+    8 not checked).
+  - The low open-road baseline fell on US highways, 2586.1 to 2583.7.
+- [ ] (Found along the way, 2026-12-23) Twelve exits keep their old record
+      with no agency list read (`corrections/exits_kept.jsonl`). Read the
+      list for each and drop the record it settles: I-22 exit 89, I-10
+      exit 198 at Casa Grande, I-70 exit 54 at Frederick, I-285 exit 27,
+      I-95 exit 86A in South Carolina, exit 16 at Lake Station on three
+      legs, I-85 exit 36 at Charlotte, the Thruway's exit 35 at Syracuse,
+      I-70 exit 28 at Hagerstown and I-55 exit 202B at St. Louis.
+- [ ] (Found along the way, 2026-12-23) Limits held with no agency source,
+      to settle when one is published: Alberta's 120 km/h trial extents on
+      Highway 2, NDOT's work zone on I-80 west of Lincoln, the 35 on US-50
+      west of Silver Springs (open road, so it may be wrong), CA-71 in
+      Pomona, NY-12 in Utica, and the ends of Missouri's 75 mph zones.
+- [ ] (Found along the way, 2026-12-23) Several legs carry the label of a
+      road they are not on for a stretch: I-270 is US-40 in Hagerstown,
+      I-210 is CA-71 in Pomona, US-95 is US-50 at Silver Springs and I-40
+      is Business 40 in Amarillo. The Hagerstown stretch read 45 where
+      the live map tags 35, a matching error.
+- [x] (Found along the way, 2026-12-23) Exit signs mix the two directions
+      of a freeway. Done 2026-12-24: each carriageway's exits are read on
+      their own, with the sign from the ramp that leaves that carriageway,
+      and the game plays only the exits of the way it is driving. The pins
+      that only kept the wording of 2026-12-07 are gone (224 pins to 130).
+- [ ] (Found along the way, 2026-12-24) The per-direction read leaves
+      about 1,400 exit-gone, 550 exit-renumbered and 9,900 name-changed
+      gate flags open, for the owner to accept on a sample or check one by
+      one. Nearly every exit gone from one way is gone from that side only:
+      the number is on the other roadway with no way off nearby, or the
+      leg joins its road at that exit. A second reader's last sample of 60
+      such exits found no real loss. The samples and their causes are in
+      `first-run/brief-c/`.
+- [ ] (Found along the way, 2026-12-24) 272 old exits are still signed
+      both ways because a road stop or street chain is keyed to them
+      (Worcester 16, Chattanooga 178, Portland 1C). They keep the old pooled
+      sign until those links are re-baked from the same extract.
+- [ ] (Found along the way, 2026-12-25) 321 old exits keep their old
+      record for one way of travel (`corrections/exits_kept.jsonl`): the
+      per-direction read found no exit that way within two miles but could
+      not show the exit is gone. Check each against the live map or an
+      agency exit list, and drop the record where that way has no exit.
+- [ ] (Found along the way, 2026-12-25) A ramp reached only through a
+      two-way connector from the other roadway is read as an exit both
+      ways. The known case is exit 6B into Bangor (St. Stephen to Bangor):
+      it leaves only the eastbound I-395 roadway, yet plays westbound beside
+      the real exit 6. The read should give such a ramp to the roadway it
+      leaves.
+- [ ] (Found along the way, 2026-12-25) On a road with one two-way
+      roadway, one record serves both directions, and the refresh can take
+      a place from the other direction's ramp. Two readers checked 49 such
+      flags: 17 needed a pin in `corrections/exit_signs.jsonl`. The read
+      should take each direction's sign from its own ramp there too.
+- [ ] (Found along the way, 2026-12-25) Some ramps leave the road at a
+      node OpenStreetMap does not tag as an exit (I-84 exit 208 westbound at
+      Burley, A-55 exit 173 southbound, I-26 exit 24 southbound, whose
+      number is only on the ramp). Reading them would add about 900
+      exits, nearly all unnumbered, and a second reader found only 14 of
+      30 right. The rest were connectors the leg itself drives onward, rest
+      areas, toll ticket lanes, brake-check pull-offs, U-turns across a
+      two-way road, "both ways" records on two-way roads where only one
+      way has the ramp, and signs that took in the ramp back onto the road.
+      Each needs its own rule before this read can ship.
+- [ ] (Found along the way, 2026-12-24) A few ramps carry no sign tags on
+      one side, so that direction's exit now has an empty sign: I-90 exit
+      248 eastbound (SD 47, Reliance) and A-55 exit 2 northbound (Route
+      143, Stanstead). A sign can also name a town twice in two spellings
+      (I-66 exit 52, Centreville and Centerville).
+- [ ] (Found along the way, 2026-12-23) Five truck restriction readings
+      the two readers disagreed on stay "not checked" (Jacksonville 1.3,
+      Kalamazoo to Detroit 138.1 and 139.6, New Haven to Hartford 37.2,
+      Tucumcari to Amarillo 105.0), and the George Washington Bridge
+      clearance needs the deck the leg uses.
+- [ ] (Found along the way, 2026-12-23) The I-294 lane drop at North
+      Avenue (Aurora to Milwaukee, miles 28.1 to 28.6, 4 lanes to 2) has no
+      Illinois Tollway source. It is a report-only flag, and no ledger
+      holds lane counts.
+- [x] A monthly routine in the project runs the refresh on the 15th,
+      drives one changed leg on the agent server with Facility streets
+      off, and opens the PR against dev (scheduled 2026-12-23; the first
+      monthly run is 2027-01-15). A GitHub Actions workflow is the later
+      option; it needs the runner's disk cleared or a streaming reader, and a token whose PRs
       trigger CI.
 
 ### City streets: four slices
@@ -7355,7 +7623,8 @@ a carrier slice (owner, 2026-10-26).
       unconfirmed stops are left out: Contact Creek (diesel unconfirmed), Coal
       River (summer only), Buckinghorse River, Continental Divide and Yukon River Camp, and
       the seasonal BC rest areas. A `season` field the game honours would
-      let them in for the months they are open.
+      let them in for the months they are open. Planned for 2.3 with the
+      seasonal roads (owner, 2026-12-25).
 - [x] Stops, third pass over Canada and Alaska (2026-12-09): 18 BC
       provincial rest areas with trucks accommodated and open year round,
       the Moosomin truck rest area on Highway 1 in Saskatchewan (opened
@@ -7942,7 +8211,8 @@ a carrier slice (owner, 2026-10-26).
       to Inuvik and the Top of the World Highway (both seasonal, both want
       a seasonal road rule and the Yukon ferry at Dawson), the
       Trans-Labrador Highway, the James Bay Road, and Newfoundland, which
-      needs the Marine Atlantic ferry.
+      needs the Marine Atlantic ferry. The Dempster and the Top of the World
+      are planned for 2.3 with the seasonal roads (owner, 2026-12-25).
 - [x] The north, east half, first pass (2026-11-22): Thompson on Highway 6
       from Winnipeg, with Ashern and Grand Rapids as fuel towns; Baie-Comeau
       and Sept-Îles on Route 138, reached from Saguenay on Route 172 so no
@@ -8464,6 +8734,86 @@ a carrier slice (owner, 2026-10-26).
       among them Love's Madras, Pilot Orla, Pilot Lolo, ONE9 Tucumcari and
       the Independence Rock, Mule Creek Junction and Kane Springs rest areas.
 
+### Forks and the Olympic Peninsula loop (December 22)
+
+Liam Erven asked on his 2026-12-20 stream why Forks, Washington was missing.
+US-101 now runs all the way round the Olympic Peninsula.
+
+- [x] Forks is a city, pinned on US-101 at Division Street. Two new US-101
+      legs close the loop: Port Angeles to Forks (57 miles, by Lake
+      Crescent and Sappho) and Forks to Aberdeen (108 miles, by the Hoh
+      River, Kalaloch, Queets, Lake Quinault, Humptulips and Hoquiam).
+      Both were routed by the truck router and keep its miles. A load from
+      Port Angeles to Aberdeen now goes round by Forks, the shorter way.
+- [x] Every layer was read for both legs: bends, USGS 3DEP grades, HPMS
+      terrain, lanes, traffic and pavement, NBI bridge decks (19 of 23
+      matched), counties, posted limits, water crossings, park and forest
+      landmarks, and the towns on the road. Forks to Aberdeen crosses
+      Clallam, Jefferson, Grays Harbor, Jefferson again and Grays Harbor.
+      "Passing Lake Crescent." is spoken beside the lake, far enough from
+      the park line before it to be heard at time compression.
+- [x] Real freight in Forks and Port Angeles, which had none of its own.
+      Forks: the Riverside Forest Products sawmill (ships lumber and bulk)
+      and Forks Outfitters Thriftway. Port Angeles: Interfor's sawmill, the
+      Port's Terminal 3 and log yard, a Safeway and a Walmart. McKinley
+      Paper is left out; it has been idle since August 2024. Both cities
+      are curated markets now, so no stand-in sites remain there.
+- [x] No standing truck restriction on either leg. The Hoh River bridge
+      has carried an oversize restriction since 2010, and in July 2026
+      WSDOT put it under one-way work at 25 mph. Neither binds a legal
+      load, so neither is modelled. The 12-foot width limit at Lake
+      Crescent in 2005 was temporary.
+- [x] No roadside billboards outside the towns. US-101 here is on
+      Washington's scenic system (RCW 47.42.020 and 47.42.025), so both
+      legs carry a sign ban span outside the city limits of Port Angeles,
+      Forks, Hoquiam and Aberdeen, as the other Olympic Peninsula legs do.
+- [x] Three Twilight billboards stand inside the Forks city limits on the
+      Aberdeen side, in Orinks's own wording: the Forever Twilight in Forks
+      Collection 1.9 miles before town, and, as a truck leaves for Aberdeen,
+      Bella Swan's red pickup at the visitor center or the September
+      festival. Those two share one slot: boards placed at one milepost take
+      turns, and the trip's seed picks which one a trip hears. None stands
+      on the Port Angeles side: its only legal stretch sits between the Sol
+      Duc and Calawah crossings, too close to both to be heard.
+- [x] Street chains reach two of the six sites: the Riverside sawmill in
+      Forks and the Safeway in Port Angeles. The other four end at the
+      highway. The nine Port Angeles stand-ins that were removed had three
+      chains, so the map has one fewer chain than before.
+- [ ] (Found along the way) Street chains for Interfor's sawmill and the
+      Port's Terminal 3 in Port Angeles. The street-approach run refused
+      both because their mapped objects fell outside the extract it was
+      given; re-run it on a wider cut of the town. Forks Outfitters
+      Thriftway sits on a stand-in endpoint, and Walmart's site type is
+      outside the road-snap set, so neither gets a chain yet.
+- [x] The street-approach tools keep the figures other passes measured
+      (the street limit run, the brief 13 chain audit). The Forks run had
+      erased them on 2026-12-22; they are restored as recorded. A run
+      limited to a few towns still replaces the file's last-batch record
+      with its own, as the endpoint and local-approach files already do.
+- [ ] (Found along the way) A truck delivering into Forks from Aberdeen
+      does not hear the Collection board: it stands 1.9 miles out, inside
+      the last mile before the destination exit, where roadside lines wait
+      out the countdown. Trucks passing through Forks hear it. The city
+      limits leave no earlier legal place; hearing it on arrival needs a
+      rule change for boards inside the destination town.
+- [ ] (Found along the way) No fuel stop on either leg. Stores at Queets,
+      Lake Crescent and Burnt Mountain show no diesel in OpenStreetMap, and
+      the one Humptulips fuel point has no name. Add a stop when a source
+      shows truck diesel.
+- [ ] (Found along the way) SR-112 to Neah Bay, SR-113 to Clallam Bay and
+      SR-110 to La Push were not surveyed. Look for real freight there
+      before adding the roads.
+- [ ] (Found along the way) The Riverside sawmill in Forks has its air
+      permit (March 2026) and was hiring at the mill in October 2026, but no
+      source gives its first day of production. Check it is running before
+      the 2.0 stable release.
+- [ ] (Found along the way) `reroute-enrich` and the layer tools after it
+      drop a leg's top-level `terrain`, so the loader then refuses the
+      leg. It was set by hand from HPMS here.
+- [ ] (Found along the way) `local-geometry` lists `--city` in its usage
+      but refuses it; it ran by province, and the rows for other towns
+      were kept as they were.
+
 ### Upper Midwest and Northern Plains roads (missing roads brief 3, November 23)
 
 - [x] 35 new legs between neighbours the map routed far around, in Iowa,
@@ -8799,6 +9149,52 @@ a carrier slice (owner, 2026-10-26).
 - [ ] (Found along the way) Resume a cut-off download instead of starting
       it again.
 
+### Radio app usability (December 22, Liam Erven's stream)
+
+Liam Erven found the radio awkward on his December 20 stream, about 1:44
+into it. The audit drove twelve tasks through the agent server near
+Chicago and Aberdeen, Washington. The measured table is in the build
+report (`liam-stream-feedback/report-e.md` in the project files).
+
+- [x] Search lists stations in range in dial order, so a local station
+      comes before the web streams that are in range everywhere. Before,
+      "country" near Chicago gave 25 web streams on page 1, and the
+      terrestrial WBEZ came fourth of four.
+- [x] Shift+M (the "Radio app" control, no controller default) opens the
+      Radio app at the wheel, and Escape returns to driving. It is also in
+      Driving commands under Radio and CB. Before, the round trip took nine
+      presses through the Status menu and Driver apps.
+- [x] The app's front page leads with the favorite row, Favorites, Search
+      stations, Local stations, Browse by category and Stations in range.
+      The streamer-safe, music source and playlists folder lines follow.
+- [x] Stations in range pages 25 at a time; it was one list of 3,862 rows
+      near Chicago.
+- [x] A plain tune that crosses into another dial category names it
+      first, as a category jump does. A station saved as a favorite during
+      a sweep keeps its old category for that sweep, so the next press
+      names nothing. A category holding one station on the sweep is not
+      named, so streamer-safe's two-station dial and a lone favorite tune
+      with the plain line.
+- [x] The favorites list drops "favorite" from each row. Coming back from
+      search results says the field and its text, not the whole field
+      instruction.
+- [x] The radio help stopped naming the Tab radio screen removed in 1.9.7,
+      and the Status menu help stopped listing a Radio report.
+- [ ] (Found along the way) Save or remove a favorite from a list row
+      without tuning it first. The game's menus have no second action on a
+      row yet, so this waits for one.
+- [ ] (Found along the way) Keep the last radio search for the next visit
+      to the search field.
+- [ ] (Found along the way) The imported catalog lists some stations
+      twice under one name. KBRD appears twice near Aberdeen, Washington,
+      as two rows that read the same. Merge the duplicates in the import.
+- [ ] (Found along the way) Controller: no button for the Radio app or
+      for removing a favorite, and search needs a keyboard. The pad
+      reaches both through Driving commands.
+- [ ] (Found along the way) A stream that fails twice stays off the dial
+      until the next session (owner rule, 2026-08-22). Decide whether a
+      player's own pick from search may try it again.
+
 ### Winter cab, wipers and ice roads (designed November 22)
 
 The owner asked for heat and air that do something (frost with the heat
@@ -8912,6 +9308,42 @@ design, each with the director's pick.
 - [ ] (Found along the way) A Canadian alert is spoken by its English
       product name in title case; its own short name
       (`alert_short_name_en`) is unused.
+- [x] Live weather rides out a passing network fault (Liam Erven's
+      stream, 2026-12-20: "The latest live weather check failed" near the
+      border, live again five minutes later). A check is a chain of
+      requests (three to five for the Weather Service at a new place, up
+      to eleven for Environment Canada), and one failed link could fail
+      it. Now a
+      timeout, a dropped connection, 408, 429 or a 5xx is asked again up
+      to three times, 2 and 5 seconds apart, inside a 30 second budget per
+      check (measured 2026-12-22: every link answered in under a second).
+      A `Retry-After` up to 10 seconds is waited out; a longer one ends the
+      check and delays the next one, capped at 15 minutes. A 400 or 404 is
+      never asked again. Where a place's checks stand is one enum
+      (`sim/real_weather/check_state.rs`), reported by the agent server's
+      status as `weather_check`. The failure line is still said once per
+      outage, and only after the retries. After a cell change or the
+      border, the held reading's age stays in the Weather app instead of
+      "unavailable".
+- [x] (Found along the way, agent drive 2026-12-22) Southbound from
+      Abbotsford, the first Washington weather cell asked the Weather
+      Service about 49.0097, -122.3280, a point in British Columbia, and
+      every check there answered 404 until the next cell. The bake starts
+      a state at the first route point past the line (0.7 miles north of
+      the border here; 0.3 miles south of it northbound). A straddling
+      cell's weather point now sits 2 miles into its state (assumed,
+      `STATE_LINE_MARGIN_MI`).
+- [ ] (Found along the way) The baked state change on the Sumas to
+      Huntingdon legs sits 0.3 to 0.7 miles off the 49th parallel, and the
+      route crosses near -122.34 rather than at the port (-122.265). Check
+      the crossing's geometry and where the bake puts state lines.
+- [ ] (Found along the way) Each drive builds its own live weather
+      provider, so the first check of every trip starts cold (the NWS
+      point and station lookups, the Canadian site search), and the
+      reading the city screen warmed is not shared with the drive.
+- [ ] (Found along the way) The NWS weather alert feed is read without
+      the retry the observation checks now have; a failed alert read waits
+      for the next cycle.
 - [ ] Headlights as a control, on the same clarity model (July notes).
 
 ### Personal conveyance and duty-purpose correction
@@ -9010,6 +9442,38 @@ parked on `feat/street-lights-2-0`. Detail in
 - [ ] **Check the timing against the Signal Timing Manual 2nd ed. (NCHRP
       812).** Its text could not be fetched; the cycle, splits and band
       come from FHWA-HOP-08-024 and TTI 0-6402-P1 (PR #232).
+
+### December 22 career menus and road noise (Liam Erven's stream)
+
+Liam Erven streamed Freight Fate on 2026-12-20. Two of the six items the
+owner listed from it on 2026-12-22 are here.
+
+- [x] A new career picks its country first. Home country lists the United
+      States and Canada. The United States keeps the region list, with
+      Alaska on its own row. Canada lists one row per province or
+      territory with a home city, and each row's help says which it is.
+      The old groups (Atlantic provinces, Saskatchewan and Manitoba, Yukon
+      and Northwest Territories) are gone. Inside a province the city row
+      is the city name alone. Destination request and Drive empty list the
+      same province rows, with no country step.
+- [x] Road noise, the steady `vehicle/road` loop, has its own volume,
+      "Road noise volume" (default 80 percent). It rode Gameplay cues
+      before; an older settings file starts it at that player's Gameplay
+      cues level, so no mix moves. It never ducks under speech, and the
+      closed window still muffles it. Learn game sounds has a "Road noise"
+      entry before "Where you sit in the lane". The Gameplay cues and
+      Engine sounds help name what those rows really move, the window wind
+      included.
+- [ ] (Found along the way) Newfoundland and Labrador and Nunavut have no
+      home city, because no carrier hires there; Canada's row counts 9
+      provinces and 2 territories. Recorded, not a fault.
+- [ ] (Found along the way) Steady textures a new player hears have no
+      Learn game sounds entry: the turbo, the rear axle's whine, the grate deck
+      hum, the concrete bridge deck and the distant freeway traffic. The catalog leaves them out as
+      "texture, not a decision". The stream showed players look a steady
+      sound up by name; the owner decides whether they get entries.
+- [ ] (Found along the way) Road surface volume also moves the hollow
+      concrete bridge deck, which its help leaves out.
 
 ### Found along the way in 1.9, moved to 2.0
 

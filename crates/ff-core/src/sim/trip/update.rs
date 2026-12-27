@@ -210,10 +210,10 @@ impl Trip {
                     source_details += &format!(". {notice}");
                 }
             }
-            let label = self.weather.event_source_label();
+            let line = self.weather.change_line(&source_details);
             self.emit(
                 TripEventKind::WeatherChange,
-                SpokenMessage::new(format!("{label} changing: {source_details}")),
+                SpokenMessage::new(line),
                 TripEventData {
                     weather: Some(changed),
                     ..Default::default()

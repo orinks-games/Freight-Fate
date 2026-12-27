@@ -476,6 +476,30 @@ mod tests {
     }
 
     #[test]
+    fn a_touch_screen_menu_draws_no_keyboard_footer() {
+        let log = MessageLog::new();
+        let menu = Panel::from_lines(&[
+            "Freight Fate".to_string(),
+            String::new(),
+            "> New career".to_string(),
+        ])
+        .unwrap();
+        let hud_vertices = |touch: bool| {
+            let mut visuals = Visuals::new();
+            let scene = Scene {
+                screen: Screen::Panel(Panel {
+                    touch,
+                    ..menu.clone()
+                }),
+                achievement: None,
+            };
+            assert!(visuals.build(scene, &log, (900, 640), true));
+            visuals.batches()[draw::Layer::Hud as usize].vertices.len()
+        };
+        assert!(hud_vertices(true) < hud_vertices(false));
+    }
+
+    #[test]
     fn the_title_backdrop_and_a_menu_build_one_frame_then_nothing_until_a_change() {
         let mut visuals = Visuals::new();
         let log = MessageLog::new();

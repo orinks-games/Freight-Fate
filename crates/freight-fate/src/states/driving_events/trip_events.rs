@@ -359,6 +359,12 @@ impl DrivingState {
         }
         let debris = event.data.debris;
         let small_debris = debris == Some(DebrisClass::Small);
+        // A hazard that asks for the brakes or a lane change wants the
+        // driver at the wheel, so it closes the status screens. Small
+        // debris asks for nothing and leaves them open.
+        if !small_debris {
+            ctx.uncover_drive();
+        }
         // Small debris asks for nothing of the brakes, so its call is a
         // heads-up, not a hazard: the road cue tone, a short buzz, and the
         // hazard tone keeps meaning "act now" (owner, 2026-11-09). Spoken

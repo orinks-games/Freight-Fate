@@ -18,8 +18,8 @@ use freight_fate::states::base::{Key, State};
 use freight_fate::states::city::CityMenuState;
 use freight_fate::states::main_menu::{
     self, enter_world, CareerActionsState, CareerStartState, ConfirmCareerActionState,
-    ConfirmQuitState, HomeCityState, HomeTerminalState, LoadDriverState, MainMenuState,
-    ManageCareersState, NameEntryState,
+    ConfirmQuitState, HomeCityState, HomeCountry, HomeCountryState, HomeTerminalState,
+    LoadDriverState, MainMenuState, ManageCareersState, NameEntryState,
 };
 use freight_fate::states::save_notice::{
     driving_record_notice, DrivingRecordNoticeState, LegacyCareerNoticeState,
@@ -121,6 +121,9 @@ fn the_main_menu_welcomes_and_walks_a_new_career_to_the_home_city() {
         typed(&mut app, ch);
     }
     key(&mut app, Key::Return);
+    assert!(is::<HomeCountryState>(&app));
+    assert!(current_label::<HomeCountryState>(&app).starts_with("United States, "));
+    key(&mut app, Key::Return); // default country: United States
     assert!(is::<HomeTerminalState>(&app));
     assert!(current_label::<HomeTerminalState>(&app).starts_with("Great Lakes"));
     key(&mut app, Key::Return); // default region: Great Lakes
@@ -865,7 +868,7 @@ fn test_closing_the_window_at_the_terminal_saves_before_quitting() {
 #[test]
 fn test_home_picker_offers_only_cities_where_a_carrier_hires() {
     let app = TestApp::new();
-    let picker = HomeTerminalState::new(&app.ctx, "Picker");
+    let picker = HomeCountryState::new(&app.ctx, "Picker");
     let offered = picker.offered_cities();
     // Watson Lake ships nothing a new driver can load, so it is closed.
     for blocked in ["watson_lake_yt_ca", "fort_st_john_bc_ca"] {
@@ -991,7 +994,7 @@ fn test_owner_operator_briefing_names_the_lease_terminal() {
 #[test]
 fn test_every_offered_home_city_has_a_carrier_that_hires_there() {
     let app = TestApp::new();
-    let offered = HomeTerminalState::new(&app.ctx, "Coverage").offered_cities();
+    let offered = HomeCountryState::new(&app.ctx, "Coverage").offered_cities();
     assert!(!offered.is_empty());
     for city in &offered {
         let picker = CareerStartState::new(&app.ctx, "Coverage", city);
@@ -1112,21 +1115,38 @@ fn test_carrier_counts_name_distinct_carriers_not_start_rows() {
 #[test]
 fn test_a_canadian_home_has_its_province_row_and_kilometer_start_rows() {
     let mut app = TestApp::new();
-    let picker = HomeTerminalState::new(&app.ctx, "Province Rows");
+    let picker = HomeTerminalState::new(&app.ctx, "Province Rows", HomeCountry::Canada);
     app.push_state(picker);
     let regions = labels::<HomeTerminalState>(&app);
     for row in [
-        "Alberta",
-        "Atlantic provinces",
-        "British Columbia",
-        "Ontario",
-        "Quebec",
-        "Saskatchewan and Manitoba",
-        "Yukon and Northwest Territories",
+        "Alberta, ",
+        "British Columbia, ",
+        "Manitoba, ",
+        "New Brunswick, ",
+        "Prince Edward Island, ",
+        "Nova Scotia, ",
+        "Ontario, ",
+        "Quebec, ",
+        "Saskatchewan, ",
+        "Northwest Territories, ",
+        "Yukon, ",
     ] {
         assert!(
             regions.iter().any(|r| r.starts_with(row)),
             "{row}: {regions:?}"
+        );
+    }
+    // No invented groups, and no US region among the provinces.
+    for gone in [
+        "Atlantic",
+        "Saskatchewan and",
+        "Yukon and",
+        "Great Lakes",
+        "Alaska",
+    ] {
+        assert!(
+            !regions.iter().any(|r| r.starts_with(gone)),
+            "{gone}: {regions:?}"
         );
     }
     // With Units on Automatic the start rows speak the home city's units.

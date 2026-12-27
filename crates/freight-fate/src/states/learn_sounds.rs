@@ -36,6 +36,7 @@ impl<'a> DemoAudioBridge<'a> {
 
 impl DemoAudio for DemoAudioBridge<'_> {
     fn hold_alert(&mut self, key: &str, volume: f64) {
+        let volume = demo_volume(self.0.get_mut().mix(), key, volume);
         self.0.get_mut().hold_alert_with(key, volume, 60);
     }
 
@@ -53,6 +54,20 @@ impl DemoAudio for DemoAudioBridge<'_> {
 
     fn has_asset(&self, key: &str) -> bool {
         self.0.borrow_mut().has_asset(key)
+    }
+}
+
+/// A held demo plays on the alert slot, which rides Gameplay cues volume.
+/// The road noise has a volume of its own, so its demo is rescaled to
+/// sound at that level instead: Road noise volume at 0 silences it here as
+/// it does on the road. Every other cue, and the road noise while both
+/// volumes match (the defaults), plays as given.
+pub fn demo_volume(mix: Option<crate::audio::Buses>, key: &str, volume: f64) -> f64 {
+    match mix {
+        Some(b) if key == "vehicle/road" && b.sfx > 0.0 => {
+            (volume * b.road_noise / b.sfx).clamp(0.0, 1.0)
+        }
+        _ => volume,
     }
 }
 
@@ -289,3 +304,22 @@ impl Menu for LearnSoundCategoryState {
 }
 
 impl_state_for_menu!(LearnSoundCategoryState);
+
+#[cfg(test)]
+mod demo_volume_tests {
+    use super::demo_volume;
+    use crate::audio::Buses;
+
+    #[test]
+    fn the_road_noise_demo_follows_road_noise_volume() {
+        let mut b = Buses::new();
+        assert_eq!(demo_volume(Some(b), "vehicle/road", 0.6), 0.6);
+        b.road_noise = 0.0;
+        assert_eq!(demo_volume(Some(b), "vehicle/road", 0.6), 0.0);
+        b.road_noise = 0.4;
+        assert!((demo_volume(Some(b), "vehicle/road", 0.6) - 0.3).abs() < 1e-12);
+        // Other cues, and a double with no buses, play as given.
+        assert_eq!(demo_volume(Some(b), "vehicle/edge_clip", 0.5), 0.5);
+        assert_eq!(demo_volume(None, "vehicle/road", 0.6), 0.6);
+    }
+}

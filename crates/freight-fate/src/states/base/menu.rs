@@ -307,6 +307,11 @@ pub trait Menu: Sized + 'static {
         false
     }
 
+    /// See `State::keeps_drive_running`.
+    fn keeps_drive_running(&self) -> bool {
+        false
+    }
+
     fn enter(&mut self, ctx: &mut GameContext) {
         default_enter(self, ctx)
     }
@@ -659,6 +664,9 @@ macro_rules! impl_state_for_menu {
             }
             fn wants_controller_repeat(&self) -> bool {
                 <Self as $crate::states::base::Menu>::wants_controller_repeat(self)
+            }
+            fn keeps_drive_running(&self) -> bool {
+                <Self as $crate::states::base::Menu>::keeps_drive_running(self)
             }
             fn ticks_covered_music(&self) -> bool {
                 <Self as $crate::states::base::Menu>::ticks_covered_music(self)

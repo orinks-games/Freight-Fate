@@ -18,10 +18,10 @@ use super::{
     STEREO_ENGINE_BANDS, STEREO_ENGINE_PAIRS, STEREO_ENGINE_SHUTDOWN_KEY, STEREO_ENGINE_START_KEY,
 };
 
-// Wide enough for the idle loop to carry the engine from idle to the
-// hand-off with the low band (about 940 RPM in the Mack set, 1.44 times the
-// idle recording), and for the low band to reach back down to it.
-const STEREO_RATE_MIN: f64 = 0.68;
+// Wide enough for the first working loop to reach down into the early
+// idle hand-off (~650-700 RPM from a 1050 RPM recording) and for adjacent
+// spaced anchors to sweep cleanly without clamping.
+const STEREO_RATE_MIN: f64 = 0.62;
 const STEREO_RATE_MAX: f64 = 1.46;
 const STEREO_RATE_SLIDE_MS: u32 = 45;
 const STEREO_RATE_SNAP_MS: u32 = 20;
@@ -658,8 +658,9 @@ mod tests {
         let mut engine = HearkenBackend::with_backend(Box::new(backend));
         engine.engine_start(false);
         engine.engine_intro_gain.set(1.0);
-        assert_eq!(engine.engine_bands.len(), LADDER.len());
-        assert_eq!(engine.engine_ladder.len(), LADDER.len());
+        // Dense 6%-step pull and coast entries thin to endpoints (idle + 1100/1236).
+        assert_eq!(engine.engine_bands.len(), 5);
+        assert_eq!(engine.engine_ladder.len(), 5);
         for load in [0.0, 0.5, 1.0] {
             for rpm in (1100..=1236).step_by(4) {
                 let rpm = f64::from(rpm);
@@ -732,7 +733,7 @@ mod tests {
             unregister_generated_sound(key);
         }
         engine.set_engine_rpm(1236.0, 1.0);
-        assert_eq!(engine.engine_bands.len(), LADDER.len());
+        assert_eq!(engine.engine_bands.len(), 5);
         let top = engine
             .engine_bands
             .iter()

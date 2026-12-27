@@ -9,8 +9,9 @@ const DRIVER_WINDOW: &str =
 // neither catalogued above nor listed here. A trailing "/*" excludes a whole
 // folder.
 //
-// vehicle/road is in NEITHER list as a plain bed -- it is catalogued once, as
-// the road lean, because what teaches a player something is its pan.
+// vehicle/road is in NEITHER list: it is catalogued twice, as Road noise (the
+// bed itself, by its everyday name) and as Where you sit in the lane (its
+// pan, which is what teaches a decision).
 pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     (
         "engine_stereo/start",
@@ -117,6 +118,22 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     (
         "cab/splitter_click",
         "Range-split switch cue layered over manual 5-to-6 gear changes.",
+    ),
+    (
+        "cab/switch_rocker",
+        "Dash rocker switch click right after flipping a cab toggle.",
+    ),
+    (
+        "cab/switch_detent",
+        "Selector detent click right after stepping a multi-position cab switch.",
+    ),
+    (
+        "cab/switch_cruise",
+        "Cruise control switch or dial click right after adjusting cruise or high idle.",
+    ),
+    (
+        "cab/switch_radio",
+        "Radio button or dial click right after operating the cab radio.",
     ),
     (
         "cab/wiper_swipe",

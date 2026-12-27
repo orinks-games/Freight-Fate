@@ -205,3 +205,22 @@ fn the_second_draw_keeps_every_rule_of_the_first() {
         }
     }
 }
+
+/// Forks, Washington (2026-12-22) is somewhere freight goes and comes from:
+/// its sawmill posts loads out, and an Aberdeen or Port Angeles board sends
+/// loads to its sites.
+#[test]
+fn forks_ships_and_receives() {
+    let out = (0..40)
+        .flat_map(|seed| own_board("forks_wa_us", seed, 8, EVERY_CERTIFICATE, 8))
+        .filter(|job| job.origin == "forks_wa_us")
+        .count();
+    assert!(out > 0, "40 Forks boards offered no load out of Forks");
+    for city in ["aberdeen_wa_us", "port_angeles_wa_us"] {
+        let to_forks = (0..80)
+            .flat_map(|seed| own_board(city, seed, 8, EVERY_CERTIFICATE, 8))
+            .filter(|job| job.destination == "forks_wa_us")
+            .count();
+        assert!(to_forks > 0, "80 {city} boards sent nothing to Forks");
+    }
+}

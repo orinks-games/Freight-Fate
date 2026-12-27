@@ -55,6 +55,7 @@ impl DrivingState {
         let remove_favorite = n(Action::RadioRemoveFavorite);
         let radio_status = n(Action::RadioStatus);
         let now_playing = n(Action::RadioNowPlaying);
+        let radio_app = n(Action::RadioApp);
         let status = n(Action::Status);
         let engine = n(Action::Engine);
         let parking_brake = n(Action::ParkingBrake);
@@ -207,11 +208,10 @@ impl DrivingState {
         lines.push(format!(
             "{now_playing} speaks the song when the station sends it."
         ));
-        lines.push(
-            "The Driver apps tablet has a Radio app to search the dial, tune by name, \
-             and keep favorites."
-                .to_string(),
-        );
+        lines.push(format!(
+            "{radio_app} opens the Radio app to search the dial, tune by name, and keep \
+             favorites."
+        ));
         lines.push(format!(
             "{engine} starts the engine, and stops it only below 5 miles per hour."
         ));
@@ -246,7 +246,8 @@ impl DrivingState {
         ));
         lines.push(format!(
             "{place_state} the state, {place_road} the road, {place_town} the town or \
-             the nearest one, {place_direction} the direction, {place_county} the county."
+             the nearest one, {place_direction} the direction, {place_county} the county or, \
+             in Canada, the regional district or municipality."
         ));
         lines.push("The keypad numbers work the same way.".to_string());
         lines.push(format!("{weather} weather."));
@@ -666,6 +667,12 @@ impl DrivingState {
                     }
                 }
             }
+        }
+        if at(&[G::TwoFingerSwipeLeft, G::TwoFingerSwipeRight]) {
+            text.push_str(
+                "When the engine is off, you can also flick left or right with two fingers to \
+                 start it. ",
+            );
         }
         for row in crate::bindings::touch_rows() {
             let Some(command) = ctx.bindings.touch_command(row.gesture) else {

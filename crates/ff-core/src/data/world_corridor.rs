@@ -249,7 +249,10 @@ pub fn build_leg_corridor(
         leg_from,
         leg_to,
     )?;
-    let counties = parse_county_runs(list_field(corridor, "counties"), miles, leg_from, leg_to)?;
+    let mut counties =
+        parse_county_runs(list_field(corridor, "counties"), miles, leg_from, leg_to)?;
+    let regions: Vec<&str> = state_miles.iter().map(|m| m.state.as_str()).collect();
+    super::counties::screen_county_runs(&mut counties, &regions);
     let pavement = parse_pavement(corridor.get("pavement"), miles, leg_from, leg_to)?;
     let bridges = parse_bridges(corridor.get("bridges"), miles, leg_from, leg_to)?;
     Ok(CorridorDetail {

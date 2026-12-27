@@ -211,6 +211,7 @@ impl DrivingState {
             Action::RadioCategoryNext => self.jump_radio_category(ctx, 1),
             Action::RadioCategoryPrev => self.jump_radio_category(ctx, -1),
             Action::RadioStatus => self.speak_radio_status(ctx),
+            Action::RadioApp => self.push_radio_app(ctx),
             Action::RadioNowPlaying => self.speak_radio_now_playing(ctx),
             Action::Accelerate
             | Action::Brake

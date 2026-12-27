@@ -9,8 +9,8 @@ use std::fmt;
 use ff_core::audio_loops::SustainLoopSpec;
 
 use super::{
-    AudioError, CH_BRIDGE_DECK, CH_DIFF, CH_ENGINE, CH_OUTSIDE, CH_RAIN_GLASS, CH_ROAD_SONG,
-    CH_SIREN, CH_TURBO, CH_WEATHER, CH_WEATHER_B, ENGINE_RPM_IDLE,
+    AudioError, CH_BRIDGE_DECK, CH_DIFF, CH_ENGINE, CH_OUTSIDE, CH_RAIN_GLASS, CH_ROAD,
+    CH_ROAD_SONG, CH_SIREN, CH_TURBO, CH_WEATHER, CH_WEATHER_B, ENGINE_RPM_IDLE,
 };
 
 /// The mix bus a sound rides: one of the volume settings.
@@ -20,6 +20,8 @@ pub enum Category {
     Weather,
     /// The beds outside the truck: birds, insects, rivers.
     Outside,
+    /// The steady road noise: the tires on the road, by speed.
+    RoadNoise,
     /// Pavement seams and bridge joints under the wheels.
     Road,
     Ui,
@@ -34,6 +36,7 @@ impl Category {
             Category::Engine => "engine",
             Category::Weather => "weather",
             Category::Outside => "outside",
+            Category::RoadNoise => "road_noise",
             Category::Road => "road",
             Category::Ui => "ui",
             Category::Siren => "siren",
@@ -48,6 +51,7 @@ impl Category {
             "engine" => Category::Engine,
             "weather" => Category::Weather,
             "outside" => Category::Outside,
+            "road_noise" => Category::RoadNoise,
             "road" => Category::Road,
             "ui" => Category::Ui,
             "siren" => Category::Siren,
@@ -87,6 +91,10 @@ pub fn loop_category(channel: u32) -> Category {
         Category::Weather
     } else if CH_OUTSIDE.contains(&channel) {
         Category::Outside
+    } else if channel == CH_ROAD {
+        // Its own volume since 2.0; it rode the cues before, and like them
+        // it never ducks.
+        Category::RoadNoise
     } else if channel == CH_ROAD_SONG || channel == CH_BRIDGE_DECK {
         // With the seams and joints: the Road surface volume, never ducked.
         Category::Road
@@ -110,6 +118,7 @@ pub struct VolumeUpdate {
     pub music: Option<f64>,
     pub weather: Option<f64>,
     pub outside: Option<f64>,
+    pub road_noise: Option<f64>,
     pub road: Option<f64>,
     pub engine: Option<f64>,
     pub ui: Option<f64>,
@@ -135,6 +144,10 @@ impl VolumeUpdate {
     }
     pub fn outside(mut self, v: f64) -> Self {
         self.outside = Some(v);
+        self
+    }
+    pub fn road_noise(mut self, v: f64) -> Self {
+        self.road_noise = Some(v);
         self
     }
     pub fn road(mut self, v: f64) -> Self {
@@ -175,6 +188,8 @@ impl fmt::Display for VolumeUpdate {
         f.write_str(" ")?;
         fmt_level(f, "outside", self.outside)?;
         f.write_str(" ")?;
+        fmt_level(f, "road_noise", self.road_noise)?;
+        f.write_str(" ")?;
         fmt_level(f, "road", self.road)?;
         f.write_str(" ")?;
         fmt_level(f, "engine", self.engine)?;
@@ -198,6 +213,7 @@ pub struct Buses {
     pub music: f64,
     pub weather: f64,
     pub outside: f64,
+    pub road_noise: f64,
     pub road: f64,
     pub engine: f64,
     pub ui: f64,
@@ -220,6 +236,7 @@ impl Buses {
             music: 0.5,
             weather: 0.65,
             outside: 0.65,
+            road_noise: 0.8,
             road: 0.8,
             engine: 0.55,
             ui: 0.9,
@@ -230,14 +247,16 @@ impl Buses {
 
     /// The bus level for a category, with the speech duck applied to the
     /// beds it covers: engine, weather and the outside beds, which ducked
-    /// with weather before they had a volume of their own. The road surface
-    /// hits are cues and, like the rest of the cues, never duck (the music slot is ducked separately, through
+    /// with weather before they had a volume of their own. The road noise
+    /// and the road surface hits rode the cues and, like the rest of the
+    /// cues, never duck (the music slot is ducked separately, through
     /// [`Buses::music_level`]).
     pub fn category_volume(&self, category: Category) -> f64 {
         let volume = match category {
             Category::Engine => self.engine,
             Category::Weather => self.weather,
             Category::Outside => self.outside,
+            Category::RoadNoise => self.road_noise,
             Category::Road => self.road,
             Category::Ui => self.ui,
             Category::Siren => self.siren,
@@ -270,6 +289,9 @@ impl Buses {
         }
         if let Some(v) = update.outside {
             self.outside = v.clamp(0.0, 1.0);
+        }
+        if let Some(v) = update.road_noise {
+            self.road_noise = v.clamp(0.0, 1.0);
         }
         if let Some(v) = update.road {
             self.road = v.clamp(0.0, 1.0);
@@ -452,6 +474,24 @@ mod tests {
         }
         // The tires' song rides with the seams.
         assert_eq!(loop_category(super::CH_ROAD_SONG), Category::Road);
+        // The steady road noise has a volume of its own.
+        assert_eq!(loop_category(super::CH_ROAD), Category::RoadNoise);
+    }
+
+    #[test]
+    fn road_noise_follows_its_own_volume_and_never_ducks() {
+        let mut buses = Buses::new();
+        assert_eq!(buses.road_noise, buses.sfx);
+        buses.apply(&VolumeUpdate::default().road_noise(0.25));
+        assert_eq!(buses.category_volume(Category::RoadNoise), 0.25);
+        assert_eq!(buses.category_volume(Category::Sfx), 0.8);
+        assert_eq!(buses.category_volume(Category::Road), 0.8);
+        buses.speech_duck = 0.5;
+        assert_eq!(buses.category_volume(Category::RoadNoise), 0.25);
+        assert_eq!(
+            Category::parse(Category::RoadNoise.as_str()),
+            Category::RoadNoise
+        );
     }
 
     #[test]
@@ -504,8 +544,8 @@ mod tests {
         assert_eq!(buses.music, 0.5);
         assert_eq!(
             VolumeUpdate::default().master(0.5).to_string(),
-            "master=0.5 sfx=None music=None weather=None outside=None road=None engine=None \
-             ui=None siren=None"
+            "master=0.5 sfx=None music=None weather=None outside=None road_noise=None road=None \
+             engine=None ui=None siren=None"
         );
     }
 }

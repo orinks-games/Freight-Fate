@@ -179,6 +179,46 @@ pub fn leg_state_at(leg: &Leg, offset_mi: f64) -> String {
     state.to_string()
 }
 
+/// Census county runs cover only US miles. The first or last run on a
+/// cross-border road can otherwise extend into Canada in either direction.
+pub fn leg_county_at(leg: &Leg, offset_mi: f64) -> &str {
+    if crate::data::world_parsing::is_province(&leg_state_at(leg, offset_mi)) {
+        return "";
+    }
+    crate::data::counties::county_at(leg.counties(), offset_mi)
+}
+
+/// What the location key says about the local area at a leg offset: the
+/// run there, judged against the state or province under the truck, so a
+/// run never answers across the border or a provincial line.
+pub fn leg_local_area_at(leg: &Leg, offset_mi: f64) -> crate::data::counties::LocalArea<'_> {
+    let ground = leg_state_name_at(leg, offset_mi);
+    let run = crate::data::counties::run_at(leg.counties(), offset_mi);
+    crate::data::counties::local_area(run, ground)
+}
+
+/// [`leg_state_at`] without the copy: the crossing's own state name.
+fn leg_state_name_at(leg: &Leg, offset_mi: f64) -> &str {
+    let crossings = leg.state_crossings();
+    if crossings.is_empty() {
+        let miles = leg.state_miles();
+        return if miles.len() == 1 {
+            miles[0].state.as_str()
+        } else {
+            ""
+        };
+    }
+    let mut state = crossings[0].from_state.as_str();
+    for crossing in crossings {
+        if crossing.at_mi <= offset_mi {
+            state = crossing.state.as_str();
+        } else {
+            break;
+        }
+    }
+    state
+}
+
 /// The last posting at or before a leg offset, or None where none is baked.
 pub fn posted_sample_at(leg: &Leg, offset_mi: f64) -> Option<&SpeedLimitSample> {
     let samples = leg.speed_limits();
@@ -753,6 +793,20 @@ impl RoadsideCallout {
 }
 
 pub const LANDMARK_MIN_SPACING_MI: f64 = 2.0;
+/// Placed billboards closer than this on one leg, read the same way, share a
+/// slot: they are alternates, and a trip hears one of them
+/// ([`alternate_pick`]). The baker writes alternates at the same milepost.
+pub const BILLBOARD_ALTERNATE_SAME_MILE_MI: f64 = 0.05;
+
+/// Which of `count` alternate boards in one slot this trip hears: the trip's
+/// own seed picks it, never the clock, so a replay of a trip hears the same
+/// board. An unseeded trip hears the first.
+pub fn alternate_pick(seed: Option<i64>, count: usize) -> usize {
+    match (seed, count) {
+        (_, 0) | (None, _) => 0,
+        (Some(seed), n) => seed.rem_euclid(n as i64) as usize,
+    }
+}
 /// How close a landmark line and a town's record must stand to be one place:
 /// the billboard baker writes both at the same milepost.
 pub const TOWN_LINE_SAME_MILE_MI: f64 = 0.05;

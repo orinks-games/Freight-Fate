@@ -213,12 +213,11 @@ impl SdlShell {
             sdl2::hint::set("SDL_TOUCH_MOUSE_EVENTS", "0");
             sdl2::hint::set("SDL_ANDROID_TRAP_BACK_BUTTON", "1");
         }
-        // SDL locks a window wider than tall to landscape; the screen is one
-        // touch surface, so follow however the player holds the device and
-        // keep swipe directions matching their hand. (Android reads the
-        // same hint.)
+        // Keep mobile locked to portrait so rotating the device never flips
+        // swipe directions or shifts VoiceOver's coordinate space. (Android
+        // reads the same hint alongside android:screenOrientation="portrait".)
         #[cfg(touch_screen)]
-        sdl2::hint::set("SDL_IOS_ORIENTATIONS", tilt_sensor::ALL_ORIENTATIONS);
+        sdl2::hint::set("SDL_IOS_ORIENTATIONS", tilt_sensor::PORTRAIT_ORIENTATION);
         let sdl = sdl2::init()?;
         let video = sdl.video()?;
         // Resizable, and drawn at the display's own resolution (Retina on

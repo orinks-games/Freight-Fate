@@ -297,6 +297,7 @@ impl Group {
                 Run(Action::RadioRemoveFavorite),
                 Run(Action::RadioStatus),
                 Run(Action::RadioNowPlaying),
+                Run(Action::RadioApp),
                 Run(Action::Cb),
             ],
             Group::Hours => &[

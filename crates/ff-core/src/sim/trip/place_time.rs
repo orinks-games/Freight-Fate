@@ -10,6 +10,12 @@ use crate::sim::trip_route_helpers::stop_offset_for_direction;
 
 use super::Trip;
 
+/// How far into a state the weather point of a cell that straddles the
+/// line is taken. ASSUMED: the bake's state changes sat 0.3 and 0.7 miles
+/// from the real border at Sumas-Huntingdon (2026-12-22), one route point's
+/// spacing; two miles clears that with room.
+pub const STATE_LINE_MARGIN_MI: f64 = 2.0;
+
 impl Trip {
     /// Linear lat/lon along a leg's route points at an A-to-B offset.
     pub fn leg_latlon_at(leg: &Leg, at_mi: f64) -> (f64, f64) {
@@ -100,11 +106,27 @@ impl Trip {
             // fetch -- 29 in one minute crossing into Louisiana on I-20
             // (Brandon's log, 2026-09-01). The key must not churn inside one
             // state; neither may the point it is looked up at.
+            //
+            // And a little past the start of that stretch: the bake starts a
+            // state at the first route point past the line, which can still
+            // be on the other side. Northbound at Sumas the bake's British
+            // Columbia began 0.3 miles inside Washington, and southbound its
+            // Washington began 0.7 miles inside British Columbia, so the
+            // first Washington cell asked the Weather Service about a point
+            // in Canada: a 404 on every check until the next cell
+            // (2026-12-22 agent drive). The point is fixed per cell, so the
+            // key and its lookup still never churn.
+            let cell_end = (leg_start + (cell + 1) as f64 * 20.0).min(leg_start + leg.miles);
             let mut probe = sample_mile;
-            while probe < self.position_mi && self.state_at(Some(probe)) != state {
+            while probe < cell_end && self.state_at(Some(probe)) != state {
                 probe += 0.25;
             }
-            sample_mile = probe.min(self.position_mi);
+            let inside = (probe + STATE_LINE_MARGIN_MI).min(cell_end);
+            sample_mile = if self.state_at(Some(inside)) == state {
+                inside
+            } else {
+                probe.min(cell_end)
+            };
         }
         let (lat, lon) = self.latlon_at(Some(sample_mile));
         let from = self.route.cities.get(leg_i)?;

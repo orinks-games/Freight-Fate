@@ -364,6 +364,18 @@ pub trait State: AsAny {
         false
     }
 
+    /// Whether the drive under this screen keeps running while it is open.
+    ///
+    /// True for the Tab status menu: the truck holds its speed and lane on
+    /// the assists while the player reads, and everything opened from it
+    /// (the status screens, Driver apps, the newspaper) inherits that by
+    /// sitting above it. The app runs the drive under it each frame, with
+    /// the player's keys and pads hidden from the truck (see
+    /// `GameContext::covered_drive`).
+    fn keeps_drive_running(&self) -> bool {
+        false
+    }
+
     /// Whether this state keeps music turning over while covered by a menu
     /// (the Python `hasattr(state, "tick_covered_music")`).
     fn ticks_covered_music(&self) -> bool {

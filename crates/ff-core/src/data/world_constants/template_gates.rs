@@ -511,6 +511,12 @@ pub const CURATED_COMPLETE_MARKET_CITY_KEYS: &[&str] = &[
     // Harbor's Terminal 4 and AGP's export terminal, the Sierra Pacific
     // sawmill, a shopping centre and a Westport cold store, each surveyed.
     "aberdeen_wa_us",
+    // Forks and Port Angeles (Liam Erven stream feedback, 2026-12-22): the
+    // Riverside sawmill and a grocery in Forks; Interfor's sawmill, the Port's
+    // Terminal 3 and log yard, a Safeway and a Walmart in Port Angeles, each
+    // surveyed.
+    "forks_wa_us",
+    "port_angeles_wa_us",
     // Vancouver Island by ferry (map roadmap brief 12, 2026-12-09): Deltaport
     // and a Lineage cold store at Delta, the Harmac pulp mill and the Duke
     // Point sawmill at Nanaimo, and the Port Alberni paper mill.

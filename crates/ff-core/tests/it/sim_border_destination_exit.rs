@@ -55,3 +55,20 @@ fn windsor_to_detroit_still_takes_a_detroit_exit() {
     let line = border_mile(&trip);
     assert!(at_mi > line, "exit {label} at mile {at_mi}, line at {line}");
 }
+
+#[test]
+fn i5_names_vancouver_at_the_columbia_river_in_both_directions() {
+    for (start, end, state) in [
+        ("longview_wa_us", "portland_or_us", "Oregon"),
+        ("portland_or_us", "seattle_wa_us", "Washington"),
+    ] {
+        let trip = trip_on(start, end);
+        let expected = format!("Crossing into {state} near Vancouver, Washington.");
+        assert!(
+            trip.navigation_cues
+                .iter()
+                .any(|cue| cue.kind == "state_crossing" && cue.near_text == expected),
+            "{start} to {end}: missing {expected}"
+        );
+    }
+}

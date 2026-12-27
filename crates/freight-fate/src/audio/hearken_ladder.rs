@@ -23,7 +23,10 @@ use super::{ladder_weights, STEREO_LADDER_MANIFEST_KEY, STEREO_LADDER_PREFIX};
 /// A loop stays running while the engine is within this ratio of its
 /// recorded speed, so a needle hovering at a hand-over does not start and
 /// stop it every frame.
-const KEEP_RATIO: f64 = 1.15;
+const KEEP_RATIO: f64 = 1.28;
+/// Minimum RPM ratio between intermediate working anchors kept on each side
+/// (pull or coast) so each recording sweeps noticeably in pitch across a gear.
+const ANCHOR_MIN_RATIO: f64 = 1.16;
 /// How fast a loop nobody hears is let go.
 const RELEASE_MS: u32 = 30;
 /// The engine load below which only the coast loops sound, and above which
@@ -105,12 +108,56 @@ pub(super) fn parse_manifest(bytes: &[u8]) -> Option<Vec<LadderLoop>> {
         .then_some(loops)
 }
 
+/// Thin a dense ladder so each pull or coast anchor sweeps noticeably in
+/// pitch across a gear instead of handing off every few percent of RPM.
+/// Keeps every `Solo` loop (idle), and for `Pull` and `Coast` separately
+/// keeps the first loop, the last loop, and intermediate loops at least
+/// [`ANCHOR_MIN_RATIO`] above the previous kept loop of that role.
+pub(super) fn thin_ladder_anchors(loops: Vec<LadderLoop>) -> Vec<LadderLoop> {
+    let pick_role = |role: BandRole| -> Vec<usize> {
+        let indices: Vec<usize> = loops
+            .iter()
+            .enumerate()
+            .filter(|(_, cab)| cab.role == role)
+            .map(|(i, _)| i)
+            .collect();
+        if indices.len() <= 2 {
+            return indices;
+        }
+        let mut kept = vec![indices[0]];
+        let mut last_rpm = loops[indices[0]].native;
+        let last_idx = *indices.last().expect("len > 2");
+        for &i in &indices[1..indices.len() - 1] {
+            if loops[i].native / last_rpm >= ANCHOR_MIN_RATIO {
+                kept.push(i);
+                last_rpm = loops[i].native;
+            }
+        }
+        if *kept.last().expect("non-empty") != last_idx {
+            kept.push(last_idx);
+        }
+        kept
+    };
+    let pull_kept = pick_role(BandRole::Pull);
+    let coast_kept = pick_role(BandRole::Coast);
+    loops
+        .into_iter()
+        .enumerate()
+        .filter(|(i, cab)| match cab.role {
+            BandRole::Solo => true,
+            BandRole::Pull => pull_kept.contains(i),
+            BandRole::Coast => coast_kept.contains(i),
+        })
+        .map(|(_, cab)| cab)
+        .collect()
+}
+
 /// The pack's ladder with each loop's clip ready to play, keeping only
 /// loops whose recordings are here and readable. `None` when the pack has
 /// no table, or nothing of it plays.
 pub(super) fn ladder_loops() -> Option<Vec<LadderLoop>> {
     let (bytes, _) = asset_bytes(STEREO_LADDER_MANIFEST_KEY, &["json"])?;
-    let loops: Vec<LadderLoop> = parse_manifest(&bytes)?
+    let loops: Vec<LadderLoop> = thin_ladder_anchors(parse_manifest(&bytes)?)
         .into_iter()
         .filter_map(|mut cab| {
             cab.clip = asset_bytes(&cab.key, &["wav"])
@@ -402,9 +449,68 @@ mod tests {
             let power: f64 = weights.iter().map(|w| w * w).sum();
             assert!((power - 1.0).abs() < 1e-9);
         }
-        // Halfway up the gap both loops are heard, stretched.
-        let w = ladder_weights((650.0f64 * 1100.0).sqrt(), &natives);
-        assert!(w[0] > 0.6 && w[1] > 0.6, "{w:?}");
+        // Revving off idle hands off early into the first working loop.
+        let low_rev = ladder_weights(820.0, &natives);
+        assert!(low_rev[1] > low_rev[0], "{low_rev:?}");
+        let higher_rev = ladder_weights(900.0, &natives);
+        assert!(
+            higher_rev[1] > 0.99 && higher_rev[0] < 0.1,
+            "{higher_rev:?}"
+        );
+    }
+
+    #[test]
+    fn thin_ladder_anchors_spaces_working_cuts_and_keeps_endpoints_and_idle() {
+        let row = |key: &str, rpm: f64, role: BandRole| LadderLoop {
+            key: key.to_string(),
+            native: rpm,
+            role,
+            clip: None,
+        };
+        let dense = vec![
+            row("engine_stereo/ladder/idle", 649.1, BandRole::Solo),
+            row("engine_stereo/ladder/c0720", 720.0, BandRole::Coast),
+            row("engine_stereo/ladder/p1050", 1050.0, BandRole::Pull),
+            row("engine_stereo/ladder/p1100", 1100.0, BandRole::Pull),
+            row("engine_stereo/ladder/c1110", 1110.0, BandRole::Coast),
+            row("engine_stereo/ladder/p1166", 1166.0, BandRole::Pull),
+            row("engine_stereo/ladder/c1166", 1166.0, BandRole::Coast),
+            row("engine_stereo/ladder/p1236", 1236.0, BandRole::Pull),
+            row("engine_stereo/ladder/c1236", 1236.0, BandRole::Coast),
+            row("engine_stereo/ladder/p1310", 1310.0, BandRole::Pull),
+            row("engine_stereo/ladder/c1310", 1310.0, BandRole::Coast),
+            row("engine_stereo/ladder/p1389", 1389.0, BandRole::Pull),
+            row("engine_stereo/ladder/c1389", 1389.0, BandRole::Coast),
+            row("engine_stereo/ladder/p1472", 1472.0, BandRole::Pull),
+            row("engine_stereo/ladder/c1472", 1472.0, BandRole::Coast),
+            row("engine_stereo/ladder/p1560", 1560.0, BandRole::Pull),
+            row("engine_stereo/ladder/c1560", 1560.0, BandRole::Coast),
+            row("engine_stereo/ladder/p1630", 1630.0, BandRole::Pull),
+            row("engine_stereo/ladder/c1654", 1654.0, BandRole::Coast),
+            row("engine_stereo/ladder/c1710", 1710.0, BandRole::Coast),
+            row("engine_stereo/ladder/p1716", 1716.0, BandRole::Pull),
+            row("engine_stereo/ladder/p1858", 1858.0, BandRole::Pull),
+            row("engine_stereo/ladder/p1970", 1970.0, BandRole::Pull),
+        ];
+        let thinned = thin_ladder_anchors(dense);
+        let pulls: Vec<f64> = thinned
+            .iter()
+            .filter(|c| c.role == BandRole::Pull)
+            .map(|c| c.native)
+            .collect();
+        let coasts: Vec<f64> = thinned
+            .iter()
+            .filter(|c| c.role == BandRole::Coast)
+            .map(|c| c.native)
+            .collect();
+        let solos: Vec<f64> = thinned
+            .iter()
+            .filter(|c| c.role == BandRole::Solo)
+            .map(|c| c.native)
+            .collect();
+        assert_eq!(solos, vec![649.1]);
+        assert_eq!(pulls, vec![1050.0, 1236.0, 1472.0, 1716.0, 1970.0]);
+        assert_eq!(coasts, vec![720.0, 1110.0, 1310.0, 1560.0, 1710.0]);
     }
 
     #[test]

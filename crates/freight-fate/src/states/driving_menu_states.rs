@@ -44,6 +44,7 @@ pub use stop_purpose::StopPurposeState;
 
 use crate::app::GameContext;
 use crate::states::driving::DrivingState;
+use crate::states::driving_radio_app::RadioAppState;
 
 pub const DELIVERY_SETTLEMENT_MAX_AVERAGE_MPH: f64 = 55.0;
 pub const ROAD_GRIME_PER_MILE: f64 = 0.004;
@@ -113,6 +114,14 @@ impl DrivingState {
         // go through the ordinary push even from inside the drive's handler.
         let state = DrivingStatusState::new(ctx);
         ctx.push_state(state);
+    }
+
+    /// The Radio app over the drive, from its own key: Escape comes back
+    /// to the wheel. Its rows read the drive, which is still borrowed for
+    /// the key that asked, so the app enters on its first frame instead.
+    pub fn push_radio_app(&mut self, ctx: &mut GameContext) {
+        let state = RadioAppState::from_wheel(DriveRef::active(ctx));
+        ctx.push_state_with(state, false);
     }
 
     /// `ctx.replace_state(ArrivalState(ctx, self))`.

@@ -499,8 +499,18 @@ fn a_generated_carrier_names_its_longest_load_in_the_players_units() {
     let reefer = start_option(Some("winterset_refrigerated"));
     assert_eq!(
         reefer.summary_in(&settings),
-        "Mostly refrigerated freight, with loads of up to 4828 kilometers."
+        "Mostly refrigerated freight, with loads of up to 4800 kilometers."
     );
+    // A round mile cap reads as a round distance, never "966 kilometers".
+    let cases = [
+        (150.0, "250"),
+        (600.0, "950"),
+        (1400.0, "2300"),
+        (3000.0, "4800"),
+    ];
+    for (miles, km) in cases {
+        assert_eq!(run_cap_text(miles, &settings), format!("{km} kilometers"));
+    }
     // A hand-written row has no run band to convert, so it names no distance.
     for option in all_start_options() {
         if option.run_max_mi <= 0.0 {

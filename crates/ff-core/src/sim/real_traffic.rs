@@ -57,12 +57,67 @@ use super::real_traffic_parsers::{
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TransportError {
     pub message: String,
+    /// What kind of fault it was, for a caller deciding whether to ask
+    /// again ([`Self::worth_retrying`]).
+    pub fault: TransportFault,
+    /// The server's `Retry-After`, in whole seconds, when it sent one.
+    pub retry_after_s: Option<u64>,
+}
+
+/// The kind of a [`TransportError`], as far as a retry cares.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum TransportFault {
+    /// Nothing says the same request could succeed: a bad document, a
+    /// refused or unknown address, a certificate, or a fault the transport
+    /// did not classify.
+    #[default]
+    Unclassified,
+    /// The request timed out or its connection was reset or refused.
+    Network,
+    /// The server answered with this HTTP status.
+    Status(u16),
 }
 
 impl TransportError {
     pub fn new(message: impl Into<String>) -> Self {
         Self {
             message: message.into(),
+            fault: TransportFault::Unclassified,
+            retry_after_s: None,
+        }
+    }
+
+    /// A timeout or a reset, refused or dropped connection.
+    pub fn network(message: impl Into<String>) -> Self {
+        Self {
+            fault: TransportFault::Network,
+            ..Self::new(message)
+        }
+    }
+
+    /// An HTTP status of 400 or above.
+    pub fn status(code: u16, message: impl Into<String>) -> Self {
+        Self {
+            fault: TransportFault::Status(code),
+            ..Self::new(message)
+        }
+    }
+
+    /// The server's `Retry-After`, in seconds.
+    pub fn with_retry_after(mut self, seconds: Option<u64>) -> Self {
+        self.retry_after_s = seconds;
+        self
+    }
+
+    /// Whether the same request may succeed if sent again soon: a network
+    /// fault, a timeout status (408), throttling (429), or a server fault
+    /// (500, 502, 503, 504). A 400 or 404 says the request itself is wrong
+    /// or the thing is not there, and a retry cannot change that.
+    pub fn worth_retrying(&self) -> bool {
+        match self.fault {
+            TransportFault::Network => true,
+            TransportFault::Status(code) => matches!(code, 408 | 429 | 500 | 502 | 503 | 504),
+            TransportFault::Unclassified => false,
         }
     }
 }

@@ -315,6 +315,26 @@ fn street_coverage(rows: &Object) -> Value {
     Value::Object(o)
 }
 
+/// The coverage block to write: what [`approach_coverage`] counts from the
+/// rows, plus every figure another pass recorded in the stored block.
+///
+/// Some figures cannot be recounted from the rows: `street_limits` belongs to
+/// `facility-limit-merge`, and the brief 13 audit counts chains that were
+/// left out and never became rows. A run that rebuilt the block from the rows
+/// alone erased them (the Forks run of 2026-12-22 did), so a key the count
+/// does not produce is carried over as stored.
+pub fn coverage_keeping_other_passes(rows: &Object, stored: Option<&Value>) -> Value {
+    let mut coverage = approach_coverage(rows);
+    if let (Some(fresh), Some(Value::Object(stored))) = (coverage.as_object_mut(), stored) {
+        for (key, value) in stored.iter() {
+            if !fresh.contains_key(key) {
+                fresh.insert(key.clone(), value.clone());
+            }
+        }
+    }
+    coverage
+}
+
 /// The coverage block of the whole file, in the committed file's shape.
 pub fn approach_coverage(rows: &Object) -> Value {
     let flag = |r: &Value, k: &str| truthy(r.get(k));

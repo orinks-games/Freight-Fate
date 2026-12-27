@@ -25,6 +25,8 @@ fn test_career_stats_is_a_reviewable_menu_with_rest_status() {
     select::<CityMenuState>(&mut app, "Career stats");
     assert!(is::<CareerStatsState>(&app));
     let rows = labels::<CareerStatsState>(&app);
+    // The first line answers "where am I" between loads, state included.
+    assert_eq!(rows[0], "Location: Austin, Texas");
     assert!(rows.iter().any(|l| l.starts_with("Level 1 driver")));
     // A level 1 driver holds nothing; the line still exists so the screen
     // always answers "what am I cleared to haul?"
@@ -185,4 +187,20 @@ fn test_career_stats_lists_the_co_drivers_only_once_you_have_teamed() {
     select::<CareerStatsState>(&mut app, "Co-drivers");
     let lines = labels::<SimpleMenuState>(&app);
     assert!(lines[1].starts_with("June, 2 team loads."), "{lines:?}");
+}
+
+#[test]
+fn test_continue_row_and_career_stats_name_the_province() {
+    use freight_fate::states::main_menu::continue_summary;
+
+    let mut app = TestApp::new();
+    app.ctx.profile = Some(Profile::named_in("North", "halifax_ns_ca"));
+    let p = app.ctx.profile.as_ref().unwrap();
+    let row = continue_summary(&app.ctx, p);
+    assert!(row.contains("Halifax, Nova Scotia"), "{row}");
+    let city = CityMenuState::new(&app.ctx, false);
+    app.push_state(city);
+    select::<CityMenuState>(&mut app, "Career stats");
+    let rows = labels::<CareerStatsState>(&app);
+    assert_eq!(rows[0], "Location: Halifax, Nova Scotia");
 }

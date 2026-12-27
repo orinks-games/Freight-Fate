@@ -112,6 +112,10 @@ pub struct RoadWay {
     pub booth: bool,
     pub one_way: Option<bool>,
     pub route_ref: String,
+    /// The way is a frontage or service road: tagged `frontage_road=yes`, or
+    /// named after one ("Frontage Road", "Service Road", "South Interstate
+    /// 20").
+    pub frontage: bool,
     /// `None` when the way has no usable `lanes` tag.
     pub value: Option<LaneValue>,
     pub coords: Vec<(f64, f64)>,
@@ -140,10 +144,22 @@ impl RoadWay {
             booth: false,
             one_way: one_way(tags),
             route_ref: tag(tags, "ref").unwrap_or("").trim().to_string(),
+            frontage: is_frontage(tags),
             value: super::lanes::lanes_from_tags(tags),
             coords,
         })
     }
+}
+
+/// Words in a road's name that make it a frontage road.
+const FRONTAGE_NAME_WORDS: &[&str] = &["frontage", "service road", "interstate"];
+
+fn is_frontage(tags: &Tags) -> bool {
+    tag(tags, "frontage_road").is_some_and(|v| v.trim() == "yes")
+        || tag(tags, "name").is_some_and(|n| {
+            let n = n.to_lowercase();
+            FRONTAGE_NAME_WORDS.iter().any(|w| n.contains(w))
+        })
 }
 
 /// The point `at_m` metres along the line.
@@ -350,8 +366,18 @@ impl RoadIndex {
     /// roads run side by side within the corridor, and the leg's label can
     /// name the lower one (a "US-40" leg that runs on I-70 beside the old
     /// US 40); a frontage road beside an Interstate loses the same way.
+    ///
+    /// No way is read (a gap) when the pick is a frontage road of a lower
+    /// class than the opposite carriageway of a road carrying one of the
+    /// leg's route numbers beside the sample: the route's own carriageway is
+    /// outside the corridor and the archived line has strayed onto a
+    /// frontage road, whose count is not the road's. Big Spring to Abilene
+    /// read a frontage road named "South Interstate 20" as I-20's one lane,
+    /// with the eastbound carriageway outside the corridor and the westbound
+    /// one 30 m off (2026-12-14). A ramp is still read: the line on a ramp
+    /// is the route leaving its road (Chillicothe to Cincinnati, onto SR 435).
     pub fn pick<'a>(&self, cands: &'a [Candidate], shield: &[&str]) -> Option<&'a Candidate> {
-        cands
+        let best = cands
             .iter()
             .filter(|c| c.verdict == Verdict::Read)
             .min_by(|a, b| {
@@ -367,7 +393,19 @@ impl RoadIndex {
                             .id
                             .cmp(&self.ways[b.way as usize].id),
                     )
-            })
+            })?;
+        let picked = &self.ways[best.way as usize];
+        if picked.link || !picked.frontage || ref_matches(&picked.route_ref, shield) {
+            return Some(best);
+        }
+        let outranked = cands
+            .iter()
+            .filter(|c| c.verdict == Verdict::Opposite)
+            .any(|c| {
+                let w = &self.ways[c.way as usize];
+                !w.link && w.rank < picked.rank && ref_matches(&w.route_ref, shield)
+            });
+        (!outranked).then_some(best)
     }
 
     /// The main road carrying one of the leg's route numbers beside the
@@ -404,4 +442,109 @@ impl RoadIndex {
 
 pub fn ref_matches(route_ref: &str, shield: &[&str]) -> bool {
     !shield.is_empty() && digit_groups(route_ref).iter().any(|d| shield.contains(d))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const LAT0: f64 = 32.4;
+    const LON0: f64 = -100.0;
+
+    fn tags(pairs: &[(&str, &str)]) -> Tags {
+        pairs
+            .iter()
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect()
+    }
+
+    fn east(m: f64) -> f64 {
+        LON0 + m / (111_320.0 * LAT0.to_radians().cos())
+    }
+
+    fn mi_lat(mi: f64) -> f64 {
+        LAT0 + mi / 69.09
+    }
+
+    /// A way from mile `from` to mile `to` (drawn in that order), `m`
+    /// metres east of a route running north.
+    fn way_at(id: i64, pairs: &[(&str, &str)], from: f64, to: f64, m: f64) -> RoadWay {
+        RoadWay::from_tags(
+            id,
+            &tags(pairs),
+            vec![(mi_lat(from), east(m)), (mi_lat(to), east(m))],
+        )
+        .unwrap()
+    }
+
+    /// The id of the way read at mile 5 of a 10-mile route running north.
+    fn picked(ways: Vec<RoadWay>, shield: &[&str]) -> Option<i64> {
+        let line = LegLine::new((0..=100).map(|i| (mi_lat(i as f64 / 10.0), LON0)).collect());
+        let cells = geo::corridor_cells(std::iter::once(&line));
+        let index = RoadIndex::build(ways, &cells);
+        let coslat = LAT0.to_radians().cos();
+        let cands = index.candidates(&line, 5.0 * geo::M_PER_MI, coslat);
+        index.pick(&cands, shield).map(|c| index.way(c).id)
+    }
+
+    const OURS: &[(&str, &str)] = &[
+        ("highway", "motorway"),
+        ("lanes", "2"),
+        ("oneway", "yes"),
+        ("ref", "I 20;US 84"),
+    ];
+    const FRONTAGE: &[(&str, &str)] = &[
+        ("highway", "tertiary"),
+        ("lanes", "2"),
+        ("name", "South Interstate 20"),
+    ];
+
+    /// Big Spring to Abilene, miles 62.4 to 63.6 (2026-12-14): the line on
+    /// the south frontage road, I-20's eastbound carriageway outside the
+    /// corridor and the westbound one 30 m off.
+    #[test]
+    fn a_frontage_road_beside_the_legs_road_is_a_gap() {
+        let westbound = way_at(2, OURS, 10.0, 0.0, -30.0);
+        let frontage = way_at(3, FRONTAGE, 0.0, 10.0, 2.0);
+        assert_eq!(picked(vec![westbound, frontage], &["20"]), None);
+        // Our own carriageway in the corridor is read, as before.
+        let eastbound = way_at(1, OURS, 0.0, 10.0, -60.0);
+        let westbound = way_at(2, OURS, 10.0, 0.0, -30.0);
+        let frontage = way_at(3, FRONTAGE, 0.0, 10.0, 2.0);
+        assert_eq!(
+            picked(vec![eastbound, westbound, frontage], &["20"]),
+            Some(1)
+        );
+        // A ramp beside the leg's road is read: the route is leaving it.
+        let ramp = [
+            ("highway", "motorway_link"),
+            ("lanes", "1"),
+            ("oneway", "yes"),
+        ];
+        let westbound = way_at(2, OURS, 10.0, 0.0, -30.0);
+        assert_eq!(
+            picked(vec![westbound, way_at(4, &ramp, 0.0, 10.0, 2.0)], &["20"]),
+            Some(4)
+        );
+        // A road of the leg's number running the leg's way beside a lower
+        // road leaves the lower one read, as before: only the opposite
+        // carriageway says our own is out of reach.
+        let alongside = way_at(5, OURS, 0.0, 10.0, -30.0);
+        let frontage = way_at(3, FRONTAGE, 0.0, 10.0, 2.0);
+        assert_eq!(picked(vec![alongside, frontage], &["20"]), Some(5));
+        // A town street beside the opposite carriageway is read, as before.
+        let street = [
+            ("highway", "secondary"),
+            ("lanes", "4"),
+            ("name", "Main Street"),
+        ];
+        let westbound = way_at(2, OURS, 10.0, 0.0, -30.0);
+        assert_eq!(
+            picked(vec![westbound, way_at(6, &street, 0.0, 10.0, 2.0)], &["20"]),
+            Some(6)
+        );
+        // With no road of the leg's number beside it, the frontage is read.
+        let frontage = way_at(3, FRONTAGE, 0.0, 10.0, 2.0);
+        assert_eq!(picked(vec![frontage], &["20"]), Some(3));
+    }
 }

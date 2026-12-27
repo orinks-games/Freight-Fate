@@ -165,7 +165,7 @@ the same on every device and always opens on its first row:
 | Where am I | The state, road, town, direction and county |
 | Truck | Engine on or off, Parking brake, Fuel, Driver window down or up, Fan speed, Heat or air conditioning |
 | Gears and engine brake | Shift up and down, Neutral, Reverse, Automatic or manual shifting, Engine brake, Automatic engine brake on or off, Engine brake stages 1 to 3 |
-| Radio and CB | Radio on or off, Next and Previous radio station, Radio volume, Radio category, Save the station as a favorite, Radio status, What the radio is playing, Repeat the last CB chatter |
+| Radio and CB | Radio on or off, Next and Previous radio station, Radio volume, Radio category, Save the station as a favorite, Radio status, What the radio is playing, Radio app, Repeat the last CB chatter |
 | Hours and clock | Clock, Time at the wheel, When the break is due, What ends this shift |
 | Copy the last spoken text | Runs |
 | Driving help | Runs |
@@ -464,7 +464,7 @@ frameworks it and SDL2 need, plus clang's iOS runtime for `@available` checks.
 - Deep swipe down while moving for the emergency brake; stopped, it says "Parking brake set", and gas then says "Parking brake released".
 - Turn two fingers right to start the engine and left to stop it while stopped; at speed the turn left does nothing. Hold two fingers for the horn, then turn them and confirm the horn stops.
 - On a downgrade with the engine brake off: hear "Set the jake. Hold the brake and tap with a second finger." Hold the brake, tap with a second finger: the engine brake comes on, and the same tap turns it off. A player who had put a command on that slot keeps it.
-- In a long menu (the home terminal list, Stations in range in the Radio app), three-finger flicks right and left jump ten rows and read the row; at the first or last row the row is read again.
+- In a long menu (the home terminal list), three-finger flicks right and left jump ten rows and read the row; at the first or last row the row is read again.
 - While holding gas: second-finger tap sets cruise, flicks up and down shift in manual and do nothing in automatic, side flicks change lanes, side holds steer.
 - In a manual truck (Automatic or manual shifting, in Gears and engine brake): pull away with a brake hold and a second-finger flick up for first, then shift up through several gears on the gas with no grinding. Brake to a stop in tenth: hear "Neutral." with the gear sentence on the way down, lift, and the engine keeps running; hold a pedal and flick up for first. Slow to about 10 miles per hour in tenth, hear "Neutral.", and flick up while rolling: a gear that fits the speed goes in, not first.
 - In a Driving School lesson: the deep swipe while moving is the emergency brake, the still hold straightens, and gas releases the parking brake, as in a delivery.

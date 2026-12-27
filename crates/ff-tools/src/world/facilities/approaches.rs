@@ -21,7 +21,7 @@ use std::collections::{BTreeSet, HashMap};
 
 use ff_core::data::world::World;
 
-use super::approaches_coverage::approach_coverage;
+use super::approaches_coverage::{approach_coverage, coverage_keeping_other_passes};
 use super::approaches_merge::{merge_existing, shared_turn_level_guard, FreshRow};
 pub use super::approaches_record::{
     approach_record, build_targets, routed_approach_miles, type_eligible, ApproachTarget, NoRouter,
@@ -459,7 +459,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             key(a).cmp(&key(b))
         });
     }
-    let coverage = approach_coverage(&merged);
+    let coverage = coverage_keeping_other_passes(&merged, payload.get("coverage"));
     payload.insert("generated", Value::Object(generated));
     payload.insert("sources", Value::Array(sources));
     payload.insert("coverage", coverage.clone());

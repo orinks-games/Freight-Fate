@@ -54,12 +54,12 @@ fn ios_touch_surface_allows_direct_touch_without_exposing_a_slider() {
 }
 
 #[test]
-fn ios_touch_surface_requires_voiceover_activation_for_direct_touch() {
+fn ios_touch_surface_keeps_direct_touch_persistent_without_activation_gate() {
     let bridge = include_str!("../../ios/ff_touch.m");
     assert!(bridge.contains(
-        "self.accessibilityDirectTouchOptions = UIAccessibilityDirectTouchOptionRequiresActivation;"
+        "self.accessibilityDirectTouchOptions = UIAccessibilityDirectTouchOptionSilentOnTouch;"
     ));
-    assert!(!bridge.contains("UIAccessibilityDirectTouchOptionSilentOnTouch"));
+    assert!(!bridge.contains("UIAccessibilityDirectTouchOptionRequiresActivation"));
     let activate = bridge
         .rsplit_once("- (BOOL)accessibilityActivate {")
         .unwrap()
@@ -67,8 +67,9 @@ fn ios_touch_surface_requires_voiceover_activation_for_direct_touch() {
         .split_once("\n}")
         .unwrap()
         .0;
-    assert!(activate.contains("ff_touch_consumes_activate("));
-    assert!(activate.contains("return NO;"));
+    assert!(activate.contains("ff_emit(FF_ACTIVATE);"));
+    assert!(activate.contains("return YES;"));
+    assert!(!activate.contains("return NO;"));
 }
 
 #[test]

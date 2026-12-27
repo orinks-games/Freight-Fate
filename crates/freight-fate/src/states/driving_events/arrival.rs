@@ -370,6 +370,9 @@ impl DrivingState {
         self.trip.truck.brake = 1.0;
         let speed_mph = self.trip.truck.speed_mph();
         if self.step_gate(GateEvent::AssistReading { speed_mph }) == Some(GateCue::Hold) {
+            // The hold asks for Enter at the wheel, which a status screen
+            // over the drive would take for itself.
+            ctx.uncover_drive();
             self.trip.truck.set_parking_brake();
             // Only while the key still does something. A cut line is
             // handed back so it finishes, and this one asks for a

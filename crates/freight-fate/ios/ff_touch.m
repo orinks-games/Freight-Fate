@@ -764,9 +764,6 @@ void ff_touch_set_custom_actions(const FFCustomActionEntry *entries, size_t coun
 
 // app/lifecycle/direct_touch.rs.
 int32_t ff_touch_allows_direct_touch(int32_t active, int32_t held, int32_t keyboard, int32_t field);
-int32_t ff_touch_consumes_activate(int32_t requires_activation,
-                                   int32_t allows_direct_touch,
-                                   int32_t voice_over_running);
 
 void ff_touch_update_sound_hold(int32_t held) {
     ff_touch_sound_held = held != 0;
@@ -827,7 +824,13 @@ const char *ff_touch_take_field_edit(size_t *len, size_t *cursor) {
     self.accessibilityHint = @"A flick is one step, a swipe and hold is continuous. Swipe up and hold "
                              @"for gas, swipe down and hold to brake, anywhere on the screen.";
     if (@available(iOS 17.0, *)) {
-        self.accessibilityDirectTouchOptions = UIAccessibilityDirectTouchOptionRequiresActivation;
+        // SilentOnTouch keeps Direct Touch active across gestures, engine
+        // starts, and screen transitions without requiring repeated double-tap
+        // re-activation (RequiresActivation drops Direct Touch after
+        // accessibility notifications and lets VoiceOver intercept gestures).
+        // allowsDirectTouch still drops Direct Interaction during calls,
+        // backgrounding, software keyboards, and native text fields.
+        self.accessibilityDirectTouchOptions = UIAccessibilityDirectTouchOptionSilentOnTouch;
     }
     NSNotificationCenter *center = [NSNotificationCenter defaultCenter];
     for (NSNotificationName name in @[UISceneWillDeactivateNotification,
@@ -1254,14 +1257,6 @@ const char *ff_touch_take_field_edit(size_t *len, size_t *cursor) {
 }
 
 - (BOOL)accessibilityActivate {
-    BOOL requiresActivation = NO;
-    if (@available(iOS 17.0, *)) {
-        requiresActivation = YES;
-    }
-    if (!ff_touch_consumes_activate(requiresActivation, [self allowsDirectTouch],
-                                    UIAccessibilityIsVoiceOverRunning())) {
-        return NO;
-    }
     ff_emit(FF_ACTIVATE);
     return YES;
 }

@@ -85,6 +85,12 @@ pub struct RadioState {
     /// switched, or a category jump starts a new one.
     sweep_order: Vec<String>,
     sweep_anchor: Option<(f64, f64)>,
+    /// The dial category each station sat in when the sweep began. A tune
+    /// that crosses into another category says which, and a station saved
+    /// as a favorite mid-sweep keeps the category the driver was stepping
+    /// through, so the next press does not announce a move that never
+    /// happened.
+    sweep_groups: HashMap<String, i32>,
     /// The Roadhouse's station pack is not installed: see `fallback.rs`.
     pub roadhouse_absent: bool,
     /// Whether the player or the radio chose the station playing: see
@@ -116,6 +122,7 @@ impl RadioState {
             identity_siblings,
             sweep_order: Vec::new(),
             sweep_anchor: None,
+            sweep_groups: HashMap::new(),
             roadhouse_absent: false,
             landing: super::landing::Landing::Tuned,
         }
@@ -369,8 +376,12 @@ impl RadioState {
     /// The whole allowed dial, not only what is in range -- a driver
     /// searching for a web station they heard about should find it from
     /// anywhere, and a terrestrial one they cannot get yet is still worth
-    /// knowing about. In-range hits come first, strongest signal first;
-    /// the rest follow by name, each paired with None. Streamer-safe mode
+    /// knowing about. In-range hits come first in dial order, so a local
+    /// station a driver can hear now is not buried under the web streams
+    /// that are in range everywhere (Liam Erven's stream, 2026-12-20:
+    /// "country" in Chicago listed 25 web streams before any local one);
+    /// inside a dial category, strongest signal first. The rest follow by
+    /// name, each paired with None. Streamer-safe mode
     /// and the session's dead-stream ban apply exactly as they do to the
     /// dial, and a multi-site station is one hit, its best site.
     pub fn search(&self, query: &str, limit: usize) -> (Vec<StationHit>, usize) {
@@ -414,7 +425,7 @@ impl RadioState {
             }
         }
         let mut ordered: Vec<StationHit> = hits.into_values().collect();
-        ordered.sort_by(Self::hit_order);
+        ordered.sort_by(Self::dial_hit_order);
         let total = ordered.len();
         ordered.truncate(limit);
         (ordered, total)
@@ -480,13 +491,18 @@ impl RadioState {
             }
         }
         let mut ordered: Vec<StationHit> = seen.into_values().collect();
-        ordered.sort_by(|a, b| {
-            a.1.is_none()
-                .cmp(&b.1.is_none())
-                .then(dial_group(&a.0).cmp(&dial_group(&b.0)))
-                .then_with(|| Self::hit_order(a, b))
-        });
+        ordered.sort_by(Self::dial_hit_order);
         ordered
+    }
+
+    /// In range first, then dial category order (local terrestrial ahead of
+    /// web radio), then strongest signal, then name: the order browse and
+    /// search share.
+    fn dial_hit_order(a: &StationHit, b: &StationHit) -> std::cmp::Ordering {
+        a.1.is_none()
+            .cmp(&b.1.is_none())
+            .then(dial_group(&a.0).cmp(&dial_group(&b.0)))
+            .then_with(|| Self::hit_order(a, b))
     }
 
     /// Saved stations, each with its reception here (None when out of
@@ -743,7 +759,8 @@ impl RadioState {
             return self.dial_is_off();
         }
         let receptions = self.sweep_receptions();
-        let current = station_identity(&self.current_station());
+        let current_station = self.current_station();
+        let current = station_identity(&current_station);
         let index = receptions
             .iter()
             .position(|r| station_identity(&r.station) == current)
@@ -752,7 +769,28 @@ impl RadioState {
         let reception = &receptions[(index + direction).rem_euclid(len) as usize];
         self.station_id = reception.station.id.clone();
         self.landing = self.landing.next(LandingEvent::PlayerTuned);
-        let prefix = format!("Tuned to {}.", reception.station.display_name());
+        // Stepping past the last favorite into Terrestrial used to sound the
+        // same as stepping between two favorites (Liam Erven's stream,
+        // 2026-12-20): the category leads the line where the dial crosses
+        // one, as it does after a category jump. A category holding one
+        // station on this sweep says nothing its station does not, so it
+        // stays unnamed (director ruling, 2026-12-23): streamer-safe's
+        // two-station dial and a lone favorite tune with the plain line.
+        let to_group = self.sweep_group(&reception.station);
+        let shared = receptions
+            .iter()
+            .filter(|r| self.sweep_group(&r.station) == to_group)
+            .nth(1)
+            .is_some();
+        let prefix = if !shared || self.sweep_group(&current_station) == to_group {
+            format!("Tuned to {}.", reception.station.display_name())
+        } else {
+            format!(
+                "{}. Tuned to {}.",
+                dial_category_name(to_group),
+                reception.station.display_name()
+            )
+        };
         self.play(backend, &prefix)
     }
 
@@ -782,6 +820,11 @@ impl RadioState {
                 .iter()
                 .map(|r| station_identity(&r.station))
                 .collect();
+            let groups = receptions
+                .iter()
+                .map(|r| (station_identity(&r.station), self.group(&r.station)))
+                .collect();
+            self.sweep_groups = groups;
             self.sweep_anchor = self.position;
             return receptions;
         }
@@ -801,7 +844,17 @@ impl RadioState {
     /// Forget the current sweep: the next dial press builds a fresh order.
     fn end_sweep(&mut self) {
         self.sweep_order.clear();
+        self.sweep_groups.clear();
         self.sweep_anchor = None;
+    }
+
+    /// The category a station had when this sweep began; a station that
+    /// joined the dial since then has its category now.
+    fn sweep_group(&self, station: &RadioStation) -> i32 {
+        self.sweep_groups
+            .get(&station_identity(station))
+            .copied()
+            .unwrap_or_else(|| self.group(station))
     }
 
     /// The reply to any dial key while the radio is switched off.

@@ -219,6 +219,7 @@ fn open_city_picker(app: &mut TestApp, name: &str) {
         menus::typed(app, ch);
     }
     menus::key(app, Key::Return);
+    menus::key(app, Key::Return); // default country
     menus::key(app, Key::Return); // default region
     menus::key(app, Key::Return); // default home city
     assert!(menus::is::<CareerStartState>(app));

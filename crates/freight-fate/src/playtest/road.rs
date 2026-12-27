@@ -1081,7 +1081,7 @@ fn interchange_hits(trip: &mut Trip, origin: &str, destination: &str) -> Vec<Hit
     let mut offset = 0.0;
     for (i, leg) in trip.route.legs.iter().enumerate() {
         let forward = trip.route.cities[i] == leg.a;
-        for ic in leg.interchanges() {
+        for ic in leg.interchanges_toward(forward) {
             let at_leg = if forward {
                 ic.at_mi
             } else {

@@ -8,6 +8,7 @@
 
 use ff_core::data::world_models::{Landmark, Route};
 use ff_core::sim::trip::{Trip, TripOptions};
+use ff_core::sim::trip_models::BILLBOARD_ALTERNATE_SAME_MILE_MI;
 use ff_core::sim::vehicle::TruckState;
 
 use crate::sim_support::{route_from_cities, weather, with_corridor, world};
@@ -179,10 +180,13 @@ fn test_every_placed_billboard_is_heard_on_its_own_leg() {
     let mut banned = Vec::new();
     for leg in &world().legs {
         for forward in [true, false] {
-            let names: Vec<(String, bool)> = leg
+            let boards: Vec<&Landmark> = leg
                 .landmarks()
                 .iter()
                 .filter(|l| l.category == "billboard_sign" && l.applies_to_direction(forward))
+                .collect();
+            let names: Vec<(String, bool)> = boards
+                .iter()
                 .map(|l| {
                     (
                         l.name.clone(),
@@ -210,7 +214,22 @@ fn test_every_placed_billboard_is_heard_on_its_own_leg() {
                     );
                     continue;
                 }
+                // An alternate that shares the slot speaks for it instead.
+                let slot_heard = |name: &str| {
+                    let at = boards.iter().find(|l| l.name == name).map(|l| l.at_mi);
+                    boards.iter().any(|other| {
+                        other.name != name
+                            && at.is_some_and(|at| {
+                                (other.at_mi - at).abs() < BILLBOARD_ALTERNATE_SAME_MILE_MI
+                            })
+                            && trip
+                                .landmarks
+                                .iter()
+                                .any(|c| c.key.ends_with(&format!(":{}", other.name)))
+                    })
+                };
                 match trip.landmarks.iter().find(|c| c.key.ends_with(&suffix)) {
+                    None if slot_heard(&name) => {}
                     None => silent.push(format!("{a} -> {b}: {name}")),
                     Some(callout) => {
                         let state = trip.state_at(Some(callout.at_mi));
@@ -428,4 +447,40 @@ fn test_a_placed_sign_ends_in_one_period_not_two() {
             );
         }
     }
+}
+
+/// Boards that share a slot take turns: each trip hears exactly one, the
+/// trip's seed picks it, and the same seed always picks the same board. The
+/// two Twilight boards leaving Forks share the slot at 0.2 miles.
+#[test]
+fn test_boards_sharing_a_slot_take_turns_by_the_trip_seed() {
+    let visitor = "Forks Visitor Information Center (leaving toward Aberdeen)";
+    let festival = "Forever Twilight in Forks festival (leaving toward Aberdeen, alternate)";
+    let heard = |seed: i64| -> Vec<String> {
+        let trip = trip_with(
+            TripOptions::seeded(seed),
+            route_from_cities(world(), &["forks_wa_us", "aberdeen_wa_us"]),
+        );
+        trip.landmarks
+            .iter()
+            .filter(|c| {
+                c.key.ends_with(&format!(":{visitor}")) || c.key.ends_with(&format!(":{festival}"))
+            })
+            .map(|c| c.spoken.clone())
+            .collect()
+    };
+    let mut picks = std::collections::BTreeSet::new();
+    for seed in 0..6 {
+        let one = heard(seed);
+        assert_eq!(one.len(), 1, "seed {seed} hears exactly one: {one:?}");
+        assert_eq!(heard(seed), one, "seed {seed} picks the same board again");
+        picks.insert(one[0].clone());
+    }
+    assert_eq!(picks.len(), 2, "both boards take turns: {picks:?}");
+    assert!(picks
+        .iter()
+        .any(|s| s.contains("Bella Swan\u{2019}s famous red pickup")));
+    assert!(picks
+        .iter()
+        .any(|s| s.contains("You're on Team Paid by the Mile.")));
 }
