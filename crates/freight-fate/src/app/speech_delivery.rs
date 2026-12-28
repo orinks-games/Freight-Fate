@@ -297,7 +297,7 @@ impl GameContext {
     /// Whether a driving line of this category reaches the voice on the
     /// player's rung.
     pub fn event_speaks(&self, category: Option<SpeechCategory>) -> bool {
-        !self.ladder_applies() || self.settings.speaks(category)
+        !self.outside_driver_seat() && (!self.ladder_applies() || self.settings.speaks(category))
     }
 
     /// Play the notification sound that announces a driving line, only if
@@ -355,6 +355,9 @@ impl GameContext {
 
     /// `say(text, interrupt=..., review=..., category=...)`.
     pub fn say_with(&mut self, text: impl IntoSpoken, say: Say) {
+        if self.outside_driver_seat() {
+            return;
+        }
         let spoken = text.into_spoken();
         let Say {
             mut interrupt,
@@ -707,7 +710,7 @@ impl GameContext {
             said_once,
         } = opts;
         let key = key.as_deref();
-        if self.co_driver_away && !force && !self.speech_requested {
+        if self.outside_driver_seat() || (self.co_driver_away && !force && !self.speech_requested) {
             // Nobody is listening for the road while the co-driver drives.
             // A line waiting on its delivery receipt is released, so a stop
             // plan never stalls behind speech that will not come.
@@ -1009,8 +1012,14 @@ impl GameContext {
     /// the game's own cues stay quiet with the words they announce (see
     /// `Audio::set_cues_muted`). Call after `co_driver_away` changes.
     pub fn sync_cue_mute(&mut self) {
-        let muted = self.co_driver_away && !self.speech_requested;
+        let muted = self.outside_driver_seat() || (self.co_driver_away && !self.speech_requested);
         self.audio.set_cues_muted(muted);
+    }
+
+    // A menu covering the drive still needs to speak its controls.
+    fn outside_driver_seat(&self) -> bool {
+        self.exterior_drive
+            && (self.covered_drive.is_some() || self.top_is_driving() || self.stack_len() == 0)
     }
 
     /// Whether a control press is being handled right now.

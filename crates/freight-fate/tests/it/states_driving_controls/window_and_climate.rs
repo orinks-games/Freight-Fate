@@ -396,6 +396,25 @@ fn test_the_radio_voicing_follows_the_glass_and_the_setting() {
 }
 
 #[test]
+fn exterior_view_preserves_menu_speech_without_leaking_the_covered_drive() {
+    use freight_fate::states::main_menu::MainMenuState;
+    let mut app = TestApp::new();
+    let mut drive = a_drive(&mut app);
+    drive.cycle_audio_view(&mut app.ctx);
+    app.ctx.push_state_with(drive, false);
+    app.ctx.push_state_with(MainMenuState::new(), false);
+    app.ctx.say("Menu navigation");
+    assert_eq!(last(&app), "Menu navigation");
+    app.ctx.covered_drive = Some(0);
+    app.ctx.say("Background road");
+    assert_eq!(last(&app), "Menu navigation");
+    app.ctx.covered_drive = None;
+    app.ctx.pop_state_with(false, false);
+    app.ctx.say("Road");
+    assert_eq!(last(&app), "Menu navigation");
+}
+
+#[test]
 fn audio_view_cycles_and_is_restored_only_for_the_same_drive() {
     use freight_fate::audio::AudioView;
     let mut app = TestApp::new();
@@ -408,6 +427,10 @@ fn audio_view_cycles_and_is_restored_only_for_the_same_drive() {
     let shortcut = InputEvent::key_mods(Key::V, Mods::ALT);
     drive.handle_key_event(&mut app.ctx, &shortcut);
     assert_eq!(last(&app), "Audio view: Hood");
+    app.ctx.say("Driver only");
+    app.ctx.say_event("Road event");
+    assert_eq!(last(&app), "Audio view: Hood");
+    assert!(app.event_lines().is_empty());
     assert_eq!(audio.borrow().audio_views.last(), Some(&AudioView::Hood));
     drive.exit_drive(&mut app.ctx);
     assert_eq!(audio.borrow().audio_views.last(), Some(&AudioView::Driver));
@@ -418,6 +441,8 @@ fn audio_view_cycles_and_is_restored_only_for_the_same_drive() {
     assert_eq!(last(&app), "Audio view: Outside chase");
     drive.handle_key_event(&mut app.ctx, &shortcut);
     assert_eq!(last(&app), "Audio view: Driver's seat");
+    app.ctx.say("Driver restored");
+    assert_eq!(last(&app), "Driver restored");
     drive.handle_key_event(&mut app.ctx, &shortcut);
     drive.exit_drive(&mut app.ctx);
     let mut next_drive = a_drive(&mut app);

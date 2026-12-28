@@ -344,3 +344,61 @@ fn render_listening_modes_when_requested() {
     )
     .expect("write audio audit map");
 }
+
+#[test]
+fn camera_changes_the_running_mix_without_restarting_sources() {
+    use crate::audio::{AudioView, CH_HORN, CH_LANE_GUIDE};
+    let (offline, backend) = Offline::open(OutputWidth::default());
+    let mut game = AudioEngine::with_backend(Box::new(backend));
+    game.select_truck_engine("rig");
+    game.set_volumes(&VolumeUpdate::default().master(1.0).sfx(1.0));
+    let mut reel = Vec::new();
+    for (slot, key) in [
+        (CH_HORN, "vehicle/horn"),
+        (CH_TRAFFIC_SOUNDS[0], "traffic/car_loop"),
+        (CH_LANE_GUIDE, "vehicle/lane_locator"),
+    ] {
+        if slot == CH_HORN {
+            game.horn_start();
+        } else {
+            game.start_loop_with(slot, key, 0.65, 0);
+        }
+        let voice = game.hearken().unwrap().loop_sound(slot).expect(key);
+        for view in [
+            AudioView::Driver,
+            AudioView::Hood,
+            AudioView::Chase,
+            AudioView::Driver,
+        ] {
+            game.set_audio_view(view);
+            let frames = offline.render(RATE as usize);
+            assert_eq!(game.hearken().unwrap().loop_sound(slot), Some(voice));
+            let peak = frames[16000..]
+                .iter()
+                .flatten()
+                .map(|v| v.abs())
+                .fold(0.0f32, f32::max);
+            if slot == CH_LANE_GUIDE && view != AudioView::Driver {
+                assert!(peak < 0.0001, "{view:?} {peak}");
+            } else {
+                assert!(peak > 0.0001, "{key} {view:?} {peak}");
+            }
+            reel.extend(
+                frames
+                    .into_iter()
+                    .flatten()
+                    .map(|x| (x.clamp(-1.0, 1.0) * 32767.0) as i16),
+            );
+        }
+        game.stop_loop_with(slot, 0);
+        offline.render(24000);
+    }
+    if let Some(dir) = std::env::var_os("FREIGHT_FATE_AUDIT_DIR") {
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(
+            Path::new(&dir).join("view-cycle.wav"),
+            pcm16_wav(&reel, 2, RATE),
+        )
+        .unwrap();
+    }
+}

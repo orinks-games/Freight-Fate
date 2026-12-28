@@ -88,7 +88,6 @@ fn automatic_shift_samples_keep_sfx_gain_and_use_the_selected_cab_room() {
     for key in [
         "vehicle/gear_shift",
         "vehicle/shift_auto_01",
-        "vehicle/brake_set",
         "vehicle/shift_cab_09",
     ] {
         assert_eq!(
@@ -127,4 +126,47 @@ fn automatic_shift_samples_keep_sfx_gain_and_use_the_selected_cab_room() {
         assert!((sleeper.amount() - expected).abs() < 1e-6);
         assert!(std::ptr::eq(sleeper.params(), insert(&engine).params()));
     }
+}
+
+#[test]
+fn camera_moves_live_horn_radio_and_traffic_but_leaves_guidance_in_the_cab() {
+    use crate::audio::backend::AudioBackend;
+    use crate::audio::hearken_backend::RADIO_BUS;
+    let (backend, _) = RecordingBackend::new();
+    let mut engine = HearkenBackend::with_backend(Box::new(backend));
+    engine.set_radio_voicing(Some(RadioVoicing {
+        window: 0.0,
+        cab_speakers: false,
+    }));
+    let traffic = crate::audio::hearken_traffic::BUSES[0];
+    for key in [
+        "vehicle/brake_set",
+        "vehicle/overspeed_chime",
+        "events/turn_right",
+        "controls/rig/cruise",
+    ] {
+        assert_eq!(one_shot_bus(key, Category::Sfx), DRIVER_BUS);
+    }
+    assert_eq!(one_shot_bus("vehicle/horn", Category::Sfx), HORN_BUS);
+    assert_eq!(one_shot_bus("ui/menu_move", Category::Ui), Bus::UI);
+    for (view, radio, horn, car, driver) in [
+        (AudioView::Hood, 0.42, 1.0, 1.0, 0.0),
+        (AudioView::Chase, 0.19, 0.55, 0.64, 0.0),
+        (AudioView::Driver, 1.0, 0.82, 0.78, 1.0),
+    ] {
+        engine.set_audio_view(view);
+        for (bus, gain) in [
+            (Bus::MUSIC, radio),
+            (RADIO_BUS, radio),
+            (traffic, car),
+            (HORN_BUS, horn),
+            (DRIVER_BUS, driver),
+            (Bus::UI, 1.0),
+        ] {
+            assert_eq!(engine.pool().bus_volume(bus), gain, "{view:?} {bus:?}");
+        }
+    }
+    engine.set_audio_view(AudioView::Chase);
+    engine.set_radio_voicing(None);
+    assert_eq!(engine.pool().bus_volume(Bus::MUSIC), 1.0);
 }

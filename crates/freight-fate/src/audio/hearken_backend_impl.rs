@@ -125,6 +125,7 @@ impl AudioBackend for HearkenBackend {
     fn set_audio_view(&mut self, view: crate::audio::AudioView) {
         if self.powertrain.set_view(&mut self.audio, view) {
             self.sync_cab_scene();
+            self.sync_radio_view();
             self.apply_diesel_view();
         }
     }

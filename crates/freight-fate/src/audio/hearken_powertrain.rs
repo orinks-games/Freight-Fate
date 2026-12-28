@@ -9,6 +9,10 @@ use super::backend::Category;
 use super::hearken_backend::{bus_of, BandRole};
 use super::AudioView;
 
+pub(super) const DRIVER_BUS: Bus = Bus("driver_cues");
+pub(super) const HORN_BUS: Bus = Bus("truck_horn");
+pub(super) const REAR_BUS: Bus = Bus("behind_cab");
+pub(super) const INTERIOR_BUS: Bus = Bus("cab_mechanical");
 pub(super) const SPOOL_BUS: Bus = Bus("turbo_spool");
 pub(super) const RELEASE_BUS: Bus = Bus("turbo_release");
 pub(super) const EXTERIOR_BUS: Bus = Bus("cab_exterior");
@@ -355,8 +359,21 @@ impl Powertrain {
             glass: 0.0,
         };
         powertrain.active().install(audio);
+        // Reserve headroom for the unobstructed hood and rear microphones.
+        for bus in super::hearken_traffic::BUSES
+            .into_iter()
+            .chain([TRAFFIC_PASS_BUS, Bus("roadside_wildlife")])
+        {
+            audio.set_bus_volume(bus, 0.78);
+        }
+        audio.set_bus_volume(HORN_BUS, 0.82);
+        audio.set_bus_volume(REAR_BUS, 0.84);
         audio.set_bus_insert(
             TRAFFIC_PASS_BUS,
+            Some(Insert::CabSpeakers(powertrain.traffic_pass.clone())),
+        );
+        audio.set_bus_insert(
+            HORN_BUS,
             Some(Insert::CabSpeakers(powertrain.traffic_pass.clone())),
         );
         powertrain
@@ -414,6 +431,13 @@ impl Powertrain {
             AudioView::Hood => (1.0, 1.0, 0.78, 0.74, 0.84),
             AudioView::Chase => (0.58, 0.56, 1.0, 1.0, 1.0),
         };
+        // Change live voices on their existing buses, preserving the radio
+        // playhead, traffic positions, horn loop and player volume settings.
+        let (horn, traffic, rear, interior) = match view {
+            AudioView::Driver => (0.82, 0.78, 0.84, 1.0),
+            AudioView::Hood => (1.0, 1.0, 0.62, 0.36),
+            AudioView::Chase => (0.55, 0.64, 1.0, 0.16),
+        };
         let old_ramp = audio.fades.volume_ms;
         audio.fades.volume_ms = VIEW_RAMP_MS;
         for (bus, gain) in [
@@ -425,10 +449,21 @@ impl Powertrain {
             (EXTERIOR_BUS, outside),
             (AIR_DETAIL_BUS, air),
             (CAB_RUSH_BUS, cab_amount),
+            (DRIVER_BUS, cab_amount),
+            (super::hearken_cab::DETAILS, cab_amount),
+            (HORN_BUS, horn),
+            (TRAFFIC_PASS_BUS, traffic),
+            (REAR_BUS, rear),
+            (INTERIOR_BUS, interior),
+            (AUTO_SHIFT_BUS, interior),
+            (Bus("roadside_wildlife"), traffic),
         ] {
             if audio.bus_volume(bus) != gain {
                 audio.set_bus_volume(bus, gain);
             }
+        }
+        for bus in super::hearken_traffic::BUSES {
+            audio.set_bus_volume(bus, traffic);
         }
         audio.fades.volume_ms = old_ramp;
         true
@@ -798,8 +833,8 @@ mod tests {
         ] {
             assert_eq!(loop_bus(ch), EXTERIOR_BUS);
         }
-        assert_eq!(loop_bus(CH_HORN), bus_of(Category::Sfx));
-        assert_eq!(loop_bus(CH_RAIN_GLASS), bus_of(Category::Weather));
+        assert_eq!(loop_bus(CH_HORN), HORN_BUS);
+        assert_eq!(loop_bus(CH_RAIN_GLASS), INTERIOR_BUS);
         assert_eq!(
             one_shot_bus("weather/thunder", Category::Weather),
             EXTERIOR_BUS
@@ -808,10 +843,7 @@ mod tests {
             one_shot_bus("traffic/car_pass", Category::Sfx),
             TRAFFIC_PASS_BUS
         );
-        assert_eq!(
-            one_shot_bus("vehicle/horn", Category::Sfx),
-            bus_of(Category::Sfx)
-        );
+        assert_eq!(one_shot_bus("vehicle/horn", Category::Sfx), HORN_BUS);
         assert_eq!(
             one_shot_bus("vehicle/seam_steer_01", Category::Road),
             EXTERIOR_BUS
@@ -826,7 +858,7 @@ mod tests {
         );
         assert_eq!(
             one_shot_bus("cab/wiper_wet_cycle", Category::Sfx),
-            bus_of(Category::Sfx)
+            INTERIOR_BUS
         );
 
         let mut last_high = f32::NEG_INFINITY;
@@ -940,54 +972,7 @@ mod tests {
         );
     }
 
-    #[test]
-    fn horn_stays_unmuffled_with_window_up() {
-        use ff_core::audio_loops::SustainLoopSpec;
-
-        let key = "probe/horn_unmuffled";
-        register_generated_sound(key, probe_tone(2500.0), "wav");
-        let mut engine =
-            HearkenBackend::with_backend(Box::new(KiraBackend::offline(48000).unwrap()));
-        let spec = SustainLoopSpec::seconds(0.01, 0.08);
-        engine.start_sustain_loop(CH_HORN, key, spec, 0.5);
-        unregister_generated_sound(key);
-        let sound = engine.loops[&CH_HORN].sound;
-        let mut listen = |window| {
-            engine.set_radio_voicing(Some(RadioVoicing {
-                window,
-                cab_speakers: false,
-            }));
-            let frames = engine.audio.render(12288).unwrap();
-            assert_eq!(engine.loops[&CH_HORN].sound, sound);
-            frames[8192..].iter().map(|s| s[0].powi(2)).sum::<f32>()
-        };
-        let closed = listen(0.0);
-        let open = listen(1.0);
-        assert!(closed > 0.00001, "{closed}");
-        assert!((open / closed - 1.0).abs() < 0.05, "{closed} {open}");
-    }
-
-    #[test]
-    fn road_seams_follow_cab_glass_with_road_bed() {
-        let key = "vehicle/seam_steer_glass_probe";
-        let render_at = |window| {
-            register_generated_sound(key, probe_tone(2500.0), "wav");
-            let mut engine =
-                HearkenBackend::with_backend(Box::new(KiraBackend::offline(48000).unwrap()));
-            engine.set_radio_voicing(Some(RadioVoicing {
-                window,
-                cab_speakers: false,
-            }));
-            engine.play(key, 0.5, 0.0);
-            unregister_generated_sound(key);
-            let frames = engine.audio.render(4800).unwrap();
-            frames[512..].iter().map(|s| s[0].powi(2)).sum::<f32>()
-        };
-        let closed = render_at(0.0);
-        let open = render_at(1.0);
-        assert!(closed > 0.00001 && open > 8.0 * closed, "{closed} {open}");
-    }
-
+    include!("hearken_horn_tests.rs");
     include!("hearken_view_tests.rs");
 
     mod audit {

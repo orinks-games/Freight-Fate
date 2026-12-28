@@ -35,10 +35,12 @@ impl App {
             return None;
         };
         self.ctx.covered_drive = Some(index);
+        self.ctx.sync_cue_mute();
         self.ctx.controller.hide_wheel(true);
         state.update(&mut self.ctx, dt);
         self.ctx.controller.hide_wheel(false);
         self.ctx.covered_drive = None;
+        self.ctx.sync_cue_mute();
         if let Some(d) = state.as_any_mut().downcast_mut::<DrivingState>() {
             d.ran_under_screen = true;
         }

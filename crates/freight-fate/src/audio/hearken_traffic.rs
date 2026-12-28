@@ -10,7 +10,7 @@ use crate::audio::CH_WILDLIFE;
 #[cfg(test)]
 mod tests;
 
-const BUSES: [Bus; CH_TRAFFIC_SOUNDS.len()] =
+pub(super) const BUSES: [Bus; CH_TRAFFIC_SOUNDS.len()] =
     [Bus("vehicle_1"), Bus("vehicle_2"), Bus("vehicle_3")];
 
 fn traffic_bus(channel: u32) -> Option<Bus> {

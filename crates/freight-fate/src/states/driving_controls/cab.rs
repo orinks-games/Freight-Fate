@@ -19,7 +19,12 @@ impl DrivingState {
             crate::audio::AudioView::Hood => "Audio view: Hood",
             crate::audio::AudioView::Chase => "Audio view: Outside chase",
         };
+        // Clear pending road speech, but always identify the camera itself.
+        ctx.stop_speech();
+        ctx.exterior_drive = false;
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
+        ctx.exterior_drive = self.audio_view != crate::audio::AudioView::Driver;
+        ctx.sync_cue_mute();
     }
 
     pub fn toggle_driver_window(&mut self, ctx: &mut GameContext) {

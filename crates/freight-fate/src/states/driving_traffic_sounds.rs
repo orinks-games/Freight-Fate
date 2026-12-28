@@ -415,6 +415,11 @@ impl DrivingState {
                 Some(index) => index,
                 None => match self.traffic_sounds.iter().position(Option::is_none) {
                     Some(index) => {
+                        log::info!(
+                            "traffic audio start: slot={} lane={} pan={:.2} azimuth={:.1} view={:?}",
+                            index, self.trip.traffic_manager.player_lane, vehicle.pan,
+                            vehicle.azimuth, self.audio_view
+                        );
                         self.traffic_sounds[index] = Some(vehicle.id.clone());
                         index
                     }

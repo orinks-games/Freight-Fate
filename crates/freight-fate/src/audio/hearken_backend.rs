@@ -98,114 +98,10 @@ pub(super) const RADIO_VOICING_SWITCH_MS: u32 = 300;
 /// position to the next: a little over a frame, so the 2 s travel glides.
 pub(super) const RADIO_WINDOW_FOLLOW_MS: u32 = 50;
 
-/// The bus a non-traffic loop rides: radio, turbo spool, and exterior
-/// weather, road, and traffic beds carry their own cab-glass inserts.
-pub(super) fn loop_bus(channel: u32) -> Bus {
-    if channel == CH_RADIO_FX {
-        RADIO_BUS
-    } else if channel == super::CH_TURBO {
-        SPOOL_BUS
-    } else if channel == super::CH_CAB_WIND {
-        CAB_RUSH_BUS
-    } else if matches!(channel, super::CH_AIR | super::CH_BRAKE) {
-        AIR_DETAIL_BUS
-    } else if matches!(
-        channel,
-        CH_ROAD
-            | CH_TREAD_HUM
-            | super::CH_SLIPSTREAM
-            | CH_TIRE_SPRAY
-            | CH_TIRE_MATERIAL
-            | CH_ROAD_SONG
-            | CH_BRIDGE_DECK
-            | CH_TRAFFIC_BED
-            | CH_WEATHER
-            | CH_WEATHER_B
-    ) {
-        EXTERIOR_BUS
-    } else {
-        bus_of(loop_category(channel))
-    }
-}
-
-/// Exterior location beds follow the glass only while played inside the cab.
-fn cab_location_bed(channel: u32, key: &str) -> bool {
-    match channel {
-        super::CH_AMBIENT => matches!(
-            key,
-            "ambient/truck_stop"
-                | "ambient/warehouse"
-                | "poi/rest_stop_night"
-                | "poi/weigh_station_lane"
-                | "poi/facility_gate"
-        ),
-        super::CH_SCALE => key == "poi/weigh_station_lane",
-        _ => false,
-    }
-}
-
-/// Held reference samples keep the alert watchdog and use the live cue's mix and bus.
-fn loop_mix_channel(channel: u32, key: &str) -> u32 {
-    if channel != CH_ALERT {
-        return channel;
-    }
-    match key {
-        "vehicle/road" => CH_ROAD,
-        "vehicle/tread_hum" => CH_TREAD_HUM,
-        "vehicle/slipstream" => super::CH_SLIPSTREAM,
-        "vehicle/tire_spray" => CH_TIRE_SPRAY,
-        "vehicle/concrete_roll" | "vehicle/grooved_roll" | "vehicle/gravel_roll" => {
-            CH_TIRE_MATERIAL
-        }
-        ff_core::sim::turbo::TURBO_SPOOL_KEY => super::CH_TURBO,
-        key if key.starts_with("cab/rain_glass_") => CH_RAIN_GLASS,
-        key if key.starts_with("weather/") => CH_WEATHER,
-        _ => channel,
-    }
-}
-
-/// Radio, turbo releases, and exterior weather, road-surface, and traffic cues
-/// carry their own filters on dedicated buses.
-pub(super) fn one_shot_bus(key: &str, category: Category) -> Bus {
-    if output::is_listening_preview(key) {
-        Bus::EFFECTS
-    } else if key.starts_with("radio/") {
-        RADIO_BUS
-    } else if key == ff_core::sim::turbo::TURBO_BLOWOFF_KEY {
-        RELEASE_BUS
-    } else if matches!(
-        key,
-        "vehicle/air_dryer_purge_cab" | "vehicle/air_dryer_purge" | "vehicle/brake_air"
-    ) {
-        AIR_DETAIL_BUS
-    } else if matches!(
-        key.strip_prefix("vehicle/shift_cab_").map(str::as_bytes),
-        Some([b'0', b'1'..=b'8'])
-    ) {
-        AUTO_SHIFT_BUS
-    } else if key.starts_with("traffic/") {
-        TRAFFIC_PASS_BUS
-    } else if key.starts_with("weather/") || category == Category::Road {
-        EXTERIOR_BUS
-    } else {
-        bus_of(category)
-    }
-}
-
-/// The bus a category rides. Player levels are computed before the pool;
-/// only selected world buses also carry viewpoint balance.
-pub(super) fn bus_of(category: Category) -> Bus {
-    match category {
-        Category::Engine => Bus("engine"),
-        Category::Weather => Bus("weather"),
-        Category::Outside => Bus("outside"),
-        Category::RoadNoise => Bus("road_noise"),
-        Category::Road => Bus("road"),
-        Category::Ui => Bus::UI,
-        Category::Siren => Bus("siren"),
-        Category::Sfx => Bus::EFFECTS,
-    }
-}
+#[path = "hearken_routing.rs"]
+mod routing;
+pub(super) use routing::{bus_of, loop_bus, one_shot_bus};
+use routing::{cab_location_bed, loop_mix_channel};
 
 /// `volume * category * master`, clamped, as BASS set it.
 pub(super) fn level(buses: &Buses, category: Category, volume: f64) -> f32 {
@@ -434,12 +330,32 @@ impl HearkenBackend {
     /// channel so what starts there next (menu music) plays clean. A sound
     /// already playing keeps the voicing it started with, so a station
     /// fading out at the end of a drive fades out as it sounded.
+    pub(super) fn sync_radio_view(&mut self) {
+        use super::AudioView;
+        let gain = match (self.radio_voicing, self.powertrain.view()) {
+            (Some(_), AudioView::Hood) => 0.42,
+            (Some(_), AudioView::Chase) => 0.19,
+            _ => 1.0,
+        };
+        let old = self.audio.fades.volume_ms;
+        self.audio.fades.volume_ms = super::hearken_powertrain::VIEW_RAMP_MS;
+        for bus in [Bus::MUSIC, RADIO_BUS] {
+            if self.audio.bus_volume(bus) != gain {
+                self.audio.set_bus_volume(bus, gain);
+            }
+        }
+        self.audio.fades.volume_ms = old;
+    }
+
     pub(super) fn set_radio_voicing(&mut self, voicing: Option<RadioVoicing>) {
         let was = self.radio_voicing;
         if voicing == was {
             return;
         }
         self.radio_voicing = voicing;
+        if was.is_some() != voicing.is_some() {
+            self.sync_radio_view();
+        }
         self.sync_cab_scene();
         let Some(now) = voicing else {
             self.audio.set_bus_insert(Bus::MUSIC, None);
@@ -848,7 +764,7 @@ impl HearkenBackend {
                 return;
             }
         };
-        let bus = bus_of(loop_category(channel));
+        let bus = loop_bus(channel);
         let start = Start::LOOP.volume(0.0).region(region);
         let sound = self.audio.play_clip(key, data, bus, start);
         if sound == Sound::NONE {

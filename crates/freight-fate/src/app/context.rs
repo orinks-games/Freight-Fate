@@ -265,6 +265,8 @@ pub struct GameContext {
     /// keys the player presses, and forced lines such as the co-driver's
     /// summon, still speak.
     pub co_driver_away: bool,
+    /// Exterior cameras leave the driver voice and dashboard in the cab.
+    pub(crate) exterior_drive: bool,
     /// The stack index of a drive running under a screen that keeps it
     /// running (`State::keeps_drive_running`), set only for the length of
     /// that drive's update. While set, the player's keys and pads are hidden
@@ -415,6 +417,7 @@ impl GameContext {
             speech_requested: false,
             result_leads: false,
             co_driver_away: false,
+            exterior_drive: false,
             covered_drive: None,
             co_driver_fast_forward: false,
             copy_focus_key: None,
@@ -772,6 +775,7 @@ impl GameContext {
             paces_main_speech,
             is_driving,
         });
+        self.sync_cue_mute();
         if should_enter {
             self.enter_now_or_later(&shared);
         }
@@ -786,6 +790,7 @@ impl GameContext {
         self.release_toggle_pedal();
         self.input.clear_pulses();
         if let Some(entry) = self.stack.pop() {
+            self.sync_cue_mute();
             if should_exit {
                 self.exit_now_or_later(&entry.state);
             }

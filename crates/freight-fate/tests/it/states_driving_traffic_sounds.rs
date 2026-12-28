@@ -107,6 +107,20 @@ fn test_a_car_alongside_on_the_left_is_heard_on_the_left() {
 }
 
 #[test]
+fn a_freeway_car_on_the_right_stays_right_from_behind_to_ahead() {
+    let mut app = TestApp::new();
+    let (mut drive, log) = a_freeway_drive(&mut app);
+    drive.trip.traffic_manager.player_lane = 1;
+    for ft in [-30.0, 0.0, 30.0] {
+        drive.trip.traffic_manager.vehicles = vec![car("right", ft, 70.0, 0, "car", &drive)];
+        let vehicle = drive.heard_traffic().remove(0);
+        assert!(vehicle.azimuth > 0.0 && vehicle.pan > 0.0);
+        drive.update_traffic_sounds(&mut app.ctx, FRAME);
+        assert_eq!(sounds(&log)[0].pan, vehicle.pan);
+    }
+}
+
+#[test]
 fn a_passing_car_stays_on_its_side_and_moves_from_behind_to_ahead() {
     let mut app = TestApp::new();
     let (mut drive, log) = a_freeway_drive(&mut app);

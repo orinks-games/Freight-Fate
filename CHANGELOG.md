@@ -132,6 +132,8 @@
 
 ### Changed
 
+- Hood and Chase change how the horn, radio, passing vehicles and truck equipment sound. Driving speech and dashboard cues stay in the driver's seat. Press Alt+V to cycle back. Menus and view names still speak.
+
 - **Engine sound defaults to Truck-specific.** You can still choose Recorded Mack or Classic in Audio settings.
 - **Listening mode starts on Headphones.** In Audio settings, switch to Speakers or Mono and try Test listening mode.
 - **The main menu starts in a dispatch office.** Owner-operators hear the yard by day, and everyone hears a truck stop after dark.
