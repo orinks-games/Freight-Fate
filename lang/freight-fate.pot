@@ -46,7 +46,7 @@ msgstr ""
 msgid "Some badges stay secret until you earn them. Keep driving."
 msgstr ""
 
-#: crates/ff-core/src/achievements/catalog.rs crates/ff-core/src/sim/bridges.rs crates/freight-fate/src/audio/backend.rs crates/freight-fate/src/audio/hearken_backend.rs
+#: crates/ff-core/src/achievements/catalog.rs crates/ff-core/src/sim/bridges.rs crates/freight-fate/src/audio/backend.rs crates/freight-fate/src/audio/hearken_routing.rs
 msgid "road"
 msgstr ""
 
@@ -3292,7 +3292,7 @@ msgstr ""
 msgid "directory"
 msgstr ""
 
-#: crates/ff-core/src/data/baked/bake.rs crates/freight-fate/src/audio/assets.rs crates/freight-fate/src/audio/hearken_ladder.rs
+#: crates/ff-core/src/data/baked/bake.rs crates/freight-fate/src/audio/assets.rs crates/freight-fate/src/audio/diesel_foundation.rs crates/freight-fate/src/audio/hearken_ladder.rs
 msgid "json"
 msgstr ""
 
@@ -5646,7 +5646,7 @@ msgstr ""
 msgid "{from_city} to {to_city} bridge at {from_mi} has no name"
 msgstr ""
 
-#: crates/ff-core/src/data/buffs.rs crates/ff-core/src/input_hints.rs crates/freight-fate/src/audio/backend.rs crates/freight-fate/src/audio/hearken_backend.rs
+#: crates/ff-core/src/data/buffs.rs crates/ff-core/src/input_hints.rs crates/freight-fate/src/audio/backend.rs crates/freight-fate/src/audio/hearken_routing.rs
 msgid "engine"
 msgstr ""
 
@@ -9223,7 +9223,7 @@ msgstr ""
 msgid "D-pad left"
 msgstr ""
 
-#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/audio/backend.rs crates/freight-fate/src/audio/hearken_backend.rs crates/freight-fate/src/bindings.rs
+#: crates/ff-core/src/input_hints.rs crates/freight-fate/src/audio/backend.rs crates/freight-fate/src/audio/hearken_routing.rs crates/freight-fate/src/bindings.rs
 msgid "weather"
 msgstr ""
 
@@ -23193,6 +23193,18 @@ msgid "Optional cab turbine pressure-release recording."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "The engine at idle."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "The engine under load."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "The engine coasting."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "An engine stopping, immediately after you stopped it."
 msgstr ""
 
@@ -24533,7 +24545,7 @@ msgstr ""
 msgid "Sound assets are missing or unreadable: ui/menu_select"
 msgstr ""
 
-#: crates/freight-fate/src/audio/backend.rs crates/freight-fate/src/audio/hearken_backend.rs
+#: crates/freight-fate/src/audio/backend.rs crates/freight-fate/src/audio/hearken_routing.rs
 msgid "outside"
 msgstr ""
 
@@ -24541,7 +24553,7 @@ msgstr ""
 msgid "ui"
 msgstr ""
 
-#: crates/freight-fate/src/audio/backend.rs crates/freight-fate/src/audio/hearken_backend.rs
+#: crates/freight-fate/src/audio/backend.rs crates/freight-fate/src/audio/hearken_routing.rs
 msgid "siren"
 msgstr ""
 
