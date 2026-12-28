@@ -129,6 +129,14 @@ impl FfClips {
 
 impl ClipSource for FfClips {
     fn load(&mut self, key: &str) -> Option<Arc<[u8]>> {
+        if let Some((band, lead)) = key.split_once("@catch-") {
+            if band != super::diesel::foundation::IDLE {
+                return None;
+            }
+            let (bytes, _) = Self::sfx(band)?;
+            let idle = cab_loop_wav(band, &bytes)?;
+            return idle_under_starter(&idle, lead.parse().ok()?);
+        }
         if let Some((band, frames)) = key.split_once('@') {
             if is_stereo_cab_loop(band) || super::diesel::is_layer(band) {
                 let frames = frames.parse::<usize>().ok()?;
@@ -200,6 +208,35 @@ pub(super) fn cab_start_frames(bytes: &[u8]) -> Option<usize> {
 pub(super) fn diesel_loop_samples<'a>(key: &str, bytes: &'a [u8]) -> Option<&'a [u8]> {
     let samples = cab_wav_samples(bytes)?;
     super::diesel::valid_layer_frames(key, samples.len() / CAB_FRAME_BYTES).then_some(samples)
+}
+
+// Run the last part of the prepared idle under the starter. Only the
+// leading copy fades up. The loop begins at its original first sample
+// and never revisits the fade or the silence, even if an update is late.
+fn idle_under_starter(bytes: &[u8], frames: usize) -> Option<Arc<[u8]>> {
+    if !(1..=CAB_START_MAX_FRAMES).contains(&frames) {
+        return None;
+    }
+    let samples = cab_wav_samples(bytes)?;
+    let overlap = (CAB_SAMPLE_RATE as usize * 4 / 5)
+        .min(frames / 3)
+        .min(samples.len() / CAB_FRAME_BYTES);
+    let length = frames * CAB_FRAME_BYTES + samples.len();
+    let mut out = ff_core::wav::pcm16_header(length / 2, 2, CAB_SAMPLE_RATE);
+    out.resize(out.len() + (frames - overlap) * CAB_FRAME_BYTES, 0);
+    let tail = &samples[samples.len() - overlap * CAB_FRAME_BYTES..];
+    let (tail_frames, _) = tail.as_chunks::<CAB_FRAME_BYTES>();
+    for (i, frame) in tail_frames.iter().enumerate() {
+        let t = (i + 1) as f64 / overlap as f64;
+        let gain = t * t * (3.0 - 2.0 * t);
+        for &channel in frame.as_chunks::<2>().0 {
+            let sample = i16::from_le_bytes(channel);
+            let scaled = (f64::from(sample) * gain).round() as i16;
+            out.extend_from_slice(&scaled.to_le_bytes());
+        }
+    }
+    out.extend_from_slice(samples);
+    Some(out.into())
 }
 
 fn cab_band_with_preroll(key: &str, bytes: &[u8], frames: usize) -> Option<Arc<[u8]>> {
@@ -483,6 +520,26 @@ mod tests {
         let wav = hearken::synth::wav_bytes(&[0.0; 100], 22_050);
         assert_eq!(clip_sample_rate(&wav), Some(22_050.0));
         assert_eq!(clip_sample_rate(b"not audio"), None);
+    }
+
+    #[test]
+    fn truck_idle_catches_once_before_the_unmodified_loop() {
+        let frames = CAB_SAMPLE_RATE as usize * 3;
+        let wav = ff_core::wav::pcm16_wav(&[3000, -1500].repeat(48_000), 2, CAB_SAMPLE_RATE);
+        let prepared = idle_under_starter(&wav, frames).unwrap();
+        let pcm = cab_wav_samples(&prepared).unwrap();
+        let join = frames * CAB_FRAME_BYTES;
+        assert!(pcm[..join - 38_400 * CAB_FRAME_BYTES]
+            .iter()
+            .all(|&v| v == 0));
+        let middle = join - 19_200 * CAB_FRAME_BYTES;
+        assert_eq!(&pcm[middle..middle + 2], &1500_i16.to_le_bytes());
+        assert_eq!(
+            &pcm[join - CAB_FRAME_BYTES..join],
+            &pcm[join..join + CAB_FRAME_BYTES]
+        );
+        assert_eq!(&pcm[join..], cab_wav_samples(&wav).unwrap());
+        assert!(idle_under_starter(&wav, usize::MAX).is_none());
     }
 
     #[test]

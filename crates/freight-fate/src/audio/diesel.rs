@@ -11,6 +11,9 @@ use super::hearken_powertrain::{
 };
 use super::AudioView;
 
+#[path = "diesel_foundation.rs"]
+pub(super) mod foundation;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Bank {
     Fleet,
@@ -151,14 +154,15 @@ fn exterior_mic(key: &str) -> Option<ExteriorMic> {
         .then_some(mic)
 }
 
-fn view_gain(view: AudioView, band: usize) -> f64 {
+fn view_gain(view: AudioView, band: usize, bank_trim: f64) -> f64 {
     match (view, band) {
         (AudioView::Driver, BAY_BAND | STACK_BAND) => 0.0,
         (AudioView::Hood, BAY_BAND) => 0.68,
         (AudioView::Hood, STACK_BAND) | (AudioView::Chase, BAY_BAND) => 0.13,
         (AudioView::Chase, STACK_BAND) => 0.90,
         (AudioView::Chase, _) => 0.58,
-        _ => 1.0,
+        (AudioView::Driver, _) => bank_trim,
+        (AudioView::Hood, _) => 1.0,
     }
 }
 
@@ -393,6 +397,11 @@ impl HearkenBackend {
                 band_ids.push(mic.band());
             }
         }
+        let primary = starts.len();
+        let recordings = foundation::Plan::prepare(self, prefix);
+        if let Some(plan) = &recordings {
+            plan.queue(&mut starts);
+        }
         let sounds = self.audio.start_together(&starts);
         if sounds.len() < required || sounds[..required].contains(&Sound::NONE) {
             for sound in sounds {
@@ -431,6 +440,8 @@ impl HearkenBackend {
                 role: BandRole::Solo,
             });
         }
+        self.diesel_foundation =
+            recordings.and_then(|plan| plan.finish(&mut self.audio, &sounds[primary..]));
         true
     }
 
@@ -441,7 +452,20 @@ impl HearkenBackend {
             .engine_bands
             .iter()
             .any(|band| band.band == CHARACTER_BAND);
-        let w = 0.50 * (1.0 - 0.22 * smoothstep(1120.0, 2050.0, rpm) + 0.19 * load);
+        // The close mechanical mic is more exposed in the day cabs and
+        // work trucks. Let the common cab recordings recede with it so
+        // the truck stays recognizable as it crosses the RPM bands.
+        let (character, recorded) = match self.running_bank {
+            Some(Bank::City) => (0.80, 0.66),
+            Some(Bank::Vocational) => (0.68, 0.56),
+            Some(Bank::Classic) => (0.72, 0.63),
+            Some(Bank::HeavyHauler) => (0.63, 0.73),
+            Some(Bank::Mountain) => (0.60, 0.76),
+            Some(Bank::Aero) => (0.44, 0.69),
+            Some(Bank::Touring) => (0.49, 0.52),
+            Some(Bank::Fleet) | None => (0.50, 1.0),
+        };
+        let w = character * (1.0 - 0.22 * smoothstep(1120.0, 2050.0, rpm) + 0.19 * load);
         let scale = if has_character {
             1.0 / (1.0 + w * w).sqrt()
         } else {
@@ -451,6 +475,24 @@ impl HearkenBackend {
         let cranking = self.engine_ignition.starter().is_some();
         let view = self.powertrain.view();
         let ramp = self.powertrain.diesel_gain_ramp(gain_ms);
+        if let Some(lost) = self
+            .diesel_foundation
+            .take_if(|foundation| !foundation.playing(&self.audio))
+        {
+            lost.stop(&mut self.audio, ramp);
+        }
+        let bank_trim = if let Some(foundation) = self.diesel_foundation.as_mut() {
+            let (rpm, effort) = if cranking {
+                (super::ENGINE_RPM_IDLE, 0.0)
+            } else {
+                (NATIVE * rate, load)
+            };
+            foundation.mix(&mut self.audio, rpm, effort, level, recorded);
+            foundation.apply_view(&mut self.audio, view, ramp);
+            foundation.bank_trim()
+        } else {
+            1.0
+        };
         for band in &mut self.engine_bands {
             // The starter's silent prefix has to run at its exact original rate.
             if !cranking {
@@ -469,7 +511,7 @@ impl HearkenBackend {
             band.last_volume = level * share;
             self.audio.set_volume_over(
                 band.sound,
-                (band.last_volume * view_gain(view, band.band)) as f32,
+                (band.last_volume * view_gain(view, band.band, bank_trim)) as f32,
                 ramp,
             );
         }
@@ -482,10 +524,16 @@ impl HearkenBackend {
         // Only touch gain. A pool-wide bus mix also retimes any in-flight
         // pitch glides, which would split the crank phase between views.
         let view = self.powertrain.view();
+        let bank_trim = if let Some(foundation) = self.diesel_foundation.as_ref() {
+            foundation.apply_view(&mut self.audio, view, VIEW_RAMP_MS);
+            foundation.bank_trim()
+        } else {
+            1.0
+        };
         for band in &self.engine_bands {
             self.audio.set_volume_over(
                 band.sound,
-                (band.last_volume * view_gain(view, band.band)) as f32,
+                (band.last_volume * view_gain(view, band.band, bank_trim)) as f32,
                 VIEW_RAMP_MS,
             );
         }

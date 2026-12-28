@@ -233,6 +233,7 @@ pub struct HearkenBackend {
     pub(super) power_window: Option<super::power_window::PowerWindow>,
     pub(super) selected_bank: Option<super::diesel::Bank>,
     pub(super) running_bank: Option<super::diesel::Bank>,
+    pub(super) diesel_foundation: Option<super::diesel::foundation::Foundation>,
     pub(super) bank_turbo: super::hearken_turbo::BankTurbo,
     pub(super) engine_bands: Vec<EngineBand>,
     /// The stepped engine's loops, one per band; empty for five bands.
@@ -304,6 +305,7 @@ impl HearkenBackend {
             power_window: None,
             selected_bank: None,
             running_bank: None,
+            diesel_foundation: None,
             bank_turbo: Default::default(),
             engine_bands: Vec::new(),
             engine_ladder: Vec::new(),

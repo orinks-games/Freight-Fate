@@ -410,6 +410,9 @@ impl HearkenBackend {
         if let Some(sound) = self.cab_diesel.take() {
             self.audio.stop(sound, fade_ms);
         }
+        if let Some(foundation) = self.diesel_foundation.take() {
+            foundation.stop(&mut self.audio, fade_ms);
+        }
         if let Some(sound) = self.engine_sound.take() {
             self.audio.stop(sound, fade_ms);
         }
@@ -460,6 +463,11 @@ impl HearkenBackend {
             .map(|band| band.sound)
             .chain(self.engine_sound)
             .chain(self.cab_diesel)
+            .chain(
+                self.diesel_foundation
+                    .iter()
+                    .flat_map(|layer| layer.sounds()),
+            )
             .collect();
         for sound in sounds {
             self.audio.set_pan_over(sound, pan, ramp_ms);

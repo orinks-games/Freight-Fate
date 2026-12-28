@@ -51,6 +51,8 @@ pub struct AudioEngine {
     outside_lift: f64,
     // See `Audio::set_cues_muted`.
     cues_muted: bool,
+    // A burst of navigation events can all reach the same audio frame.
+    menu_move_played: bool,
     selected_truck: Option<String>,
     // Semantic switch key -> resolved truck recording, or an empty string
     // for a known-but-missing recording. Caching misses is important: a
@@ -100,6 +102,7 @@ impl AudioEngine {
             silence_notice: false,
             outside_lift: 1.0,
             cues_muted: false,
+            menu_move_played: false,
             selected_truck: None,
             resolved_control_keys: HashMap::new(),
         }
@@ -322,6 +325,11 @@ impl Audio for AudioEngine {
 
     fn play_with(&mut self, key: &str, volume: f64, pan: f64) {
         if self.cues_muted && crate::audio::is_game_cue(key) {
+            return;
+        }
+        // Never sum identical, phase-aligned cursor clicks. Each distinct
+        // frame still sounds, even if the preceding click is ringing out.
+        if key == "ui/menu_move" && std::mem::replace(&mut self.menu_move_played, true) {
             return;
         }
         let switch_key = self.truck_switch_key(key);
@@ -584,6 +592,7 @@ impl Audio for AudioEngine {
     }
 
     fn update(&mut self, dt: f64) {
+        self.menu_move_played = false;
         self.backend.update(dt);
         // A device opened off the loop that would not open after all: the
         // menu says so, once.

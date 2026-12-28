@@ -15,7 +15,7 @@ fn capture_automatic_launch(
     use crate::audio::Audio as _;
     use crate::states::driving_updates::{
         shift_recovery_curve, AUTO_BRAKE_DOWNSHIFT_VOLUME, ENGINE_LOAD_SMOOTH_S,
-        SHIFT_DISENGAGE_DUCK, SHIFT_END_CLUNK_VOLUME, SHIFT_LOAD_CAP, SHIFT_LOAD_RECOVERY_S,
+        SHIFT_DISENGAGE_DUCK, SHIFT_END_CLUNK_VOLUME, SHIFT_LOAD_RECOVERY_S,
     };
     use ff_core::models::trucks::{build_truck_specs, NO_UPGRADES};
     use ff_core::sim::turbo::{TurboInput, TurboState, TURBO_FADE_MS, TURBO_SPOOL_KEY};
@@ -84,7 +84,7 @@ fn capture_automatic_launch(
             });
         }
         shifting_before = shifting;
-        let demand = if shifting { truck.throttle } else { torque };
+        let demand = if shifting { 0.0 } else { torque };
         load += (demand - load) * dt / ENGINE_LOAD_SMOOTH_S;
         recovery = if shifting {
             0.0
@@ -92,10 +92,9 @@ fn capture_automatic_launch(
             (recovery + dt / SHIFT_LOAD_RECOVERY_S).min(1.0)
         };
         let recovered = shift_recovery_curve(recovery);
-        let cap = SHIFT_LOAD_CAP + (1.0 - SHIFT_LOAD_CAP) * recovered;
         audio.update(dt);
         audio.set_engine_duck(SHIFT_DISENGAGE_DUCK + (1.0 - SHIFT_DISENGAGE_DUCK) * recovered);
-        audio.set_engine_rpm_with(truck.rpm, load.min(cap));
+        audio.set_engine_rpm_with(truck.rpm, load.min(recovered));
         if road_bed {
             audio.set_road_noise(truck.velocity_mps);
         }

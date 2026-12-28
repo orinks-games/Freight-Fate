@@ -287,16 +287,22 @@ mod tests {
     use crate::controller::ControllerButton;
     use crate::touch::Gesture;
 
-    fn handling(app: &mut TestApp, action: FreightHandling) -> Rc<Cell<u32>> {
+    fn handling_state(action: FreightHandling) -> (TimedMessageState, Rc<Cell<u32>>) {
         let completed = Rc::new(Cell::new(0));
         let count = Rc::clone(&completed);
-        app.push_state(TimedMessageState::freight_handling(
+        let state = TimedMessageState::freight_handling(
             "Freight handling",
             "Working.",
             "Still working.",
             action,
             move |_| count.set(count.get() + 1),
-        ));
+        );
+        (state, completed)
+    }
+
+    fn handling(app: &mut TestApp, action: FreightHandling) -> Rc<Cell<u32>> {
+        let (state, completed) = handling_state(action);
+        app.push_state(state);
         completed
     }
 
@@ -380,8 +386,13 @@ mod tests {
     fn muted_freight_action_still_announces_and_completes() {
         let mut app = TestApp::new();
         let audio = app.record_audio();
+        // Pushing a state refreshes cue mute from the current driver's seat.
+        // Mute just the audio after that refresh, before the entry announcement.
+        let (state, completed) = handling_state(FreightHandling::FreightLoad);
+        app.ctx.push_state_with(state, false);
         app.ctx.audio.set_cues_muted(true);
-        let completed = handling(&mut app, FreightHandling::FreightLoad);
+        let active = app.ctx.state().unwrap();
+        active.borrow_mut().enter(&mut app.ctx);
         assert!(audio.borrow().played.is_empty());
         assert!(app.main_lines().iter().any(|line| line == "Working."));
         app.tick(7.0);

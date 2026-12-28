@@ -142,21 +142,6 @@ impl DrivingState {
             &mut self.road_texture_rng,
         );
 
-        // Ramps and bridge spans are outside the highway slab seam cadence;
-        // bridges play their own expansion joints and concrete deck resonance.
-        let on_span = self.on_bridge_span(position);
-        let seam = self.road_texture.surface.seam_factor();
-        if let (Some(factor), true, false, false) = (seam, rolling, self.trip.on_ramp, on_span) {
-            self.road_joint_accumulator_m += metres;
-            if self.road_joint_accumulator_m >= self.next_joint_distance_m {
-                self.road_joint_accumulator_m %= self.next_joint_distance_m;
-                self.next_joint_distance_m = self
-                    .road_texture_rng
-                    .uniform(SEAM_SPACING_M.0, SEAM_SPACING_M.1);
-                landed.push(self.road_texture.hits.cross(Crossing::Seam, factor));
-            }
-        }
-
         let from = self.road_texture.last_mi;
         self.road_texture.last_mi = position;
         let since = self.road_texture.since_joint_s + dt;
@@ -170,6 +155,26 @@ impl DrivingState {
             for _ in joints {
                 landed.push(self.road_texture.hits.cross(Crossing::BridgeJoint, 1.0));
                 ctx.controller.rumble.impact(BRIDGE_JOINT_IMPACT);
+            }
+        }
+
+        // Ramps and bridge spans are outside the highway slab seam cadence;
+        // bridges play their own expansion joints and concrete deck resonance.
+        let on_span = self.on_bridge_span(position);
+        let seam = self.road_texture.surface.seam_factor();
+        // At compressed trip speeds the front can leave the bridge while
+        // the rear is still crossing a joint. Start a fresh slab only after
+        // all three axle hits, so the two rhythms don't play over each other.
+        if on_span || self.road_texture.hits.bridge_joint_pending() {
+            self.road_joint_accumulator_m = 0.0;
+        } else if let (Some(factor), true, false) = (seam, rolling, self.trip.on_ramp) {
+            self.road_joint_accumulator_m += metres;
+            if self.road_joint_accumulator_m >= self.next_joint_distance_m {
+                self.road_joint_accumulator_m %= self.next_joint_distance_m;
+                self.next_joint_distance_m = self
+                    .road_texture_rng
+                    .uniform(SEAM_SPACING_M.0, SEAM_SPACING_M.1);
+                landed.push(self.road_texture.hits.cross(Crossing::Seam, factor));
             }
         }
 

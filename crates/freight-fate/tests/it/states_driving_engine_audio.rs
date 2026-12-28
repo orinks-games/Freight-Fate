@@ -331,7 +331,7 @@ fn test_engine_audio_load_eases_without_dropping_out_during_automatic_shift() {
 
     let (rpm, load) = last_rpm(&log);
     assert_eq!(rpm, 1700.0);
-    assert!(close(load, SHIFT_LOAD_CAP), "{load}");
+    assert_eq!(load, 0.0, "automatic clutch is open despite full throttle");
     assert!(engine_load_gain(load) >= 0.75);
 }
 

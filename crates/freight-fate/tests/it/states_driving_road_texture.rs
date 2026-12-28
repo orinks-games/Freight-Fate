@@ -235,6 +235,26 @@ fn test_each_joint_lands_under_all_three_axles_in_wheel_travel() {
 }
 
 #[test]
+fn slab_seams_restart_after_the_trailer_clears_a_bridge_joint() {
+    let mut app = TestApp::new();
+    let (mut drive, log) = a_drive(&mut app, "Kenosha", "Chicago", 17.0);
+    drive.road_texture.surface = RoadSurface::held(true);
+    drive.road_texture.spans = vec![bridge(17.001, 17.06)];
+    let trailer_s = (AXLE_GAP_M + TRAILER_GAP_M) / HIGHWAY_MPS;
+    cruise(
+        &mut drive,
+        &mut app,
+        HIGHWAY_MPS,
+        20.0,
+        trailer_s + 2.0 * FRAME,
+    );
+    assert_eq!(plays(&log, "vehicle/bridge_joint").len(), 3);
+    assert!(seams(&log).is_empty());
+    cruise(&mut drive, &mut app, HIGHWAY_MPS, 20.0, 1.0);
+    assert!(!seams(&log).is_empty());
+}
+
+#[test]
 fn test_a_bridge_crossed_crawling_makes_no_joint() {
     let mut app = TestApp::new();
     let (mut drive, log) = a_drive(&mut app, "Kenosha", "Chicago", 17.0);

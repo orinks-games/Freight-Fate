@@ -492,16 +492,22 @@ pub const LADDER_PITCH_WINDOW: f64 = 0.12;
 /// the stretch is the price of the missing recording.
 pub fn ladder_weights(rpm: f64, natives: &[f64]) -> Vec<f64> {
     let mut weights = vec![0.0; natives.len()];
+    fill_ladder_weights(rpm, natives, &mut weights);
+    weights
+}
+
+fn fill_ladder_weights(rpm: f64, natives: &[f64], weights: &mut [f64]) {
+    weights.fill(0.0);
     let (Some(&first), Some(&last)) = (natives.first(), natives.last()) else {
-        return weights;
+        return;
     };
     if rpm <= first {
         weights[0] = 1.0;
-        return weights;
+        return;
     }
     if rpm >= last {
         weights[natives.len() - 1] = 1.0;
-        return weights;
+        return;
     }
     let window = (1.0 + LADDER_PITCH_WINDOW).ln();
     for i in 0..natives.len() - 1 {
@@ -533,7 +539,6 @@ pub fn ladder_weights(rpm: f64, natives: &[f64]) -> Vec<f64> {
         }
         break;
     }
-    weights
 }
 
 // Facility docks: big-room interiors get the warehouse loop, yards the gate.

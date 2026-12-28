@@ -172,6 +172,11 @@ const COMMANDS: &[(&str, &str, Command)] = &[
         "check an extracted Windows soundscape alpha against the reviewed packs",
         release::verify_hearken_alpha,
     ),
+    (
+        "fetch-sounds-pack",
+        "fetch and verify the pinned sound effects for source builds and tests",
+        release::packs::fetch_effects,
+    ),
     #[cfg(feature = "world")]
     (
         "pack-sounds",

@@ -478,9 +478,7 @@ fn stage_rust_build(
 ) -> Result<PathBuf> {
     let repo = util::repo_root();
     let assets = repo.join(SOURCE_ASSETS);
-    for pack in ["sounds.pak", "music.pak"] {
-        require_real_pack(&assets.join(pack))?;
-    }
+    require_real_pack(&assets.join("music.pak"))?;
     let plan = plan_rust_layout(profile_dir, &repo, platform, baked_data)?;
     let build = if platform == "darwin" {
         build.with_extension("app")

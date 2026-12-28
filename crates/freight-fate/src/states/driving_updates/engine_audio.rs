@@ -235,13 +235,9 @@ impl DrivingState {
             self.braking_downshift = false;
             self.manual_engage_clunk_pending = false;
         }
-        // A shift briefly unloads the engine, but the old 0.08 clamp cut loop
-        // gain by roughly forty percent and made repeated shifts sound like the
-        // engine was ducking or nearly dropping out. Cap the load to a
-        // perceptible torque easing while shifting, then -- once the shift ends
-        // -- ease the cap back to full over SHIFT_LOAD_RECOVERY_S along the
-        // recovery curve, so the return "under load" is a shaped glide rather
-        // than a single-frame snap.
+        // The automatic box interrupts torque even with the pedal on the floor.
+        // Let the coast recordings take over. The mixer keeps the unloaded
+        // engine audible and crossfades the voices as the next gear takes.
         // A real shift is kachunk -- sigh -- kachunk: never a LOADED
         // glissando sliding through the change (the meow), but never a
         // frozen hang either (the owner's 2026-07-24 catch: the voice used
@@ -261,7 +257,11 @@ impl DrivingState {
         let manual_clutch_out = !automatic && self.trip.truck.transmission.clutch > 0.5;
         if (automatic && shifting) || manual_clutch_out {
             self.shift_recover_t = 0.0;
-            cap = SHIFT_LOAD_CAP;
+            cap = if manual_clutch_out {
+                SHIFT_LOAD_CAP
+            } else {
+                0.0
+            };
             // Manual drivers rely on hearing revs spool and throttle blips
             // while the clutch is pressed, so keep full volume in manual mode
             // and only duck automated shift interrupts.
@@ -287,7 +287,11 @@ impl DrivingState {
             };
             self.shift_recover_t = 1.0f64.min(self.shift_recover_t + step);
             let recovered = shift_recovery_curve(self.shift_recover_t);
-            cap = SHIFT_LOAD_CAP + (1.0 - SHIFT_LOAD_CAP) * recovered;
+            cap = if automatic {
+                recovered
+            } else {
+                SHIFT_LOAD_CAP + (1.0 - SHIFT_LOAD_CAP) * recovered
+            };
             duck = if automatic {
                 SHIFT_DISENGAGE_DUCK + (1.0 - SHIFT_DISENGAGE_DUCK) * recovered
             } else {
@@ -345,7 +349,9 @@ impl DrivingState {
         let transmitted = truck.transmitted_load();
         // With the clutch open the crank can still accelerate. Preserve
         // rev-match feedback under the existing unloaded voice cap.
-        let target_load = if free_rev || shifting || manual_clutch_out {
+        let target_load = if automatic && shifting {
+            0.0
+        } else if free_rev || shifting || manual_clutch_out {
             truck.throttle.clamp(0.0, 1.0)
         } else {
             transmitted
@@ -361,7 +367,11 @@ impl DrivingState {
         // At rest on the parking brake the simulation lets the engine
         // free-rev, even in gear. Keep the live pitch without a loaded
         // exhaust note or boost when the wheels are disconnected.
-        let load_cap = if free_rev { SHIFT_LOAD_CAP } else { cap };
+        let load_cap = if free_rev {
+            cap.min(SHIFT_LOAD_CAP)
+        } else {
+            cap
+        };
         let engine_load = self.engine_audio_throttle.min(load_cap);
         ctx.audio.set_engine_rpm_with(truck.rpm, engine_load);
         self.update_turbo_audio(

@@ -95,7 +95,6 @@ fn rust_loose_sound_files(package_dir: &Path) -> Result<Vec<PathBuf>> {
 }
 
 pub(super) fn stage_mobile_effects(repo: &Path, package: &Path, label: &str) -> Result<()> {
-    packs::require_real_pack(&repo.join(SOURCE_ASSETS).join("sounds.pak"))?;
     // With the world feature the host reads packs directly. Lightweight
     // builds use the same native listing tool as the desktop verifier.
     let lister = super::release_tool(&super::cargo_profile_dir(None), super::PACK_NAMES_BIN);
@@ -106,6 +105,8 @@ pub(super) fn stage_mobile_effects(repo: &Path, package: &Path, label: &str) -> 
 /// everything in its local recording library, including untracked old masters.
 /// Only the alpha omits loose copies already supplied by the player pack.
 pub(super) fn stage_effects(repo: &Path, package: &Path, label: &str, lister: &Path) -> Result<()> {
+    // One verified input for desktop, Hearken alpha staging, Android and iOS.
+    packs::ensure_effects_pack(&repo.join(SOURCE_ASSETS))?;
     stage_from_files(repo, package, label, lister, rust_loose_sound_files(repo)?)
 }
 

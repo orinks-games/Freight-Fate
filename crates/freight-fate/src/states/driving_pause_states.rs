@@ -78,7 +78,7 @@ impl PauseMenuState {
 
     pub fn new(ctx: &GameContext) -> Self {
         PauseMenuState {
-            menu: MenuCore::new("Paused"),
+            menu: MenuCore::new("Paused").with_open_sound(Some("ui/pause")),
             driving: DriveRef::active(ctx),
             team_intro: None,
         }
@@ -87,7 +87,7 @@ impl PauseMenuState {
     /// The same screen over a drive the caller already shares (tests).
     pub fn with_drive(driving: DriveRef) -> Self {
         PauseMenuState {
-            menu: MenuCore::new("Paused"),
+            menu: MenuCore::new("Paused").with_open_sound(Some("ui/pause")),
             driving,
             team_intro: None,
         }
@@ -95,7 +95,6 @@ impl PauseMenuState {
 
     /// `enter()` run while the drive is still in hand -- see `drive_ref`.
     pub fn enter_over_drive(&mut self, ctx: &mut GameContext, driving: &mut DrivingState) {
-        ctx.audio.play("ui/pause");
         ctx.audio.stop_world();
         // Everything the road had handed the voice belongs to the mile the
         // player just stopped on. Left alone it sits in the event channel's
@@ -860,7 +859,6 @@ impl Menu for PauseMenuState {
     }
 
     fn enter(&mut self, ctx: &mut GameContext) {
-        ctx.audio.play("ui/pause");
         ctx.audio.stop_world();
         self.driving.read(|d| d.prepare_warning_speech_pause(ctx));
         ctx.pause_event_speech();

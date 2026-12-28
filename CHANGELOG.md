@@ -33,6 +33,7 @@
 
 ### Known issues
 
+- **The last automatic downshift can sound like a burst of acceleration even as the truck slows to a stop.**
 - **A manual downshift may trigger an over-rev warning only after clutch release.** If unsure, keep the clutch down and choose a higher gear.
 - **On a loaded climb, it can be hard to hear when the engine is struggling in too high a gear.**
 - **Some traffic warnings come too late even for full braking.** The game can say “Clear” as you pass through the vehicle ahead.
@@ -187,6 +188,10 @@
 
 ### Improved
 
+- **The starter cranks, the diesel catches and the engine settles into idle.** Each truck family also has its own shutdown.
+- **The original driver yawn is back when you’re tired and in Learn game sounds.**
+- **Passing motorcycles, pickups and semis are easier to tell apart by their engines.**
+- **The horn is easier to hear in heavy rain.** The police alert and CB squelch are less abrupt.
 - **With Automatic emergency braking on, the brakes ease in when there’s room.** Close obstacles can still trigger full pressure immediately.
 - **You can hear the diesel pull harder uphill at a steady speed.** The turbo winds down when you ease off the throttle.
 - **You can hear the clutch take up as you pull away.** Automatic shifts have a short puff of air.
@@ -218,6 +223,10 @@
 
 ### Fixed
 
+- **Automatic shifts no longer make the engine sound like it’s pulling harder between gears.**
+- **You no longer hear pavement seams before the trailer clears the last bridge joint.**
+- **You can hear birds without traffic mixed in.** The night insects no longer cut out, and light rain has fewer sharp clicks.
+- **Rapid menu scrolling no longer stacks clicks, and pausing plays one sound.**
 - **Customs stop warnings survive busy speech and resuming a trip.** Press U to check the distance to the booth.
 - **This alpha restores the new truck sounds if you installed the beta.** Owner-operator detention pay still counts toward lifetime earnings.
 - **Alpha now offers only newer alphas.** The update prompt names the channel.

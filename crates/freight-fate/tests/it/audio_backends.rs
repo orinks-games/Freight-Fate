@@ -1125,6 +1125,20 @@ fn test_has_asset_caches_the_lookup() {
 }
 
 #[test]
+fn a_burst_of_menu_movement_sounds_once_per_frame_without_swallowing_select() {
+    let (mut engine, played) = bank_facade(&[]);
+    for _ in 0..7 {
+        engine.play("ui/menu_move");
+    }
+    engine.play("ui/menu_select");
+    engine.update(1.0 / 60.0);
+    engine.play("ui/menu_move");
+    let log = played.borrow();
+    let keys: Vec<_> = log.iter().map(|(key, _)| key.as_str()).collect();
+    assert_eq!(keys, ["ui/menu_move", "ui/menu_select", "ui/menu_move"]);
+}
+
+#[test]
 fn test_hearken_one_shots_play_to_their_end() {
     // A one-shot is handed to the pool and nobody keeps its handle; the
     // pool must keep it sounding until playback ends, or every one-shot

@@ -101,9 +101,15 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ("engine_stereo/midhigh_coast", "It is the running engine."),
     ("engine_stereo/high_pull", "It is the running engine."),
     ("engine_stereo/high_coast", "It is the running engine."),
-    // Listed by manifest key rather than as "engine_stereo/ladder/*":
-    // engine_stereo/ladder/p1310 is taught as The engine lean.
+    // The cab blends these six recordings continuously. Keep p1310 available
+    // for The engine lean, where the direction tells the player how to steer.
     ("engine_stereo/ladder/bands", "It is the running engine."),
+    ("engine_stereo/ladder/idle", "The engine at idle."),
+    ("engine_stereo/ladder/p1100", "The engine under load."),
+    ("engine_stereo/ladder/p1389", "The engine under load."),
+    ("engine_stereo/ladder/p1716", "The engine under load."),
+    ("engine_stereo/ladder/c1110", "The engine coasting."),
+    ("engine_stereo/ladder/c1710", "The engine coasting."),
     (
         "engine_stereo/shutdown",
         "An engine stopping, immediately after you stopped it.",

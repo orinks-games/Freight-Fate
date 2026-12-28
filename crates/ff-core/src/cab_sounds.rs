@@ -529,11 +529,19 @@ pub fn splitter_click_wav() -> Vec<u8> {
         // puff and piston click stay punchy after peak normalization.
         mono[i] = (mono[i] * 1.5).tanh();
     }
-    // Peak-normalize to -1.3 dBFS so the transient switch snap, pneumatic air
-    // puff, and seat click cut cleanly through `vehicle/shift_manual` with zero clipped frames.
+    // Tame the sharp edges left by saturation before setting the peak.
+    // Adjacent full-scale samples can overshoot when the mixer resamples
+    // this 44.1 kHz backup cue for a 48 kHz device.
+    let mut previous = 0.0;
+    for i in 0..mono.len() {
+        let current = mono[i];
+        let next = mono.get(i + 1).copied().unwrap_or(0.0);
+        mono[i] = (previous + 3.0 * current + next) / 5.0;
+        previous = current;
+    }
     let peak = mono.iter().map(|v| v.abs()).fold(0.0_f64, f64::max);
     let gain = if peak > 0.0 {
-        0.86 * 32767.0 / peak
+        0.82 * 32767.0 / peak
     } else {
         0.0
     };

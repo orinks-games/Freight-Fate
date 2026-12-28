@@ -49,8 +49,8 @@ sound-source/
 # causing. 124 KB of generated tone, and the code that reads them is the only
 # thing that ever will.
 !crates/ff-core/src/cab_filter/fixtures/*.wav
-# The shipped audio is assets/sounds.pak (cargo tools pack-sounds).
-# music.pak is a private builder-local release asset downloaded when needed.
+# Builders fetch and verify the pinned packs. Keep local copies out of Git.
+assets/sounds.pak
 assets/music.pak
 # Channel 3000's clips (tools/build_channel3000.py); downloaded like music.pak.
 assets/channel3000.pak
@@ -149,6 +149,11 @@ assets/sounds/engine_classic/**
 !assets/sounds/vehicle/
 !assets/sounds/cab/diesel.ogg
 !assets/sounds/cab/blower.ogg
+!assets/sounds/cab/fan.ogg
+!assets/sounds/cab/wind.ogg
+!assets/sounds/cab/window_motor.ogg
+!assets/sounds/cab/rain_glass_light.ogg
+!assets/sounds/cab/rain_glass_heavy.ogg
 !assets/sounds/cab/blade_wet_low_a.ogg
 !assets/sounds/cab/blade_wet_low_b.ogg
 !assets/sounds/cab/blade_wet_high_a.ogg
