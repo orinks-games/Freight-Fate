@@ -147,7 +147,17 @@ impl TruckState {
             // once reached so engagement is a clunk, not a jump. The old
             // target was the LOWER of current and road rpm, so a downshift
             // sat at the old note for its whole second and then leapt.
-            let wheel_rps = self.velocity_mps.abs() / (2.0 * PI * s.wheel_radius_m);
+            // Under the service brake the shafts need to agree when the clutch
+            // closes. Chasing current wheel speed can fuel a blip even when
+            // the truck will be below idle in the new gear by then. Recompute
+            // from this frame's actual deceleration so easing off still works.
+            let braking_shift = tr.automatic && self.brake > 0.01 && self.throttle <= 0.05;
+            let engagement_mps = if braking_shift {
+                (self.velocity_mps.abs() - self.last_decel_g * G * tr.shift_timer).max(0.0)
+            } else {
+                self.velocity_mps.abs()
+            };
+            let wheel_rps = engagement_mps / (2.0 * PI * s.wheel_radius_m);
             let road_rpm = wheel_rps * 60.0 * ratio.abs();
             let sync = s
                 .idle_rpm
@@ -173,7 +183,7 @@ impl TruckState {
             if tr.automatic {
                 let taper = if delta <= 0.0 {
                     2.0
-                } else if self.brake > 0.01 && self.throttle <= 0.05 {
+                } else if braking_shift {
                     1.6
                 } else {
                     // Assumed calibration: start at the mean rate on a weak

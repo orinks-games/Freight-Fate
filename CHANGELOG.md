@@ -33,7 +33,6 @@
 
 ### Known issues
 
-- **The last automatic downshift can sound like a burst of acceleration even as the truck slows to a stop.**
 - **A manual downshift may trigger an over-rev warning only after clutch release.** If unsure, keep the clutch down and choose a higher gear.
 - **On a loaded climb, it can be hard to hear when the engine is struggling in too high a gear.**
 - **Some traffic warnings come too late even for full braking.** The game can say “Clear” as you pass through the vehicle ahead.
@@ -223,6 +222,7 @@
 
 ### Fixed
 
+- **The engine no longer revs back up during the last automatic downshift of a hard stop.**
 - **Automatic shifts no longer make the engine sound like it’s pulling harder between gears.**
 - **You no longer hear pavement seams before the trailer clears the last bridge joint.**
 - **You can hear birds without traffic mixed in.** The night insects no longer cut out, and light rain has fewer sharp clicks.
