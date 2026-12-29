@@ -150,16 +150,26 @@ pub fn traffic_sound_key_for(vehicle_class: &str, vehicle_id: &str) -> &'static 
 /// carry a car the player cannot see; and eased to nothing over the last stretch before the hearing edge so a
 /// sound never appears or vanishes with a step.
 pub fn traffic_sound_volume(distance_ft: f64) -> f64 {
-    traffic_sound_volume_within(distance_ft, TRAFFIC_SOUND_HEAR_FT)
+    traffic_sound_volume_within(distance_ft, TRAFFIC_SOUND_HEAR_FT, 0.0)
 }
 
 /// [`traffic_sound_volume`] with its own hearing edge.
-fn traffic_sound_volume_within(distance_ft: f64, hear_ft: f64) -> f64 {
+fn traffic_sound_volume_within(distance_ft: f64, hear_ft: f64, highway_adjacent: f64) -> f64 {
     if distance_ft >= hear_ft {
         return 0.0;
     }
     let near =
         TRAFFIC_SOUND_PEAK * (TRAFFIC_SOUND_REF_FT / distance_ft.max(TRAFFIC_SOUND_REF_FT)).sqrt();
+    // Cars in the next lane lose 2 dB per doubling from 12 feet. Holding
+    // full gain to 60 feet made the far ear swell again as the car receded.
+    let near = if highway_adjacent > 0.0 {
+        let pass_near = (TRAFFIC_SOUND_PEAK
+            * (LANE_WIDTH_FT / distance_ft.max(LANE_WIDTH_FT)).cbrt())
+        .min(near);
+        near + (pass_near - near) * highway_adjacent
+    } else {
+        near
+    };
     let edge = ((hear_ft - distance_ft) / (hear_ft * 0.3)).clamp(0.0, 1.0);
     near * edge
 }
@@ -199,9 +209,13 @@ fn passing_azimuth(across_ft: f64, along_ft: f64, flow_mph: f64) -> f64 {
     if across_ft == 0.0 && along_ft == 0.0 {
         return 0.0;
     }
-    let highway = ((flow_mph - 35.0) / 20.0).clamp(0.0, 1.0);
+    let highway = highway_blend(flow_mph);
     let share = PAN_ALONG_SHARE + (0.42 - PAN_ALONG_SHARE) * highway;
     across_ft.atan2(along_ft * share).to_degrees()
+}
+
+fn highway_blend(flow_mph: f64) -> f64 {
+    ((flow_mph - 35.0) / 20.0).clamp(0.0, 1.0)
 }
 
 /// Stereo balance turns down the far side. The two-ear filter already
@@ -215,10 +229,14 @@ pub fn traffic_headphone_gain(pan: f64) -> f64 {
 /// Restore the unpanned level beside the cab. Taper through moving lane
 /// positions so a car entering or leaving the adjacent lane has no gain step.
 fn adjacent_pass_blend(across_ft: f64, distance_ft: f64) -> f64 {
-    let adjacent = (1.0 - (across_ft.abs() / LANE_WIDTH_FT - 1.0).abs()).max(0.0);
+    let adjacent = adjacent_lane_weight(across_ft);
     let near = ((TRAFFIC_SOUND_REF_FT - distance_ft) / (TRAFFIC_SOUND_REF_FT - LANE_WIDTH_FT))
         .clamp(0.0, 1.0);
     adjacent * near * near
+}
+
+fn adjacent_lane_weight(across_ft: f64) -> f64 {
+    (1.0 - (across_ft.abs() / LANE_WIDTH_FT - 1.0).abs()).max(0.0)
 }
 
 /// Playback rate: a slower vehicle sounds lower, and one closing on the cab
@@ -316,11 +334,18 @@ impl DrivingState {
                 0.0
             };
             let approach = -closing_mph * along_share;
+            let highway_adjacent =
+                if !on_ramp && !vehicle.oncoming && !is_lead && vehicle.speed_mph > 0.0 {
+                    let adjacent = adjacent_lane_weight(across);
+                    highway_blend(truck_mph.min(vehicle.speed_mph)) * adjacent
+                } else {
+                    0.0
+                };
             heard.push(HeardVehicle {
                 id: format!("main:{}", vehicle.key),
                 key: traffic_sound_key_for(&vehicle.vehicle_class, &vehicle.key),
                 distance_ft: distance,
-                volume: traffic_sound_volume_within(distance, hear_ft)
+                volume: traffic_sound_volume_within(distance, hear_ft, highway_adjacent)
                     * diverged
                     * behind_share(along)
                     * rolling_share(vehicle.speed_mph),

@@ -152,10 +152,17 @@ fn same_direction_overtakes_keep_their_lane_and_change_front_back() {
                 .effective_gain(1.0)
                 .max(near_last.effective_gain(1.0))
         );
+        // Even the car ahead, without trailer attenuation, must already
+        // be receding at 50 feet. Check before either ear is panned.
+        for near in [near_first, near_last] {
+            assert!(near.volume > 0.0 && near.volume < peak);
+        }
         let boundary_ft = (TRAFFIC_SOUND_REF_FT.powi(2) - LANE_WIDTH_FT.powi(2)).sqrt();
         let boundary_time = boundary_ft * 3600.0 / (FT_PER_MILE * (pass.car_mph - TRUCK_MPH).abs());
         let (_, boundary) = pass.place(&mut drive, 5.0 + boundary_time);
         assert!((boundary.distance_ft - TRAFFIC_SOUND_REF_FT).abs() < 1e-8);
+        assert!(boundary.effective_gain(1.0) > depart.effective_gain(1.0));
+        assert!(depart.effective_gain(1.0) > 0.0);
         for distant in [approach, boundary, depart] {
             let legacy = distant.volume * traffic_headphone_gain(distant.pan);
             assert!((distant.effective_gain(1.0) - legacy).abs() < 1e-9);
