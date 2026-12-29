@@ -125,11 +125,11 @@ fn test_seams_follow_the_read_surface_both_ways() {
             drive.road_texture.surface.origin(),
             "read jointed_plain_concrete"
         );
-        // Good concrete: the approved level.
-        assert!(
-            on_slabs.iter().all(|v| (v - SEAM_LEVEL).abs() < 1e-9),
-            "{on_slabs:?}"
-        );
+        // At highway speed a slab repeats about seven times per second.
+        // Keep the steer hit audible without burying the running truck.
+        let slab = on_slabs[0];
+        assert!((0.20..=0.24).contains(&slab), "{on_slabs:?}");
+        assert!(on_slabs.iter().all(|v| (v - slab).abs() < 1e-9));
 
         log.borrow_mut().played.clear();
         place(&mut drive, continuous);
@@ -145,7 +145,7 @@ fn test_seams_follow_the_read_surface_both_ways() {
         assert!(soft.len() >= 4, "{from}: {soft:?}");
         assert!(
             soft.iter()
-                .all(|v| (v - SEAM_LEVEL * OVERLAY_SEAM_FACTOR).abs() < 1e-9),
+                .all(|v| (v - slab * OVERLAY_SEAM_FACTOR).abs() < 1e-9),
             "{soft:?}"
         );
     }
@@ -306,6 +306,31 @@ fn test_the_route_joints_only_its_real_bridges_and_each_river_once() {
         .filter(|s| s.to_mi - s.from_mi < MIN_SPAN_MI)
         .count();
     assert!(short > 0);
+}
+
+#[test]
+fn only_repeating_slabs_share_the_impact_level() {
+    let hit = |crossing, axle, factor, strength| {
+        hit_sound(
+            Hit {
+                crossing,
+                axle,
+                factor,
+            },
+            strength,
+        )
+        .1
+    };
+    let slow = hit(Crossing::Seam, Axle::Steer, 1.0, 0.18);
+    assert_eq!(slow, SEAM_LEVEL * 0.18);
+    for axle in [Axle::Steer, Axle::Drive] {
+        let cruise = hit(Crossing::Seam, axle, 1.0, 1.0);
+        let rough = hit(Crossing::Seam, axle, POOR_SEAM_FACTOR, 1.0);
+        assert!(cruise > slow && cruise < rough && rough < SEAM_LEVEL);
+    }
+    for axle in [Axle::Steer, Axle::Drive, Axle::Trailer] {
+        assert_eq!(hit(Crossing::BridgeJoint, axle, 1.0, 1.0), 0.75);
+    }
 }
 
 #[test]

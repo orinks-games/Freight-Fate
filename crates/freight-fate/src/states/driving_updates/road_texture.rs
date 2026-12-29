@@ -18,13 +18,14 @@ use crate::audio::tire_bed::{TireBed, TireMaterial};
 use crate::audio::{BANK_JITTER, CH_BRIDGE_DECK, CH_ROAD_SONG};
 use crate::states::driving::DrivingState;
 
-/// A seam under the steer axle on good jointed concrete at 30 m/s and
-/// above. Orinks's ear sets it; it starts where the demo he heard sat,
-/// about 10 dB over the road loop's peaks at 65 mph. The 2.0 alpha turned
-/// it down to 0.16 and muffled the cuts (PRs 858 and 860); Orinks asked for
-/// the bumps back on 2026-12-10 and kept the muffled cuts, raised in the
-/// pack to the 1.9 cuts' loudness, so the level is 1.9's again.
+/// Reference level of a single steer impact on a good slab, before accounting
+/// for the number of impacts heard together.
 pub const SEAM_LEVEL: f64 = 0.5;
+const FULL_IMPACT_MPS: f64 = 30.0;
+/// Mix calibration by ear. At 70 mph both axles together deliver about
+/// fourteen hits per second. Share energy over this short stretch without
+/// losing the two distinct thumps at low speed.
+const SEAM_WINDOW_S: f64 = 0.40;
 /// The drive tandem lands a little harder than the steer axle.
 pub const DRIVE_AXLE_GAIN: f64 = 1.25;
 /// A bridge end joint, every axle. Orinks's ear sets it; 1.9's level, back
@@ -33,7 +34,7 @@ pub const BRIDGE_JOINT_LEVEL: f64 = 0.75;
 /// The small jolt a bridge joint gives the wheel, under the steer axle.
 const BRIDGE_JOINT_IMPACT: f64 = 0.2;
 /// No hit asks for more than this, so the bank's own level variation never
-/// takes it past 1.0 (the drives on poor concrete would reach 1.1).
+/// takes it past 1.0.
 pub const HIT_CEILING: f64 = 1.0 / BANK_JITTER.1;
 /// Real seconds between two seam rumbles. A seam every 4.6 m at highway
 /// speed is twelve hits a second, and a pulse per hit would run together
@@ -131,7 +132,7 @@ impl DrivingState {
         }
         let speed = self.trip.truck.velocity_mps.max(0.0);
         let metres = speed * dt;
-        let severity = (speed / 30.0).min(1.0);
+        let severity = (speed / FULL_IMPACT_MPS).min(1.0);
         let rolling = speed > SEAM_MIN_SPEED_MPS;
         let position = self.trip.position_mi;
 
@@ -263,12 +264,20 @@ impl DrivingState {
 /// The bank a hit plays from and the level it asks for: the axle, the
 /// surface's factor and the speed, never above [`HIT_CEILING`].
 pub fn hit_sound(hit: Hit, severity: f64) -> (&'static str, f64) {
-    let (bank, level) = match (hit.crossing, hit.axle) {
-        (Crossing::Seam, Axle::Steer) => (SEAM_STEER, SEAM_LEVEL * hit.factor),
-        (Crossing::Seam, _) => (SEAM_DRIVE, SEAM_LEVEL * DRIVE_AXLE_GAIN * hit.factor),
-        (Crossing::BridgeJoint, _) => (BRIDGE_JOINT, BRIDGE_JOINT_LEVEL * hit.factor),
+    let strength = severity.clamp(0.0, 1.0);
+    let (bank, level) = match hit.crossing {
+        Crossing::Seam => {
+            let slab_m = (SEAM_SPACING_M.0 + SEAM_SPACING_M.1) * 0.5;
+            let impacts = 2.0 * strength * FULL_IMPACT_MPS * SEAM_WINDOW_S / slab_m;
+            let level = SEAM_LEVEL / impacts.max(1.0).sqrt();
+            match hit.axle {
+                Axle::Steer => (SEAM_STEER, level),
+                Axle::Drive | Axle::Trailer => (SEAM_DRIVE, level * DRIVE_AXLE_GAIN),
+            }
+        }
+        Crossing::BridgeJoint => (BRIDGE_JOINT, BRIDGE_JOINT_LEVEL),
     };
-    (bank, (level * severity.clamp(0.0, 1.0)).min(HIT_CEILING))
+    (bank, (level * hit.factor * strength).min(HIT_CEILING))
 }
 
 /// Whether a hit pulses the controller: every bridge joint hit, and a
