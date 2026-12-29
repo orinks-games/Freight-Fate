@@ -92,9 +92,13 @@ fn shares(rpm: f64, load: f64, natives: [f64; ANCHORS.len()]) -> [f64; ANCHORS.l
     fill_ladder_weights(rpm, &[idle, coast_low, coast_high], &mut off);
     let pull = pull_share(load);
     let coast = 1.0 - pull;
+    // As revs fall under heavy torque, keep the firing pulses of the
+    // lowest pull recording audible before idle takes over. Pitch still
+    // follows the crank. Coasting and free revs never need this emphasis.
+    let strain = smoothstep(0.60, 0.82, load) * (1.0 - smoothstep(890.0, 1120.0, rpm));
     [
         (pull * on[0] * on[0] + coast * off[0] * off[0]).sqrt(),
-        pull.sqrt() * on[1],
+        pull.sqrt() * on[1] * (1.0 + 0.65 * strain),
         pull.sqrt() * on[2],
         pull.sqrt() * on[3],
         coast.sqrt() * off[1],
@@ -262,6 +266,20 @@ mod tests {
         assert_eq!(anchor_rpms(manifest(&rows).as_bytes()), Some(NATIVES));
         rows.pop();
         assert!(anchor_rpms(manifest(&rows).as_bytes()).is_none());
+    }
+
+    #[test]
+    fn only_the_low_pull_gains_weight_as_the_loaded_engine_slows() {
+        let pull = |rpm, load| shares(rpm, load, NATIVES);
+        let light = pull(910.0, 0.3);
+        assert_eq!(light, pull(910.0, crate::audio::SHIFT_LOAD_CAP));
+        let loaded = pull(910.0, 0.90);
+        assert!(loaded[1] > pull(910.0, 0.70)[1] && pull(910.0, 0.70)[1] > light[1]);
+        assert_eq!(loaded[0], light[0]);
+        assert_eq!(loaded[2..], light[2..]);
+        assert_eq!(pull(1250.0, 0.90), pull(1250.0, 0.3));
+        assert_eq!(pull(NATIVES[0], 0.90), pull(NATIVES[0], 0.3));
+        assert_eq!(pull(910.0, 0.0)[1], 0.0);
     }
 
     #[test]

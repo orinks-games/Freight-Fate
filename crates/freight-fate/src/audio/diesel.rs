@@ -8,7 +8,7 @@ use super::hearken_backend::{BandRole, EngineBand, HearkenBackend};
 use super::hearken_clips::{cab_start_frames, diesel_loop_samples, CAB_SAMPLE_RATE};
 use super::hearken_powertrain::{
     DIESEL_BAY_BUS, DIESEL_BUS, DIESEL_LOOP_BUS, DIESEL_STACK_BUS, DIESEL_WORK_BUS,
-    MOUNTAIN_LOW_BUS, VIEW_RAMP_MS,
+    INSULATED_WORK_BUS, MOUNTAIN_LOW_BUS, VIEW_RAMP_MS,
 };
 use super::AudioView;
 
@@ -307,7 +307,47 @@ fn layer_buses(bank: Bank) -> [Bus; 4] {
         Bank::Mountain => MOUNTAIN_LOW_BUS,
         _ => DIESEL_LOOP_BUS,
     };
-    [DIESEL_LOOP_BUS, low, DIESEL_WORK_BUS, DIESEL_WORK_BUS]
+    let work = match bank {
+        Bank::Vocational | Bank::Touring => INSULATED_WORK_BUS,
+        _ => DIESEL_WORK_BUS,
+    };
+    [DIESEL_LOOP_BUS, low, work, work]
+}
+
+pub(super) fn cab_insert(direct: &CabSpeakersParams) -> CabSpeakers {
+    CabSpeakers::new(CabSpeakersParams {
+        highpass_hz: 25.0,
+        lowpass_hz: 7200.0,
+        mid_db: 0.0,
+        sealed: CabTone {
+            low_shelf_hz: 140.0,
+            low_shelf_db: 1.5,
+            high_shelf_hz: 560.0,
+            high_shelf_db: -11.5,
+            makeup_db: 0.2,
+        },
+        open: CabTone {
+            low_shelf_hz: 150.0,
+            low_shelf_db: 0.0,
+            high_shelf_hz: 2600.0,
+            high_shelf_db: -1.5,
+            makeup_db: 0.0,
+        },
+        ..direct.clone()
+    })
+}
+
+// The work and touring cuts carry more fan and intake noise in both
+// loaded bands. Keep the gear harmonics and the original open-window mix.
+pub(super) fn insulated_pull_insert(pull: &CabSpeakers) -> CabSpeakers {
+    CabSpeakers::new(CabSpeakersParams {
+        sealed: CabTone {
+            high_shelf_hz: 900.0,
+            high_shelf_db: -8.5,
+            ..pull.params().sealed
+        },
+        ..pull.params().clone()
+    })
 }
 
 // The Mountain low recording brings a bright mechanical rattle forward
@@ -628,7 +668,7 @@ mod tests {
     }
 
     #[test]
-    fn mountain_low_clatter_follows_the_cab_window_and_view() {
+    fn recording_specific_filters_follow_the_cab_window_and_view() {
         let mut engine =
             HearkenBackend::with_backend(Box::new(KiraBackend::offline(48_000).unwrap()));
         let insert = |bus| match engine.audio.bus_insert(bus) {
@@ -650,14 +690,32 @@ mod tests {
             [idle, DIESEL_LOOP_BUS, pull, high]
         );
 
+        let insulated = insert(INSULATED_WORK_BUS);
+        let work = insert(DIESEL_WORK_BUS);
+        assert!(insulated.params().sealed.high_shelf_db < work.params().sealed.high_shelf_db);
+        assert_eq!(insulated.params().open, work.params().open);
+        for bank in BANKS {
+            let [_, _, pull, high] = layer_buses(bank);
+            assert_eq!(pull, high);
+            assert_eq!(
+                pull == INSULATED_WORK_BUS,
+                matches!(bank, Bank::Vocational | Bank::Touring)
+            );
+        }
+
         engine.powertrain.set_window(1.0, 0);
+        assert_eq!(insulated.window(), 1.0);
         assert_eq!(low.window(), 1.0);
         engine.set_audio_view(AudioView::Hood);
         assert_eq!(low.amount(), 0.0);
+        assert_eq!(insulated.amount(), 0.0);
         engine.set_audio_view(AudioView::Chase);
         assert_eq!(low.amount(), regular.amount());
+        assert_eq!(insulated.amount(), work.amount());
         engine.set_audio_view(AudioView::Driver);
         assert_eq!(low.amount(), 1.0);
+        assert_eq!(insulated.amount(), 1.0);
+        assert_eq!(insulated.window(), 1.0);
         assert_eq!(low.window(), 1.0);
     }
 
