@@ -87,9 +87,7 @@ impl DrivingState {
                     // not: pressing Back mid-flood used to answer a driver who
                     // wanted quiet with a paragraph of help.
                     if ctx.event_voice_busy() {
-                        ctx.stop_event_speech();
-                        self.warnings_stopped_by_player(ctx);
-                        self.set_status("Event voice stopped.");
+                        self.stop_event_voice(ctx);
                     } else {
                         self.speak_controller_help(ctx);
                     }

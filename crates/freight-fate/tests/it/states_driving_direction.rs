@@ -423,6 +423,23 @@ fn test_control_silences_main_voice_when_no_separate_event_voice_exists() {
     assert_eq!(capture.stop_event_calls(), 2);
 }
 
+#[test]
+fn test_stop_event_speech_does_not_cut_off_main_speech_on_shared_voice() {
+    // Internal callers like co-driver sleeper departure call stop_event_speech
+    // right after speaking a main-channel briefing; it must leave main speech
+    // running even when no separate event voice is bound.
+    let mut harness = a_drive("Shared Stop Event");
+    harness.app.ctx.speech.select_event_backend(None);
+    assert!(harness.app.ctx.event_voice_shares_main());
+    harness.clear_speech();
+
+    harness.app.ctx.stop_event_speech();
+
+    let capture = harness.app.speech();
+    assert_eq!(capture.stop_event_calls(), 1);
+    assert_eq!(capture.stop_main_calls(), 0);
+}
+
 // -- the delivery trip's own zones --------------------------------------------------------
 
 #[test]
