@@ -28,6 +28,8 @@ pub(super) enum Bank {
 }
 
 const NATIVE: f64 = 1200.0;
+// Above the unloaded voice cap, even at full throttle with the clutch in.
+const STRAIN_START_LOAD: f64 = 0.60;
 const HEAVY: [&str; 4] = [
     "diesel/heavy/idle",
     "diesel/heavy/low",
@@ -297,7 +299,14 @@ fn weights(rpm: f64, load: f64) -> [f64; 4] {
     // The firing note stays present on overrun. A pulling engine can reach
     // the working recordings by peak torque, well before it revs out.
     let coast = 0.048 + 0.28 * ramp(730.0, 1900.0);
-    let effort = load.clamp(0.0, 1.0) * (0.04 + 0.62 * ramp(640.0, 1250.0));
+    let load = load.clamp(0.0, 1.0);
+    // On a loaded climb the crank can slow with the pedal still down.
+    // Keep more of this truck's pull recording in the equal-power blend
+    // until it approaches idle. The curves meet again at 1,250 RPM.
+    let normal = ramp(640.0, 1250.0);
+    let loaded = ramp(640.0, 900.0);
+    let effort = load * (0.04 + 0.62 * normal)
+        + 0.76 * (load - STRAIN_START_LOAD).max(0.0) * (loaded - normal);
     let (working, light) = pair(coast + effort);
     [idle * light, low * light, pull * working, high * working]
 }
@@ -342,8 +351,8 @@ pub(super) fn cab_insert(direct: &CabSpeakersParams) -> CabSpeakers {
 pub(super) fn insulated_pull_insert(pull: &CabSpeakers) -> CabSpeakers {
     CabSpeakers::new(CabSpeakersParams {
         sealed: CabTone {
-            high_shelf_hz: 900.0,
-            high_shelf_db: -8.5,
+            high_shelf_hz: 920.0,
+            high_shelf_db: -10.0,
             ..pull.params().sealed
         },
         ..pull.params().clone()
@@ -802,6 +811,8 @@ mod tests {
             pull * pull + high * high
         };
         assert!(working_power(620.0, 1.0) < 0.03);
+        assert!(working_power(900.0, 0.90) > 0.40);
+        assert!(working_power(900.0, crate::audio::SHIFT_LOAD_CAP) < 0.15);
         for rpm in [950.0, 1200.0, 1450.0, 1900.0] {
             let mut prev = working_power(rpm, 0.0);
             for step in 1..=100 {

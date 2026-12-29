@@ -230,7 +230,7 @@
 - **Passing traffic has less hiss.** Cars in the next lane fade as they pull ahead. The sound of wind around the cab is steadier at highway speeds.
 - **The Mountain Spec Hauler and four other trucks have less engine clatter with the window up, especially during acceleration and cruise.**
 - **The Yard Mule, Interstate Condo and six other trucks sound less windy under power with the window up.**
-- **You hear a deeper diesel growl as revs fall on a loaded climb.**
+- **On a loaded climb, you hear the diesel strain sooner as revs fall.**
 - **Automatic shifts no longer make the engine sound like it’s pulling harder between gears.**
 - **You no longer hear pavement seams before the trailer clears the last bridge joint.**
 - **You can hear birds without traffic mixed in.** The night insects no longer cut out, and light rain has fewer sharp clicks.

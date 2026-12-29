@@ -6,7 +6,7 @@ use hearken::audio::{
     Audio, Bus, CabSpeakers, CabSpeakersParams, CabTone, Insert, LoopRegion, Sound, Start,
 };
 
-use super::smoothstep;
+use super::{smoothstep, STRAIN_START_LOAD};
 use crate::audio::assets::asset_bytes;
 use crate::audio::hearken_backend::HearkenBackend;
 use crate::audio::hearken_clips::CAB_SAMPLE_RATE;
@@ -95,7 +95,7 @@ fn shares(rpm: f64, load: f64, natives: [f64; ANCHORS.len()]) -> [f64; ANCHORS.l
     // As revs fall under heavy torque, keep the firing pulses of the
     // lowest pull recording audible before idle takes over. Pitch still
     // follows the crank. Coasting and free revs never need this emphasis.
-    let strain = smoothstep(0.60, 0.82, load) * (1.0 - smoothstep(890.0, 1120.0, rpm));
+    let strain = smoothstep(STRAIN_START_LOAD, 0.82, load) * (1.0 - smoothstep(970.0, 1230.0, rpm));
     [
         (pull * on[0] * on[0] + coast * off[0] * off[0]).sqrt(),
         pull.sqrt() * on[1] * (1.0 + 0.65 * strain),
@@ -277,6 +277,8 @@ mod tests {
         assert!(loaded[1] > pull(910.0, 0.70)[1] && pull(910.0, 0.70)[1] > light[1]);
         assert_eq!(loaded[0], light[0]);
         assert_eq!(loaded[2..], light[2..]);
+        // The warning in the engine note should precede a loaded downshift.
+        assert!(pull(1050.0, 0.90)[1] > 1.4 * pull(1050.0, 0.3)[1]);
         assert_eq!(pull(1250.0, 0.90), pull(1250.0, 0.3));
         assert_eq!(pull(NATIVES[0], 0.90), pull(NATIVES[0], 0.3));
         assert_eq!(pull(910.0, 0.0)[1], 0.0);
