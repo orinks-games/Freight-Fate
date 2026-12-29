@@ -224,13 +224,21 @@ fn version_code(label: &str) -> u32 {
     major * 1_000_000 + minor.min(99) * 10_000 + patch.min(99) * 100 + extra
 }
 
-/// Snapshots of the same patch share a version code so players can switch
-/// between alpha and beta in place. The next stable patch still orders above both.
+/// `versionCode` for a build: the version's code, plus one for a snapshot
+/// and plus two for a stable.
+///
+/// Snapshots of the same version share a code, so players can switch
+/// between alpha and beta in place. Snapshots are built from the crate
+/// version, which can be the stable that has not shipped yet: every 2.0
+/// beta carries 2.0.0. The stable therefore sits one above them, or Android
+/// would refuse to install it over a test build. Once a stable ships, dev
+/// moves to the next patch, so the next betas (2.0.1 plus one) sit above
+/// that stable and below the next one (2.0.1 plus two).
 fn version_code_for(label: &str, crate_version: &str) -> u32 {
     if super::is_snapshot_label(label) {
         return version_code(crate_version).saturating_add(1);
     }
-    version_code(label)
+    version_code(label).saturating_add(2)
 }
 
 /// The workspace's target folder, as cargo-ndk will use it.
@@ -921,17 +929,57 @@ mod tests {
         assert_eq!(version_code("1.9.7.dev3"), 1_090_703);
         assert!(version_code("1.10.0") > version_code("1.9.99.dev9"));
         assert_eq!(version_code("dev"), 0);
-        assert_eq!(version_code_for("v1.9.8", "1.9.8"), 1_090_800);
+        assert_eq!(version_code_for("v1.9.8", "1.9.8"), 1_090_802);
         assert_eq!(version_code_for("1.9-tester-20261217", "1.9.8"), 1_090_801);
-        assert!(version_code_for("1.9-tester-20261217", "1.9.8") > version_code("v1.9.8"));
-        assert!(version_code_for("1.9-tester-20261217", "1.9.8") < version_code("v1.9.9"));
+        assert!(
+            version_code_for("1.9-tester-20261217", "1.9.8") < version_code_for("v1.9.9", "1.9.9")
+        );
         let alpha = version_code_for("alpha-20261227033500", "2.0.0");
         assert!(alpha > 1_999_999); // The December 17 alpha, before the 2.0 beta.
         let beta = version_code_for("2.0-tester-20261218", "2.0.0");
         assert_eq!(beta, 2_000_001);
         assert_eq!(alpha, beta);
         assert!(beta > version_code_for("1.9-tester-20261217", "1.9.8"));
-        assert!(beta < version_code_for("v2.0.1", "2.0.1"));
+        assert!(beta > version_code_for("v1.9.9", "1.9.9"));
+    }
+
+    /// Every build a tester can hold installs over the one before it, from
+    /// the last 1.9 beta through 2.0 stable, the 2.0.1 betas, 2.0.1 and 2.1.
+    #[test]
+    fn each_build_installs_over_the_one_before() {
+        let order = [
+            ("1.9-tester-20261217", "1.9.8"),
+            ("v1.9.9", "1.9.9"),
+            ("alpha-20261217144357", "2.0.0"), // 1_999_999 under the old rule.
+            ("2.0-tester-20261229", "2.0.0"),
+            ("v2.0.0", "2.0.0"),
+            ("2.0-tester-20270110", "2.0.1"),
+            ("v2.0.1", "2.0.1"),
+            ("2.0-tester-20270201", "2.0.2"),
+            ("v2.0.2", "2.0.2"),
+            ("2.0-tester-20270301", "2.1.0"),
+            ("v2.1.0", "2.1.0"),
+        ];
+        let codes: Vec<u32> = order
+            .iter()
+            .map(|(label, crate_version)| match *label {
+                "alpha-20261217144357" => 1_999_999,
+                _ => version_code_for(label, crate_version),
+            })
+            .collect();
+        for (pair, labels) in codes.windows(2).zip(order.windows(2)) {
+            assert!(
+                pair[1] > pair[0],
+                "{} ({}) must be above {} ({})",
+                labels[1].0,
+                pair[1],
+                labels[0].0,
+                pair[0]
+            );
+        }
+        assert_eq!(version_code_for("v2.0.0", "2.0.0"), 2_000_002);
+        // The beta and alpha builds now on testers' phones.
+        assert!(version_code_for("v2.0.0", "2.0.0") > 2_000_001);
     }
 
     #[test]

@@ -334,6 +334,7 @@
 
 - **On iPhone and iPad, wind around the cab sounds more even on both sides at highway speeds.**
 - **Android lets you switch between Alpha and Beta builds of the same version without a downgrade warning.**
+- **On Android, the 2.0 stable release installs over any 2.0 alpha or beta.**
 - **Freight Fate now runs on Android 8.0 and newer.**
 - **Freight Fate now requires iOS or iPadOS 15 or later.**
 - **The iPhone, iPad, and Android app icon is now a truck against an orange sun,** replacing the orange FF placeholder.
