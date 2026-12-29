@@ -812,7 +812,16 @@ impl DrivingState {
                 ff_core::touch::Haptic::Tick,
             );
         }
-        if self.hazard_deadline.is_some() && self.hazard_dodgeable && lane_index != self.hazard_lane
+        // The warning budgets a dodge only for a gap open at that instant.
+        // A later gap still lets the truck leave a single obstacle behind.
+        // For a group, in_lane can mean just one member needs a near stop
+        // while another spans the road. Keep the group's original verdict.
+        if self.hazard_deadline.is_some()
+            && lane_index != self.hazard_lane
+            && (self.hazard_dodgeable
+                || (self.hazard_in_lane
+                    && self.hazard_names.len() == 1
+                    && self.closed_lane_here() != Some(lane_index)))
         {
             // The swerve answered it, so the assist's application comes off
             // with the hazard rather than being left on a truck now clear of

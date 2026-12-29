@@ -225,6 +225,7 @@
 
 ### Fixed
 
+- **Changing lanes in time avoids a sudden lane closure even when the next lane opens after the warning.** (#1135)
 - **Scrolling the message log while driving now interrupts the previous line, and Control silences speech when no screen reader is running.**
 - **The engine no longer revs back up during the last automatic downshift of a hard stop.**
 - **The automatic transmission holds a steadier gear on slow downhill bends.** Cruise eases the engine brake if it slows you too much.
