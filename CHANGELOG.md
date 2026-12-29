@@ -224,6 +224,7 @@
 
 ### Fixed
 
+- **Scrolling the message log while driving now interrupts the previous line, and Control silences speech when no screen reader is running.**
 - **The engine no longer revs back up during the last automatic downshift of a hard stop.**
 - **The automatic transmission holds a steadier gear on slow downhill bends.** Cruise eases the engine brake if it slows you too much.
 - **Air horns now vary by truck.** The rig keeps its familiar horn. Other truck families use three new recordings.

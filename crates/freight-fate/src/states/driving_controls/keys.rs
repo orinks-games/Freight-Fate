@@ -174,9 +174,15 @@ impl DrivingState {
     }
 
     /// Control at the wheel, and "Stop speech" by touch: the driving voice
-    /// stops, and so do the warnings it was repeating.
+    /// stops, and so do the warnings it was repeating. When no separate event
+    /// voice exists (e.g. macOS AVSpeech without VoiceOver), silence the
+    /// shared main voice too.
     pub(crate) fn stop_event_voice(&mut self, ctx: &mut GameContext) {
-        ctx.stop_event_speech();
+        if ctx.event_voice_shares_main() {
+            ctx.stop_speech();
+        } else {
+            ctx.stop_event_speech();
+        }
         self.warnings_stopped_by_player(ctx);
         self.set_status("Event voice stopped.");
     }
