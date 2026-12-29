@@ -132,7 +132,7 @@ fn buy(p: &mut ff_core::models::profile::Profile, model: &'static TruckModel) ->
             .collect();
     }
     p.truck = model.key.to_string();
-    p.dispatch_board_cache = None;
+    crate::states::city::held_load::refresh_offers(p);
     p.money()
 }
 

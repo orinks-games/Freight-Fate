@@ -166,6 +166,20 @@ fn pickup_drive_hours(ctx: &GameContext, job: &Job) -> f64 {
         .unwrap_or(0.0)
 }
 
+fn dispatch_blocked(ctx: &mut GameContext) -> bool {
+    let p = profile(ctx);
+    let line = if p.active_trip.is_some() {
+        "Finish your current trip before accepting another load.".to_string()
+    } else if p.driving_record.suspended(p.game_hours) {
+        enforcement::suspension_refusal_line(p)
+    } else {
+        return false;
+    };
+    ctx.audio.play("ui/error");
+    ctx.say(&line);
+    true
+}
+
 /// `JobBoardState._locked_reason`: why this driver cannot take the job, or "".
 pub fn locked_reason(p: &Profile, job: &Job) -> String {
     let endorsements: Vec<&str> = p.career.endorsements().into_iter().collect();
@@ -810,14 +824,8 @@ impl JobBoardState {
         let Some(job) = self.jobs.get(index).cloned() else {
             return;
         };
-        {
-            let p = profile(ctx);
-            if p.driving_record.suspended(p.game_hours) {
-                let line = enforcement::suspension_refusal_line(p);
-                ctx.audio.play("ui/error");
-                ctx.say(&line);
-                return;
-            }
+        if dispatch_blocked(ctx) {
+            return;
         }
         let locked = locked_reason(profile(ctx), &job);
         if !locked.is_empty() {
@@ -825,11 +833,12 @@ impl JobBoardState {
             if locked.contains("trailer program") {
                 if profile(ctx).business_status == INDEPENDENT_AUTHORITY {
                     ctx.say(&format!(
-                        "{locked} Open Garage, Trailers to lease support or \
-                         buy a matching trailer."
+                        "{locked} Open Garage, Trailer programs to buy a matching trailer."
                     ));
                 } else {
-                    ctx.say(&format!("{locked} Open Garage, Trailers to add it."));
+                    ctx.say(&format!(
+                        "{locked} Open Garage, Trailer programs to add it."
+                    ));
                 }
             } else {
                 ctx.say(&format!(
@@ -1325,6 +1334,29 @@ impl TourOfferState {
 
     fn choose(&mut self, ctx: &mut GameContext, take_whole_tour: bool) {
         use ff_core::models::jobs::tour::{PlannedTourEvent, PlannedTourState};
+        if dispatch_blocked(ctx) {
+            return;
+        }
+        let locked = locked_reason(profile(ctx), &self.job);
+        if !locked.is_empty() {
+            ctx.audio.play("ui/error");
+            ctx.say(&locked);
+            return;
+        }
+        if take_whole_tour {
+            let Some(next) = self.job.tour_next_leg.as_deref() else {
+                ctx.say("The second load is no longer available.");
+                return;
+            };
+            let locked = locked_reason(profile(ctx), next);
+            if !locked.is_empty() {
+                ctx.audio.play("ui/error");
+                ctx.say(&format!(
+                    "Second load: {locked} You can still take the first load."
+                ));
+                return;
+            }
+        }
         let mut chosen = self.job.clone();
         let event = if take_whole_tour {
             PlannedTourEvent::TourAccepted
@@ -1475,6 +1507,14 @@ mod tests {
 
         let board = JobBoardState::new(&app.ctx, vec![leg1.clone()]);
         app.push_state(board);
+        let existing = serde_json::json!({"existing":true});
+        app.ctx.profile.as_mut().unwrap().active_trip = Some(existing.clone());
+        app.dispatch_to_state(&InputEvent::key(Key::Return));
+        assert!(app.state().unwrap().borrow().as_any().is::<JobBoardState>());
+        assert_eq!(
+            app.ctx.profile.as_mut().unwrap().active_trip.take(),
+            Some(existing)
+        );
         app.dispatch_to_state(&InputEvent::key(Key::Return));
         assert!(app
             .state()
@@ -1491,6 +1531,19 @@ mod tests {
             tour_row0.contains("Indianapolis, Indiana, then Columbus, Ohio"),
             "{tour_row0}"
         );
+
+        // A stale second offer must not commit either leg.
+        let mut stale = leg1.clone();
+        stale.tour_next_leg.as_mut().unwrap().cargo = cargo_type("turnpike_doubles").unwrap();
+        let mut offer = TourOfferState::new(stale);
+        offer.choose(&mut app.ctx, true);
+        assert!(app.ctx.profile.as_ref().unwrap().active_trip.is_none());
+        assert!(app
+            .state()
+            .unwrap()
+            .borrow()
+            .as_any()
+            .is::<TourOfferState>());
 
         // Escape leaves neither load taken and returns to the board.
         app.dispatch_to_state(&InputEvent::key(Key::Escape));

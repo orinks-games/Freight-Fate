@@ -155,6 +155,9 @@ fn realism_dispatch_preview_uses_the_slip_seat_tractor_and_its_fuel() {
     job.weight_tons = 24.0;
 
     let profile = h.app.ctx.profile.as_mut().expect("career profile");
+    // start_delivery supplied the sample job. Stage an idle driver for the
+    // board so accepting the preview does not replace a run in progress.
+    profile.active_trip = None;
     profile.career.xp = LEVEL_XP[3];
     let assigned = assigned_truck_key(profile, Some(&job)).to_string();
     let assigned_tare =

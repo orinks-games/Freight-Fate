@@ -73,6 +73,9 @@ impl Profile {
     /// [`border_authority_eligibility`] first. Returns the cash left, or
     /// `None` when the application could not be filed (nothing changed).
     pub fn apply_for_border_authority(&mut self) -> Option<f64> {
+        if !border_authority_eligibility(self).0 {
+            return None;
+        }
         let ready_at_h = self.game_hours + BORDER_AUTHORITY_WAIT_DAYS * HOURS_PER_DAY;
         self.apply_border_authority_event(BorderAuthorityEvent::Apply { ready_at_h })?;
         self.spend(BORDER_AUTHORITY_FEE);

@@ -73,6 +73,8 @@ fn test_garage_sells_the_traction_equipment_ladder() {
 
     // Chains go in the side box for a flat set price.
     let money_before = profile(&app).money();
+    with_state_mut::<GarageState, _>(&mut app, |g, ctx| g.restock_chain_links(ctx));
+    approx(profile(&app).money(), money_before);
     with_state_mut::<GarageState, _>(&mut app, |g, ctx| g.buy_chains(ctx));
     assert!(profile(&app).chains_owned());
     assert_eq!(profile(&app).chain_wear_pct(), 0.0);
@@ -80,6 +82,8 @@ fn test_garage_sells_the_traction_equipment_ladder() {
 
     // A fresh set aboard is not sold twice.
     let money_before = profile(&app).money();
+    with_state_mut::<GarageState, _>(&mut app, |g, ctx| g.restock_chain_links(ctx));
+    approx(profile(&app).money(), money_before);
     with_state_mut::<GarageState, _>(&mut app, |g, ctx| g.buy_chains(ctx));
     approx(profile(&app).money(), money_before);
 }

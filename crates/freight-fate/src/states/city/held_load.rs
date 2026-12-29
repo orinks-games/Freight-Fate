@@ -22,6 +22,17 @@ const HELD: &str = "held_for_rest";
 /// Cache field: the board index the held load landed at after a rebuild.
 const HELD_INDEX: &str = "held_index";
 
+/// Changing qualifications or equipment invalidates generated offers, but
+/// does not decline a booked second leg or the load held for a rest.
+pub(crate) fn refresh_offers(p: &mut Profile) {
+    if let Some(Value::Object(mut cache)) = p.dispatch_board_cache.take() {
+        cache.retain(|key, _| key == TOUR || key == HELD);
+        if !cache.is_empty() {
+            p.dispatch_board_cache = Some(Value::Object(cache));
+        }
+    }
+}
+
 /// Remember `job` as the load the driver was warned off for hours, so the
 /// board rebuilt after their rest still offers it.
 pub(crate) fn hold_for_rest(p: &mut Profile, job: &Job) {

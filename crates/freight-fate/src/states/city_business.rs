@@ -152,7 +152,7 @@ impl BusinessStatusState {
         {
             let p = profile_mut(ctx);
             p.apply_business_event(BusinessEvent::DeclineBuyIn);
-            p.dispatch_board_cache = None;
+            crate::states::city::held_load::refresh_offers(p);
         }
         save_business_change(ctx);
         // With no carrier there is no seat to stay in: what stays is the
@@ -169,7 +169,7 @@ impl BusinessStatusState {
         {
             let p = profile_mut(ctx);
             p.apply_business_event(BusinessEvent::ReopenBuyIn);
-            p.dispatch_board_cache = None;
+            crate::states::city::held_load::refresh_offers(p);
         }
         save_business_change(ctx);
         ctx.say(&format!(
@@ -262,7 +262,7 @@ impl BusinessStatusState {
             let p = profile_mut(ctx);
             p.spend(AUTHORITY_READY_RESERVE);
             p.apply_business_event(BusinessEvent::SetAuthorityReserve);
-            p.dispatch_board_cache = None;
+            crate::states::city::held_load::refresh_offers(p);
             p.money()
         };
         save_business_change(ctx);
@@ -316,7 +316,7 @@ impl BusinessStatusState {
             let p = profile_mut(ctx);
             p.spend(AUTHORITY_ACTIVATION_COST);
             p.apply_business_event(BusinessEvent::ActivateAuthority);
-            p.dispatch_board_cache = None;
+            crate::states::city::held_load::refresh_offers(p);
             p.money()
         };
         save_business_change(ctx);
@@ -658,6 +658,13 @@ impl TrailerProgramState {
             if owned.iter().any(|k| k == trailer.key) {
                 return format!("{}: owned trailer", trailer.label);
             }
+            if p.active_trailer_programs().iter().any(|k| k == trailer.key) {
+                return format!(
+                    "{}: program active. Optional: buy trailer outright for {} dollars",
+                    trailer.label,
+                    fmt_grouped(trailer.purchase_price, 0)
+                );
+            }
             return format!(
                 "{}: buy trailer for {} dollars",
                 trailer.label,
@@ -721,7 +728,7 @@ impl TrailerProgramState {
             let mut programs = p.active_trailer_programs();
             programs.push(trailer.key.to_string());
             p.trailer_programs = programs;
-            p.dispatch_board_cache = None;
+            crate::states::city::held_load::refresh_offers(p);
             p.money()
         };
         save_equipment_change(ctx);
@@ -767,7 +774,7 @@ impl TrailerProgramState {
             let mut owned = p.visible_owned_trailers();
             owned.push(trailer.key.to_string());
             p.owned_trailers = owned;
-            p.dispatch_board_cache = None;
+            crate::states::city::held_load::refresh_offers(p);
             p.money()
         };
         save_equipment_change(ctx);
@@ -821,6 +828,17 @@ impl Menu for TrailerProgramState {
         let mut items: Vec<MenuItem<Self>> = TRAILER_CATALOG
             .iter()
             .map(|t| {
+                let p = profile(ctx);
+                let active = p.active_trailer_programs().iter().any(|key| key == t.key);
+                let owned = p.visible_owned_trailers().iter().any(|key| key == t.key);
+                if (leased && active) || (!leased && owned) {
+                    return MenuItem::new(
+                        Label::dynamic(move |_s: &Self, ctx| Self::label(ctx, t)),
+                        move |_s: &mut Self, ctx| ctx.say(&Self::label(ctx, t)),
+                    )
+                    .select_sound(None)
+                    .help(t.description);
+                }
                 let help = if leased {
                     format!("{} {OWN_AUTHORITY_TRAILERS_HELP}", t.description)
                 } else {
@@ -969,7 +987,7 @@ impl EndorsementCourseState {
                     );
                 }
             }
-            p.dispatch_board_cache = None;
+            crate::states::city::held_load::refresh_offers(p);
             p.money()
         };
         ctx.save_profile();

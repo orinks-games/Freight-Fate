@@ -177,6 +177,11 @@
 
 ### Fixed
 
+- **Trailer programs now distinguish an active lease from an optional outright purchase.** Selecting an active lease or owned trailer repeats its status.
+- **Changing equipment or finishing training keeps your reserved second load and any load held for rest.**
+- **Dispatch checks both loads before booking a tour and protects your current trip.**
+- **Returning to company driving pays once per tractor and trailer even if your save lists duplicates.**
+
 - **Customs stop warnings survive busy speech and resuming a trip.** Press U to check the distance to the booth.
 - **Choosing Alpha keeps you on Alpha.** If you installed a beta, you can switch back when a newer alpha is available. The update prompt names the channel.
 - **Owner-operator cloud backups are no longer refused after a load pays detention.** Detention pay now counts in your lifetime earnings.

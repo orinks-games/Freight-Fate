@@ -700,6 +700,14 @@ impl GarageState {
     }
 
     pub fn restock_chain_links(&mut self, ctx: &mut GameContext) {
+        if !profile(ctx).chains_owned() {
+            ctx.say("You need snow chains before you can stock repair links.");
+            return;
+        }
+        if profile(ctx).chain_repair_links() >= CHAIN_REPAIR_LINKS_PER_SET {
+            ctx.say("You already have a full set of chain repair links.");
+            return;
+        }
         let carrier = !player_pays_operating_costs(&profile(ctx).business_status);
         if !carrier && profile(ctx).money() < CHAIN_REPAIR_LINKS_COST {
             ctx.audio.play("ui/error");

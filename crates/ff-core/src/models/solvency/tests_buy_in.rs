@@ -10,6 +10,22 @@ use crate::models::trucks::truck_model;
 
 const FLAGSHIP: &str = "continental_expedition";
 
+#[test]
+fn hand_back_pays_once_and_cannot_be_replayed() {
+    let mut p = owner_with(FLAGSHIP);
+    p.owned_trailers.push("reefer".into());
+    let expected = company_return_buy_back(&p);
+    p.owned_trucks.push(FLAGSHIP.into());
+    p.owned_trailers.push("reefer".into());
+    assert!(apply_company_termination(&mut p).is_empty());
+    let before = p.money();
+    assert!(!apply_return_to_company_driving(&mut p).is_empty());
+    assert_eq!(p.money(), before + expected);
+    assert!(apply_return_to_company_driving(&mut p).is_empty());
+    assert!(apply_repossession(&mut p).is_empty());
+    assert_eq!(p.money(), before + expected);
+}
+
 fn owner_with(first: &str) -> Profile {
     let mut p = Profile::named("Hand Back");
     p.business_status = LEASED_OWNER_OPERATOR.to_string();

@@ -81,7 +81,7 @@ use crate::models::enforcement::{
     DrivingRecord, StandingProfile, LAST_CHANCE_CARRIER_KEY, LAST_CHANCE_CARRIER_NAME,
     REPUTATION_TERMINATION,
 };
-use crate::models::trailers::trailer_type;
+use crate::models::trailers::{normalized_trailer_programs, trailer_type};
 use crate::pyfmt::{fmt_grouped, round_py_n};
 
 // -- what a settlement may take ---------------------------------------------
@@ -545,6 +545,9 @@ fn new_seat_lines(former: &str, taken_on: Option<&str>, near: &str) -> Vec<Strin
 /// next fleet still carrying the debt that cost them the last one is on rails
 /// to lose that seat too.
 pub fn apply_company_termination<P: SolvencyProfile + ?Sized>(profile: &mut P) -> Vec<String> {
+    if is_owner_operator(profile.business_status()) {
+        return Vec::new();
+    }
     let former = match profile.carrier_name() {
         "" => "your carrier".to_string(),
         name => name.to_string(),
@@ -580,6 +583,9 @@ pub fn apply_company_termination<P: SolvencyProfile + ?Sized>(profile: &mut P) -
 /// behind would settle the loan and leave the driver still an owner-operator,
 /// which is a loophole rather than an ending.
 pub fn apply_repossession<P: SolvencyProfile + ?Sized>(profile: &mut P) -> Vec<String> {
+    if !is_owner_operator(profile.business_status()) {
+        return Vec::new();
+    }
     let label = profile.truck_catalog_label(&profile.active_truck_key());
     let proceeds = sale_proceeds(profile);
     let settled = settle_account(profile);
@@ -649,8 +655,21 @@ pub fn apply_repossession<P: SolvencyProfile + ?Sized>(profile: &mut P) -> Vec<S
 /// `OLD_BUY_IN_PRICE`, so it goes back for no more than that, and leaving is
 /// not a sale of a tractor worth far more than was paid.
 pub fn company_return_buy_back<P: SolvencyProfile + ?Sized>(profile: &P) -> f64 {
+    hand_back(profile).0
+}
+
+// Older saves can list the same equipment more than once. Keep the
+// original order because the first tractor has a special resale cap.
+fn hand_back<P: SolvencyProfile + ?Sized>(profile: &P) -> (f64, usize) {
+    if !is_owner_operator(profile.business_status()) {
+        return (0.0, 0);
+    }
     let mut total = 0.0;
+    let mut seen = std::collections::HashSet::new();
     for (i, key) in profile.owned_trucks().iter().enumerate() {
+        if !seen.insert(key.clone()) {
+            continue;
+        }
         let used = profile.truck_catalog_price(key) * REPOSSESSION_EQUITY_SHARE;
         total += if i == 0 && profile.buy_in_paid() <= 0.0 {
             used.min(OLD_BUY_IN_PRICE)
@@ -658,12 +677,13 @@ pub fn company_return_buy_back<P: SolvencyProfile + ?Sized>(profile: &P) -> f64 
             used
         };
     }
-    for key in profile.owned_trailers() {
-        if let Some(trailer) = trailer_type(&key) {
+    let trailers = normalized_trailer_programs(profile.owned_trailers());
+    for key in &trailers {
+        if let Some(trailer) = trailer_type(key) {
             total += trailer.purchase_price * REPOSSESSION_EQUITY_SHARE;
         }
     }
-    round_py_n(total, 2)
+    (round_py_n(total, 2), seen.len() + trailers.len())
 }
 
 /// An owner-operator hands the equipment back and takes a company seat again,
@@ -674,9 +694,12 @@ pub fn company_return_buy_back<P: SolvencyProfile + ?Sized>(profile: &P) -> f64 
 pub fn apply_return_to_company_driving<P: SolvencyProfile + ?Sized>(
     profile: &mut P,
 ) -> Vec<String> {
+    if !is_owner_operator(profile.business_status()) {
+        return Vec::new();
+    }
     let label = profile.truck_catalog_label(&profile.active_truck_key());
-    let others = profile.owned_trucks().len().saturating_sub(1) + profile.owned_trailers().len();
-    let buy_back = company_return_buy_back(profile);
+    let (buy_back, count) = hand_back(profile);
+    let others = count.saturating_sub(1);
     profile.set_money(round_py_n(profile.money() + buy_back, 2));
     profile.set_owned_trucks(Vec::new());
     profile.set_owned_trailers(Vec::new());
