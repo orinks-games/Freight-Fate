@@ -13688,6 +13688,7 @@ msgstr ""
 msgid "real"
 msgstr "リアル"
 
+# leave empty: setting or sound tag, never spoken
 msgid "mack"
 msgstr ""
 
@@ -13695,13 +13696,13 @@ msgid "classic"
 msgstr "クラシック"
 
 msgid "Truck-specific"
-msgstr ""
+msgstr "トラック別"
 
 msgid "Recorded Mack"
-msgstr ""
+msgstr "Mackの録音"
 
 msgid "Classic"
-msgstr ""
+msgstr "クラシック"
 
 msgid "wilderness"
 msgstr "原野"
@@ -13798,23 +13799,26 @@ msgstr "バランス"
 msgid "interactive"
 msgstr "対話型"
 
+# leave empty: setting or sound tag, never spoken
 msgid "headphones"
 msgstr ""
 
+# leave empty: setting or sound tag, never spoken
 msgid "speakers"
 msgstr ""
 
+# leave empty: setting or sound tag, never spoken
 msgid "mono"
 msgstr ""
 
 msgid "Headphones"
-msgstr ""
+msgstr "ヘッドホン"
 
 msgid "Speakers"
-msgstr ""
+msgstr "スピーカー"
 
 msgid "Mono"
-msgstr ""
+msgstr "モノラル"
 
 msgid "mile"
 msgstr "マイル"
@@ -17664,9 +17668,11 @@ msgid ""
 "{verdict}"
 msgstr "総重量{grouped}ポンド。2台のトレーラーとコンバータードーリーを含みます。{verdict}"
 
+# leave empty: setting or sound tag, never spoken
 msgid "cooling"
 msgstr ""
 
+# leave empty: setting or sound tag, never spoken
 msgid "heating"
 msgstr ""
 
@@ -18353,10 +18359,10 @@ msgstr ""
 "た舗装なら問題ない速度でもこれが起きます。"
 
 msgid "Hot brake squeal"
-msgstr ""
+msgstr "熱くなったブレーキの鳴き"
 
 msgid "The squeal of hot service brakes under pressure."
-msgstr ""
+msgstr "圧力がかかった熱い常用ブレーキの鳴きです。"
 
 msgid "Engine brake, speed and shifting"
 msgstr "エンジンブレーキ、速度、変速"
@@ -18483,10 +18489,10 @@ msgstr ""
 "す。"
 
 msgid "Crossing traffic"
-msgstr ""
+msgstr "横切る車"
 
 msgid "A car engine at the crossroad ahead."
-msgstr ""
+msgstr "前方の交差点にいる車のエンジン音です。"
 
 msgid "Hazards and the road"
 msgstr "危険と道路"
@@ -18795,43 +18801,43 @@ msgid ""
 msgstr "空気が流れる音と、穏やかに上がる二音のトーン。霜や曇りが取れ、道路がまた見やすくなりました。"
 
 msgid "Dry wiper squeak"
-msgstr ""
+msgstr "乾いたワイパーのきしみ"
 
 msgid "Slow squeaks from blades moving across dry glass."
-msgstr ""
+msgstr "乾いたガラスの上を動くブレードのゆっくりしたきしみです。"
 
 msgid "Light rain on the windshield"
-msgstr ""
+msgstr "フロントガラスに当たる小雨"
 
 msgid "Light drops tapping the windshield."
-msgstr ""
+msgstr "フロントガラスを軽く打つ雨粒です。"
 
 msgid "Heavy rain on the windshield"
-msgstr ""
+msgstr "フロントガラスに当たる大雨"
 
 msgid "A fast wash of rain across the windshield."
-msgstr ""
+msgstr "フロントガラスを素早く流れる雨です。"
 
 msgid "Freezing rain on the windshield"
-msgstr ""
+msgstr "フロントガラスに当たる着氷性の雨"
 
 msgid "Sharp ice pellets hitting the windshield."
-msgstr ""
+msgstr "フロントガラスに当たる鋭い氷の粒です。"
 
 msgid "Mono directions"
-msgstr ""
+msgstr "モノラルの方向"
 
 msgid "Mono direction left"
-msgstr ""
+msgstr "モノラルの左方向"
 
 msgid "One centered low tap marks the left side in Mono."
-msgstr ""
+msgstr "モノラルでは、中央で低く1回たたく音が左側を示します。"
 
 msgid "Mono direction right"
-msgstr ""
+msgstr "モノラルの右方向"
 
 msgid "Two centered higher taps mark the right side in Mono."
-msgstr ""
+msgstr "モノラルでは、中央で高く2回たたく音が右側を示します。"
 
 msgid ""
 "The driver window, right after the key that moved it, which says what "
@@ -18840,27 +18846,27 @@ msgstr "運転席の窓を動かすキーの直後に鳴る音で、何が変わ
 
 msgid ""
 "Loading, unloading, or swapping a trailer while waiting at a facility."
-msgstr ""
+msgstr "施設で待つ間の、積み込み、荷降ろし、トレーラーの付け替えです。"
 
 msgid "Ordinary cab or trailer equipment operation."
-msgstr ""
+msgstr "運転席やトレーラーの装備の通常の操作です。"
 
 msgid "Routine response to a driving control."
-msgstr ""
+msgstr "運転操作への通常の反応です。"
 
 msgid "Routine wiper motion or a variation of the dry wiper squeak."
-msgstr ""
+msgstr "通常のワイパーの動き、または乾いたワイパーのきしみの別の版です。"
 
 msgid ""
 "Ambient road or weather sound. Distinct windshield conditions have their "
 "own entries."
-msgstr ""
+msgstr "道路や天気の環境音です。フロントガラスの状態ごとの音は別の項目にあります。"
 
 msgid "A heavier variation of the windshield rain reference."
-msgstr ""
+msgstr "フロントガラスの雨の基準音の、より強い版です。"
 
 msgid "Replacement files for logical driving cues and menu feedback."
-msgstr ""
+msgstr "運転中の合図とメニューの効果音の差し替えファイルです。"
 
 msgid "An engine starting, immediately after you started it."
 msgstr "エンジンをかけた直後の、エンジンの始動音です。"
@@ -18869,25 +18875,25 @@ msgid "It is the running engine."
 msgstr "エンジンがかかっている音です。"
 
 msgid "Low-rev layer of the running engine."
-msgstr ""
+msgstr "動いているエンジンの低回転の層です。"
 
 msgid "The selected truck's running engine."
-msgstr ""
+msgstr "選んだトラックの動いているエンジンです。"
 
 msgid "The turbo spool heard from the cab."
-msgstr ""
+msgstr "運転席から聞こえるターボの回る音です。"
 
 msgid "Optional cab turbine pressure-release recording."
-msgstr ""
+msgstr "運転席のターボの圧抜きの、任意の録音です。"
 
 msgid "The engine at idle."
-msgstr ""
+msgstr "アイドリング中のエンジンです。"
 
 msgid "The engine under load."
-msgstr ""
+msgstr "負荷がかかっているエンジンです。"
 
 msgid "The engine coasting."
-msgstr ""
+msgstr "惰性で走っているときのエンジンです。"
 
 msgid "An engine stopping, immediately after you stopped it."
 msgstr "エンジンを止めた直後の、エンジンの停止音です。"
@@ -18896,10 +18902,10 @@ msgid "The same engine, in its earlier sound."
 msgstr "同じエンジンの、以前の音です。"
 
 msgid "Legacy rain bed superseded by the named rain cues."
-msgstr ""
+msgstr "以前の雨の環境音です。名前の付いた雨の合図に置き換わりました。"
 
 msgid "Legacy fog bed. Fog is now conveyed by driving callouts."
-msgstr ""
+msgstr "以前の霧の環境音です。霧は今は運転中の案内で伝えます。"
 
 msgid "Scene, not a cue: no decision attached."
 msgstr "情景で、合図ではありません。判断は伴いません。"
@@ -18943,13 +18949,13 @@ msgid "A door."
 msgstr "ドアです。"
 
 msgid "Replacement recording for the road noise lesson."
-msgstr ""
+msgstr "ロードノイズの講習の差し替え録音です。"
 
 msgid "The wind through the open window, same reason."
 msgstr "開いた窓から入る風の音で、理由は同じです。"
 
 msgid "Replacement recording for the cab fan."
-msgstr ""
+msgstr "運転席のファンの差し替え録音です。"
 
 msgid "As the fan."
 msgstr "ファンと同じです。"
@@ -18970,28 +18976,28 @@ msgid "Radio button or dial click right after operating the cab radio."
 msgstr "キャブのラジオを操作した直後の、ラジオのボタンかダイヤルのカチッという音です。"
 
 msgid "The selected truck's own dash control sound."
-msgstr ""
+msgstr "選んだトラック固有の運転席の操作音です。"
 
 msgid "Listening-mode edits of the passing vehicle cues."
-msgstr ""
+msgstr "すれ違う車の合図の、リスニングモード別の版です。"
 
 msgid "Replacement recording for the wiper swipe."
-msgstr ""
+msgstr "ワイパーの払う音の差し替え録音です。"
 
 msgid "Replacement recording for the wiper squeak."
-msgstr ""
+msgstr "ワイパーのきしみの差し替え録音です。"
 
 msgid "Optional rain-on-glass replacement recording."
-msgstr ""
+msgstr "ガラスに当たる雨の、任意の差し替え録音です。"
 
 msgid "Optional thunder replacement recording."
-msgstr ""
+msgstr "雷の、任意の差し替え録音です。"
 
 msgid "Optional wind replacement recording."
-msgstr ""
+msgstr "風の、任意の差し替え録音です。"
 
 msgid "Optional snow-wind replacement recording."
-msgstr ""
+msgstr "雪まじりの風の、任意の差し替え録音です。"
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "給油ポンプで、給油ポンプのところで鳴ります。"
@@ -19000,7 +19006,7 @@ msgid "The player is holding the horn key."
 msgstr "プレイヤーがクラクションのキーを押しています。"
 
 msgid "The selected truck's air horn."
-msgstr ""
+msgstr "選んだトラックのエアホーンです。"
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
 msgstr "ペダルを踏んだ直後の、ブレーキバルブの音です。"
@@ -19024,7 +19030,7 @@ msgstr "車が通り過ぎる音は、車が通り過ぎる音に聞こえます
 
 msgid ""
 "Used by Test listening mode to compare output mixes in Audio settings."
-msgstr ""
+msgstr "オーディオ設定の「リスニングモードを試す」で、出力のミックスを聞き比べるのに使います。"
 
 msgid "As the car pass."
 msgstr "車の通過と同じ。"
@@ -19033,7 +19039,7 @@ msgid "As the car cross."
 msgstr "車の横断と同じ。"
 
 msgid "A cross-traffic reaction that accompanies a spoken violation report."
-msgstr ""
+msgstr "違反の読み上げに添えて鳴る、横切る車の反応です。"
 
 msgid "As the car loop."
 msgstr "車のループと同じ。"
@@ -19042,7 +19048,7 @@ msgid "Distant freeway traffic: texture, not a decision."
 msgstr "遠くの高速道路の車の音で、質感であって判断ではありません。"
 
 msgid "Replacement recording for the distant freeway traffic bed."
-msgstr ""
+msgstr "遠くの高速道路の交通の環境音の差し替え録音です。"
 
 msgid "Ambient bed for a place the game has already named."
 msgstr "ゲームがすでに名前を伝えた場所の環境音です。"
@@ -19051,7 +19057,7 @@ msgid "Menu feedback at a facility, not a road cue."
 msgstr "施設でのメニューの反応音で、道路の合図ではありません。"
 
 msgid "The short fallback for older freight handling sound packs."
-msgstr ""
+msgstr "古い貨物の荷扱いのサウンドパック向けの、短い代わりの音です。"
 
 msgid "safety"
 msgstr "安全"
@@ -19762,7 +19768,7 @@ msgid "screen"
 msgstr "画面"
 
 msgid "The listening test sound is unavailable."
-msgstr ""
+msgstr "リスニングの試聴音を使えません。"
 
 msgid "system"
 msgstr "system"
@@ -20023,18 +20029,22 @@ msgstr "ラジオの配信を受信できません"
 msgid "audio disabled"
 msgstr "オーディオは無効です"
 
+# leave empty: setting or sound tag, never spoken
 msgid "bay"
 msgstr ""
 
+# leave empty: setting or sound tag, never spoken
 msgid "stack"
 msgstr ""
 
 msgid "pygame"
 msgstr "pygame"
 
+# leave empty: setting or sound tag, never spoken
 msgid "rocker"
 msgstr ""
 
+# leave empty: setting or sound tag, never spoken
 msgid "detent"
 msgstr ""
 
@@ -20048,73 +20058,73 @@ msgid "dummy"
 msgstr "dummy"
 
 msgid "Wet wipers, low"
-msgstr ""
+msgstr "濡れたワイパー、低速"
 
 msgid "Wet wipers, high"
-msgstr ""
+msgstr "濡れたワイパー、高速"
 
 msgid "Dry wipers, high"
-msgstr ""
+msgstr "乾いたワイパー、高速"
 
 msgid "Storm rain on the windshield"
-msgstr ""
+msgstr "フロントガラスに当たる嵐の雨"
 
 msgid "Cab blower speeds"
-msgstr ""
+msgstr "運転席のファンの強さ"
 
 msgid "Auxiliary power unit"
-msgstr ""
+msgstr "補助動力装置"
 
 msgid "Reefer holding temperature"
-msgstr ""
+msgstr "冷凍機が温度を保持中"
 
 msgid "Reefer compressor working"
-msgstr ""
+msgstr "冷凍機のコンプレッサーが稼働中"
 
 msgid "Turbo boost and release"
-msgstr ""
+msgstr "ターボの過給と圧抜き"
 
 msgid "Tire tread hum"
-msgstr ""
+msgstr "タイヤの走行音"
 
 msgid "Tire spray"
-msgstr ""
+msgstr "タイヤの水しぶき"
 
 msgid "Light rain outside"
-msgstr ""
+msgstr "外の小雨"
 
 msgid "Heavy rain outside"
-msgstr ""
+msgstr "外の大雨"
 
 msgid "Freezing rain outside"
-msgstr ""
+msgstr "外の着氷性の雨"
 
 msgid "Snow wind"
-msgstr ""
+msgstr "雪まじりの風"
 
 msgid "Strong wind"
-msgstr ""
+msgstr "強い風"
 
 msgid "Thunder"
-msgstr ""
+msgstr "雷"
 
 msgid "Brake pedal air"
-msgstr ""
+msgstr "ブレーキペダルのエア音"
 
 msgid "Service brake air release"
-msgstr ""
+msgstr "常用ブレーキのエア抜け"
 
 msgid "Gear change"
-msgstr ""
+msgstr "ギアチェンジ"
 
 msgid "Cross-traffic violation reaction"
-msgstr ""
+msgstr "横切る車の違反への反応"
 
 msgid "Manual range split"
-msgstr ""
+msgstr "手動のレンジ切り替え"
 
 msgid "Reverse beeper"
-msgstr ""
+msgstr "バック警報音"
 
 #. placeholders: {path}
 msgid "could not read {path}"
@@ -20126,7 +20136,7 @@ msgstr "{path}をデコードできませんでした"
 
 #. placeholders: {err}
 msgid "no sound device ({err})"
-msgstr ""
+msgstr "サウンドデバイスがありません（{err}）"
 
 msgid "Accelerate"
 msgstr "アクセル"
@@ -22822,13 +22832,13 @@ msgstr "上下の矢印キーで1行ずつ読み、 Enter で繰り返し、 Esc
 
 #. placeholders: {action}
 msgid "{action} to finish now."
-msgstr ""
+msgstr "{action}ですぐに終わります。"
 
 msgid "Press A to finish now."
-msgstr ""
+msgstr "Aを押すとすぐに終わります。"
 
 msgid "Press Enter to finish now."
-msgstr ""
+msgstr "Enterを押すとすぐに終わります。"
 
 #. placeholders: {remaining}
 msgid "Ready in {remaining} seconds."
@@ -23191,7 +23201,7 @@ msgid "until your standing recovers"
 msgstr "立場が回復するまで"
 
 msgid "Finish your current trip before accepting another load."
-msgstr ""
+msgstr "次の積荷を受ける前に、今の運行を終えてください。"
 
 #. placeholders: {label}
 msgid "Owned trailer: {label}."
@@ -23390,11 +23400,11 @@ msgstr "今の運転時間だと、{risky}件の積荷に追加の休息が必�
 
 #. placeholders: {locked}
 msgid "{locked} Open Garage, Trailer programs to buy a matching trailer."
-msgstr ""
+msgstr "{locked}ガレージの「トレーラープログラム」を開いて、合うトレーラーを買ってください。"
 
 #. placeholders: {locked}
 msgid "{locked} Open Garage, Trailer programs to add it."
-msgstr ""
+msgstr "{locked}ガレージの「トレーラープログラム」を開いて追加してください。"
 
 #. placeholders: {locked}
 msgid "{locked} Courses are under Licenses and training at the terminal."
@@ -23537,11 +23547,11 @@ msgid "Enter accepts your choice. Escape returns to the dispatch board."
 msgstr "Enterで選んだものを受けます。Escapeで配車ボードに戻ります。"
 
 msgid "The second load is no longer available."
-msgstr ""
+msgstr "2つ目の積荷はもう受けられません。"
 
 #. placeholders: {locked}
 msgid "Second load: {locked} You can still take the first load."
-msgstr ""
+msgstr "2つ目の積荷：{locked}1つ目の積荷は今も受けられます。"
 
 #. placeholders: {dest1}, {dest2}
 msgid "Accept two-load tour ({dest1}, then {dest2})"
@@ -24835,11 +24845,11 @@ msgstr "行き先の希望：なし"
 
 #. placeholders: {name}, {distance}
 msgid "Destination request: {name} ({distance} away)"
-msgstr ""
+msgstr "行き先の希望：{name}（あと{distance}）"
 
 #. placeholders: {name}
 msgid "Destination request: {name}"
-msgstr ""
+msgstr "行き先の希望：{name}"
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}"
@@ -25824,18 +25834,18 @@ msgstr "{label}：所有トレーラー"
 #. placeholders: {grouped}
 #. one sentence of a longer line
 msgid "Optional: buy trailer outright for {grouped} dollars"
-msgstr ""
+msgstr "任意：{grouped}ドルでトレーラーを買い取る"
 
 #. placeholders: {label}
 #. one sentence of a longer line
 msgid "{label}: program active."
-msgstr ""
+msgstr "{label}：プログラムは有効です。"
 
 #. placeholders: {label}, {grouped}
 msgid ""
 "{label}: program active. Optional: buy trailer outright for {grouped} "
 "dollars"
-msgstr ""
+msgstr "{label}：プログラムは有効です。任意：{grouped}ドルでトレーラーを買い取る"
 
 #. placeholders: {label}, {grouped}
 msgid "{label}: buy trailer for {grouped} dollars"
@@ -26794,10 +26804,10 @@ msgid ""
 msgstr "新品のチェーン一式を{grouped}ドルでサイドボックスにしまいました。残りは{grouped2}ドルです。"
 
 msgid "You need snow chains before you can stock repair links."
-msgstr ""
+msgstr "修理用リンクを積むには、先にタイヤチェーンが必要です。"
 
 msgid "You already have a full set of chain repair links."
-msgstr ""
+msgstr "チェーンの修理用リンクはもう一式そろっています。"
 
 #. placeholders: {grouped}
 msgid "Repair links cost {grouped} dollars."
@@ -30221,13 +30231,13 @@ msgid "Fuel: {fuel_fraction} percent"
 msgstr "燃料：{fuel_fraction}パーセント"
 
 msgid "on, holding"
-msgstr ""
+msgstr "オン、温度保持中"
 
 msgid "on, cooling"
-msgstr ""
+msgstr "オン、冷却中"
 
 msgid "on, heating"
-msgstr ""
+msgstr "オン、加温中"
 
 #. placeholders: {reefer}
 #. one sentence of a longer line
@@ -34294,20 +34304,20 @@ msgstr "{name}への出口はもう選ばれています。"
 
 #. one sentence of a longer line
 msgid "Double tap to open stop services."
-msgstr ""
+msgstr "ダブルタップで停車地のサービスを開きます。"
 
 #. placeholders: {name}
 msgid "Stopped at {name}. Double tap to open stop services."
-msgstr ""
+msgstr "{name}で停車しました。ダブルタップで停車地のサービスを開きます。"
 
 #. placeholders: {name}, {gesture}
 msgid "Stopped at {name}. {gesture} to open stop services."
-msgstr ""
+msgstr "{name}で停車しました。{gesture}で停車地のサービスを開きます。"
 
 #. placeholders: {gesture}
 #. one sentence of a longer line
 msgid "{gesture} to open stop services."
-msgstr ""
+msgstr "{gesture}で停車地のサービスを開きます。"
 
 #. placeholders: {name}
 msgid "Stopped at {name}."
@@ -34316,11 +34326,11 @@ msgstr "{name}で停車しました。"
 #. placeholders: {rest}
 #. one sentence of a longer line
 msgid "Press {rest} to open stop services."
-msgstr ""
+msgstr "{rest}を押すと停車地のサービスを開きます。"
 
 #. placeholders: {name}, {rest}
 msgid "Stopped at {name}. Press {rest} to open stop services."
-msgstr ""
+msgstr "{name}で停車しました。{rest}を押すと停車地のサービスを開きます。"
 
 msgid "Pulling into stop"
 msgstr "停車地に入ります"
@@ -37586,61 +37596,61 @@ msgid "you were past the 30-minute"
 msgstr "あなたは30分休憩の義務を過ぎていました"
 
 msgid "Cab heat on."
-msgstr ""
+msgstr "運転席の暖房オン。"
 
 msgid "Air conditioning on."
-msgstr ""
+msgstr "冷房オン。"
 
 msgid " Truck equipment off."
-msgstr ""
+msgstr " トラックの装備はオフです。"
 
 #. placeholders: {used}
 msgid " Expect to use {used} of diesel."
-msgstr ""
+msgstr " 軽油を{used}使う見込みです。"
 
 msgid " The tank will run dry."
-msgstr ""
+msgstr " 燃料タンクが空になります。"
 
 msgid " Refrigerated freight will be unprotected."
-msgstr ""
+msgstr " 冷凍の積荷が守られなくなります。"
 
 msgid " You'll sleep less soundly in the cold without steady heat."
-msgstr ""
+msgstr " 寒い中で暖房が安定しないと、眠りが浅くなります。"
 
 msgid ""
 " You'll sleep less soundly in the heat without steady air conditioning."
-msgstr ""
+msgstr " 暑い中で冷房が安定しないと、眠りが浅くなります。"
 
 #. placeholders: {used}
 msgid " Used {used} of diesel."
-msgstr ""
+msgstr " 軽油を{used}使いました。"
 
 msgid " The tank ran dry while you slept."
-msgstr ""
+msgstr " 寝ている間に燃料タンクが空になりました。"
 
 msgid " Reefer stopped."
-msgstr ""
+msgstr " 冷凍機が止まりました。"
 
 msgid " You slept less soundly without enough heat."
-msgstr ""
+msgstr " 暖房が足りず、眠りが浅くなりました。"
 
 msgid " You slept less soundly without enough air conditioning."
-msgstr ""
+msgstr " 冷房が足りず、眠りが浅くなりました。"
 
 #. placeholders: {temperature}
 msgid " Cargo temperature {temperature}."
-msgstr ""
+msgstr " 積荷の温度は{temperature}です。"
 
 msgid " Less than a tenth of a percent cargo damage."
-msgstr ""
+msgstr " 積荷の損傷は0.1パーセント未満です。"
 
 #. placeholders: {amount}
 msgid " {amount} percent cargo damage."
-msgstr ""
+msgstr " 積荷の損傷は{amount}パーセントです。"
 
 #. placeholders: {unit}
 msgid "less than 0.1 {unit}s"
-msgstr ""
+msgstr "0.1{unit}未満"
 
 msgid "under"
 msgstr "以内"
@@ -38051,11 +38061,13 @@ msgid ""
 "moves ahead {span}. {deadline}{cattle}{cost}{bunk_text} Select again to "
 "rest."
 msgstr ""
+"{name}で{more}{span}休みます。{effect}{legal}疲労は{f}から{f2}になります。時刻が{span}進みます。{dead"
+"line}{cattle}{cost}{bunk_text}もう一度選ぶと休みます。"
 
 #. placeholders: {deadline}, {cattle}, {cost}, {bunk_text}
 #. one sentence of a longer line
 msgid "{deadline}{cattle}{cost}{bunk_text} Select again to rest."
-msgstr ""
+msgstr "{deadline}{cattle}{cost}{bunk_text}もう一度選ぶと休みます。"
 
 #. placeholders: {effect}, {legal}, {f}, {f2}
 #. one sentence of a longer line
@@ -38073,11 +38085,13 @@ msgid ""
 "moves ahead {span}. {deadline}{cattle}{pending}{cost}{bunk_text} Select "
 "again to sleep."
 msgstr ""
+"{name}で{more}{span}眠ります。{effect}{legal}疲労は{f}から{f2}になります。時刻が{span}進みます。{dead"
+"line}{cattle}{pending}{cost}{bunk_text}もう一度選ぶと眠ります。"
 
 #. placeholders: {deadline}, {cattle}, {pending}, {cost}, {bunk_text}
 #. one sentence of a longer line
 msgid "{deadline}{cattle}{pending}{cost}{bunk_text} Select again to sleep."
-msgstr ""
+msgstr "{deadline}{cattle}{pending}{cost}{bunk_text}もう一度選ぶと眠ります。"
 
 msgid "Select a choice."
 msgstr "選んでください。"
@@ -38464,7 +38478,7 @@ msgid "A new set with two spare repair links. {work_minutes_sentence}"
 msgstr "予備の修理用リンクが2つ付いた新しいセットです。{work_minutes_sentence}"
 
 msgid "You cannot buy another set of snow chains here."
-msgstr ""
+msgstr "ここではタイヤチェーンをもう一式買うことはできません。"
 
 #. placeholders: {grouped}, {grouped2}
 msgid ""
@@ -38525,6 +38539,8 @@ msgid ""
 "{engine_off}{woke_line} It is {clock_text}. {clocks_reset_text} "
 "{deadline_text}{bunk_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}{woke_line}今は{clock_text}です。{clocks_reset_text}{deadline_text}{b"
+"unk_text}{wake_air_instruction}"
 
 msgid "The truck does not need repair."
 msgstr "トラックに修理は必要ありません。"
@@ -38899,6 +38915,8 @@ msgid ""
 "{engine_off}You slept {hours} hours in the sleeper berth. It is "
 "{clock_text}. {status}{deadline_text}{bunk_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}スリーパーで{hours}時間眠りました。今は{clock_text}です。{status}{deadline_text}{bu"
+"nk_text}{wake_air_instruction}"
 
 #. placeholders: {duration_text}
 msgid ""
@@ -38939,6 +38957,8 @@ msgid ""
 "{engine_off}{slept} It is {clock_text}. {clocks} "
 "{deadline_text}{bunk_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}{slept}今は{clock_text}です。{clocks}{deadline_text}{bunk_text}{wake_"
+"air_instruction}"
 
 msgid "Hand the truck to the relief driver"
 msgstr "交代のドライバーにトラックを渡す"
@@ -43057,7 +43077,7 @@ msgid "Try a flick up, then swipe up and hold."
 msgstr "上にフリックしてから、上にスワイプして長押ししてみてください。"
 
 msgid "Test listening mode"
-msgstr ""
+msgstr "リスニングモードを試す"
 
 msgid "Gameplay"
 msgstr "ゲームプレイ"
@@ -43089,11 +43109,11 @@ msgstr "設定を保存しました。"
 msgid ""
 "Units, transmission, listening mode, volumes, weather, voices, update "
 "channel, and pacing."
-msgstr ""
+msgstr "単位、変速機、リスニングモード、音量、天気、音声、アップデートのチャンネル、ペースです。"
 
 msgid ""
 "Units, transmission, listening mode, volumes, weather, voices, and pacing."
-msgstr ""
+msgstr "単位、変速機、リスニングモード、音量、天気、音声、ペースです。"
 
 msgid ""
 "Gameplay is now a category with its own submenu: Driving assistance, "
@@ -43758,20 +43778,20 @@ msgstr "運転中の出来事の声：{event_voice_label}"
 
 #. one sentence of a longer line
 msgid "Centered in Mono."
-msgstr ""
+msgstr "モノラルでは中央です。"
 
 #. placeholders: {pan}
 #. one sentence of a longer line
 msgid "Driving voice pan: {pan} in stereo."
-msgstr ""
+msgstr "運転音声の定位：ステレオで{pan}。"
 
 #. placeholders: {pan}
 msgid "Driving voice pan: {pan} in stereo. Centered in Mono."
-msgstr ""
+msgstr "運転音声の定位：ステレオで{pan}。モノラルでは中央です。"
 
 #. placeholders: {pan}
 msgid "Driving voice pan: {pan}"
-msgstr ""
+msgstr "運転音声の定位：{pan}"
 
 msgid ""
 "Where the driving event voice sits in stereo, from 100 percent left through "
@@ -43779,6 +43799,8 @@ msgid ""
 "driving voice supports stereo panning. Mono centers the voice and remembers "
 "your stereo setting."
 msgstr ""
+"運転中の出来事の声がステレオのどこから聞こえるかです。左100パーセントから中央を通って右100パーセントまで選べます。運転音声がステレオの定位に対応し"
+"ているとき、運転中の案内に反映されます。モノラルでは声は中央になり、ステレオの設定は覚えておきます。"
 
 #. placeholders: {output_label}
 msgid "Output: {output_label}"
@@ -44066,17 +44088,17 @@ msgstr "クラクション、警告、交通、ワイパー、キャブのファ
 
 #. placeholders: {label}
 msgid "Listening mode: {label}"
-msgstr ""
+msgstr "リスニングモード：{label}"
 
 msgid ""
 "Headphones is the default. Speakers uses a stereo mix for speakers. Mono "
 "plays the same game sound through both channels."
-msgstr ""
+msgstr "既定はヘッドホンです。スピーカーはスピーカー向けのステレオミックスを使います。モノラルは左右どちらからも同じゲーム音を鳴らします。"
 
 msgid ""
 "Play one vehicle crossing from left to right in front of you, at your "
 "Gameplay cues volume. Mono keeps the vehicle centered."
-msgstr ""
+msgstr "目の前を左から右へ横切る車を1台、ゲームプレイの合図の音量で鳴らします。モノラルでは車は中央のままです。"
 
 #. placeholders: {cue_loudness_label}
 msgid "Lane and edge cue volume: {cue_loudness_label}"
@@ -44190,13 +44212,15 @@ msgstr "エンジンの始動、停止、走行中のエンジン音に、ター
 
 #. placeholders: {label}
 msgid "Engine sound: {label}"
-msgstr ""
+msgstr "エンジン音：{label}"
 
 msgid ""
 "Truck-specific matches the diesel to your truck. Recorded Mack uses stereo "
 "recordings from a Mack cab. Classic plays the original engine loop. Changes "
 "apply while driving."
 msgstr ""
+"トラック別は、トラックに合ったディーゼル音にします。Mackの録音は、Mackの運転席で録ったステレオ録音を使います。クラシックは元のエンジンのループ音"
+"を鳴らします。変更は運転中に反映されます。"
 
 #. placeholders: {pct}
 msgid "Music volume: {pct} percent"
@@ -53375,7 +53399,7 @@ msgid "the southern plains of Oklahoma and the Texas Panhandle"
 msgstr "Oklahomaの南部平原とTexas Panhandle"
 
 msgid "Double tap to finish now."
-msgstr ""
+msgstr "ダブルタップですぐに終わります。"
 
 #~ msgid ""
 #~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."

@@ -15825,6 +15825,7 @@ msgstr ""
 msgid "real"
 msgstr "real"
 
+# leave empty: setting or sound tag, never spoken
 msgid "mack"
 msgstr ""
 
@@ -15832,13 +15833,13 @@ msgid "classic"
 msgstr "clássico"
 
 msgid "Truck-specific"
-msgstr ""
+msgstr "Específico do caminhão"
 
 msgid "Recorded Mack"
-msgstr ""
+msgstr "Mack gravado"
 
 msgid "Classic"
-msgstr ""
+msgstr "Clássico"
 
 msgid "wilderness"
 msgstr "natureza"
@@ -15938,23 +15939,26 @@ msgstr "equilibrado"
 msgid "interactive"
 msgstr "interativo"
 
+# leave empty: setting or sound tag, never spoken
 msgid "headphones"
 msgstr ""
 
+# leave empty: setting or sound tag, never spoken
 msgid "speakers"
 msgstr ""
 
+# leave empty: setting or sound tag, never spoken
 msgid "mono"
 msgstr ""
 
 msgid "Headphones"
-msgstr ""
+msgstr "Fones de ouvido"
 
 msgid "Speakers"
-msgstr ""
+msgstr "Alto-falantes"
 
 msgid "Mono"
-msgstr ""
+msgstr "Mono"
 
 msgid "mile"
 msgstr "milha"
@@ -20046,9 +20050,11 @@ msgstr ""
 "Peso bruto de {grouped} libras, com os dois reboques e o dolly de conversão "
 "incluídos. {verdict}"
 
+# leave empty: setting or sound tag, never spoken
 msgid "cooling"
 msgstr ""
 
+# leave empty: setting or sound tag, never spoken
 msgid "heating"
 msgstr ""
 
@@ -20798,10 +20804,10 @@ msgstr ""
 "pavimento seco."
 
 msgid "Hot brake squeal"
-msgstr ""
+msgstr "Chiado de freio quente"
 
 msgid "The squeal of hot service brakes under pressure."
-msgstr ""
+msgstr "O chiado dos freios de serviço quentes sob pressão."
 
 msgid "Engine brake, speed and shifting"
 msgstr "Freio motor, velocidade e marchas"
@@ -20953,10 +20959,10 @@ msgstr ""
 "reboque."
 
 msgid "Crossing traffic"
-msgstr ""
+msgstr "Trânsito cruzado"
 
 msgid "A car engine at the crossroad ahead."
-msgstr ""
+msgstr "O motor de um carro no cruzamento à frente."
 
 msgid "Hazards and the road"
 msgstr "Perigos e a estrada"
@@ -21327,43 +21333,43 @@ msgstr ""
 "sumiu, e dá para ver bem a estrada de novo."
 
 msgid "Dry wiper squeak"
-msgstr ""
+msgstr "Rangido do limpador a seco"
 
 msgid "Slow squeaks from blades moving across dry glass."
-msgstr ""
+msgstr "Rangidos lentos das palhetas passando no vidro seco."
 
 msgid "Light rain on the windshield"
-msgstr ""
+msgstr "Chuva fraca no para-brisa"
 
 msgid "Light drops tapping the windshield."
-msgstr ""
+msgstr "Gotas leves batendo no para-brisa."
 
 msgid "Heavy rain on the windshield"
-msgstr ""
+msgstr "Chuva forte no para-brisa"
 
 msgid "A fast wash of rain across the windshield."
-msgstr ""
+msgstr "Uma rajada rápida de chuva no para-brisa."
 
 msgid "Freezing rain on the windshield"
-msgstr ""
+msgstr "Chuva congelante no para-brisa"
 
 msgid "Sharp ice pellets hitting the windshield."
-msgstr ""
+msgstr "Pelotas de gelo batendo forte no para-brisa."
 
 msgid "Mono directions"
-msgstr ""
+msgstr "Direções no Mono"
 
 msgid "Mono direction left"
-msgstr ""
+msgstr "Direção esquerda no Mono"
 
 msgid "One centered low tap marks the left side in Mono."
-msgstr ""
+msgstr "Um toque grave no centro marca o lado esquerdo no Mono."
 
 msgid "Mono direction right"
-msgstr ""
+msgstr "Direção direita no Mono"
 
 msgid "Two centered higher taps mark the right side in Mono."
-msgstr ""
+msgstr "Dois toques mais agudos no centro marcam o lado direito no Mono."
 
 msgid ""
 "The driver window, right after the key that moved it, which says what "
@@ -21375,26 +21381,31 @@ msgstr ""
 msgid ""
 "Loading, unloading, or swapping a trailer while waiting at a facility."
 msgstr ""
+"Carregar, descarregar ou trocar um reboque enquanto espera numa instalação."
 
 msgid "Ordinary cab or trailer equipment operation."
-msgstr ""
+msgstr "Funcionamento comum de equipamento da cabine ou do reboque."
 
 msgid "Routine response to a driving control."
-msgstr ""
+msgstr "Resposta comum a um controle de direção."
 
 msgid "Routine wiper motion or a variation of the dry wiper squeak."
 msgstr ""
+"Movimento comum do limpador ou uma variação do rangido do limpador a seco."
 
 msgid ""
 "Ambient road or weather sound. Distinct windshield conditions have their "
 "own entries."
 msgstr ""
+"Som ambiente da estrada ou do clima. Cada condição no para-brisa tem a sua "
+"própria entrada."
 
 msgid "A heavier variation of the windshield rain reference."
-msgstr ""
+msgstr "Uma variação mais forte da chuva de referência no para-brisa."
 
 msgid "Replacement files for logical driving cues and menu feedback."
 msgstr ""
+"Arquivos de substituição para os sinais da direção e os sons dos menus."
 
 msgid "An engine starting, immediately after you started it."
 msgstr "Um motor ligando, logo depois que você ligou."
@@ -21403,25 +21414,25 @@ msgid "It is the running engine."
 msgstr "É o motor ligado."
 
 msgid "Low-rev layer of the running engine."
-msgstr ""
+msgstr "Camada de baixa rotação do motor funcionando."
 
 msgid "The selected truck's running engine."
-msgstr ""
+msgstr "O motor funcionando do caminhão selecionado."
 
 msgid "The turbo spool heard from the cab."
-msgstr ""
+msgstr "O assobio do turbo ouvido da cabine."
 
 msgid "Optional cab turbine pressure-release recording."
-msgstr ""
+msgstr "Gravação opcional do alívio de pressão do turbo, ouvido da cabine."
 
 msgid "The engine at idle."
-msgstr ""
+msgstr "O motor em marcha lenta."
 
 msgid "The engine under load."
-msgstr ""
+msgstr "O motor sob carga."
 
 msgid "The engine coasting."
-msgstr ""
+msgstr "O motor rodando embalado."
 
 msgid "An engine stopping, immediately after you stopped it."
 msgstr "Um motor desligando, logo depois que você desligou."
@@ -21431,9 +21442,12 @@ msgstr "O mesmo motor, no som anterior dele."
 
 msgid "Legacy rain bed superseded by the named rain cues."
 msgstr ""
+"Ambiente antigo de chuva, substituído pelos sinais de chuva com nome."
 
 msgid "Legacy fog bed. Fog is now conveyed by driving callouts."
 msgstr ""
+"Ambiente antigo de neblina. Agora a neblina é informada pelos avisos da "
+"direção."
 
 msgid "Scene, not a cue: no decision attached."
 msgstr "Cena, não um sinal: nenhuma decisão ligada a isso."
@@ -21482,13 +21496,13 @@ msgid "A door."
 msgstr "Uma porta."
 
 msgid "Replacement recording for the road noise lesson."
-msgstr ""
+msgstr "Gravação de substituição para a lição de ruído de rodagem."
 
 msgid "The wind through the open window, same reason."
 msgstr "O vento pela janela aberta, pelo mesmo motivo."
 
 msgid "Replacement recording for the cab fan."
-msgstr ""
+msgstr "Gravação de substituição para o ventilador da cabine."
 
 msgid "As the fan."
 msgstr "Como o ventilador."
@@ -21517,28 +21531,28 @@ msgstr ""
 "cabine."
 
 msgid "The selected truck's own dash control sound."
-msgstr ""
+msgstr "O som dos controles do painel do próprio caminhão selecionado."
 
 msgid "Listening-mode edits of the passing vehicle cues."
-msgstr ""
+msgstr "Versões dos sinais de veículos passando para cada modo de escuta."
 
 msgid "Replacement recording for the wiper swipe."
-msgstr ""
+msgstr "Gravação de substituição para a passada do limpador."
 
 msgid "Replacement recording for the wiper squeak."
-msgstr ""
+msgstr "Gravação de substituição para o rangido do limpador."
 
 msgid "Optional rain-on-glass replacement recording."
-msgstr ""
+msgstr "Gravação opcional para substituir a chuva no vidro."
 
 msgid "Optional thunder replacement recording."
-msgstr ""
+msgstr "Gravação opcional para substituir o trovão."
 
 msgid "Optional wind replacement recording."
-msgstr ""
+msgstr "Gravação opcional para substituir o vento."
 
 msgid "Optional snow-wind replacement recording."
-msgstr ""
+msgstr "Gravação opcional para substituir o vento com neve."
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "Uma bomba de combustível, numa bomba de combustível."
@@ -21547,7 +21561,7 @@ msgid "The player is holding the horn key."
 msgstr "O jogador está segurando a tecla da buzina."
 
 msgid "The selected truck's air horn."
-msgstr ""
+msgstr "A buzina a ar do caminhão selecionado."
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
 msgstr ""
@@ -21574,6 +21588,8 @@ msgstr "Um veículo passando soa como um veículo passando."
 msgid ""
 "Used by Test listening mode to compare output mixes in Audio settings."
 msgstr ""
+"Usado por Testar modo de escuta para comparar as mixagens de saída nas "
+"configurações de Áudio."
 
 msgid "As the car pass."
 msgstr "Como a passagem do carro."
@@ -21583,6 +21599,7 @@ msgstr "Como o cruzamento do carro."
 
 msgid "A cross-traffic reaction that accompanies a spoken violation report."
 msgstr ""
+"Uma reação do trânsito cruzado que acompanha um aviso falado de infração."
 
 msgid "As the car loop."
 msgstr "Como o ciclo do carro."
@@ -21592,6 +21609,7 @@ msgstr "Trânsito distante de rodovia expressa: textura, não uma decisão."
 
 msgid "Replacement recording for the distant freeway traffic bed."
 msgstr ""
+"Gravação de substituição para o ruído distante do trânsito na rodovia."
 
 msgid "Ambient bed for a place the game has already named."
 msgstr "Fundo ambiente de um lugar que o jogo já nomeou."
@@ -21601,6 +21619,7 @@ msgstr "Retorno de menu numa instalação, não um sinal da estrada."
 
 msgid "The short fallback for older freight handling sound packs."
 msgstr ""
+"A versão curta de reserva para pacotes de som antigos de manuseio de carga."
 
 msgid "safety"
 msgstr "segurança"
@@ -22372,7 +22391,7 @@ msgid "screen"
 msgstr "tela"
 
 msgid "The listening test sound is unavailable."
-msgstr ""
+msgstr "O som de teste de escuta não está disponível."
 
 # same as English
 msgid "system"
@@ -22650,9 +22669,11 @@ msgstr "transmissão de rádio indisponível"
 msgid "audio disabled"
 msgstr "áudio desativado"
 
+# leave empty: setting or sound tag, never spoken
 msgid "bay"
 msgstr ""
 
+# leave empty: setting or sound tag, never spoken
 msgid "stack"
 msgstr ""
 
@@ -22660,9 +22681,11 @@ msgstr ""
 msgid "pygame"
 msgstr "pygame"
 
+# leave empty: setting or sound tag, never spoken
 msgid "rocker"
 msgstr ""
 
+# leave empty: setting or sound tag, never spoken
 msgid "detent"
 msgstr ""
 
@@ -22678,73 +22701,73 @@ msgid "dummy"
 msgstr "dummy"
 
 msgid "Wet wipers, low"
-msgstr ""
+msgstr "Limpadores na chuva, velocidade baixa"
 
 msgid "Wet wipers, high"
-msgstr ""
+msgstr "Limpadores na chuva, velocidade alta"
 
 msgid "Dry wipers, high"
-msgstr ""
+msgstr "Limpadores a seco, velocidade alta"
 
 msgid "Storm rain on the windshield"
-msgstr ""
+msgstr "Chuva de tempestade no para-brisa"
 
 msgid "Cab blower speeds"
-msgstr ""
+msgstr "Velocidades do ventilador da cabine"
 
 msgid "Auxiliary power unit"
-msgstr ""
+msgstr "Unidade auxiliar de energia"
 
 msgid "Reefer holding temperature"
-msgstr ""
+msgstr "Refrigeração mantendo a temperatura"
 
 msgid "Reefer compressor working"
-msgstr ""
+msgstr "Compressor da refrigeração funcionando"
 
 msgid "Turbo boost and release"
-msgstr ""
+msgstr "Pressão e alívio do turbo"
 
 msgid "Tire tread hum"
-msgstr ""
+msgstr "Zumbido da banda de rodagem"
 
 msgid "Tire spray"
-msgstr ""
+msgstr "Água levantada pelos pneus"
 
 msgid "Light rain outside"
-msgstr ""
+msgstr "Chuva fraca lá fora"
 
 msgid "Heavy rain outside"
-msgstr ""
+msgstr "Chuva forte lá fora"
 
 msgid "Freezing rain outside"
-msgstr ""
+msgstr "Chuva congelante lá fora"
 
 msgid "Snow wind"
-msgstr ""
+msgstr "Vento com neve"
 
 msgid "Strong wind"
-msgstr ""
+msgstr "Vento forte"
 
 msgid "Thunder"
-msgstr ""
+msgstr "Trovão"
 
 msgid "Brake pedal air"
-msgstr ""
+msgstr "Ar do pedal de freio"
 
 msgid "Service brake air release"
-msgstr ""
+msgstr "Alívio de ar do freio de serviço"
 
 msgid "Gear change"
-msgstr ""
+msgstr "Troca de marcha"
 
 msgid "Cross-traffic violation reaction"
-msgstr ""
+msgstr "Reação do trânsito cruzado a uma infração"
 
 msgid "Manual range split"
-msgstr ""
+msgstr "Seletor de faixa manual"
 
 msgid "Reverse beeper"
-msgstr ""
+msgstr "Bipe de ré"
 
 #. placeholders: {path}
 msgid "could not read {path}"
@@ -22756,7 +22779,7 @@ msgstr "não foi possível decodificar {path}"
 
 #. placeholders: {err}
 msgid "no sound device ({err})"
-msgstr ""
+msgstr "nenhum dispositivo de som ({err})"
 
 msgid "Accelerate"
 msgstr "Acelerar"
@@ -25715,13 +25738,13 @@ msgstr ""
 
 #. placeholders: {action}
 msgid "{action} to finish now."
-msgstr ""
+msgstr "{action} para terminar agora."
 
 msgid "Press A to finish now."
-msgstr ""
+msgstr "Pressione A para terminar agora."
 
 msgid "Press Enter to finish now."
-msgstr ""
+msgstr "Pressione Enter para terminar agora."
 
 #. placeholders: {remaining}
 msgid "Ready in {remaining} seconds."
@@ -26116,7 +26139,7 @@ msgid "until your standing recovers"
 msgstr "até sua posição se recuperar"
 
 msgid "Finish your current trip before accepting another load."
-msgstr ""
+msgstr "Termine a viagem atual antes de aceitar outra carga."
 
 #. placeholders: {label}
 msgid "Owned trailer: {label}."
@@ -26338,10 +26361,12 @@ msgstr "{risky} cargas exigem um descanso extra com suas horas atuais. "
 #. placeholders: {locked}
 msgid "{locked} Open Garage, Trailer programs to buy a matching trailer."
 msgstr ""
+"{locked} Abra Oficina, Programas de reboque para comprar um reboque "
+"compatível."
 
 #. placeholders: {locked}
 msgid "{locked} Open Garage, Trailer programs to add it."
-msgstr ""
+msgstr "{locked} Abra Oficina, Programas de reboque para adicionar."
 
 #. placeholders: {locked}
 msgid "{locked} Courses are under Licenses and training at the terminal."
@@ -26507,11 +26532,11 @@ msgid "Enter accepts your choice. Escape returns to the dispatch board."
 msgstr "Enter aceita sua escolha. Escape volta ao quadro de fretes."
 
 msgid "The second load is no longer available."
-msgstr ""
+msgstr "A segunda carga não está mais disponível."
 
 #. placeholders: {locked}
 msgid "Second load: {locked} You can still take the first load."
-msgstr ""
+msgstr "Segunda carga: {locked} Você ainda pode levar a primeira carga."
 
 #. placeholders: {dest1}, {dest2}
 msgid "Accept two-load tour ({dest1}, then {dest2})"
@@ -27942,11 +27967,11 @@ msgstr "Pedido de destino: nenhum"
 
 #. placeholders: {name}, {distance}
 msgid "Destination request: {name} ({distance} away)"
-msgstr ""
+msgstr "Pedido de destino: {name} (a {distance})"
 
 #. placeholders: {name}
 msgid "Destination request: {name}"
-msgstr ""
+msgstr "Pedido de destino: {name}"
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}"
@@ -29046,18 +29071,20 @@ msgstr "{label}: reboque próprio"
 #. placeholders: {grouped}
 #. one sentence of a longer line
 msgid "Optional: buy trailer outright for {grouped} dollars"
-msgstr ""
+msgstr "Opcional: comprar o reboque à vista por {grouped} dólares"
 
 #. placeholders: {label}
 #. one sentence of a longer line
 msgid "{label}: program active."
-msgstr ""
+msgstr "{label}: programa ativo."
 
 #. placeholders: {label}, {grouped}
 msgid ""
 "{label}: program active. Optional: buy trailer outright for {grouped} "
 "dollars"
 msgstr ""
+"{label}: programa ativo. Opcional: comprar o reboque à vista por {grouped} "
+"dólares"
 
 #. placeholders: {label}, {grouped}
 msgid "{label}: buy trailer for {grouped} dollars"
@@ -30126,10 +30153,10 @@ msgstr ""
 "dólares. Sobraram {grouped2} dólares."
 
 msgid "You need snow chains before you can stock repair links."
-msgstr ""
+msgstr "Você precisa de correntes de neve antes de guardar elos de reparo."
 
 msgid "You already have a full set of chain repair links."
-msgstr ""
+msgstr "Você já tem um jogo completo de elos de reparo de corrente."
 
 #. placeholders: {grouped}
 msgid "Repair links cost {grouped} dollars."
@@ -33962,13 +33989,13 @@ msgid "Fuel: {fuel_fraction} percent"
 msgstr "Combustível: {fuel_fraction} por cento"
 
 msgid "on, holding"
-msgstr ""
+msgstr "ligada, mantendo a temperatura"
 
 msgid "on, cooling"
-msgstr ""
+msgstr "ligada, resfriando"
 
 msgid "on, heating"
-msgstr ""
+msgstr "ligada, aquecendo"
 
 #. placeholders: {reefer}
 #. one sentence of a longer line
@@ -38392,20 +38419,21 @@ msgstr "A saída para {name} já está selecionada."
 
 #. one sentence of a longer line
 msgid "Double tap to open stop services."
-msgstr ""
+msgstr "Toque duas vezes para abrir os serviços da parada."
 
 #. placeholders: {name}
 msgid "Stopped at {name}. Double tap to open stop services."
 msgstr ""
+"Parado em {name}. Toque duas vezes para abrir os serviços da parada."
 
 #. placeholders: {name}, {gesture}
 msgid "Stopped at {name}. {gesture} to open stop services."
-msgstr ""
+msgstr "Parado em {name}. {gesture} para abrir os serviços da parada."
 
 #. placeholders: {gesture}
 #. one sentence of a longer line
 msgid "{gesture} to open stop services."
-msgstr ""
+msgstr "{gesture} para abrir os serviços da parada."
 
 #. placeholders: {name}
 msgid "Stopped at {name}."
@@ -38414,11 +38442,12 @@ msgstr "Parado em {name}."
 #. placeholders: {rest}
 #. one sentence of a longer line
 msgid "Press {rest} to open stop services."
-msgstr ""
+msgstr "Pressione {rest} para abrir os serviços da parada."
 
 #. placeholders: {name}, {rest}
 msgid "Stopped at {name}. Press {rest} to open stop services."
 msgstr ""
+"Parado em {name}. Pressione {rest} para abrir os serviços da parada."
 
 msgid "Pulling into stop"
 msgstr "Entrando na parada"
@@ -41976,61 +42005,61 @@ msgid "you were past the 30-minute"
 msgstr "você passou da pausa de 30 minutos"
 
 msgid "Cab heat on."
-msgstr ""
+msgstr "Aquecimento da cabine ligado."
 
 msgid "Air conditioning on."
-msgstr ""
+msgstr "Ar-condicionado ligado."
 
 msgid " Truck equipment off."
-msgstr ""
+msgstr " Equipamentos do caminhão desligados."
 
 #. placeholders: {used}
 msgid " Expect to use {used} of diesel."
-msgstr ""
+msgstr " Consumo previsto: {used} de diesel."
 
 msgid " The tank will run dry."
-msgstr ""
+msgstr " O tanque vai secar."
 
 msgid " Refrigerated freight will be unprotected."
-msgstr ""
+msgstr " A carga refrigerada vai ficar sem proteção."
 
 msgid " You'll sleep less soundly in the cold without steady heat."
-msgstr ""
+msgstr " Você vai dormir pior no frio sem aquecimento constante."
 
 msgid ""
 " You'll sleep less soundly in the heat without steady air conditioning."
-msgstr ""
+msgstr " Você vai dormir pior no calor sem ar-condicionado constante."
 
 #. placeholders: {used}
 msgid " Used {used} of diesel."
-msgstr ""
+msgstr " Consumo: {used} de diesel."
 
 msgid " The tank ran dry while you slept."
-msgstr ""
+msgstr " O tanque secou enquanto você dormia."
 
 msgid " Reefer stopped."
-msgstr ""
+msgstr " Refrigeração parada."
 
 msgid " You slept less soundly without enough heat."
-msgstr ""
+msgstr " Você dormiu pior sem aquecimento suficiente."
 
 msgid " You slept less soundly without enough air conditioning."
-msgstr ""
+msgstr " Você dormiu pior sem ar-condicionado suficiente."
 
 #. placeholders: {temperature}
 msgid " Cargo temperature {temperature}."
-msgstr ""
+msgstr " Temperatura da carga {temperature}."
 
 msgid " Less than a tenth of a percent cargo damage."
-msgstr ""
+msgstr " Menos de um décimo por cento de danos à carga."
 
 #. placeholders: {amount}
 msgid " {amount} percent cargo damage."
-msgstr ""
+msgstr " {amount} por cento de danos à carga."
 
 #. placeholders: {unit}
 msgid "less than 0.1 {unit}s"
-msgstr ""
+msgstr "menos de 0.1 {unit}"
 
 msgid "under"
 msgstr "abaixo do"
@@ -42488,11 +42517,15 @@ msgid ""
 "moves ahead {span}. {deadline}{cattle}{cost}{bunk_text} Select again to "
 "rest."
 msgstr ""
+"Descansar {span}{more} em {name}. {effect} {legal} Cansaço de {f} para "
+"{f2}. O relógio avança {span}. {deadline}{cattle}{cost}{bunk_text} "
+"Selecione de novo para descansar."
 
 #. placeholders: {deadline}, {cattle}, {cost}, {bunk_text}
 #. one sentence of a longer line
 msgid "{deadline}{cattle}{cost}{bunk_text} Select again to rest."
 msgstr ""
+"{deadline}{cattle}{cost}{bunk_text} Selecione de novo para descansar."
 
 #. placeholders: {effect}, {legal}, {f}, {f2}
 #. one sentence of a longer line
@@ -42510,11 +42543,15 @@ msgid ""
 "moves ahead {span}. {deadline}{cattle}{pending}{cost}{bunk_text} Select "
 "again to sleep."
 msgstr ""
+"Dormir {span}{more} em {name}. {effect} {legal} Cansaço de {f} para {f2}. O "
+"relógio avança {span}. {deadline}{cattle}{pending}{cost}{bunk_text} "
+"Selecione de novo para dormir."
 
 #. placeholders: {deadline}, {cattle}, {pending}, {cost}, {bunk_text}
 #. one sentence of a longer line
 msgid "{deadline}{cattle}{pending}{cost}{bunk_text} Select again to sleep."
 msgstr ""
+"{deadline}{cattle}{pending}{cost}{bunk_text} Selecione de novo para dormir."
 
 msgid "Select a choice."
 msgstr "Escolha uma opção."
@@ -42937,7 +42974,7 @@ msgstr ""
 "Um jogo novo com dois elos de reparo de reserva. {work_minutes_sentence}"
 
 msgid "You cannot buy another set of snow chains here."
-msgstr ""
+msgstr "Você não pode comprar outro jogo de correntes de neve aqui."
 
 #. placeholders: {grouped}, {grouped2}
 msgid ""
@@ -43002,6 +43039,8 @@ msgid ""
 "{engine_off}{woke_line} It is {clock_text}. {clocks_reset_text} "
 "{deadline_text}{bunk_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}{woke_line} São {clock_text}. {clocks_reset_text} "
+"{deadline_text}{bunk_text}{wake_air_instruction}"
 
 msgid "The truck does not need repair."
 msgstr "O caminhão não precisa de reparo."
@@ -43412,6 +43451,8 @@ msgid ""
 "{engine_off}You slept {hours} hours in the sleeper berth. It is "
 "{clock_text}. {status}{deadline_text}{bunk_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}Você dormiu {hours} {hours:hora|horas} na cabine-leito. São "
+"{clock_text}. {status}{deadline_text}{bunk_text}{wake_air_instruction}"
 
 #. placeholders: {duration_text}
 msgid ""
@@ -43460,6 +43501,8 @@ msgid ""
 "{engine_off}{slept} It is {clock_text}. {clocks} "
 "{deadline_text}{bunk_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}{slept} São {clock_text}. {clocks} "
+"{deadline_text}{bunk_text}{wake_air_instruction}"
 
 msgid "Hand the truck to the relief driver"
 msgstr "Entregar o caminhão ao motorista de revezamento"
@@ -48062,7 +48105,7 @@ msgstr ""
 "Experimente um deslize rápido para cima, depois deslize para cima e segure."
 
 msgid "Test listening mode"
-msgstr ""
+msgstr "Testar modo de escuta"
 
 msgid "Gameplay"
 msgstr "Jogabilidade"
@@ -48095,10 +48138,13 @@ msgid ""
 "Units, transmission, listening mode, volumes, weather, voices, update "
 "channel, and pacing."
 msgstr ""
+"Unidades, transmissão, modo de escuta, volumes, tempo, vozes, canal de "
+"atualizações e ritmo."
 
 msgid ""
 "Units, transmission, listening mode, volumes, weather, voices, and pacing."
 msgstr ""
+"Unidades, transmissão, modo de escuta, volumes, tempo, vozes e ritmo."
 
 msgid ""
 "Gameplay is now a category with its own submenu: Driving assistance, "
@@ -48870,20 +48916,21 @@ msgstr "Voz dos eventos de direção: {event_voice_label}"
 
 #. one sentence of a longer line
 msgid "Centered in Mono."
-msgstr ""
+msgstr "No Mono, fica no centro."
 
 #. placeholders: {pan}
 #. one sentence of a longer line
 msgid "Driving voice pan: {pan} in stereo."
-msgstr ""
+msgstr "Posição da voz da direção: {pan} em estéreo."
 
 #. placeholders: {pan}
 msgid "Driving voice pan: {pan} in stereo. Centered in Mono."
 msgstr ""
+"Posição da voz da direção: {pan} em estéreo. No Mono, fica no centro."
 
 #. placeholders: {pan}
 msgid "Driving voice pan: {pan}"
-msgstr ""
+msgstr "Posição da voz da direção: {pan}"
 
 msgid ""
 "Where the driving event voice sits in stereo, from 100 percent left through "
@@ -48891,6 +48938,10 @@ msgid ""
 "driving voice supports stereo panning. Mono centers the voice and remembers "
 "your stereo setting."
 msgstr ""
+"Onde a voz de eventos da direção fica no estéreo, de 100 por cento à "
+"esquerda, passando pelo centro, até 100 por cento à direita. Vale para os "
+"avisos da direção quando a voz da direção aceita posição estéreo. O Mono "
+"centraliza a voz e guarda sua configuração estéreo."
 
 #. placeholders: {output_label}
 msgid "Output: {output_label}"
@@ -49231,17 +49282,21 @@ msgstr ""
 
 #. placeholders: {label}
 msgid "Listening mode: {label}"
-msgstr ""
+msgstr "Modo de escuta: {label}"
 
 msgid ""
 "Headphones is the default. Speakers uses a stereo mix for speakers. Mono "
 "plays the same game sound through both channels."
 msgstr ""
+"Fones de ouvido é o padrão. Alto-falantes usa uma mixagem estéreo para "
+"alto-falantes. Mono toca o mesmo som do jogo nos dois canais."
 
 msgid ""
 "Play one vehicle crossing from left to right in front of you, at your "
 "Gameplay cues volume. Mono keeps the vehicle centered."
 msgstr ""
+"Toca um veículo cruzando da esquerda para a direita na sua frente, no "
+"volume dos sinais do jogo. O Mono mantém o veículo no centro."
 
 #. placeholders: {cue_loudness_label}
 msgid "Lane and edge cue volume: {cue_loudness_label}"
@@ -49370,13 +49425,16 @@ msgstr ""
 
 #. placeholders: {label}
 msgid "Engine sound: {label}"
-msgstr ""
+msgstr "Som do motor: {label}"
 
 msgid ""
 "Truck-specific matches the diesel to your truck. Recorded Mack uses stereo "
 "recordings from a Mack cab. Classic plays the original engine loop. Changes "
 "apply while driving."
 msgstr ""
+"Específico do caminhão combina o diesel com o seu caminhão. Mack gravado "
+"usa gravações estéreo de uma cabine Mack. Clássico toca o som de motor "
+"original em loop. As mudanças valem durante a direção."
 
 #. placeholders: {pct}
 msgid "Music volume: {pct} percent"
@@ -59914,7 +59972,7 @@ msgid "the southern plains of Oklahoma and the Texas Panhandle"
 msgstr "todas as planícies do sul de Oklahoma e o Texas Panhandle"
 
 msgid "Double tap to finish now."
-msgstr ""
+msgstr "Toque duas vezes para terminar agora."
 
 #~ msgid ""
 #~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."

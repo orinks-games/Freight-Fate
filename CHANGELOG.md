@@ -184,7 +184,7 @@
 - **Learn game sounds now teaches the blind spot chirp, cruise following, curve assistance slowing and the windshield frost and fog sounds.** Windshield is a new group.
 - **The game opens orinks.net pages in your language.** Activation, driver setup and problem report pages follow your language setting.
 - **The manual now covers hours of service, going home and time off in Career 2.0.**
-- **2.0's roads, loads, achievements, ferries, home time and border lines are translated in all eleven languages.**
+- **2.0's roads, loads, achievements, ferries, home time and border lines are translated in all eleven languages.** So are the new engine sound, listening mode, voice pan and sleeper berth lines.
 
 ### Improved
 

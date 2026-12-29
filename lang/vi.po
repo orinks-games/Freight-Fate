@@ -15313,6 +15313,7 @@ msgstr ""
 msgid "real"
 msgstr "thực tế"
 
+# leave empty: setting or sound tag, never spoken
 msgid "mack"
 msgstr ""
 
@@ -15320,13 +15321,13 @@ msgid "classic"
 msgstr "cổ điển"
 
 msgid "Truck-specific"
-msgstr ""
+msgstr "Theo từng xe"
 
 msgid "Recorded Mack"
-msgstr ""
+msgstr "Mack thu âm"
 
 msgid "Classic"
-msgstr ""
+msgstr "Cổ điển"
 
 msgid "wilderness"
 msgstr "vùng hoang dã"
@@ -15424,23 +15425,26 @@ msgstr "cân bằng"
 msgid "interactive"
 msgstr "tương tác"
 
+# leave empty: setting or sound tag, never spoken
 msgid "headphones"
 msgstr ""
 
+# leave empty: setting or sound tag, never spoken
 msgid "speakers"
 msgstr ""
 
+# leave empty: setting or sound tag, never spoken
 msgid "mono"
 msgstr ""
 
 msgid "Headphones"
-msgstr ""
+msgstr "Tai nghe"
 
 msgid "Speakers"
-msgstr ""
+msgstr "Loa"
 
 msgid "Mono"
-msgstr ""
+msgstr "Mono"
 
 msgid "mile"
 msgstr "dặm"
@@ -19394,9 +19398,11 @@ msgstr ""
 "Tổng trọng lượng {grouped} pound, tính cả hai rơ-moóc và trục chuyển đổi. "
 "{verdict}"
 
+# leave empty: setting or sound tag, never spoken
 msgid "cooling"
 msgstr ""
 
+# leave empty: setting or sound tag, never spoken
 msgid "heating"
 msgstr ""
 
@@ -20138,10 +20144,10 @@ msgstr ""
 "hiện tượng này xảy ra ngay ở tốc độ vốn an toàn khi đường khô."
 
 msgid "Hot brake squeal"
-msgstr ""
+msgstr "Tiếng rít phanh nóng"
 
 msgid "The squeal of hot service brakes under pressure."
-msgstr ""
+msgstr "Tiếng rít của phanh chính nóng khi đạp mạnh."
 
 msgid "Engine brake, speed and shifting"
 msgstr "Phanh động cơ, tốc độ và sang số"
@@ -20289,10 +20295,10 @@ msgstr ""
 "khác bấm còi; phóng qua luôn là xe cắt ngang đâm thẳng vào rơ-moóc đấy."
 
 msgid "Crossing traffic"
-msgstr ""
+msgstr "Xe cắt ngang"
 
 msgid "A car engine at the crossroad ahead."
-msgstr ""
+msgstr "Tiếng động cơ ô tô ở ngã tư phía trước."
 
 msgid "Hazards and the road"
 msgstr "Chướng ngại vật và mặt đường"
@@ -20660,43 +20666,43 @@ msgstr ""
 "đường lại dễ nhìn."
 
 msgid "Dry wiper squeak"
-msgstr ""
+msgstr "Tiếng gạt nước khô kêu rít"
 
 msgid "Slow squeaks from blades moving across dry glass."
-msgstr ""
+msgstr "Tiếng rít chậm của lưỡi gạt trên kính khô."
 
 msgid "Light rain on the windshield"
-msgstr ""
+msgstr "Mưa nhỏ trên kính chắn gió"
 
 msgid "Light drops tapping the windshield."
-msgstr ""
+msgstr "Những giọt mưa nhẹ gõ lên kính chắn gió."
 
 msgid "Heavy rain on the windshield"
-msgstr ""
+msgstr "Mưa to trên kính chắn gió"
 
 msgid "A fast wash of rain across the windshield."
-msgstr ""
+msgstr "Mưa tạt nhanh qua kính chắn gió."
 
 msgid "Freezing rain on the windshield"
-msgstr ""
+msgstr "Mưa đóng băng trên kính chắn gió"
 
 msgid "Sharp ice pellets hitting the windshield."
-msgstr ""
+msgstr "Hạt băng sắc gõ mạnh lên kính chắn gió."
 
 msgid "Mono directions"
-msgstr ""
+msgstr "Báo hướng khi dùng Mono"
 
 msgid "Mono direction left"
-msgstr ""
+msgstr "Hướng trái khi dùng Mono"
 
 msgid "One centered low tap marks the left side in Mono."
-msgstr ""
+msgstr "Khi dùng Mono, một tiếng gõ trầm ở giữa báo phía bên trái."
 
 msgid "Mono direction right"
-msgstr ""
+msgstr "Hướng phải khi dùng Mono"
 
 msgid "Two centered higher taps mark the right side in Mono."
-msgstr ""
+msgstr "Khi dùng Mono, hai tiếng gõ cao hơn ở giữa báo phía bên phải."
 
 msgid ""
 "The driver window, right after the key that moved it, which says what "
@@ -20707,27 +20713,29 @@ msgstr ""
 
 msgid ""
 "Loading, unloading, or swapping a trailer while waiting at a facility."
-msgstr ""
+msgstr "Xếp hàng, dỡ hàng hoặc đổi rơ-moóc khi đang chờ tại cơ sở."
 
 msgid "Ordinary cab or trailer equipment operation."
-msgstr ""
+msgstr "Hoạt động bình thường của thiết bị cabin hoặc rơ-moóc."
 
 msgid "Routine response to a driving control."
-msgstr ""
+msgstr "Phản hồi thông thường cho một thao tác lái."
 
 msgid "Routine wiper motion or a variation of the dry wiper squeak."
 msgstr ""
+"Gạt nước chạy bình thường hoặc biến thể của tiếng gạt nước khô kêu rít."
 
 msgid ""
 "Ambient road or weather sound. Distinct windshield conditions have their "
 "own entries."
 msgstr ""
+"Âm nền đường sá hoặc thời tiết. Từng tình trạng kính chắn gió có mục riêng."
 
 msgid "A heavier variation of the windshield rain reference."
-msgstr ""
+msgstr "Biến thể nặng hơn của tiếng mưa trên kính chắn gió."
 
 msgid "Replacement files for logical driving cues and menu feedback."
-msgstr ""
+msgstr "Tệp thay thế cho các tín hiệu lái xe và âm phản hồi menu."
 
 msgid "An engine starting, immediately after you started it."
 msgstr "Tiếng đề nổ máy, vang lên ngay sau khi bạn khởi động động cơ."
@@ -20736,25 +20744,25 @@ msgid "It is the running engine."
 msgstr "Đây là tiếng động cơ đang nổ máy."
 
 msgid "Low-rev layer of the running engine."
-msgstr ""
+msgstr "Lớp âm vòng tua thấp của động cơ đang chạy."
 
 msgid "The selected truck's running engine."
-msgstr ""
+msgstr "Tiếng động cơ đang chạy của xe tải đang chọn."
 
 msgid "The turbo spool heard from the cab."
-msgstr ""
+msgstr "Tiếng tua-bin quay nghe từ cabin."
 
 msgid "Optional cab turbine pressure-release recording."
-msgstr ""
+msgstr "Bản ghi âm xả áp tua-bin trong cabin, không bắt buộc."
 
 msgid "The engine at idle."
-msgstr ""
+msgstr "Động cơ chạy không tải."
 
 msgid "The engine under load."
-msgstr ""
+msgstr "Động cơ khi chịu tải."
 
 msgid "The engine coasting."
-msgstr ""
+msgstr "Động cơ khi xe trôi."
 
 msgid "An engine stopping, immediately after you stopped it."
 msgstr "Tiếng tắt máy, vang lên ngay sau khi bạn tắt động cơ."
@@ -20763,10 +20771,10 @@ msgid "The same engine, in its earlier sound."
 msgstr "Cùng là tiếng động cơ đó, nhưng ở phiên bản âm thanh cũ."
 
 msgid "Legacy rain bed superseded by the named rain cues."
-msgstr ""
+msgstr "Âm nền mưa cũ, đã được thay bằng các tiếng mưa có tên riêng."
 
 msgid "Legacy fog bed. Fog is now conveyed by driving callouts."
-msgstr ""
+msgstr "Âm nền sương mù cũ. Sương mù nay được báo bằng thông báo khi lái."
 
 msgid "Scene, not a cue: no decision attached."
 msgstr ""
@@ -20821,13 +20829,13 @@ msgid "A door."
 msgstr "Tiếng đóng mở cửa xe."
 
 msgid "Replacement recording for the road noise lesson."
-msgstr ""
+msgstr "Bản ghi âm thay thế cho bài học về tiếng lốp."
 
 msgid "The wind through the open window, same reason."
 msgstr "Tiếng gió qua cửa kính mở, cùng lý do."
 
 msgid "Replacement recording for the cab fan."
-msgstr ""
+msgstr "Bản ghi âm thay thế cho quạt cabin."
 
 msgid "As the fan."
 msgstr "Như quạt."
@@ -20854,28 +20862,28 @@ msgid "Radio button or dial click right after operating the cab radio."
 msgstr "Tiếng tách nút hoặc núm đài ngay sau khi thao tác đài trong cabin."
 
 msgid "The selected truck's own dash control sound."
-msgstr ""
+msgstr "Tiếng nút bấm táp-lô riêng của xe tải đang chọn."
 
 msgid "Listening-mode edits of the passing vehicle cues."
-msgstr ""
+msgstr "Các bản chỉnh theo chế độ nghe của tiếng xe chạy ngang qua."
 
 msgid "Replacement recording for the wiper swipe."
-msgstr ""
+msgstr "Bản ghi âm thay thế cho tiếng gạt nước quét qua."
 
 msgid "Replacement recording for the wiper squeak."
-msgstr ""
+msgstr "Bản ghi âm thay thế cho tiếng gạt nước kêu rít."
 
 msgid "Optional rain-on-glass replacement recording."
-msgstr ""
+msgstr "Bản ghi âm thay thế cho tiếng mưa trên kính, không bắt buộc."
 
 msgid "Optional thunder replacement recording."
-msgstr ""
+msgstr "Bản ghi âm thay thế cho tiếng sấm, không bắt buộc."
 
 msgid "Optional wind replacement recording."
-msgstr ""
+msgstr "Bản ghi âm thay thế cho tiếng gió, không bắt buộc."
 
 msgid "Optional snow-wind replacement recording."
-msgstr ""
+msgstr "Bản ghi âm thay thế cho gió tuyết, không bắt buộc."
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "Tiếng trụ bơm dầu, khi đang ở trụ bơm dầu."
@@ -20884,7 +20892,7 @@ msgid "The player is holding the horn key."
 msgstr "Người chơi đang giữ phím bấm còi."
 
 msgid "The selected truck's air horn."
-msgstr ""
+msgstr "Còi hơi của xe tải đang chọn."
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
 msgstr "Van phanh khi bạn đạp bàn đạp, ngay sau khi bạn đạp."
@@ -20910,6 +20918,8 @@ msgstr "Xe chạy lướt qua nghe đúng như tiếng xe chạy lướt qua."
 msgid ""
 "Used by Test listening mode to compare output mixes in Audio settings."
 msgstr ""
+"Được Thử chế độ nghe dùng để so sánh các bản phối đầu ra trong cài đặt Âm "
+"thanh."
 
 msgid "As the car pass."
 msgstr "Giống như tiếng ô tô chạy lướt qua."
@@ -20918,7 +20928,7 @@ msgid "As the car cross."
 msgstr "Giống như tiếng ô tô chạy cắt ngang."
 
 msgid "A cross-traffic reaction that accompanies a spoken violation report."
-msgstr ""
+msgstr "Phản ứng của xe cắt ngang đi kèm thông báo vi phạm."
 
 msgid "As the car loop."
 msgstr "Giống như tiếng ô tô chạy song song."
@@ -20927,7 +20937,7 @@ msgid "Distant freeway traffic: texture, not a decision."
 msgstr "Tiếng xe xa lộ ở đằng xa: tạo không khí, không phải tín hiệu xử lý."
 
 msgid "Replacement recording for the distant freeway traffic bed."
-msgstr ""
+msgstr "Bản ghi âm thay thế cho âm nền xe cộ xa lộ ở đằng xa."
 
 msgid "Ambient bed for a place the game has already named."
 msgstr "Âm nền khung cảnh cho một địa điểm mà trò chơi đã đọc tên sẵn."
@@ -20936,7 +20946,7 @@ msgid "Menu feedback at a facility, not a road cue."
 msgstr "Âm phản hồi thao tác tại cơ sở, không phải tín hiệu trên đường."
 
 msgid "The short fallback for older freight handling sound packs."
-msgstr ""
+msgstr "Âm dự phòng ngắn cho các gói âm thanh xếp dỡ hàng cũ."
 
 msgid "safety"
 msgstr "an toàn"
@@ -21672,7 +21682,7 @@ msgid "screen"
 msgstr "màn hình"
 
 msgid "The listening test sound is unavailable."
-msgstr ""
+msgstr "Không có âm thanh thử chế độ nghe."
 
 msgid "system"
 msgstr "hệ thống"
@@ -21945,18 +21955,22 @@ msgstr "kênh đài trực tuyến không khả dụng"
 msgid "audio disabled"
 msgstr "âm thanh đã tắt"
 
+# leave empty: setting or sound tag, never spoken
 msgid "bay"
 msgstr ""
 
+# leave empty: setting or sound tag, never spoken
 msgid "stack"
 msgstr ""
 
 msgid "pygame"
 msgstr "pygame"
 
+# leave empty: setting or sound tag, never spoken
 msgid "rocker"
 msgstr ""
 
+# leave empty: setting or sound tag, never spoken
 msgid "detent"
 msgstr ""
 
@@ -21970,73 +21984,73 @@ msgid "dummy"
 msgstr "dummy"
 
 msgid "Wet wipers, low"
-msgstr ""
+msgstr "Gạt nước ướt, tốc độ thấp"
 
 msgid "Wet wipers, high"
-msgstr ""
+msgstr "Gạt nước ướt, tốc độ cao"
 
 msgid "Dry wipers, high"
-msgstr ""
+msgstr "Gạt nước khô, tốc độ cao"
 
 msgid "Storm rain on the windshield"
-msgstr ""
+msgstr "Mưa bão trên kính chắn gió"
 
 msgid "Cab blower speeds"
-msgstr ""
+msgstr "Các mức quạt cabin"
 
 msgid "Auxiliary power unit"
-msgstr ""
+msgstr "Máy phát phụ"
 
 msgid "Reefer holding temperature"
-msgstr ""
+msgstr "Máy lạnh rơ-moóc đang giữ nhiệt độ"
 
 msgid "Reefer compressor working"
-msgstr ""
+msgstr "Máy nén máy lạnh rơ-moóc đang chạy"
 
 msgid "Turbo boost and release"
-msgstr ""
+msgstr "Tua-bin nén và xả"
 
 msgid "Tire tread hum"
-msgstr ""
+msgstr "Tiếng ù gai lốp"
 
 msgid "Tire spray"
-msgstr ""
+msgstr "Nước bắn từ lốp"
 
 msgid "Light rain outside"
-msgstr ""
+msgstr "Mưa nhỏ bên ngoài"
 
 msgid "Heavy rain outside"
-msgstr ""
+msgstr "Mưa to bên ngoài"
 
 msgid "Freezing rain outside"
-msgstr ""
+msgstr "Mưa đóng băng bên ngoài"
 
 msgid "Snow wind"
-msgstr ""
+msgstr "Gió tuyết"
 
 msgid "Strong wind"
-msgstr ""
+msgstr "Gió mạnh"
 
 msgid "Thunder"
-msgstr ""
+msgstr "Sấm sét"
 
 msgid "Brake pedal air"
-msgstr ""
+msgstr "Hơi bàn đạp phanh"
 
 msgid "Service brake air release"
-msgstr ""
+msgstr "Xả hơi phanh chính"
 
 msgid "Gear change"
-msgstr ""
+msgstr "Sang số"
 
 msgid "Cross-traffic violation reaction"
-msgstr ""
+msgstr "Phản ứng vi phạm của xe cắt ngang"
 
 msgid "Manual range split"
-msgstr ""
+msgstr "Chuyển dải số bằng tay"
 
 msgid "Reverse beeper"
-msgstr ""
+msgstr "Còi lùi xe"
 
 #. placeholders: {path}
 msgid "could not read {path}"
@@ -22048,7 +22062,7 @@ msgstr "không giải mã được {path}"
 
 #. placeholders: {err}
 msgid "no sound device ({err})"
-msgstr ""
+msgstr "không có thiết bị âm thanh ({err})"
 
 msgid "Accelerate"
 msgstr "Tăng ga"
@@ -24917,13 +24931,13 @@ msgstr ""
 
 #. placeholders: {action}
 msgid "{action} to finish now."
-msgstr ""
+msgstr "{action} để kết thúc ngay."
 
 msgid "Press A to finish now."
-msgstr ""
+msgstr "Nhấn A để kết thúc ngay."
 
 msgid "Press Enter to finish now."
-msgstr ""
+msgstr "Nhấn Enter để kết thúc ngay."
 
 #. placeholders: {remaining}
 msgid "Ready in {remaining} seconds."
@@ -25308,7 +25322,7 @@ msgid "until your standing recovers"
 msgstr "cho đến khi mức tín nhiệm của bạn phục hồi"
 
 msgid "Finish your current trip before accepting another load."
-msgstr ""
+msgstr "Hãy hoàn thành chuyến hiện tại trước khi nhận lô hàng khác."
 
 #. placeholders: {label}
 msgid "Owned trailer: {label}."
@@ -25527,11 +25541,11 @@ msgstr "Có {risky} lô hàng cần nghỉ thêm theo giờ lái hiện tại. "
 
 #. placeholders: {locked}
 msgid "{locked} Open Garage, Trailer programs to buy a matching trailer."
-msgstr ""
+msgstr "{locked} Mở Xưởng dịch vụ, mục Gói rơ-moóc để mua rơ-moóc phù hợp."
 
 #. placeholders: {locked}
 msgid "{locked} Open Garage, Trailer programs to add it."
-msgstr ""
+msgstr "{locked} Mở Xưởng dịch vụ, mục Gói rơ-moóc để thêm gói này."
 
 #. placeholders: {locked}
 msgid "{locked} Courses are under Licenses and training at the terminal."
@@ -25701,11 +25715,11 @@ msgid "Enter accepts your choice. Escape returns to the dispatch board."
 msgstr "Enter để nhận lựa chọn. Escape quay lại bảng đơn hàng."
 
 msgid "The second load is no longer available."
-msgstr ""
+msgstr "Lô hàng thứ hai không còn nữa."
 
 #. placeholders: {locked}
 msgid "Second load: {locked} You can still take the first load."
-msgstr ""
+msgstr "Lô hàng thứ hai: {locked} Bạn vẫn có thể nhận lô hàng đầu tiên."
 
 #. placeholders: {dest1}, {dest2}
 msgid "Accept two-load tour ({dest1}, then {dest2})"
@@ -27113,11 +27127,11 @@ msgstr "Yêu cầu điểm đến: không có"
 
 #. placeholders: {name}, {distance}
 msgid "Destination request: {name} ({distance} away)"
-msgstr ""
+msgstr "Yêu cầu điểm đến: {name}, cách {distance}"
 
 #. placeholders: {name}
 msgid "Destination request: {name}"
-msgstr ""
+msgstr "Yêu cầu điểm đến: {name}"
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}"
@@ -28196,18 +28210,20 @@ msgstr "{label}: rơ-moóc đã sở hữu"
 #. placeholders: {grouped}
 #. one sentence of a longer line
 msgid "Optional: buy trailer outright for {grouped} dollars"
-msgstr ""
+msgstr "Không bắt buộc: mua đứt rơ-moóc với giá {grouped} đô la"
 
 #. placeholders: {label}
 #. one sentence of a longer line
 msgid "{label}: program active."
-msgstr ""
+msgstr "{label}: gói đang kích hoạt."
 
 #. placeholders: {label}, {grouped}
 msgid ""
 "{label}: program active. Optional: buy trailer outright for {grouped} "
 "dollars"
 msgstr ""
+"{label}: gói đang kích hoạt. Không bắt buộc: mua đứt rơ-moóc với giá "
+"{grouped} đô la"
 
 #. placeholders: {label}, {grouped}
 msgid "{label}: buy trailer for {grouped} dollars"
@@ -29247,10 +29263,10 @@ msgstr ""
 "Bạn còn lại {grouped2} đô la."
 
 msgid "You need snow chains before you can stock repair links."
-msgstr ""
+msgstr "Bạn cần có xích lốp đi tuyết trước khi mua mắt xích sửa chữa."
 
 msgid "You already have a full set of chain repair links."
-msgstr ""
+msgstr "Bạn đã có đủ bộ mắt xích sửa xích lốp."
 
 #. placeholders: {grouped}
 msgid "Repair links cost {grouped} dollars."
@@ -33016,13 +33032,13 @@ msgid "Fuel: {fuel_fraction} percent"
 msgstr "Dầu: {fuel_fraction} phần trăm"
 
 msgid "on, holding"
-msgstr ""
+msgstr "bật, đang giữ nhiệt"
 
 msgid "on, cooling"
-msgstr ""
+msgstr "bật, đang làm lạnh"
 
 msgid "on, heating"
-msgstr ""
+msgstr "bật, đang sưởi"
 
 #. placeholders: {reefer}
 #. one sentence of a longer line
@@ -37383,20 +37399,20 @@ msgstr "Lối ra tới {name} đã được chọn sẵn rồi."
 
 #. one sentence of a longer line
 msgid "Double tap to open stop services."
-msgstr ""
+msgstr "Chạm đúp để mở dịch vụ điểm dừng."
 
 #. placeholders: {name}
 msgid "Stopped at {name}. Double tap to open stop services."
-msgstr ""
+msgstr "Đã dừng tại {name}. Chạm đúp để mở dịch vụ điểm dừng."
 
 #. placeholders: {name}, {gesture}
 msgid "Stopped at {name}. {gesture} to open stop services."
-msgstr ""
+msgstr "Đã dừng tại {name}. {gesture} để mở dịch vụ điểm dừng."
 
 #. placeholders: {gesture}
 #. one sentence of a longer line
 msgid "{gesture} to open stop services."
-msgstr ""
+msgstr "{gesture} để mở dịch vụ điểm dừng."
 
 #. placeholders: {name}
 msgid "Stopped at {name}."
@@ -37405,11 +37421,11 @@ msgstr "Đã dừng tại {name}."
 #. placeholders: {rest}
 #. one sentence of a longer line
 msgid "Press {rest} to open stop services."
-msgstr ""
+msgstr "Nhấn {rest} để mở dịch vụ điểm dừng."
 
 #. placeholders: {name}, {rest}
 msgid "Stopped at {name}. Press {rest} to open stop services."
-msgstr ""
+msgstr "Đã dừng tại {name}. Nhấn {rest} để mở dịch vụ điểm dừng."
 
 msgid "Pulling into stop"
 msgstr "Đang tấp vào điểm dừng"
@@ -40926,61 +40942,61 @@ msgid "you were past the 30-minute"
 msgstr "bạn đã quá hạn nghỉ 30 phút"
 
 msgid "Cab heat on."
-msgstr ""
+msgstr "Sưởi cabin đã bật."
 
 msgid "Air conditioning on."
-msgstr ""
+msgstr "Điều hòa đã bật."
 
 msgid " Truck equipment off."
-msgstr ""
+msgstr " Thiết bị trên xe đã tắt."
 
 #. placeholders: {used}
 msgid " Expect to use {used} of diesel."
-msgstr ""
+msgstr " Dự kiến dùng {used} dầu diesel."
 
 msgid " The tank will run dry."
-msgstr ""
+msgstr " Bình nhiên liệu sẽ cạn."
 
 msgid " Refrigerated freight will be unprotected."
-msgstr ""
+msgstr " Hàng đông lạnh sẽ không được bảo vệ."
 
 msgid " You'll sleep less soundly in the cold without steady heat."
-msgstr ""
+msgstr " Trời lạnh mà không có sưởi đều, bạn sẽ ngủ không ngon."
 
 msgid ""
 " You'll sleep less soundly in the heat without steady air conditioning."
-msgstr ""
+msgstr " Trời nóng mà không có điều hòa đều, bạn sẽ ngủ không ngon."
 
 #. placeholders: {used}
 msgid " Used {used} of diesel."
-msgstr ""
+msgstr " Đã dùng {used} dầu diesel."
 
 msgid " The tank ran dry while you slept."
-msgstr ""
+msgstr " Bình nhiên liệu đã cạn khi bạn ngủ."
 
 msgid " Reefer stopped."
-msgstr ""
+msgstr " Máy lạnh rơ-moóc đã ngừng."
 
 msgid " You slept less soundly without enough heat."
-msgstr ""
+msgstr " Bạn ngủ không ngon vì thiếu sưởi."
 
 msgid " You slept less soundly without enough air conditioning."
-msgstr ""
+msgstr " Bạn ngủ không ngon vì thiếu điều hòa."
 
 #. placeholders: {temperature}
 msgid " Cargo temperature {temperature}."
-msgstr ""
+msgstr " Nhiệt độ hàng {temperature}."
 
 msgid " Less than a tenth of a percent cargo damage."
-msgstr ""
+msgstr " Hàng hư hại dưới một phần mười phần trăm."
 
 #. placeholders: {amount}
 msgid " {amount} percent cargo damage."
-msgstr ""
+msgstr " Hàng hư hại {amount} phần trăm."
 
 #. placeholders: {unit}
 msgid "less than 0.1 {unit}s"
-msgstr ""
+msgstr "dưới 0.1 {unit}"
 
 msgid "under"
 msgstr "dưới"
@@ -41422,11 +41438,14 @@ msgid ""
 "moves ahead {span}. {deadline}{cattle}{cost}{bunk_text} Select again to "
 "rest."
 msgstr ""
+"Nghỉ {span}{more} tại {name}. {effect} {legal} Mệt mỏi từ {f} xuống {f2}. "
+"Đồng hồ tiến thêm {span}. {deadline}{cattle}{cost}{bunk_text} Chọn lại để "
+"nghỉ."
 
 #. placeholders: {deadline}, {cattle}, {cost}, {bunk_text}
 #. one sentence of a longer line
 msgid "{deadline}{cattle}{cost}{bunk_text} Select again to rest."
-msgstr ""
+msgstr "{deadline}{cattle}{cost}{bunk_text} Chọn lại để nghỉ."
 
 #. placeholders: {effect}, {legal}, {f}, {f2}
 #. one sentence of a longer line
@@ -41444,11 +41463,15 @@ msgid ""
 "moves ahead {span}. {deadline}{cattle}{pending}{cost}{bunk_text} Select "
 "again to sleep."
 msgstr ""
+"Ngủ {span}{more} tại {name}. {effect} {legal} Độ mệt từ {f} xuống {f2}. "
+"Đồng hồ chạy thêm {span}. {deadline}{cattle}{pending}{cost}{bunk_text} Chọn "
+"lại lần nữa để ngủ."
 
 #. placeholders: {deadline}, {cattle}, {pending}, {cost}, {bunk_text}
 #. one sentence of a longer line
 msgid "{deadline}{cattle}{pending}{cost}{bunk_text} Select again to sleep."
 msgstr ""
+"{deadline}{cattle}{pending}{cost}{bunk_text} Chọn lại lần nữa để ngủ."
 
 msgid "Select a choice."
 msgstr "Hãy chọn một mục."
@@ -41865,7 +41888,7 @@ msgid "A new set with two spare repair links. {work_minutes_sentence}"
 msgstr "Bộ xích mới kèm hai mắt nối sửa dự phòng. {work_minutes_sentence}"
 
 msgid "You cannot buy another set of snow chains here."
-msgstr ""
+msgstr "Bạn không thể mua thêm bộ xích lốp đi tuyết ở đây."
 
 #. placeholders: {grouped}, {grouped2}
 msgid ""
@@ -41928,6 +41951,8 @@ msgid ""
 "{engine_off}{woke_line} It is {clock_text}. {clocks_reset_text} "
 "{deadline_text}{bunk_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}{woke_line} Bây giờ là {clock_text}. {clocks_reset_text} "
+"{deadline_text}{bunk_text}{wake_air_instruction}"
 
 msgid "The truck does not need repair."
 msgstr "Xe đầu kéo không cần sửa chữa."
@@ -42332,6 +42357,8 @@ msgid ""
 "{engine_off}You slept {hours} hours in the sleeper berth. It is "
 "{clock_text}. {status}{deadline_text}{bunk_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}Bạn đã ngủ {hours} giờ trong giường cabin. Bây giờ là "
+"{clock_text}. {status}{deadline_text}{bunk_text}{wake_air_instruction}"
 
 #. placeholders: {duration_text}
 msgid ""
@@ -42380,6 +42407,8 @@ msgid ""
 "{engine_off}{slept} It is {clock_text}. {clocks} "
 "{deadline_text}{bunk_text}{wake_air_instruction}"
 msgstr ""
+"{engine_off}{slept} Bây giờ là {clock_text}. {clocks} "
+"{deadline_text}{bunk_text}{wake_air_instruction}"
 
 msgid "Hand the truck to the relief driver"
 msgstr "Giao xe cho tài xế thay ca"
@@ -46923,7 +46952,7 @@ msgid "Try a flick up, then swipe up and hold."
 msgstr "Hãy thử hất nhẹ lên, rồi vuốt lên và giữ."
 
 msgid "Test listening mode"
-msgstr ""
+msgstr "Thử chế độ nghe"
 
 msgid "Gameplay"
 msgstr "Lối chơi"
@@ -46956,10 +46985,14 @@ msgid ""
 "Units, transmission, listening mode, volumes, weather, voices, update "
 "channel, and pacing."
 msgstr ""
+"Đơn vị đo, hộp số, chế độ nghe, âm lượng, thời tiết, giọng đọc, kênh cập "
+"nhật và nhịp độ chạy."
 
 msgid ""
 "Units, transmission, listening mode, volumes, weather, voices, and pacing."
 msgstr ""
+"Đơn vị đo, hộp số, chế độ nghe, âm lượng, thời tiết, giọng đọc và nhịp độ "
+"chạy."
 
 msgid ""
 "Gameplay is now a category with its own submenu: Driving assistance, "
@@ -47717,20 +47750,21 @@ msgstr "Giọng đọc sự kiện khi lái: {event_voice_label}"
 
 #. one sentence of a longer line
 msgid "Centered in Mono."
-msgstr ""
+msgstr "Ở giữa khi dùng Mono."
 
 #. placeholders: {pan}
 #. one sentence of a longer line
 msgid "Driving voice pan: {pan} in stereo."
-msgstr ""
+msgstr "Vị trí giọng đọc khi lái trong âm thanh nổi: {pan}."
 
 #. placeholders: {pan}
 msgid "Driving voice pan: {pan} in stereo. Centered in Mono."
 msgstr ""
+"Vị trí giọng đọc khi lái trong âm thanh nổi: {pan}. Ở giữa khi dùng Mono."
 
 #. placeholders: {pan}
 msgid "Driving voice pan: {pan}"
-msgstr ""
+msgstr "Vị trí giọng đọc khi lái: {pan}"
 
 msgid ""
 "Where the driving event voice sits in stereo, from 100 percent left through "
@@ -47738,6 +47772,10 @@ msgid ""
 "driving voice supports stereo panning. Mono centers the voice and remembers "
 "your stereo setting."
 msgstr ""
+"Vị trí của giọng đọc sự kiện lái xe trong âm thanh nổi, từ 100 phần trăm "
+"bên trái qua giữa tới 100 phần trăm bên phải. Áp dụng cho thông báo khi lái "
+"nếu giọng đọc khi lái hỗ trợ chỉnh vị trí âm thanh nổi. Mono đặt giọng đọc "
+"ở giữa và ghi nhớ cài đặt âm thanh nổi của bạn."
 
 #. placeholders: {output_label}
 msgid "Output: {output_label}"
@@ -48079,17 +48117,21 @@ msgstr ""
 
 #. placeholders: {label}
 msgid "Listening mode: {label}"
-msgstr ""
+msgstr "Chế độ nghe: {label}"
 
 msgid ""
 "Headphones is the default. Speakers uses a stereo mix for speakers. Mono "
 "plays the same game sound through both channels."
 msgstr ""
+"Tai nghe là mặc định. Loa dùng bản phối âm thanh nổi cho loa. Mono phát "
+"cùng một âm thanh trò chơi qua cả hai kênh."
 
 msgid ""
 "Play one vehicle crossing from left to right in front of you, at your "
 "Gameplay cues volume. Mono keeps the vehicle centered."
 msgstr ""
+"Phát tiếng một xe chạy ngang qua trước mặt bạn từ trái sang phải, theo Âm "
+"lượng tín hiệu lối chơi. Mono giữ xe ở giữa."
 
 #. placeholders: {cue_loudness_label}
 msgid "Lane and edge cue volume: {cue_loudness_label}"
@@ -48221,13 +48263,16 @@ msgstr ""
 
 #. placeholders: {label}
 msgid "Engine sound: {label}"
-msgstr ""
+msgstr "Âm thanh động cơ: {label}"
 
 msgid ""
 "Truck-specific matches the diesel to your truck. Recorded Mack uses stereo "
 "recordings from a Mack cab. Classic plays the original engine loop. Changes "
 "apply while driving."
 msgstr ""
+"Theo từng xe chọn tiếng động cơ diesel hợp với xe tải của bạn. Mack thu âm "
+"dùng bản ghi âm thanh nổi từ cabin xe Mack. Cổ điển phát vòng lặp động cơ "
+"nguyên bản. Thay đổi có tác dụng cả khi đang lái."
 
 #. placeholders: {pct}
 msgid "Music volume: {pct} percent"
@@ -58531,7 +58576,7 @@ msgid "the southern plains of Oklahoma and the Texas Panhandle"
 msgstr "vùng đồng bằng phía nam Oklahoma và Texas Panhandle"
 
 msgid "Double tap to finish now."
-msgstr ""
+msgstr "Chạm đúp để kết thúc ngay."
 
 #~ msgid ""
 #~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."
