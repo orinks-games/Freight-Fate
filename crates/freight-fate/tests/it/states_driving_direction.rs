@@ -22,6 +22,7 @@ use ff_core::sim::transmission::REVERSE;
 use ff_core::sim::weather::WeatherKind;
 
 use freight_fate::playtest::harness::{key_event, PlaytestHarness, StartDelivery};
+use freight_fate::speech::CaptureSpeech;
 use freight_fate::states::base::{Key, Mods};
 use freight_fate::states::driving_core::DRIVE_PHASE_DELIVERY;
 
@@ -31,7 +32,11 @@ const MPH_PER_MPS: f64 = 2.2369362920544;
 // -- rigging -------------------------------------------------------------------------
 
 fn a_drive(name: &str) -> PlaytestHarness {
-    let mut harness = PlaytestHarness::new();
+    a_drive_with_speech(name, CaptureSpeech::new())
+}
+
+fn a_drive_with_speech(name: &str, speech: CaptureSpeech) -> PlaytestHarness {
+    let mut harness = PlaytestHarness::with_speech(speech);
     harness.start_delivery(StartDelivery::named(name));
     harness.with_drive(|drive, _| {
         drive.tutorial = None;
@@ -384,7 +389,8 @@ fn test_fuel_rescue_stops_the_truck_before_restart() {
 
 #[test]
 fn test_control_stops_event_voice_without_flushing_main_speech() {
-    let mut harness = a_drive("Ctrl Stop");
+    let mut harness = a_drive_with_speech("Ctrl Stop", CaptureSpeech::full_voice());
+    assert!(!harness.app.ctx.event_voice_shares_main());
     harness.clear_speech();
 
     harness.with_drive(|drive, ctx| drive.handle_key_event(ctx, &key_event(Key::LCtrl, None)));
@@ -397,6 +403,24 @@ fn test_control_stops_event_voice_without_flushing_main_speech() {
     // port's equivalent is the status line the key sets.
     let status = harness.read_drive(|d| d.status_text.clone());
     assert!(status.contains("Event voice stopped"), "{status}");
+}
+
+#[test]
+fn test_control_silences_main_voice_when_no_separate_event_voice_exists() {
+    // Without a screen reader (e.g. macOS AVSpeech alone), there is no
+    // separate event backend: events share the main voice, so Control at the
+    // wheel must silence the main voice too.
+    let mut harness = a_drive("Ctrl Single Voice");
+    harness.app.ctx.speech.select_event_backend(None);
+    assert!(harness.app.ctx.event_voice_shares_main());
+    harness.clear_speech();
+
+    harness.with_drive(|drive, ctx| drive.handle_key_event(ctx, &key_event(Key::LCtrl, None)));
+    harness.with_drive(|drive, ctx| drive.handle_key_event(ctx, &key_event(Key::RCtrl, None)));
+
+    let capture = harness.app.speech();
+    assert_eq!(capture.stop_main_calls(), 2);
+    assert_eq!(capture.stop_event_calls(), 2);
 }
 
 // -- the delivery trip's own zones --------------------------------------------------------

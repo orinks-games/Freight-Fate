@@ -1062,6 +1062,9 @@ impl GameContext {
     pub fn stop_event_speech(&mut self) {
         self.event_pacer.reset();
         self.held_events.clear();
+        if self.event_voice_shares_main() {
+            self.speech.stop_main();
+        }
         self.speech.stop_event();
     }
 

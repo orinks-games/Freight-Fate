@@ -41,7 +41,7 @@ use ff_core::sim::weather::WeatherKind;
 
 use crate::app::testing::{FakeClock, TestApp};
 use crate::app::{GameContext, SharedState};
-use crate::speech::SpokenEntry;
+use crate::speech::{CaptureSpeech, SpokenEntry};
 use crate::states::base::{InputEvent, Key, Menu, Mods, TimedMessageState};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::{DRIVE_PHASE_DELIVERY, RAMP_MAX_MPH};
@@ -374,7 +374,14 @@ impl PlaytestHarness {
     /// itself (that would silently answer a consent prompt on the player's
     /// behalf and make the transcript misleading).
     pub fn new() -> PlaytestHarness {
-        let mut app = TestApp::new();
+        Self::with_speech(CaptureSpeech::new())
+    }
+
+    /// Build a harness backed by a custom [`CaptureSpeech`] profile (for
+    /// example [`CaptureSpeech::full_voice`] to simulate a separate event
+    /// voice alongside a screen reader).
+    pub fn with_speech(speech: CaptureSpeech) -> PlaytestHarness {
+        let mut app = TestApp::with_speech(speech);
         // See the `clock` field: the pacer must be on simulated time, not on
         // the wall clock this harness outruns.
         let clock = app.fake_pacer_clock();
