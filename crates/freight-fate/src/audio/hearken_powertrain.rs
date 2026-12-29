@@ -21,6 +21,7 @@ pub(super) const EXTERIOR_BUS: Bus = Bus("cab_exterior");
 pub(super) const TRAFFIC_PASS_BUS: Bus = Bus("cab_traffic_pass");
 pub(super) const DIESEL_BUS: Bus = Bus("cab_diesel_bank");
 pub(super) const DIESEL_LOOP_BUS: Bus = Bus("cab_diesel_loops");
+pub(super) const MOUNTAIN_LOW_BUS: Bus = Bus("cab_diesel_mountain_low");
 pub(super) const DIESEL_WORK_BUS: Bus = Bus("cab_diesel_work");
 pub(super) const DIESEL_BAY_BUS: Bus = Bus("diesel_engine_bay");
 pub(super) const DIESEL_STACK_BUS: Bus = Bus("diesel_exhaust_stack");
@@ -111,6 +112,7 @@ pub(super) struct Powertrain {
 struct CabInserts {
     engine: CabSpeakers,
     diesel: CabSpeakers,
+    mountain_low: CabSpeakers,
     pull: CabSpeakers,
     spool: CabSpeakers,
     release: CabSpeakers,
@@ -285,6 +287,7 @@ impl CabInserts {
         });
         Self {
             engine,
+            mountain_low: super::diesel::mountain_low_insert(&diesel),
             diesel,
             pull,
             spool,
@@ -299,6 +302,7 @@ impl CabInserts {
             (bus_of(Category::Engine), &self.engine),
             (DIESEL_BUS, &self.diesel),
             (DIESEL_LOOP_BUS, &self.diesel),
+            (MOUNTAIN_LOW_BUS, &self.mountain_low),
             // Truck-specific voices already apply viewpoint gain per band.
             (DIESEL_WORK_BUS, &self.pull),
             (PULL_BUS, &self.pull),
@@ -325,6 +329,7 @@ impl CabInserts {
         self.set_window(tone_control, VIEW_RAMP_MS);
         self.engine.set_amount(engine, VIEW_RAMP_MS);
         self.diesel.set_amount(engine, VIEW_RAMP_MS);
+        self.mountain_low.set_amount(engine, VIEW_RAMP_MS);
         self.pull.set_amount(engine, VIEW_RAMP_MS);
         self.spool.set_amount(spool, VIEW_RAMP_MS);
         self.release.set_amount(cab, VIEW_RAMP_MS);
@@ -334,6 +339,7 @@ impl CabInserts {
     fn set_window(&self, glass: f32, ramp_ms: u32) {
         self.engine.set_window(glass, ramp_ms);
         self.diesel.set_window(glass, ramp_ms);
+        self.mountain_low.set_window(glass, ramp_ms);
         self.pull.set_window(glass, ramp_ms);
         self.spool.set_window(glass, ramp_ms);
         self.release.set_window(glass, ramp_ms);
@@ -568,6 +574,7 @@ mod tests {
             for handle in [
                 &inserts.engine,
                 &inserts.diesel,
+                &inserts.mountain_low,
                 &inserts.pull,
                 &inserts.spool,
                 &inserts.release,

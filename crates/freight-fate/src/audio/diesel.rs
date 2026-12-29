@@ -2,12 +2,13 @@
 //! Keep every layer running at the same rate through shifts, including
 //! when inaudible. Each recording wraps after its own whole firing cycles.
 use ff_core::engine_audio::IgnitionEvent;
-use hearken::audio::{Bus, LoopRegion, Sound, Start};
+use hearken::audio::{Bus, CabSpeakers, CabSpeakersParams, CabTone, LoopRegion, Sound, Start};
 
 use super::hearken_backend::{BandRole, EngineBand, HearkenBackend};
 use super::hearken_clips::{cab_start_frames, diesel_loop_samples, CAB_SAMPLE_RATE};
 use super::hearken_powertrain::{
-    DIESEL_BAY_BUS, DIESEL_BUS, DIESEL_LOOP_BUS, DIESEL_STACK_BUS, DIESEL_WORK_BUS, VIEW_RAMP_MS,
+    DIESEL_BAY_BUS, DIESEL_BUS, DIESEL_LOOP_BUS, DIESEL_STACK_BUS, DIESEL_WORK_BUS,
+    MOUNTAIN_LOW_BUS, VIEW_RAMP_MS,
 };
 use super::AudioView;
 
@@ -301,6 +302,26 @@ fn weights(rpm: f64, load: f64) -> [f64; 4] {
     [idle * light, low * light, pull * working, high * working]
 }
 
+fn layer_buses(bank: Bank) -> [Bus; 4] {
+    let low = match bank {
+        Bank::Mountain => MOUNTAIN_LOW_BUS,
+        _ => DIESEL_LOOP_BUS,
+    };
+    [DIESEL_LOOP_BUS, low, DIESEL_WORK_BUS, DIESEL_WORK_BUS]
+}
+
+// The Mountain low recording brings a bright mechanical rattle forward
+// as torque eases. Keep the firing note and the normal open-window tone.
+pub(super) fn mountain_low_insert(diesel: &CabSpeakers) -> CabSpeakers {
+    CabSpeakers::new(CabSpeakersParams {
+        sealed: CabTone {
+            high_shelf_db: -21.0,
+            ..diesel.params().sealed
+        },
+        ..diesel.params().clone()
+    })
+}
+
 impl HearkenBackend {
     pub(super) fn start_bank(&mut self, starter: Option<Start>) -> bool {
         let Some(bank) = self.selected_bank else {
@@ -371,12 +392,7 @@ impl HearkenBackend {
         }
         // Keep the idle and low recordings behind the cab insulation.
         // The two working recordings carry the loaded engine's body.
-        let buses = [
-            DIESEL_LOOP_BUS,
-            DIESEL_LOOP_BUS,
-            DIESEL_WORK_BUS,
-            DIESEL_WORK_BUS,
-        ];
+        let buses = layer_buses(bank);
         starts.extend(
             names
                 .iter()
@@ -556,7 +572,7 @@ mod exterior_tests;
 mod tests {
     use super::*;
     use crate::audio::backend::AudioBackend;
-    use hearken::audio::KiraBackend;
+    use hearken::audio::{Insert, KiraBackend};
 
     pub(in crate::audio) const AUDITION_BANKS: [(&str, &str, Bank); 8] = [
         ("fleet", "rig", Bank::Fleet),
@@ -609,6 +625,40 @@ mod tests {
     fn unknown_truck_keeps_the_existing_fallback_path() {
         assert_eq!(Bank::for_truck("future_truck"), None);
         assert!(!is_layer("diesel/future/idle"));
+    }
+
+    #[test]
+    fn mountain_low_clatter_follows_the_cab_window_and_view() {
+        let mut engine =
+            HearkenBackend::with_backend(Box::new(KiraBackend::offline(48_000).unwrap()));
+        let insert = |bus| match engine.audio.bus_insert(bus) {
+            Some(Insert::CabSpeakers(handle)) => handle.clone(),
+            _ => panic!("missing cab insert on {bus:?}"),
+        };
+        let low = insert(MOUNTAIN_LOW_BUS);
+        let regular = insert(DIESEL_LOOP_BUS);
+        assert!(low.params().sealed.high_shelf_db < regular.params().sealed.high_shelf_db);
+        assert_eq!(
+            low.params().sealed.high_shelf_hz,
+            regular.params().sealed.high_shelf_hz
+        );
+        assert_eq!(low.params().open, regular.params().open);
+        let [idle, light, pull, high] = layer_buses(Bank::Mountain);
+        assert_eq!(light, MOUNTAIN_LOW_BUS);
+        assert_eq!(
+            layer_buses(Bank::Fleet),
+            [idle, DIESEL_LOOP_BUS, pull, high]
+        );
+
+        engine.powertrain.set_window(1.0, 0);
+        assert_eq!(low.window(), 1.0);
+        engine.set_audio_view(AudioView::Hood);
+        assert_eq!(low.amount(), 0.0);
+        engine.set_audio_view(AudioView::Chase);
+        assert_eq!(low.amount(), regular.amount());
+        engine.set_audio_view(AudioView::Driver);
+        assert_eq!(low.amount(), 1.0);
+        assert_eq!(low.window(), 1.0);
     }
 
     #[test]
