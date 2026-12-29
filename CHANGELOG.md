@@ -224,6 +224,7 @@
 ### Fixed
 
 - **The engine no longer revs back up during the last automatic downshift of a hard stop.**
+- **The automatic transmission holds a steadier gear on slow downhill bends.** Cruise eases the engine brake if it slows you too much.
 - **Automatic shifts no longer make the engine sound like it’s pulling harder between gears.**
 - **You no longer hear pavement seams before the trailer clears the last bridge joint.**
 - **You can hear birds without traffic mixed in.** The night insects no longer cut out, and light rain has fewer sharp clicks.

@@ -3,7 +3,7 @@
 
 use super::{TruckState, G, JAKE_RPM_FLOOR, JAKE_STAGES};
 use crate::sim::transmission::{
-    AutoUpdateArgs, AUTO_DOWNSHIFT_RPM, DOWNSHIFT_TIME, PROGRESSIVE_UPSHIFT_RPM,
+    AutoUpdateArgs, AUTO_DOWNSHIFT_RPM, DOWNSHIFT_TIME, JAKE_MAX_RPM, PROGRESSIVE_UPSHIFT_RPM,
 };
 
 /// Where an empty truck's skip-shift may land. At a 900 floor the skip almost
@@ -291,10 +291,21 @@ impl TruckState {
         // this, on glare ice the box lands one gear too deep and grinds the
         // cap for the whole descent -- real automated retarders are slip-
         // gated for exactly this reason.
-        let mut retarder_slipping = self.jake_slipping();
-        if jaking && !retarder_slipping && tr.gear > 1 && !tr.in_neutral() {
+        let mut retarder_blocks_downshift = self.jake_slipping();
+        if jaking && !retarder_blocks_downshift && tr.gear > 1 && !tr.in_neutral() {
             let s = &self.specs;
-            let lower_rpm = s.max_rpm.min(self.coupled_rpm(Some(tr.gear - 1)));
+            let lower_rpm = self.coupled_rpm(Some(tr.gear - 1));
+            if self.grade < 0.0 && self.velocity_mps > 0.5 {
+                // The Jake disconnects for the whole shift. Even a brief tap of
+                // the service brakes can end before the clutch closes.
+                let downhill = -self.resistance_force();
+                let gain = downhill.max(0.0) * DOWNSHIFT_TIME / self.gross_mass_kg();
+                let landing = lower_rpm * (1.0 + gain / self.velocity_mps);
+                // If the engine alone already holds the hill, grabbing another
+                // gear under descent control can pull the truck to a stop.
+                retarder_blocks_downshift = landing >= JAKE_MAX_RPM
+                    || (sustained_grade_hold && !braking && self.jake_brake_force() >= downhill);
+            }
             let rpm_frac = (lower_rpm / s.max_rpm).clamp(0.0, 1.0);
             let stage = JAKE_STAGES.min(self.engine_brake_stage) as f64 / JAKE_STAGES as f64;
             let lower_torque = s.engine_brake_torque_nm
@@ -304,7 +315,7 @@ impl TruckState {
                 lower_torque * tr.ratio_for(tr.gear - 1).abs() * s.driveline_efficiency
                     / s.wheel_radius_m;
             if lower_demand > self.jake_traction_cap() {
-                retarder_slipping = true;
+                retarder_blocks_downshift = true;
             }
         }
         let args = AutoUpdateArgs {
@@ -320,7 +331,7 @@ impl TruckState {
             downshift_target,
             engine_braking: jaking,
             downshift_rpm,
-            retarder_slipping,
+            retarder_blocks_downshift,
         };
         self.transmission.auto_update(args)
     }
@@ -346,6 +357,53 @@ mod tests {
         assert_eq!(truck.auto_shift(), None);
         truck.grade = 0.0;
         assert_eq!(truck.auto_shift(), Some(truck.transmission.num_gears()));
+    }
+
+    #[test]
+    fn jake_allows_for_speed_gained_while_the_clutch_is_open() {
+        use crate::sim::transmission::{JAKE_MAX_RPM, JAKE_PRESELECT_LANDING_MARGIN_RPM};
+        let mut truck = TruckState::new(TruckSpecs::default());
+        truck.start_engine();
+        truck.set_air_ready(false);
+        truck.transmission.automatic = true;
+        truck.transmission.gear = 6;
+        truck.transmission.gear_hold_timer = 10.0;
+        truck.cargo_kg = 12_000.0;
+        truck.engine_brake_stage = 3;
+        truck.grade = -0.086;
+        truck.brake = 0.03;
+        // The descending bend west of Mammoth Lakes. Fifth looks safe at
+        // this instant, but takes a second to engage with no retarder.
+        truck.velocity_mps = 8.0;
+        truck.velocity_mps *=
+            (JAKE_MAX_RPM - JAKE_PRESELECT_LANDING_MARGIN_RPM - 1.0) / truck.coupled_rpm(Some(5));
+        truck.rpm = truck.coupled_rpm(None);
+        assert_eq!(truck.auto_shift(), None);
+        // A slower truck on the same hill has room for the lower gear.
+        truck.velocity_mps *= 0.86;
+        truck.rpm = truck.coupled_rpm(None);
+        assert_eq!(truck.auto_shift(), Some(5));
+    }
+
+    #[test]
+    fn descent_does_not_multiply_retard_when_the_engine_already_holds() {
+        let mut truck = TruckState::new(TruckSpecs::default());
+        truck.start_engine();
+        truck.set_air_ready(false);
+        truck.transmission.automatic = true;
+        truck.cargo_kg = 12_000.0;
+        truck.transmission.gear = 6;
+        truck.transmission.gear_hold_timer = 10.0;
+        truck.velocity_mps = 15.0 * 0.44704;
+        truck.rpm = truck.coupled_rpm(None);
+        truck.grade = -0.04;
+        truck.engine_brake_stage = 3;
+        truck.descent_gear_hold = true;
+        assert!(truck.jake_brake_force() > -truck.resistance_force());
+        assert_eq!(truck.auto_shift(), None);
+        // Asking for more braking still lets the box take a safe lower gear.
+        truck.brake = 0.1;
+        assert_eq!(truck.auto_shift(), Some(5));
     }
 
     #[test]
