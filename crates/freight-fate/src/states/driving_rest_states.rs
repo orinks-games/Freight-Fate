@@ -17,6 +17,7 @@
 //! Neither is a "mixin" in any Rust sense: a trait with provided methods and
 //! no state, which is exactly what those two classes were.
 
+mod bunk_sleep;
 mod fuel_pump;
 mod loyalty;
 mod parking_full;

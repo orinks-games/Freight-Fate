@@ -1,6 +1,36 @@
 use super::*;
 
 #[test]
+fn braking_to_a_stop_does_not_rev_for_a_gear_that_will_land_below_idle() {
+    // The last 7 -> 5 change of a hard stop. Fifth would need a blip now,
+    // but not by the time the clutch closes a second later.
+    let mut truck = TruckState::default();
+    truck.transmission.automatic = true;
+    truck.start_engine();
+    truck.set_air_ready(false);
+    truck.velocity_mps = 5.1;
+    truck.transmission.gear = 7;
+    truck.rpm = truck.coupled_rpm(None);
+    let start = truck.rpm;
+    truck.brake = 1.0;
+    truck.transmission.gear_hold_timer = 2.0;
+    assert_eq!(truck.auto_shift(), Some(5));
+    assert!(truck.coupled_rpm(None) > start + 300.0);
+    let mut peak = start;
+    for _ in 0..=60 {
+        truck.update(1.0 / 60.0);
+        peak = peak.max(truck.rpm);
+    }
+    assert!(!truck.transmission.shifting());
+    assert!(truck.coupled_rpm(None) < truck.specs.idle_rpm);
+    assert!(
+        peak <= start + 1.0,
+        "braking raised revs from {start} to {peak}"
+    );
+    assert!((truck.rpm - truck.specs.idle_rpm).abs() < 1.0);
+}
+
+#[test]
 fn realism_fuel_changes_gross_without_double_counting_reference_tank() {
     let mut truck = TruckState::default();
     assert!((truck.gross_mass_kg() - truck.specs.mass_kg).abs() < 1e-6);

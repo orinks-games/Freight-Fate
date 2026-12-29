@@ -38,7 +38,11 @@ fn test_every_entry_names_itself_plays_something_and_explains_itself() {
         assert!(!entry.name.trim().is_empty(), "an entry has no name");
         assert!(!entry.plays.is_empty(), "{} plays nothing", entry.name);
         assert!(
-            !entry.meaning.trim().is_empty(),
+            !entry.meaning.trim().is_empty()
+                || entry
+                    .plays
+                    .iter()
+                    .all(|cue| cue.key.starts_with("livestock/")),
             "{} has no meaning text",
             entry.name
         );
@@ -114,7 +118,6 @@ const BOTH_SIDES_ENTRIES: &[&str] = &[
     "Lane line crossed",
     "Lane locator",
     "Signal tone",
-    "Police car going by",
     "Blind spot chirp",
 ];
 
@@ -140,12 +143,105 @@ const EXPECTED_CATEGORIES: &[&str] = &[
     "Enforcement",
     "The load",
     "Windshield",
+    "Mono directions",
 ];
 
 #[test]
 fn test_all_categories_are_present_in_order() {
     let names: Vec<&str> = CATALOG.iter().map(|c| c.name).collect();
     assert_eq!(names, EXPECTED_CATEGORIES);
+}
+
+#[test]
+fn new_actionable_cues_have_playable_reference_samples() {
+    let keys = catalog_keys();
+    for key in [
+        "cab/wiper_squeak_low_a",
+        "vehicle/brake_squeal",
+        "traffic/car_loop",
+        "guide/mono_left",
+        "guide/mono_right",
+    ] {
+        assert!(keys.contains(key), "{key} is missing a reference sample");
+        assert!(!is_excluded(key), "{key} is also excluded");
+    }
+    for name in ["Mono direction left", "Mono direction right"] {
+        let entry = entry_by_name(name).unwrap();
+        assert_eq!(entry.plays.len(), 1);
+        assert_eq!(entry.plays[0].pan, 0.0);
+        assert_eq!(entry.plays[0].hold_s, 0.0);
+    }
+}
+
+#[test]
+fn windshield_rain_references_use_the_live_keys_and_shipped_recordings() {
+    use crate::sim::weather::WeatherKind;
+    use crate::sim::windshield::rain_glass_bed;
+
+    for (entry, weather, recording) in [
+        (
+            "Light rain on the windshield",
+            WeatherKind::Rain,
+            "cab/drops_light",
+        ),
+        (
+            "Heavy rain on the windshield",
+            WeatherKind::HeavyRain,
+            "cab/drops_medium",
+        ),
+        (
+            "Freezing rain on the windshield",
+            WeatherKind::Ice,
+            "cab/drops_ice",
+        ),
+    ] {
+        let cue = entry_by_name(entry).unwrap().plays[0];
+        let (key, volume, rate) = rain_glass_bed(weather, 0.0).unwrap();
+        assert_eq!((cue.key, cue.volume, cue.rate), (key, volume, rate));
+        assert_eq!(cue.fallback, recording);
+        assert!(cue.hold_s > 0.0);
+    }
+}
+
+#[test]
+fn crossing_traffic_reference_uses_the_live_cue_shape() {
+    let crossing = entry_by_name("Crossing traffic").unwrap().plays[0];
+    assert_eq!(crossing.key, "traffic/car_loop");
+    assert_eq!(crossing.volume, 0.8);
+    assert_eq!(crossing.rate, 0.95);
+    assert_eq!(crossing.pan, 0.0);
+    assert!(crossing.hold_s > 0.0);
+}
+
+#[test]
+fn routine_sounds_are_excluded_from_the_reference() {
+    use crate::models::freight_handling::FreightHandling;
+
+    let keys = catalog_keys();
+    for key in [
+        "vehicle/apu_start",
+        "vehicle/apu_diesel",
+        "vehicle/apu_stop",
+        "cab/fan",
+        "vehicle/reefer_compressor",
+        "vehicle/turbo_spool",
+        "vehicle/reverse",
+        "vehicle/brake_hiss_bed",
+        "vehicle/gear_shift",
+        "cab/splitter_click",
+        "cab/wiper_swipe",
+        "cab/wiper_squeak_high_a",
+        "cab/rain_glass_heavy",
+        "weather/rain_heavy",
+        "vehicle/tread_hum",
+        "vehicle/tire_spray",
+    ]
+    .into_iter()
+    .chain(FreightHandling::ALL.map(FreightHandling::cue))
+    {
+        assert!(is_excluded(key), "{key} is missing an exclusion");
+        assert!(!keys.contains(key), "{key} is still in the reference");
+    }
 }
 
 #[test]
@@ -264,15 +360,9 @@ fn test_the_enforcement_entries_match_what_the_road_plays() {
     // The warning and the pass are different cues and must stay so.
     //
     // The catalog once taught the pass as the thing "heard before it can see
-    // you". It is not: it fires a twentieth of a mile PAST the post. The cue
-    // that arrives first is the marker, and these two entries are only worth
-    // having if each keeps the recipe of the thing it names.
-    //
-    // The road's own constants (driving_siren.SIGNATURE_KEY /
-    // PASS_MARKER_LEAD_S, driving_enforcement.PASS_BASE_VOLUME / PASS_PAN)
-    // are pinned by value here until the states port lands.
+    // you". It is not: it fires a twentieth of a mile PAST the post. The
+    // warning belongs to the earlier marker; this entry is only the vehicle.
     const SIGNATURE_KEY: &str = "enforcement/signature";
-    const PASS_MARKER_LEAD_S: f64 = 0.2;
     const PASS_BASE_VOLUME: f64 = 0.7;
     const PASS_PAN: f64 = 0.55;
 
@@ -289,27 +379,12 @@ fn test_the_enforcement_entries_match_what_the_road_plays() {
     assert_eq!(marker.plays[0].pan, 0.0, "the pre-post marker is centered");
 
     let passing = by_name("Police car going by");
-    assert_eq!(
-        passing.plays.len() % 2,
-        0,
-        "the pass is marker-then-vehicle pairs"
-    );
-    for pair in passing.plays.chunks(2) {
-        let (lead, behind) = (pair[0], pair[1]);
-        assert_eq!(
-            lead.key, SIGNATURE_KEY,
-            "the marker leads the whoosh, never the other way"
-        );
-        assert_eq!(behind.key, "traffic/trooper_pass");
-        assert!(((behind.delay_s - lead.delay_s) - PASS_MARKER_LEAD_S).abs() < 1e-3);
-        assert_eq!(
-            lead.pan, behind.pan,
-            "both halves of one pass come from one side"
-        );
-        assert_eq!(lead.pan.abs(), PASS_PAN);
-        assert_eq!(lead.volume, PASS_BASE_VOLUME);
-        assert_eq!(behind.volume, PASS_BASE_VOLUME);
-    }
+    assert_eq!(passing.plays.len(), 1);
+    let pass = &passing.plays[0];
+    assert_eq!(pass.key, "traffic/trooper_pass");
+    assert_eq!(pass.delay_s, 0.0);
+    assert_eq!(pass.pan, -PASS_PAN);
+    assert_eq!(pass.volume, PASS_BASE_VOLUME);
 }
 
 #[test]
@@ -418,4 +493,42 @@ fn test_the_lane_guide_tone_is_learnable_like_every_other_cue() {
     // And it says it is the non-default, so a player auditioning sounds is
     // not left wondering why they have never heard it.
     assert!(matched.meaning.to_lowercase().contains("default"));
+}
+
+#[test]
+fn the_road_textures_and_scenario_only_dropout_stay_out_of_learn() {
+    for key in [
+        "assist/lane_keep_dropout",
+        "vehicle/concrete_roll",
+        "vehicle/grooved_roll",
+        "vehicle/gravel_roll",
+    ] {
+        assert!(super::is_excluded(key), "{key}");
+        assert!(!super::catalog_keys().contains(key), "{key}");
+    }
+}
+
+#[test]
+fn cattle_examples_are_distinct_sound_only_recipes() {
+    let examples: Vec<_> = catalog_entries()
+        .filter(|entry| {
+            entry
+                .plays
+                .iter()
+                .any(|cue| cue.key.starts_with("livestock/"))
+        })
+        .collect();
+    assert_eq!(examples.len(), 5);
+    for entry in examples {
+        assert!(entry.meaning.is_empty() && entry.when.is_empty());
+        assert_eq!(entry.plays.len(), 1);
+        let cue = entry.plays[0];
+        if cue.key == "livestock/gate_hit" {
+            assert_eq!(cue.volume, CATTLE_HIT_GAIN);
+            assert_eq!(cue.hold_s, 0.0);
+        } else {
+            assert_eq!(cue.volume, CATTLE_BED_GAIN);
+            assert!(cue.hold_s >= 5.0);
+        }
+    }
 }

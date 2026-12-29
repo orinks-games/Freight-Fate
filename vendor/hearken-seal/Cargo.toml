@@ -10,7 +10,7 @@ authors = ["Joshua Tubbs (Orinks)"]
 build = "build.rs"
 
 [build-dependencies]
-hearken-bake = { git = "https://github.com/orinks-games/hearken", rev = "8fe117bd3b6073e254aaaf1b847ef8f8195496ea" }
+hearken-bake = { git = "https://github.com/orinks-games/hearken", rev = "6bf57fe4934f3c02c96b5c1eef482aa001556d85" }
 
 [dependencies]
 chacha20poly1305 = { version = "0.11", default-features = false, features = ["alloc"] }

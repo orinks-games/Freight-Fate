@@ -30,8 +30,10 @@ use std::fmt;
 pub mod assets;
 mod backend;
 pub mod classic_music;
+mod diesel;
 mod engine;
 mod hearken_backend;
+mod hearken_cab;
 pub mod hearken_clips;
 mod hearken_engine;
 mod hearken_ladder;
@@ -39,7 +41,13 @@ mod hearken_music;
 mod hearken_powertrain;
 mod hearken_radio;
 mod hearken_traffic;
+mod hearken_turbo;
+mod hearken_windshield;
 mod null;
+mod output;
+mod power_window;
+pub(crate) mod tire_bed;
+pub(crate) mod world_view;
 pub mod youtube;
 
 pub use assets::{
@@ -109,6 +117,23 @@ pub const CH_DIFF: u32 = 34;
 pub const CH_RAIN_GLASS: u32 = 35;
 /// Driver window travel, interrupted by a reversal or either end stop.
 pub const CH_CAB_WINDOW: u32 = 36;
+/// Parked cab power and trailer refrigeration are independent of tractor ignition.
+pub const CH_APU: u32 = 37;
+pub const CH_REEFER: u32 = 38;
+pub const CH_REEFER_COMPRESSOR: u32 = 39;
+/// The finer tread hum above road speed and the spray under wet tires.
+pub const CH_TREAD_HUM: u32 = 40;
+pub const CH_TIRE_SPRAY: u32 = 41;
+
+/// One occasional wildlife call, independently positioned beside the road.
+pub const CH_WILDLIFE: u32 = 42;
+/// Short power transitions use independent slots from the running equipment.
+pub const CH_APU_TRANSITION: u32 = 43;
+pub const CH_REEFER_ENGAGE: u32 = 44;
+/// The recorded road-material roll under the ordinary tread bed.
+pub const CH_TIRE_MATERIAL: u32 = 45;
+/// Airflow around the cab, independent of the open window and the engine.
+pub const CH_SLIPSTREAM: u32 = 46;
 pub const CH_OUTSIDE: [u32; 4] = [
     CH_NATURE_SEALED,
     CH_NATURE_OPEN,
@@ -123,7 +148,7 @@ pub const CH_OUTSIDE: [u32; 4] = [
 // stop bar's held tone mid-warning. Guidance a blind driver is steering by
 // must never be stealable: keep this one past the last named slot.
 pub const RESERVED: u32 = CH_SURGE + 1;
-pub const NUM_CHANNELS: u32 = CH_CAB_WINDOW + 1;
+pub const NUM_CHANNELS: u32 = CH_SLIPSTREAM + 1;
 // (CH_LANE_GUIDE landed at 20 after RESERVED was set to CH_SURGE + 1 = 20; the
 // reservation only ever mattered to the pygame mixer, so the value is kept as
 // the Python module had it.)
@@ -467,16 +492,22 @@ pub const LADDER_PITCH_WINDOW: f64 = 0.12;
 /// the stretch is the price of the missing recording.
 pub fn ladder_weights(rpm: f64, natives: &[f64]) -> Vec<f64> {
     let mut weights = vec![0.0; natives.len()];
+    fill_ladder_weights(rpm, natives, &mut weights);
+    weights
+}
+
+fn fill_ladder_weights(rpm: f64, natives: &[f64], weights: &mut [f64]) {
+    weights.fill(0.0);
     let (Some(&first), Some(&last)) = (natives.first(), natives.last()) else {
-        return weights;
+        return;
     };
     if rpm <= first {
         weights[0] = 1.0;
-        return weights;
+        return;
     }
     if rpm >= last {
         weights[natives.len() - 1] = 1.0;
-        return weights;
+        return;
     }
     let window = (1.0 + LADDER_PITCH_WINDOW).ln();
     for i in 0..natives.len() - 1 {
@@ -508,7 +539,6 @@ pub fn ladder_weights(rpm: f64, natives: &[f64]) -> Vec<f64> {
         }
         break;
     }
-    weights
 }
 
 // Facility docks: big-room interiors get the warehouse loop, yards the gate.
@@ -563,10 +593,39 @@ pub fn engine_load_gain(throttle: f64) -> f64 {
 /// Whether `key` is one of the game's own cues rather than the road's or the
 /// truck's: what [`Audio::set_cues_muted`] holds back.
 pub fn is_game_cue(key: &str) -> bool {
-    key.starts_with("ui/") || key.starts_with("events/")
+    matches!(key, MONO_LEFT_KEY | MONO_RIGHT_KEY)
+        || output::is_listening_preview(key)
+        || key.starts_with("ui/")
+        || key.starts_with("events/")
+        || ff_core::models::freight_handling::is_freight_handling_cue(key)
+}
+
+pub(crate) const MONO_LEFT_KEY: &str = "guide/mono_left";
+pub(crate) const MONO_RIGHT_KEY: &str = "guide/mono_right";
+
+/// The listener's position for the current drive.
+#[derive(Clone, Copy, Default, Debug, PartialEq, Eq)]
+pub enum AudioView {
+    #[default]
+    Driver,
+    Hood,
+    Chase,
+}
+
+impl AudioView {
+    pub fn cycle(self) -> Self {
+        match self {
+            Self::Driver => Self::Hood,
+            Self::Hood => Self::Chase,
+            Self::Chase => Self::Driver,
+        }
+    }
 }
 
 pub trait Audio {
+    /// Select the listener position for driving sounds.
+    fn set_audio_view(&mut self, _view: AudioView) {}
+
     // -- properties -----------------------------------------------------------
     fn enabled(&self) -> bool;
     fn backend_name(&self) -> &str;
@@ -627,8 +686,18 @@ pub trait Audio {
     fn set_engine_duck(&mut self, duck: f64);
     fn set_speech_duck(&mut self, duck: f64);
     fn set_engine_voice(&mut self, classic: bool);
+    fn set_engine_voice_mode(&mut self, mode: ff_core::settings::EngineVoiceMode) {
+        self.set_engine_voice(mode == ff_core::settings::EngineVoiceMode::Classic);
+    }
+    /// Select the cab recordings for the next engine start.
+    fn select_truck_engine(&mut self, _truck: &str) {}
     /// Whether a sound key resolves (pack, licensed overlay, or loose).
     fn has_asset(&mut self, key: &str) -> bool;
+    /// Play a finite clip on a named slot so its position and gain can follow
+    /// the listener. The ordinary slot controls stop or move it.
+    fn start_tracked_once(&mut self, _channel: u32, key: &str, volume: f64) {
+        self.play_with(key, volume, 0.0);
+    }
     fn start_loop_with(&mut self, channel: u32, key: &str, volume: f64, fade_ms: u32);
     fn start_loop(&mut self, channel: u32, key: &str) {
         self.start_loop_with(channel, key, 1.0, 300);
@@ -679,6 +748,9 @@ pub trait Audio {
     fn hold_cue(&mut self, name: &str);
     fn cue_held(&self, name: &str) -> bool;
     fn release_cue(&mut self, name: &str);
+    fn release_cue_with(&mut self, name: &str, _fade_ms: u32) {
+        self.release_cue(name);
+    }
 
     // -- truck engine -----------------------------------------------------------
     fn engine_start_with(&mut self, play_start_sound: bool);
@@ -708,6 +780,9 @@ pub trait Audio {
     /// How much louder the outside sounds (the tires, rain, the weather
     /// wind) are than with the cab sealed: 1.0 with the driver window up.
     fn set_outside_lift(&mut self, _lift: f64) {}
+    /// Set the game output mode without changing the operating system's audio.
+    fn set_listening_mode(&mut self, _mode: ff_core::settings::ListeningMode) {}
+
     /// The radio's voicing while driving; `None` once the drive is over, so
     /// music started after it (menu music) plays clean. Only the radio is
     /// voiced: the station, its music tracks, and its own hiss and static.
@@ -778,6 +853,9 @@ pub trait Audio {
     fn set_volumes(&mut self, volumes: &VolumeUpdate);
     fn shutdown(&mut self);
 }
+
+#[cfg(test)]
+mod hearken_freight_audit;
 
 #[cfg(test)]
 mod tests {

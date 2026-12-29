@@ -300,7 +300,8 @@ impl DrivingState {
             // at zero forever and nothing downstream could ever read it as
             // spent (owner playtest, Buffalo to Albany, 2026-08-12).
             self.ramp_arrival_grace_s = self.ramp_arrival_grace_for(ctx, &message);
-            let mut opts = SayEvent::new().valid(|| !live::stop_menu_open());
+            let mut opts =
+                SayEvent::new().valid(|| !live::stop_menu_open() && !live::stop_offer_open());
             opts.category = Some(SpeechCategory::Navigation);
             ctx.say_event_with(message, opts);
             return;

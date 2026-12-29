@@ -266,6 +266,7 @@ impl Group {
                 Run(Action::ParkingBrake),
                 Run(Action::Fuel),
                 Run(Action::DriverWindow),
+                Run(Action::AudioView),
                 Run(Action::Fan),
                 Run(Action::Climate),
                 Run(Action::Wipers),
@@ -587,6 +588,12 @@ mod tests {
                 assert!(offers(*action), "{action:?} is listed but not offered");
             }
         }
+    }
+
+    #[test]
+    fn audio_view_is_in_the_truck_commands() {
+        assert!(Group::Truck.entries().contains(&Run(Action::AudioView)));
+        assert_eq!(command_group_label(Action::AudioView), Some("Truck"));
     }
 
     #[test]

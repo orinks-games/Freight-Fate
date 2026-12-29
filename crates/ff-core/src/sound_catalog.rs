@@ -25,7 +25,10 @@
 //! Port of `freight_fate/sound_catalog.py`. The demo sequencer that plays an
 //! entry (`freight_fate/sound_demo.py`) is the [`demo`] submodule.
 
+mod cab_and_road;
 pub mod demo;
+
+use cab_and_road::{MONO_DIRECTIONS, WINDSHIELD};
 
 /// The stop bar's continuous tone. It has to be unmistakable -- it is the cue a
 /// driver stops the truck by -- but at 0.85 it sat well above every
@@ -35,6 +38,10 @@ pub mod demo;
 /// cab. Lives here, with the catalog, so the road and the Learn game sounds
 /// screen play it at one level and cannot drift apart.
 pub const BAR_SOLID_VOLUME: f64 = 0.62;
+
+/// Livestock cue gains shared with the drive.
+pub const CATTLE_BED_GAIN: f64 = 0.45;
+pub const CATTLE_HIT_GAIN: f64 = 0.85;
 
 mod types;
 pub use types::{Cue, SoundCategory, SoundEntry};
@@ -413,6 +420,11 @@ const AIR: SoundCategory = SoundCategory {
              adding more of it. On a wet or icy road this arrives at speeds \
              that would be fine on dry pavement.",
         ),
+        SoundEntry::new(
+            "Hot brake squeal",
+            &[Cue::new("vehicle/brake_squeal").volume(0.8)],
+            "The squeal of hot service brakes under pressure.",
+        ),
     ],
 };
 
@@ -462,9 +474,7 @@ const ENGINE_BRAKE: SoundCategory = SoundCategory {
              grade.",
         )
         .when("Manual transmission only."),
-        // The assist earcons are synthesized in
-        // states/driving_core/assist_cues.rs and played at full volume,
-        // centred (driving_events/cruise.rs, driving_updates/curve_servo.rs).
+        // Play the same centred assist sounds as the driving state.
         SoundEntry::new(
             "Cruise following",
             &[Cue::new("assist/keeper_lock")],
@@ -526,6 +536,14 @@ const RAMPS: SoundCategory = SoundCategory {
             "The signal has gone red. Stop at the bar and wait for green. \
              Rolling through draws horns; going through at speed means cross \
              traffic hits the trailer.",
+        ),
+        SoundEntry::new(
+            "Crossing traffic",
+            &[Cue::new("traffic/car_loop")
+                .volume(0.80)
+                .rate(0.95)
+                .hold_s(3.0)],
+            "A car engine at the crossroad ahead.",
         ),
     ],
 };
@@ -610,12 +628,8 @@ const HAZARDS: SoundCategory = SoundCategory {
 // the vehicle is to the cruiser or the scale; each entry below picks a
 // representative level rather than the whole range.
 //
-// The marker and the pass are two entries, not one, because they are two
-// different pieces of information. The marker is the warning the whole
-// enforcement contract rests on -- it arrives before a post can observe you.
-// The pass is the marker with a vehicle behind it, and it arrives AFTER the
-// post is behind you (states/driving_enforcement.PASS_TRIGGER_MI), so it
-// cannot be a warning about anything.
+// The centered marker gives advance warning. Only the vehicle goes by
+// once the truck has passed the staffed post.
 const ENFORCEMENT: SoundCategory = SoundCategory {
     name: "Enforcement",
     entries: &[
@@ -624,50 +638,15 @@ const ENFORCEMENT: SoundCategory = SoundCategory {
             // _play_enforcement_marker's own level for the pre-post warning,
             // centered: the marker says "a post is here", never which side.
             &[Cue::new("enforcement/signature").volume(0.75)],
-            "A short pair of rising tones, twice over, straight ahead. An \
-             enforcement post is about to be close enough to watch you, and \
-             this arrives before it can see anything. Be at the limit the \
-             moment you hear it: what you do after this tone is all an \
-             officer sitting there has to go on.",
+            "A centered chime warns of an enforcement post ahead.",
         )
-        .when(
-            "Always. Nothing turns it off. Every post that can cost you \
-             anything sounds this first, and the radio is pulled down out of \
-             the way so you can hear it.",
-        ),
+        .when("Before an officer can observe you. The radio dips for this warning."),
         SoundEntry::new(
             "Police car going by",
-            // Marker first at PASS_BASE_VOLUME, vehicle PASS_MARKER_LEAD_S
-            // behind it at the same pan; PASS_PAN is positive at a scale and
-            // negative at every other post.
-            &[
-                Cue::new("enforcement/signature").volume(0.7).pan(-0.55),
-                Cue::new("traffic/trooper_pass")
-                    .volume(0.7)
-                    .pan(-0.55)
-                    .delay_s(0.2),
-                Cue::new("enforcement/signature")
-                    .volume(0.7)
-                    .pan(0.55)
-                    .delay_s(2.6),
-                Cue::new("traffic/trooper_pass")
-                    .volume(0.7)
-                    .pan(0.55)
-                    .delay_s(2.8),
-            ],
-            "The marker again, with a vehicle going past a fifth of a second \
-             behind it. You have just passed an enforcement post and a marked \
-             car is around it. This one is news, not a warning: it sounds \
-             once you are already by, and it means an officer was sitting \
-             there. The demo plays it on the left, the \
-             side an ordinary post is on, and then on the right, the side a \
-             weigh station is on.",
+            &[Cue::new("traffic/trooper_pass").volume(0.7).pan(-0.55)],
+            "A police car passes on the left after you go by a staffed post.",
         )
-        .when(
-            "Past a post with an officer in it. An empty post is silent. \
-             Never past a scale that is being worked: there the weigh \
-             station approach sound carries the warning instead.",
-        ),
+        .when("After a staffed post. Weigh stations have their own approach sound."),
         SoundEntry::new(
             "Siren",
             &[Cue::new("events/police_siren")
@@ -759,6 +738,39 @@ const LOAD: SoundCategory = SoundCategory {
     name: "The load",
     entries: &[
         SoundEntry::new(
+            "Cattle settled",
+            &[Cue::new("livestock/settled_loop")
+                .volume(CATTLE_BED_GAIN)
+                .hold_s(5.0)],
+            "",
+        ),
+        SoundEntry::new(
+            "Cattle restless",
+            &[Cue::new("livestock/restless_loop")
+                .volume(CATTLE_BED_GAIN)
+                .hold_s(5.0)],
+            "",
+        ),
+        SoundEntry::new(
+            "Cattle losing footing",
+            &[Cue::new("livestock/scramble_loop")
+                .volume(CATTLE_BED_GAIN)
+                .hold_s(5.0)],
+            "",
+        ),
+        SoundEntry::new(
+            "One animal down",
+            &[Cue::new("livestock/down_loop")
+                .volume(CATTLE_BED_GAIN)
+                .hold_s(5.0)],
+            "",
+        ),
+        SoundEntry::new(
+            "Cattle gate hit",
+            &[Cue::new("livestock/gate_hit").volume(CATTLE_HIT_GAIN)],
+            "",
+        ),
+        SoundEntry::new(
             "Surge",
             &[Cue::new("vehicle/liquid_wash").volume(0.55).hold_s(3.0)],
             "Liquid running back and forth inside a tank trailer. It builds \
@@ -785,43 +797,6 @@ const LOAD: SoundCategory = SoundCategory {
     ],
 };
 
-// The glass cues are synthesized in cab_sounds.rs and played once per
-// change at 0.6, centred, with the spoken line the windshield readout uses
-// (states/driving_updates/cab.rs). Under quiet driving speech the sound is
-// the whole message.
-const WINDSHIELD: SoundCategory = SoundCategory {
-    name: "Windshield",
-    entries: &[
-        SoundEntry::new(
-            "Windshield frosting",
-            &[Cue::new("cab/frost_cue").volume(0.6)],
-            "A dry crackle with small icy pings. Frost is forming on the \
-             glass, and the road gets harder to see. Run the heat with the \
-             fan on and the window up to clear it.",
-        )
-        .when(
-            "Below freezing, with the fan off, on air conditioning, or with \
-             the driver window open. Automatic climate keeps it away.",
-        ),
-        SoundEntry::new(
-            "Windshield fogging",
-            &[Cue::new("cab/fog_cue").volume(0.6)],
-            "A soft, misty swell. The inside of the glass is fogging up. Turn \
-             the fan on, with heat or air conditioning, to clear it.",
-        )
-        .when(
-            "Cold, wet weather with the fan off. Automatic climate keeps it \
-             away.",
-        ),
-        SoundEntry::new(
-            "Windshield clear",
-            &[Cue::new("cab/glass_clear").volume(0.6)],
-            "A rush of air and a gentle rising two-note tone. The frost or \
-             fog has cleared, and the road is easy to see again.",
-        ),
-    ],
-};
-
 pub const CATALOG: &[SoundCategory] = &[
     LANE,
     AIR,
@@ -831,6 +806,7 @@ pub const CATALOG: &[SoundCategory] = &[
     ENFORCEMENT,
     LOAD,
     WINDSHIELD,
+    MONO_DIRECTIONS,
 ];
 
 /// Every entry, in catalog order.

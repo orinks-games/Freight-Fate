@@ -121,6 +121,10 @@ impl GameContext {
     pub(crate) fn sound_held(&self) -> bool {
         self.app_lifecycle.sound_taken || native::sound_held()
     }
+
+    pub(crate) fn app_active(&self) -> bool {
+        self.app_lifecycle.place == AppPlace::Active
+    }
 }
 
 impl App {

@@ -89,13 +89,19 @@ pub fn loop_category(channel: u32) -> Category {
         Category::Engine
     } else if channel == CH_WEATHER || channel == CH_WEATHER_B || channel == CH_RAIN_GLASS {
         Category::Weather
-    } else if CH_OUTSIDE.contains(&channel) {
+    } else if CH_OUTSIDE.contains(&channel) || channel == super::CH_WILDLIFE {
         Category::Outside
-    } else if channel == CH_ROAD {
+    } else if matches!(
+        channel,
+        CH_ROAD | super::CH_TREAD_HUM | super::CH_TIRE_SPRAY | super::CH_SLIPSTREAM
+    ) {
         // Its own volume since 2.0; it rode the cues before, and like them
         // it never ducks.
         Category::RoadNoise
-    } else if channel == CH_ROAD_SONG || channel == CH_BRIDGE_DECK {
+    } else if matches!(
+        channel,
+        CH_ROAD_SONG | CH_BRIDGE_DECK | super::CH_TIRE_MATERIAL
+    ) {
         // With the seams and joints: the Road surface volume, never ducked.
         Category::Road
     } else if channel == CH_SIREN {
@@ -334,7 +340,10 @@ pub trait AudioBackend {
     }
     fn play(&mut self, _key: &str, _volume: f64, _pan: f64) {}
     fn update_cue(&mut self, _key: &str, _volume: f64, _pan: f64) {}
-    fn stop_cue(&mut self, _key: &str) {}
+    fn stop_cue(&mut self, _key: &str, _fade_ms: u32) {}
+    fn start_tracked_once(&mut self, _channel: u32, key: &str, volume: f64) {
+        self.play(key, volume, 0.0);
+    }
     fn start_loop(&mut self, _channel: u32, _key: &str, _volume: f64, _fade_ms: u32) {}
     fn set_loop_volume(&mut self, _channel: u32, _volume: f64) {}
     fn set_loop_pan(&mut self, _channel: u32, _pan: f64) {}
@@ -369,6 +378,10 @@ pub trait AudioBackend {
     fn set_road_noise(&mut self, _speed_mps: f64) {}
     /// The driver window's lift on the tire loop; see `Audio::set_outside_lift`.
     fn set_outside_lift(&mut self, _lift: f64) {}
+    /// The world mix perspective; see Audio::set_audio_view.
+    fn set_audio_view(&mut self, _view: crate::audio::AudioView) {}
+    /// The game output mode; see `Audio::set_listening_mode`.
+    fn set_listening_mode(&mut self, _mode: ff_core::settings::ListeningMode) {}
     /// The radio's voicing; see `Audio::set_radio_voicing`.
     fn set_radio_voicing(&mut self, _voicing: Option<super::RadioVoicing>) {}
     fn update(&mut self, _dt: f64) {}
@@ -386,6 +399,17 @@ pub trait AudioBackend {
         None
     }
     fn set_engine_voice_classic(&mut self, _classic: bool) {}
+    fn engine_voice_mode(&self) -> ff_core::settings::EngineVoiceMode {
+        if self.engine_voice_classic().unwrap_or(false) {
+            ff_core::settings::EngineVoiceMode::Classic
+        } else {
+            ff_core::settings::EngineVoiceMode::TruckSpecific
+        }
+    }
+    fn set_engine_voice_mode(&mut self, mode: ff_core::settings::EngineVoiceMode) {
+        self.set_engine_voice_classic(mode == ff_core::settings::EngineVoiceMode::Classic);
+    }
+    fn select_truck_engine(&mut self, _truck: &str) {}
     /// The rpm and throttle last applied, for a live re-voice.
     fn engine_last_rpm_throttle(&self) -> (f64, f64) {
         (ENGINE_RPM_IDLE, 0.0)
@@ -474,6 +498,10 @@ mod tests {
         }
         // The tires' song rides with the seams.
         assert_eq!(loop_category(super::CH_ROAD_SONG), Category::Road);
+        assert_eq!(
+            loop_category(crate::audio::CH_TIRE_MATERIAL),
+            Category::Road
+        );
         // The steady road noise has a volume of its own.
         assert_eq!(loop_category(super::CH_ROAD), Category::RoadNoise);
     }

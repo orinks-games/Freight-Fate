@@ -215,17 +215,45 @@ pub fn shipped_sounds() -> bool {
     shipped_pack(assets_pack::DEFAULT_PACK_NAME, "recordings")
 }
 
+/// Removal checks describe the player pack. Old masters may still be on a
+/// builder's disk, where the normal game lookup would find them on a miss.
+pub fn shipped_sound_exists(key: &str) -> bool {
+    let path = assets_pack::default_pack_dir().join(assets_pack::DEFAULT_PACK_NAME);
+    if !assets_pack::pack_available(&path) {
+        return asset_bytes(key, SFX_EXTENSIONS).is_some();
+    }
+    let pack = assets_pack::open_default().expect("open the shipped sound pack");
+    SFX_EXTENSIONS
+        .iter()
+        .any(|ext| pack.has(&format!("{key}.{ext}")))
+}
+
+/// A menu track is always required, even if a station plays it too.
+/// Only a separate, unmounted station may be absent from a base install.
+pub fn local_music_track(key: &str) -> bool {
+    ff_core::radio_packs::pack_for_key(key).is_none_or(|pack| {
+        !pack.is_download()
+            || pack.slot().is_pointed()
+            || freight_fate::audio::has_shipped_asset(
+                &format!("music/{key}"),
+                freight_fate::audio::MUSIC_EXTENSIONS,
+            )
+    })
+}
+
 /// Whether the shipped `music.pak` (or a loose tree) can answer a lookup.
 pub fn shipped_music() -> bool {
     shipped_pack(assets_pack::DEFAULT_MUSIC_PACK_NAME, "music")
 }
 
 fn shipped_pack(name: &str, what: &str) -> bool {
-    // A builder machine carries the loose sound tree instead, and the lookup
-    // falls back to it: the pack being absent there is not a missing asset.
-    // A clean clone has only `engine_classic/`, so `ui/` is the marker that
-    // the real tree is present (the Python helper checks the same folder).
-    if assets_dir().join("ui").is_dir() {
+    // Loose effects do not establish that the builder has music too.
+    let marker = if name == assets_pack::DEFAULT_MUSIC_PACK_NAME {
+        "music"
+    } else {
+        "ui"
+    };
+    if assets_dir().join(marker).is_dir() {
         return true;
     }
     let path = assets_pack::default_pack_dir().join(name);

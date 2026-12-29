@@ -251,6 +251,11 @@ impl DrivingState {
         );
         out.insert("rig_buffs".to_string(), json!(self.rig_buffs));
         out.insert("stop_visit".to_string(), json!(self.stop_visit));
+        if let Some(parked) = &self.parked_stop {
+            if self.parked_poi().is_some() {
+                out.insert("parked_stop".to_string(), json!(parked));
+            }
+        }
         out.insert("road_tally".to_string(), json!(self.road_tally));
         out.insert("drove_automatic".to_string(), json!(self.drove_automatic));
         out.insert(
@@ -267,6 +272,10 @@ impl DrivingState {
         );
         out.insert("engine_on".to_string(), json!(self.trip.truck.engine_on));
         out.insert("reefer_on".to_string(), json!(self.trip.truck.reefer_on));
+        out.insert(
+            "reefer_mode".to_string(),
+            json!(self.trip.truck.reefer_mode().name()),
+        );
         out.insert("apu_on".to_string(), json!(self.trip.truck.apu_on));
         out.insert(
             "cargo_temp_c".to_string(),
@@ -714,6 +723,13 @@ impl DrivingState {
                 state.trip.restore(position_mi, game_minutes);
             }
         }
+        state.parked_stop = data
+            .get("parked_stop")
+            .cloned()
+            .and_then(|value| serde_json::from_value(value).ok());
+        if state.parked_poi().is_none() {
+            state.parked_stop = None;
+        }
         state.departure_checked = true;
         // Everything behind the resume point was heard before the save.
         state.settle_enforcement_at(state.trip.position_mi);
@@ -736,6 +752,10 @@ impl DrivingState {
         state.trip.truck.reefer_on = b(data, "reefer_on", false);
         state.trip.truck.apu_on = b(data, "apu_on", false);
         state.trip.truck.cargo_temp_c = f(data, "cargo_temp_c", state.trip.truck.cargo_temp_c);
+        state
+            .trip
+            .truck
+            .restore_reefer_mode(data.get("reefer_mode").and_then(Value::as_str));
         state.trip.truck.reefer_out_of_range_min = f(data, "reefer_out_of_range_min", 0.0);
         // cargo_needs_reefer is rebuilt from the job on restore via init/fragility paths;
         // also re-derive here so mid-trip resumes keep the TRU meaningful.

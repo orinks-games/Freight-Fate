@@ -158,6 +158,70 @@ fn a_lot_the_ice_puts_out_of_reach_is_dropped_from_the_plan() {
 }
 
 #[test]
+fn a_co_driver_takes_a_clear_lane_before_catching_the_lead_at_either_pace() {
+    for (pace, gap) in [(1.0, 0.065), (20.0, 0.42)] {
+        let mut h = short_shift("Team pass", WeatherKind::Clear, &[150.0]);
+        h.with_drive(|d, _| {
+            d.trip.town_streets_driven = Some((d.trip.position_mi + 20.0, 60.0));
+            d.trip.zones.clear();
+            d.trip.time_scale = pace;
+            d.trip.truck.transmission.gear = 10;
+            d.trip.truck.rpm = d.trip.truck.coupled_rpm(None);
+            d.speed_control_armed = true;
+            d.speed_control_target_mph = Some(60.0);
+        });
+        h.add_npc_traffic_ahead("steady", gap, 51.0, 0);
+        frames(&mut h, 20);
+        assert_eq!(h.read_drive(|d| d.lane_change_target), Some(1), "{pace}x");
+    }
+}
+
+#[test]
+fn a_converted_limit_does_not_make_the_co_driver_hunt_between_two_speeds() {
+    let mut h = short_shift("Team Range", WeatherKind::Clear, &[150.0]);
+    h.with_drive(|d, _| {
+        let limit = 95.0 / ff_core::units::MILES_TO_KM;
+        d.trip.town_streets_driven = Some((d.trip.position_mi + 20.0, limit));
+        d.trip.zones.clear();
+        d.speed_control_armed = true;
+        d.speed_control_target_mph = Some(60.0);
+        d.cruise_mph = Some(60.0);
+    });
+    for _ in 0..4 {
+        frames(&mut h, 100);
+        assert_eq!(h.read_drive(|d| d.cruise_mph), Some(59.0));
+    }
+}
+
+#[test]
+fn a_full_lot_explains_why_the_co_driver_drove_on_after_your_rest() {
+    use ff_core::sim::team_shift::TeamShiftEvent;
+    use freight_fate::states::driving_team::pilot::StopPurpose;
+
+    let mut h = short_shift("Team Full Lot", WeatherKind::Clear, &[30.0]);
+    h.with_drive(|d, ctx| {
+        d.team_shift_event(TeamShiftEvent::RestIn);
+        d.trip.start_hour += (1.0 - d.trip.local_hour()).rem_euclid(24.0);
+        let mut lot = d.trip.stops[0].clone();
+        lot.actions = vec!["sleep".to_string()];
+        lot.parking_spaces = 0;
+        let here = d.trip.position_mi;
+        lot.at_mi = (300..400)
+            .map(|tenths| here + f64::from(tenths) / 10.0)
+            .find(|mi| ff_core::sim::hos::parking_is_full(d.trip_seed, *mi, 1.0, 0))
+            .expect("a full lot");
+        let wheel = d.team.as_mut().unwrap().wheel.as_mut().unwrap();
+        wheel.pilot.making_for = Some((lot.key(), StopPurpose::ShiftEnd));
+        assert!(d.co_driver_works_stop(ctx, &lot));
+    });
+    let said = h.transcript().join("\n");
+    assert!(
+        said.contains("The lot was full") && said.contains("drove on"),
+        "{said}"
+    );
+}
+
+#[test]
 fn a_set_speed_over_the_limit_is_brought_down_to_it() {
     // Crossing into Indiana's 65 for trucks, Dan held the 70 he had set in
     // Illinois (agent drive, 2026-10-26).

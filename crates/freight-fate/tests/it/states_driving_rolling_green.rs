@@ -14,12 +14,12 @@
 //! stop on the ramp. With no streets the arrival assist already drove the
 //! last stretch; that case stays as the guard on it.
 
+use crate::states_driving_exit_assist_matrix::{
+    open_parked_stop_services, start, Kind, Preset, DT,
+};
 use freight_fate::playtest::harness::PlaytestHarness;
 use freight_fate::states::driving_core::DOCKING_MAX_MPH;
 use freight_fate::states::driving_menu_states::FacilityArrivalState;
-use freight_fate::states::driving_rest_states::RestStopState;
-
-use crate::states_driving_exit_assist_matrix::{start, Kind, Preset, DT};
 
 #[derive(Debug, Default)]
 struct HandsOff {
@@ -71,7 +71,7 @@ fn drive_hands_off(kind: Kind, green_below: f64) -> HandsOff {
             run.arrived = harness.state_is::<FacilityArrivalState>();
             break;
         }
-        if harness.state_is::<RestStopState>()
+        if open_parked_stop_services(&mut harness)
             || harness.read_drive(|d| d.arrival_menu_open)
             || harness
                 .read_drive(|d| d.gate.stop_prompted() && d.truck().speed_mph() <= DOCKING_MAX_MPH)

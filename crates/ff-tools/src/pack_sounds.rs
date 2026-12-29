@@ -10,11 +10,9 @@
 //! (`assets/sounds-licensed`, never committed) is packed over the committed
 //! tree when present.
 //!
-//! The committed `assets/sounds.pak` carries the licensed stereo engine cuts
-//! (owner, 2026-11-25), so a clean clone and every CI builder can package.
-//! The loose recordings stay out of git: to change a cut, run `pack-sounds
-//! --require-licensed` on the machine that has the folder and commit the
-//! pack it writes.
+//! The pinned base includes licensed cuts absent from the loose tree.
+//! Fetch it with `cargo tools fetch-sounds-pack` before rebuilding. Publish
+//! the reviewed output under a new name and update the pin in release/packs.
 
 use std::path::{Path, PathBuf};
 
@@ -160,7 +158,7 @@ pub fn resolve_licensed_overlay(assets_dir: &Path, explicit: Option<&Path>) -> P
 
 /// Stage a single runtime `sounds.pak` by merging the base `assets/sounds.pak`,
 /// any committed loose files under `assets/sounds`, and the private licensed
-/// overlay when present (never modifying the tracked `assets/sounds.pak`).
+/// overlay when present. The cached input stays intact.
 pub fn stage_effects_pack(
     assets_dir: &Path,
     out: &Path,
@@ -217,6 +215,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let overlay_arg = args.path("overlay");
     let overlay = resolve_licensed_overlay(&assets, overlay_arg.as_deref());
     let base_fx = assets.join("sounds.pak");
+    if !base_fx.is_file() && overlay_arg.is_none() {
+        crate::release::packs::ensure_effects_pack(&assets)?;
+    }
     let base_music = assets.join("music.pak");
     let out = args
         .path("out")

@@ -10,8 +10,9 @@ use crate::speech::EventPriority;
 use crate::app::{GameContext, SayEvent};
 use crate::states::base::TimedMessageState;
 use crate::states::city_pickup::{
-    pickup_snapshot, PickupFacilityState, PickupOptions, PickupSnapshotOptions,
+    pickup_snapshot_with_weather, PickupFacilityState, PickupOptions, PickupSnapshotOptions,
 };
+use crate::states::dock_weather::DockPrecipitation;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
 use crate::states::driving_menu_states::DriveRef;
@@ -137,7 +138,8 @@ impl DrivingState {
         self.settle_engine_to_idle(ctx);
         let air_brake = self.trip.truck.air_brake_snapshot();
         let engine_on = self.trip.truck.engine_on;
-        let snapshot = pickup_snapshot(
+        let precipitation = DockPrecipitation::from_trip(&mut self.trip.weather);
+        let snapshot = pickup_snapshot_with_weather(
             &self.job,
             &PickupSnapshotOptions {
                 air_brake: Some(air_brake),
@@ -146,6 +148,7 @@ impl DrivingState {
                 speed_control_target_mph: self.speed_control_target_mph,
                 ..Default::default()
             },
+            Some(precipitation),
         );
         let trip_minutes = self.trip.game_minutes;
         let pull_in = self.hand_work_min(ctx, STOP_PULL_IN_MIN);
@@ -204,7 +207,8 @@ impl DrivingState {
                             pulled_in: true,
                             ..Default::default()
                         };
-                        let state = PickupFacilityState::new(ctx, job, opts);
+                        let state = PickupFacilityState::new(ctx, job, opts)
+                            .with_dock_precipitation(precipitation);
                         ctx.replace_state(state);
                     });
                 },

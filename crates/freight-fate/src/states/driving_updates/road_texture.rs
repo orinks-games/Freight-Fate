@@ -14,16 +14,18 @@ use ff_core::sim::road_texture::{
 };
 
 use crate::app::GameContext;
+use crate::audio::tire_bed::{TireBed, TireMaterial};
 use crate::audio::{BANK_JITTER, CH_BRIDGE_DECK, CH_ROAD_SONG};
 use crate::states::driving::DrivingState;
 
-/// A seam under the steer axle on good jointed concrete at 30 m/s and
-/// above. Orinks's ear sets it; it starts where the demo he heard sat,
-/// about 10 dB over the road loop's peaks at 65 mph. The 2.0 alpha turned
-/// it down to 0.16 and muffled the cuts (PRs 858 and 860); Orinks asked for
-/// the bumps back on 2026-12-10 and kept the muffled cuts, raised in the
-/// pack to the 1.9 cuts' loudness, so the level is 1.9's again.
+/// Reference level of a single steer impact on a good slab, before accounting
+/// for the number of impacts heard together.
 pub const SEAM_LEVEL: f64 = 0.5;
+const FULL_IMPACT_MPS: f64 = 30.0;
+/// Mix calibration by ear. At 70 mph both axles together deliver about
+/// fourteen hits per second. Share energy over this short stretch without
+/// losing the two distinct thumps at low speed.
+const SEAM_WINDOW_S: f64 = 0.40;
 /// The drive tandem lands a little harder than the steer axle.
 pub const DRIVE_AXLE_GAIN: f64 = 1.25;
 /// A bridge end joint, every axle. Orinks's ear sets it; 1.9's level, back
@@ -32,7 +34,7 @@ pub const BRIDGE_JOINT_LEVEL: f64 = 0.75;
 /// The small jolt a bridge joint gives the wheel, under the steer axle.
 const BRIDGE_JOINT_IMPACT: f64 = 0.2;
 /// No hit asks for more than this, so the bank's own level variation never
-/// takes it past 1.0 (the drives on poor concrete would reach 1.1).
+/// takes it past 1.0.
 pub const HIT_CEILING: f64 = 1.0 / BANK_JITTER.1;
 /// Real seconds between two seam rumbles. A seam every 4.6 m at highway
 /// speed is twelve hits a second, and a pulse per hit would run together
@@ -63,6 +65,7 @@ pub struct RoadTexture {
     pub surface: RoadSurface,
     /// What the tires are singing.
     pub song: TireSong,
+    tire_bed: TireBed,
     pub hits: AxleHits,
     /// The route's jointed spans (`Trip::bridge_joint_spans`).
     pub spans: Vec<JointSpan>,
@@ -84,6 +87,7 @@ impl RoadTexture {
         RoadTexture {
             surface,
             song,
+            tire_bed: TireBed::default(),
             hits: AxleHits::default(),
             spans,
             since_joint_s: f64::INFINITY,
@@ -94,6 +98,31 @@ impl RoadTexture {
 }
 
 impl DrivingState {
+    /// Background tires sit beneath the surface-specific seams, grates and
+    /// grooves. Only the main road loop carries the lane offset.
+    pub(super) fn update_tire_bed(&mut self, ctx: &mut GameContext, dt: f64) {
+        let speed = self.trip.truck.velocity_mps;
+        let tread_gain = if self.road_texture.song.mix(speed).is_some()
+            || self.on_bridge_span(self.trip.position_mi)
+        {
+            0.4
+        } else if self.road_texture.surface.seam_factor().is_some() {
+            0.7
+        } else {
+            1.0
+        };
+        self.road_texture.tire_bed.sync(
+            ctx.audio.as_mut(),
+            speed,
+            self.trip.weather.effects(),
+            tread_gain,
+            self.world_audio_blend
+                .mix()
+                .road_weather_lift(self.cab.glass()),
+            dt,
+        );
+    }
+
     /// Called from `update_audio` each frame. `dt` is real seconds, and the
     /// seam distances are real wheel travel, not the trip model's compressed
     /// route distance, so a stretch sounds the same at every pace.
@@ -103,7 +132,7 @@ impl DrivingState {
         }
         let speed = self.trip.truck.velocity_mps.max(0.0);
         let metres = speed * dt;
-        let severity = (speed / 30.0).min(1.0);
+        let severity = (speed / FULL_IMPACT_MPS).min(1.0);
         let rolling = speed > SEAM_MIN_SPEED_MPS;
         let position = self.trip.position_mi;
 
@@ -113,21 +142,6 @@ impl DrivingState {
             RoadSurfaceEvent::Travel { metres, reading },
             &mut self.road_texture_rng,
         );
-
-        // Ramps and bridge spans are outside the highway slab seam cadence;
-        // bridges play their own expansion joints and concrete deck resonance.
-        let on_span = self.on_bridge_span(position);
-        let seam = self.road_texture.surface.seam_factor();
-        if let (Some(factor), true, false, false) = (seam, rolling, self.trip.on_ramp, on_span) {
-            self.road_joint_accumulator_m += metres;
-            if self.road_joint_accumulator_m >= self.next_joint_distance_m {
-                self.road_joint_accumulator_m %= self.next_joint_distance_m;
-                self.next_joint_distance_m = self
-                    .road_texture_rng
-                    .uniform(SEAM_SPACING_M.0, SEAM_SPACING_M.1);
-                landed.push(self.road_texture.hits.cross(Crossing::Seam, factor));
-            }
-        }
 
         let from = self.road_texture.last_mi;
         self.road_texture.last_mi = position;
@@ -145,7 +159,27 @@ impl DrivingState {
             }
         }
 
-        self.update_tire_song(ctx, speed, dt);
+        // Ramps and bridge spans are outside the highway slab seam cadence;
+        // bridges play their own expansion joints and concrete deck resonance.
+        let on_span = self.on_bridge_span(position);
+        let seam = self.road_texture.surface.seam_factor();
+        // At compressed trip speeds the front can leave the bridge while
+        // the rear is still crossing a joint. Start a fresh slab only after
+        // all three axle hits, so the two rhythms don't play over each other.
+        if on_span || self.road_texture.hits.bridge_joint_pending() {
+            self.road_joint_accumulator_m = 0.0;
+        } else if let (Some(factor), true, false) = (seam, rolling, self.trip.on_ramp) {
+            self.road_joint_accumulator_m += metres;
+            if self.road_joint_accumulator_m >= self.next_joint_distance_m {
+                self.road_joint_accumulator_m %= self.next_joint_distance_m;
+                self.next_joint_distance_m = self
+                    .road_texture_rng
+                    .uniform(SEAM_SPACING_M.0, SEAM_SPACING_M.1);
+                landed.push(self.road_texture.hits.cross(Crossing::Seam, factor));
+            }
+        }
+
+        self.update_tire_song(ctx, speed, dt, on_span);
         self.update_bridge_deck(ctx, speed, position);
 
         self.road_texture.since_seam_rumble_s += dt;
@@ -165,7 +199,7 @@ impl DrivingState {
     /// The grate hum, one loop on the Road surface volume. Ramps are outside
     /// the highway soundscape, as for the seams. `dt` is real seconds, which
     /// the song's holds count.
-    fn update_tire_song(&mut self, ctx: &mut GameContext, speed: f64, dt: f64) {
+    fn update_tire_song(&mut self, ctx: &mut GameContext, speed: f64, dt: f64, on_span: bool) {
         let under = if self.trip.on_ramp {
             ff_core::sim::road_texture::song::Underfoot::Plain
         } else {
@@ -173,6 +207,14 @@ impl DrivingState {
         };
         let song = self.road_texture.song.next(SongEvent::Under { under, dt });
         self.road_texture.song = song;
+        // Reuse this frame's pavement and grating readings. Decks have
+        // their own roll, and the grate hum can outlast a short span.
+        self.road_texture.tire_bed.material =
+            if on_span || self.trip.on_ramp || song.sound().is_some() {
+                None
+            } else {
+                TireMaterial::from_surface(self.road_texture.surface, under)
+            };
         match song.mix(speed) {
             Some((sound, rate, level)) => {
                 ctx.audio
@@ -222,12 +264,20 @@ impl DrivingState {
 /// The bank a hit plays from and the level it asks for: the axle, the
 /// surface's factor and the speed, never above [`HIT_CEILING`].
 pub fn hit_sound(hit: Hit, severity: f64) -> (&'static str, f64) {
-    let (bank, level) = match (hit.crossing, hit.axle) {
-        (Crossing::Seam, Axle::Steer) => (SEAM_STEER, SEAM_LEVEL * hit.factor),
-        (Crossing::Seam, _) => (SEAM_DRIVE, SEAM_LEVEL * DRIVE_AXLE_GAIN * hit.factor),
-        (Crossing::BridgeJoint, _) => (BRIDGE_JOINT, BRIDGE_JOINT_LEVEL * hit.factor),
+    let strength = severity.clamp(0.0, 1.0);
+    let (bank, level) = match hit.crossing {
+        Crossing::Seam => {
+            let slab_m = (SEAM_SPACING_M.0 + SEAM_SPACING_M.1) * 0.5;
+            let impacts = 2.0 * strength * FULL_IMPACT_MPS * SEAM_WINDOW_S / slab_m;
+            let level = SEAM_LEVEL / impacts.max(1.0).sqrt();
+            match hit.axle {
+                Axle::Steer => (SEAM_STEER, level),
+                Axle::Drive | Axle::Trailer => (SEAM_DRIVE, level * DRIVE_AXLE_GAIN),
+            }
+        }
+        Crossing::BridgeJoint => (BRIDGE_JOINT, BRIDGE_JOINT_LEVEL),
     };
-    (bank, (level * severity.clamp(0.0, 1.0)).min(HIT_CEILING))
+    (bank, (level * hit.factor * strength).min(HIT_CEILING))
 }
 
 /// Whether a hit pulses the controller: every bridge joint hit, and a

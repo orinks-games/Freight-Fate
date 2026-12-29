@@ -15,11 +15,11 @@
 //! handle to take it back with. So the demo tracks how long its own cues will
 //! sound for (`asset_length_s` measures the clips) and refuses to start the
 //! same entry again while they are still sounding. Two copies of the yawn a
-//! half-second apart teach a player a sound the road never makes.
+//! half-second apart sound different from a single cue on the road.
 //!
 //! Port of `freight_fate/sound_demo.py`. The audio facade is reached through
-//! [`DemoAudio`] (the five methods the demo uses) and the clip-length lookup
-//! is injected, so this sequencer needs no audio device.
+//! [`DemoAudio`] (with an injected clip-length lookup) so this sequencer
+//! needs no audio device.
 
 use super::{Cue, SoundEntry};
 
@@ -36,6 +36,8 @@ pub trait DemoAudio {
     fn release_alert(&mut self);
     /// Pan one loop slot.
     fn set_loop_pan(&mut self, channel: i32, pan: f64);
+    /// Set the rate of a held loop once it is playing.
+    fn set_loop_rate(&mut self, _channel: i32, _rate: f64) {}
     /// Fire a one-shot.
     fn play(&mut self, key: &str, volume: f64, pan: f64);
     /// Whether `key` resolves to anything this build can play.
@@ -181,6 +183,7 @@ impl SoundDemo {
             self.release(audio); // one held cue at a time: the alert channel is one channel
             audio.hold_alert(key, cue.volume);
             audio.set_loop_pan(CH_ALERT, cue.pan);
+            audio.set_loop_rate(CH_ALERT, cue.rate);
             self.hold_key = key.to_string();
             self.hold_volume = cue.volume;
             self.hold_until = self.elapsed + cue.hold_s;
@@ -255,11 +258,10 @@ mod tests {
         }
     }
 
-    /// `audio.asset_length_s` as the real assets measure: the yawn is the
-    /// longest one-shot in the catalog at 3.8 seconds; everything else in
-    /// these fixtures is short.
+    // The screen tests use the recorded durations. Keep these fixtures independent
+    // of the installed sound pack.
     fn demo() -> SoundDemo {
-        SoundDemo::new(|key| if key == "driver/yawn" { 3.8 } else { 0.5 })
+        SoundDemo::new(|_| 0.5)
     }
 
     /// Test entries are built at runtime; `SoundEntry.plays` is `'static`
@@ -422,9 +424,7 @@ mod tests {
         //
         // A one-shot handed to the mixer comes back with no handle, so the demo
         // cannot cut the first copy short; the only way not to double it is not to
-        // start it. `driver/yawn` is the longest one-shot in the catalog at 3.8
-        // seconds, which is long enough that a player mashing Enter really did hear
-        // a sound the road never makes.
+        // start it until the first one has finished.
         let mut audio = FakeAudio::default();
         let mut demo = demo();
         let yawn = entry("Yawn", vec![Cue::new("driver/yawn").volume(0.9)]);
@@ -438,7 +438,7 @@ mod tests {
             "the yawn must not double"
         );
 
-        demo.update(&mut audio, 4.0); // past the end of the clip
+        demo.update(&mut audio, 0.31); // past the end of the half-second fixture
         demo.start(&mut audio, &yawn);
         assert_eq!(
             audio.played.len(),

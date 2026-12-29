@@ -10,6 +10,33 @@
 
 use crate::transcript_cruise_support::*;
 
+/// On the Mammoth Lakes downgrade, six, five, seven used to repeat
+/// every eight seconds. Holding the gear must not brake the rig to a stop.
+#[test]
+fn cruise_holds_a_slow_descent_without_hunting() {
+    let grades = [(0.0, BENCH_MILES, -8.6)];
+    let mut harness = cruising("Slow downgrade", 20.0, 55.0, &grades);
+    harness.app.ctx.settings.descent_speed_control = "interactive".to_string();
+    harness.app.ctx.settings.automatic_jake = false;
+    harness.with_drive(|d, _| {
+        d.auto_jake = false;
+        let truck = d.truck_mut();
+        truck.cargo_kg = 12_000.0;
+        truck.velocity_mps = 19.0 * MPS_PER_MPH;
+        truck.transmission.gear = 6;
+        truck.rpm = truck.coupled_rpm(None);
+    });
+    for _ in 0..45 {
+        frames(&mut harness, 60, DT);
+        harness.read_drive(|d| {
+            let truck = d.truck();
+            assert_eq!(truck.transmission.gear, 6);
+            let speed = truck.speed_mph();
+            assert!((17.5..=21.0).contains(&speed), "lost the hold at {speed}");
+        });
+    }
+}
+
 /// 30 tonnes aboard, cruise set at 75 on a 75 road: the end of a 7.3 percent
 /// pitch at 20 mph in sixth, then 5 percent all the way down. Returns the
 /// speed, gear and retarder stage, one a second, over `seconds` of driving.

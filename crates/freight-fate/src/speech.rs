@@ -75,7 +75,7 @@
 //! is Hearken's too, re-exported here with its types, so the app shell takes
 //! every speech service through this one module.
 
-use ff_core::settings::Settings;
+use ff_core::settings::{ListeningMode, Settings};
 
 pub use hearken::speech::{backend, capture, fakes, live, threaded};
 
@@ -409,8 +409,17 @@ pub fn apply_speech_settings(sink: &mut dyn SpeechSink, settings: &mut Settings)
         Some(settings.speech_volume),
         voice.as_deref(),
     );
-    sink.set_event_pan(settings.event_speech_pan);
+    apply_driving_event_pan(sink, settings);
     sink.set_braille_only(settings.braille_only);
+}
+
+/// The game-rendered event voice has its own output outside the game mixer.
+pub(crate) fn apply_driving_event_pan(sink: &mut dyn SpeechSink, settings: &Settings) {
+    let pan = match settings.listening_mode() {
+        ListeningMode::Mono => 0.0,
+        ListeningMode::Headphones | ListeningMode::Speakers => settings.event_speech_pan,
+    };
+    sink.set_event_pan(pan);
 }
 
 #[cfg(test)]
@@ -423,6 +432,26 @@ mod tests {
             supports_speak_to_memory: true,
             ..VoiceFeatures::ADJUSTABLE
         }
+    }
+
+    #[test]
+    fn mono_centers_driving_event_speech_without_overwriting_stereo_pan() {
+        let mut speech = CaptureSpeech::full_voice();
+        let mut settings = Settings {
+            event_speech_pan: -0.4,
+            ..Settings::default()
+        };
+        settings.set_listening_mode(ListeningMode::Mono);
+        apply_speech_settings(&mut speech, &mut settings);
+        assert_eq!(settings.event_speech_pan, -0.4);
+
+        settings.event_speech_pan = 0.3;
+        apply_speech_settings(&mut speech, &mut settings);
+        assert_eq!(settings.event_speech_pan, 0.3);
+
+        settings.set_listening_mode(ListeningMode::Speakers);
+        apply_driving_event_pan(&mut speech, &settings);
+        assert_eq!(speech.event_pan_calls(), [0.0, 0.0, 0.3]);
     }
 
     #[test]

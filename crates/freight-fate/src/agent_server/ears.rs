@@ -280,6 +280,10 @@ impl TeeAudio {
 }
 
 impl Audio for TeeAudio {
+    fn set_audio_view(&mut self, view: crate::audio::AudioView) {
+        self.inner.set_audio_view(view);
+    }
+
     fn enabled(&self) -> bool {
         self.inner.enabled()
     }
@@ -345,6 +349,9 @@ impl Audio for TeeAudio {
     // still sounding (owner, 2026-10-01: the blinker "played twice over each
     // other"), and a held cue's pan never followed the move.
     fn play_if_idle(&mut self, key: &str, volume: f64, pan: f64) {
+        if self.cues_muted && crate::audio::is_game_cue(key) {
+            return;
+        }
         let soft = if volume < 0.4 { ", soft" } else { "" };
         self.hear(format!("[sound] {key}{}{soft}", pan_text(pan)));
         self.hold_cue(key);
@@ -363,8 +370,20 @@ impl Audio for TeeAudio {
     fn set_engine_voice(&mut self, classic: bool) {
         self.inner.set_engine_voice(classic);
     }
+    fn set_engine_voice_mode(&mut self, mode: ff_core::settings::EngineVoiceMode) {
+        self.inner.set_engine_voice_mode(mode);
+    }
+    fn select_truck_engine(&mut self, truck: &str) {
+        self.inner.select_truck_engine(truck);
+    }
     fn has_asset(&mut self, key: &str) -> bool {
         self.inner.has_asset(key)
+    }
+    fn start_tracked_once(&mut self, channel: u32, key: &str, volume: f64) {
+        if volume > 0.0 {
+            self.hear(format!("[sound] {key}"));
+        }
+        self.inner.start_tracked_once(channel, key, volume);
     }
     fn start_loop_with(&mut self, channel: u32, key: &str, volume: f64, fade_ms: u32) {
         if self.loop_keys.get(&channel).map(String::as_str) != Some(key) {
@@ -466,10 +485,13 @@ impl Audio for TeeAudio {
         self.inner.cue_held(name)
     }
     fn release_cue(&mut self, name: &str) {
+        self.release_cue_with(name, 0);
+    }
+    fn release_cue_with(&mut self, name: &str, fade_ms: u32) {
         if self.inner.cue_held(name) {
             self.hear(format!("[cue] {name} released"));
         }
-        self.inner.release_cue(name);
+        self.inner.release_cue_with(name, fade_ms);
     }
     fn engine_start_with(&mut self, play_start_sound: bool) {
         // A silent start is the loop coming back after a menu or a resumed
@@ -521,6 +543,10 @@ impl Audio for TeeAudio {
     fn set_outside_lift(&mut self, lift: f64) {
         self.inner.set_outside_lift(lift);
     }
+    fn set_listening_mode(&mut self, mode: ff_core::settings::ListeningMode) {
+        self.inner.set_listening_mode(mode);
+    }
+
     fn set_radio_voicing(&mut self, voicing: Option<crate::audio::RadioVoicing>) {
         self.inner.set_radio_voicing(voicing);
     }

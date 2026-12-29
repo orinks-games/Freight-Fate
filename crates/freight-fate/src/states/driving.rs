@@ -101,7 +101,17 @@ pub struct StopVisit {
     pub full_weigh_h: Option<f64>,
 }
 
+/// The exact route stop the player reached, with its initial services-menu focus.
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub(crate) struct ParkedStop {
+    pub key: String,
+    pub anchor_mi: f64,
+    pub focus: crate::states::driving_rest_states::RestFocus,
+}
+
 pub struct DrivingState {
+    pub(crate) audio_view: crate::audio::AudioView,
+    pub(crate) world_audio_blend: crate::audio::world_view::WorldAudioBlend,
     // ---- driving.py: identity -----------------------------------------------------------
     pub job: Job,
     /// The route the drive was dispatched on. `trip.route` is the active
@@ -129,6 +139,7 @@ pub struct DrivingState {
     pub rig_buffs: RigBuffs,
     /// See [`StopVisit`]; read and written through `stop_visit`.
     pub stop_visit: StopVisit,
+    pub(crate) parked_stop: Option<ParkedStop>,
     /// What the drive met on the road, for the delivery the road journal
     /// posts (`ff_core::sim::road_tally`).
     pub road_tally: ff_core::sim::road_tally::RoadTally,
@@ -993,6 +1004,7 @@ pub struct DrivingState {
     pub brake_air_hissed: bool, // rising-edge guard for the brake-apply hiss
     pub pending_low_air_buzzer: bool, // cold-start buzzer, held past the crank
     pub brake_peak_application: f64, // hardest press this application, shapes the release
+    pub(super) brake_audio_before_secure: Option<f64>, // pedal level without the parking hold
     pub overrev_s: f64,         // continuous seconds at damaging RPM
     pub overrev_warn_due: f64,  // repeats push it out further
 
@@ -1012,6 +1024,8 @@ pub struct DrivingState {
     // shoulder, a closure) holds the move back until the truck is past this
     // point, so it does not drop straight back onto what it went around.
     pub pass_clear_mi: Option<f64>,
+    /// Keep the passing lane until the moving lead is behind the truck.
+    pub(crate) pass_clear_vehicle: Option<String>,
     /// Lane keeping is moving back after a pass: the landing line is the
     /// tail of going around traffic, not a lane change the driver made.
     pub pass_returning: bool,
@@ -1087,6 +1101,8 @@ pub struct DrivingState {
     // None for debris, animals and anything else that is not going
     // anywhere. See hazard_target_mph.
     pub hazard_lead_mph: Option<f64>,
+    // Identity of a live lead vehicle when it is the group's braking target.
+    pub hazard_lead_key: Option<String>,
     pub hazard_lane: i64,
     pub left_lane_s: f64,
     pub keep_right_nags: i64,
@@ -1130,8 +1146,11 @@ pub struct DrivingState {
     pub transverse_fired: Vec<f64>,
     pub lane_locator_on: bool, // I toggles the panned position tock
     pub lane_locator_timer: f64,
+    pub(crate) mono_guidance: crate::states::driving_updates::mono_guidance::MonoGuidance,
     /// The driver window and the climate controls: pure ambience, not saved.
     pub cab: ff_core::sim::cab::CabState,
+    pub(crate) cab_equipment_audio:
+        crate::states::driving_updates::cab::equipment::CabEquipmentAudio,
     /// Last `(weather, needs_clear)` synced by `auto_wipers` (`None` when off or unset).
     pub auto_wipers_synced: Option<(ff_core::sim::weather::WeatherKind, bool)>,
     /// Last recommendation synced by `auto_climate` (`None` when off or unset).
@@ -1209,9 +1228,8 @@ pub struct DrivingState {
 
     // ---- driving_livestock.rs -------------------------------------------------------------
     /// Whether the cattle recordings are in this build, checked once.
-    pub livestock_audio_ok: Option<bool>,
     /// The bed playing behind the cab, by sound key.
-    pub livestock_bed: Option<&'static str>,
+    pub livestock_bed: crate::states::driving_livestock::CattleBed,
     pub livestock_departure_said: bool,
     /// The first scramble's sound has been explained on this load.
     pub livestock_hint_said: bool,

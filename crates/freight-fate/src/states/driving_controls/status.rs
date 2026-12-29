@@ -90,13 +90,17 @@ impl DrivingState {
                 self.trip.truck.fuel_fraction() * 100.0
             ),
             {
-                let reefer = if self.trip.truck.reefer_on {
-                    "on"
-                } else {
-                    "off"
-                };
                 let apu = if self.trip.truck.apu_on { "on" } else { "off" };
                 if self.trip.truck.cargo_needs_reefer() {
+                    let reefer = if self.trip.truck.reefer_on {
+                        match self.trip.truck.reefer_mode() {
+                            ff_core::sim::vehicle::ReeferMode::Holding => "on, holding",
+                            ff_core::sim::vehicle::ReeferMode::Cooling => "on, cooling",
+                            ff_core::sim::vehicle::ReeferMode::Heating => "on, heating",
+                        }
+                    } else {
+                        "off"
+                    };
                     format!(
                         "Reefer: {reefer}. {}. APU: {apu}",
                         self.trip.truck.reefer_temp_status_text(imperial)
@@ -198,6 +202,9 @@ impl DrivingState {
                     lines.push(format!("HOS route: {context}"));
                 }
             }
+        }
+        if let Some(parked) = self.parked_stop_prompt(ctx) {
+            lines.push(parked);
         }
         if let Some(windshield) = self.cab.windshield_status_line() {
             lines.push(windshield.to_string());

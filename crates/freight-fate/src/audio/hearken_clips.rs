@@ -10,6 +10,7 @@
 //! the siren signature, a synthesized music piece) is heard the first time it
 //! is asked for after it exists.
 
+use std::borrow::Cow;
 use std::sync::Arc;
 
 use hearken::audio::ClipSource;
@@ -64,9 +65,55 @@ const CAB_LOOP_RANGES: [(&str, usize, usize, usize, f64); 22] = [
 pub struct FfClips;
 
 impl FfClips {
+    /// Optional replacement recordings are deliberately separate keys. This
+    /// lets a pack or loose asset improve a weather seam without replacing the
+    /// shipped/generated source cue, and keeps a clean checkout on its normal
+    /// fallback.
+    fn weather_replacement(key: &str) -> Option<&'static str> {
+        match key {
+            "weather/rain_light" => Some("weather/cab_roof_light"),
+            "weather/rain_heavy" => Some("weather/cab_roof_heavy"),
+            "weather/rain_ice" => Some("weather/cab_roof_ice"),
+            "cab/rain_glass_light" => Some("cab/drops_light"),
+            "cab/rain_glass_medium" => Some("cab/drops_medium"),
+            "cab/rain_glass_heavy" => Some("cab/drops_heavy"),
+            "cab/rain_glass_ice" => Some("cab/drops_ice"),
+            "weather/thunder" => Some("weather/distant_roll"),
+            "weather/wind" => Some("weather/crosswind"),
+            "weather/snow_wind" => Some("weather/snow_gust"),
+            _ => None,
+        }
+    }
+
     /// An effect or loop: the bytes BASS played for `key`, and their
     /// extension.
     pub fn sfx(key: &str) -> Option<AssetBytes> {
+        if let Some(replacement) = Self::weather_replacement(key) {
+            if let Some(clip) = asset_bytes(replacement, SFX_EXTENSIONS) {
+                return Some(clip);
+            }
+            if matches!(key, "weather/rain_ice" | "cab/rain_glass_ice") {
+                let fallback = if key == "weather/rain_ice" {
+                    "weather/rain_light"
+                } else {
+                    "cab/rain_glass_light"
+                };
+                if let Some(clip) = playback_bytes(fallback, SFX_EXTENSIONS) {
+                    return Some(clip);
+                }
+            }
+        }
+        // Retain the spool channel, window filtering and old-pack fallback.
+        if key == ff_core::sim::turbo::TURBO_SPOOL_KEY {
+            if let Some(clip) = asset_bytes("vehicle/cab_turbine", &["ogg"]) {
+                return Some(clip);
+            }
+        }
+        if key == ff_core::sim::turbo::TURBO_BLOWOFF_KEY {
+            if let Some(clip) = asset_bytes("vehicle/cab_turbine_release", &["ogg"]) {
+                return Some(clip);
+            }
+        }
         playback_bytes(key, SFX_EXTENSIONS)
     }
 
@@ -82,16 +129,35 @@ impl FfClips {
 
 impl ClipSource for FfClips {
     fn load(&mut self, key: &str) -> Option<Arc<[u8]>> {
+        if let Some((band, lead)) = key.split_once("@catch-") {
+            if band != super::diesel::foundation::IDLE {
+                return None;
+            }
+            let (bytes, _) = Self::sfx(band)?;
+            let idle = cab_loop_wav(band, &bytes)?;
+            return idle_under_starter(&idle, lead.parse().ok()?);
+        }
         if let Some((band, frames)) = key.split_once('@') {
-            if is_stereo_cab_loop(band) {
+            if is_stereo_cab_loop(band) || super::diesel::is_layer(band) {
                 let frames = frames.parse::<usize>().ok()?;
                 let (bytes, _) = Self::sfx(band)?;
                 return cab_band_with_preroll(band, &bytes, frames);
+            }
+            if band.starts_with("diesel/") {
+                return None;
             }
         }
         if is_stereo_cab_loop(key) {
             let (bytes, _) = Self::sfx(key)?;
             return cab_loop_wav(key, &bytes);
+        }
+        if super::diesel::is_layer(key) {
+            let (bytes, _) = Self::sfx(key)?;
+            diesel_loop_samples(key, &bytes)?;
+            return Some(bytes);
+        }
+        if key.starts_with("diesel/character/") {
+            return None;
         }
         FfClips::sfx(key).map(|(bytes, _ext)| bytes)
     }
@@ -100,6 +166,10 @@ impl ClipSource for FfClips {
 /// The cab overlay uses stereo PCM16 at 48 kHz. Read chunks so a WAV
 /// with producer metadata before its samples still works.
 fn cab_wav_samples(bytes: &[u8]) -> Option<&[u8]> {
+    pcm16_samples(bytes, 2)
+}
+
+pub(super) fn pcm16_samples(bytes: &[u8], channels: u16) -> Option<&[u8]> {
     if bytes.get(..4)? != b"RIFF" || bytes.get(8..12)? != b"WAVE" {
         return None;
     }
@@ -111,12 +181,16 @@ fn cab_wav_samples(bytes: &[u8]) -> Option<&[u8]> {
         let chunk = bytes.get(start..start.checked_add(size)?)?;
         match &header[..4] {
             b"fmt " => {
-                pcm = chunk.get(..4)? == [1, 0, 2, 0]
+                pcm = chunk.get(..2)? == [1, 0]
+                    && chunk.get(2..4)? == channels.to_le_bytes()
                     && chunk.get(4..8)? == CAB_SAMPLE_RATE.to_le_bytes()
-                    && chunk.get(12..16)? == [4, 0, 16, 0];
+                    && chunk.get(12..14)? == (channels * 2).to_le_bytes()
+                    && chunk.get(14..16)? == [16, 0];
             }
             b"data" => {
-                return (pcm && !chunk.is_empty() && chunk.len() % CAB_FRAME_BYTES == 0)
+                return (pcm
+                    && !chunk.is_empty()
+                    && chunk.len() % (usize::from(channels) * 2) == 0)
                     .then_some(chunk);
             }
             _ => {}
@@ -131,11 +205,51 @@ pub(super) fn cab_start_frames(bytes: &[u8]) -> Option<usize> {
     (frames <= CAB_START_MAX_FRAMES).then_some(frames)
 }
 
+pub(super) fn diesel_loop_samples<'a>(key: &str, bytes: &'a [u8]) -> Option<&'a [u8]> {
+    let samples = cab_wav_samples(bytes)?;
+    super::diesel::valid_layer_frames(key, samples.len() / CAB_FRAME_BYTES).then_some(samples)
+}
+
+// Run the last part of the prepared idle under the starter. Only the
+// leading copy fades up. The loop begins at its original first sample
+// and never revisits the fade or the silence, even if an update is late.
+fn idle_under_starter(bytes: &[u8], frames: usize) -> Option<Arc<[u8]>> {
+    if !(1..=CAB_START_MAX_FRAMES).contains(&frames) {
+        return None;
+    }
+    let samples = cab_wav_samples(bytes)?;
+    let overlap = (CAB_SAMPLE_RATE as usize * 4 / 5)
+        .min(frames / 3)
+        .min(samples.len() / CAB_FRAME_BYTES);
+    let length = frames * CAB_FRAME_BYTES + samples.len();
+    let mut out = ff_core::wav::pcm16_header(length / 2, 2, CAB_SAMPLE_RATE);
+    out.resize(out.len() + (frames - overlap) * CAB_FRAME_BYTES, 0);
+    let tail = &samples[samples.len() - overlap * CAB_FRAME_BYTES..];
+    let (tail_frames, _) = tail.as_chunks::<CAB_FRAME_BYTES>();
+    for (i, frame) in tail_frames.iter().enumerate() {
+        let t = (i + 1) as f64 / overlap as f64;
+        let gain = t * t * (3.0 - 2.0 * t);
+        for &channel in frame.as_chunks::<2>().0 {
+            let sample = i16::from_le_bytes(channel);
+            let scaled = (f64::from(sample) * gain).round() as i16;
+            out.extend_from_slice(&scaled.to_le_bytes());
+        }
+    }
+    out.extend_from_slice(samples);
+    Some(out.into())
+}
+
 fn cab_band_with_preroll(key: &str, bytes: &[u8], frames: usize) -> Option<Arc<[u8]>> {
     if !(1..=CAB_START_MAX_FRAMES).contains(&frames) {
         return None;
     }
-    let samples = cab_loop_samples(key, bytes)?;
+    let samples = if super::diesel::is_layer(key) {
+        Cow::Borrowed(diesel_loop_samples(key, bytes)?)
+    } else if is_stereo_cab_loop(key) {
+        Cow::Owned(cab_loop_samples(key, bytes)?)
+    } else {
+        return None;
+    };
     let silence_bytes = frames * CAB_FRAME_BYTES;
     let mut out =
         ff_core::wav::pcm16_header((silence_bytes + samples.len()) / 2, 2, CAB_SAMPLE_RATE);
@@ -409,20 +523,67 @@ mod tests {
     }
 
     #[test]
+    fn truck_idle_catches_once_before_the_unmodified_loop() {
+        let frames = CAB_SAMPLE_RATE as usize * 3;
+        let wav = ff_core::wav::pcm16_wav(&[3000, -1500].repeat(48_000), 2, CAB_SAMPLE_RATE);
+        let prepared = idle_under_starter(&wav, frames).unwrap();
+        let pcm = cab_wav_samples(&prepared).unwrap();
+        let join = frames * CAB_FRAME_BYTES;
+        assert!(pcm[..join - 38_400 * CAB_FRAME_BYTES]
+            .iter()
+            .all(|&v| v == 0));
+        let middle = join - 19_200 * CAB_FRAME_BYTES;
+        assert_eq!(&pcm[middle..middle + 2], &1500_i16.to_le_bytes());
+        assert_eq!(
+            &pcm[join - CAB_FRAME_BYTES..join],
+            &pcm[join..join + CAB_FRAME_BYTES]
+        );
+        assert_eq!(&pcm[join..], cab_wav_samples(&wav).unwrap());
+        assert!(idle_under_starter(&wav, usize::MAX).is_none());
+    }
+
+    #[test]
     fn cab_band_is_silent_for_the_intro_and_uses_the_prepared_loop() {
         let intro_frames = 9_600;
         let pcm: Vec<i16> = (0..12_000).flat_map(|i| [100 + i, -100 - i]).collect();
         let wav = ff_core::wav::pcm16_wav(&pcm, 2, CAB_SAMPLE_RATE);
         assert_eq!(cab_start_frames(&wav), Some(12_000));
-        let prepared = cab_band_with_preroll("engine_stereo/test", &wav, intro_frames).unwrap();
+        let prepared = cab_band_with_preroll("engine_stereo/idle", &wav, intro_frames).unwrap();
         let samples = cab_wav_samples(&prepared).unwrap();
         let silence_end = intro_frames * CAB_FRAME_BYTES;
         assert!(samples[..silence_end].iter().all(|&byte| byte == 0));
         assert_eq!(
             &samples[silence_end..],
-            cab_loop_samples("engine_stereo/test", &wav)
+            cab_loop_samples("engine_stereo/idle", &wav)
                 .unwrap()
                 .as_slice()
+        );
+    }
+
+    #[test]
+    fn diesel_preroll_leaves_new_and_legacy_loop_frames_intact() {
+        const KEY: &str = "diesel/fleet/idle";
+        let intro_frames = 9_600;
+        for length in [23 * 9_600, 96_000] {
+            let mut pcm = vec![0; length * 2];
+            pcm[..2].copy_from_slice(&[123, -456]);
+            pcm[(length - 1) * 2..].copy_from_slice(&[-321, 654]);
+            let wav = ff_core::wav::pcm16_wav(&pcm, 2, CAB_SAMPLE_RATE);
+            let prepared = cab_band_with_preroll(KEY, &wav, intro_frames).unwrap();
+            let samples = cab_wav_samples(&prepared).unwrap();
+            let silence_end = intro_frames * CAB_FRAME_BYTES;
+            assert_eq!(samples.len(), (intro_frames + length) * CAB_FRAME_BYTES);
+            assert!(samples[..silence_end].iter().all(|&byte| byte == 0));
+            assert_eq!(
+                &samples[silence_end..],
+                diesel_loop_samples(KEY, &wav).unwrap()
+            );
+        }
+
+        let wrong_layer = ff_core::wav::pcm16_wav(&vec![0; 19 * 9_600 * 2], 2, CAB_SAMPLE_RATE);
+        assert!(cab_band_with_preroll(KEY, &wrong_layer, intro_frames).is_none());
+        assert!(
+            cab_band_with_preroll("diesel/character/unknown", &wrong_layer, intro_frames).is_none()
         );
     }
 
@@ -500,6 +661,18 @@ mod tests {
         let wav = hearken::synth::wav_bytes(&[0.0; 10], 44_100);
         ff_core::assets_pack::register_generated_sound(key, wav.clone(), "wav");
         assert_eq!(clips.load(key).as_deref(), Some(&wav[..]));
+    }
+
+    #[test]
+    fn turbo_replacements_resolve_to_ogg_files() {
+        for key in [
+            ff_core::sim::turbo::TURBO_BLOWOFF_KEY,
+            ff_core::sim::turbo::TURBO_SPOOL_KEY,
+        ] {
+            let (bytes, extension) = FfClips::sfx(key).expect("turbo asset");
+            assert_eq!(extension, "ogg");
+            assert!(bytes.starts_with(b"OggS"), "{key} is not an Ogg file");
+        }
     }
 
     #[test]

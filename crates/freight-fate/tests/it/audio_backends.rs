@@ -15,13 +15,13 @@ use std::time::Duration;
 
 use ff_core::lane_guide_tone::{register_lane_guide_tone, LANE_GUIDE_TONE_KEY};
 use ff_core::music::ALL_MUSIC_TRACKS;
-use freight_fate::audio::*;
+use freight_fate::audio::{hearken_clips::FfClips, *};
 
-use hearken::audio::Call;
+use hearken::audio::{Call, ClipSource};
 
 use crate::audio_support::{
-    hearken_rig, recordings_rig, rig, shipped_music, shipped_sounds, sine_wav,
-    stereo_engine_band_count, wait_for, HearkenRig, IcyServer,
+    hearken_rig, local_music_track, recordings_rig, rig, shipped_music, shipped_sound_exists,
+    shipped_sounds, sine_wav, stereo_engine_band_count, wait_for, HearkenRig, IcyServer,
 };
 
 /// Every facade call must be safe regardless of backend.
@@ -186,7 +186,7 @@ fn test_engine_recordings_resolve_for_the_stereo_ring_and_one_shots() {
     if !shipped_sounds() {
         return;
     }
-    assert!(asset_bytes("engine/idle", SFX_EXTENSIONS).is_none());
+    assert!(!shipped_sound_exists("engine/idle"));
     for (key, _) in STEREO_ENGINE_BANDS {
         if let Some((_, ext)) = asset_bytes(key, SFX_EXTENSIONS) {
             assert_eq!(ext, "wav", "{key}");
@@ -235,18 +235,48 @@ fn test_asset_length_matches_a_real_decode_of_the_same_clip() {
     if !shipped_sounds() {
         return;
     }
-    for key in [
-        "driver/yawn",
-        "events/spike_strip",
-        "vehicle/signal_tone",
-        "vehicle/turn_signal_off",
-        "vehicle/bar_solid",
+    ff_core::cab_sounds::register_missing_cab_sounds(|key| has_shipped_asset(key, SFX_EXTENSIONS));
+    let mut clips = FfClips;
+    for (key, recording) in [
+        ("driver/yawn", Some("action/yawn")),
+        ("events/police_siren", Some("action/police_siren")),
+        ("cab/fog_cue", Some("action/fog_cue")),
+        ("cab/frost_cue", Some("action/frost_cue")),
+        ("cab/glass_clear", Some("action/glass_clear")),
+        ("events/spike_strip", Some("action/spike_strip")),
+        ("vehicle/signal_tone", None),
+        ("vehicle/turn_signal_off", Some("action/turn_signal_off")),
+        ("vehicle/bar_solid", None),
+        ("cab/rain_glass_light", Some("cab/drops_light")),
+        ("cab/rain_glass_medium", Some("cab/drops_medium")),
+        ("cab/rain_glass_ice", Some("cab/drops_ice")),
     ] {
-        let decoded = shipped_duration_s(key).unwrap();
+        let data = clips
+            .load(key)
+            .unwrap_or_else(|| panic!("missing playback clip for {key}"));
+        // Older packs may still play the legacy clip. When a replacement is
+        // installed, check the actual bytes before decoding the playing time.
+        if let Some((expected, _)) = recording.and_then(|key| asset_bytes(key, &["ogg"])) {
+            assert!(
+                data.as_ref() == expected.as_ref(),
+                "replacement not selected for {key}"
+            );
+        }
+        let decoded = hearken::audio::probe_clip(data)
+            .unwrap_or_else(|error| panic!("decoding {key}: {error}"))
+            .length_s
+            .unwrap_or_else(|| panic!("missing decoded length for {key}"));
+        if key == "events/police_siren" && asset_bytes("action/police_siren", &["ogg"]).is_some() {
+            let loop_end = freight_fate::states::driving_core::siren::SIREN_LOOP_END_S;
+            assert!(
+                decoded > loop_end,
+                "replacement siren ends before its release tail"
+            );
+        }
+        let measured = asset_length_s(key);
         assert!(
-            (asset_length_s(key) - decoded).abs() <= 0.01,
-            "{key}: header {} vs decode {decoded}",
-            asset_length_s(key)
+            (measured - decoded).abs() <= 0.01,
+            "{key}: header {measured} vs decode {decoded}",
         );
     }
 }
@@ -265,14 +295,16 @@ fn test_asset_length_covers_synthesized_cues_and_shrugs_at_unknown_keys() {
 
 #[test]
 fn test_hearken_music_never_loops_catalog_tracks() {
-    // Every catalog track has to open, which needs the music pack: with
-    // only a pointer there is no track to open and no looping to check.
+    // Exercise the real base catalog and any station available to the mixer.
     if !shipped_music() {
         return;
     }
     let mut r = hearken_rig();
     assert!(r.hearken().music_sound().is_none());
-    for track in ALL_MUSIC_TRACKS.iter() {
+    for track in ALL_MUSIC_TRACKS
+        .iter()
+        .filter(|track| local_music_track(&track.key))
+    {
         r.engine.play_music_with(&track.key, 123);
         r.hearken()
             .music_sound()
@@ -496,14 +528,11 @@ fn test_engine_voice_setting_switches_models_live() {
 }
 
 #[test]
-fn test_both_1600_jake_cuts_ship() {
-    // The jake A/B needs both cuts shipped -- the routing has nothing to
-    // route to otherwise. (The Python test looked in the loose tree; the
-    // Rust checkout carries them in the pack.)
+fn test_recorded_jake_ships_without_the_retired_synthesized_cuts() {
     if !shipped_sounds() {
         return;
     }
-    assert!(asset_bytes(JAKE_RECORDED_KEY, SFX_EXTENSIONS).is_some());
+    assert!(shipped_sound_exists(JAKE_RECORDED_KEY));
     for removed in [
         "engine/jake_1600_synth",
         "engine/jake_1200",
@@ -513,7 +542,7 @@ fn test_both_1600_jake_cuts_ship() {
         "engine/jake_2200",
     ] {
         assert!(
-            asset_bytes(removed, SFX_EXTENSIONS).is_none(),
+            !shipped_sound_exists(removed),
             "synthesized jake asset {removed} should be removed from shipped sounds"
         );
     }
@@ -805,6 +834,48 @@ fn test_stop_world_drops_the_scale_bed_and_lane_guide_tone() {
 }
 
 #[test]
+fn test_stop_world_clears_the_tire_material_before_a_menu() {
+    use freight_fate::audio::CH_TIRE_MATERIAL;
+
+    let Some(mut r) = recordings_rig() else {
+        return;
+    };
+    r.engine
+        .start_loop_with(CH_TIRE_MATERIAL, "vehicle/concrete_roll", 0.55, 400);
+    assert!(r.engine.backend().loop_entry(CH_TIRE_MATERIAL).is_some());
+    r.engine.stop_world();
+    assert!(r.engine.backend().loop_entry(CH_TIRE_MATERIAL).is_none());
+}
+
+#[test]
+fn test_stop_world_releases_all_parked_cab_power_loops() {
+    use freight_fate::audio::{
+        CH_APU, CH_APU_TRANSITION, CH_CAB_FAN, CH_REEFER, CH_REEFER_COMPRESSOR, CH_REEFER_ENGAGE,
+    };
+
+    let Some(mut r) = recordings_rig() else {
+        return;
+    };
+    let channels = [
+        CH_APU,
+        CH_APU_TRANSITION,
+        CH_CAB_FAN,
+        CH_REEFER,
+        CH_REEFER_COMPRESSOR,
+        CH_REEFER_ENGAGE,
+    ];
+    for channel in channels {
+        r.engine
+            .start_loop_with(channel, "ui/menu_select", 0.5, 400);
+        assert!(r.engine.backend().loop_entry(channel).is_some());
+    }
+    r.engine.stop_world();
+    for channel in channels {
+        assert!(r.engine.backend().loop_entry(channel).is_none());
+    }
+}
+
+#[test]
 fn test_hearken_horn_sustains_then_rings_out_on_release() {
     let Some(mut r) = recordings_rig() else {
         return;
@@ -1007,12 +1078,64 @@ fn test_truck_shift_prefers_the_cab_bank_and_keeps_the_existing_fallbacks() {
 }
 
 #[test]
+fn test_service_brake_prefers_the_new_bank_and_keeps_both_fallbacks() {
+    let new_cuts = [
+        "action/brake_apply_01",
+        "action/brake_apply_02",
+        "action/brake_apply_03",
+        "action/brake_apply_04",
+        "action/brake_apply_05",
+        "action/brake_apply_06",
+    ];
+    let old_cuts = ["vehicle/brake_clunk_01", "vehicle/brake_clunk_02"];
+    let available: Vec<_> = new_cuts.into_iter().chain(old_cuts).collect();
+    let (mut audio, played) = bank_facade(&available);
+    let gain = 0.525;
+    for _ in 0..12 {
+        audio.play_bank_with("vehicle/brake_clunk", "vehicle/brake_air", gain, 0.0);
+    }
+    let played = played.borrow();
+    for cycle in played.chunks_exact(new_cuts.len()) {
+        let mut keys: Vec<_> = cycle.iter().map(|(key, _)| key.as_str()).collect();
+        keys.sort_unstable();
+        assert_eq!(keys, new_cuts);
+    }
+    assert_eq!(played.len(), 12);
+    assert!(played.windows(2).all(|pair| pair[0].0 != pair[1].0));
+    assert!(played
+        .iter()
+        .all(|(_, volume)| (gain * BANK_JITTER.0..=gain * BANK_JITTER.1).contains(volume)));
+
+    let (mut audio, played) = bank_facade(&old_cuts);
+    audio.play_bank_with("vehicle/brake_clunk", "vehicle/brake_air", gain, 0.0);
+    assert!(old_cuts.contains(&played.borrow()[0].0.as_str()));
+
+    let (mut audio, played) = bank_facade(&[]);
+    audio.play_bank_with("vehicle/brake_clunk", "vehicle/brake_air", gain, 0.0);
+    assert_eq!(*played.borrow(), [("vehicle/brake_air".to_owned(), gain)]);
+}
+
+#[test]
 fn test_has_asset_caches_the_lookup() {
     let (mut a, _played) = bank_facade(&["vehicle/ebrake"]);
     assert!(a.has_asset("vehicle/ebrake"));
     assert!(!a.has_asset("vehicle/not_there"));
     a.set_asset_probe(Some(Box::new(|_key: &str| false)));
     assert!(a.has_asset("vehicle/ebrake")); // cached, not re-probed
+}
+
+#[test]
+fn a_burst_of_menu_movement_sounds_once_per_frame_without_swallowing_select() {
+    let (mut engine, played) = bank_facade(&[]);
+    for _ in 0..7 {
+        engine.play("ui/menu_move");
+    }
+    engine.play("ui/menu_select");
+    engine.update(1.0 / 60.0);
+    engine.play("ui/menu_move");
+    let log = played.borrow();
+    let keys: Vec<_> = log.iter().map(|(key, _)| key.as_str()).collect();
+    assert_eq!(keys, ["ui/menu_move", "ui/menu_select", "ui/menu_move"]);
 }
 
 #[test]
@@ -1054,25 +1177,71 @@ fn test_hearken_one_shots_play_to_their_end() {
 
 #[test]
 fn test_hearken_fading_loops_stay_alive_during_fade() {
-    let Some(mut r) = recordings_rig() else {
-        return;
-    };
-    r.engine.set_weather_with(Some("weather/rain_light"), 0.8);
-    assert!(!r.hearken().loop_channels().is_empty());
-    let channel = r.channel("weather/rain_light");
-    r.engine.set_weather(None); // 1200 ms fade-out
+    let key = "weather/test_mixer_fade";
+    ff_core::assets_pack::register_generated_sound(key, sine_wav(0.1, 1), "wav");
+    let mut r = hearken_rig();
+    r.engine.set_weather_with(Some(key), 0.8);
+    ff_core::assets_pack::unregister_generated_sound(key);
+    let channel = r.channel(key);
+    let sound = r
+        .hearken()
+        .pool()
+        .live()
+        .into_iter()
+        .find(|live| live.key == key)
+        .expect("weather loop is live")
+        .sound;
+
+    r.engine.update(1.2); // Finish the fade-in before measuring the fade-out.
+    let full_gain = r.rec.last_mix(channel).unwrap().gain;
+    assert!(full_gain > 0.0);
+
+    r.engine.set_weather(None);
     assert!(r.hearken().loop_channels().is_empty());
-    // The device owns the fade: a stop over 1200 ms, never a cut.
-    assert!(r
-        .rec
-        .calls()
-        .iter()
-        .any(|call| matches!(call, Call::Stop { channel: c, fade_ms: 1200 } if *c == channel)));
+    assert!(r.hearken().pool().is_playing(sound));
+    assert_eq!(r.rec.last_mix(channel).unwrap().gain, full_gain);
+
+    let mut previous_gain = full_gain;
+    for frame in 1..=23 {
+        // The game requests no rain every frame. This must leave the
+        // original fade progressing and the outgoing source alive.
+        r.engine.set_weather(None);
+        r.engine.update(0.05);
+        let gain = r.rec.last_mix(channel).unwrap().gain;
+        assert!(gain > 0.0 && gain < previous_gain, "frame {frame}: {gain}");
+        assert!(r.rec.is_playing(channel));
+        assert!(r.hearken().pool().is_playing(sound));
+        if frame == 12 {
+            assert!((gain / full_gain - std::f32::consts::FRAC_1_SQRT_2).abs() < 1e-5);
+        }
+        previous_gain = gain;
+    }
+    let stop_calls = |calls: Vec<Call>| {
+        calls
+            .into_iter()
+            .filter(|call| matches!(call, Call::Stop { channel: c, .. } if *c == channel))
+            .collect::<Vec<_>>()
+    };
+    assert!(stop_calls(r.rec.calls()).is_empty());
+
+    r.engine.set_weather(None);
+    r.engine.update(0.051); // Cross 1200 ms total.
+    assert!(!r.rec.is_playing(channel));
+    assert!(!r.hearken().pool().is_playing(sound));
     assert!(!r
-        .rec
-        .calls()
+        .hearken()
+        .pool()
+        .live()
         .iter()
-        .any(|call| matches!(call, Call::Stop { channel: c, fade_ms: 0 } if *c == channel)));
+        .any(|live| live.sound == sound));
+    assert!(r.rec.last_mix(channel).unwrap().gain < 1e-6);
+    assert_eq!(
+        stop_calls(r.rec.calls()),
+        [Call::Stop {
+            channel,
+            fade_ms: 0,
+        }]
+    );
 }
 
 #[test]
@@ -1095,7 +1264,7 @@ fn test_hearken_road_noise_rate_changes_with_speed() {
     };
     r.engine.set_road_noise(15.0);
     let rate = r.hearken().road_noise_rate().unwrap();
-    assert!((rate - 0.85).abs() < 1e-6);
+    assert!((rate - 0.93).abs() < 1e-6);
 }
 
 #[path = "audio_backend_jake.rs"]

@@ -373,7 +373,8 @@ impl DrivingState {
             } else {
                 format!("At {place}. Come to a stop.")
             };
-            let mut opts = SayEvent::new().valid(|| !live::stop_menu_open());
+            let mut opts =
+                SayEvent::new().valid(|| !live::stop_menu_open() && !live::stop_offer_open());
             opts.category = Some(SpeechCategory::Navigation);
             ctx.say_event_with(message, opts);
         }

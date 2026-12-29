@@ -127,21 +127,18 @@ ahead, left and right (`events/turn_*`); state line
 (`events/state_crossing`); toll charged (`events/toll_charged`); the driver's
 yawn (`driver/yawn`).
 
-**Enforcement** (7) -- the enforcement marker (`enforcement/signature`), the
-cue that arrives before a post can observe you; the police car going by (that
-same marker plus `traffic/trooper_pass` 0.2s behind it), which fires *after*
-the post and does not mean it was staffed; the siren
-(`events/police_siren`); inspection warning (`events/inspection_warning`);
-the weigh station approach bed (`poi/weigh_station_lane`, held); spike strip
-(`events/spike_strip`); CB chatter (`events/cb_radio_chatter`).
+**Enforcement** (7). The centered enforcement marker (`enforcement/signature`)
+sounds once before a staffed post can observe the truck. The police car
+going by (`traffic/trooper_pass`) sounds on the left after the post. The
+other entries are the siren (`events/police_siren`), inspection warning
+(`events/inspection_warning`), weigh station approach bed
+(`poi/weigh_station_lane`, held), spike strip (`events/spike_strip`) and
+CB chatter (`events/cb_radio_chatter`).
 
-The marker and the pass are two entries, not one, because conflating them is
-the mistake this catalog made first: the pass whoosh is deliberately hard to
-tell from a civilian one and arrives too late to act on, while the marker is
-the game's own guarantee that nothing tickets a driver it never spoke to.
-`enforcement/signature` is synthesized at runtime rather than shipped as a
-file, so the completeness scan has to union the generated keys or it cannot
-see the most important cue on this list.
+Preview the marker and the passing car separately. Only the marker gives
+advance warning. The sound pack supplies `action/signature` for the marker.
+The completeness scan includes its runtime key, `enforcement/signature`,
+which also has a generated fallback.
 
 **The load** (3) -- liquid surge in a tank trailer: the wash
 (`vehicle/liquid_wash`, held), the fore-aft strike (`vehicle/liquid_hit`) and

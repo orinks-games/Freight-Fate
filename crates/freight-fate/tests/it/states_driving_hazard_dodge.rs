@@ -479,8 +479,8 @@ fn with_nowhere_to_go_the_assist_acts_sooner_and_holds_the_truck_nearer() {
         somewhere.call
     );
 
-    // Sooner: the driver with nowhere to go is given exactly the tap change
-    // less, and the assist takes the truck that much earlier.
+    // The warning still budgets exactly the tap-change allowance. While
+    // there is room to ease in, the assist starts earlier with no lane.
     assert!(
         (somewhere.granted_s - (nowhere.granted_s + LANE_TAP_CHANGE_S)).abs() < 1e-6,
         "windows were {:.2} s with a lane and {:.2} s without",
@@ -507,6 +507,14 @@ fn with_nowhere_to_go_the_assist_acts_sooner_and_holds_the_truck_nearer() {
 
     // And both still resolve at the CAR's speed, not at a near stop.
     for run in [&nowhere, &somewhere] {
+        assert!(
+            run.nearest_gap_ft > 0.0,
+            "the truck overlapped the lead: {run:?}"
+        );
+        assert!(
+            (0.0..1.0).contains(&run.first_assist_pedal) && run.first_assist_pedal > 0.0,
+            "the assist skipped easing when there was room: {run:?}"
+        );
         assert!(
             run.bottom_mph > HAZARD_SAFE_MPH,
             "the truck was dragged to {:.1} mph for a car doing 45 on a {}-lane road",
@@ -541,6 +549,12 @@ fn the_emergency_brake_is_not_spent_on_an_ordinary_lead_vehicle() {
                 "the emergency application was spent catching a car doing {lead_mph:.0} on a \
                  {lanes}-lane road"
             );
+            if lead_mph == 10.0 {
+                assert!(
+                    run.assist_after_s <= 2.0 / 60.0 && run.first_assist_pedal == 1.0,
+                    "the lead started too close to ease into braking: {run:?}"
+                );
+            }
         }
     }
 }

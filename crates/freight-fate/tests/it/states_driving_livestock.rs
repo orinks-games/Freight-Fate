@@ -312,3 +312,188 @@ fn damage_to_the_cattle_is_said_of_the_cattle() {
     );
     assert!(!said.contains("shifted hard"), "{said}");
 }
+
+#[test]
+fn installed_cattle_sounds_keep_safety_warnings_and_stop_on_load_removal() {
+    use super::states_driving_engine_audio::{Calls, LoopCall, TrackingAudio};
+    use freight_fate::audio::CH_SURGE;
+    use std::{cell::RefCell, rc::Rc};
+
+    let mut app = TestApp::new();
+    let log = Rc::new(RefCell::new(Calls::default()));
+    app.ctx.audio = Box::new(TrackingAudio {
+        log: Rc::clone(&log),
+    });
+    app.ctx
+        .settings
+        .set_physics_mode(DrivingPhysicsMode::Realistic);
+    let mut d = a_cattle_drive(&mut app);
+    d.trip.truck.velocity_mps = 50.0 / 2.23694;
+    d.update_livestock(&mut app.ctx, DT);
+    d.trip.truck.last_decel_g = 0.45;
+    for _ in 0..36000 {
+        d.update_livestock(&mut app.ctx, DT);
+        if d.livestock().unwrap().footing == Footing::OneDown {
+            break;
+        }
+    }
+    assert_eq!(d.livestock().unwrap().footing, Footing::OneDown);
+    let spoken = app.event_lines().join(" | ");
+    assert_eq!(
+        spoken.matches("Cattle losing their footing.").count(),
+        1,
+        "{spoken}"
+    );
+    assert_eq!(
+        spoken.matches("One of the cattle is down.").count(),
+        1,
+        "{spoken}"
+    );
+    let calls = log.borrow();
+    assert_eq!(
+        calls
+            .played
+            .iter()
+            .filter(|(key, _)| key == "livestock/gate_hit")
+            .count(),
+        1
+    );
+    for key in [
+        "livestock/settled_loop",
+        "livestock/scramble_loop",
+        "livestock/down_loop",
+    ] {
+        assert!(
+            calls
+                .loops
+                .iter()
+                .any(|call| matches!(call, LoopCall::Start(CH_SURGE, found, 0.45) if found == key)),
+            "{key}"
+        );
+    }
+    drop(calls);
+    d.trip.truck.livestock = None;
+    d.update_livestock(&mut app.ctx, DT);
+    assert!(log.borrow().loops.contains(&LoopCall::Stop(CH_SURGE)));
+}
+
+#[test]
+fn absent_recordings_keep_both_warnings_and_cache_missing_beds() {
+    use freight_fate::audio::AudioEngine;
+    use freight_fate::states::driving_livestock::CattleBed;
+    let mut app = TestApp::new();
+    let mut audio = AudioEngine::from_preference("none");
+    audio.set_asset_probe(Some(Box::new(|_| false)));
+    app.ctx.audio = Box::new(audio);
+    app.ctx
+        .settings
+        .set_physics_mode(DrivingPhysicsMode::Realistic);
+    let mut d = a_cattle_drive(&mut app);
+    d.trip.truck.velocity_mps = 50.0 / 2.23694;
+    d.update_livestock(&mut app.ctx, DT);
+    assert_eq!(
+        d.livestock_bed,
+        CattleBed::Unavailable("livestock/settled_loop")
+    );
+    d.trip.truck.last_decel_g = 0.45;
+    for _ in 0..36000 {
+        d.update_livestock(&mut app.ctx, DT);
+        if d.livestock().unwrap().footing == Footing::OneDown {
+            break;
+        }
+    }
+    assert_eq!(d.livestock().unwrap().footing, Footing::OneDown);
+    assert_eq!(
+        d.livestock_bed,
+        CattleBed::Unavailable("livestock/down_loop")
+    );
+    let spoken = app.event_lines().join(" | ");
+    assert_eq!(
+        spoken.matches("Cattle losing their footing.").count(),
+        1,
+        "{spoken}"
+    );
+    assert_eq!(
+        spoken.matches("One of the cattle is down.").count(),
+        1,
+        "{spoken}"
+    );
+    d.stop_livestock_cues(&mut app.ctx);
+    assert_eq!(d.livestock_bed, CattleBed::Stopped);
+    d.update_livestock(&mut app.ctx, DT);
+    assert_eq!(
+        d.livestock_bed,
+        CattleBed::Unavailable("livestock/down_loop")
+    );
+}
+
+#[test]
+fn partial_pack_stops_the_previous_bed_without_stopping_another_load() {
+    use freight_fate::audio::{AudioBackend, AudioEngine, Buses, CH_SURGE};
+    use freight_fate::states::driving_livestock::CattleBed;
+    use std::{any::Any, cell::RefCell, rc::Rc};
+
+    struct Backend {
+        buses: Buses,
+        calls: Rc<RefCell<Vec<String>>>,
+    }
+    impl AudioBackend for Backend {
+        fn name(&self) -> &'static str {
+            "cattle test"
+        }
+        fn enabled(&self) -> bool {
+            true
+        }
+        fn buses(&self) -> &Buses {
+            &self.buses
+        }
+        fn buses_mut(&mut self) -> &mut Buses {
+            &mut self.buses
+        }
+        fn as_any(&self) -> &dyn Any {
+            self
+        }
+        fn as_any_mut(&mut self) -> &mut dyn Any {
+            self
+        }
+        fn start_loop(&mut self, channel: u32, key: &str, _: f64, _: u32) {
+            if channel == CH_SURGE {
+                self.calls.borrow_mut().push(key.to_owned());
+            }
+        }
+        fn stop_loop(&mut self, channel: u32, _: u32) {
+            if channel == CH_SURGE {
+                self.calls.borrow_mut().push("stop".into());
+            }
+        }
+    }
+    let mut app = TestApp::new();
+    let calls = Rc::new(RefCell::new(Vec::new()));
+    let mut audio = AudioEngine::with_backend(Box::new(Backend {
+        buses: Buses::new(),
+        calls: Rc::clone(&calls),
+    }));
+    audio.set_asset_probe(Some(Box::new(|key| key == "livestock/settled_loop")));
+    app.ctx.audio = Box::new(audio);
+    let mut d = a_cattle_drive(&mut app);
+    d.update_livestock(&mut app.ctx, DT);
+    d.trip
+        .truck
+        .livestock
+        .as_mut()
+        .unwrap()
+        .stage(None, Some(Footing::OneDown), None, None, None);
+    d.update_livestock(&mut app.ctx, DT);
+    for _ in 0..10 {
+        d.update_livestock(&mut app.ctx, DT);
+    }
+    assert_eq!(
+        d.livestock_bed,
+        CattleBed::Unavailable("livestock/down_loop")
+    );
+    assert_eq!(&*calls.borrow(), &["livestock/settled_loop", "stop"]);
+    d.trip.truck.livestock = None;
+    d.update_livestock(&mut app.ctx, DT);
+    d.stop_livestock_cues(&mut app.ctx);
+    assert_eq!(&*calls.borrow(), &["livestock/settled_loop", "stop"]);
+}

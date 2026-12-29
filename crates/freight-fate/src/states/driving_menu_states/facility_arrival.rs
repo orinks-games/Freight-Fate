@@ -8,6 +8,7 @@
 
 use ff_core::models::business::{build_business_settlement, SettlementTerms};
 use ff_core::models::doubles::{doubles_break_line, doubles_break_text};
+use ff_core::models::freight_handling::FreightHandling;
 use ff_core::models::trailer_yard::{delivery_plan, DeliveryPlan};
 use ff_core::music::{select_menu_music_sequence, MenuMusicProfile};
 use ff_core::pyfmt::{fmt_f, fmt_grouped, round_py_n};
@@ -19,17 +20,19 @@ use crate::discord_presence::PresenceState;
 use crate::impl_state_for_menu;
 use crate::states::base::{Menu, MenuCore, MenuItem, TimedMessageState};
 use crate::states::city_pickup::sync_facility_engine_audio;
+use crate::states::dock_weather::{DockPrecipitation, DockRain};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::{
     advance_on_duty_clock_at, carrier_accessorial_charges, has_weigh_station_transponder, hos,
     hos_mut_of, hos_of, is_owner_operator, profile_of, wallet_delta, FacilityEngine,
-    DOCKING_MAX_MPH, UNLOADING_WAIT_S,
+    DOCKING_MAX_MPH,
 };
 use crate::states::driving_menu_states::{keep_rows, settlement_hours, DriveRef};
 
 pub struct FacilityArrivalState {
     menu: MenuCore<Self>,
     driving: DriveRef,
+    dock_rain: Option<DockRain>,
 }
 
 const FACILITY_INTRO_HELP: &str = "Arrows navigate, Enter selects.";
@@ -41,6 +44,7 @@ impl FacilityArrivalState {
                 .with_open_sound(Some("facility/dock_gate"))
                 .with_intro_help(FACILITY_INTRO_HELP),
             driving: DriveRef::active(ctx),
+            dock_rain: None,
         }
     }
 
@@ -51,6 +55,7 @@ impl FacilityArrivalState {
                 .with_open_sound(Some("facility/dock_gate"))
                 .with_intro_help(FACILITY_INTRO_HELP),
             driving,
+            dock_rain: None,
         }
     }
 
@@ -71,7 +76,8 @@ impl FacilityArrivalState {
     }
 
     fn announce_over_drive(&mut self, ctx: &mut GameContext, driving: &mut DrivingState) {
-        ctx.set_ambient(Some(facility_ambient_key(&driving.job.destination_type)));
+        let precipitation = DockPrecipitation::from_trip(&mut driving.trip.weather);
+        self.play_facility_beds(ctx, &driving.job.destination_type, precipitation);
         // "Pulling into X." was the line just before (owner, 2026-11-04);
         // the menu opens on its first row.
         let current = self.current_text(ctx);
@@ -82,6 +88,16 @@ impl FacilityArrivalState {
             text => format!(" {text}"),
         };
         ctx.say(&format!("{current}{doubles}"));
+    }
+
+    fn play_facility_beds(
+        &mut self,
+        ctx: &mut GameContext,
+        facility_type: &str,
+        precipitation: DockPrecipitation,
+    ) {
+        ctx.set_ambient(Some(facility_ambient_key(facility_type)));
+        self.dock_rain = DockRain::enter(ctx, Some(precipitation), facility_type);
     }
 
     pub fn facility(&self, ctx: &mut GameContext) -> String {
@@ -189,10 +205,15 @@ impl FacilityArrivalState {
             ctx.say("Stop before docking.");
             return;
         }
-        let (weight_tons, cargo_label) = self
-            .driving
-            .read(|d| (d.job.weight_tons, d.job.spoken_cargo_label().to_string()))
-            .unwrap_or_default();
+        let Some((weight_tons, cargo_label, handling)) = self.driving.read(|d| {
+            (
+                d.job.weight_tons,
+                d.job.spoken_cargo_label().to_string(),
+                FreightHandling::delivery(d.job.cargo, plan.is_drop_hook()),
+            )
+        }) else {
+            return;
+        };
         self.driving.read(|d| {
             d.trip.truck.throttle = 0.0;
             d.trip.truck.brake = 1.0;
@@ -303,8 +324,8 @@ impl FacilityArrivalState {
             )
         };
         ctx.replace_state(
-            TimedMessageState::new(title, &message, status, UNLOADING_WAIT_S, complete)
-                .sound_key(Some("poi/dock_and_deliver")),
+            TimedMessageState::freight_handling(title, &message, status, handling, complete)
+                .with_dock_rain(self.dock_rain.take()),
         );
     }
 
@@ -492,15 +513,31 @@ impl Menu for FacilityArrivalState {
     }
 
     fn announce_entry(&mut self, ctx: &mut GameContext) {
-        let destination_type = self
-            .driving
-            .read(|d| d.job.destination_type.clone())
-            .unwrap_or_default();
-        ctx.set_ambient(Some(facility_ambient_key(&destination_type)));
+        if let Some((destination_type, precipitation)) = self.driving.read(|d| {
+            (
+                d.job.destination_type.clone(),
+                DockPrecipitation::from_trip(&mut d.trip.weather),
+            )
+        }) {
+            self.play_facility_beds(ctx, &destination_type, precipitation);
+        } else {
+            ctx.set_ambient(Some(facility_ambient_key("")));
+        }
         let facility = self.facility(ctx);
         let current = self.current_text(ctx);
         let doubles = self.doubles_clause();
         ctx.say(&format!("At {facility}. {current}{doubles}"));
+    }
+
+    fn on_app_return(&mut self, ctx: &mut GameContext) {
+        if let Some(rain) = &self.dock_rain {
+            rain.play(ctx);
+        }
+        self.speak_current(ctx);
+    }
+
+    fn exit(&mut self, ctx: &mut GameContext) {
+        DockRain::stop(&mut self.dock_rain, ctx);
     }
 
     fn presence(&self, _ctx: &GameContext) -> Option<PresenceState> {

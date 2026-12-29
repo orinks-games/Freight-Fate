@@ -90,7 +90,11 @@ impl DrivingState {
         let top_rpm = JAKE_MAX_RPM - 2.0 * DESCENT_RPM_GUARD;
         let top_mps = top_rpm / 60.0 / ratio * std::f64::consts::TAU * truck.specs.wheel_radius_m;
         let top_mph = top_mps * 2.23694;
-        top_mph < self.descent_hold_mph() - AUTO_JAKE_UNDER_MPH
+        // The driver can have 30 set while cruise is holding 20 through a
+        // hairpin. Compare the gear with the speed the truck can use here.
+        let target = self.descent_hold_mph();
+        let held = self.cruise_held_mph.unwrap_or(target).min(target);
+        top_mph < held - AUTO_JAKE_UNDER_MPH
     }
 
     /// The safe descent speed for the hill under and just ahead of the

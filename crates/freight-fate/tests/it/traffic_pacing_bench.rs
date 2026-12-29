@@ -39,6 +39,8 @@ pub struct Outcome {
     pub hazards: usize,
     pub real_s: f64,
     pub game_s: f64,
+    pub min_same_lane_gap_mi: f64,
+    pub overtook_in_other_lane: bool,
     /// Real seconds from the first spoken traffic line to the hazard call
     /// ("Brake!"), or None when either never came.
     pub call_to_hazard_s: Option<f64>,
@@ -133,6 +135,8 @@ pub fn run(name: &str, meet: Meet, scale: f64, grade_pct: f64, loaded: bool) -> 
     let mut first_call: Option<f64> = None;
     let mut hazard_at: Option<f64> = None;
     let mut braking_started: Option<f64> = None;
+    let mut min_same_lane_gap_mi = gap_mi;
+    let mut overtook_in_other_lane = false;
     let mut seen = 0usize;
     let limit_s = 600.0;
     while real_s < limit_s {
@@ -187,11 +191,12 @@ pub fn run(name: &str, meet: Meet, scale: f64, grade_pct: f64, loaded: bool) -> 
             _ => lead_mph,
         };
         let hold_speed = !matches!(meet, Meet::Braking { .. });
-        let passed = harness.with_drive(move |d, _| {
+        let traffic = harness.with_drive(move |d, _| {
             let position = d.trip.position_mi;
-            let Some(v) = d.trip.traffic_manager.vehicles.first_mut() else {
-                return true;
-            };
+            let lane = d.lane.lane;
+            let v = d.trip.traffic_manager.vehicles.first_mut()?;
+            let gap = v.position_mi - position;
+            let same_lane = v.lane == lane;
             v.target_speed_mph = target;
             v.limit_share = None;
             if hold_speed {
@@ -200,9 +205,17 @@ pub fn run(name: &str, meet: Meet, scale: f64, grade_pct: f64, loaded: bool) -> 
             if !matches!(meet, Meet::Merging { .. }) {
                 v.lane = 0;
             }
-            v.position_mi < position - 0.3
+            Some((gap, same_lane))
         });
-        if passed {
+        let Some((gap, same_lane)) = traffic else {
+            break;
+        };
+        if same_lane && !overtook_in_other_lane {
+            min_same_lane_gap_mi = min_same_lane_gap_mi.min(gap);
+        } else if !same_lane && gap < 0.0 {
+            overtook_in_other_lane = true;
+        }
+        if gap < -0.3 {
             break;
         }
         // Once settled behind the lead, the case has said what it can.
@@ -210,7 +223,7 @@ pub fn run(name: &str, meet: Meet, scale: f64, grade_pct: f64, loaded: bool) -> 
             d.hazard_deadline.is_none()
                 && d.trip
                     .traffic_context()
-                    .is_some_and(|c| c.closing_mph < 0.5 && c.gap_seconds() < 8.0)
+                    .is_some_and(|c| c.closing_mph < 0.5 && c.gap_mi > 0.0 && c.gap_seconds() < 8.0)
                 && d.truck().speed_mph() > 0.5
         });
         let braking_case = matches!(meet, Meet::Braking { .. });
@@ -229,6 +242,8 @@ pub fn run(name: &str, meet: Meet, scale: f64, grade_pct: f64, loaded: bool) -> 
         hazards: lines.iter().filter(|l| l.contains("Brake!")).count(),
         real_s,
         game_s,
+        min_same_lane_gap_mi,
+        overtook_in_other_lane,
         call_to_hazard_s: first_call.zip(hazard_at).map(|(a, b)| b - a),
         lines,
     }
@@ -354,24 +369,48 @@ fn at_ten_times_a_stopped_queue_is_met_without_a_brake_call() {
 
 #[test]
 fn a_slow_vehicle_lane_keeping_will_pass_does_not_hold_the_clock() {
-    // With a lane open, lane keeping on full goes round on the hazard call,
-    // whose deadline is already real seconds: the clock stays at pace.
+    // This approach used to stay at pace even without the hazard call that
+    // would have started the move. Cruise drove through the back of the lead.
+    for (mph, gap_mi) in [(45.0, 2.0), (66.0, 0.42)] {
+        let out = run(
+            "Pacing Passable",
+            Meet::Passable { mph, gap_mi },
+            20.0,
+            0.0,
+            true,
+        );
+        let transcript = out.lines.join("\n");
+        assert_eq!(out.collisions, 0, "{transcript}");
+        assert!(
+            out.overtook_in_other_lane && out.min_same_lane_gap_mi > 0.0,
+            "the truck did not clear the original lane before overtaking: {out:?}"
+        );
+        assert!(
+            out.game_s / out.real_s > 15.0,
+            "the clock was held for a vehicle the truck passed: {:.0} game s in {:.0} real s\n{transcript}",
+            out.game_s,
+            out.real_s
+        );
+    }
+}
+
+#[test]
+fn at_twenty_times_cruise_follows_when_there_is_no_passing_lane() {
     let out = run(
-        "Pacing Passable",
-        Meet::Passable {
-            mph: 45.0,
-            gap_mi: 2.0,
+        "Pacing Follow",
+        Meet::Slow {
+            mph: 66.0,
+            gap_mi: 0.42,
         },
         20.0,
         0.0,
         true,
     );
-    let transcript = out.lines.join("\n");
-    assert_eq!(out.collisions, 0, "{transcript}");
+    assert_eq!(out.collisions, 0, "{out:?}");
     assert!(
-        out.game_s / out.real_s > 15.0,
-        "the clock was held for a vehicle the truck passed: {:.0} game s in {:.0} real s\n{transcript}",
-        out.game_s,
-        out.real_s
+        !out.overtook_in_other_lane
+            && out.min_same_lane_gap_mi > 0.0
+            && out.min_same_lane_gap_mi < 0.15,
+        "the truck did not close and settle without touching the lead: {out:?}"
     );
 }

@@ -1,6 +1,6 @@
 //! The tires' song: the low hum of an open steel grate bridge deck.
 //!
-//! Its pitch follows speed. Grooved concrete is quiet.
+//! Its pitch follows speed. Concrete texture belongs to the rolling tire bed.
 //!
 //! [`TireSong::next`] is the only place the song moves. Nothing here is
 //! spoken: a thing with its own sound is not announced.

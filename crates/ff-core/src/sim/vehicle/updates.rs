@@ -147,7 +147,17 @@ impl TruckState {
             // once reached so engagement is a clunk, not a jump. The old
             // target was the LOWER of current and road rpm, so a downshift
             // sat at the old note for its whole second and then leapt.
-            let wheel_rps = self.velocity_mps.abs() / (2.0 * PI * s.wheel_radius_m);
+            // Under the service brake the shafts need to agree when the clutch
+            // closes. Chasing current wheel speed can fuel a blip even when
+            // the truck will be below idle in the new gear by then. Recompute
+            // from this frame's actual deceleration so easing off still works.
+            let braking_shift = tr.automatic && self.brake > 0.01 && self.throttle <= 0.05;
+            let engagement_mps = if braking_shift {
+                (self.velocity_mps.abs() - self.last_decel_g * G * tr.shift_timer).max(0.0)
+            } else {
+                self.velocity_mps.abs()
+            };
+            let wheel_rps = engagement_mps / (2.0 * PI * s.wheel_radius_m);
             let road_rpm = wheel_rps * 60.0 * ratio.abs();
             let sync = s
                 .idle_rpm
@@ -156,18 +166,33 @@ impl TruckState {
             let rpm_per_s = |net_torque_nm: f64| {
                 net_torque_nm.max(0.0) / ENGINE_ROTATING_INERTIA_KG_M2 * 60.0 / (2.0 * PI)
             };
-            if self.rpm < sync {
-                // The blip: fueled up, unloaded, against its own friction.
+            let delta = sync - self.rpm;
+            let rate = if delta > 0.0 {
                 let fuel_nm =
                     SHIFT_SYNC_FUEL_FRACTION * self.torque_at(self.rpm).max(drag_nm * 2.0);
-                let rate = rpm_per_s(fuel_nm - drag_nm);
-                self.rpm = sync.min(self.rpm + rate * dt);
+                rpm_per_s(fuel_nm - drag_nm)
             } else {
-                // The fall: throttle closed, the engine brake pulling it down.
                 let brake_nm = SHIFT_SYNC_BRAKE_FRACTION * s.engine_brake_torque_nm;
-                let rate = rpm_per_s(drag_nm + brake_nm);
-                self.rpm = sync.max(self.rpm - rate * dt);
+                rpm_per_s(drag_nm + brake_nm)
+            };
+            // Ease off as the shafts approach sync instead of spending most
+            // of the shift at the new rpm. Keep each engine's torque limit
+            // and the driver's own manual blip. The falling target under
+            // braking needs less fuel than a powered downshift.
+            let mut step = rate * dt;
+            if tr.automatic {
+                let taper = if delta <= 0.0 {
+                    2.0
+                } else if braking_shift {
+                    1.6
+                } else {
+                    // Assumed calibration: start at the mean rate on a weak
+                    // engine and up to three times that on a strong one.
+                    (rate / 930.0).clamp(1.0, 3.0)
+                };
+                step = step.min(delta.abs() * taper * dt / tr.shift_timer);
             }
+            self.rpm += delta.signum() * step.min(delta.abs());
             return;
         }
         if coupled {
@@ -212,9 +237,14 @@ impl TruckState {
                         self.transmission.kickdown();
                     }
                 }
-                self.rpm = s
-                    .idle_rpm
-                    .max(s.idle_rpm + (s.max_rpm - s.idle_rpm) * self.throttle * 0.3);
+                self.follow_launch_clutch(dt, road_rpm);
+            } else if road_rpm < self.launch_rpm()
+                && self.rpm <= self.launch_rpm()
+                && ratio.abs() >= self.transmission.ratio_for(3).abs()
+            {
+                // The wheels have crossed idle but have not caught the slipping
+                // clutch yet. Do not drop the crank back to idle for one frame.
+                self.follow_launch_clutch(dt, road_rpm);
             } else {
                 // Road-driven: a downgrade can push past the governor, and
                 // that overspeed (not governed running) is what wears the
@@ -224,6 +254,22 @@ impl TruckState {
         } else {
             self.step_free_rev(dt);
         }
+    }
+
+    fn launch_rpm(&self) -> f64 {
+        self.specs.idle_rpm
+            + (self.specs.max_rpm - self.specs.idle_rpm) * self.throttle.clamp(0.0, 1.0) * 0.3
+    }
+
+    fn follow_launch_clutch(&mut self, dt: f64, road_rpm: f64) {
+        let target = self.launch_rpm();
+        let rate = if target > self.rpm {
+            FREE_REV_RISE_RATE
+        } else {
+            FREE_REV_FALL_RATE
+        };
+        self.rpm += (target - self.rpm) * (1.0 - (-rate * dt.max(0.0)).exp());
+        self.rpm = self.rpm.max(road_rpm).max(self.specs.idle_rpm);
     }
 
     /// At rest with the parking brake set the engine can rev independently
@@ -340,7 +386,7 @@ impl TruckState {
         self.fuel_gal = (self.fuel_gal - burn * dt * self.fuel_burn_mult).max(0.0);
         if self.fuel_gal <= 0.0 {
             self.stop_engine();
-            self.reefer_on = false;
+            self.stop_reefer();
             self.apu_on = false;
         }
     }
@@ -362,7 +408,7 @@ impl TruckState {
         self.fuel_gal -= burned;
         if self.fuel_gal <= 0.0 {
             self.stop_engine();
-            self.reefer_on = false;
+            self.stop_reefer();
             self.apu_on = false;
         }
         burned

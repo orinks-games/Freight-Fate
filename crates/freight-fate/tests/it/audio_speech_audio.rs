@@ -6,7 +6,7 @@
 use ff_core::music::ALL_MUSIC_TRACKS;
 use freight_fate::audio::{asset_bytes, Audio, VolumeUpdate, MUSIC_EXTENSIONS};
 
-use crate::audio_support::{rig, shipped_music};
+use crate::audio_support::{local_music_track, rig, shipped_music};
 
 #[test]
 fn test_audio_engine_headless_noops() {
@@ -37,11 +37,42 @@ fn test_music_tracks_exist() {
     if !shipped_music() {
         return;
     }
-    for track in ALL_MUSIC_TRACKS.iter() {
+    for track in ALL_MUSIC_TRACKS
+        .iter()
+        .filter(|track| local_music_track(&track.key))
+    {
         assert!(
             asset_bytes(&format!("music/{}", track.key), MUSIC_EXTENSIONS).is_some(),
             "{}",
             track.key
         );
+    }
+}
+
+#[test]
+fn every_present_station_pack_contains_its_catalog_tracks() {
+    use ff_core::assets_pack::{default_pack_dir, pack_available, PackSlot};
+    use ff_core::radio_packs::{pack_for_key, RadioPack};
+
+    // Open individual packs locally, without installing a station into
+    // the shared mixer or starting any downloads during tests.
+    for pack in RadioPack::ALL {
+        let path = default_pack_dir().join(pack.file());
+        if !pack_available(&path) {
+            continue;
+        }
+        let slot = PackSlot::for_pack(pack);
+        slot.point(&path);
+        for track in ALL_MUSIC_TRACKS
+            .iter()
+            .filter(|t| pack_for_key(&t.key) == Some(pack))
+        {
+            assert!(
+                slot.has_key("music/", &track.key),
+                "{} missing {}",
+                pack.file(),
+                track.key
+            );
+        }
     }
 }

@@ -919,6 +919,11 @@ impl PlayerInputFrame<'_> {
         }
     }
 
+    /// Snapshot for Hearken's screen inspector without consuming speech.
+    pub fn screen_lines(&self) -> Vec<String> {
+        self.app.visible_lines()
+    }
+
     /// The rows of the menu on screen and which has focus, read the same
     /// way the playtest harness reads them (off the rendered lines), or
     /// `None` when the current screen is not a menu. A value snapshot, in
@@ -2088,6 +2093,16 @@ impl App {
             InputEvent::KeyDown {
                 key, mods, repeat, ..
             } => {
+                // A timed freight action can finish while its select key is
+                // still held. Require a new press before the next menu acts.
+                if matches!(key, Key::Return | Key::Space | Key::KpEnter)
+                    && self.ctx.suppress_held_menu_choice
+                {
+                    if *repeat {
+                        return;
+                    }
+                    self.ctx.suppress_held_menu_choice = false;
+                }
                 // After a menu closes, a key held there may still repeat.
                 // The cab needs a fresh press before it can use that key.
                 if *repeat && !self.ctx.input.physically_down(*key) && self.ctx.top_is_driving() {
@@ -2495,9 +2510,6 @@ impl App {
                 self.ctx.running = false;
             }
         }
-        if let Some(mut watch) = self.loop_watch.take() {
-            watch.shutdown();
-        }
         self.shutdown();
     }
 
@@ -2507,6 +2519,10 @@ impl App {
         // a player actually waits on reads as hours (Jessie's log, 2026-09-01:
         // "quit: saved 13292556 ms" for a save that took 700).
         boot_timing::mark("quit: requested");
+        if let Some(mut watch) = self.loop_watch.take() {
+            watch.shutdown();
+            boot_timing::mark("quit: loop watch");
+        }
         // No career save here. Every exit from the terminal (Escape, "Quit to
         // main menu", the close button's confirmation) saves on its way out,
         // a drive can only be saved at a stop, and the title has nothing new.

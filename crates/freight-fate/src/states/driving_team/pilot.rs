@@ -157,6 +157,35 @@ impl DrivingState {
         pilot.beat_s = KEY_BEAT_S;
     }
 
+    /// Use the same fine adjustment as Ctrl with a cruise key when a full
+    /// step would immediately require correcting back the other way. A 95 km/h
+    /// limit, for instance, falls between 55 and 60 on the miles dial.
+    fn pilot_adjust_cruise(
+        &mut self,
+        ctx: &mut GameContext,
+        pilot: &mut Pilot,
+        set: f64,
+        limit: f64,
+    ) {
+        let low = limit - CRUISE_SET_MARGIN_MPH;
+        let high = limit + 0.5;
+        let (direction, action) = if set < low {
+            (1, Action::CruiseUp)
+        } else if set > high {
+            (-1, Action::CruiseDown)
+        } else {
+            return;
+        };
+        let next = cruise_step_target_in(set, direction, false, ctx.settings.imperial());
+        if (direction > 0 && next > high) || (direction < 0 && next < low) {
+            log::info!(target: TRANSCRIPT_TARGET, "[co-driver] fine adjustment {action:?}");
+            self.adjust_cruise(ctx, direction, true);
+            pilot.beat_s = KEY_BEAT_S;
+        } else {
+            self.pilot_press(ctx, pilot, action);
+        }
+    }
+
     /// The pedals for this frame, or why the co-driver hands back.
     fn pilot_decide(
         &mut self,
@@ -394,20 +423,10 @@ impl DrivingState {
             }
         } else {
             pilot.accel_s = 0.0;
-            let low_set = self
-                .cruise_mph
-                .is_some_and(|set| set < limit - CRUISE_SET_MARGIN_MPH);
-            // A lower limit ahead of a set speed taken under a higher one: the
-            // set speed comes down to it. Crossing into Indiana's 65 for
-            // trucks, the co-driver held the 70 set in Illinois (agent
-            // drive, 2026-10-26).
-            let high_set = self.cruise_mph.is_some_and(|set| set > limit + 0.5);
             let open_road = zone.is_none() && self.ramp_mi.is_none() && !self.exit_signal_on;
             if open_road && pilot.beat_s == 0.0 {
-                if low_set {
-                    self.pilot_press(ctx, pilot, Action::CruiseUp);
-                } else if high_set {
-                    self.pilot_press(ctx, pilot, Action::CruiseDown);
+                if let Some(set) = self.cruise_mph {
+                    self.pilot_adjust_cruise(ctx, pilot, set, limit);
                 }
             }
         }

@@ -23,7 +23,7 @@ use std::cell::RefCell;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::rc::Rc;
 use std::sync::Arc;
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use ff_core::achievements::{award, AchievementAward};
 use ff_core::data::world::World;
@@ -33,7 +33,7 @@ use ff_core::models::economy::Economy;
 use ff_core::models::profile::Profile;
 use ff_core::music_synth::SynthWorker;
 use ff_core::playtest_levers::LeverContext;
-use ff_core::settings::Settings;
+use ff_core::settings::{ListeningMode, Settings};
 use ff_core::sim::real_fuel_price::FuelPriceProvider;
 use ff_core::sim::real_traffic::RealTrafficProvider;
 use ff_core::sim::real_weather::RealWeatherProvider;
@@ -239,6 +239,7 @@ pub struct GameContext {
     pub clipboard: Box<dyn Clipboard>,
     pub services: Services,
     pub input: HeldKeys,
+    pub(crate) suppress_held_menu_choice: bool,
     /// What the touch holds keep pressed (gas, brake, steering and the
     /// rest), read beside the keys by [`GameContext::control_held`].
     pub touch_holds: ff_core::touch_holds::TouchHolds,
@@ -264,6 +265,8 @@ pub struct GameContext {
     /// keys the player presses, and forced lines such as the co-driver's
     /// summon, still speak.
     pub co_driver_away: bool,
+    /// Exterior cameras leave the driver voice and dashboard in the cab.
+    pub(crate) exterior_drive: bool,
     /// The stack index of a drive running under a screen that keeps it
     /// running (`State::keeps_drive_running`), set only for the length of
     /// that drive's update. While set, the player's keys and pads are hidden
@@ -314,6 +317,7 @@ pub struct GameContext {
     music_rotation_track: Option<String>,
     music_rotation_elapsed_s: f64,
     music_rotation_duration_s: f64,
+    listening_preview: Option<(&'static str, Instant)>,
     /// Renders synthesized pieces off the loop; shut down in `App::shutdown`.
     pub synth_worker: SynthWorker,
 
@@ -404,6 +408,7 @@ impl GameContext {
             clipboard: parts.clipboard,
             services: parts.services,
             input: HeldKeys::default(),
+            suppress_held_menu_choice: false,
             touch_holds: Default::default(),
             toggle_pedal: Default::default(),
             toggle_pedal_source: None,
@@ -412,6 +417,7 @@ impl GameContext {
             speech_requested: false,
             result_leads: false,
             co_driver_away: false,
+            exterior_drive: false,
             covered_drive: None,
             co_driver_fast_forward: false,
             copy_focus_key: None,
@@ -429,6 +435,7 @@ impl GameContext {
             music_rotation_track: None,
             music_rotation_elapsed_s: 0.0,
             music_rotation_duration_s: 0.0,
+            listening_preview: None,
             synth_worker: SynthWorker::start(),
             real_weather: None,
             real_traffic: None,
@@ -768,6 +775,7 @@ impl GameContext {
             paces_main_speech,
             is_driving,
         });
+        self.sync_cue_mute();
         if should_enter {
             self.enter_now_or_later(&shared);
         }
@@ -782,6 +790,7 @@ impl GameContext {
         self.release_toggle_pedal();
         self.input.clear_pulses();
         if let Some(entry) = self.stack.pop() {
+            self.sync_cue_mute();
             if should_exit {
                 self.exit_now_or_later(&entry.state);
             }
@@ -985,7 +994,50 @@ impl GameContext {
         };
         self.audio.set_volumes(&update);
         self.audio
-            .set_engine_voice(self.settings.engine_voice == "classic");
+            .set_engine_voice_mode(self.settings.engine_voice_mode());
+        self.apply_listening_mode();
+    }
+
+    pub(crate) fn apply_listening_mode(&mut self) {
+        self.audio
+            .set_listening_mode(self.settings.listening_mode());
+    }
+
+    pub(crate) fn preview_listening_mode(&mut self) {
+        let now = Instant::now();
+        if self.listening_preview.is_some_and(|(_, until)| now < until) {
+            return;
+        }
+        let key = match self.settings.listening_mode() {
+            ListeningMode::Headphones => "traffic/listen_headphones",
+            ListeningMode::Speakers | ListeningMode::Mono => "traffic/listen_speakers",
+        };
+        if !self.audio.has_asset(key) {
+            self.say("The listening test sound is unavailable.");
+            return;
+        }
+        self.stop_listening_preview();
+        self.audio.play_if_idle(key, 1.0, 0.0);
+        // Leave room for the mixer to start the 4.5-second clip.
+        self.listening_preview = Some((key, Instant::now() + Duration::from_millis(4600)));
+    }
+
+    pub(crate) fn keep_listening_preview(&mut self) {
+        if let Some((key, until)) = self.listening_preview {
+            if Instant::now() >= until {
+                self.stop_listening_preview();
+            } else if self.audio.cue_held(key) {
+                self.audio.hold_cue(key);
+            }
+        }
+    }
+
+    pub(crate) fn stop_listening_preview(&mut self) {
+        if let Some((key, _)) = self.listening_preview.take() {
+            // Release the tracking slot immediately so the next mode can
+            // use the same recording while this short fade finishes.
+            self.audio.release_cue_with(key, 25);
+        }
     }
 
     /// Reflect the Discord presence setting (e.g. after a settings change).

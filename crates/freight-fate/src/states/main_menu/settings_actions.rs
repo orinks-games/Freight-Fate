@@ -430,6 +430,15 @@ impl SettingsCategoryState {
         }
     }
 
+    pub(super) fn cycle_listening_mode(&mut self, ctx: &mut GameContext, direction: i64) {
+        let mode = ctx.settings.listening_mode().next(direction);
+        ctx.stop_listening_preview();
+        ctx.settings.set_listening_mode(mode);
+        ctx.apply_listening_mode();
+        crate::speech::apply_driving_event_pan(ctx.speech.as_mut(), &ctx.settings);
+        self.announce(ctx);
+    }
+
     pub(super) fn cycle_hos(&mut self, ctx: &mut GameContext, d: i64) {
         let modes = ["realistic", "relaxed"];
         let i = cycle_index(&modes, &ctx.settings.hos_mode, d, 0);
@@ -502,14 +511,10 @@ impl SettingsCategoryState {
         self.announce(ctx);
     }
 
-    /// Flip between the recorded engine and the classic loop, live.
-    pub(super) fn toggle_engine_voice(&mut self, ctx: &mut GameContext, _d: i64) {
+    /// Cycle the three engine recording modes, live.
+    pub(super) fn toggle_engine_voice(&mut self, ctx: &mut GameContext, direction: i64) {
         let s = &mut ctx.settings;
-        s.engine_voice = if s.engine_voice == "real" {
-            "classic".to_string()
-        } else {
-            "real".to_string()
-        };
+        s.engine_voice = s.engine_voice_mode().next(direction).as_str().to_string();
         ctx.apply_volumes(); // re-voices a running engine in place
         self.announce(ctx);
     }

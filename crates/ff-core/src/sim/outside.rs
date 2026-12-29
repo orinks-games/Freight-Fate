@@ -22,6 +22,8 @@
 use crate::sim::hos;
 use crate::sim::weather::WeatherKind;
 
+pub mod wildlife;
+
 /// The part of the day, as `hos::time_of_day` names it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum DayPhase {

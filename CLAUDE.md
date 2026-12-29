@@ -256,7 +256,10 @@ cleanup](https://doc.rust-lang.org/book/ch21-03-graceful-shutdown-and-cleanup.ht
   hearken-radio = { path = "/path/to/hearken/crates/hearken-radio" }
   hearken-synth = { path = "/path/to/hearken/crates/hearken-synth" }
   ```
-- Run the game: `cargo run --release -p freight-fate`
+- Before the first source run or test and after a sound pack update, run
+  `cargo tools fetch-sounds-pack`. It verifies the cached effects and fetches
+  the pinned version when needed. Keep local edits in the loose sources.
+  Run the game with `hearken play --source`.
 - Format: `cargo fmt --all --check`
 - Lint: `cargo clippy --all-targets --locked -- -D warnings`. Warnings are
   errors, and `--all-targets` means test and bench code is linted too.
@@ -391,6 +394,11 @@ cleanup](https://doc.rust-lang.org/book/ch21-03-graceful-shutdown-and-cleanup.ht
   build without the game: `cargo run -p ff-tools --no-default-features --
   <command>`.
 - Tests: `cargo test -p ff-tools`, locally; no CI runs them.
+- Sound effects use the music host. Rebuild with `cargo tools pack-sounds
+  --require-licensed`, publish the result as `sounds-<first eight SHA-256 digits>.pak`
+  alongside the existing files and update the URL and digest in
+  `crates/ff-tools/src/release/packs.rs`. Follow the dry-run and preservation
+  checks in `assets/radio-packs/README.md`. Leave old versions live.
 - Radio station packs: `cargo tools fetch-radio-packs` downloads every
   pinned station pack into `assets/`, where a source checkout plays them,
   so tests and agent drives have every station. `music.pak` holds only the

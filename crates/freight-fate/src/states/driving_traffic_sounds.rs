@@ -33,7 +33,7 @@
 //! [`TrafficManager::freeway_presence_at`]: ff_core::sim::traffic_manager::TrafficManager::freeway_presence_at
 
 use crate::app::GameContext;
-use crate::audio::{CH_TRAFFIC_BED, CH_TRAFFIC_SOUNDS};
+use crate::audio::{Audio, CH_TRAFFIC_BED, CH_TRAFFIC_SOUNDS};
 use crate::states::driving::DrivingState;
 
 /// Beyond this a vehicle is part of the bed, not a sound of its own. The
@@ -84,6 +84,16 @@ pub struct HeardVehicle {
     /// Degrees clockwise from the windshield, including the rear half.
     pub azimuth: f64,
     pub rate: f64,
+    adjacent_pass_blend: f64,
+}
+
+impl HeardVehicle {
+    /// Source gain after directional compensation and the driver's mirror focus.
+    pub fn effective_gain(&self, glance_gain: f64) -> f64 {
+        let pan_gain = traffic_headphone_gain(self.pan);
+        let directional_gain = pan_gain + (1.0 - pan_gain) * self.adjacent_pass_blend;
+        (self.volume * glance_gain).clamp(0.0, 1.0) * directional_gain
+    }
 }
 
 /// The loop for a traffic class, falling back to the car: the first take of
@@ -140,16 +150,26 @@ pub fn traffic_sound_key_for(vehicle_class: &str, vehicle_id: &str) -> &'static 
 /// carry a car the player cannot see; and eased to nothing over the last stretch before the hearing edge so a
 /// sound never appears or vanishes with a step.
 pub fn traffic_sound_volume(distance_ft: f64) -> f64 {
-    traffic_sound_volume_within(distance_ft, TRAFFIC_SOUND_HEAR_FT)
+    traffic_sound_volume_within(distance_ft, TRAFFIC_SOUND_HEAR_FT, 0.0)
 }
 
 /// [`traffic_sound_volume`] with its own hearing edge.
-fn traffic_sound_volume_within(distance_ft: f64, hear_ft: f64) -> f64 {
+fn traffic_sound_volume_within(distance_ft: f64, hear_ft: f64, highway_adjacent: f64) -> f64 {
     if distance_ft >= hear_ft {
         return 0.0;
     }
     let near =
         TRAFFIC_SOUND_PEAK * (TRAFFIC_SOUND_REF_FT / distance_ft.max(TRAFFIC_SOUND_REF_FT)).sqrt();
+    // Cars in the next lane lose 2 dB per doubling from 12 feet. Holding
+    // full gain to 60 feet made the far ear swell again as the car receded.
+    let near = if highway_adjacent > 0.0 {
+        let pass_near = (TRAFFIC_SOUND_PEAK
+            * (LANE_WIDTH_FT / distance_ft.max(LANE_WIDTH_FT)).cbrt())
+        .min(near);
+        near + (pass_near - near) * highway_adjacent
+    } else {
+        near
+    };
     let edge = ((hear_ft - distance_ft) / (hear_ft * 0.3)).clamp(0.0, 1.0);
     near * edge
 }
@@ -177,13 +197,25 @@ pub fn traffic_sound_pan(across_ft: f64, along_ft: f64) -> f64 {
     (0.85 * across_ft / spread).clamp(-0.85, 0.85)
 }
 
-/// Retain the same lane separation as stereo at a distance. Pan alone
-/// cannot distinguish an overtaking car from one still up the road.
+/// Keep the wider lane cue for city, crossing and opposing traffic.
 pub fn traffic_azimuth(across_ft: f64, along_ft: f64) -> f64 {
+    passing_azimuth(across_ft, along_ft, 0.0)
+}
+
+/// At highway speed a car one lane over reaches 45 degrees about 29 feet
+/// from the cab instead of 80. Ease into that shorter sweep as both vehicles
+/// get up to speed. The speaker pan and the actual closing speed stay intact.
+fn passing_azimuth(across_ft: f64, along_ft: f64, flow_mph: f64) -> f64 {
     if across_ft == 0.0 && along_ft == 0.0 {
         return 0.0;
     }
-    across_ft.atan2(along_ft * PAN_ALONG_SHARE).to_degrees()
+    let highway = highway_blend(flow_mph);
+    let share = PAN_ALONG_SHARE + (0.42 - PAN_ALONG_SHARE) * highway;
+    across_ft.atan2(along_ft * share).to_degrees()
+}
+
+fn highway_blend(flow_mph: f64) -> f64 {
+    ((flow_mph - 35.0) / 20.0).clamp(0.0, 1.0)
 }
 
 /// Stereo balance turns down the far side. The two-ear filter already
@@ -192,6 +224,19 @@ pub fn traffic_azimuth(across_ft: f64, along_ft: f64) -> f64 {
 pub fn traffic_headphone_gain(pan: f64) -> f64 {
     let far = 1.0 - pan.abs().min(1.0);
     ((1.0 + far * far) * 0.5).sqrt()
+}
+
+/// Restore the unpanned level beside the cab. Taper through moving lane
+/// positions so a car entering or leaving the adjacent lane has no gain step.
+fn adjacent_pass_blend(across_ft: f64, distance_ft: f64) -> f64 {
+    let adjacent = adjacent_lane_weight(across_ft);
+    let near = ((TRAFFIC_SOUND_REF_FT - distance_ft) / (TRAFFIC_SOUND_REF_FT - LANE_WIDTH_FT))
+        .clamp(0.0, 1.0);
+    adjacent * near * near
+}
+
+fn adjacent_lane_weight(across_ft: f64) -> f64 {
+    (1.0 - (across_ft.abs() / LANE_WIDTH_FT - 1.0).abs()).max(0.0)
 }
 
 /// Playback rate: a slower vehicle sounds lower, and one closing on the cab
@@ -289,17 +334,33 @@ impl DrivingState {
                 0.0
             };
             let approach = -closing_mph * along_share;
+            let highway_adjacent =
+                if !on_ramp && !vehicle.oncoming && !is_lead && vehicle.speed_mph > 0.0 {
+                    let adjacent = adjacent_lane_weight(across);
+                    highway_blend(truck_mph.min(vehicle.speed_mph)) * adjacent
+                } else {
+                    0.0
+                };
             heard.push(HeardVehicle {
                 id: format!("main:{}", vehicle.key),
                 key: traffic_sound_key_for(&vehicle.vehicle_class, &vehicle.key),
                 distance_ft: distance,
-                volume: traffic_sound_volume_within(distance, hear_ft)
+                volume: traffic_sound_volume_within(distance, hear_ft, highway_adjacent)
                     * diverged
                     * behind_share(along)
                     * rolling_share(vehicle.speed_mph),
                 pan: traffic_sound_pan(across, along),
-                azimuth: traffic_azimuth(across, along),
+                azimuth: if on_ramp || vehicle.oncoming || is_lead {
+                    traffic_azimuth(across, along)
+                } else {
+                    passing_azimuth(across, along, truck_mph.min(vehicle.speed_mph))
+                },
                 rate: traffic_sound_rate(vehicle.speed_mph, approach),
+                adjacent_pass_blend: if !on_ramp && !vehicle.oncoming {
+                    adjacent_pass_blend(across, distance)
+                } else {
+                    0.0
+                },
             });
         }
         if let (Some(bubble), true) = (self.cross_bubble.as_ref(), self.terminal_live()) {
@@ -329,6 +390,7 @@ impl DrivingState {
                     pan: traffic_sound_pan(across, setback),
                     azimuth: traffic_azimuth(across, setback),
                     rate: traffic_sound_rate(vehicle.speed_mph, approach),
+                    adjacent_pass_blend: 0.0,
                 });
             }
         }
@@ -378,6 +440,11 @@ impl DrivingState {
                 Some(index) => index,
                 None => match self.traffic_sounds.iter().position(Option::is_none) {
                     Some(index) => {
+                        log::info!(
+                            "traffic audio start: slot={} lane={} pan={:.2} azimuth={:.1} view={:?}",
+                            index, self.trip.traffic_manager.player_lane, vehicle.pan,
+                            vehicle.azimuth, self.audio_view
+                        );
                         self.traffic_sounds[index] = Some(vehicle.id.clone());
                         index
                     }
@@ -388,9 +455,12 @@ impl DrivingState {
             // start_loop dedupes on a running key, so this is also the level
             // update, and it restarts the loop if anything stopped it.
             let glance_gain = self.mirror_glance.audio_gain_for_pan(vehicle.pan);
-            let volume = (vehicle.volume * glance_gain).clamp(0.0, 1.0)
-                * traffic_headphone_gain(vehicle.pan);
-            ctx.audio.start_loop_with(channel, vehicle.key, volume, 150);
+            ctx.audio.start_loop_with(
+                channel,
+                vehicle.key,
+                vehicle.effective_gain(glance_gain),
+                150,
+            );
             ctx.audio
                 .set_traffic_position(channel, vehicle.pan, Some(vehicle.azimuth));
             ctx.audio.set_loop_rate(channel, vehicle.rate);
@@ -413,36 +483,35 @@ impl DrivingState {
             .trip
             .traffic_manager
             .freeway_presence_at(self.trip.position_mi);
-        let mut level = TRAFFIC_BED_PEAK * presence;
-        if self.ramp_mi.is_some() {
-            // Down the ramp the freeway falls behind; at the ramp's end it is
-            // still there, faintly, past the crossroad.
-            let away = (self.traffic_ramp_rolled_ft / 1200.0).clamp(0.0, 1.0);
-            level *= 1.0 - 0.7 * away;
-        }
-        level
+        freeway_bed_target(presence, self.ramp_mi.map(|_| self.traffic_ramp_rolled_ft))
     }
 
     fn update_traffic_bed(&mut self, ctx: &mut GameContext, dt: f64) {
         let target = self.traffic_bed_target();
-        let blend = if dt > 0.0 {
-            (dt / BED_SMOOTH_S).min(1.0)
-        } else {
-            1.0
-        };
-        self.traffic_bed_volume += (target - self.traffic_bed_volume) * blend;
-        if self.traffic_bed_volume < BED_FLOOR {
-            if self.traffic_bed_volume > 0.0 && target < BED_FLOOR {
-                ctx.audio.stop_loop_with(CH_TRAFFIC_BED, 800);
-                self.traffic_bed_volume = 0.0;
-            }
-            return;
-        }
-        ctx.audio.start_loop_with(
-            CH_TRAFFIC_BED,
-            "traffic/highway_bed",
-            self.traffic_bed_volume,
-            800,
-        );
+        sync_freeway_bed(ctx.audio.as_mut(), &mut self.traffic_bed_volume, target, dt);
     }
+}
+
+pub(crate) fn freeway_bed_target(presence: f64, ramp_rolled_ft: Option<f64>) -> f64 {
+    // Down the ramp the freeway falls behind; at its end it is still
+    // there, faintly, past the crossroad.
+    let away = (ramp_rolled_ft.unwrap_or(0.0) / 1200.0).clamp(0.0, 1.0);
+    TRAFFIC_BED_PEAK * presence * (1.0 - 0.7 * away)
+}
+
+pub(crate) fn sync_freeway_bed(audio: &mut dyn Audio, volume: &mut f64, target: f64, dt: f64) {
+    let blend = if dt > 0.0 {
+        (dt / BED_SMOOTH_S).min(1.0)
+    } else {
+        1.0
+    };
+    *volume += (target - *volume) * blend;
+    if *volume < BED_FLOOR {
+        if *volume > 0.0 && target < BED_FLOOR {
+            audio.stop_loop_with(CH_TRAFFIC_BED, 800);
+            *volume = 0.0;
+        }
+        return;
+    }
+    audio.start_loop_with(CH_TRAFFIC_BED, "traffic/highway_bed", *volume, 800);
 }

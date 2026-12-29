@@ -36,6 +36,9 @@ use crate::discord_presence::PresenceState;
 use crate::touch::Gesture;
 
 mod menu;
+mod timed_message;
+
+pub use timed_message::{OnComplete, TimedMessageState};
 
 pub use menu::{
     default_announce_entry, default_enter, default_go_back, default_handle_controller,
@@ -638,124 +641,6 @@ pub fn speak_review_message(ctx: &mut GameContext, message: Option<&Message>) {
         format!("{}{notice}", message.text),
         Say::new().review(false),
     );
-}
-
-// -- TimedMessageState ---------------------------------------------------------------
-
-/// What a [`TimedMessageState`] does when its countdown ends.
-pub type OnComplete = Box<dyn FnOnce(&mut GameContext)>;
-
-/// A brief, spoken transition that ignores stray held navigation keys.
-pub struct TimedMessageState {
-    pub title: String,
-    pub message: String,
-    pub status: String,
-    pub seconds: f64,
-    pub remaining: f64,
-    pub complete_text: String,
-    pub sound_key: Option<String>,
-    on_complete: Option<OnComplete>,
-    complete: bool,
-}
-
-impl TimedMessageState {
-    pub fn new(
-        title: &str,
-        message: &str,
-        status: &str,
-        seconds: f64,
-        on_complete: impl FnOnce(&mut GameContext) + 'static,
-    ) -> Self {
-        let seconds = seconds.max(0.0);
-        Self {
-            title: title.to_string(),
-            message: message.to_string(),
-            status: status.to_string(),
-            seconds,
-            remaining: seconds,
-            complete_text: String::new(),
-            sound_key: Some("ui/notify".to_string()),
-            on_complete: Some(Box::new(on_complete)),
-            complete: false,
-        }
-    }
-
-    pub fn complete_text(mut self, text: &str) -> Self {
-        self.complete_text = text.to_string();
-        self
-    }
-
-    /// `sound_key=...`; `None` plays nothing on entry.
-    pub fn sound_key(mut self, key: Option<&str>) -> Self {
-        self.sound_key = key.map(str::to_string);
-        self
-    }
-}
-
-impl State for TimedMessageState {
-    fn enter(&mut self, ctx: &mut GameContext) {
-        if let Some(key) = &self.sound_key {
-            ctx.audio.play(key);
-        }
-        ctx.say(&self.message);
-    }
-
-    /// The message again, without its sound.
-    fn on_app_return(&mut self, ctx: &mut GameContext) {
-        ctx.say(&self.message);
-    }
-
-    fn handle_event(&mut self, ctx: &mut GameContext, event: &InputEvent) {
-        let Some((key, _, _)) = event.key_down() else {
-            return;
-        };
-        if matches!(
-            key,
-            Key::F1 | Key::Escape | Key::Return | Key::Space | Key::KpEnter
-        ) {
-            ctx.say(&self.status);
-        }
-    }
-
-    /// Read it again reads the status again, as Enter does.
-    fn handle_menu_command(
-        &mut self,
-        ctx: &mut GameContext,
-        command: crate::bindings::MenuCommand,
-    ) -> bool {
-        if command != crate::bindings::MenuCommand::ReadAgain {
-            return false;
-        }
-        ctx.say(&self.status);
-        true
-    }
-
-    fn update(&mut self, ctx: &mut GameContext, dt: f64) {
-        ctx.update_music_rotation(dt);
-        if self.complete {
-            return;
-        }
-        self.remaining = (self.remaining - dt).max(0.0);
-        if self.remaining > 0.0 {
-            return;
-        }
-        self.complete = true;
-        if !self.complete_text.is_empty() {
-            ctx.say_with(self.complete_text.clone(), Say::queued());
-        }
-        if let Some(on_complete) = self.on_complete.take() {
-            on_complete(ctx);
-        }
-    }
-
-    fn lines(&self, _ctx: &GameContext) -> Vec<String> {
-        vec![
-            self.title.clone(),
-            String::new(),
-            self.status.clone(),
-            format!("Ready in {:.1} seconds.", self.remaining),
-        ]
-    }
 }
 
 #[cfg(test)]

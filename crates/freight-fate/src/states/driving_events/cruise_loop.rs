@@ -1099,9 +1099,16 @@ impl DrivingState {
         // stage on holds the gear, and a loaded truck slowed to a stop where
         // a pitch eased (Coquihalla, map roadmap drive, 2026-12-10).
         let well_under = over < -CRUISE_JAKE_UNDER_MPH;
-        let dragged_under = well_under && self.held_gear_short_of_number();
+        let truck = &self.trip.truck;
+        // A gear can reach the target on paper while the current Jake stage
+        // alone pins speed below it. Ease one stage and let the hill bring
+        // speed back before asking for full retard again.
+        let held_back = current > 0 && truck.jake_brake_force() >= -truck.resistance_force();
+        let dragged_under = well_under && (self.held_gear_short_of_number() || held_back);
+        let recovering = self.cruise_jake_last_step < 0 && over < -CRUISE_JAKE_OVER_MPH;
         let steep_hill =
-            (may_retard && self.descent_safe_mph.is_some() && !well_under) || over_hill_number;
+            (may_retard && self.descent_safe_mph.is_some() && !well_under && !recovering)
+                || over_hill_number;
         let anticipated_jake = if stalk_open && over > -1.0 {
             self.predictive_cruise.anticipated_jake_stage().min(ceiling)
         } else {

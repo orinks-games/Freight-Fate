@@ -172,6 +172,14 @@ fn test_day_plays_birds_and_dusk_swaps_them_for_insects() {
         on(&log, CH_NATURE_SEALED).unwrap().key,
         "ambient/birds_day_sealed"
     );
+    let rural = on(&log, CH_NATURE_SEALED).unwrap().volume;
+    drive.surface_chain = true;
+    run(&mut drive, &mut app, 0.25);
+    let edge = on(&log, CH_NATURE_SEALED).unwrap().volume;
+    run(&mut drive, &mut app, 2.0);
+    let city = on(&log, CH_NATURE_SEALED).unwrap();
+    assert!(rural > edge && edge > city.volume && city.volume > 0.0);
+    assert_eq!(city.key, "ambient/birds_day_sealed");
     // Dusk: the birds fade out before the insects come in.
     drive.trip.start_hour = 19.5;
     run(&mut drive, &mut app, 1.0);
@@ -235,6 +243,51 @@ fn test_a_river_plays_while_over_it_and_ends_after_the_hold() {
     run(&mut drive, &mut app, 0.5 + WATER_FADE_OUT_S + 0.2);
     assert_eq!(drive.trip.river.water, Water::Away);
     assert!(on(&log, CH_WATER_SEALED).is_none() && on(&log, CH_WATER_OPEN).is_none());
+}
+
+#[test]
+fn test_a_river_gain_approaches_the_span_and_softens_after_departure() {
+    let mut app = TestApp::new();
+    let (mut drive, log) = a_drive(&mut app, 12.0);
+    run(&mut drive, &mut app, 0.1);
+    let river = 23.0;
+    let far_bank = river + 1.2;
+    drive.trip.rivers = vec![ff_core::sim::river_crossing::RouteRiver {
+        at_mi: river,
+        to_mi: far_bank,
+        ..Default::default()
+    }];
+
+    drive.trip.position_mi = river - ff_core::sim::outside::RIVER_SPAN_MI * 0.5;
+    run(&mut drive, &mut app, 0.1);
+    let approach = on(&log, CH_WATER_SEALED).expect("the approach starts the river");
+
+    drive.trip.position_mi = river;
+    run(&mut drive, &mut app, 1.0);
+    let crossing = on(&log, CH_WATER_SEALED).expect("the crossing reaches full gain");
+    assert!(
+        approach.volume > 0.0 && approach.volume < crossing.volume,
+        "{approach:?} vs {crossing:?}"
+    );
+
+    drive.trip.position_mi = far_bank;
+    run(&mut drive, &mut app, 1.0);
+    let span = on(&log, CH_WATER_SEALED).expect("full across both banks");
+    assert!((span.volume - crossing.volume).abs() < 0.001);
+
+    drive.trip.position_mi = far_bank + ff_core::sim::outside::RIVER_SPAN_MI + 0.01;
+    run(&mut drive, &mut app, 0.1);
+    let departure = on(&log, CH_WATER_SEALED).expect("the departure tail remains");
+    assert!(
+        departure.volume > 0.0 && departure.volume < crossing.volume,
+        "{departure:?} vs {crossing:?}"
+    );
+    run(&mut drive, &mut app, 1.0);
+    let later = on(&log, CH_WATER_SEALED).expect("the hold fades gradually");
+    assert!(
+        later.volume < departure.volume,
+        "{later:?} vs {departure:?}"
+    );
 }
 
 #[test]

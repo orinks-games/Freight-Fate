@@ -51,6 +51,7 @@ pub mod frame;
 pub mod hazards;
 pub mod lanes;
 pub mod live_sources;
+pub(crate) mod mono_guidance;
 pub mod outside;
 pub mod pacing;
 pub mod pending;
@@ -147,16 +148,13 @@ pub const PLAYLIST_RETRY_S: f64 = 30.0; // how often a playlist with nothing pla
 pub use crate::states::driving_core::OVERREV_GRACE_S;
 pub const OVERREV_REPEAT_S: f64 = 10.0;
 
-// An automatic shift caps audible engine load so the bed doesn't duck out.
+// The player can still blip the throttle with the clutch out.
 pub use crate::audio::SHIFT_LOAD_CAP;
-// ...but the load floor (0.68) keeps a capped engine at 82 percent of full
-// level -- the "undertone at the last rpm" the owner heard through every
-// shift. The disengage duck drops the whole bed below that floor through
-// the torque interrupt, then rides the same recovery curve back up: the
-// engine genuinely falls away and returns, like a clutch actually opening.
+// During an automatic torque interrupt the coast voice stays audible at
+// 82 percent of full level before this additional drop in volume.
 // Keep the duck gentle enough that an upshift sighs into the next gear
 // without sounding like a power cut or hesitation.
-pub const SHIFT_DISENGAGE_DUCK: f64 = 0.78;
+pub const SHIFT_DISENGAGE_DUCK: f64 = 0.87;
 // Powered upshifts and braking downshifts skip the opening clunk.
 // Other automatic shifts cue the opening of the driveline.
 pub const AUTO_SHIFT_START_CLUNK_VOLUME: f64 = 0.12;
@@ -164,7 +162,7 @@ pub const SHIFT_END_CLUNK_VOLUME: f64 = 0.22;
 // Unloaded automatic downshifts under service braking engage softly so
 // braking from highway speed to a stop does not rattle through every gear.
 pub const AUTO_BRAKE_DOWNSHIFT_VOLUME: f64 = 0.08;
-// When the shift completes the cap eases from SHIFT_LOAD_CAP back to full over
+// When the shift completes the load cap eases back to full over
 // this window. The curve (a key into audio_fades.CURVES) shapes the return: an
 // ease-out leaves the shift level smoothly without snapping or hesitating.
 pub const SHIFT_LOAD_RECOVERY_S: f64 = 0.12;

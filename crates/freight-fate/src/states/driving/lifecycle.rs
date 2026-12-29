@@ -304,10 +304,20 @@ impl DrivingState {
     /// state, spoken once when the drive first becomes active. Re-entry (a
     /// menu popping back to the road) is deliberately silent.
     pub fn enter_drive(&mut self, ctx: &mut GameContext) {
+        ctx.exterior_drive = self.audio_view != crate::audio::AudioView::Driver;
+        ctx.sync_cue_mute();
+        ctx.audio.set_audio_view(self.audio_view);
+        self.sync_world_audio_view(ctx, 0.0);
         if self.entered_once {
             return;
         }
         self.entered_once = true;
+        let truck_key = ctx
+            .profile
+            .as_ref()
+            .map(|p| p.active_truck_key())
+            .unwrap_or_default();
+        ctx.audio.select_truck_engine(&truck_key);
         self.log_assist_configuration(ctx);
         self.log_pace_configuration(ctx);
         self.refresh_exit_hint(ctx);
@@ -315,6 +325,9 @@ impl DrivingState {
         ctx.audio.stop_music_with(800);
         // Before the radio starts, so the station carries the voicing.
         self.apply_radio_voicing(ctx);
+        if let Some(key) = self.parked_ambient_key() {
+            ctx.set_ambient(Some(key));
+        }
         self.play_radio_current(ctx);
         let sound = self.trip.weather.effects().sound;
         ctx.audio.set_weather(sound);
@@ -396,6 +409,10 @@ impl DrivingState {
                 };
                 ctx.say_with(text, Say::queued());
             }
+            if let Some(message) = self.parked_stop_prompt(ctx) {
+                self.set_status(message.clone());
+                ctx.say_with(message, Say::queued());
+            }
         } else {
             // The clock and the engine, and nothing else: where to was just
             // said by the accept or departure line, and the weather, the
@@ -433,6 +450,9 @@ impl DrivingState {
     /// `exit()`: hand the cab back -- horn off, liquid cues stopped, the
     /// radio's dial written to settings, the world's audio silenced.
     pub fn exit_drive(&mut self, ctx: &mut GameContext) {
+        ctx.exterior_drive = false;
+        ctx.sync_cue_mute();
+        ctx.audio.set_audio_view(crate::audio::AudioView::default());
         // The drive is over or set aside: the wheel and the logbook are the
         // player's again before anything is saved.
         self.take_wheel_back(ctx);
@@ -482,6 +502,9 @@ impl DrivingState {
     /// which is the tone saying "centred" to a driver who was not. Every
     /// place that stops the world under a live drive calls this after it.
     pub fn forget_stopped_loops(&mut self) {
+        self.outside.interrupt_wildlife();
+        self.cab_equipment_audio = Default::default();
+        self.mono_guidance = Default::default();
         self.reverse_cue_active = false;
         self.air_cue_active = false;
         self.jake_cue_key = None;

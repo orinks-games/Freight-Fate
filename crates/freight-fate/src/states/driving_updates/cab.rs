@@ -2,20 +2,22 @@
 //! the wind through the open window, the blower, the lift the open window
 //! gives the outside, and edge-triggered frost/fog/clear cues.
 
-use ff_core::cab_sounds::{
-    FAN_KEY, WINDOW_MOTOR_KEY, WIND_RUSH_KEY, WIPER_SQUEAK_KEY, WIPER_SWIPE_KEY,
+use ff_core::cab_sounds::{WINDOW_MOTOR_KEY, WIND_RUSH_KEY, WIPER_SQUEAK_KEY, WIPER_SWIPE_KEY};
+use ff_core::sim::cab::{
+    recommended_climate, CabState, FanSpeed, Window, WindshieldStep, WiperPass, Wipers,
 };
-use ff_core::sim::cab::{recommended_climate, CabState, FanSpeed, Window, WiperPass, Wipers};
 use ff_core::sim::weather::WeatherKind;
 use ff_core::speech_pacing::SpeechCategory;
 use ff_core::speech_text::SpokenMessage;
 
 use crate::app::{GameContext, SayEvent};
 use crate::audio::{
-    RadioVoicing, CH_CAB_FAN, CH_CAB_WIND, CH_CAB_WINDOW, CH_RAIN_GLASS, WINDOW_TRAVEL_TAIL,
+    Audio, RadioVoicing, CH_CAB_WIND, CH_CAB_WINDOW, CH_RAIN_GLASS, WINDOW_TRAVEL_TAIL,
 };
 use crate::speech::EventPriority;
 use crate::states::driving::DrivingState;
+
+pub(crate) mod equipment;
 
 /// The driver sits on the left: the window rush leans that way.
 const WIND_RUSH_PAN: f64 = -0.5;
@@ -122,6 +124,7 @@ impl DrivingState {
             });
         self.auto_climate_engaged = false;
         self.cab = cab;
+        self.cab_equipment_audio = Default::default();
     }
 
     /// Called first in `update_audio`, so the road and weather loops set
@@ -130,7 +133,7 @@ impl DrivingState {
         let before = self.cab.window();
         self.cab.step(dt);
         self.sync_window_audio(ctx, before);
-        ctx.audio.set_outside_lift(self.cab.outside_lift());
+        self.sync_world_audio_view(ctx, dt);
         self.apply_radio_voicing(ctx);
 
         let speed = self.trip.truck.velocity_mps;
@@ -154,8 +157,9 @@ impl DrivingState {
             self.auto_wipers_synced = None;
         }
 
+        let blower_powered = self.trip.truck.cab_blower_powered();
         if ctx.settings.auto_climate {
-            if self.trip.truck.engine_on {
+            if blower_powered {
                 let desired = recommended_climate(
                     outside_temp_c,
                     weather,
@@ -189,6 +193,7 @@ impl DrivingState {
             speed,
             outside_temp_c,
             self.trip.truck.engine_on,
+            blower_powered,
             dt,
         );
         self.trip.windshield_clarity = self.cab.windshield_clarity();
@@ -203,35 +208,7 @@ impl DrivingState {
                     .key("windshield_glass"),
             );
         }
-        if let Some(pass) = windshield_step.pass {
-            let cycle = self.cab.windshield.wiper_cycle_key(pass);
-            let has_cycle = crate::audio::has_shipped_asset(cycle, crate::audio::SFX_EXTENSIONS);
-            let (key, gain) = if has_cycle {
-                // Leave room for passing traffic. Louder rain on the glass can
-                // mask the blades, and the dry squeak is a warning in any weather.
-                let gain = match (pass, weather) {
-                    (WiperPass::DrySqueak, _) | (_, WeatherKind::Thunderstorm) => 0.55,
-                    (_, WeatherKind::HeavyRain) => 0.40,
-                    _ => 0.28,
-                };
-                (cycle, gain)
-            } else {
-                // Keep the original level for older packs and generated cues.
-                let key = match pass {
-                    WiperPass::WetSwipe => WIPER_SWIPE_KEY,
-                    WiperPass::DrySqueak => WIPER_SQUEAK_KEY,
-                };
-                (key, 0.55)
-            };
-            ctx.audio.play_with(key, gain, 0.0);
-        }
-        match windshield_step.rain_glass {
-            Some((key, gain, rate)) => {
-                ctx.audio.start_loop_with(CH_RAIN_GLASS, key, gain, 400);
-                ctx.audio.set_loop_rate(CH_RAIN_GLASS, rate);
-            }
-            None => ctx.audio.stop_loop_with(CH_RAIN_GLASS, 400),
-        }
+        sync_windshield_sound(ctx.audio.as_mut(), &self.cab, weather, windshield_step);
 
         let rush = self.cab.wind_rush_gain(speed);
         if rush < 0.01 {
@@ -244,15 +221,17 @@ impl DrivingState {
                 .set_loop_rate(CH_CAB_WIND, CabState::wind_rush_rate(speed));
         }
 
-        // The blower runs off the engine: with it off the fan is silent,
-        // and it comes back at the chosen speed when the engine starts.
-        match self.cab.fan.mix() {
-            Some((gain, rate)) if self.trip.truck.engine_on => {
-                ctx.audio.start_loop_with(CH_CAB_FAN, FAN_KEY, gain, 400);
-                ctx.audio.set_loop_rate(CH_CAB_FAN, rate);
-            }
-            _ => ctx.audio.stop_loop_with(CH_CAB_FAN, 400),
-        }
+        self.cab_equipment_audio
+            .sync(ctx.audio.as_mut(), &self.trip.truck, self.cab.fan, dt);
+    }
+
+    pub(in crate::states) fn sync_world_audio_view(&mut self, ctx: &mut GameContext, dt: f64) {
+        self.world_audio_blend.advance(self.audio_view, dt);
+        ctx.audio.set_outside_lift(
+            self.world_audio_blend
+                .mix()
+                .road_weather_lift(self.cab.glass()),
+        );
     }
 
     /// The radio through the cab's speakers (or clean, as Settings says),
@@ -268,5 +247,43 @@ impl DrivingState {
             window: self.cab.glass(),
         };
         ctx.audio.set_radio_voicing(Some(voicing));
+    }
+}
+
+/// One logical sound per blade pass, plus the continuous rain on the glass.
+pub(crate) fn sync_windshield_sound(
+    audio: &mut dyn Audio,
+    cab: &CabState,
+    weather: WeatherKind,
+    windshield_step: WindshieldStep,
+) {
+    if let Some(pass) = windshield_step.pass {
+        let cycle = cab.windshield.wiper_cycle_key(pass);
+        let has_cycle = crate::audio::has_shipped_asset(cycle, crate::audio::SFX_EXTENSIONS);
+        let (key, gain) = if has_cycle {
+            // Leave room for passing traffic. Louder rain on the glass can
+            // mask the blades, and the dry squeak is a warning in any weather.
+            let gain = match (pass, weather) {
+                (WiperPass::DrySqueak, _) | (_, WeatherKind::Thunderstorm) => 0.55,
+                (_, WeatherKind::HeavyRain) => 0.40,
+                _ => 0.28,
+            };
+            (cycle, gain)
+        } else {
+            // Keep the original level for older packs and generated cues.
+            let key = match pass {
+                WiperPass::WetSwipe => WIPER_SWIPE_KEY,
+                WiperPass::DrySqueak => WIPER_SQUEAK_KEY,
+            };
+            (key, 0.55)
+        };
+        audio.play_with(key, gain, 0.0);
+    }
+    match windshield_step.rain_glass {
+        Some((key, gain, rate)) => {
+            audio.start_loop_with(CH_RAIN_GLASS, key, gain, 400);
+            audio.set_loop_rate(CH_RAIN_GLASS, rate);
+        }
+        None => audio.stop_loop_with(CH_RAIN_GLASS, 400),
     }
 }

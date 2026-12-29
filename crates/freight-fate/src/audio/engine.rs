@@ -9,12 +9,13 @@ use ff_core::assets_pack::generated_sound;
 use ff_core::pyrandom::PyRandom;
 
 use super::{
-    asset_bytes, Audio, AudioBackend, AudioError, Buses, HearkenBackend, KeyProbe, NullBackend,
-    RadioVoicing, SustainLoopSpec, VolumeUpdate, ALERT_HOLD_TIMEOUT_S, CH_AIR, CH_ALERT,
-    CH_AMBIENT, CH_BRIDGE_DECK, CH_CAB_FAN, CH_CAB_WIND, CH_CAB_WINDOW, CH_DIFF, CH_EDGE, CH_HORN,
-    CH_JAKE, CH_LANE_GUIDE, CH_OUTSIDE, CH_RADIO_FX, CH_RAIN_GLASS, CH_ROAD, CH_ROAD_SONG,
-    CH_SCALE, CH_SURGE, CH_TRAFFIC_BED, CH_TRAFFIC_SOUNDS, CH_TURBO, CH_WEATHER, CH_WEATHER_B,
-    CUE_HOLD_TIMEOUT_S, HORN_LOOP, JAKE_BAND_PREFIX, JAKE_RECORDED_KEY, SFX_EXTENSIONS,
+    Audio, AudioBackend, AudioError, Buses, HearkenBackend, KeyProbe, NullBackend, RadioVoicing,
+    SustainLoopSpec, VolumeUpdate, ALERT_HOLD_TIMEOUT_S, CH_AIR, CH_ALERT, CH_AMBIENT, CH_APU,
+    CH_BRIDGE_DECK, CH_CAB_FAN, CH_CAB_WIND, CH_CAB_WINDOW, CH_DIFF, CH_EDGE, CH_HORN, CH_JAKE,
+    CH_LANE_GUIDE, CH_OUTSIDE, CH_RADIO_FX, CH_RAIN_GLASS, CH_REEFER, CH_REEFER_COMPRESSOR,
+    CH_ROAD, CH_ROAD_SONG, CH_SCALE, CH_SURGE, CH_TIRE_MATERIAL, CH_TIRE_SPRAY, CH_TRAFFIC_BED,
+    CH_TRAFFIC_SOUNDS, CH_TREAD_HUM, CH_TURBO, CH_WEATHER, CH_WEATHER_B, CUE_HOLD_TIMEOUT_S,
+    HORN_LOOP, JAKE_BAND_PREFIX, JAKE_RECORDED_KEY,
 };
 
 /// The level a bank multiplies each trigger by, so no two clunks land
@@ -24,6 +25,8 @@ pub const BANK_JITTER: (f64, f64) = (0.85, 1.17);
 
 const SHIFT_AUTO_BANK: &str = "vehicle/shift_auto";
 const SHIFT_CAB_BANK: &str = "vehicle/shift_cab";
+const BRAKE_CLUNK_BANK: &str = "vehicle/brake_clunk";
+pub(super) const BRAKE_APPLY_BANK: &str = "action/brake_apply";
 
 /// Facade over the active backend; the rest of the game talks only to this.
 pub struct AudioEngine {
@@ -48,6 +51,14 @@ pub struct AudioEngine {
     outside_lift: f64,
     // See `Audio::set_cues_muted`.
     cues_muted: bool,
+    // A burst of navigation events can all reach the same audio frame.
+    menu_move_played: bool,
+    selected_truck: Option<String>,
+    // Semantic switch key -> resolved truck recording, or an empty string
+    // for a known-but-missing recording. Caching misses is important: a
+    // missing optional asset must not trigger a filesystem probe on every
+    // button press.
+    resolved_control_keys: HashMap<String, String>,
 }
 
 impl Default for AudioEngine {
@@ -91,6 +102,9 @@ impl AudioEngine {
             silence_notice: false,
             outside_lift: 1.0,
             cues_muted: false,
+            menu_move_played: false,
+            selected_truck: None,
+            resolved_control_keys: HashMap::new(),
         }
     }
 
@@ -152,19 +166,30 @@ impl AudioEngine {
         self.asset_probe = probe;
     }
 
+    #[cfg(test)]
+    pub(super) fn seed_audition_rng(&mut self, seed: i64) {
+        self.rng.seed_i64(seed);
+    }
     fn asset_exists(&self, key: &str) -> bool {
         match &self.asset_probe {
             Some(probe) => probe(key),
-            None => asset_bytes(key, SFX_EXTENSIONS).is_some(),
+            None => super::hearken_clips::FfClips::sfx(key).is_some(),
         }
     }
 
     /// Route every jake-brake band key to the single recorded jake cut.
-    fn route_voice_key(&self, key: &str) -> String {
+    fn route_voice_key(key: &str) -> &str {
         if key.starts_with(JAKE_BAND_PREFIX) {
-            return JAKE_RECORDED_KEY.to_string();
+            return JAKE_RECORDED_KEY;
         }
-        key.to_string()
+        key
+    }
+
+    fn truck_switch_key(&self, key: &str) -> Option<String> {
+        self.resolved_control_keys
+            .get(key)
+            .filter(|resolved| !resolved.is_empty())
+            .cloned()
     }
 
     /// Discover a numbered round-robin bank (`base_01`..) once, cached.
@@ -276,19 +301,22 @@ impl Audio for AudioEngine {
     /// rpm band change looked like a new sound and restarted the same file
     /// over itself, 120 ms of crossfade at a time, all the way down a grade.
     fn voice_key(&self, key: &str) -> String {
-        self.route_voice_key(key)
+        Self::route_voice_key(key).to_owned()
     }
 
     fn play_if_idle(&mut self, key: &str, volume: f64, pan: f64) {
-        let key = self.route_voice_key(key);
-        self.hold_cue(&key);
-        self.backend.play_if_idle(&key, volume, pan);
+        if self.cues_muted && crate::audio::is_game_cue(key) {
+            return;
+        }
+        let key = Self::route_voice_key(key);
+        self.hold_cue(key);
+        self.backend.play_if_idle(key, volume, pan);
     }
 
     fn update_cue(&mut self, key: &str, volume: f64, pan: f64) {
-        let key = self.route_voice_key(key);
-        self.hold_cue(&key);
-        self.backend.update_cue(&key, volume, pan);
+        let key = Self::route_voice_key(key);
+        self.hold_cue(key);
+        self.backend.update_cue(key, volume, pan);
     }
 
     fn set_cues_muted(&mut self, muted: bool) {
@@ -299,8 +327,14 @@ impl Audio for AudioEngine {
         if self.cues_muted && crate::audio::is_game_cue(key) {
             return;
         }
-        let key = self.route_voice_key(key);
-        self.backend.play(&key, volume, pan);
+        // Never sum identical, phase-aligned cursor clicks. Each distinct
+        // frame still sounds, even if the preceding click is ringing out.
+        if key == "ui/menu_move" && std::mem::replace(&mut self.menu_move_played, true) {
+            return;
+        }
+        let switch_key = self.truck_switch_key(key);
+        let key = Self::route_voice_key(switch_key.as_deref().unwrap_or(key));
+        self.backend.play(key, volume, pan);
     }
 
     /// Real mechanical events never sound twice the same, so banked cuts
@@ -311,12 +345,17 @@ impl Audio for AudioEngine {
         if self.cues_muted && crate::audio::is_game_cue(base) {
             return;
         }
-        let base = if base == SHIFT_AUTO_BANK && !self.bank_keys(SHIFT_CAB_BANK).is_empty() {
-            SHIFT_CAB_BANK
-        } else {
-            base
+        let preferred = match base {
+            SHIFT_AUTO_BANK => SHIFT_CAB_BANK,
+            BRAKE_CLUNK_BANK => BRAKE_APPLY_BANK,
+            _ => base,
         };
-        let keys = self.bank_keys(base);
+        let keys = self.bank_keys(preferred);
+        let (base, keys) = if keys.is_empty() && preferred != base {
+            (base, self.bank_keys(base))
+        } else {
+            (preferred, keys)
+        };
         if keys.is_empty() {
             self.play_with(fallback, volume, pan);
             return;
@@ -382,27 +421,91 @@ impl Audio for AudioEngine {
         }
     }
 
+    fn set_engine_voice_mode(&mut self, mode: ff_core::settings::EngineVoiceMode) {
+        if self.backend.engine_voice_mode() == mode {
+            return;
+        }
+        self.backend.set_engine_voice_mode(mode);
+        if self.backend.engine_running() {
+            let (rpm, throttle) = self.backend.engine_last_rpm_throttle();
+            self.backend.engine_stop(false);
+            self.backend.engine_start(false);
+            self.backend.set_engine_rpm(rpm, throttle);
+        }
+    }
+
+    fn select_truck_engine(&mut self, truck: &str) {
+        self.selected_truck = ff_core::models::trucks::truck_model(truck).map(|_| truck.to_owned());
+        self.resolved_control_keys.clear();
+        if self.selected_truck.is_some() {
+            // The horn follows the truck, even when the driver chooses the
+            // recorded Mack or Classic engine instead of its usual diesel.
+            use super::diesel::Bank;
+            let horn = match Bank::for_truck(truck) {
+                Some(Bank::Aero | Bank::Touring) => Some("vehicle/horn_dual"),
+                Some(Bank::Classic | Bank::HeavyHauler | Bank::Mountain) => {
+                    Some("vehicle/horn_long")
+                }
+                Some(Bank::City | Bank::Vocational) => Some("vehicle/horn_bright"),
+                Some(Bank::Fleet) | None => None,
+            };
+            if let Some(key) = horn.filter(|key| self.asset_exists(key)) {
+                self.resolved_control_keys
+                    .insert("vehicle/horn".to_owned(), key.to_owned());
+            }
+            for (semantic, kind) in [
+                ("cab/switch_rocker", "rocker"),
+                ("cab/switch_detent", "detent"),
+                ("cab/switch_cruise", "cruise"),
+                ("cab/switch_radio", "radio"),
+            ] {
+                let candidate = format!("controls/{truck}/{kind}");
+                let resolved = if self.asset_exists(&candidate) {
+                    candidate
+                } else {
+                    String::new()
+                };
+                self.resolved_control_keys
+                    .insert(semantic.to_string(), resolved);
+            }
+        }
+        self.backend.select_truck_engine(truck);
+    }
+
     /// Cached; call sites use it to prefer a licensed cue and fall back to
     /// the committed one -- or to stay silent where silence was the old
     /// behavior -- on a clean clone.
     fn has_asset(&mut self, key: &str) -> bool {
-        let key = self.route_voice_key(key);
-        if generated_sound(&key).is_some() {
+        let key = Self::route_voice_key(key);
+        if key.starts_with("cab/window_")
+            && self
+                .hearken()
+                .and_then(|backend| backend.power_window.as_ref())
+                .and_then(|window| window.clip(key))
+                .is_some()
+        {
+            return true;
+        }
+        if generated_sound(key).is_some() {
             // Synthesized cues are published after this engine was built, so a
             // miss cached before registration must never be the final answer.
             return true;
         }
-        if let Some(known) = self.asset_known.get(&key) {
+        if let Some(known) = self.asset_known.get(key) {
             return *known;
         }
-        let known = self.asset_exists(&key);
-        self.asset_known.insert(key, known);
+        let known = self.asset_exists(key);
+        self.asset_known.insert(key.to_owned(), known);
         known
     }
 
+    fn start_tracked_once(&mut self, channel: u32, key: &str, volume: f64) {
+        self.backend.start_tracked_once(channel, key, volume);
+    }
+
     fn start_loop_with(&mut self, channel: u32, key: &str, volume: f64, fade_ms: u32) {
-        let key = self.route_voice_key(key);
-        self.backend.start_loop(channel, &key, volume, fade_ms);
+        let key = Self::route_voice_key(key);
+        self.backend.start_loop(channel, key, volume, fade_ms);
     }
 
     fn set_loop_volume(&mut self, channel: u32, volume: f64) {
@@ -481,8 +584,12 @@ impl Audio for AudioEngine {
 
     /// Drop the latch on `name` now, having ended the cue deliberately.
     fn release_cue(&mut self, name: &str) {
+        self.release_cue_with(name, 0);
+    }
+
+    fn release_cue_with(&mut self, name: &str, fade_ms: u32) {
         self.cue_holds.remove(name);
-        self.backend.stop_cue(name);
+        self.backend.stop_cue(name, fade_ms);
     }
 
     /// `play_start_sound` true (a deliberate ignition) plays the ignition
@@ -500,6 +607,7 @@ impl Audio for AudioEngine {
     }
 
     fn update(&mut self, dt: f64) {
+        self.menu_move_played = false;
         self.backend.update(dt);
         // A device opened off the loop that would not open after all: the
         // menu says so, once.
@@ -523,7 +631,7 @@ impl Audio for AudioEngine {
             }
             self.cue_holds.retain(|name, left| {
                 if *left <= 0.0 {
-                    self.backend.stop_cue(name);
+                    self.backend.stop_cue(name, 0);
                     false
                 } else {
                     true
@@ -570,6 +678,14 @@ impl Audio for AudioEngine {
         self.backend.set_outside_lift(self.outside_lift);
     }
 
+    fn set_audio_view(&mut self, view: super::AudioView) {
+        self.backend.set_audio_view(view);
+    }
+
+    fn set_listening_mode(&mut self, mode: ff_core::settings::ListeningMode) {
+        self.backend.set_listening_mode(mode);
+    }
+
     fn set_radio_voicing(&mut self, voicing: Option<RadioVoicing>) {
         self.backend.set_radio_voicing(voicing);
     }
@@ -582,7 +698,13 @@ impl Audio for AudioEngine {
     }
 
     fn horn_start(&mut self) {
-        self.start_sustain_loop_with(CH_HORN, "vehicle/horn", HORN_LOOP, 1.0);
+        let horn = self.truck_switch_key("vehicle/horn");
+        self.start_sustain_loop_with(
+            CH_HORN,
+            horn.as_deref().unwrap_or("vehicle/horn"),
+            HORN_LOOP,
+            1.0,
+        );
     }
 
     fn horn_stop(&mut self) {
@@ -601,15 +723,22 @@ impl Audio for AudioEngine {
     fn stop_world(&mut self) {
         self.engine_stop_with(false);
         for (key, _) in self.cue_holds.drain() {
-            self.backend.stop_cue(&key);
+            self.backend.stop_cue(&key, 0);
         }
         // A pause or an arrival cuts the alert now, without the watchdog's
         // fraction of a second of tone over the top of the menu.
         self.release_alert_with(200);
         // The glass freezes with the drive, even halfway through travel.
         self.stop_loop_with(CH_CAB_WINDOW, 25);
+        self.stop_loop_with(super::CH_WILDLIFE, 90);
+        self.stop_loop_with(super::CH_APU_TRANSITION, 35);
+        self.stop_loop_with(super::CH_REEFER_ENGAGE, 35);
         for ch in [
             CH_ROAD,
+            CH_TREAD_HUM,
+            super::CH_SLIPSTREAM,
+            CH_TIRE_SPRAY,
+            CH_TIRE_MATERIAL,
             CH_WEATHER,
             CH_WEATHER_B,
             CH_AMBIENT,
@@ -643,6 +772,9 @@ impl Audio for AudioEngine {
             CH_CAB_WIND,
             CH_CAB_FAN,
             CH_RAIN_GLASS,
+            CH_APU,
+            CH_REEFER,
+            CH_REEFER_COMPRESSOR,
             // The outside beds, also set every frame at the wheel.
             CH_OUTSIDE[0],
             CH_OUTSIDE[1],

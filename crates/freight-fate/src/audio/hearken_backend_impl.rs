@@ -44,12 +44,16 @@ impl AudioBackend for HearkenBackend {
         HearkenBackend::update_cue(self, key, volume, pan);
     }
 
-    fn stop_cue(&mut self, key: &str) {
-        HearkenBackend::stop_cue(self, key);
+    fn stop_cue(&mut self, key: &str, fade_ms: u32) {
+        HearkenBackend::stop_cue(self, key, fade_ms);
     }
 
     fn play(&mut self, key: &str, volume: f64, pan: f64) {
         HearkenBackend::play(self, key, volume, pan);
+    }
+
+    fn start_tracked_once(&mut self, channel: u32, key: &str, volume: f64) {
+        HearkenBackend::start_tracked_once(self, channel, key, volume);
     }
 
     fn start_loop(&mut self, channel: u32, key: &str, volume: f64, fade_ms: u32) {
@@ -118,6 +122,18 @@ impl AudioBackend for HearkenBackend {
         self.road_lift = lift;
     }
 
+    fn set_audio_view(&mut self, view: crate::audio::AudioView) {
+        if self.powertrain.set_view(&mut self.audio, view) {
+            self.sync_cab_scene();
+            self.sync_radio_view();
+            self.apply_diesel_view();
+        }
+    }
+
+    fn set_listening_mode(&mut self, mode: ff_core::settings::ListeningMode) {
+        HearkenBackend::set_listening_mode(self, mode);
+    }
+
     fn set_radio_voicing(&mut self, voicing: Option<crate::audio::RadioVoicing>) {
         HearkenBackend::set_radio_voicing(self, voicing);
     }
@@ -143,11 +159,37 @@ impl AudioBackend for HearkenBackend {
     }
 
     fn engine_voice_classic(&self) -> Option<bool> {
-        Some(self.engine_voice_classic)
+        Some(self.engine_voice_mode == ff_core::settings::EngineVoiceMode::Classic)
     }
 
     fn set_engine_voice_classic(&mut self, classic: bool) {
-        self.engine_voice_classic = classic;
+        self.engine_voice_mode = if classic {
+            ff_core::settings::EngineVoiceMode::Classic
+        } else {
+            ff_core::settings::EngineVoiceMode::TruckSpecific
+        };
+    }
+
+    fn engine_voice_mode(&self) -> ff_core::settings::EngineVoiceMode {
+        self.engine_voice_mode
+    }
+
+    fn set_engine_voice_mode(&mut self, mode: ff_core::settings::EngineVoiceMode) {
+        self.engine_voice_mode = mode;
+    }
+
+    fn select_truck_engine(&mut self, truck: &str) {
+        let model = ff_core::models::trucks::truck_model(truck);
+        let selected = model.map(|model| model.key);
+        if self.selected_truck.as_deref() != selected {
+            self.stop_loop(super::super::CH_CAB_WINDOW, 25);
+            self.power_window = super::super::power_window::PowerWindow::load(truck);
+        }
+        self.selected_truck = model.map(|model| model.key.to_owned());
+        let room = super::super::hearken_powertrain::CabRoom::for_truck(model);
+        self.powertrain.select(&mut self.audio, room);
+        self.sync_cab_scene();
+        self.selected_bank = super::super::diesel::Bank::for_truck(truck);
     }
 
     fn engine_last_rpm_throttle(&self) -> (f64, f64) {

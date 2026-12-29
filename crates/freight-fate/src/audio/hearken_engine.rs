@@ -12,6 +12,7 @@ use super::backend::Category;
 use super::hearken_backend::{bus_of, level, BandRole, EngineBand, HearkenBackend};
 use super::hearken_clips::{cab_loop_native, cab_loop_wav, cab_start_frames, CAB_SAMPLE_RATE};
 use super::hearken_ladder::ladder_loops;
+use super::hearken_powertrain::DIESEL_BUS;
 use super::{
     engine_band_weights, engine_load_gain, is_stereo_cab_loop, ENGINE_CLASSIC_LOOP_KEY,
     ENGINE_LOOP_GAIN, ENGINE_RESUME_FADE_S, ENGINE_RPM_IDLE, SFX_EXTENSIONS, STEREO_COAST_NATIVES,
@@ -23,10 +24,8 @@ use super::{
 // spaced anchors to sweep cleanly without clamping.
 const STEREO_RATE_MIN: f64 = 0.62;
 const STEREO_RATE_MAX: f64 = 1.46;
-const STEREO_RATE_SLIDE_MS: u32 = 45;
-const STEREO_RATE_SNAP_MS: u32 = 20;
-const STEREO_RATE_SNAP_RPM: f64 = 150.0;
-const STEREO_GAIN_SLIDE_MS: u32 = 35;
+const STEREO_RATE_SLIDE_MS: u32 = 65;
+const STEREO_GAIN_SLIDE_MS: u32 = 80;
 const IGNITION_HANDOFF_GAIN_MS: u32 = 10;
 const SHUTDOWN_HANDOFF_MS: u32 = 80;
 
@@ -115,7 +114,9 @@ impl HearkenBackend {
     }
 
     pub(super) fn start_engine_loop_on(&mut self, key: &str, bus: Bus) -> Option<Sound> {
-        let start = Start::LOOP.volume(0.0).pan(self.engine_pan as f32);
+        let start = Start::LOOP
+            .volume(0.0)
+            .pan(self.output_pan(self.engine_pan));
         if is_stereo_cab_loop(key) {
             let data = self.sfx_bytes(key)?;
             let data = cab_loop_wav(key, &data).unwrap_or(data);
@@ -163,7 +164,16 @@ impl HearkenBackend {
         if play_start_sound {
             let bus = bus_of(Category::Engine);
             let start = Start::ONCE.volume(level(&self.buses, Category::Engine, 1.0));
-            if !self.engine_voice_classic && stereo_engine_available() {
+            if self.engine_voice_mode == ff_core::settings::EngineVoiceMode::TruckSpecific
+                && !self.opening
+                && self.start_bank(Some(start))
+            {
+                self.set_engine_rpm(self.engine_last_rpm, self.engine_last_throttle);
+                return;
+            }
+            if self.engine_voice_mode != ff_core::settings::EngineVoiceMode::Classic
+                && stereo_engine_available()
+            {
                 if self.start_stereo_ignition(bus, start) {
                     return;
                 }
@@ -176,7 +186,7 @@ impl HearkenBackend {
                     }
                 }
             }
-            if !self.engine_voice_classic {
+            if self.engine_voice_mode != ff_core::settings::EngineVoiceMode::Classic {
                 log::error!(
                     "licensed stereo engine starter is unavailable; starting the engine silently"
                 );
@@ -206,7 +216,7 @@ impl HearkenBackend {
         let loop_start = frames as f64 / f64::from(CAB_SAMPLE_RATE);
         let loop_config = Start::LOOP
             .volume(0.0)
-            .pan(self.engine_pan as f32)
+            .pan(self.output_pan(self.engine_pan))
             .region(LoopRegion::from(loop_start));
         if let Some(loops) = ladder_loops() {
             return self.start_ladder_ignition(loops, bus, start, frames, loop_config);
@@ -260,6 +270,13 @@ impl HearkenBackend {
         true
     }
 
+    fn start_cab_diesel(&mut self) {
+        if self.running_bank.is_none() && self.cab_diesel.is_none() && !self.engine_bands.is_empty()
+        {
+            self.cab_diesel = self.start_engine_loop("cab/diesel");
+        }
+    }
+
     fn start_running_engine(&mut self, entry: EngineLoopEntry) {
         let initial_gain_ms = match entry {
             EngineLoopEntry::AfterIgnition => {
@@ -280,11 +297,20 @@ impl HearkenBackend {
             }
         };
         self.engine_stereo_ring = false;
-        if self.engine_voice_classic {
+        if self.engine_voice_mode == ff_core::settings::EngineVoiceMode::Classic {
             self.engine_sound = self.start_engine_loop(ENGINE_CLASSIC_LOOP_KEY);
             if self.engine_sound.is_none() {
                 log::warn!("Classic engine cut {ENGINE_CLASSIC_LOOP_KEY} is not in this build");
             }
+        } else if self.engine_voice_mode == ff_core::settings::EngineVoiceMode::TruckSpecific
+            && self.start_bank(None)
+        {
+            self.apply_engine_rpm(
+                self.engine_last_rpm,
+                self.engine_last_throttle,
+                initial_gain_ms,
+            );
+            return;
         } else if stereo_engine_available() {
             if let Some(loops) = ladder_loops() {
                 self.prepare_ladder(loops);
@@ -293,6 +319,7 @@ impl HearkenBackend {
                 self.start_engine_bands(&stereo_bands());
             }
             self.engine_stereo_ring = !self.engine_bands.is_empty();
+            self.start_cab_diesel();
             if !self.engine_stereo_ring {
                 log::error!("Licensed stereo engine ring could not be started");
             }
@@ -311,10 +338,12 @@ impl HearkenBackend {
     pub(super) fn update(&mut self, dt: f64) {
         // First, so `is_playing` and every handle below answer for this
         // frame.
-        self.audio.update(&|_| false);
+        self.update_scene();
         self.follow_open();
         self.collect_radio_stream();
         self.retire_outgoing_music();
+        self.advance_weather_transitions(dt);
+        self.powertrain.advance_diesel_view_ramp(dt);
         self.fades.update(dt);
         let rpm = self.engine_last_rpm;
         let load = self.engine_last_throttle;
@@ -326,6 +355,7 @@ impl HearkenBackend {
                 if matches!(self.engine_ignition, IgnitionPlayback::CabIdleRise { .. })
                     && !self.engine_bands.is_empty()
                 {
+                    self.start_cab_diesel();
                     self.set_engine_rpm(rpm, load);
                 } else {
                     // The fallback may also be needed if the device lost a
@@ -353,7 +383,10 @@ impl HearkenBackend {
             return;
         }
         let stereo_shutdown = shutdown_sound && self.engine_stereo_ring;
+        let bank_stop = self.running_bank.map(|bank| bank.stop());
         self.engine_running = false;
+        self.running_bank = None;
+        self.clear_bank_turbo();
         self.fades.clear();
         self.engine_intro_gain.set(1.0);
         let intro = self.engine_ignition.starter();
@@ -374,18 +407,35 @@ impl HearkenBackend {
                 self.audio.stop(band.sound, fade_ms);
             }
         }
+        if let Some(sound) = self.cab_diesel.take() {
+            self.audio.stop(sound, fade_ms);
+        }
+        if let Some(foundation) = self.diesel_foundation.take() {
+            foundation.stop(&mut self.audio, fade_ms);
+        }
         if let Some(sound) = self.engine_sound.take() {
             self.audio.stop(sound, fade_ms);
         }
         if shutdown_sound {
             if stereo_shutdown {
-                let bus = bus_of(Category::Engine);
-                let start = Start::ONCE.volume(0.0).pan(self.engine_pan as f32);
-                if let Some(sound) = self.start_sfx(STEREO_ENGINE_SHUTDOWN_KEY, bus, start) {
+                let bank_bus = DIESEL_BUS;
+                let fallback_bus = bus_of(Category::Engine);
+                let start = Start::ONCE
+                    .volume(0.0)
+                    .pan(self.output_pan(self.engine_pan));
+                let bank_sound = bank_stop.and_then(|key| self.start_sfx(key, bank_bus, start));
+                let bank_stop_used = bank_sound.is_some();
+                if let Some(sound) = bank_sound
+                    .or_else(|| self.start_sfx(STEREO_ENGINE_SHUTDOWN_KEY, fallback_bus, start))
+                {
                     self.audio.set_volume_over(
                         sound,
                         level(&self.buses, Category::Engine, 1.0),
-                        SHUTDOWN_HANDOFF_MS,
+                        if bank_stop_used {
+                            8
+                        } else {
+                            SHUTDOWN_HANDOFF_MS
+                        },
                     );
                 } else {
                     log::error!(
@@ -402,14 +452,25 @@ impl HearkenBackend {
     /// Update only pan; retain it across stops and voice changes.
     pub(super) fn set_engine_pan(&mut self, pan: f64) {
         self.engine_pan = pan.clamp(-1.0, 1.0);
+        self.apply_engine_pan(0);
+    }
+
+    pub(super) fn apply_engine_pan(&mut self, ramp_ms: u32) {
+        let pan = self.output_pan(self.engine_pan);
         let sounds: Vec<_> = self
             .engine_bands
             .iter()
             .map(|band| band.sound)
             .chain(self.engine_sound)
+            .chain(self.cab_diesel)
+            .chain(
+                self.diesel_foundation
+                    .iter()
+                    .flat_map(|layer| layer.sounds()),
+            )
             .collect();
         for sound in sounds {
-            self.audio.set_pan_over(sound, self.engine_pan as f32, 0);
+            self.audio.set_pan_over(sound, pan, ramp_ms);
         }
     }
 
@@ -422,7 +483,6 @@ impl HearkenBackend {
         if !self.engine_running {
             return;
         }
-        let rpm_delta = (rpm - self.engine_last_rpm).abs();
         self.engine_last_rpm = rpm;
         self.engine_last_throttle = throttle;
         self.engine_ignition = self.engine_ignition.next(IgnitionEvent::Update {
@@ -447,11 +507,27 @@ impl HearkenBackend {
             } else {
                 0
             });
-            let rate_ms = if rpm_delta > STEREO_RATE_SNAP_RPM {
-                STEREO_RATE_SNAP_MS
-            } else {
-                STEREO_RATE_SLIDE_MS
-            };
+            if self.running_bank.is_some() {
+                self.mix_bank(rpm, throttle, level, gain_ramp_ms.unwrap_or(85));
+                return;
+            }
+            let rate_ms = STEREO_RATE_SLIDE_MS;
+            // Keep the firing rhythm audible for manual shifts. The steadier
+            // cab rumble carries idle, then yields to the recorded pull bands.
+            let mut level = level;
+            if let Some(sound) = self.cab_diesel {
+                if self.audio.is_playing(sound) {
+                    let fade = ((1450.0 - rpm) / 450.0).clamp(0.0, 1.0);
+                    let angle = fade * (1.36 - 0.20 * throttle.clamp(0.0, 1.0));
+                    let rate = (rpm / 850.0).clamp(0.86, 1.35);
+                    self.audio.set_pitch_over(sound, rate as f32, rate_ms);
+                    self.audio
+                        .set_volume_over(sound, (level * angle.sin()) as f32, gain_ms);
+                    level *= angle.cos();
+                } else {
+                    self.cab_diesel = None;
+                }
+            }
             if !self.engine_ladder.is_empty() {
                 self.apply_ladder_rpm(
                     rpm,
@@ -507,6 +583,9 @@ impl HearkenBackend {
                 band.last_volume = volume;
             }
             if failed {
+                if let Some(sound) = self.cab_diesel.take() {
+                    self.audio.stop(sound, 0);
+                }
                 for band in self.engine_bands.drain(..) {
                     self.audio.stop(band.sound, 0);
                 }

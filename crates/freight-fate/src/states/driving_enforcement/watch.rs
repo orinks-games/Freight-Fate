@@ -263,9 +263,6 @@ impl DrivingState {
         self.accrue_following_gap(moved);
         self.track_pacing(moved);
         self.update_scale_bed(ctx);
-        if self.ramp_mi.is_none() {
-            self.update_marked_unit_passes(ctx, previous_mi);
-        }
         let mut id = std::mem::take(&mut self.post_id_scratch);
         let mut audible: Vec<String> = Vec::new();
         for post in &self.trip.posts {
@@ -280,6 +277,10 @@ impl DrivingState {
         self.post_id_scratch = id;
         for post_id in audible {
             self.mark_post_audible(ctx, &post_id);
+        }
+        // A single compressed frame can cross both the warning and the car.
+        if self.ramp_mi.is_none() {
+            self.update_marked_unit_passes(ctx, previous_mi);
         }
         if self.enforcement_bypassed(ctx) {
             return;

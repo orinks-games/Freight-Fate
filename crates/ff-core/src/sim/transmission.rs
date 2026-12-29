@@ -54,11 +54,8 @@ pub fn shift_time_for(gear: i32) -> f64 {
 // that would spin the engine past the ceiling.
 pub const JAKE_PRESELECT_RPM: f64 = 1700.0;
 pub const JAKE_MAX_RPM: f64 = 2150.0;
-/// A pre-select has to land this far under the ceiling, not on it. Landing at
-/// 2149 on a twelve percent grade, the box upshifted straight back out of the
-/// gear it had just found -- six, five, six, over and over, a second apart
-/// (descent bench, 2026-09-24). Assumed: a few percent of the ceiling, room
-/// for the speed a held truck still gains through the one-second downshift.
+/// Minimum room for a preselect. At low speed on a steep downgrade the
+/// wheels can add more than this before the clutch closes.
 pub const JAKE_PRESELECT_LANDING_MARGIN_RPM: f64 = 100.0;
 pub const PROGRESSIVE_UPSHIFT_RPM: [f64; 10] = [
     1450.0, 1550.0, 1650.0, 1700.0, 1750.0, 1800.0, 1800.0, 1800.0, 1800.0, 1850.0,
@@ -121,7 +118,8 @@ pub struct AutoUpdateArgs {
     pub downshift_target: Option<i32>,
     pub engine_braking: bool,
     pub downshift_rpm: f64,
-    pub retarder_slipping: bool,
+    /// A lower gear would over-rev, lose traction or over-brake the descent.
+    pub retarder_blocks_downshift: bool,
 }
 
 impl Default for AutoUpdateArgs {
@@ -139,7 +137,7 @@ impl Default for AutoUpdateArgs {
             downshift_target: None,
             engine_braking: false,
             downshift_rpm: AUTO_DOWNSHIFT_RPM,
-            retarder_slipping: false,
+            retarder_blocks_downshift: false,
         }
     }
 }
@@ -308,7 +306,7 @@ impl Transmission {
             downshift_target,
             engine_braking,
             downshift_rpm,
-            retarder_slipping,
+            retarder_blocks_downshift,
         } = args;
         if !self.automatic || self.shifting() {
             return None;
@@ -376,11 +374,8 @@ impl Transmission {
             && moving
             && self.gear > 1
             && rpm < JAKE_PRESELECT_RPM
-            && !retarder_slipping
+            && !retarder_blocks_downshift
         {
-            // Never pre-select DEEPER while the drive axle is already breaking
-            // loose: a lower gear multiplies the retard torque that broke it.
-            // Real retarder management is traction-linked for the same reason.
             let lower = GEAR_RATIOS[(self.gear - 2) as usize];
             let current = GEAR_RATIOS[(self.gear - 1) as usize];
             if rpm * lower / current <= JAKE_MAX_RPM - JAKE_PRESELECT_LANDING_MARGIN_RPM {
@@ -397,11 +392,8 @@ impl Transmission {
                 return Some(self.gear);
             }
         }
-        if rpm < downshift_rpm && self.gear > 1 && moving && !retarder_slipping {
-            // The anti-lugging downshift also respects traction while the
-            // retarder works: on a low-grip descent the road spins the
-            // engine, there is no stall to protect against, and the lower
-            // gear would multiply the retard past what the drives can hold.
+        if rpm < downshift_rpm && self.gear > 1 && moving && !retarder_blocks_downshift {
+            // The lug guard must respect the same retarder limits as a preselect.
             let target = match downshift_target {
                 None => self.gear - 1,
                 Some(t) => t,

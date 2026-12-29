@@ -14848,6 +14848,24 @@ msgstr "Açıklama"
 msgid "chill"
 msgstr ""
 
+msgid "real"
+msgstr "gerçek"
+
+msgid "mack"
+msgstr ""
+
+msgid "classic"
+msgstr "klasik"
+
+msgid "Truck-specific"
+msgstr ""
+
+msgid "Recorded Mack"
+msgstr ""
+
+msgid "Classic"
+msgstr ""
+
 msgid "wilderness"
 msgstr "vahşi doğa"
 
@@ -14943,6 +14961,24 @@ msgstr "dengeli"
 
 msgid "interactive"
 msgstr "etkileşimli"
+
+msgid "headphones"
+msgstr ""
+
+msgid "speakers"
+msgstr ""
+
+msgid "mono"
+msgstr ""
+
+msgid "Headphones"
+msgstr ""
+
+msgid "Speakers"
+msgstr ""
+
+msgid "Mono"
+msgstr ""
 
 msgid "mile"
 msgstr "mil"
@@ -18893,6 +18929,12 @@ msgid ""
 "{verdict}"
 msgstr "Toplam {grouped} libre, iki dorse ve dolly dahil. {verdict}"
 
+msgid "cooling"
+msgstr ""
+
+msgid "heating"
+msgstr ""
+
 #. placeholders: {cargo_temp_degrees}
 msgid "Cargo temperature {cargo_temp_degrees}"
 msgstr "Yük sıcaklığı {cargo_temp_degrees}"
@@ -19628,6 +19670,12 @@ msgstr ""
 "kullanıyorsanız onu artırmayın, azaltın. Islak ya da buzlu yolda bu, kuru "
 "asfaltta sorun olmayacak hızlarda gelir."
 
+msgid "Hot brake squeal"
+msgstr ""
+
+msgid "The squeal of hot service brakes under pressure."
+msgstr ""
+
 msgid "Engine brake, speed and shifting"
 msgstr "Motor freni, hız ve vites"
 
@@ -19774,6 +19822,12 @@ msgstr ""
 "korna yağmuru getirir; hızla geçmek, kesişen trafiğin dorseye çarpması "
 "demektir."
 
+msgid "Crossing traffic"
+msgstr ""
+
+msgid "A car engine at the crossroad ahead."
+msgstr ""
+
 msgid "Hazards and the road"
 msgstr "Tehlikeler ve yol"
 
@@ -19901,48 +19955,26 @@ msgstr "Denetim"
 msgid "Enforcement marker"
 msgstr "Denetim işareti"
 
-msgid ""
-"A short pair of rising tones, twice over, straight ahead. An enforcement "
-"post is about to be close enough to watch you, and this arrives before it "
-"can see anything. Be at the limit the moment you hear it: what you do after "
-"this tone is all an officer sitting there has to go on."
+msgid "A centered chime warns of an enforcement post ahead."
 msgstr ""
-"Tam önden, iki kez gelen kısa, yükselen bir çift ton. Bir denetim noktası "
-"sizi izleyecek kadar yakınlaşmak üzere, ve bu işaret o bir şey göremeden "
-"gelir. Duyduğunuz anda sınırda olun: bu tondan sonra yaptığınız her şey, "
-"orada bekleyen bir memurun elindeki tek bilgidir."
+"Ortadan gelen bir uyarı sesi ileride bir denetim noktası olduğunu bildirir."
 
-msgid ""
-"Always. Nothing turns it off. Every post that can cost you anything sounds "
-"this first, and the radio is pulled down out of the way so you can hear it."
+msgid "Before an officer can observe you. The radio dips for this warning."
 msgstr ""
-"Her zaman. Hiçbir şey kapatmaz. Size bir şeye mal olabilecek her nokta önce "
-"bunu çalar ve duyabilmeniz için radyo kısılır."
+"Görevli sizi görmeden önce duyulur. Uyarı sırasında radyonun sesi kısılır."
 
 msgid "Police car going by"
 msgstr "Geçen polis aracı"
 
-msgid ""
-"The marker again, with a vehicle going past a fifth of a second behind it. "
-"You have just passed an enforcement post and a marked car is around it. "
-"This one is news, not a warning: it sounds once you are already by, and it "
-"means an officer was sitting there. The demo plays it on the left, the side "
-"an ordinary post is on, and then on the right, the side a weigh station is "
-"on."
+msgid "A police car passes on the left after you go by a staffed post."
 msgstr ""
-"Yine işaret, saniyenin beşte biri arkasından geçen bir araçla. Bir denetim "
-"noktasını az önce geçtiniz ve orada bir polis aracı var. Bu bir uyarı "
-"değil, bilgidir: zaten geçtiğinizde çalar ve orada bir memurun oturduğu "
-"anlamına gelir. Tanıtım onu önce solda, sıradan bir noktanın tarafında, "
-"sonra sağda, kantar istasyonunun tarafında çalar."
+"Görevli bulunan bir denetim noktasını geçince solunuzdan bir polis aracı "
+"geçer."
 
-msgid ""
-"Past a post with an officer in it. An empty post is silent. Never past a "
-"scale that is being worked: there the weigh station approach sound carries "
-"the warning instead."
+msgid "After a staffed post. Weigh stations have their own approach sound."
 msgstr ""
-"İçinde memur olan bir noktayı geçince. Boş bir nokta sessizdir. Çalışan bir "
-"kantarı geçince asla: orada uyarıyı kantar istasyonu yaklaşma sesi verir."
+"Görevli bulunan bir denetim noktasından sonra. Kantara yaklaşırken ayrı bir "
+"ses duyulur."
 
 # same as English
 msgid "Siren"
@@ -20063,6 +20095,15 @@ msgstr ""
 msgid "The load"
 msgstr "Yük"
 
+msgid "Cattle losing footing"
+msgstr "Sığırlar dengesini kaybediyor"
+
+msgid "One animal down"
+msgstr "Bir hayvan yere düştü"
+
+msgid "Cattle gate hit"
+msgstr "Sığırlar kapıya çarpıyor"
+
 msgid "Surge"
 msgstr "Çalkantı"
 
@@ -20146,6 +20187,45 @@ msgstr ""
 "Bir hava hışırtısı ve yumuşak, yükselen iki notalı bir ton. Buz ya da buğu "
 "kalktı, yol yine rahatça görünüyor."
 
+msgid "Dry wiper squeak"
+msgstr ""
+
+msgid "Slow squeaks from blades moving across dry glass."
+msgstr ""
+
+msgid "Light rain on the windshield"
+msgstr ""
+
+msgid "Light drops tapping the windshield."
+msgstr ""
+
+msgid "Heavy rain on the windshield"
+msgstr ""
+
+msgid "A fast wash of rain across the windshield."
+msgstr ""
+
+msgid "Freezing rain on the windshield"
+msgstr ""
+
+msgid "Sharp ice pellets hitting the windshield."
+msgstr ""
+
+msgid "Mono directions"
+msgstr ""
+
+msgid "Mono direction left"
+msgstr ""
+
+msgid "One centered low tap marks the left side in Mono."
+msgstr ""
+
+msgid "Mono direction right"
+msgstr ""
+
+msgid "Two centered higher taps mark the right side in Mono."
+msgstr ""
+
 msgid ""
 "The driver window, right after the key that moved it, which says what "
 "changed."
@@ -20153,11 +20233,56 @@ msgstr ""
 "Şoför camı, onu hareket ettiren tuştan hemen sonra; o tuş neyin değiştiğini "
 "söyler."
 
+msgid ""
+"Loading, unloading, or swapping a trailer while waiting at a facility."
+msgstr ""
+
+msgid "Ordinary cab or trailer equipment operation."
+msgstr ""
+
+msgid "Routine response to a driving control."
+msgstr ""
+
+msgid "Routine wiper motion or a variation of the dry wiper squeak."
+msgstr ""
+
+msgid ""
+"Ambient road or weather sound. Distinct windshield conditions have their "
+"own entries."
+msgstr ""
+
+msgid "A heavier variation of the windshield rain reference."
+msgstr ""
+
+msgid "Replacement files for logical driving cues and menu feedback."
+msgstr ""
+
 msgid "An engine starting, immediately after you started it."
 msgstr "Siz çalıştırdıktan hemen sonra çalışan bir motor."
 
 msgid "It is the running engine."
 msgstr "Bu, çalışan motor."
+
+msgid "Low-rev layer of the running engine."
+msgstr ""
+
+msgid "The selected truck's running engine."
+msgstr ""
+
+msgid "The turbo spool heard from the cab."
+msgstr ""
+
+msgid "Optional cab turbine pressure-release recording."
+msgstr ""
+
+msgid "The engine at idle."
+msgstr ""
+
+msgid "The engine under load."
+msgstr ""
+
+msgid "The engine coasting."
+msgstr ""
 
 msgid "An engine stopping, immediately after you stopped it."
 msgstr "Siz durdurduktan hemen sonra duran bir motor."
@@ -20165,8 +20290,11 @@ msgstr "Siz durdurduktan hemen sonra duran bir motor."
 msgid "The same engine, in its earlier sound."
 msgstr "Aynı motor, önceki sesiyle."
 
-msgid "Rain, wind, snow and thunder name themselves."
-msgstr "Yağmur, rüzgar, kar ve gök gürültüsü kendini belli eder."
+msgid "Legacy rain bed superseded by the named rain cues."
+msgstr ""
+
+msgid "Legacy fog bed. Fog is now conveyed by driving callouts."
+msgstr ""
 
 msgid "Scene, not a cue: no decision attached."
 msgstr "Bir işaret değil, ortam: bağlı bir karar yok."
@@ -20208,30 +20336,20 @@ msgstr "Çelik ızgara köprü zemininde lastikler: doku, karar değil."
 msgid "Hollow resonance of a concrete bridge deck: texture, not a decision."
 msgstr "Beton köprü zemininin boğuk yankısı: doku, karar değil."
 
-msgid "Turbocharger spool under engine load: texture, not a decision."
-msgstr "Motor yükü altında turbo dönüşü: doku, karar değil."
-
-msgid ""
-"Turbocharger pressure release on lift-off or shift: texture, not a decision."
-msgstr ""
-"Gaz bırakırken ya da vites değiştirirken turbo basınç tahliyesi: doku, "
-"karar değil."
-
 msgid "A door."
 msgstr "Bir kapı."
+
+msgid "Replacement recording for the road noise lesson."
+msgstr ""
 
 msgid "The wind through the open window, same reason."
 msgstr "Açık camdan gelen rüzgar, aynı nedenle."
 
-msgid "The fan, right after the key that set it."
-msgstr "Fan, onu ayarlayan tuştan hemen sonra."
+msgid "Replacement recording for the cab fan."
+msgstr ""
 
 msgid "As the fan."
 msgstr "Fan gibi."
-
-msgid "Range-split switch cue layered over manual 5-to-6 gear changes."
-msgstr ""
-"Manuel 5'ten 6'ya vites geçişlerinin üstüne binen alan bölme anahtarı sesi."
 
 msgid "Dash rocker switch click right after flipping a cab toggle."
 msgstr ""
@@ -20256,42 +20374,44 @@ msgstr ""
 "Kabin radyosu kullanıldıktan hemen sonra radyo tuşunun ya da düğmesinin tık "
 "sesi."
 
-msgid ""
-"The wipers at the speed you or Automatic wipers set: texture, not a "
-"decision."
+msgid "The selected truck's own dash control sound."
 msgstr ""
-"Sizin ya da Otomatik sileceklerin ayarladığı hızdaki silecekler: doku, "
-"karar değil."
 
-msgid "As the wiper swipe."
-msgstr "Silecek geçişi gibi."
+msgid "Listening-mode edits of the passing vehicle cues."
+msgstr ""
 
-msgid "Rain on the glass names itself."
-msgstr "Camdaki yağmur kendini belli eder."
+msgid "Replacement recording for the wiper swipe."
+msgstr ""
+
+msgid "Replacement recording for the wiper squeak."
+msgstr ""
+
+msgid "Optional rain-on-glass replacement recording."
+msgstr ""
+
+msgid "Optional thunder replacement recording."
+msgstr ""
+
+msgid "Optional wind replacement recording."
+msgstr ""
+
+msgid "Optional snow-wind replacement recording."
+msgstr ""
 
 msgid "A fuel pump, at a fuel pump."
 msgstr "Yakıt pompasında bir yakıt pompası."
 
-msgid "A backup beeper while backing up."
-msgstr "Geri giderken geri vites uyarısı."
-
 msgid "The player is holding the horn key."
 msgstr "Oyuncu korna tuşunu basılı tutuyor."
 
-msgid "It means you braked hard, which you know."
-msgstr "Sert fren yaptığınız anlamına gelir, bunu zaten biliyorsunuz."
+msgid "The selected truck's air horn."
+msgstr ""
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
 msgstr "Pedala bastığınızda fren valfi, bastıktan hemen sonra."
 
 msgid "The rear axle under load: texture, not a decision."
 msgstr "Yük altındaki arka aks: doku, karar değil."
-
-msgid "The air letting off after you released the brake pedal."
-msgstr "Fren pedalını bıraktıktan sonra boşalan hava."
-
-msgid "A gear change in a truck that is changing gear."
-msgstr "Vites değiştiren bir tırda vites değişimi."
 
 msgid "Banked gear changes, same reason."
 msgstr "Kayıtlı vites değişimleri, aynı sebeple."
@@ -20308,17 +20428,18 @@ msgstr ""
 msgid "A vehicle going past sounds like a vehicle going past."
 msgstr "Geçen bir araç, geçen bir araç gibi ses çıkarır."
 
+msgid ""
+"Used by Test listening mode to compare output mixes in Audio settings."
+msgstr ""
+
 msgid "As the car pass."
 msgstr "Otomobil geçişi gibi."
-
-msgid "A vehicle crossing in front sounds like one."
-msgstr "Önünüzden geçen bir araç da öyle ses çıkarır."
 
 msgid "As the car cross."
 msgstr "Otomobilin önden geçişi gibi."
 
-msgid "A vehicle near the cab sounds like one, where it is."
-msgstr "Kabine yakın bir araç, bulunduğu yerde öyle ses çıkarır."
+msgid "A cross-traffic reaction that accompanies a spoken violation report."
+msgstr ""
 
 msgid "As the car loop."
 msgstr "Otomobil döngüsü gibi."
@@ -20326,18 +20447,17 @@ msgstr "Otomobil döngüsü gibi."
 msgid "Distant freeway traffic: texture, not a decision."
 msgstr "Uzaktaki otoyol trafiği: doku, karar değil."
 
+msgid "Replacement recording for the distant freeway traffic bed."
+msgstr ""
+
 msgid "Ambient bed for a place the game has already named."
 msgstr "Oyunun zaten adını söylediği bir yer için ortam sesi."
 
 msgid "Menu feedback at a facility, not a road cue."
 msgstr "Bir tesiste menü geri bildirimi, yol işareti değil."
 
-msgid ""
-"The cattle's footing behind the cab: settled, restless, scrambling, one "
-"down, and a hit against the gate."
+msgid "The short fallback for older freight handling sound packs."
 msgstr ""
-"Kabinin arkasındaki sığırların ayak sesleri: sakin, huzursuz, debelenen, "
-"biri yere düşmüş ve kapıya bir çarpma."
 
 msgid "safety"
 msgstr "güvenlik"
@@ -21008,6 +21128,9 @@ msgstr "ilk kare"
 msgid "quit: requested"
 msgstr "çıkış: istendi"
 
+msgid "quit: loop watch"
+msgstr "çıkış: oyun döngüsü izleme"
+
 msgid "quit: saved"
 msgstr "çıkış: kaydedildi"
 
@@ -21067,6 +21190,9 @@ msgstr "açılış kontrolleri"
 
 msgid "screen"
 msgstr "ekran"
+
+msgid "The listening test sound is unavailable."
+msgstr ""
 
 msgid "system"
 msgstr "sistem"
@@ -21335,14 +21461,98 @@ msgstr "radyo yayını yok"
 msgid "audio disabled"
 msgstr "ses kapalı"
 
+msgid "bay"
+msgstr ""
+
+msgid "stack"
+msgstr ""
+
 msgid "pygame"
 msgstr "pygame"
+
+msgid "rocker"
+msgstr ""
+
+msgid "detent"
+msgstr ""
+
+msgid "radio"
+msgstr "radyo"
+
+msgid "hearken"
+msgstr "hearken"
 
 msgid "dummy"
 msgstr "sahte"
 
-msgid "hearken"
-msgstr "hearken"
+msgid "Wet wipers, low"
+msgstr ""
+
+msgid "Wet wipers, high"
+msgstr ""
+
+msgid "Dry wipers, high"
+msgstr ""
+
+msgid "Storm rain on the windshield"
+msgstr ""
+
+msgid "Cab blower speeds"
+msgstr ""
+
+msgid "Auxiliary power unit"
+msgstr ""
+
+msgid "Reefer holding temperature"
+msgstr ""
+
+msgid "Reefer compressor working"
+msgstr ""
+
+msgid "Turbo boost and release"
+msgstr ""
+
+msgid "Tire tread hum"
+msgstr ""
+
+msgid "Tire spray"
+msgstr ""
+
+msgid "Light rain outside"
+msgstr ""
+
+msgid "Heavy rain outside"
+msgstr ""
+
+msgid "Freezing rain outside"
+msgstr ""
+
+msgid "Snow wind"
+msgstr ""
+
+msgid "Strong wind"
+msgstr ""
+
+msgid "Thunder"
+msgstr ""
+
+msgid "Brake pedal air"
+msgstr ""
+
+msgid "Service brake air release"
+msgstr ""
+
+msgid "Gear change"
+msgstr ""
+
+msgid "Cross-traffic violation reaction"
+msgstr ""
+
+msgid "Manual range split"
+msgstr ""
+
+msgid "Reverse beeper"
+msgstr ""
 
 #. placeholders: {path}
 msgid "could not read {path}"
@@ -21351,6 +21561,10 @@ msgstr "{path} okunamadı"
 #. placeholders: {path}
 msgid "could not decode {path}"
 msgstr "{path} çözülemedi"
+
+#. placeholders: {err}
+msgid "no sound device ({err})"
+msgstr ""
 
 msgid "Accelerate"
 msgstr "Gaz"
@@ -21378,6 +21592,9 @@ msgstr "Park freni"
 
 msgid "Driver window down or up"
 msgstr "Şoför camını aç veya kapat"
+
+msgid "Cycle audio view"
+msgstr "Dinleme konumunu değiştir"
 
 msgid "Fan speed"
 msgstr "Fan hızı"
@@ -21530,9 +21747,6 @@ msgstr "Geri vites"
 
 msgid "Automatic or manual shifting"
 msgstr "Otomatik veya manuel vites"
-
-msgid "radio"
-msgstr "radyo"
 
 msgid "Radio on or off"
 msgstr "Radyoyu aç veya kapat"
@@ -24182,10 +24396,6 @@ msgstr "mesaj"
 msgid " {hidden} newer {plural} outside this filter."
 msgstr " Bu filtrenin dışında {hidden} yeni {plural} var."
 
-#. placeholders: {remaining}
-msgid "Ready in {remaining} seconds."
-msgstr "{remaining} saniye içinde hazır."
-
 msgid "Back to "
 msgstr "Geri dön: "
 
@@ -24226,6 +24436,20 @@ msgid ""
 "Up and Down read a line at a time, Enter repeats it, Escape goes back."
 msgstr ""
 "Yukarı ve Aşağı satır satır okur, Enter tekrarlar, Escape geri döner."
+
+#. placeholders: {action}
+msgid "{action} to finish now."
+msgstr ""
+
+msgid "Press A to finish now."
+msgstr ""
+
+msgid "Press Enter to finish now."
+msgstr ""
+
+#. placeholders: {remaining}
+msgid "Ready in {remaining} seconds."
+msgstr "{remaining} saniye içinde hazır."
 
 msgid "Your carrier has ended your employment"
 msgstr "Taşıyıcı firmanız işinize son verdi"
@@ -24601,6 +24825,9 @@ msgstr "seviye {SENIOR_LOAD_CHOICE_LEVEL} olana kadar"
 msgid "until your standing recovers"
 msgstr "durumunuz düzelene kadar"
 
+msgid "Finish your current trip before accepting another load."
+msgstr ""
+
 #. placeholders: {label}
 msgid "Owned trailer: {label}."
 msgstr "Sahip olunan dorse: {label}."
@@ -24814,15 +25041,12 @@ msgstr ""
 "Şu anki sürelerinizle {risky} yük fazladan bir dinlenme gerektiriyor. "
 
 #. placeholders: {locked}
-msgid ""
-"{locked} Open Garage, Trailers to lease support or buy a matching trailer."
+msgid "{locked} Open Garage, Trailer programs to buy a matching trailer."
 msgstr ""
-"{locked} Destek kiralamak ya da uygun bir dorse almak için Garaj, "
-"Dorseler'i açın."
 
 #. placeholders: {locked}
-msgid "{locked} Open Garage, Trailers to add it."
-msgstr "{locked} Eklemek için Garaj, Dorseler'i açın."
+msgid "{locked} Open Garage, Trailer programs to add it."
+msgstr ""
 
 #. placeholders: {locked}
 msgid "{locked} Courses are under Licenses and training at the terminal."
@@ -24985,6 +25209,13 @@ msgstr "Planlı iki yüklü tur"
 
 msgid "Enter accepts your choice. Escape returns to the dispatch board."
 msgstr "Enter seçiminizi kabul eder. Escape iş panosuna döner."
+
+msgid "The second load is no longer available."
+msgstr ""
+
+#. placeholders: {locked}
+msgid "Second load: {locked} You can still take the first load."
+msgstr ""
 
 #. placeholders: {dest1}, {dest2}
 msgid "Accept two-load tour ({dest1}, then {dest2})"
@@ -26380,9 +26611,13 @@ msgstr "Feribot kalkışları"
 msgid "Destination request: none"
 msgstr "Varış isteği: yok"
 
-#. placeholders: {city}
-msgid "Destination request: {city}"
-msgstr "Varış isteği: {city}"
+#. placeholders: {name}, {distance}
+msgid "Destination request: {name} ({distance} away)"
+msgstr ""
+
+#. placeholders: {name}
+msgid "Destination request: {name}"
+msgstr ""
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}"
@@ -27451,6 +27686,22 @@ msgstr ""
 msgid "{label}: owned trailer"
 msgstr "{label}: sizin dorseniz"
 
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Optional: buy trailer outright for {grouped} dollars"
+msgstr ""
+
+#. placeholders: {label}
+#. one sentence of a longer line
+msgid "{label}: program active."
+msgstr ""
+
+#. placeholders: {label}, {grouped}
+msgid ""
+"{label}: program active. Optional: buy trailer outright for {grouped} "
+"dollars"
+msgstr ""
+
 #. placeholders: {label}, {grouped}
 msgid "{label}: buy trailer for {grouped} dollars"
 msgstr "{label}: dorseyi {grouped} dolara satın al"
@@ -28482,6 +28733,12 @@ msgid ""
 msgstr ""
 "Yan dolaba {grouped} dolara yeni bir zincir takımı kondu. {grouped2} "
 "dolarınız kaldı."
+
+msgid "You need snow chains before you can stock repair links."
+msgstr ""
+
+msgid "You already have a full set of chain repair links."
+msgstr ""
 
 #. placeholders: {grouped}
 msgid "Repair links cost {grouped} dollars."
@@ -30719,6 +30976,15 @@ msgstr "Memurun sorularını yanıtlayın ve belgelerinizi verin"
 msgid "Customs has to clear you before you drive on."
 msgstr "Devam etmeden önce gümrükten geçmeniz gerekir."
 
+msgid "Audio view: Driver's seat"
+msgstr "Dinleme konumu: sürücü koltuğu"
+
+msgid "Audio view: Hood"
+msgstr "Dinleme konumu: motor kaputu"
+
+msgid "Audio view: Outside chase"
+msgstr "Dinleme konumu: dışarıda, kamyonun arkasında"
+
 msgid "local game time"
 msgstr "yerel oyun saati"
 
@@ -32245,6 +32511,15 @@ msgstr "Güzergâh: {progress}"
 #. placeholders: {fuel_fraction}
 msgid "Fuel: {fuel_fraction} percent"
 msgstr "Yakıt: yüzde {fuel_fraction}"
+
+msgid "on, holding"
+msgstr ""
+
+msgid "on, cooling"
+msgstr ""
+
+msgid "on, heating"
+msgstr ""
 
 #. placeholders: {reefer}
 #. one sentence of a longer line
@@ -36578,17 +36853,42 @@ msgstr "Çıkış sinyali açık: {name}."
 msgid "The exit for {name} is already selected."
 msgstr "Bu çıkış zaten seçili: {name}."
 
+#. one sentence of a longer line
+msgid "Double tap to open stop services."
+msgstr ""
+
+#. placeholders: {name}
+msgid "Stopped at {name}. Double tap to open stop services."
+msgstr ""
+
+#. placeholders: {name}, {gesture}
+msgid "Stopped at {name}. {gesture} to open stop services."
+msgstr ""
+
+#. placeholders: {gesture}
+#. one sentence of a longer line
+msgid "{gesture} to open stop services."
+msgstr ""
+
+#. placeholders: {name}
+msgid "Stopped at {name}."
+msgstr "Durdunuz: {name}."
+
+#. placeholders: {rest}
+#. one sentence of a longer line
+msgid "Press {rest} to open stop services."
+msgstr ""
+
+#. placeholders: {name}, {rest}
+msgid "Stopped at {name}. Press {rest} to open stop services."
+msgstr ""
+
 msgid "Pulling into stop"
 msgstr "Mola yerine giriliyor"
 
 #. one sentence of a longer line
 msgid "Menu opening."
 msgstr "Menü açılıyor."
-
-#. placeholders: {name}
-#. one sentence of a longer line
-msgid "Stopped at {name}."
-msgstr "Durdunuz: {name}."
 
 #. placeholders: {name}
 msgid "Stopped at {name}. Menu opening."
@@ -37097,13 +37397,6 @@ msgid ""
 msgstr ""
 "{place_label} çevresinde 150 millik kuş uçuşu mesafe içinde çalışma ve "
 "dinlenme süreleriniz sayılmaz."
-
-msgid ""
-"That clatter is the cattle losing their footing. Brake and steer more "
-"gently."
-msgstr ""
-"O gürültü sığırların dengesini kaybetmesi. Daha yumuşak frenleyin ve "
-"direksiyonu daha yumuşak çevirin."
 
 msgid "Cattle losing their footing."
 msgstr "Sığırlar dengesini kaybediyor."
@@ -40060,6 +40353,63 @@ msgstr "{name} 30 dakikalık mola zorunluluğunu geçmişti"
 msgid "you were past the 30-minute"
 msgstr "30 dakikalık mola zorunluluğunu geçmiştiniz"
 
+msgid "Cab heat on."
+msgstr ""
+
+msgid "Air conditioning on."
+msgstr ""
+
+msgid " Truck equipment off."
+msgstr ""
+
+#. placeholders: {used}
+msgid " Expect to use {used} of diesel."
+msgstr ""
+
+msgid " The tank will run dry."
+msgstr ""
+
+msgid " Refrigerated freight will be unprotected."
+msgstr ""
+
+msgid " You'll sleep less soundly in the cold without steady heat."
+msgstr ""
+
+msgid ""
+" You'll sleep less soundly in the heat without steady air conditioning."
+msgstr ""
+
+#. placeholders: {used}
+msgid " Used {used} of diesel."
+msgstr ""
+
+msgid " The tank ran dry while you slept."
+msgstr ""
+
+msgid " Reefer stopped."
+msgstr ""
+
+msgid " You slept less soundly without enough heat."
+msgstr ""
+
+msgid " You slept less soundly without enough air conditioning."
+msgstr ""
+
+#. placeholders: {temperature}
+msgid " Cargo temperature {temperature}."
+msgstr ""
+
+msgid " Less than a tenth of a percent cargo damage."
+msgstr ""
+
+#. placeholders: {amount}
+msgid " {amount} percent cargo damage."
+msgstr ""
+
+#. placeholders: {unit}
+msgid "less than 0.1 {unit}s"
+msgstr ""
+
 msgid "under"
 msgstr "altında"
 
@@ -40489,19 +40839,17 @@ msgstr "Saat {span} ileri gider."
 msgid "Rest {span}{more} at {name}."
 msgstr "{name} konumunda {span}{more} dinlen."
 
-#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {cost}
+#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {cost}, {bunk_text}
 msgid ""
 "Rest {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
-"moves ahead {span}. {deadline}{cattle}{cost} Select again to rest."
+"moves ahead {span}. {deadline}{cattle}{cost}{bunk_text} Select again to "
+"rest."
 msgstr ""
-"{name}: {span}{more} dinlenme. {effect} {legal} Yorgunluk {f} değerinden "
-"{f2} değerine. Saat {span} ilerler. {deadline}{cattle}{cost} Dinlenmek için "
-"yeniden seçin."
 
-#. placeholders: {deadline}, {cattle}, {cost}
+#. placeholders: {deadline}, {cattle}, {cost}, {bunk_text}
 #. one sentence of a longer line
-msgid "{deadline}{cattle}{cost} Select again to rest."
-msgstr "{deadline}{cattle}{cost} Dinlenmek için yeniden seçin."
+msgid "{deadline}{cattle}{cost}{bunk_text} Select again to rest."
+msgstr ""
 
 #. placeholders: {effect}, {legal}, {f}, {f2}
 #. one sentence of a longer line
@@ -40513,19 +40861,17 @@ msgstr "{effect} {legal} Yorgunluk {f} yerine {f2}."
 msgid "Sleep {span}{more} at {name}."
 msgstr "{name} konumunda {span}{more} uyu."
 
-#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {pending}, {cost}
+#. placeholders: {span}, {more}, {name}, {effect}, {legal}, {f}, {f2}, {deadline}, {cattle}, {pending}, {cost}, {bunk_text}
 msgid ""
 "Sleep {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
-"moves ahead {span}. {deadline}{cattle}{pending}{cost} Select again to sleep."
+"moves ahead {span}. {deadline}{cattle}{pending}{cost}{bunk_text} Select "
+"again to sleep."
 msgstr ""
-"{name} konumunda {span}{more} uyku. {effect} {legal} Yorgunluk {f} "
-"düzeyinden {f2} düzeyine. Saat {span} ileri gider. "
-"{deadline}{cattle}{pending}{cost} Uyumak için yeniden seçin."
 
-#. placeholders: {deadline}, {cattle}, {pending}, {cost}
+#. placeholders: {deadline}, {cattle}, {pending}, {cost}, {bunk_text}
 #. one sentence of a longer line
-msgid "{deadline}{cattle}{pending}{cost} Select again to sleep."
-msgstr "{deadline}{cattle}{pending}{cost} Uyumak için yeniden seçin."
+msgid "{deadline}{cattle}{pending}{cost}{bunk_text} Select again to sleep."
+msgstr ""
 
 msgid "Select a choice."
 msgstr "Bir seçenek seçin."
@@ -40758,151 +41104,6 @@ msgstr ""
 "Varışı {destination} olan yüke karşılık {grouped} dolar avans, teslimatta "
 "ödenir. Sizde {grouped2} var, borcunuz {grouped3}."
 
-#. one sentence of a longer line
-msgid "Sleeper split credited."
-msgstr "Bölünmüş uyku sayıldı."
-
-#. placeholders: {summary}
-msgid "Sleeper split credited. {summary} "
-msgstr "Bölünmüş uyku sayıldı. {summary} "
-
-msgid "Sleeper berth rest recorded."
-msgstr "Kabin yatağında dinlenme kaydedildi."
-
-#. one sentence of a longer line
-msgid "This sleep did not reset your hours."
-msgstr "Bu uyku sürelerinizi sıfırlamadı."
-
-#. placeholders: {pending}
-msgid "This sleep did not reset your hours. {pending} "
-msgstr "Bu uyku sürelerinizi sıfırlamadı. {pending} "
-
-#. placeholders: {duration_text}
-msgid "sleep {duration_text} more here to finish a 10-hour reset"
-msgstr ""
-"10 saatlik dinlenmeyi tamamlamak için burada {duration_text} daha uyuyun"
-
-#. placeholders: {duration_text}
-msgid "sleep {duration_text} more here to finish an 8-hour reset"
-msgstr "burada {duration_text} daha uyuyup 8 saatlik dinlenmeyi tamamla"
-
-msgid "take a full 10-hour reset"
-msgstr "tam 10 saatlik dinlenme yapın"
-
-msgid "take a full 8-hour reset"
-msgstr "tam 8 saatlik dinlenme yap"
-
-#. placeholders: {reset}
-#. one sentence of a longer line
-msgid "Finish the split or {reset} before driving."
-msgstr "Sürmeden önce bölünmüş uykuyu tamamlayın ya da {reset}."
-
-#. one sentence of a longer line
-msgid ""
-"Warning: this sleep did not reset your hours, and your work day is over."
-msgstr "Uyarı: bu uyku sürelerinizi sıfırlamadı ve iş gününüz bitti."
-
-#. placeholders: {reset}
-msgid ""
-"Warning: this sleep did not reset your hours, and your work day is over. "
-"Finish the split or {reset} before driving. "
-msgstr ""
-"Uyarı: bu uyku sürelerinizi sıfırlamadı ve iş gününüz bitti. Sürmeden önce "
-"bölünmüş uykuyu tamamlayın ya da {reset}. "
-
-#. placeholders: {hours_text}, {closes}
-#. one sentence of a longer line
-msgid "It ends in {hours_text}, at {closes}."
-msgstr "{hours_text} sonra, saat {closes} itibarıyla biter."
-
-#. one sentence of a longer line
-msgid ""
-"This sleep did not reset your hours, but your work day paused while you "
-"slept."
-msgstr "Bu uyku sürelerinizi sıfırlamadı, ama uyurken iş gününüz durdu."
-
-#. placeholders: {hours_text}, {closes}
-msgid ""
-"This sleep did not reset your hours, but your work day paused while you "
-"slept. It ends in {hours_text}, at {closes}. "
-msgstr ""
-"Bu uyku sürelerinizi sıfırlamadı, ama uyurken iş gününüz durdu. "
-"{hours_text} sonra, saat {closes} itibarıyla biter. "
-
-#. placeholders: {hours_text}, {closes}
-msgid ""
-"This sleep did not reset your hours. Your work day ends in {hours_text}, at "
-"{closes}. "
-msgstr ""
-"Bu uyku sürelerinizi sıfırlamadı. İş gününüz {hours_text} sonra, saat "
-"{closes} itibarıyla biter. "
-
-#. placeholders: {hours_text}, {closes}
-#. one sentence of a longer line
-msgid "Your work day ends in {hours_text}, at {closes}."
-msgstr "İş gününüz {hours_text} sonra, saat {closes} itibarıyla biter."
-
-#. placeholders: {engine_off}, {hours}
-#. one sentence of a longer line
-msgid "{engine_off}You slept {hours} hours in the sleeper berth."
-msgstr "{engine_off}Kabin yatağında {hours} saat uyudunuz."
-
-#. placeholders: {engine_off}, {hours}, {clock_text}, {status}, {deadline_text}, {wake_air_instruction}
-msgid ""
-"{engine_off}You slept {hours} hours in the sleeper berth. It is "
-"{clock_text}. {status}{deadline_text}{wake_air_instruction}"
-msgstr ""
-"{engine_off}Kabin yatağında {hours} saat uyudunuz. Saat {clock_text}. "
-"{status}{deadline_text}{wake_air_instruction}"
-
-#. placeholders: {duration_text}
-msgid ""
-"You slept {duration_text} more, 10 hours of rest in a row, and woke rested."
-msgstr ""
-"{duration_text} daha uyudunuz, art arda 10 saat dinlenip dinç uyandınız."
-
-#. placeholders: {duration_text}
-msgid ""
-"You slept {duration_text} more, 10 hours of rest in a row, and woke still "
-"tired."
-msgstr ""
-"{duration_text} daha uyudunuz. Aralıksız 10 saat dinlendiniz ama yine de "
-"yorgun uyandınız."
-
-#. placeholders: {duration_text}
-msgid ""
-"You slept {duration_text} more, 8 hours of rest in a row, and woke rested."
-msgstr ""
-"{duration_text} daha uyudunuz, art arda 8 saat dinlenip dinç uyandınız."
-
-#. placeholders: {duration_text}
-msgid ""
-"You slept {duration_text} more, 8 hours of rest in a row, and woke still "
-"tired."
-msgstr ""
-"{duration_text} daha uyudunuz. Aralıksız 8 saat dinlendiniz ama yine de "
-"yorgun uyandınız."
-
-msgid "You slept 10 hours and woke rested."
-msgstr "10 saat uyuyup dinç uyandınız."
-
-msgid "You slept 10 hours and woke still tired."
-msgstr "10 saat uyudunuz ama yorgun uyandınız."
-
-msgid "You slept 8 hours and woke rested."
-msgstr "8 saat uyuyup dinç uyandınız."
-
-msgid "You slept 8 hours and woke still tired."
-msgstr "8 saat uyudunuz ama yorgun uyandınız."
-
-#. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {deadline_text}, {wake_air_instruction}
-msgid ""
-"{engine_off}{slept} It is {clock_text}. {clocks} "
-"{deadline_text}{wake_air_instruction}"
-msgstr ""
-"{engine_off}{slept} Saat {clock_text}. {clocks} "
-"{deadline_text}{wake_air_instruction}"
-
 #. placeholders: {clocks}, {grouped2}
 #. one sentence of a longer line
 msgid "{clocks} {grouped2} dollars."
@@ -41088,6 +41289,9 @@ msgstr "İki yedek onarım halkalı yeni bir takım."
 msgid "A new set with two spare repair links. {work_minutes_sentence}"
 msgstr "İki yedek onarım baklalı yeni bir takım. {work_minutes_sentence}"
 
+msgid "You cannot buy another set of snow chains here."
+msgstr ""
+
 #. placeholders: {grouped}, {grouped2}
 msgid ""
 "A set of snow chains costs {grouped} dollars and you have {grouped2} "
@@ -41142,13 +41346,11 @@ msgstr "{woke_line} Saat {clock_text}."
 msgid "{engine_off}{woke_line} It is {clock_text}."
 msgstr "{engine_off}{woke_line} Saat {clock_text}."
 
-#. placeholders: {engine_off}, {woke_line}, {clock_text}, {clocks_reset_text}, {deadline_text}, {wake_air_instruction}
+#. placeholders: {engine_off}, {woke_line}, {clock_text}, {clocks_reset_text}, {deadline_text}, {bunk_text}, {wake_air_instruction}
 msgid ""
 "{engine_off}{woke_line} It is {clock_text}. {clocks_reset_text} "
-"{deadline_text}{wake_air_instruction}"
+"{deadline_text}{bunk_text}{wake_air_instruction}"
 msgstr ""
-"{engine_off}{woke_line} Saat {clock_text}. {clocks_reset_text} "
-"{deadline_text}{wake_air_instruction}"
 
 msgid "The truck does not need repair."
 msgstr "Tırın onarıma ihtiyacı yok."
@@ -41446,6 +41648,147 @@ msgstr "{body} Saat {clock_text}."
 msgid ""
 "Walk-around done, {f} minutes. {body} It is {clock_text}. {deadline_text}"
 msgstr "Tur bitti, {f} dakika. {body} Saat {clock_text}. {deadline_text}"
+
+#. one sentence of a longer line
+msgid "Sleeper split credited."
+msgstr "Bölünmüş uyku sayıldı."
+
+#. placeholders: {summary}
+msgid "Sleeper split credited. {summary} "
+msgstr "Bölünmüş uyku sayıldı. {summary} "
+
+msgid "Sleeper berth rest recorded."
+msgstr "Kabin yatağında dinlenme kaydedildi."
+
+#. one sentence of a longer line
+msgid "This sleep did not reset your hours."
+msgstr "Bu uyku sürelerinizi sıfırlamadı."
+
+#. placeholders: {pending}
+msgid "This sleep did not reset your hours. {pending} "
+msgstr "Bu uyku sürelerinizi sıfırlamadı. {pending} "
+
+#. placeholders: {duration_text}
+msgid "sleep {duration_text} more here to finish a 10-hour reset"
+msgstr ""
+"10 saatlik dinlenmeyi tamamlamak için burada {duration_text} daha uyuyun"
+
+#. placeholders: {duration_text}
+msgid "sleep {duration_text} more here to finish an 8-hour reset"
+msgstr "burada {duration_text} daha uyuyup 8 saatlik dinlenmeyi tamamla"
+
+msgid "take a full 10-hour reset"
+msgstr "tam 10 saatlik dinlenme yapın"
+
+msgid "take a full 8-hour reset"
+msgstr "tam 8 saatlik dinlenme yap"
+
+#. placeholders: {reset}
+#. one sentence of a longer line
+msgid "Finish the split or {reset} before driving."
+msgstr "Sürmeden önce bölünmüş uykuyu tamamlayın ya da {reset}."
+
+#. one sentence of a longer line
+msgid ""
+"Warning: this sleep did not reset your hours, and your work day is over."
+msgstr "Uyarı: bu uyku sürelerinizi sıfırlamadı ve iş gününüz bitti."
+
+#. placeholders: {reset}
+msgid ""
+"Warning: this sleep did not reset your hours, and your work day is over. "
+"Finish the split or {reset} before driving. "
+msgstr ""
+"Uyarı: bu uyku sürelerinizi sıfırlamadı ve iş gününüz bitti. Sürmeden önce "
+"bölünmüş uykuyu tamamlayın ya da {reset}. "
+
+#. placeholders: {hours_text}, {closes}
+#. one sentence of a longer line
+msgid "It ends in {hours_text}, at {closes}."
+msgstr "{hours_text} sonra, saat {closes} itibarıyla biter."
+
+#. one sentence of a longer line
+msgid ""
+"This sleep did not reset your hours, but your work day paused while you "
+"slept."
+msgstr "Bu uyku sürelerinizi sıfırlamadı, ama uyurken iş gününüz durdu."
+
+#. placeholders: {hours_text}, {closes}
+msgid ""
+"This sleep did not reset your hours, but your work day paused while you "
+"slept. It ends in {hours_text}, at {closes}. "
+msgstr ""
+"Bu uyku sürelerinizi sıfırlamadı, ama uyurken iş gününüz durdu. "
+"{hours_text} sonra, saat {closes} itibarıyla biter. "
+
+#. placeholders: {hours_text}, {closes}
+msgid ""
+"This sleep did not reset your hours. Your work day ends in {hours_text}, at "
+"{closes}. "
+msgstr ""
+"Bu uyku sürelerinizi sıfırlamadı. İş gününüz {hours_text} sonra, saat "
+"{closes} itibarıyla biter. "
+
+#. placeholders: {hours_text}, {closes}
+#. one sentence of a longer line
+msgid "Your work day ends in {hours_text}, at {closes}."
+msgstr "İş gününüz {hours_text} sonra, saat {closes} itibarıyla biter."
+
+#. placeholders: {engine_off}, {hours}
+#. one sentence of a longer line
+msgid "{engine_off}You slept {hours} hours in the sleeper berth."
+msgstr "{engine_off}Kabin yatağında {hours} saat uyudunuz."
+
+#. placeholders: {engine_off}, {hours}, {clock_text}, {status}, {deadline_text}, {bunk_text}, {wake_air_instruction}
+msgid ""
+"{engine_off}You slept {hours} hours in the sleeper berth. It is "
+"{clock_text}. {status}{deadline_text}{bunk_text}{wake_air_instruction}"
+msgstr ""
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more, 10 hours of rest in a row, and woke rested."
+msgstr ""
+"{duration_text} daha uyudunuz, art arda 10 saat dinlenip dinç uyandınız."
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more, 10 hours of rest in a row, and woke still "
+"tired."
+msgstr ""
+"{duration_text} daha uyudunuz. Aralıksız 10 saat dinlendiniz ama yine de "
+"yorgun uyandınız."
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more, 8 hours of rest in a row, and woke rested."
+msgstr ""
+"{duration_text} daha uyudunuz, art arda 8 saat dinlenip dinç uyandınız."
+
+#. placeholders: {duration_text}
+msgid ""
+"You slept {duration_text} more, 8 hours of rest in a row, and woke still "
+"tired."
+msgstr ""
+"{duration_text} daha uyudunuz. Aralıksız 8 saat dinlendiniz ama yine de "
+"yorgun uyandınız."
+
+msgid "You slept 10 hours and woke rested."
+msgstr "10 saat uyuyup dinç uyandınız."
+
+msgid "You slept 10 hours and woke still tired."
+msgstr "10 saat uyudunuz ama yorgun uyandınız."
+
+msgid "You slept 8 hours and woke rested."
+msgstr "8 saat uyuyup dinç uyandınız."
+
+msgid "You slept 8 hours and woke still tired."
+msgstr "8 saat uyudunuz ama yorgun uyandınız."
+
+#. placeholders: {engine_off}, {slept}, {clock_text}, {clocks}, {deadline_text}, {bunk_text}, {wake_air_instruction}
+msgid ""
+"{engine_off}{slept} It is {clock_text}. {clocks} "
+"{deadline_text}{bunk_text}{wake_air_instruction}"
+msgstr ""
 
 msgid "Hand the truck to the relief driver"
 msgstr "Tırı yedek şoföre teslim et"
@@ -43337,6 +43680,11 @@ msgstr "{co_driver_name}, {place} konumunda durdu."
 msgid "The fuel cost {money_text}."
 msgstr "Yakıt {money_text} tuttu."
 
+#. placeholders: {line}, {co_driver_name}
+msgid "{line} The lot was full, so {co_driver_name} drove on."
+msgstr ""
+"{line} Park yeri doluydu, bu yüzden {co_driver_name} yola devam etti."
+
 #. one sentence of a longer line
 msgid "The inspection decal got the truck waved through."
 msgstr "Denetim etiketi sayesinde tır doğrudan geçirildi."
@@ -45071,6 +45419,10 @@ msgstr ""
 "sese geçmek ya da geri dönmek, süren bir sesi durdurur. Kısa bir ses "
 "kendiliğinden biter."
 
+#. placeholders: {name}
+msgid "{name} is not in this copy of the game."
+msgstr "{name} oyunun bu kopyasında yok."
+
 #. one sentence of a longer line
 msgid "A flick up with two fingers still explains it."
 msgstr ""
@@ -45083,10 +45435,6 @@ msgid ""
 msgstr ""
 "{name} oyunun bu kopyasında yok. Açıklamayı yine iki parmakla yukarı kısa "
 "kaydırarak dinleyebilirsiniz."
-
-#. placeholders: {name}
-msgid "{name} is not in this copy of the game."
-msgstr "{name} oyunun bu kopyasında yok."
 
 #. placeholders: {name}, {sentence_start}
 msgid ""
@@ -45988,6 +46336,9 @@ msgstr ""
 msgid "Try a flick up, then swipe up and hold."
 msgstr "Yukarı bir fiske deneyin, sonra yukarı kaydırıp tutun."
 
+msgid "Test listening mode"
+msgstr ""
+
 msgid "Gameplay"
 msgstr "Oynanış"
 
@@ -46016,13 +46367,13 @@ msgid "Settings saved."
 msgstr "Ayarlar kaydedildi."
 
 msgid ""
-"Units, transmission, volumes, weather, voices, update channel, and pacing."
+"Units, transmission, listening mode, volumes, weather, voices, update "
+"channel, and pacing."
 msgstr ""
-"Birimler, şanzıman, ses seviyeleri, hava, sesler, güncelleme kanalı ve "
-"tempo."
 
-msgid "Units, transmission, volumes, weather, voices, and pacing."
-msgstr "Birimler, şanzıman, ses düzeyleri, hava, sesler ve tempo."
+msgid ""
+"Units, transmission, listening mode, volumes, weather, voices, and pacing."
+msgstr ""
 
 msgid ""
 "Gameplay is now a category with its own submenu: Driving assistance, "
@@ -46288,12 +46639,6 @@ msgstr "Sürüş yardımı ön ayarı: Özel."
 #. placeholders: {date_text}, {clock_text}
 msgid "Clock aligned to {date_text}, {clock_text}."
 msgstr "Saat ayarlandı: {date_text}, {clock_text}."
-
-msgid "classic"
-msgstr "klasik"
-
-msgid "real"
-msgstr "gerçek"
 
 #. one sentence of a longer line
 msgid "Every synthesized piece is new."
@@ -46788,18 +47133,29 @@ msgstr ""
 msgid "Driving event voice: {event_voice_label}"
 msgstr "Sürüş olayı sesi: {event_voice_label}"
 
-#. placeholders: {pan_label}
-msgid "Driving voice pan: {pan_label}"
-msgstr "Sürüş sesi konumu: {pan_label}"
+#. one sentence of a longer line
+msgid "Centered in Mono."
+msgstr ""
+
+#. placeholders: {pan}
+#. one sentence of a longer line
+msgid "Driving voice pan: {pan} in stereo."
+msgstr ""
+
+#. placeholders: {pan}
+msgid "Driving voice pan: {pan} in stereo. Centered in Mono."
+msgstr ""
+
+#. placeholders: {pan}
+msgid "Driving voice pan: {pan}"
+msgstr ""
 
 msgid ""
 "Where the driving event voice sits in stereo, from 100 percent left through "
 "center to 100 percent right. Applies to driving announcements when the "
-"driving voice supports stereo panning."
+"driving voice supports stereo panning. Mono centers the voice and remembers "
+"your stereo setting."
 msgstr ""
-"Sürüş olayı sesinin stereoda nerede durduğu: yüzde 100 soldan ortadan "
-"geçerek yüzde 100 sağa kadar. Sürüş sesi stereo konumlandırmayı "
-"destekliyorsa sürüş anonslarına uygulanır."
 
 #. placeholders: {output_label}
 msgid "Output: {output_label}"
@@ -47135,6 +47491,20 @@ msgstr ""
 "Korna, uyarılar, trafik, silecekler, kabin fanı, açık camdan gelen rüzgâr, "
 "tesisler ve diğer oynanış işareti sesleri."
 
+#. placeholders: {label}
+msgid "Listening mode: {label}"
+msgstr ""
+
+msgid ""
+"Headphones is the default. Speakers uses a stereo mix for speakers. Mono "
+"plays the same game sound through both channels."
+msgstr ""
+
+msgid ""
+"Play one vehicle crossing from left to right in front of you, at your "
+"Gameplay cues volume. Mono keeps the vehicle centered."
+msgstr ""
+
 #. placeholders: {cue_loudness_label}
 msgid "Lane and edge cue volume: {cue_loudness_label}"
 msgstr "Şerit ve kenar işareti ses düzeyi: {cue_loudness_label}"
@@ -47242,11 +47612,11 @@ msgid "Road surface volume: {pct} percent"
 msgstr "Yol yüzeyi ses düzeyi: yüzde {pct}"
 
 msgid ""
-"The thump of pavement seams and bridge joints under the wheels, and the "
-"tires' hum on steel grate decks."
+"Tires on concrete, gravel and steel grates, and the thump of pavement seams "
+"and bridge joints."
 msgstr ""
-"Tekerleklerin altında asfalt eklerinin ve köprü derzlerinin tok sesi, "
-"oluklu betonda lastiklerin vınlaması ve çelik ızgara zeminlerde uğultusu."
+"Beton, çakıl ve çelik ızgaralar üzerindeki lastik sesleri ile yol ve köprü "
+"derzlerinden geçerken duyulan tok vuruntu."
 
 #. placeholders: {pct}
 msgid "Engine sounds volume: {pct} percent"
@@ -47259,18 +47629,15 @@ msgstr ""
 "Motor çalıştırma, durdurma ve çalışan motor sesleri, turbo ve arka aksın "
 "uğultusuyla birlikte."
 
-#. placeholders: {engine_voice}
-msgid "Engine sound: {engine_voice}"
-msgstr "Motor sesi: {engine_voice}"
+#. placeholders: {label}
+msgid "Engine sound: {label}"
+msgstr ""
 
 msgid ""
-"Real is the engine recorded from a working truck cab, following the rpm. "
-"Classic is the original engine sound. Changes apply at once, even while "
-"driving."
+"Truck-specific matches the diesel to your truck. Recorded Mack uses stereo "
+"recordings from a Mack cab. Classic plays the original engine loop. Changes "
+"apply while driving."
 msgstr ""
-"Gerçek, devire göre değişen, çalışan bir tır kabininden kaydedilmiş motor "
-"sesidir. Klasik özgün motor sesidir. Değişiklikler sürüş sırasında bile "
-"hemen uygulanır."
 
 #. placeholders: {pct}
 msgid "Music volume: {pct} percent"
@@ -57553,6 +57920,208 @@ msgstr "kıtadaki 48 eyalet"
 
 msgid "the southern plains of Oklahoma and the Texas Panhandle"
 msgstr "Oklahoma'nın güney ovaları ve Texas Panhandle"
+
+msgid "Double tap to finish now."
+msgstr ""
+
+#~ msgid ""
+#~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."
+#~ msgstr ""
+#~ "{locked} Destek kiralamak ya da uygun bir dorse almak için Garaj, "
+#~ "Dorseler'i açın."
+
+#~ msgid "{locked} Open Garage, Trailers to add it."
+#~ msgstr "{locked} Eklemek için Garaj, Dorseler'i açın."
+
+#~ msgid "Destination request: {city}"
+#~ msgstr "Varış isteği: {city}"
+
+#~ msgid ""
+#~ "A short pair of rising tones, twice over, straight ahead. An enforcement "
+#~ "post is about to be close enough to watch you, and this arrives before it "
+#~ "can see anything. Be at the limit the moment you hear it: what you do after "
+#~ "this tone is all an officer sitting there has to go on."
+#~ msgstr ""
+#~ "Tam önden, iki kez gelen kısa, yükselen bir çift ton. Bir denetim noktası "
+#~ "sizi izleyecek kadar yakınlaşmak üzere, ve bu işaret o bir şey göremeden "
+#~ "gelir. Duyduğunuz anda sınırda olun: bu tondan sonra yaptığınız her şey, "
+#~ "orada bekleyen bir memurun elindeki tek bilgidir."
+
+#~ msgid ""
+#~ "Always. Nothing turns it off. Every post that can cost you anything sounds "
+#~ "this first, and the radio is pulled down out of the way so you can hear it."
+#~ msgstr ""
+#~ "Her zaman. Hiçbir şey kapatmaz. Size bir şeye mal olabilecek her nokta önce "
+#~ "bunu çalar ve duyabilmeniz için radyo kısılır."
+
+#~ msgid ""
+#~ "The marker again, with a vehicle going past a fifth of a second behind it. "
+#~ "You have just passed an enforcement post and a marked car is around it. "
+#~ "This one is news, not a warning: it sounds once you are already by, and it "
+#~ "means an officer was sitting there. The demo plays it on the left, the side "
+#~ "an ordinary post is on, and then on the right, the side a weigh station is "
+#~ "on."
+#~ msgstr ""
+#~ "Yine işaret, saniyenin beşte biri arkasından geçen bir araçla. Bir denetim "
+#~ "noktasını az önce geçtiniz ve orada bir polis aracı var. Bu bir uyarı "
+#~ "değil, bilgidir: zaten geçtiğinizde çalar ve orada bir memurun oturduğu "
+#~ "anlamına gelir. Tanıtım onu önce solda, sıradan bir noktanın tarafında, "
+#~ "sonra sağda, kantar istasyonunun tarafında çalar."
+
+#~ msgid ""
+#~ "Past a post with an officer in it. An empty post is silent. Never past a "
+#~ "scale that is being worked: there the weigh station approach sound carries "
+#~ "the warning instead."
+#~ msgstr ""
+#~ "İçinde memur olan bir noktayı geçince. Boş bir nokta sessizdir. Çalışan bir "
+#~ "kantarı geçince asla: orada uyarıyı kantar istasyonu yaklaşma sesi verir."
+
+#~ msgid ""
+#~ "The thump of pavement seams and bridge joints under the wheels, and the "
+#~ "tires' hum on steel grate decks."
+#~ msgstr ""
+#~ "Tekerleklerin altında asfalt eklerinin ve köprü derzlerinin tok sesi, "
+#~ "oluklu betonda lastiklerin vınlaması ve çelik ızgara zeminlerde uğultusu."
+
+#~ msgid "Rain, wind, snow and thunder name themselves."
+#~ msgstr "Yağmur, rüzgar, kar ve gök gürültüsü kendini belli eder."
+
+#~ msgid "Turbocharger spool under engine load: texture, not a decision."
+#~ msgstr "Motor yükü altında turbo dönüşü: doku, karar değil."
+
+#~ msgid ""
+#~ "Turbocharger pressure release on lift-off or shift: texture, not a decision."
+#~ msgstr ""
+#~ "Gaz bırakırken ya da vites değiştirirken turbo basınç tahliyesi: doku, "
+#~ "karar değil."
+
+#~ msgid "The fan, right after the key that set it."
+#~ msgstr "Fan, onu ayarlayan tuştan hemen sonra."
+
+#~ msgid "Range-split switch cue layered over manual 5-to-6 gear changes."
+#~ msgstr ""
+#~ "Manuel 5'ten 6'ya vites geçişlerinin üstüne binen alan bölme anahtarı sesi."
+
+#~ msgid ""
+#~ "The wipers at the speed you or Automatic wipers set: texture, not a "
+#~ "decision."
+#~ msgstr ""
+#~ "Sizin ya da Otomatik sileceklerin ayarladığı hızdaki silecekler: doku, "
+#~ "karar değil."
+
+#~ msgid "As the wiper swipe."
+#~ msgstr "Silecek geçişi gibi."
+
+#~ msgid "Rain on the glass names itself."
+#~ msgstr "Camdaki yağmur kendini belli eder."
+
+#~ msgid "A backup beeper while backing up."
+#~ msgstr "Geri giderken geri vites uyarısı."
+
+#~ msgid "It means you braked hard, which you know."
+#~ msgstr "Sert fren yaptığınız anlamına gelir, bunu zaten biliyorsunuz."
+
+#~ msgid "The air letting off after you released the brake pedal."
+#~ msgstr "Fren pedalını bıraktıktan sonra boşalan hava."
+
+#~ msgid "A gear change in a truck that is changing gear."
+#~ msgstr "Vites değiştiren bir tırda vites değişimi."
+
+#~ msgid "A vehicle crossing in front sounds like one."
+#~ msgstr "Önünüzden geçen bir araç da öyle ses çıkarır."
+
+#~ msgid "A vehicle near the cab sounds like one, where it is."
+#~ msgstr "Kabine yakın bir araç, bulunduğu yerde öyle ses çıkarır."
+
+#~ msgid ""
+#~ "The cattle's footing behind the cab: settled, restless, scrambling, one "
+#~ "down, and a hit against the gate."
+#~ msgstr ""
+#~ "Kabinin arkasındaki sığırların ayak sesleri: sakin, huzursuz, debelenen, "
+#~ "biri yere düşmüş ve kapıya bir çarpma."
+
+#~ msgid ""
+#~ "That clatter is the cattle losing their footing. Brake and steer more "
+#~ "gently."
+#~ msgstr ""
+#~ "O gürültü sığırların dengesini kaybetmesi. Daha yumuşak frenleyin ve "
+#~ "direksiyonu daha yumuşak çevirin."
+
+#~ msgid ""
+#~ "Rest {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
+#~ "moves ahead {span}. {deadline}{cattle}{cost} Select again to rest."
+#~ msgstr ""
+#~ "{name}: {span}{more} dinlenme. {effect} {legal} Yorgunluk {f} değerinden "
+#~ "{f2} değerine. Saat {span} ilerler. {deadline}{cattle}{cost} Dinlenmek için "
+#~ "yeniden seçin."
+
+#~ msgid "{deadline}{cattle}{cost} Select again to rest."
+#~ msgstr "{deadline}{cattle}{cost} Dinlenmek için yeniden seçin."
+
+#~ msgid ""
+#~ "Sleep {span}{more} at {name}. {effect} {legal} Fatigue {f} to {f2}. Clock "
+#~ "moves ahead {span}. {deadline}{cattle}{pending}{cost} Select again to sleep."
+#~ msgstr ""
+#~ "{name} konumunda {span}{more} uyku. {effect} {legal} Yorgunluk {f} "
+#~ "düzeyinden {f2} düzeyine. Saat {span} ileri gider. "
+#~ "{deadline}{cattle}{pending}{cost} Uyumak için yeniden seçin."
+
+#~ msgid "{deadline}{cattle}{pending}{cost} Select again to sleep."
+#~ msgstr "{deadline}{cattle}{pending}{cost} Uyumak için yeniden seçin."
+
+#~ msgid ""
+#~ "{engine_off}You slept {hours} hours in the sleeper berth. It is "
+#~ "{clock_text}. {status}{deadline_text}{wake_air_instruction}"
+#~ msgstr ""
+#~ "{engine_off}Kabin yatağında {hours} saat uyudunuz. Saat {clock_text}. "
+#~ "{status}{deadline_text}{wake_air_instruction}"
+
+#~ msgid ""
+#~ "{engine_off}{slept} It is {clock_text}. {clocks} "
+#~ "{deadline_text}{wake_air_instruction}"
+#~ msgstr ""
+#~ "{engine_off}{slept} Saat {clock_text}. {clocks} "
+#~ "{deadline_text}{wake_air_instruction}"
+
+#~ msgid ""
+#~ "{engine_off}{woke_line} It is {clock_text}. {clocks_reset_text} "
+#~ "{deadline_text}{wake_air_instruction}"
+#~ msgstr ""
+#~ "{engine_off}{woke_line} Saat {clock_text}. {clocks_reset_text} "
+#~ "{deadline_text}{wake_air_instruction}"
+
+#~ msgid ""
+#~ "Units, transmission, volumes, weather, voices, update channel, and pacing."
+#~ msgstr ""
+#~ "Birimler, şanzıman, ses seviyeleri, hava, sesler, güncelleme kanalı ve "
+#~ "tempo."
+
+#~ msgid "Units, transmission, volumes, weather, voices, and pacing."
+#~ msgstr "Birimler, şanzıman, ses düzeyleri, hava, sesler ve tempo."
+
+#~ msgid "Driving voice pan: {pan_label}"
+#~ msgstr "Sürüş sesi konumu: {pan_label}"
+
+#~ msgid ""
+#~ "Where the driving event voice sits in stereo, from 100 percent left through "
+#~ "center to 100 percent right. Applies to driving announcements when the "
+#~ "driving voice supports stereo panning."
+#~ msgstr ""
+#~ "Sürüş olayı sesinin stereoda nerede durduğu: yüzde 100 soldan ortadan "
+#~ "geçerek yüzde 100 sağa kadar. Sürüş sesi stereo konumlandırmayı "
+#~ "destekliyorsa sürüş anonslarına uygulanır."
+
+#~ msgid "Engine sound: {engine_voice}"
+#~ msgstr "Motor sesi: {engine_voice}"
+
+#~ msgid ""
+#~ "Real is the engine recorded from a working truck cab, following the rpm. "
+#~ "Classic is the original engine sound. Changes apply at once, even while "
+#~ "driving."
+#~ msgstr ""
+#~ "Gerçek, devire göre değişen, çalışan bir tır kabininden kaydedilmiş motor "
+#~ "sesidir. Klasik özgün motor sesidir. Değişiklikler sürüş sırasında bile "
+#~ "hemen uygulanır."
 
 #~ msgid "Opening {label}."
 #~ msgstr "Açılıyor: {label}."

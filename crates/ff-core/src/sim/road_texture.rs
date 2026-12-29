@@ -294,6 +294,13 @@ impl AxleHits {
         landed.into_iter().map(|(_, hit)| hit).collect()
     }
 
+    /// A bridge end still has a drive or trailer axle to cross it.
+    pub fn bridge_joint_pending(&self) -> bool {
+        self.pending
+            .iter()
+            .any(|(_, hit)| hit.crossing == Crossing::BridgeJoint)
+    }
+
     pub fn is_empty(&self) -> bool {
         self.pending.is_empty()
     }

@@ -452,6 +452,8 @@ pub struct AudioCalls {
     pub missing_assets: Vec<String>,
     /// `play(key, volume, pan)` in order.
     pub played: Vec<(String, f64, f64)>,
+    /// `release_cue_with(key, fade_ms)` in order.
+    pub released_cues: Vec<(String, u32)>,
     /// `set_speech_duck(level)` in order.
     pub ducks: Vec<f64>,
     pub music: Vec<(String, u32)>,
@@ -464,6 +466,8 @@ pub struct AudioCalls {
     pub music_stops: Vec<u32>,
     /// `set_volumes(&update)` in order.
     pub volumes: Vec<VolumeUpdate>,
+    pub listening_modes: Vec<ff_core::settings::ListeningMode>,
+    pub audio_views: Vec<crate::audio::AudioView>,
     /// `"start"` / `"stop"` for every horn call, in order.
     pub horn: Vec<&'static str>,
     /// `set_engine_rpm(rpm, throttle)` in order. What the engine loop was
@@ -513,6 +517,10 @@ impl RecordingAudio {
 }
 
 impl Audio for RecordingAudio {
+    fn set_audio_view(&mut self, view: crate::audio::AudioView) {
+        self.log.borrow_mut().audio_views.push(view);
+    }
+
     fn enabled(&self) -> bool {
         false
     }
@@ -576,6 +584,10 @@ impl Audio for RecordingAudio {
             .iter()
             .any(|asset| asset == key)
     }
+    fn start_tracked_once(&mut self, channel: u32, key: &str, volume: f64) {
+        self.play_with(key, volume, 0.0);
+        self.start_loop_with(channel, key, volume, 0);
+    }
     fn start_loop_with(&mut self, channel: u32, key: &str, volume: f64, _fade_ms: u32) {
         let mut log = self.log.borrow_mut();
         let entry = log.loops.entry(channel).or_insert_with(|| RecordedLoop {
@@ -637,6 +649,12 @@ impl Audio for RecordingAudio {
         false
     }
     fn release_cue(&mut self, _name: &str) {}
+    fn release_cue_with(&mut self, name: &str, fade_ms: u32) {
+        self.log
+            .borrow_mut()
+            .released_cues
+            .push((name.to_string(), fade_ms));
+    }
     fn engine_start_with(&mut self, _play_start_sound: bool) {}
     fn engine_stop_with(&mut self, _shutdown_sound: bool) {}
     fn update(&mut self, _dt: f64) {}
@@ -644,7 +662,13 @@ impl Audio for RecordingAudio {
         self.log.borrow_mut().engine_rpm.push((rpm, throttle));
     }
     fn set_road_noise(&mut self, _speed_mps: f64) {}
-    fn set_weather_with(&mut self, _key: Option<&str>, _intensity: f64) {}
+    fn set_weather_with(&mut self, key: Option<&str>, intensity: f64) {
+        if let Some(key) = key {
+            self.start_loop_with(crate::audio::CH_WEATHER, key, intensity, 0);
+        } else {
+            self.stop_loop_with(crate::audio::CH_WEATHER, 0);
+        }
+    }
     fn set_wind(&mut self, _intensity: f64) {}
     fn set_ambient_with(&mut self, key: Option<&str>, volume: f64) {
         self.log.borrow_mut().ambient = key.filter(|_| volume > 0.0).map(str::to_string);
@@ -658,7 +682,11 @@ impl Audio for RecordingAudio {
     fn reverse_start(&mut self) {}
     fn reverse_stop(&mut self) {}
     fn stop_world(&mut self) {
-        self.log.borrow_mut().ambient = None;
+        let mut log = self.log.borrow_mut();
+        log.ambient = None;
+        log.loops.remove(&crate::audio::CH_WEATHER);
+        log.loops.remove(&crate::audio::CH_RAIN_GLASS);
+        log.loops.remove(&crate::audio::CH_WILDLIFE);
     }
     fn play_music_with(&mut self, track: &str, fade_ms: u32) {
         self.play_music_at(track, fade_ms, 0.0);
@@ -691,6 +719,9 @@ impl Audio for RecordingAudio {
     }
     fn set_volumes(&mut self, volumes: &VolumeUpdate) {
         self.log.borrow_mut().volumes.push(*volumes);
+    }
+    fn set_listening_mode(&mut self, mode: ff_core::settings::ListeningMode) {
+        self.log.borrow_mut().listening_modes.push(mode);
     }
     fn shutdown(&mut self) {}
 }

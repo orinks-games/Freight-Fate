@@ -91,18 +91,115 @@ pub fn asset_path(key: &str, extensions: &[&str]) -> Option<PathBuf> {
     asset_path_in(&asset_roots(), key, extensions)
 }
 
+/// Recordings that replace a logical game sound, leaving old packs and
+/// generated fallbacks available under the original logical key.
+fn recording_alias(key: &str) -> Option<&'static str> {
+    match key {
+        "vehicle/road" => Some("vehicle/asphalt"),
+        "traffic/highway_bed" => Some("traffic/distant_freeway"),
+        "cab/fan" => Some("cab/blower"),
+        "cab/wiper_swipe_low_a" => Some("cab/blade_wet_low_a"),
+        "cab/wiper_swipe_low_b" => Some("cab/blade_wet_low_b"),
+        "cab/wiper_swipe_high_a" => Some("cab/blade_wet_high_a"),
+        "cab/wiper_swipe_high_b" => Some("cab/blade_wet_high_b"),
+        "cab/wiper_squeak_low_a" => Some("cab/blade_dry_low_a"),
+        "cab/wiper_squeak_low_b" => Some("cab/blade_dry_low_b"),
+        "cab/wiper_squeak_high_a" => Some("cab/blade_dry_high_a"),
+        "cab/wiper_squeak_high_b" => Some("cab/blade_dry_high_b"),
+        "vehicle/edge_clip" => Some("action/edge_clip"),
+        "vehicle/edge_strip" => Some("action/edge_strip"),
+        "vehicle/edge_shoulder" => Some("action/edge_shoulder"),
+        "vehicle/lane_line_cross" => Some("action/lane_line_cross"),
+        "vehicle/rumble_strip" => Some("action/rumble_strip"),
+        "vehicle/transverse_strips" => Some("action/transverse_strips"),
+        "vehicle/turn_signal" => Some("action/turn_signal"),
+        "vehicle/turn_signal_off" => Some("action/turn_signal_off"),
+        "vehicle/air_pressurize" => Some("action/air_pressurize"),
+        "vehicle/air_dryer_purge_cab" => Some("action/air_dryer_purge_cab"),
+        "vehicle/low_air_buzzer" => Some("action/low_air_buzzer"),
+        "vehicle/brake_set" => Some("action/brake_set"),
+        "vehicle/brake_release" => Some("action/brake_release"),
+        "vehicle/brake_air" => Some("action/brake_air"),
+        "vehicle/ebrake" => Some("action/ebrake"),
+        "vehicle/tire_screech" => Some("action/tire_screech"),
+        "vehicle/gear_grind" => Some("action/gear_grind"),
+        "vehicle/gear_shift" => Some("action/gear_shift"),
+        "vehicle/air_dryer_purge" => Some("action/air_dryer_purge_cab"),
+        "ui/menu_move" => Some("action/ui_menu_move"),
+        "ui/menu_select" => Some("action/ui_menu_select"),
+        "ui/menu_back" => Some("action/ui_menu_back"),
+        "ui/menu_open" => Some("action/ui_menu_open"),
+        "ui/notify" => Some("action/ui_notify"),
+        "ui/error" => Some("action/ui_error"),
+        "ui/warning" => Some("action/ui_warning"),
+        "ui/pause" => Some("action/ui_pause"),
+        "ui/unpause" => Some("action/ui_unpause"),
+        "ui/tick" => Some("action/ui_tick"),
+        "ui/level_up" => Some("action/ui_level_up"),
+        "ui/cash" => Some("action/ui_cash"),
+        "ui/job_complete" => Some("action/ui_job_complete"),
+        "events/hazard_warning" => Some("action/hazard_warning"),
+        "events/hazard_clear" => Some("action/hazard_clear"),
+        "events/traffic_slowing" => Some("action/traffic_slowing"),
+        "events/turn_ahead" => Some("action/turn_ahead"),
+        "events/turn_left" => Some("action/turn_left"),
+        "events/turn_right" => Some("action/turn_right"),
+        "events/inspection_warning" => Some("action/inspection_warning"),
+        "events/weigh_station_warning" => Some("action/weigh_station_warning"),
+        "events/scale_green" => Some("action/scale_green"),
+        "events/scale_red" => Some("action/scale_red"),
+        "events/ramp_light_green" => Some("action/ramp_light_green"),
+        "events/ramp_light_red" => Some("action/ramp_light_red"),
+        "events/construction_zone" => Some("action/construction_zone"),
+        "events/spike_strip" => Some("action/spike_strip"),
+        "driver/yawn" => Some("action/yawn"),
+        "events/police_siren" => Some("action/police_siren"),
+        "cab/fog_cue" => Some("action/fog_cue"),
+        "cab/frost_cue" => Some("action/frost_cue"),
+        "cab/glass_clear" => Some("action/glass_clear"),
+        "vehicle/collision" => Some("action/collision"),
+        "vehicle/brake_squeal" => Some("action/brake_squeal"),
+        "vehicle/lane_centered" => Some("action/lane_centered"),
+        "vehicle/overspeed_chime" => Some("action/overspeed_chime"),
+        "vehicle/liquid_wash" => Some("action/liquid_wash"),
+        "vehicle/liquid_hit" => Some("action/liquid_hit"),
+        "vehicle/liquid_hit_lateral" => Some("action/liquid_hit_lateral"),
+        "vehicle/reverse" => Some("action/reverse"),
+        "vehicle/brake_hiss_bed" => Some("action/brake_hiss_bed"),
+        "cab/splitter_click" => Some("action/splitter_click"),
+        "guide/lane_guide_tone" => Some("action/lane_guide_tone"),
+        "assist/blind_spot_chirp" => Some("action/blind_spot_chirp"),
+        "assist/keeper_lock" => Some("action/keeper_lock"),
+        "assist/curve_servo" => Some("action/curve_servo"),
+        "assist/lane_keep_dropout" => Some("action/lane_keep_dropout"),
+        "enforcement/signature" => Some("action/signature"),
+        _ => None,
+    }
+}
+
 /// Whether `key` exists in the shipped pack or loose sound roots (ignoring any
 /// runtime-synthesized fallback in the generated-sound registry).
 pub fn has_shipped_asset(key: &str, extensions: &[&str]) -> bool {
     let pack = assets_pack::open_default();
-    if let Some(pack) = pack.as_deref() {
-        for ext in extensions {
-            if pack.has(&format!("{key}.{ext}")) {
-                return true;
-            }
-        }
-    }
-    asset_path(key, extensions).is_some()
+    has_shipped_asset_in(pack.as_deref(), &asset_roots(), key, extensions)
+}
+
+fn has_shipped_asset_in(
+    pack: Option<&CombinedPack>,
+    roots: &[PathBuf],
+    key: &str,
+    extensions: &[&str],
+) -> bool {
+    let present = |key: &str, extensions: &[&str]| {
+        pack.is_some_and(|pack| {
+            extensions
+                .iter()
+                .any(|ext| pack.has(&format!("{key}.{ext}")))
+        }) || asset_path_in(roots, key, extensions).is_some()
+    };
+    (extensions.contains(&"ogg")
+        && recording_alias(key).is_some_and(|alias| present(alias, &["ogg"])))
+        || present(key, extensions)
 }
 
 /// Stereo is a complete, calibrated stepped ladder or legacy five-band ring of
@@ -221,10 +318,27 @@ static LENGTHS: Lazy<Mutex<VersionedCache<f64>>> = Lazy::new(|| Mutex::new(Versi
 /// The licensed stereo engine cuts are WAV recordings and never fall through
 /// to an older format with the same key.
 pub fn playback_bytes(key: &str, extensions: &[&str]) -> Option<AssetBytes> {
+    let pack = assets_pack::open_default();
+    playback_bytes_from(pack.as_deref(), &asset_roots(), key, extensions)
+}
+
+fn playback_bytes_from(
+    pack: Option<&CombinedPack>,
+    roots: &[PathBuf],
+    key: &str,
+    extensions: &[&str],
+) -> Option<AssetBytes> {
     if is_stereo_cab_loop(key) {
-        return asset_bytes(key, &["wav"]);
+        return asset_bytes_from(pack, roots, key, &["wav"]);
     }
-    asset_bytes(key, extensions)
+    if extensions.contains(&"ogg") {
+        if let Some(asset) =
+            recording_alias(key).and_then(|alias| asset_bytes_from(pack, roots, alias, &["ogg"]))
+        {
+            return Some(asset);
+        }
+    }
+    asset_bytes_from(pack, roots, key, extensions)
 }
 
 fn u16_at(data: &[u8], at: usize) -> Option<u16> {
@@ -353,7 +467,7 @@ pub fn asset_length_s(key: &str) -> f64 {
     if let Some(cached) = LENGTHS.lock().unwrap_or_else(|e| e.into_inner()).get(key) {
         return *cached;
     }
-    let seconds = match asset_bytes(key, SFX_EXTENSIONS) {
+    let seconds = match super::hearken_clips::FfClips::sfx(key) {
         None => 0.0,
         Some((data, ext)) => {
             if ext == "ogg" {
@@ -392,6 +506,43 @@ pub fn verify_sound_assets() -> Result<(), AudioError> {
 /// skip-on-an-LFS-less-checkout guard matches the same string this returns
 /// rather than a copy that can drift out of step with it.
 pub const SOUND_ASSETS_MISSING: &str = "Sound assets are missing or unreadable: ui/menu_select";
+
+#[cfg(test)]
+pub(super) const ALERT_ACTION_KEYS: &[&str] = &[
+    "events/hazard_warning",
+    "events/hazard_clear",
+    "events/traffic_slowing",
+    "events/turn_ahead",
+    "events/turn_left",
+    "events/turn_right",
+    "events/inspection_warning",
+    "events/weigh_station_warning",
+    "events/scale_green",
+    "events/scale_red",
+    "events/ramp_light_green",
+    "events/ramp_light_red",
+    "events/construction_zone",
+    "events/spike_strip",
+    "driver/yawn",
+    "events/police_siren",
+    "cab/fog_cue",
+    "cab/frost_cue",
+    "cab/glass_clear",
+    "vehicle/collision",
+    "vehicle/brake_squeal",
+    "vehicle/lane_centered",
+    "vehicle/overspeed_chime",
+    "vehicle/liquid_wash",
+    "vehicle/liquid_hit",
+    "vehicle/liquid_hit_lateral",
+];
+
+#[cfg(test)]
+pub(super) const MANEUVER_ACTION_KEYS: &[&str] = &[
+    "vehicle/reverse",
+    "vehicle/brake_hiss_bed",
+    "cab/splitter_click",
+];
 
 #[cfg(test)]
 mod tests {
@@ -465,6 +616,163 @@ mod tests {
         ff_core::assets_pack::register_generated_sound(engine, wav(22050, 2, 10), "wav");
         assert_eq!(cache.get(engine), None);
         ff_core::assets_pack::unregister_generated_sound(engine);
+    }
+
+    #[test]
+    fn installed_wiper_recording_counts_as_a_full_cycle_with_no_legacy_file() {
+        let temp = tempfile::tempdir().unwrap();
+        let roots = [temp.path().to_path_buf()];
+        std::fs::create_dir(temp.path().join("cab")).unwrap();
+        let logical = "cab/wiper_swipe_low_a";
+        assert!(!has_shipped_asset_in(None, &roots, logical, SFX_EXTENSIONS));
+        std::fs::write(temp.path().join("cab/blade_wet_low_a.ogg"), b"recording").unwrap();
+        assert!(has_shipped_asset_in(None, &roots, logical, SFX_EXTENSIONS));
+        assert!(!has_shipped_asset_in(
+            None,
+            &roots,
+            "cab/wiper_swipe_low_b",
+            SFX_EXTENSIONS
+        ));
+    }
+
+    #[test]
+    fn action_recording_precedes_the_legacy_key_when_installed() {
+        let temp = tempfile::tempdir().unwrap();
+        let roots = [temp.path().to_path_buf()];
+        let logical = "vehicle/air_dryer_purge";
+        std::fs::create_dir(temp.path().join("vehicle")).unwrap();
+        std::fs::write(temp.path().join("vehicle/air_dryer_purge.wav"), b"legacy").unwrap();
+        let load = |key| playback_bytes_from(None, &roots, key, SFX_EXTENSIONS);
+        assert_eq!(load(logical).unwrap().0.as_ref(), b"legacy");
+
+        std::fs::create_dir(temp.path().join("action")).unwrap();
+        std::fs::write(
+            temp.path().join("action/air_dryer_purge_cab.ogg"),
+            b"recorded",
+        )
+        .unwrap();
+        assert_eq!(load(logical).unwrap().0.as_ref(), b"recorded");
+        assert_eq!(
+            load("vehicle/air_dryer_purge_cab").unwrap().0.as_ref(),
+            b"recorded"
+        );
+        assert!(has_shipped_asset_in(
+            None,
+            &roots,
+            "vehicle/air_dryer_purge_cab",
+            SFX_EXTENSIONS
+        ));
+    }
+
+    #[test]
+    fn learn_and_assist_recordings_keep_logical_keys_and_fallbacks() {
+        let temp = tempfile::tempdir().unwrap();
+        let roots = [temp.path().to_path_buf()];
+        std::fs::create_dir(temp.path().join("action")).unwrap();
+        for (logical, stem) in [
+            ("guide/lane_guide_tone", "lane_guide_tone"),
+            ("assist/blind_spot_chirp", "blind_spot_chirp"),
+            ("assist/keeper_lock", "keeper_lock"),
+            ("assist/curve_servo", "curve_servo"),
+            ("assist/lane_keep_dropout", "lane_keep_dropout"),
+            ("enforcement/signature", "signature"),
+        ] {
+            // A parallel drive may already have registered the legacy WAV.
+            let load = |key: &str| playback_bytes_from(None, &roots, key, SFX_EXTENSIONS);
+            assert!(!has_shipped_asset_in(None, &roots, logical, SFX_EXTENSIONS));
+            let legacy = temp.path().join(format!("{logical}.wav"));
+            std::fs::create_dir_all(legacy.parent().unwrap()).unwrap();
+            std::fs::write(&legacy, b"legacy").unwrap();
+            assert_eq!(load(logical).unwrap().1, "wav", "{logical}");
+
+            std::fs::write(
+                temp.path().join(format!("action/{stem}.ogg")),
+                logical.as_bytes(),
+            )
+            .unwrap();
+            assert_eq!(
+                load(logical).unwrap().0.as_ref(),
+                logical.as_bytes(),
+                "{logical}"
+            );
+            assert!(has_shipped_asset_in(None, &roots, logical, SFX_EXTENSIONS));
+        }
+    }
+
+    #[test]
+    fn menu_recordings_keep_the_logical_ui_keys_and_use_legacy_when_missing() {
+        let temp = tempfile::tempdir().unwrap();
+        let roots = [temp.path().to_path_buf()];
+        std::fs::create_dir(temp.path().join("action")).unwrap();
+        std::fs::create_dir(temp.path().join("ui")).unwrap();
+        std::fs::write(temp.path().join("ui/job_complete.wav"), b"legacy").unwrap();
+        let load = |key: &str| playback_bytes_from(None, &roots, key, SFX_EXTENSIONS);
+        assert_eq!(load("ui/job_complete").unwrap().0.as_ref(), b"legacy");
+        for stem in [
+            "menu_move",
+            "menu_select",
+            "menu_back",
+            "menu_open",
+            "notify",
+            "error",
+            "warning",
+            "pause",
+            "unpause",
+            "tick",
+            "level_up",
+            "cash",
+            "job_complete",
+        ] {
+            let logical = format!("ui/{stem}");
+            let filename = format!("action/ui_{stem}.ogg");
+            std::fs::write(temp.path().join(filename), stem.as_bytes()).unwrap();
+            assert_eq!(
+                load(&logical).unwrap().0.as_ref(),
+                stem.as_bytes(),
+                "{logical}"
+            );
+            assert!(has_shipped_asset_in(None, &roots, &logical, SFX_EXTENSIONS));
+        }
+    }
+
+    #[test]
+    fn alert_recordings_keep_the_logical_keys_and_use_legacy_when_missing() {
+        let temp = tempfile::tempdir().unwrap();
+        let roots = [temp.path().to_path_buf()];
+        std::fs::create_dir(temp.path().join("action")).unwrap();
+        std::fs::create_dir(temp.path().join("events")).unwrap();
+        std::fs::write(temp.path().join("events/inspection_warning.wav"), b"legacy").unwrap();
+        let load = |key: &str| playback_bytes_from(None, &roots, key, SFX_EXTENSIONS);
+        assert_eq!(
+            load("events/inspection_warning").unwrap().0.as_ref(),
+            b"legacy"
+        );
+
+        let references = ff_core::sound_catalog::catalog_keys();
+        for &logical in ALERT_ACTION_KEYS.iter().chain(MANEUVER_ACTION_KEYS) {
+            let (_, stem) = logical.split_once('/').unwrap();
+            let legacy = temp.path().join(format!("{logical}.wav"));
+            std::fs::create_dir_all(legacy.parent().unwrap()).unwrap();
+            std::fs::write(legacy, b"legacy").unwrap();
+            let (raw, _) = asset_bytes_from(None, &roots, logical, SFX_EXTENSIONS).unwrap();
+            assert_eq!(load(logical).unwrap().0, raw, "{logical}");
+            let filename = format!("action/{stem}.ogg");
+            std::fs::write(temp.path().join(filename), logical.as_bytes()).unwrap();
+            assert_eq!(
+                load(logical).unwrap().0.as_ref(),
+                logical.as_bytes(),
+                "{logical}"
+            );
+            assert!(has_shipped_asset_in(None, &roots, logical, SFX_EXTENSIONS));
+            if ALERT_ACTION_KEYS.contains(&logical) {
+                assert!(
+                    references.contains(logical),
+                    "missing reference for {logical}"
+                );
+            } else {
+                assert!(ff_core::sound_catalog::is_excluded(logical));
+            }
+        }
     }
 
     #[test]

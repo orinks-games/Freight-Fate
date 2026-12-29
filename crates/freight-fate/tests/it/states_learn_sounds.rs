@@ -24,6 +24,7 @@ use freight_fate::states::main_menu::MainMenuState;
 struct DemoCalls {
     played: Vec<(String, f64, f64)>,
     holds: Vec<(String, f64)>,
+    rates: Vec<(u32, f64)>,
     released: usize,
 }
 
@@ -97,6 +98,9 @@ impl Audio for DemoAudio {
     fn start_loop_with(&mut self, _channel: u32, _key: &str, _volume: f64, _fade_ms: u32) {}
     fn set_loop_volume(&mut self, _channel: u32, _volume: f64) {}
     fn set_loop_pan(&mut self, _channel: u32, _pan: f64) {}
+    fn set_loop_rate(&mut self, channel: u32, rate: f64) {
+        self.log.borrow_mut().rates.push((channel, rate));
+    }
     fn stop_loop_with(&mut self, _channel: u32, _fade_ms: u32) {}
     fn start_sustain_loop_with(
         &mut self,
@@ -206,22 +210,57 @@ fn test_arrowing_speaks_the_name_and_plays_no_cue() {
 fn test_enter_plays_the_entrys_cue_with_its_volume_and_pan() {
     let mut app = TestApp::new();
     let log = DemoAudio::install(&mut app);
-    let category = CATALOG[0];
-    app.push_state(LearnSoundCategoryState::new(category));
-    // Land on an entry whose first cue is a one-shot so the assert is direct.
-    let index = category
-        .entries
+    let category = CATALOG
         .iter()
-        .position(|e| e.plays[0].hold_s == 0.0)
+        .find(|c| c.entries.iter().any(|entry| entry.name == "Yawn"))
         .unwrap();
-    set_index::<Cat>(&mut app, index);
+    app.push_state(LearnSoundCategoryState::new(*category));
+    move_to::<Cat>(&mut app, "Yawn");
     log.borrow_mut().played.clear();
-    with_state_mut::<Cat, _>(&mut app, |s, ctx| s.activate(ctx));
-    let cue = category.entries[index].plays[0];
-    assert!(log
-        .borrow()
-        .played
-        .contains(&(cue.key.to_string(), cue.volume, cue.pan)));
+    key(&mut app, Key::Return);
+    let yawn = ("driver/yawn".to_string(), 0.9, 0.0);
+    assert_eq!(log.borrow().played.as_slice(), std::slice::from_ref(&yawn));
+
+    if crate::audio_support::shipped_sounds() {
+        // A second Enter in the last 10 ms of the actual clip must not overlap
+        // the tail. The same key should play again as soon as it finishes.
+        let seconds = freight_fate::audio::asset_length_s("driver/yawn");
+        assert!(seconds > 0.01);
+        with_state_mut::<Cat, _>(&mut app, |s, ctx| Menu::update(s, ctx, seconds - 0.01));
+        key(&mut app, Key::Return);
+        assert_eq!(log.borrow().played.len(), 1);
+        with_state_mut::<Cat, _>(&mut app, |s, ctx| Menu::update(s, ctx, 0.02));
+        key(&mut app, Key::Return);
+        assert_eq!(log.borrow().played, [yawn.clone(), yawn]);
+    }
+}
+
+#[test]
+fn windshield_rain_reference_uses_its_live_rate() {
+    use freight_fate::audio::CH_ALERT;
+
+    let mut app = TestApp::new();
+    let log = DemoAudio::install(&mut app);
+    let category = CATALOG.iter().find(|c| c.name == "Windshield").unwrap();
+    app.push_state(LearnSoundCategoryState::new(*category));
+    select::<Cat>(&mut app, "Light rain on the windshield");
+    assert_eq!(log.borrow().rates, [(CH_ALERT, 0.92)]);
+}
+
+#[test]
+fn held_weather_reference_follows_weather_volume_with_gameplay_cues_muted() {
+    let Some(mut r) = recordings_rig() else {
+        return;
+    };
+    const KEY: &str = ff_core::cab_sounds::RAIN_GLASS_LIGHT_KEY;
+    ff_core::cab_sounds::register_missing_cab_sounds(|key| r.engine.has_asset(key));
+    r.engine
+        .set_volumes(&VolumeUpdate::default().master(1.0).sfx(0.0).weather(0.4));
+    r.engine.hold_alert_with(KEY, 0.5, 0);
+    let channel = r.channel(KEY);
+    assert!((r.rec.last_mix(channel).unwrap().gain - 0.2).abs() < 1e-6);
+    r.engine.set_volumes(&VolumeUpdate::default().weather(0.0));
+    assert_eq!(r.rec.last_mix(channel).unwrap().gain, 0.0);
 }
 
 #[test]

@@ -42,6 +42,32 @@ fn jan_fairbanks_drive(app: &mut TestApp) -> DrivingState {
 }
 
 #[test]
+fn parked_apu_blows_heat_and_clears_fog_without_powering_the_wipers() {
+    use ff_core::sim::cab::{ClimateMode, FanSpeed, Wipers};
+
+    let mut app = TestApp::new();
+    app.ctx.settings.auto_climate = false;
+    app.ctx.settings.auto_wipers = false;
+    let audio = app.record_audio();
+    let mut d = jan_fairbanks_drive(&mut app);
+    d.trip.truck.stop_engine();
+    d.cab.mode = ClimateMode::Heat;
+    d.cab.fan = FanSpeed::High;
+    d.cab.set_wipers(Wipers::High);
+    d.cab.set_windshield_fog(0.5);
+    let frost = d.cab.windshield_frost();
+    assert!(frost > 0.0);
+
+    d.toggle_apu(&mut app.ctx);
+    assert!(d.trip.truck.apu_on);
+    assert!(!d.trip.truck.engine_on);
+    d.update_cab_audio(&mut app.ctx, 1.0);
+    assert!(d.cab.windshield_frost() < frost);
+    assert!(d.cab.windshield_fog() < 0.5);
+    assert!(audio.borrow().played.iter().all(|(key, ..)| !key.starts_with("cab/wiper")));
+}
+
+#[test]
 fn test_cold_start_frosted_in_fairbanks_january_and_heat_clears_by_fan_speed() {
     use ff_core::cab_sounds::GLASS_CLEAR_KEY;
     use ff_core::sim::cab::{ClimateMode, FanSpeed, Glass, GlassIssue};
@@ -126,8 +152,8 @@ fn test_cold_start_frosted_in_fairbanks_january_and_heat_clears_by_fan_speed() {
     frost_low.fan = FanSpeed::Low;
     let mut frost_high = d.cab.clone();
     frost_high.fan = FanSpeed::High;
-    frost_low.step_windshield(WeatherKind::Clear, 0.0, Some(temp_c), true, 1.0);
-    frost_high.step_windshield(WeatherKind::Clear, 0.0, Some(temp_c), true, 1.0);
+    frost_low.step_windshield(WeatherKind::Clear, 0.0, Some(temp_c), true, true, 1.0);
+    frost_high.step_windshield(WeatherKind::Clear, 0.0, Some(temp_c), true, true, 1.0);
     assert!(
         frost_high.windshield_frost() < frost_low.windshield_frost(),
         "Heat High should clear frost faster than Heat Low"

@@ -53,13 +53,6 @@ pub const SIGNATURE_REPEATS: usize = 2;
 pub const SIGNATURE_EDGE_S: f64 = 0.008; // raised-cosine edges, just enough to kill the click
 pub const SIGNATURE_PEAK: f64 = 0.55;
 
-// The marked-unit pass is a two-element signature: the marker LEADS the
-// vehicle whoosh. A garnished whoosh -- one clip differing from the civilian
-// pass only by a subtle chirp buried inside it -- disappears under engine,
-// road, weather and radio. A marker at or above the whoosh's level, arriving
-// first, survives where the garnish does not.
-pub const PASS_MARKER_LEAD_S: f64 = 0.2;
-
 // -- the held siren ----------------------------------------------------------
 
 // Loop the interior of the four-second siren asset, letting the attack play

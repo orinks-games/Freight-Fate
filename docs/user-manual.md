@@ -46,6 +46,8 @@ Start at the [main menu](#main-menu), then follow [your first delivery](#quick-s
 
 After choosing your driving assistance, you'll reach the main menu. Choose New career to create your first driver, or explore the help, sounds, settings, and online screens before starting.
 
+The menu sounds like a dispatch office when you first start. It follows the career you have open, or the newest one you can load. During the day, company drivers hear the office and owner-operators hear the truck yard. After dark, both hear a truck stop.
+
 ### New career
 
 Choose New career to start a new driver. You'll enter a name, choose your career start, and select a home terminal. The [first-delivery walkthrough](#quick-start) explains these choices and takes you through finding your first load at the terminal.
@@ -64,7 +66,7 @@ Open How to play for the built-in guide. You can read a whole page or read a lit
 
 ### Learn game sounds
 
-Use Learn game sounds when you want to get familiar with a road cue before hearing it during a drive. Select a sound to hear it and read its explanation. You can also open this screen from the pause menu.
+Open Learn game sounds from the main or pause menu. Choose a category, move to a cue and press Enter or A to play it. You can replay the cue or move to another one. F1 or Back gives more detail on request.
 
 ### Practice keys and buttons
 
@@ -162,7 +164,9 @@ You'll begin at a terminal, where the first-day briefing explains your work and 
 
 ### Getting the truck moving
 
-Start the engine with E, then give the air pressure time to reach 100 psi. The brakes need that air supply. Once it's ready, P releases the parking brake. Hold Up to accelerate and Down to brake.
+Start the engine with E. Once air pressure reaches 100 psi, tap P to release the parking brake and hold Up to accelerate. Hold Down to use the foot brake and release Down to take your foot off the pedal. Once you stop, press P again to set the parking brake.
+
+Listen for the low sound of the compressor as the tanks fill. A short burst of air to your left is the air dryer purging. Releasing the parking brake makes a separate clunk and rush of air closer to the dashboard. Pressing the foot brake makes a short puff. Listen for a softer hiss when you lift your foot after stopping. You can hear the difference in Mono too.
 
 On a controller, hold the right bumper and press A to start the engine, then hold the right bumper and press Y to release the parking brake. The right trigger accelerates and the left trigger brakes, as far as you press them. Y starts automatic speed control and B reads your speed.
 
@@ -196,7 +200,7 @@ On a controller, D-pad down signals for the exit, and the left stick steers into
 
 Read the settlement before looking for the next job. It shows your earnings, cargo condition, and career changes, including anything that cost you money.
 
-If you need a moment to check something, Escape pauses the drive; on a controller, Start does. Learn game sounds is available on the main and pause menus, so you can hear a cue and learn what it means before meeting it on the road. Practice keys and buttons, on the same menus, names what each key or button does. Lower music, radio, or ambience if it makes the driving sounds hard to hear.
+Escape pauses the drive. On a controller, press Start. Learn game sounds on the main and pause menus lets you hear individual cues. Practice keys and buttons on the same menus names what each control does. Lower music, radio or ambience if it makes the driving sounds hard to hear.
 
 ## Menu controls
 
@@ -451,6 +455,10 @@ Your record affects those opportunities. A citation costs four reputation points
 
 Before you can deliver the load, you have to collect it. That first drive is an empty drive: you're traveling from wherever your truck is parked to the pickup, without cargo. Stop at the gate and check in before loading or collecting the trailer. Check-in uses 15 on-duty minutes. Live loading takes about 60 minutes of game time, which passes in a short wait.
 
+Loading or unloading plays for seven seconds. Listen for the pallet jack and forklift, the tanker valves, or the cattle moving up and down the ramp. A trailer swap takes eight seconds. You can hear the air lines disconnect and the fifth wheel lock onto the next trailer.
+
+To finish early, press Enter or A on the controller, or use the usual select gesture on a touch screen. Skipping the sound keeps the same time on your logbook.
+
 ### Drop and hook, and the walk-around
 
 A staged trailer takes about 25 minutes to hook. Before taking it, use Walk around the trailer to check its lamps, brakes, and tires. If you refuse a defective trailer, the yard needs about half an hour to replace it. Taking it anyway means you'll be carrying that defect into any inspection.
@@ -605,11 +613,12 @@ A control marked Driving commands has no controller button. Hold the right bumpe
 | 1 / 2 / 3 | Right bumper plus right stick click steps to the next stage | Select the engine brake stage, two, four, or six cylinders of retard, while it is on. With the engine brake off these keys do nothing. |
 | H | Left stick click, hold | Hold to sound the air horn. A long blast uses a little air. At 70 psi the horn cuts out to save air for the brakes. Once pressure builds, press again. |
 | Z | Not on the controller | Lower or raise the driver window. With it down you hear the wind rush in, the road louder, and the birds, insects or river outside clearly on your side; with it up they are muffled. It closes again at the start of every drive. |
-| Alt+Z | Not on the controller | Step the fan: off, low, medium, high. The fan runs while the engine does. |
-| Shift+Z | Not on the controller | Switch the fan between heat and air conditioning. A drive starts on whichever the weather calls for. |
-| Alt+W | Not on the controller | Step the wipers: off, intermittent, low, high. Wipers clear rain and snow from the glass, not frost or fog. See [Windshield, wipers and cab heat](#windshield-wipers-and-cab-heat). |
-| Alt+R | Not on the controller | Turn the trailer reefer unit on or off. Only cold freight uses it. |
-| Alt+U | Not on the controller | Turn the APU on or off for low hotel power while parked. |
+| Alt+V | Pause, Driving commands, Truck, Cycle audio view | Cycle through Driver’s seat, Hood and Outside chase. Each drive starts in the cab. You hear the engine up close at the hood and more road noise from behind. The game announces each change. Your window, driving controls and traffic directions stay the same. |
+| Alt+Z | Pause, Driving commands, Truck | Cycle the cab fan through off, low, medium and high. The engine or the auxiliary power unit (APU) must be running. |
+| Shift+Z | Pause, Driving commands, Truck | Switch the fan between heat and air conditioning. A drive starts on whichever the weather calls for. |
+| Alt+W | Pause, Driving commands, Truck | Step the wipers: off, intermittent, low, high. Wipers clear rain and snow from the glass, not frost or fog. See [Windshield, wipers and cab heat](#windshield-wipers-and-cab-heat). |
+| Alt+R | Pause, Driving commands, Truck | Turn the trailer reefer unit on or off. Only cold freight uses it. |
+| Alt+U | Pause, Driving commands, Truck | Turn the APU on or off. It can run the cab fan, heat and air conditioning while the main engine is off. |
 | Space | B | Report speed, gear, and the active speed-control mode and cruise speed when speed control is on. RPM is added with a manual transmission, and air pressure or the parking brake only when they need attention. With the signal set for an exit, it ends with that exit and how far away it is. Tab has the full air and brake readings. |
 | S | Right bumper plus X | Report the posted speed limit here, the zone if any, and how far over you are. In bend country it adds the bend's advisory speed, since the posted limit and the yellow diamond are different numbers on a real road. On a delivery ramp that ends at a traffic light, S answers with the light and the distance to the stop bar instead, since the light is the law there. |
 | D | Driving commands | Report one safe-speed number for right now. Weather grip, a steep downgrade, and the next bend are already baked into the number. On an exit ramp it is the exit speed. |
@@ -764,6 +773,12 @@ With the default steering guide, steer toward the side the engine leans. If lane
 
 The steering guide tells you which way to correct; road noise tells you where the truck sits. Road noise on the right means you're right of center. You can reverse the steering-guide convention in settings or move it from the engine to a soft tone with Lane guide sound. I adds a continuous lane-position tock with partial lane keeping or lane keeping off.
 
+At highway speeds the tire hum follows the wheels, so it stays steady when you change gear at the same road speed. Some concrete roads give the tires a higher, softer singing sound. It ends when the pavement changes. On jointed concrete you can hear the front and rear wheels thump over each seam.
+
+Listen for a heavier thump at either end of a bridge. The front wheels cross the joint first, then the drive wheels and the trailer follow. Over water, opening the window brings out the sound of the current below.
+
+On wet pavement you can still hear spray for a while after the rain stops. Unpaved roads have a steady crunch under the truck. Gravel on just one side can mean you've reached the shoulder.
+
 Listen for warning-bar thuds before a hairpin. A side marker thump means a tire has crossed the line. Rumble-strip stutter, then buzz, then gravel tells you you're moving farther off the road on that side. Correct gently. Hard braking with the trailer wheels in dirt can make recovery worse.
 
 On an undivided road, crossing the centerline puts you into opposing traffic. At the bend's end, the verdict tells you whether you held your line, caught the edge, or entered too fast.
@@ -772,24 +787,34 @@ On an undivided road, crossing the centerline puts you into opposing traffic. At
 
 Rain, snow, frost and fog can cloud the windshield. Clouded glass shortens how far you can see, as fog on the road does, and the lane sounds that tell you where you sit become less precise.
 
-Rain and snow wet the outside of the glass. Press Alt+W to cycle through intermittent, low, high and off. Intermittent leaves a longer pause between sweeps when you slow down. If you change speeds mid-sweep, the blades finish their return first. A squeak means the blades are dragging on dry glass.
+Rain and snow wet the outside of the glass. With the engine running, press Alt+W to cycle through intermittent, low, high and off. Intermittent leaves a longer pause between sweeps when you slow down. If you change speeds mid-sweep, the blades finish their return first. A short squeak and a rougher sweep mean the blades are dragging on dry glass.
+
+Listen between sweeps. The dry scrape stops when the blades pause. Freezing rain keeps tapping on the windshield and roof, even with the wipers off.
 
 Below freezing, frost forms on the glass while the heat is off. It forms faster and thicker below 0 degrees Fahrenheit. A truck parked in the cold with the engine off starts the drive frosted. In rain, snow or fog below 50 degrees Fahrenheit, the inside of the glass fogs while the fan is off. Frost and fog take a couple of minutes to build.
 
 To clear frost:
 
-1. Start the engine.
+1. Start the engine or, while parked, turn on the APU with Alt+U.
 2. Set the fan to heat with Shift+Z.
 3. Turn the fan up with Alt+Z.
 4. Keep the driver window up.
 
 A higher fan clears faster. On high, a heavy frost clears in about 15 seconds. Air conditioning doesn't clear frost. Interior fog clears with the fan on either heat or air conditioning. Wipers clear neither.
 
-Below freezing, frost comes back when the driver window is down, even with the heat on. It also comes back when the engine stops.
+Below freezing, frost comes back when the driver window is down, even with the heat on. It also comes back if you turn off both the engine and the APU.
 
 You hear "Windshield frosting." or "Windshield fogging." when the glass starts to cloud, and "Windshield clear." once it is clear again. Each line has its own sound. With driving speech on quiet or urgent only, you hear just the sound. While the glass is clouded, V adds the windshield to the weather report and the Tab status report includes it.
 
 Automatic wipers and Automatic climate are under Settings, Gameplay, Driving assistance. Both are on in All assists and off in Balanced and Realistic. Automatic wipers match the wiper speed to the rain or snow and stop them when it's dry. Automatic climate runs the heat and fan to keep frost and fog off the glass, and doesn't announce its fan changes. If you press Alt+W, Alt+Z or Shift+Z yourself, your choice holds until the conditions change.
+
+### Listening to the cab and the trailer
+
+The cab fan blows from the dash. The APU has a small diesel engine behind you to the right. Turn the fan down with Alt+Z and you can still hear the APU until you switch it off with Alt+U.
+
+On refrigerated loads, a separate unit starts on the front of the trailer. Press Tab, open Route and find the Reefer row to check cargo temperature and hear whether the unit is holding, cooling or heating. The load starts at about 36°F (2°C). The temperature drifts with the weather, and the unit works harder to bring it back to the target. The reading can stay the same for a while because it rounds to whole degrees.
+
+Alt+R turns the trailer unit off or on. It runs independently of the cab fan and APU. Both the trailer unit and APU draw fuel from the truck’s tank, including while you rest.
 
 ## Winter driving
 
@@ -831,6 +856,8 @@ On an on-ramp, mainline traffic stays to your left and grows more distant as the
 
 ### Traffic reports and hazards
 
+With automatic emergency braking on, the truck builds brake pressure over about a second when there’s room. If you’re closing fast on a slower vehicle, the assist uses the gap ahead to decide when to brake. It can apply full pressure immediately for a close obstacle. You can always brake harder yourself.
+
 Open the [Traffic app](#traffic-app) for the current traffic situation, or listen to the GPS announcements as you drive. A report with no slowdown ahead doesn't promise that every lane is clear. Keep checking the road and nearby vehicles.
 
 When the game says Brake now, respond promptly. Some hazards need your speed below twenty-five. A Change lanes or brake call names an available lane; use it if you can. With no lane open, a ladder, lumber, a mattress or spilled boxes are taken at 30 or under with no damage, and cost damage above that. Rockfall or a car spun out ahead needs a stop. Tire debris is called out with the lane that is open and driven over; nothing brakes for it, and at highway speed it sometimes costs a point or two of damage. The [construction and exits guide](#construction-and-exits) explains lane closures and how to leave the highway.
@@ -861,7 +888,9 @@ Local streets have their own limits and corner calls. Each corner is called with
 
 ### Stop services
 
-Once you're fully stopped at a supported stop, T opens its services; on a controller, hold the right bumper and press D-pad down. Depending on the location, you can buy fuel or food, shower, take a break, sleep, arrange repairs, weigh at a CAT Scale, walk around the truck, check in for inspection, request roadside help, or save. Public rest areas often have neither fuel nor repair. Even when a lot is full, you may still be able to buy diesel.
+At a truck stop, travel center, public rest area or truck parking lot, the parking brake sets and you stay in the cab. The sounds of the lot continue while you use services. Lower the window with Z to hear more outside. You can switch off the engine with E, run the APU with Alt+U and check the reefer with Tab under Route. On a controller, open Pause, then Driving commands, then Truck to change the equipment.
+
+Press T when you're ready for services. On a controller, hold the right bumper and press D-pad down. Depending on the location, you can buy fuel or food, shower, take a break, sleep, arrange repairs, weigh at a CAT Scale, walk around the truck, check in for inspection, request roadside help, or save. Public rest areas often have neither fuel nor repair. Even when a lot is full, you may still be able to buy diesel.
 
 A meal or coffee can reduce fatigue for a while. A half-hour meal also meets the break requirement. Fueling may earn a free shower at that visit. Food and showers come out of your own pocket; a company pays for equipment care. Some supported stops offer loyalty rewards you can spend there.
 
@@ -987,6 +1016,10 @@ Any 30 minutes in a row away from the wheel meet the break, including loading or
 Time in the truck on the road counts as work, stopped or moving. That includes a wait with the parking brake set. Moving the truck for work counts even when you drive without a trailer. Rest taken from a stop's menu or at the terminal counts toward your 10 hours, and under Realistic toward your restart. In the Relaxed and Standard driving modes, a wait with the parking brake set runs the clock faster. When an hours notice comes due, the clock drops back to normal speed. Set the brake again to resume the wait.
 
 Ten hours of sleep reset your hours. At supported parking you can also use two, three, seven or eight hours in the berth to make an 8 and 2 or a 7 and 3 split. Under Realistic hours of service the long half pauses your work day. The short half counts until you complete the pair, and then the game works out your work day again from the rests. A nap that isn't part of a split doesn't reset your hours. Under Realistic its description says when your work day ends.
+
+Before you sleep in the cab, listen to the equipment and fuel estimate. Confirm to sleep, or go back to change what you leave running. The engine, APU and reefer draw from the same tank. If you run out, the fan and reefer lose power. Cold freight can warm up or freeze.
+
+In very hot or cold weather you recover less from fatigue for the time you spend without cooling or heat. Set the fan speed and mode and leave the engine or APU running to power it. Your hours of service still count the full rest.
 
 If you run out of hours away from a stop, see [emergency shoulder sleep](#fatigue). Check your hours again when traffic or weather slows you down.
 
@@ -1172,7 +1205,7 @@ Escape pauses the drive and opens its menu. On a controller, Start pauses, and S
 | Trip status | Review your load, destination, progress, hours used, and air pressure. |
 | Call dispatch | While stopped: report a delay, or ask about hours, the road ahead, truck trouble or the load. Dispatch can send the roadside mechanic. |
 | Controls and help | Open the how-to-play reference at the driving keys, page by page, without leaving the drive. |
-| Learn game sounds | Hear any sound the road uses and what it means. |
+| Learn game sounds | Play a sound by name. |
 | Call a roadside mechanic | Patch severe truck damage enough to continue, at a high cost. |
 | Install snow chains | While stopped with chains in the side box: hang the chains. Takes real minutes, more in the dark, logged as on-duty work. |
 | Remove snow chains | While stopped with chains mounted: take them off before bare pavement grinds them apart. |
@@ -1304,16 +1337,18 @@ If one sound is covering another, adjust that sound's volume rather than lowerin
 | Setting | Purpose |
 | --- | --- |
 | Master volume | Overall game volume. |
-| Gameplay cues volume | Horn, alerts, traffic, wipers, the cab fan, wind at the open window, facility and other gameplay cue sounds. |
+| Gameplay cues volume | Horn, alerts, traffic, wipers, the cab fan, APU, trailer refrigeration, wind at the open window, facility and other gameplay sounds. |
+| Listening mode | Headphones, the default, places nearby sounds around you. Speakers uses a narrower stereo mix. Mono sends the same game audio to both ears. Your choice stays on this device. |
+| Test listening mode | Play a passing vehicle at your Gameplay cues volume. It crosses from left to right in Headphones and Speakers, and stays centered in Mono. |
 | Lane and edge cue volume | Make rumble strips, shoulder sounds, the lane locator, and hairpin warning bars easier to hear. This works alongside Gameplay cues volume and adjusts only these road cues. Quieter keeps them below the engine, Standard brings them to its level, and Louder helps them stand out. Assistance presets leave your choice unchanged. |
 | Steering guide | Which way to steer when the engine sound moves to one side. Steer toward the engine, the default, or steer away from the engine, for drivers used to that from audio racing games. |
 | Lane guide sound | What leans toward the side to steer: the engine, the default, or a soft tone panned the same way, for setups where the engine is hard to place. |
 | Weather sounds volume | Rain, wind, thunder, snow, and fog sounds. |
-| Outside sounds volume | Birds by day, insects at night, and the rivers you pass. Raising the driver window muffles them. |
-| Road noise volume | The steady sound of the tires on the road. It rises with speed. |
-| Road surface volume | The thump of pavement seams and bridge joints under the wheels, and the tires humming on steel grate decks. |
+| Outside sounds volume | Birds, insects, frogs, rivers and the sounds of truck stops, yards, warehouses and weigh stations heard from the cab. Raise the driver’s window to muffle them. |
+| Road noise volume | The roll of the tires, the hum at highway speeds and the spray on wet pavement. |
+| Road surface volume | Tires rolling on concrete, gravel and steel grates, plus the thump of pavement seams and bridge joints. |
 | Engine sounds volume | Engine start, shutdown, and running engine sounds, with the turbo and the rear axle's whine. |
-| Engine sound | Real plays the engine recorded from a working truck cab, following the RPM through its range. Classic keeps the original engine sound. Changes apply immediately, even while driving. |
+| Engine sound | Truck-specific is the default. It picks one of eight diesel engines for your truck and adds the truck’s own mechanical sounds. You hear the engine change as you pull away, shift and take your foot off the accelerator. Recorded Mack plays the same stereo Mack cab recordings in every truck. Classic keeps the original engine sound. Changes apply immediately, even while driving. |
 | Engine brake sound | Recorded, the default, plays the real engine brake growl. Classic plays the synthesized growl from earlier versions. Changes apply at once, even while driving. |
 | Music volume | Menu and facility background music volume. |
 | Music source | Choose Original or Synthesized music. Changes apply immediately. See [Choosing music for your drive](#choosing-music-for-your-drive) for what each plays. |
@@ -1329,7 +1364,15 @@ On iPhone and iPad, music and podcasts from other apps play alongside the
 game. The truck keeps driving if you lock the screen or switch apps, so
 pause before leaving if you want it to stop. Calls still pause the drive.
 
-Nearby traffic moves around the cab as vehicles approach, pass and fall behind. Headphones make front and rear positions easier to distinguish. Lane guidance, speech and the radio keep their usual positions.
+In Headphones, nearby traffic moves around the cab as vehicles approach, pass and fall behind. In Speakers, listen for a change in volume and a more compact movement between speakers.
+
+The turn signal lever clicks near the steering wheel when you signal and again when the signal cancels. In Headphones and Speakers, the repeating tick comes from the side you're signaling toward.
+
+In Mono, one low tap means left and two higher taps mean right. For steering, the taps follow your Steering guide setting. At a road edge or with a vehicle in your blind spot, the taps mark the side of the hazard. You can hear both patterns under Mono directions in Learn game sounds.
+
+When navigation announces a turn, one lower chime means left and two higher chimes mean right. These patterns are the same in all three listening modes.
+
+On quiet rural roads, roll the window down and listen as you pass a bird or a frog by the water. You might hear a dove at dawn or an owl after dark near woods or a quiet stop. The calls fall silent in heavy traffic, on fast roads and in bad weather.
 
 Passing vehicles and wipers use measurements by Bill Gardner and Keith Martin, [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html), MIT Media Lab, 1994.
 

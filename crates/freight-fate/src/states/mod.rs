@@ -12,6 +12,7 @@ pub mod city_pickup;
 pub mod city_pickup_cattle;
 pub mod city_pickup_team;
 pub mod cloud_save_states;
+mod dock_weather;
 pub mod driving;
 pub mod driving_border;
 pub mod driving_controls;

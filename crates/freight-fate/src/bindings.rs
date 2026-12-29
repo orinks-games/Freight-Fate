@@ -69,6 +69,7 @@ pub enum Action {
     /// Keyboard only by default, like the lane locator: the cab controls
     /// are pure ambience and the pad has no free buttons worth spending.
     DriverWindow,
+    AudioView,
     Fan,
     Climate,
     Wipers,
@@ -231,6 +232,13 @@ const TABLE: &[Row] = &[
         "driver_window",
         "Driver window down or up",
         &[Chord::plain(Key::Z)],
+        &[],
+    ),
+    (
+        Action::AudioView,
+        "audio_view",
+        "Cycle audio view",
+        &[Chord::alt(Key::V)],
         &[],
     ),
     (Action::Fan, "fan", "Fan speed", &[Chord::alt(Key::Z)], &[]),

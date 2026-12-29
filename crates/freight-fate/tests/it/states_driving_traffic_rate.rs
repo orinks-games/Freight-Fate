@@ -995,6 +995,7 @@ pub struct BenchRun {
     pub assist_gap_ft: f64,
     pub assist_ttc_s: f64,
     pub assist_mph: f64,
+    pub first_assist_pedal: f64,
     /// Slowest the truck got, and closest it ever came to the lead.
     pub bottom_mph: f64,
     pub nearest_gap_ft: f64,
@@ -1072,6 +1073,7 @@ pub fn bench_lead(lanes_your_side: i64, lead_mph: f64) -> BenchRun {
         assist_gap_ft: f64::NAN,
         assist_ttc_s: f64::NAN,
         assist_mph: f64::NAN,
+        first_assist_pedal: 0.0,
         bottom_mph: f64::INFINITY,
         nearest_gap_ft: f64::INFINITY,
         emergency: false,
@@ -1092,7 +1094,7 @@ pub fn bench_lead(lanes_your_side: i64, lead_mph: f64) -> BenchRun {
             release_keys(&mut harness);
         }
         frame(&mut harness, DT);
-        let (speed, live, aeb_on, emergency, gap_mi, left_s) = harness.read_drive(|d| {
+        let (speed, live, assist_pedal, emergency, gap_mi, left_s) = harness.read_drive(|d| {
             let lead = d
                 .trip
                 .traffic_manager
@@ -1102,7 +1104,7 @@ pub fn bench_lead(lanes_your_side: i64, lead_mph: f64) -> BenchRun {
             (
                 d.truck().speed_mph(),
                 d.hazard_deadline.is_some(),
-                d.aeb_brake > 0.0,
+                d.aeb_brake,
                 d.aeb_emergency,
                 lead.map(|v| v.position_mi - d.trip.position_mi),
                 d.hazard_deadline.unwrap_or(f64::NAN),
@@ -1128,9 +1130,10 @@ pub fn bench_lead(lanes_your_side: i64, lead_mph: f64) -> BenchRun {
         run.bottom_mph = run.bottom_mph.min(speed);
         if let Some(gap) = gap_mi.filter(|_| live) {
             run.nearest_gap_ft = run.nearest_gap_ft.min(gap * 5280.0);
-            if aeb_on && run.assist_gap_ft.is_nan() {
+            if assist_pedal > 0.0 && run.assist_gap_ft.is_nan() {
                 run.assist_gap_ft = gap * 5280.0;
                 run.assist_mph = speed;
+                run.first_assist_pedal = assist_pedal;
                 run.assist_deadline_s = left_s;
                 run.assist_after_s = since_warn;
                 let closing = speed - lead_mph;

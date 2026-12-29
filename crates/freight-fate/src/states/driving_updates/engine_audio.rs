@@ -235,13 +235,9 @@ impl DrivingState {
             self.braking_downshift = false;
             self.manual_engage_clunk_pending = false;
         }
-        // A shift briefly unloads the engine, but the old 0.08 clamp cut loop
-        // gain by roughly forty percent and made repeated shifts sound like the
-        // engine was ducking or nearly dropping out. Cap the load to a
-        // perceptible torque easing while shifting, then -- once the shift ends
-        // -- ease the cap back to full over SHIFT_LOAD_RECOVERY_S along the
-        // recovery curve, so the return "under load" is a shaped glide rather
-        // than a single-frame snap.
+        // The automatic box interrupts torque even with the pedal on the floor.
+        // Let the coast recordings take over. The mixer keeps the unloaded
+        // engine audible and crossfades the voices as the next gear takes.
         // A real shift is kachunk -- sigh -- kachunk: never a LOADED
         // glissando sliding through the change (the meow), but never a
         // frozen hang either (the owner's 2026-07-24 catch: the voice used
@@ -261,7 +257,11 @@ impl DrivingState {
         let manual_clutch_out = !automatic && self.trip.truck.transmission.clutch > 0.5;
         if (automatic && shifting) || manual_clutch_out {
             self.shift_recover_t = 0.0;
-            cap = SHIFT_LOAD_CAP;
+            cap = if manual_clutch_out {
+                SHIFT_LOAD_CAP
+            } else {
+                0.0
+            };
             // Manual drivers rely on hearing revs spool and throttle blips
             // while the clutch is pressed, so keep full volume in manual mode
             // and only duck automated shift interrupts.
@@ -287,7 +287,11 @@ impl DrivingState {
             };
             self.shift_recover_t = 1.0f64.min(self.shift_recover_t + step);
             let recovered = shift_recovery_curve(self.shift_recover_t);
-            cap = SHIFT_LOAD_CAP + (1.0 - SHIFT_LOAD_CAP) * recovered;
+            cap = if automatic {
+                recovered
+            } else {
+                SHIFT_LOAD_CAP + (1.0 - SHIFT_LOAD_CAP) * recovered
+            };
             duck = if automatic {
                 SHIFT_DISENGAGE_DUCK + (1.0 - SHIFT_DISENGAGE_DUCK) * recovered
             } else {
@@ -340,7 +344,18 @@ impl DrivingState {
                 self.manual_engage_clunk_pending = false;
             }
         }
-        let target_load = self.trip.truck.throttle.clamp(0.0, 1.0);
+        let truck = &self.trip.truck;
+        let free_rev = truck.transmission.in_neutral() || truck.stationary_on_parking_brake();
+        let transmitted = truck.transmitted_load();
+        // With the clutch open the crank can still accelerate. Preserve
+        // rev-match feedback under the existing unloaded voice cap.
+        let target_load = if automatic && shifting {
+            0.0
+        } else if free_rev || shifting || manual_clutch_out {
+            truck.throttle.clamp(0.0, 1.0)
+        } else {
+            transmitted
+        };
         if dt <= 0.0 {
             // Direct callers and tests use a zero-length update to request an
             // immediate audio sync.
@@ -352,16 +367,23 @@ impl DrivingState {
         // At rest on the parking brake the simulation lets the engine
         // free-rev, even in gear. Keep the live pitch without a loaded
         // exhaust note or boost when the wheels are disconnected.
-        let truck = &self.trip.truck;
-        let free_rev = truck.transmission.in_neutral() || truck.stationary_on_parking_brake();
-        let load_cap = if free_rev { SHIFT_LOAD_CAP } else { cap };
+        let load_cap = if free_rev {
+            cap.min(SHIFT_LOAD_CAP)
+        } else {
+            cap
+        };
         let engine_load = self.engine_audio_throttle.min(load_cap);
         ctx.audio.set_engine_rpm_with(truck.rpm, engine_load);
-        self.update_turbo_audio(ctx, dt, shifting, manual_clutch_out || free_rev);
-        self.update_driveline_audio(ctx, dt, shifting, manual_clutch_out);
-        ctx.audio.set_road_noise(self.trip.truck.velocity_mps);
-
+        self.update_turbo_audio(
+            ctx,
+            dt,
+            shifting,
+            manual_clutch_out || free_rev,
+            transmitted,
+        );
+        self.update_driveline_audio(ctx, dt, shifting, manual_clutch_out, transmitted);
         self.update_road_texture(ctx, dt);
+        self.update_tire_bed(ctx, dt);
 
         if self.trip.truck.engine_on && self.trip.truck.transmission.in_reverse() {
             if !self.reverse_cue_active {
@@ -475,6 +497,7 @@ impl DrivingState {
         self.update_edge_ladder_audio(ctx);
         self.update_transverse_strips(ctx);
         self.update_lane_locator_audio(ctx, dt);
+        self.update_mono_guidance(ctx, dt);
         // Exit signaling owns the blinker independently of the locator and
         // alignment. Ordinary steering clicks still defer to the locator.
         self.update_steering_lane_cue(ctx, dt);
@@ -483,10 +506,12 @@ impl DrivingState {
             // each frame, it stops on its own once steered back off.
             ctx.controller.rumble.rumble_strip(rumble);
         }
-        // The outside beds have their own channels (`update_outside_audio`).
-        // The shared ambient bed is still let go every frame, so a rest
-        // stop's or a facility's bed ends when the drive resumes.
-        ctx.set_ambient(None);
+        // The parked lot and its services share one bed. Change it only
+        // when the clock crosses day/night or the truck leaves the lot.
+        let ambient = self.parked_ambient_key();
+        if ctx.ambient_bed().key() != ambient {
+            ctx.set_ambient(ambient);
+        }
         let night = is_night(self.trip.local_hour());
         // Before the dial check: the stations are on the air whether or not
         // this cab is listening, which is what lets a re-tune pick a station
@@ -519,6 +544,7 @@ impl DrivingState {
         dt: f64,
         shifting: bool,
         clutch_out: bool,
+        transmitted: f64,
     ) {
         let t = &self.trip.truck;
         let out = self.turbo.step(TurboInput {
@@ -526,12 +552,15 @@ impl DrivingState {
             rpm: t.rpm,
             idle_rpm: t.specs.idle_rpm,
             max_rpm: t.specs.max_rpm,
-            throttle: t.throttle,
-            hold_throttle: t.hold_throttle(),
+            throttle: transmitted,
+            hold_throttle: t.level_cruise_load(),
             shifting,
             clutch_out,
             turbo_level: t.specs.turbo_level,
-            window_open: self.cab.glass(),
+            window_open: self
+                .world_audio_blend
+                .mix()
+                .turbo_exposure(self.cab.glass()),
             dt,
         });
         if out.spool_level > 0.0 {
@@ -554,6 +583,7 @@ impl DrivingState {
         dt: f64,
         shifting: bool,
         clutch_out: bool,
+        transmitted: f64,
     ) {
         use ff_core::sim::driveline_whine::{
             DrivelineInput, DRIVELINE_FADE_MS, DRIVELINE_WHINE_KEY,
@@ -563,7 +593,7 @@ impl DrivingState {
             speed_mps: t.velocity_mps,
             wheel_radius_m: t.specs.wheel_radius_m,
             in_gear: !shifting && !clutch_out && !t.transmission.in_neutral(),
-            throttle: if t.engine_on { t.throttle } else { 0.0 },
+            throttle: transmitted,
             engine_brake: t.jake_retard_torque_nm() > 0.0,
             dt,
         });

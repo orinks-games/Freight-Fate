@@ -11,6 +11,22 @@ use crate::app::{GameContext, Say};
 use crate::states::driving::DrivingState;
 
 impl DrivingState {
+    pub fn cycle_audio_view(&mut self, ctx: &mut GameContext) {
+        self.audio_view = self.audio_view.cycle();
+        ctx.audio.set_audio_view(self.audio_view);
+        let line = match self.audio_view {
+            crate::audio::AudioView::Driver => "Audio view: Driver's seat",
+            crate::audio::AudioView::Hood => "Audio view: Hood",
+            crate::audio::AudioView::Chase => "Audio view: Outside chase",
+        };
+        // Clear pending road speech, but always identify the camera itself.
+        ctx.stop_speech();
+        ctx.exterior_drive = false;
+        ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
+        ctx.exterior_drive = self.audio_view != crate::audio::AudioView::Driver;
+        ctx.sync_cue_mute();
+    }
+
     pub fn toggle_driver_window(&mut self, ctx: &mut GameContext) {
         let before = self.cab.window();
         let line = self.cab.toggle_window();
@@ -31,7 +47,7 @@ impl DrivingState {
             self.auto_climate_engaged = false;
         }
         self.click_compressor_if_engaged(ctx, was_on);
-        ctx.audio.play_with(SWITCH_DETENT_KEY, 0.92, 0.0);
+        ctx.audio.play_with(SWITCH_DETENT_KEY, 0.50, 0.0);
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
     }
 
@@ -48,7 +64,7 @@ impl DrivingState {
             self.auto_climate_engaged = false;
         }
         self.click_compressor_if_engaged(ctx, was_on);
-        ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.95, 0.0);
+        ctx.audio.play_with(SWITCH_ROCKER_KEY, 0.52, 0.0);
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
     }
 
@@ -61,14 +77,14 @@ impl DrivingState {
                 && self.cab.windshield_wet_clarity() < 1.0;
             self.auto_wipers_synced = Some((weather, needs_clear));
         }
-        ctx.audio.play_with(SWITCH_DETENT_KEY, 0.92, 0.0);
+        ctx.audio.play_with(SWITCH_DETENT_KEY, 0.50, 0.0);
         ctx.say_with(line, Say::new().category(SpeechCategory::Confirmation));
     }
 
     /// The compressor clutch clicks in when air conditioning starts blowing
-    /// with the engine running to drive it.
+    /// with the cab climate powered.
     fn click_compressor_if_engaged(&mut self, ctx: &mut GameContext, was_on: bool) {
-        if !was_on && self.cab.compressor_on() && self.trip.truck.engine_on {
+        if !was_on && self.cab.compressor_on() && self.trip.truck.cab_blower_powered() {
             ctx.audio.play_with(AC_CLUTCH_KEY, 0.5, 0.0);
         }
     }

@@ -5,22 +5,80 @@ the tables below: original effects created for Freight Fate (no third-party
 recordings or samples), weather and road loops produced with ElevenLabs sound
 effects tooling, driving sounds cut from
 commercially licensed sample libraries (see "Licensed Driving Sounds" below),
-and the outside beds (insects, birds, river), which are OpenGameArt
-recordings under CC0 or CC BY, credited per file below.
-A number of in-cab cues were shared by Darren Duff early in the project; he
-holds no license for that material (owner ruling 2026-07-22), so every Duff
-row below is scheduled for replacement, not attribution -- most are already
-superseded by the Career 1.9 sound pack. The main menu, Open
-Road, and Night Haul themes are Suno remakes created by the project owner. The July 2026 radio-station batch
+and outdoor recordings from OpenGameArt, Freesound and Free Sounds Library under
+CC0 or CC BY, credited below.
+The main menu, Open Road, and Night Haul themes are Suno remakes created by the project owner. The July 2026 radio-station batch
 (fifty-two tracks marked "2026-07 Zero batch" below) was composed with Suno V5
 through the
 Zero capability marketplace, with original lyrics written for Freight Fate;
 those tracks are subject to the applicable Suno terms for the generating
 account.
 
-The default sound_lib weather loops were generated for Freight Fate with
-ElevenLabs sound effects tooling, then reviewed and selected for the in-cab
-weather mix.
+The original sound_lib weather loops were generated for Freight Fate with
+ElevenLabs sound effects tooling. They remain available as fallbacks.
+
+## Cab and roadside field recordings
+
+OpenAI Sound provided original pickup exhaust, motorhome fan and engine
+shutdown recordings. We combined short sections with the existing vehicle
+loops and each engine family's own idle.
+
+Free Sounds Library shares the following recordings under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Freight Fate uses
+excerpts from the creator's downloads. We cut, retimed, filtered and mixed
+the recordings for the individual sounds below.
+
+- [Truck Engine Start Sound](https://www.freesoundslibrary.com/truck-engine-start-sound/)
+  ([video](https://www.youtube.com/watch?v=QgDruaZ9FuQ)) supplies part of
+  the engine catching and winding down in all eight truck families.
+- [Motorcycle Engine Sound Effect](https://www.freesoundslibrary.com/motorcycle-engine-sound-effect/)
+  ([video](https://www.youtube.com/watch?v=AxCCHNJWywY)) adds exhaust detail
+  to both passing motorcycles.
+- [Inside Car While Raining](https://www.freesoundslibrary.com/inside-car-while-raining/)
+  ([video](https://www.youtube.com/watch?v=2xbbzn76lwc)) provides separate
+  passages for light drops on the windshield and the roof.
+- [Mourning Dove Sound Effect](https://www.freesoundslibrary.com/mourning-dove-sound-effect/)
+  ([video](https://www.youtube.com/watch?v=iQwnDl7T3h4)) is the dawn dove call.
+
+The following Freesound contributors released their recordings under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+- YellowJacketStudios recorded the Ford LTL 9000
+  [starting](https://freesound.org/people/YellowJacketStudios/sounds/435656/)
+  and [stopping](https://freesound.org/people/YellowJacketStudios/sounds/435667/).
+  The truck starters and shutdowns, auxiliary starter, several truck detail
+  layers and passing diesels use edited sections.
+- [Truck engines by kyles](https://freesound.org/people/kyles/sounds/637922/)
+  add diesel firing detail during ignition, in selected cabs and in traffic.
+  [Van Engine Start then Idle by joeffl](https://freesound.org/people/joeffl/sounds/842194/)
+  contributes to the smaller trucks, RV, SUVs and van.
+- LeonardoPaoletti recorded rain on the
+  [windshield](https://freesound.org/people/LeonardoPaoletti/sounds/168556/)
+  and [hood](https://freesound.org/people/LeonardoPaoletti/sounds/168557/).
+  [Ice storm by tammarpokk](https://freesound.org/people/tammarpokk/sounds/420596/)
+  adds individual impacts to light and freezing rain.
+  [Rain and hail by AlaskanMariner](https://freesound.org/people/AlaskanMariner/sounds/805118/)
+  adds the harder patter of sleet.
+- [Spring birds by hargissssound](https://freesound.org/people/hargissssound/sounds/683566/)
+  accompany daytime travel. [Frog calls by flapknot](https://freesound.org/people/flapknot/sounds/191505/)
+  and [Redwing Blackbird by greysound](https://freesound.org/people/greysound/sounds/583608/)
+  supply the individual waterside calls.
+
+The cab weather mix combines field recordings with original OpenAI Sound
+effects. The new stereo loops run at 48 kHz.
+
+- `cab/drops_{light,medium,heavy,ice}.ogg` carries windshield impacts.
+  Heavier rain and sleet include material from derjuli credited below.
+- `weather/cab_roof_{light,heavy,ice}.ogg` carries rain overhead.
+  The heavy roof layer includes material from Borgory credited below.
+- `weather/crosswind.ogg` and `weather/snow_gust.ogg` use separate wind
+  edits. `weather/distant_roll.ogg` is a single thunder event.
+- OpenAI Sound generated the rain on the loading canopy in
+  `weather/dock_canopy.ogg` and on open concrete in `weather/yard_rain.ogg`.
+  The canopy mix includes short reflections from the dock.
+- `vehicle/slipstream.ogg` uses air flowing around the cab from OpenAI
+  Sound. A longer stereo edit evens out the wind on the two sides of the
+  cab so it doesn't suggest another vehicle passing on the right.
 
 The original project sound effects, and the ElevenLabs-generated assets
 (original project assets subject to the applicable ElevenLabs terms for the
@@ -29,43 +87,64 @@ PolyForm Noncommercial License (see `LICENSE` at the repository root): free to
 use and share for noncommercial purposes, all other rights reserved by the
 project owner. They are not dedicated to the public domain.
 
-The in-cab truck sounds used for selected vehicle cues are authorized sounds
-that [Darren Duff](https://darrenduff.com/) found, liked, and sent along for the
-project. Darren also shared the louder/doubled-volume versions used for the
-current idle, start, and shutdown cues.
+[Darren Duff](https://darrenduff.com/) shared the original driver yawn and
+Classic engine recordings. The project owner confirmed permission to
+distribute these recordings in Freight Fate. Both the fatigue warning and
+Learn game sounds use the original yawn.
 
 ## Vehicle Sounds
 
 | Sound | File | Description |
 | --- | --- | --- |
-| Truck idle, interior | `engine_classic/idle.ogg` | In-cab idle loop, shared by Darren Duff; ships in-repo as the classic engine sound (was `engine/idle.ogg` until the rebuilt engine landed 2026-07-27) |
-| Truck start, interior | `engine/start.ogg` | In-cab engine-start cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; centered and DC-cleaned 2026-12-03) |
-| Truck shutdown, interior | `engine/shutdown.ogg` | In-cab shutdown cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; centered and lifted +3 dB 2026-12-03) |
+| Classic truck idle | `engine_classic/idle.ogg` | Original in-cab idle loop shared by Darren Duff. |
+| Classic truck start | `engine/start.ogg` | Original in-cab starter shared by Darren Duff, centered with DC offset removed. |
+| Classic truck shutdown | `engine/shutdown.ogg` | Original in-cab shutdown shared by Darren Duff, centered with a 3 dB gain adjustment. |
 | Gear shift, interior and automatic bank | `vehicle/gear_shift.ogg`, `vehicle/shift_auto_01.ogg` to `_15` | Real in-cab mechanical shift cuts from CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) Freesound recordings: "Ford 115 T350 - Gearstickwav" by Sadiquecat (https://freesound.org/people/Sadiquecat/sounds/819019/) and "busshift.wav" by Mihacappy (https://freesound.org/people/Mihacappy/sounds/803768/), soft-limited and LUFS-matched on 2026-12-03 |
-| Parking brake release, interior | `vehicle/brake_release.ogg` | In-cab air-brake cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; phase-aligned and de-harshed 2026-12-03) |
-| Parking brake set, interior | `vehicle/brake_set.ogg` | In-cab brake-set cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; centered and de-harshed 2026-12-03) |
-| Driver yawn | `driver/yawn.ogg` | Drowsiness yawn cue, shared by Darren Duff (flagged for future licensed/CC0 replacement; centered and M/S tightened 2026-12-03) |
+| Automatic shift in the cab | `vehicle/shift_cab_01.ogg` through `vehicle/shift_cab_08.ogg` | Original pneumatic valve, air discharge and gear actuator sounds generated with OpenAI Sound for Freight Fate. Eight short variations combine the vent sound and the gear engaging. The turbo has its own separate recording. |
+| Parking brake release, interior | `vehicle/brake_release.ogg` | Uses the same original OpenAI Sound recording as `action/brake_release.ogg`. |
+| Parking brake set, interior | `vehicle/brake_set.ogg` | Uses the same original OpenAI Sound recording as `action/brake_set.ogg`. |
 | Air dryer purge | `vehicle/air_dryer_purge.ogg` | ElevenLabs-generated compressor cut-out purge, played when air pressure is ready |
+| Menu controls and feedback | `action/ui_{menu_move,menu_select,menu_back,menu_open,tick,notify,warning,error,pause,unpause,cash,job_complete,level_up}.ogg` | Original button, dial, latch and dashboard tones generated with OpenAI Sound for Freight Fate. Cut, layered and balanced for repeated presses alongside speech. |
+| Road edges and markings | `action/{edge_clip,edge_strip,edge_shoulder,lane_line_cross,rumble_strip,transverse_strips}.ogg` | OpenAI Sound tire impacts, gravel and road textures edited for each wheel contact and strip pattern. |
+| Windshield fog, frost and clearing | `action/{fog_cue,frost_cue,glass_clear}.ogg` | Original OpenAI Sound vent and ice takes for Freight Fate. The clear cue adds the dashboard’s rising two-note confirmation. |
+| Driver fatigue | `driver/yawn.ogg` and `action/yawn.ogg` | Original driver yawn shared by Darren Duff, used with permission for Freight Fate. |
+| Patrol car | `action/police_siren.ogg` | Two original OpenAI Sound siren takes. Two short yelps lead into a wail that sustains between 0.60 and 3.40 seconds. |
+| Air, brakes and controls | `action/{air_pressurize,air_dryer_purge_cab,low_air_buzzer,brake_set,brake_release,brake_air,ebrake,tire_screech,gear_shift,gear_grind}.ogg` | Original OpenAI Sound effects mixed for the cab. Some in-cab cuts use the MIT KEMAR measurements below. Older vehicle sounds remain as fallbacks where available. |
+| Turn signal lever | `action/signal_engage.ogg`, `action/turn_signal_off.ogg` | Edited OpenAI Sound switch and detent recordings placed near the steering wheel with MIT KEMAR measurements. The separate flasher ticks toward the signaled side. |
+| Dashboard flasher | `action/turn_signal.ogg` | Original in-cab indicator generated with OpenAI Sound. A paired relay tick and softer return are separate from the lever. |
+| Foot brake pedal | `action/brake_apply_01.ogg` through `_06.ogg` | Six edits of pedal, valve and air-line sounds generated with OpenAI Sound and placed below the dashboard using the MIT KEMAR measurements. The first is also `action/brake_air.ogg`. The game shuffles the six presses. Older packs can still use the licensed clunks or the single air sound. |
+| Mono direction taps | `guide/mono_{left,right}.ogg` | An OpenAI Sound relay resonance edited to one low tap for left and two higher taps for right. |
+| Driver assistance and enforcement | `action/{keeper_lock,curve_servo,blind_spot_chirp,lane_keep_dropout,signature}.ogg` | Instrument speaker and relay sounds generated with OpenAI Sound, tuned and cut into the matching rising, falling and repeated patterns. |
+| Lane guide | `action/lane_guide_tone.ogg` | Sustained resonance from an OpenAI Sound relay take, levelled and looped at the guide’s original pitch. |
+| Dashboard alerts and navigation | `action/{hazard_warning,hazard_clear,traffic_slowing,turn_ahead,turn_left,turn_right,inspection_warning,weigh_station_warning,scale_green,scale_red,ramp_light_green,ramp_light_red,construction_zone,lane_centered,overspeed_chime}.ogg` | Dashboard chimes, transponder beeps and switch recordings generated with OpenAI Sound for Freight Fate. Each signal has its own pitch, rhythm or attack. Steering and turn information survives a mono mix. |
+| Brakes, reversing and impacts | `action/{brake_squeal,brake_hiss_bed,splitter_click,reverse,collision,spike_strip}.ogg` | OpenAI Sound recordings of brakes, compressed air, switchgear, a backup alarm, tires, metal and glass. Edited with cab reflections and MIT KEMAR measurements. |
 | Low air buzzer | `vehicle/low_air_buzzer.ogg` | ElevenLabs-generated low-air-pressure / spring-brake warning buzzer |
-| Highway road bed | `vehicle/road.ogg` | ElevenLabs-generated in-cab road ambience; raised 6 dB on 2026-10-08 and spectrally smoothed on 2026-11-26 to remove rhythmic pulsing |
-| Road seam thump | `vehicle/road_joint.ogg` | Short low thump synthesized in-repo; the fallback for the seam banks, and the small debris strike |
-| Road seams, steer and drive axles | `vehicle/seam_steer_01.ogg` to `_04`, `vehicle/seam_drive_01.ogg` to `_04` | Eight distinct mono interior bump cuts from CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) Freesound recordings: "Car Suspension Bumps" by buddhafish (https://freesound.org/people/buddhafish/sounds/327717/), "Car driving over expansion joints" by blaukreuz (https://freesound.org/people/blaukreuz/sounds/241011/), and "over the bridge Highway drive interior" by gecop (https://freesound.org/people/gecop/sounds/521767/), filtered and softened for in-cab air-ride suspension, then raised on 2026-12-10 to the loudness of the 1.9 seams |
-| Bridge end joint | `vehicle/bridge_joint_01.ogg` to `_03` | Three distinct expansion-joint impact cuts from "Car driving over expansion joints" by blaukreuz (https://freesound.org/people/blaukreuz/sounds/241011/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), low-shelf weighted for heavy cab axles |
-| Concrete bridge deck bed | `vehicle/bridge_deck.ogg` | Seamless equal-power loop cut from "over the bridge Highway drive interior" by gecop (https://freesound.org/people/gecop/sounds/521767/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), high-passed at 130 Hz |
-| Tire whine on grooved concrete | `vehicle/tined_whine.ogg` | Broadband textured grooved-concrete tire hum synthesized in-repo (FHWA random transverse tining spectrum with tire-cavity resonance and tread hiss, replacing the earlier pure-sine cut) |
+| Asphalt, highway tread and tire spray | `vehicle/{asphalt,tread_hum,tire_spray}.ogg` | Original in-cab tire and wet pavement takes generated with OpenAI Sound for Freight Fate. Edited into three seamless loops for road speed, surface and water depth. |
+| Highway road bed (fallback) | `vehicle/road.ogg` | ElevenLabs-generated in-cab road ambience; raised 6 dB on 2026-10-08 and spectrally smoothed on 2026-11-26 to remove rhythmic pulsing |
+| Road seam fallback and debris strike | `vehicle/road_joint.ogg` | A short edit of the CC0 1.0 steer tire and bridge sounds credited below. |
+| Road seams, steer and drive axles | `vehicle/seam_steer_01.ogg` to `_04`, `vehicle/seam_drive_01.ogg` to `_04` | Eight distinct mono interior bump cuts from CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) Freesound recordings: "Car Suspension Bumps" by buddhafish (https://freesound.org/people/buddhafish/sounds/327717/), "Car driving over expansion joints" by blaukreuz (https://freesound.org/people/blaukreuz/sounds/241011/), and "over the bridge Highway drive interior" by gecop (https://freesound.org/people/gecop/sounds/521767/), filtered for the cab and layered with eight individual tire slaps generated with OpenAI Sound. The two axle groups keep distinct attacks and suspension weight. |
+| Bridge end joint | `vehicle/bridge_joint_01.ogg` to `_03` | Three distinct expansion-joint impact cuts from "Car driving over expansion joints" by blaukreuz (https://freesound.org/people/blaukreuz/sounds/241011/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), trimmed to one tire hit apiece and layered with isolated truck floor impacts generated with OpenAI Sound |
+| Concrete bridge deck bed | `vehicle/bridge_deck.ogg` | Quiet sections of "over the bridge Highway drive interior" by gecop (https://freesound.org/people/gecop/sounds/521767/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), edited between the original bumps and mixed with OpenAI Sound deck and tire recordings so joint impacts follow axle travel |
+| Concrete and unpaved roads | `vehicle/concrete_roll.ogg`, `vehicle/grooved_roll.ogg`, `vehicle/gravel_roll.ogg` | OpenAI Sound truck tire, road resonance and crushed stone takes. Grooved concrete keeps the underlying rolling texture with a brighter band of tire noise. |
 | Steel grate deck hum | `vehicle/grate_hum.ogg` | Seamless equal-power loop cut from "Brooklyn Bridge steel grate" by Mike_Leister (https://freesound.org/people/Mike_Leister/sounds/488092/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), band-shaped for in-cab playback |
-| Diesel turbocharger spool & release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | Licensed Mack truck recordings with a synthesized compressor tone that rises with boost. See Licensed Driving Sounds below. |
-| Rear axle whine | `vehicle/driveline_whine.ogg` | Drive-pinion gear whine synthesized in-repo (`sound-test/synth_driveline_whine.py`), voiced to the whine measured in a licensed in-cab Mack recording; no recording is in the loop |
-| Car, pickup and patrol pass-by | `traffic/car_pass.ogg`, `traffic/pickup_pass.ogg`, `traffic/trooper_pass.ogg` | "Car passing by" by colorsCrimsonTears (https://freesound.org/people/colorsCrimsonTears/sounds/538687/), CC0 1.0; `trooper_pass.ogg` rebuilt on 2026-11-26 from CC0 highway rolling sources (`car_loop.ogg`, `highway_bed.ogg`) with full approach, Doppler peak and receding tail |
-| Semi and box-truck pass-by | `traffic/semi_pass.ogg`, `traffic/box_truck_pass.ogg` | "Semi Pass.wav" by ecfike (https://freesound.org/people/ecfike/sounds/183488/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); mono cuts from the 0:06–0:12 diesel pass with wind trimmed/reduced and level-matched |
-| Motorcycle pass-by | `traffic/motorcycle_pass.ogg` | "HARLEY DAVIDSON - 2" by SamuelGremaud (https://freesound.org/people/SamuelGremaud/sounds/545763/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); mono pass cut trimmed and level-matched |
-| Bus and tractor pass-bys | `traffic/bus_pass.ogg`, `traffic/tractor_pass.ogg` | ElevenLabs Sound Effects API pass-by cues, 2026-09-11; replaced the deterministic numpy stand-ins (`tools/generate_sounds.py`, still the no-key fallback) that shipped under the same keys from 2026-08-20 |
-| Cross traffic at ramp ends (car, pickup, box truck, semi, motorcycle) | `traffic/car_cross.ogg`, `traffic/pickup_cross.ogg`, `traffic/box_truck_cross.ogg`, `traffic/semi_cross.ogg`, `traffic/motorcycle_cross.ogg` | Tight mono crossing cuts from the same CC0 1.0 Freesound recordings above (colorsCrimsonTears 538687, ecfike 183488, SamuelGremaud 545763), level-matched and panned by the game |
-| Cross traffic at ramp ends (bus, tractor) | `traffic/bus_cross.ogg`, `traffic/tractor_cross.ogg` | ElevenLabs Sound Effects API crossing cues (a vehicle driving through in front of the stopped truck, panned by the game), 2026-09-11; replaced the numpy stand-ins that shipped from 2026-08-20 |
-| Steady exterior passenger-vehicle loops (car, SUV, minivan, sports car, patrol car) | `traffic/car_loop.ogg`, `traffic/car_loop_2.ogg`, `traffic/car_loop_3.ogg`, `traffic/suv_loop.ogg`, `traffic/suv_loop_2.ogg`, `traffic/minivan_loop.ogg`, `traffic/sports_car_loop.ogg`, `traffic/trooper_loop.ogg` | Mono equal-power seamless highway-speed tire and wind loops built from CC0 1.0 Freesound highway recordings (`car_atspeed_loop.wav` by AndrewAlexander 369045, `DrivingCarOnHighWayStable.WAV` by Dr. Macak 483575, `car moving 02.wav` by jazbavac 198522) and `highway_bed.ogg` (logancircle2 807396, CC BY 4.0); the game sets each vehicle's level, pan and pitch every frame |
-| Steady exterior truck, pickup, bus, RV and tractor loops | `traffic/semi_loop.ogg`, `traffic/semi_loop_2.ogg`, `traffic/semi_loop_3.ogg`, `traffic/tanker_loop.ogg`, `traffic/car_hauler_loop.ogg`, `traffic/box_truck_loop.ogg`, `traffic/pickup_loop.ogg`, `traffic/pickup_loop_2.ogg`, `traffic/bus_loop.ogg`, `traffic/rv_loop.ogg`, `traffic/tractor_loop.ogg` | Mono equal-power seamless highway-speed loops rebuilt on 2026-11-26 from highway tire roar and passing-truck rolling body (`Semi Pass.wav` by ecfike 183488, `car_atspeed_loop.wav` by AndrewAlexander 369045, `highway_bed.ogg` by logancircle2 807396) with smooth cruising hum, replacing earlier stationary diesel idle recordings |
-| Steady exterior motorcycle loops | `traffic/motorcycle_loop.ogg`, `traffic/motorcycle_loop_2.ogg` | Mono equal-power seamless steady loops cut and level-matched from "HARLEY DAVIDSON - 2" by SamuelGremaud (https://freesound.org/people/SamuelGremaud/sounds/545763/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) |
-| Freeway traffic bed | `traffic/highway_bed.ogg` | "Busy Suburban Highway - Northern Virginia Rt. 66" by logancircle2 (https://freesound.org/people/logancircle2/sounds/807396/), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); stereo 22-second equal-power seamless loop, high-passed at 80 Hz and level-matched under the cab engine |
+| Low-speed cab rumble, turbo whistle and pressure release | `cab/diesel.ogg`, `vehicle/cab_turbine.ogg`, `vehicle/cab_turbine_release.ogg` | Generated with OpenAI Sound for Freight Fate. Separate RPM and boost loops, with a short pressure release filtered for the driver's seat. |
+| Truck-specific diesel engines | `diesel/{fleet,classic,city,mountain,aero,heavy,vocational,touring}/{start,idle,low,pull,high,stop}.wav` | OpenAI Sound diesel recordings with field-recorded starters, firing and shutdowns credited above. In the driver's seat the mix also uses idle, pull and coast from the licensed Mack below. Each family has four phase-aligned layers. At 1,200 RPM, idle spans 92 crank revolutions, low spans 76, pull spans 68 and high spans 52. These 48 kHz stereo recordings keep the firing order in time as the mechanical textures repeat at different intervals. The starter ends on the idle blend at half speed. The long-nose family uses the directory name `classic`, separate from the original Classic player setting. |
+| Individual truck engine detail | `diesel/character/<model>.wav` | Each model has a separate synchronized layer of mechanical detail cut from OpenAI Sound and the diesel field recordings above. This layer spans 44 crank revolutions. The mix follows engine load and RPM. |
+| Exterior diesel sound | `diesel/{fleet,classic,city,mountain,aero,heavy,vocational,touring}/{bay,stack}.wav` | Original OpenAI Sound recordings for Freight Fate, edited for each engine family. The engine bay and exhaust layers span 56 and 60 crank revolutions respectively at 1,200 RPM. Both use the MIT KEMAR measurements described below and short pavement reflections. |
+| Diesel turbochargers | `diesel/{fleet,classic,city,mountain,aero,heavy,vocational,touring}/{boost,unload}.ogg` | Turbocharger, intake and compressed air sounds generated with OpenAI Sound for Freight Fate. Each family has a loop and a separate release, edited with the MIT KEMAR measurements below. Trucks without a turbo play neither. The shared cab sounds remain available with older packs and the other engine choices. |
+| Cattle behind the cab | `livestock/{settled_loop,restless_loop,scramble_loop,down_loop,gate_hit}.ogg` | Original cattle, hoof, rail and gate sounds generated with OpenAI Sound for Freight Fate. Four loops and a gate impact placed behind the cab with the MIT KEMAR measurements below. |
+| Electric windows | `controls/power_window/{lower_switch,lower,bottom,raise_switch,raise,seal}.wav` | Original door switch, electric regulator, glass and seal sounds generated with OpenAI Sound for Freight Fate. Travel, switch and end stops are separate. The game places the mechanism on the driver’s side. The air-operated window recordings below remain available. |
+| Cab switches and knobs | `controls/<model>/{rocker,detent,cruise,radio}.wav` | Mechanical clicks generated with OpenAI Sound for Freight Fate. Each model has its own edits, blending contacts, housings and short reflections from the cab. |
+| Fallback turbo spool and boost release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | Licensed Mack truck recordings with a synthesized compressor tone that rises with boost. See Licensed Driving Sounds below. |
+| Rear axle under load | `vehicle/driveline_whine.ogg` | A steady section of gear mesh generated with OpenAI Sound, filtered, speed matched and looped. |
+| Cars, SUVs, minivans, sports cars and patrol cars | `traffic/car_loop{,_2,_3}.ogg`, `traffic/suv_loop{,_2}.ogg`, `traffic/{minivan,sports_car,trooper}_loop.ogg` | The moving patrol car combines a stationary V8 and tires recorded on the road. See Road recordings below. Others blend road recordings with OpenAI Sound engine and tire layers. The SUVs and minivan also use the van recording above. Hearken positions each vehicle as it moves. |
+| Trucks, buses and tractors | `traffic/semi_loop{,_2,_3}.ogg`, `traffic/pickup_loop{,_2}.ogg`, `traffic/{tanker,car_hauler,box_truck,bus,rv,tractor}_loop.ogg` | Recorded diesel and road detail from BigSoundBank and the trucks and van above, mixed with OpenAI Sound for each vehicle. |
+| Motorcycles | `traffic/motorcycle_loop{,_2}.ogg` | Free Sounds Library cruiser and sport exhaust, OpenAI Sound engine layers and recorded road texture from BigSoundBank. |
+| Passing and crossing traffic | `traffic/{car,trooper}_pass.ogg`, `traffic/{car,pickup,box_truck,semi,motorcycle,bus,tractor}_cross.ogg` | BigSoundBank car and truck passes. The patrol car combines two recorded cars. The pickup, box truck, semi and bus retain part of the original OpenAI Sound mix. The motorcycle and tractor use cleaned OpenAI Sound takes. |
+| Patrol car on the left and overtaking car on the right | `traffic/field/{patrol,overtake}_{headphones,speakers}.ogg` | The same road recordings, edited for each direction of travel. The headphone versions use Hearken with the MIT KEMAR measurements below. |
+| Cab air horns | `vehicle/horn_{dual,long,bright}.wav` | Three separate cuts from [markuse’s truck horns](https://freesound.org/people/markuse/sounds/272203/), CC0 1.0. Each has its own attack, matched sustain and recorded release. The original rig horn is listed under Licensed Driving Sounds. |
+| Distant freeway traffic | `traffic/{distant_freeway,highway_bed}.ogg` | Distant road and truck traffic generated with OpenAI Sound and mixed into two stereo loops. |
+| Listening mode comparison | `traffic/listen_{headphones,speakers}.ogg` | The same truck crossing from left to right, rendered through Hearken in both listening modes. The headphone mix uses the MIT KEMAR measurements below. |
 | Lane drift | `vehicle/lane_drift.ogg` | ElevenLabs-generated directional lane drift beep |
 | Lane centered | `vehicle/lane_centered.ogg` | ElevenLabs-generated centered-lane confirmation chime |
 | Turn signal | `vehicle/turn_signal.ogg` | Original synthesized flasher cycle, a relay tick then a softer tock, rendered with the genny CLI from `sound-test/turn_signal.json` (2026-09-29); replaced an ElevenLabs-generated click recording |
@@ -73,21 +152,34 @@ current idle, start, and shutdown cues.
 | Tire screech | `vehicle/tire_screech.ogg` | ElevenLabs-generated emergency-braking skid for microsleep forced stops |
 | Brake squeal | `vehicle/brake_squeal.ogg` | ElevenLabs-generated overheated-brake squeal past the fade temperature |
 | Air pressurization fill | `vehicle/air_pressurize.ogg` | Original parametric DSP loop (seeded frequency-domain synthesis, `sound-test/air_fallback.py`); superseded by the Career 1.9 sound-pack version |
-| Jake brake growl | `engine/jake_1600.wav` | Recorded engine-brake growl used across all RPM bands (the earlier synthesized `jake_1200..2200` and `jake_1600_synth` cuts were removed) |
+| Jake brake growl | `engine/jake_1600.wav` | Recorded engine brake with the exhaust pulses aligned over 144 crank revolutions at 1,600 RPM. The game adjusts the pitch to the engine and filters the sound through the cab. |
 | Edge-boundary ladder | `vehicle/edge_clip.wav`, `vehicle/edge_strip.wav`, `vehicle/edge_shoulder.wav` | Original synthesized boundary loops (deterministic pulse-train DSP from the `sound-test/edge_nav.py` audition machinery, baked by `sound-test/edge_ladder.py`); intermittent / periodic / aperiodic structural states |
-| Turn-signal tone | `vehicle/signal_tone.wav` | Original synthesized indicator tick-tone (`sound-test/signal_tone.py`), the designed modern-cab indicator sound; supersedes the relay click for signaling (the click remains for a future vintage-equipment option) |
+| Turn-signal tone | `vehicle/signal_tone.wav` | OpenAI Sound instrument speaker and relay takes edited to a short signal pulse. |
 | Dead-man's-curve strips | `vehicle/transverse_strips.wav` | Original synthesized transverse rumble-bar crossing (`sound-test/transverse_strips.py`): three grouped bar sets under all axles, the real DOT hairpin warning |
-| Lane locator tock | `vehicle/lane_locator.wav` | Original synthesized soft position tock (`sound-test/transverse_strips.py`), panned by the game to the truck's place in its lane |
-| Curve cue bink | `vehicle/curve_bink.wav` | Original synthesized bright cue tone (`sound-test/transverse_strips.py`); carries the pacenote call, the curve entry, and the stop-bar closing tick -- the beep the old ui/tick placeholder note asked for |
+| Lane locator tock | `vehicle/lane_locator.wav` | Low relay tap and instrument resonance generated with OpenAI Sound, edited for repeated directional use. |
+| Curve and stop-bar pulse | `vehicle/curve_bink.wav` | Short high dashboard chime from OpenAI Sound instrument speaker and relay takes. |
 | Lane-line marker roll | `vehicle/lane_line_cross.wav` | Original synthesized raised-marker crossing (`sound-test/transverse_strips.py`): the five-hit axle roll of a tractor-trailer crossing a lane line, panned to the crossed side |
-| Stop-bar solid tone | `vehicle/bar_solid.wav` | Original synthesized continuous alert (`sound-test/transverse_strips.py`): the parking-sensor beeps going solid in the bar's final leeway, a calm 400 Hz you can hold for seconds at a time (pitched down from 1250 by ear, 2026-08-03) |
-| Liquid surge, tank trailer | `vehicle/liquid_wash.wav`, `vehicle/liquid_hit.wav`, `vehicle/liquid_hit_lateral.wav` | Original synthesized tank-surge layer (deterministic seeded spectral-domain DSP, `sound-test/liquid_surge.py`): a wash bed held only while the liquid is running, plus the arrival slap through the shell's modal ring, fore-aft and lateral distinguished by ring. Banded 1.5-4 kHz on purpose -- the engine and road beds own everything below a kilohertz and the jake runs at full gain during exactly the deceleration that produces surge |
+| Stop-bar solid tone | `vehicle/bar_solid.wav` | Steady 400 Hz portion of an OpenAI Sound dashboard reminder, retuned and looped for the final approach. |
+| Liquid surge, tank trailer | `action/{liquid_wash,liquid_hit,liquid_hit_lateral}.ogg` | Water moving inside a hollow tank and metal impacts generated with OpenAI Sound for Freight Fate. The return from the tank wall emphasizes a different frequency range for each axis. |
+| Liquid surge, tank trailer (fallback) | `vehicle/liquid_wash.wav`, `vehicle/liquid_hit.wav`, `vehicle/liquid_hit_lateral.wav` | Original synthesized tank-surge layer (deterministic seeded spectral-domain DSP, `sound-test/liquid_surge.py`): a wash bed held only while the liquid is running, plus the arrival slap through the shell's modal ring, fore-aft and lateral distinguished by ring. Banded 1.5-4 kHz on purpose -- the engine and road beds own everything below a kilohertz and the jake runs at full gain during exactly the deceleration that produces surge |
 
-Sixteen of the traffic loops above were trimmed and crossfaded to remove
-dropouts. Each has a short lead-in and tail outside its marked loop.
+The 21 moving traffic sounds loop continuously. Each vehicle keeps the
+same recording throughout a pass.
 In Headphones mode, Hearken positions the nearby vehicles using Bill Gardner
 and Keith Martin's [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html),
-MIT Media Lab, 1994.
+MIT Media Lab, 1994. The same measurements position the truck-specific
+diesel, switches, windshield and roof sounds in the stereo assets.
+The HRTF data is copyright 1994 MIT Media Laboratory.
+
+## Road recordings
+
+The moving patrol car combines [Therancher01’s Crown Victoria V8](https://freesound.org/people/Therancher01/sounds/610774/) with [AndrewAlexander’s Honda CR-V on the highway](https://freesound.org/people/AndrewAlexander/sounds/369045/). Both recordings are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Steady sections of engine and road noise form one mono loop. Hearken positions it as the car moves.
+
+The traffic mixes use these [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) field recordings from BigSoundBank.
+
+- Rolling traffic includes [road noise](https://bigsoundbank.com/car-on-a-road-s1286.html) and a [truck engine](https://bigsoundbank.com/truck-engine-s1145.html).
+- Cars include a [car at 50 km/h](https://bigsoundbank.com/car-passing-50km-h-12-s2996.html), [two cars at 90 km/h](https://bigsoundbank.com/2-cars-passing-at-90-km-h-s3435.html), a [car at 90 km/h](https://bigsoundbank.com/car-passage-at-90km-h-s0389.html), [city car 3](https://bigsoundbank.com/car-passing-50km-h-3-s2987.html) and [city car 4](https://bigsoundbank.com/car-passing-50km-h-4-s2988.html).
+- Heavy vehicles include [truck 1](https://bigsoundbank.com/truck-passage-1-s1255.html), [truck 2](https://bigsoundbank.com/truck-passage-2-s1256.html), [truck 3](https://bigsoundbank.com/truck-passage-3-s1257.html) and a [truck at 50 km/h](https://bigsoundbank.com/truck-passage-50km-h-1-s2999.html).
 
 ## Licensed Driving Sounds
 
@@ -98,7 +190,7 @@ not distributed in this repository.
 | Sound | File | Source |
 | --- | --- | --- |
 | Manual lever and range selector | `vehicle/shift_manual_01.wav` to `_15`, `cab/splitter_click.wav` | Splice "Large Vehicles". Five lever cuts and one selector click from Mack E7-460 (`SemiTruckMac_S08IN.887`, `.888`, `.896`) and 1997 Mack 427 (`SemiTruck_S08IN.859`) cab recordings. The five lever cuts repeat across the fifteen slots. |
-| Truck air horn | `vehicle/horn.ogg` | Splice "Large Vehicles" pack, `SemiTruckHorn_S08IN.869`. Trimmed and filtered for the cab, with a phase-matched sustain and the recorded release. |
+| Truck air horn | `vehicle/horn.ogg` | Splice "Large Vehicles" pack, `SemiTruckHorn_S08IN.869`. Trimmed and filtered for the cab, with a phase-matched sustain and the recorded release. The cab mix brings the horn above heavy rain. |
 | Cab engine, idle to governed speed, on and off the throttle | `engine_stereo/idle.wav`, `low`, `mid`, `midhigh`, `high`, `high_pull`, and the `_coast` loops | Splice "Large Vehicles" pack: in-cab recordings of a 1997 Mack 427 (`SemiTruck_S08IN.858`, `.859`), each loop time-warped to one steady RPM and cut to whole engine cycles |
 | Highway pull at 1,858 RPM | `engine_stereo/ladder/p1858.wav` | Splice "Large Vehicles" pack. Three in-cab passages from the 1997 Mack 427 (`SemiTruck_S08IN.858` and `.859`), matched to a steady RPM and crossfaded. |
 | Turbo spool and release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | Splice Large Vehicles. Under-hood air and release from a Mack (`SemiTruckStart_BWU.103`), compressor whistle from a Mack E7-460 (`SemiTruckMac_S08IN.888`), and an original synthesized vane tone. |
@@ -112,12 +204,15 @@ Cab recordings include the driver’s window, climate controls, wipers, rain on 
 | Driver window switch, travel and stops | `cab/window_lower_switch.wav`, `cab/window_lower.wav`, `cab/window_bottom.wav`, `cab/window_raise_switch.wav`, `cab/window_raise.wav`, `cab/window_seal.wav` | Splice "Large Vehicles" pack. Air-operated semi window recorded in both directions (`SemiTruckWindow_S08IN.923` down and `.924` up), cut to two seconds of travel with separate switch clicks, lower stop and closing seal. |
 | Legacy window motor | `cab/window_motor.ogg` | "car_window_close.wav" by AndrewAlexander (https://freesound.org/people/AndrewAlexander/sounds/369060/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); trimmed and crossfaded to 2.14s and calibrated to -23.0 dBFS RMS |
 | Open-window highway wind rush | `cab/wind.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); seamless equal-power loop (4.4s) calibrated to -22.0 dBFS RMS |
-| Cab blower fan | `cab/fan.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); seamless equal-power loop (4.4s) calibrated to -24.0 dBFS RMS |
+| Cab fan, auxiliary diesel and trailer refrigeration | `cab/blower.ogg`, `vehicle/apu_diesel.ogg`, `vehicle/reefer_unit.ogg`, `vehicle/reefer_compressor.ogg` | Generated with OpenAI Sound for Freight Fate. Separate vent air, small diesel, unloaded refrigeration and working compressor loops, filtered from the driver's seat. |
+| Auxiliary diesel and compressor changes | `vehicle/{apu_start,apu_stop,reefer_engage}.ogg` | OpenAI Sound starter, wind-down and refrigeration contactor with an excerpt from the Ford starter above. Mixed behind the driver with short reflections and MIT KEMAR measurements. |
+| Wet and dry wipers | `cab/blade_{wet,dry}_{low,high}_{a,b}.ogg` | Rubber, water, motor and linkage from OpenAI Sound edited into paired outward and return strokes. Dry strokes also use the CC0 recording by RutgerMuller listed below. These and the cab fan, auxiliary diesel and refrigeration use the MIT KEMAR measurements credited below. |
+| Cab fan (fallback) | `cab/fan.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); seamless equal-power loop (4.4s) calibrated to -24.0 dBFS RMS |
 | A/C compressor clutch engagement | `cab/ac_clutch.ogg` | "12 Volt Solenoid Clicks" by shdwtek (https://freesound.org/people/shdwtek/sounds/679204/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); single 0.18s solenoid click, band-limited 80 Hz-7.5 kHz with 2.4 kHz presence boost and calibrated to -20.4 dBFS RMS |
-| Front wipers, low and high, wet and dry | `cab/wiper_{swipe,squeak}_{low,high}_{a,b}.ogg` | Original synthesized motor, two blades, pivots and short cab reflections. Driver-seat positioning uses Bill Gardner and Keith Martin, [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html), MIT Media Lab, 1994. |
+| Front wipers, low and high, wet and dry (fallback) | `cab/wiper_{swipe,squeak}_{low,high}_{a,b}.ogg` | Original synthesized motor, two blades, pivots and short cab reflections. Driver-seat positioning uses Bill Gardner and Keith Martin, [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html), MIT Media Lab, 1994. |
 | Wet windshield wiper swipe (fallback) | `cab/wiper_swipe.ogg` | ElevenLabs Sound Effects v3 (`eleven_text_to_sound_v3`); trimmed to 0.54s, high-passed at 80 Hz with 1.8 kHz presence boost and calibrated to -21.1 dBFS RMS |
 | Dry windshield wiper squeak (fallback) | `cab/wiper_squeak.ogg` | "car windshield wipers spray water squeaky.wav" by RutgerMuller (https://freesound.org/people/RutgerMuller/sounds/50905/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); single 0.54s dry squeak pass sliced from the clip and calibrated to -22.0 dBFS RMS |
-| Light rain on windshield | `cab/rain_glass_light.ogg` | Short excerpts from "Inside a car in the rain" by derjuli (https://freesound.org/people/derjuli/sounds/448125/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Filtered and crossfaded into a 19-second stereo loop that follows truck speed. |
+| Light rain on windshield | `cab/rain_glass_light.ogg` | 19-second fallback edit of the light windshield layer credited above. |
 | Moderate rain on windshield | `cab/rain_glass_medium.ogg` | "Rain on car roof interior / Regen auf Autodach" by Borgory (https://freesound.org/people/Borgory/sounds/650774/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); seamless 4.5s loop, high-passed at 100 Hz and calibrated to -23.5 dBFS RMS |
 | Heavy rain on windshield | `cab/rain_glass_heavy.ogg` | "Inside a car in the rain" by derjuli (https://freesound.org/people/derjuli/sounds/448125/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); seamless 4.5s loop, high-passed at 80 Hz and calibrated to -21.5 dBFS RMS |
 | Windshield frost onset cue | `cab/frost_cue.ogg` | "Ice crackles under pressure" by Wigglesworth (https://freesound.org/people/Wigglesworth/sounds/838106/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); 0.60s crystalline crackle slice, high-passed at 200 Hz and calibrated to -22.5 dBFS RMS |
@@ -128,7 +223,7 @@ Cab recordings include the driver’s window, climate controls, wipers, rain on 
 
 | Sound | File | Description |
 | --- | --- | --- |
-| Light rain | `weather/rain_light.ogg` | Short excerpts from "Rain on car roof interior / Regen auf Autodach" by Borgory (https://freesound.org/people/Borgory/sounds/650774/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Filtered and crossfaded into a 29-second stereo roof loop. |
+| Light rain | `weather/rain_light.ogg` | 29-second fallback edit of the light roof layer credited above. |
 | Heavy rain | `weather/rain_heavy.ogg` | Original synthesis of a dense shower on the roof. 23-second stereo loop under the recorded windshield layer. |
 | Snow and wind | `weather/snow_wind.ogg` | Original synthesis of dry snow and gusts moving across the cab. 31-second stereo loop. |
 | Fog horn | `weather/fog_horn.ogg` | Distant fog-horn ambience without engine bed |
@@ -152,24 +247,29 @@ Cab recordings include the driver’s window, climate controls, wipers, rain on 
 | Ramp light red | `events/ramp_light_red.ogg` | ElevenLabs-generated low two-tone stop cue for a red ramp-terminal light |
 | Ramp light green | `events/ramp_light_green.ogg` | ElevenLabs-generated go cue for a green ramp-terminal light, loudness-normalized |
 | Police siren | `events/police_siren.ogg` | ElevenLabs-generated trooper pull-over siren wail |
-| CB radio chatter | `events/cb_radio_chatter.ogg` | Original synthesized CB squelch tail, the burst a receiver makes when the other driver lets go of the mic, rendered with the genny CLI from `sound-test/cb_squelch.json` (2026-10-01); replaced an ElevenLabs-generated squelch-and-chatter recording |
+| CB receiver | `events/cb_radio_chatter.ogg` | A brief carrier closing and microphone release from two nonverbal sections generated with OpenAI Sound. |
 | Spike strip | `events/spike_strip.ogg` | ElevenLabs-generated spike-strip puncture/air-hiss for felony stops |
 | Hazard clear | `events/hazard_clear.ogg` | ElevenLabs-generated confirmation cue when a hazard has been safely passed |
-| Rest stop at night | `poi/rest_stop_night.ogg` | Parked rest-stop ambience loop |
-| Weigh station lane | `poi/weigh_station_lane.ogg` | Parked weigh-station lane ambience loop |
-| Facility gate | `poi/facility_gate.ogg` | ElevenLabs-generated loading-dock gate ambience loop |
-| Dock and deliver | `poi/dock_and_deliver.ogg` | Destination docking action cue |
-| Main menu, night | `ambient/menu_night_lot.ogg` | ElevenLabs-generated truck-stop-at-night ambience loop |
-| Main menu, owner-operator by day | `ambient/menu_yard.ogg` | ElevenLabs-generated loop of one rig idling in a truck yard |
-| Main menu, company driver by day | `ambient/menu_dispatch_office.ogg` | ElevenLabs-generated trucking dispatch office ambience loop |
-| Truck stop by day | `ambient/truck_stop.ogg` | ElevenLabs-generated daytime truck-stop lot ambience loop |
-| Warehouse interior | `ambient/warehouse.ogg` | ElevenLabs-generated warehouse dock interior ambience loop |
-| Insects at night | `ambient/insects.ogg` | "Crickets Ambient Noise - loopable" by Wolfgang_, CC0 1.0 (https://opengameart.org/content/crickets-ambient-noise-loopable); looped and levelled by `sound-test/outside_ambience.sh` |
-| Insects at night, window up | `ambient/insects_sealed.ogg` | The same recording, low-cut, filtered to sound through a closed cab window and raised in level, by `sound-test/outside_ambience.sh` |
-| Birds by day | `ambient/birds_day.ogg` | Birds recording from "Park ambiences" by Thimras, CC0 1.0 (https://opengameart.org/content/park-ambiences); trimmed to 45 seconds, high-passed at 250 Hz, looped and levelled by `sound-test/outside_ambience.sh` |
+| Dock gate | `facility/dock_gate.ogg` | Gate latch and a short roll of the door, generated with OpenAI Sound for Freight Fate. Edited together with softer peaks for check-in and delivery. |
+| Rest stop at night | `poi/rest_stop_night.ogg` | Generated with OpenAI Sound for Freight Fate. Distant traffic passing the parked trucks at night. Mixed for continuous stereo playback. |
+| Weigh station lane | `poi/weigh_station_lane.ogg` | Generated with OpenAI Sound for Freight Fate. Truck tires rolling across the scale with quieter traffic in the next lane. Mixed for continuous stereo playback. |
+| Facility gate | `poi/facility_gate.ogg` | A distant yard tractor and occasional metal sounds at a freight gate, generated with OpenAI Sound for Freight Fate. Mixed without the gravel pass so the yard stays dry in clear weather. |
+| Trailer exchanges | `poi/{swap_loaded,swap_empty}.ogg` | Original fifth wheel, landing gear and air line takes generated with OpenAI Sound for Freight Fate. Mixed into two eight-second exchanges with MIT KEMAR positioning. |
+| Loading and unloading | `poi/{freight,bulk,cattle}_{load,unload}.ogg` | Original dock, tanker and cattle takes generated with OpenAI Sound for Freight Fate. Edited into six seven-second scenes moving toward or away from the cab with MIT KEMAR positioning. |
+| Truck refueling | `vehicle/fuel_pump.ogg` | OpenAI Sound recordings of a nozzle, liquid flow and tank resonance, edited into a short fill with the spring shutoff. The mix uses the MIT KEMAR measurements. |
+| Dock and deliver (fallback) | `poi/dock_and_deliver.ogg` | Destination docking action cue |
+| Main menu, night | `ambient/menu_night_lot.ogg` | Distant traffic, a parked truck and occasional crickets generated with OpenAI Sound. |
+| Main menu, owner-operator by day | `ambient/menu_yard.ogg` | Truck yard, diesel idle and distant road traffic generated with OpenAI Sound. |
+| Main menu, company driver or new player by day | `ambient/menu_dispatch_office.ogg` | Office room tone, paperwork and trucks outside the window generated with OpenAI Sound. |
+| Truck stop by day | `ambient/truck_stop.ogg` | Generated with OpenAI Sound for Freight Fate. Truck plaza in daylight with nearby tractors pulling in and distant highway traffic. Mixed for continuous stereo playback. |
+| Warehouse interior | `ambient/warehouse.ogg` | Generated with OpenAI Sound for Freight Fate. Pallet wheels, a dock plate and a roller door inside a loading bay. Mixed for continuous stereo playback. |
+| Roadside wildlife | `ambient/{song_near,hedge_chirp,morning_dove,owl_distant,frog_bank,reed_call}.ogg` | The dove, blackbird and frogs use the field recordings above. OpenAI Sound generated the other calls. Edited as mono sources so Hearken can position each call relative to the moving truck. |
+| Insects at night | `ambient/insects.ogg` | Individual chirps from “Crickets Ambient Noise - loopable” by Wolfgang_, CC0 1.0 (https://opengameart.org/content/crickets-ambient-noise-loopable), combined with original cricket calls generated with OpenAI Sound for Freight Fate. Different groups answer across a 43-second stereo loop, positioned with the MIT KEMAR measurements. |
+| Insects at night, window up | `ambient/insects_sealed.ogg` | The same calls at the same times, filtered through closed glass and mixed lower to leave room for rain and wipers. |
+| Birds by day | `ambient/birds_day.ogg` | Filtered 45-second loop of the New Jersey spring birds credited above. |
 | Birds by day, window up | `ambient/birds_day_sealed.ogg` | The same recording, filtered to sound through a closed cab window |
-| River under a bridge | `ambient/river.ogg` | "Stream Sounds" (stream1) by kurt (https://opengameart.org/content/stream-sounds), licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/); looped and levelled by `sound-test/outside_ambience.sh` |
-| River under a bridge, window up | `ambient/river_sealed.ogg` | The same kurt recording under CC BY 3.0, also filtered to sound through a closed cab window |
+| River under a bridge | `ambient/river.ogg` | "Stream Sounds" (stream1) by kurt (https://opengameart.org/content/stream-sounds), licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), filtered and mixed quietly with a broader river current generated with OpenAI Sound |
+| River under a bridge, window up | `ambient/river_sealed.ogg` | The same river mix, including kurt’s stream under CC BY 3.0 above, filtered through the closed cab and aligned with the open-window loop. |
 
 ## Music
 
@@ -348,6 +448,6 @@ represented.
 | Radio ad reads (18 fictional ads: travel centers, a diner, tire and truck-wash shops, insurance, boots, headsets, and more) | `music/ad_*.opus` | ElevenLabs TTS ad reads for the shared radio ad rotation, 2026-08-14 station-identity batch |
 | Carrier hiring ads for fifteen 2.0 carriers | `music/ad_northstar_freight_hiring.opus`, `music/ad_prairie_link_hiring.opus`, `music/ad_summit_value_hiring.opus`, `music/ad_great_lakes_training_hiring.opus`, `music/ad_winterset_refrigerated_hiring.opus`, `music/ad_double_springs_hiring.opus`, `music/ad_open_hearth_hiring.opus`, `music/ad_longspur_hiring.opus`, `music/ad_great_shield_hiring.opus`, `music/ad_chehalis_freight_hiring.opus`, `music/ad_tehachapi_hiring.opus`, `music/ad_lone_mesa_hiring.opus`, `music/ad_androscoggin_hiring.opus`, `music/ad_chatanika_freight_hiring.opus`, `music/ad_olentangy_valley_hiring.opus` | ElevenLabs `eleven_v4` reads (Hale, Beth, Rachelle, Laurel, A. Michael Smith, Noah, Ivan Smith, Chad, Jerry B., Coach Dave, Piper) mixed over Eleven Music v2.5 instrumental beds, written for Freight Fate |
 | Radio imaging beds | `radio/imaging/radio_imaging_impact.ogg`, `radio_imaging_riser.ogg`, `radio_imaging_shimmer.ogg`, `radio_imaging_stinger.ogg`, `radio_imaging_whoosh_long.ogg`, `radio_imaging_whoosh_short.ogg` | ElevenLabs Sound Effects API beds, mixed under the spoken station legal IDs by the in-repo imaging chain, 2026-08-14 station-identity batch |
-| Radio static burst | `radio/static_burst.ogg` | Procedurally generated band-limited noise (tools/generate_radio.py), 6.2 kHz cab bandwidth roll-off applied 2026-12-03 |
+| FM receiver | `radio/static_burst.ogg`, `radio/fm_hiss_loop.ogg`, `radio/picket_01.ogg` to `radio/picket_06.ogg` | Tuning, carrier noise and short interruptions from an original receiver effect generated with OpenAI Sound. |
 | Overspeed dash chime | `vehicle/overspeed_chime.ogg` | Procedurally synthesized two-partial bell strike (deterministic numpy/soundfile recipe, 2026-07-14) |
 | UI tick | `ui/tick.ogg` | Original synthesized 32 ms wooden keypress tick (`sound-test/audio_polish_2_0.py`, 2026-12-03) |

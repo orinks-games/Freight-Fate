@@ -208,7 +208,7 @@ pub const EFFECTS: [(WeatherKind, WeatherEffects); 9] = [
             0.15,
             1.02,
             3.0,
-            Some("weather/rain_light"),
+            Some("weather/rain_ice"),
             0.2,
             20.0,
             0.0,

@@ -25,6 +25,7 @@ use ff_core::models::border_freight::paperwork_wait_line;
 use ff_core::models::business_constants::is_owner_operator;
 use ff_core::models::dispatch_policy::dispatch_policy;
 use ff_core::models::doubles::{doubles_hook_extra_min, doubles_hook_text, is_doubles_cargo};
+use ff_core::models::freight_handling::FreightHandling;
 use ff_core::models::jobs::{job_from_payload, job_payload, plan_hos, route_drive_hours, Job};
 use ff_core::models::trailer_yard::{
     pickup_plan, replacement_trailer, PickupPlan, TrailerUnit, TRAILER_SWAP_MIN,
@@ -58,6 +59,7 @@ use crate::states::city::{
     base_menu_enter, dispatch_calendar_hours, launch_driving, profile, profile_mut, CityMenuState,
     DrivingLaunch, LaunchAnnouncement, LoadedDepartureResume, DRIVE_PHASE_DELIVERY,
 };
+use crate::states::dock_weather::{DockPrecipitation, DockRain};
 use crate::states::driving_team::TeamMode;
 use crate::states::main_menu::MainMenuState;
 
@@ -65,7 +67,6 @@ pub const PICKUP_CHECK_IN_MIN: f64 = 15.0;
 pub const PICKUP_LOADING_MIN: f64 = 60.0;
 pub const SEASONAL_WEIGHT_REROUTE_NOTE: &str =
     "Routes where spring weight limits would make this load overweight are not offered.";
-pub const PICKUP_LOADING_WAIT_S: f64 = 1.5;
 
 /// Whether this job's pickup facility is still in the world data.
 ///
@@ -104,6 +105,14 @@ pub struct PickupSnapshotOptions {
 }
 
 pub fn pickup_snapshot(job: &Job, opts: &PickupSnapshotOptions) -> Map<String, Value> {
+    pickup_snapshot_with_weather(job, opts, None)
+}
+
+pub(crate) fn pickup_snapshot_with_weather(
+    job: &Job,
+    opts: &PickupSnapshotOptions,
+    precipitation: Option<DockPrecipitation>,
+) -> Map<String, Value> {
     let mut data = Map::new();
     data.insert("kind".into(), Value::from("pickup"));
     data.insert("job".into(), Value::Object(job_payload(job)));
@@ -124,6 +133,9 @@ pub fn pickup_snapshot(job: &Job, opts: &PickupSnapshotOptions) -> Map<String, V
     );
     if let Some(air_brake) = &opts.air_brake {
         data.insert("air_brake".into(), air_brake.clone());
+    }
+    if let Some(precipitation) = precipitation {
+        data.insert("dock_precipitation".into(), json!(precipitation));
     }
     data
 }
@@ -249,6 +261,16 @@ pub struct LoadedDriveOptions {
 /// dispatch-assigned route path so air-brake, engine, and speed-control
 /// snapshots carry over identically on both.
 pub fn start_loaded_drive(ctx: &mut GameContext, job: Job, route: Route, opts: LoadedDriveOptions) {
+    start_loaded_drive_with_rain(ctx, job, route, opts, &mut None);
+}
+
+fn start_loaded_drive_with_rain(
+    ctx: &mut GameContext,
+    job: Job,
+    route: Route,
+    opts: LoadedDriveOptions,
+    dock_rain: &mut Option<DockRain>,
+) {
     // Backstop: a CDL pulled since the load was accepted keeps the truck at
     // the dock. The drive that pulled it already ends on the shoulder, so
     // this only catches a career that reached the dock some other way.
@@ -274,6 +296,7 @@ pub fn start_loaded_drive(ctx: &mut GameContext, job: Job, route: Route, opts: L
         team: opts.team,
     });
     ctx.mark_meaningful_play(MeaningfulPlayReason::DriveStarted);
+    DockRain::stop(dock_rain, ctx);
     launch_driving(ctx, launch);
 }
 
@@ -340,6 +363,8 @@ pub struct PickupFacilityState {
     pub(crate) team_departure: Option<TeamMode>,
     /// This screen's hold on the dock bed, while it is the holder's.
     ambience: Option<BedClaim>,
+    dock_precipitation: Option<DockPrecipitation>,
+    dock_rain: Option<DockRain>,
 }
 
 impl PickupFacilityState {
@@ -381,7 +406,14 @@ impl PickupFacilityState {
             speed_control_target_mph: opts.speed_control_target_mph,
             team_departure: None,
             ambience: None,
+            dock_precipitation: None,
+            dock_rain: None,
         }
+    }
+
+    pub(crate) fn with_dock_precipitation(mut self, precipitation: DockPrecipitation) -> Self {
+        self.dock_precipitation = Some(precipitation);
+        self
     }
 
     /// `from_snapshot`: rebuild a pickup from its save record, or None when
@@ -391,7 +423,7 @@ impl PickupFacilityState {
         let job = job_from_payload(data.get("job")?.as_object()?)?;
         let target = data.get("speed_control_target_mph").and_then(Value::as_f64);
         let flag = |key: &str| data.get(key).and_then(Value::as_bool).unwrap_or(false);
-        Some(Self::new(
+        let mut state = Self::new(
             ctx,
             job,
             PickupOptions {
@@ -406,7 +438,11 @@ impl PickupFacilityState {
                 trailer_refused: flag("trailer_refused"),
                 pulled_in: false,
             },
-        ))
+        );
+        state.dock_precipitation = data
+            .get("dock_precipitation")
+            .and_then(|value| serde_json::from_value(value.clone()).ok());
+        Some(state)
     }
 
     pub fn facility(&self) -> String {
@@ -573,7 +609,7 @@ impl PickupFacilityState {
     }
 
     fn save_state(&mut self, ctx: &mut GameContext) {
-        let snapshot = pickup_snapshot(
+        let snapshot = pickup_snapshot_with_weather(
             &self.job,
             &PickupSnapshotOptions {
                 checked_in: self.checked_in,
@@ -584,6 +620,7 @@ impl PickupFacilityState {
                 speed_control_armed: self.speed_control_armed,
                 speed_control_target_mph: self.speed_control_target_mph,
             },
+            self.dock_precipitation,
         );
         let p = profile_mut(ctx);
         p.store_truck_condition(&self.truck);
@@ -738,6 +775,9 @@ impl PickupFacilityState {
     }
 
     pub fn load(&mut self, ctx: &mut GameContext) {
+        if self.loaded {
+            return;
+        }
         if !self.checked_in {
             ctx.say("Check in at the shipping office before loading.");
             return;
@@ -751,6 +791,7 @@ impl PickupFacilityState {
         self.truck.brake = 1.0;
         self.truck.set_parking_brake();
         let plan = self.pickup_plan(ctx);
+        let handling = FreightHandling::pickup(self.job.cargo, plan.is_drop_hook());
         let facility = self.facility();
         let (title, message, status) = if plan.is_drop_hook() {
             (
@@ -798,17 +839,20 @@ impl PickupFacilityState {
         let pickup = ctx
             .state()
             .expect("the pickup facility is the active state");
-        ctx.push_state(
-            TimedMessageState::new(title, &message, status, PICKUP_LOADING_WAIT_S, move |ctx| {
+        ctx.push_state(TimedMessageState::freight_handling(
+            title,
+            &message,
+            status,
+            handling,
+            move |ctx| {
                 if let Ok(mut state) = pickup.try_borrow_mut() {
                     if let Some(pickup) = state.as_any_mut().downcast_mut::<PickupFacilityState>() {
                         pickup.finish_load(ctx);
                     }
                 }
                 ctx.pop_state();
-            })
-            .sound_key(Some("poi/dock_and_deliver")),
-        );
+            },
+        ));
     }
 
     /// `_finish_load` minus its closing `pop_state`, which the timer's
@@ -851,7 +895,7 @@ impl PickupFacilityState {
     }
 
     fn start_ferry_leg(&mut self, ctx: &mut GameContext, route: Route, lead: String) {
-        start_loaded_drive(
+        start_loaded_drive_with_rain(
             ctx,
             self.job.clone(),
             route,
@@ -864,6 +908,7 @@ impl PickupFacilityState {
                 lead,
                 team: self.team_departure,
             },
+            &mut self.dock_rain,
         );
     }
 
@@ -1083,7 +1128,7 @@ impl PickupFacilityState {
                     fmt_grouped(self.job.pay, 0)
                 ));
             }
-            start_loaded_drive(
+            start_loaded_drive_with_rain(
                 ctx,
                 self.job.clone(),
                 route,
@@ -1096,6 +1141,7 @@ impl PickupFacilityState {
                     lead,
                     team: self.team_departure,
                 },
+                &mut self.dock_rain,
             );
             return;
         }
@@ -1148,6 +1194,7 @@ impl PickupFacilityState {
                 team: self.team_departure,
             },
         );
+        DockRain::stop(&mut self.dock_rain, ctx);
         ctx.push_state(select);
     }
 
@@ -1223,6 +1270,7 @@ impl PickupFacilityState {
         self.save_state(ctx);
         ctx.say("Saved. The pickup resumes here.");
         MainMenuState::arm_update_check(&ctx.settings);
+        DockRain::stop(&mut self.dock_rain, ctx);
         ctx.reset_to(MainMenuState::new());
     }
 
@@ -1247,6 +1295,7 @@ impl PickupFacilityState {
             parked.phrase(ctx.world)
         ));
         let city = CityMenuState::new(ctx, false);
+        DockRain::stop(&mut self.dock_rain, ctx);
         ctx.reset_to(city);
     }
 }
@@ -1334,6 +1383,11 @@ impl Menu for PickupFacilityState {
 
     fn announce_entry(&mut self, ctx: &mut GameContext) {
         self.ambience = Some(ctx.claim_ambient(facility_ambient_key(&self.job.origin_type)));
+        let precipitation = self
+            .dock_precipitation
+            .or_else(|| DockPrecipitation::cached_at(ctx, &self.job.origin));
+        self.dock_precipitation = precipitation;
+        self.dock_rain = DockRain::enter(ctx, precipitation, &self.job.origin_type);
         // Loading takes a while; by departure the live answers are usually in.
         warm_route_feeds(ctx, &self.job.origin, &self.job.destination);
         let plan = self.pickup_plan(ctx);
@@ -1406,7 +1460,15 @@ impl Menu for PickupFacilityState {
         ctx.say(text.trim_start());
     }
 
+    fn on_app_return(&mut self, ctx: &mut GameContext) {
+        if let Some(rain) = &self.dock_rain {
+            rain.play(ctx);
+        }
+        self.speak_current(ctx);
+    }
+
     fn exit(&mut self, ctx: &mut GameContext) {
+        DockRain::stop(&mut self.dock_rain, ctx);
         if let Some(claim) = self.ambience.take() {
             ctx.release_ambient(claim);
         }

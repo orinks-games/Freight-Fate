@@ -7,6 +7,11 @@ use std::path::{Path, PathBuf};
 use crate::http;
 use crate::util::{self, Result};
 
+/// The reviewed soundscape travels with the installed game. Only builders
+/// and source checkouts fetch it. Keep older names live for earlier builds.
+const SOUNDS_URL: &str = "https://crisp-crystal-9a9y.here.now/sounds-7f8d1a14.pak";
+const SOUNDS_SHA256: &str = "7f8d1a144c611a43766b3af5d12000fc378cbf1334bcd408d4ca634ecf8d0149";
+
 /// The music pack. Each rebuild is published under a new name beside the
 /// old one (`music-<first 8 hex of its SHA-256>.pak`), so a branch still
 /// pinned to an older pack keeps building; a rebuild moves both lines. The
@@ -17,7 +22,7 @@ use crate::util::{self, Result};
 /// station packs beside it (`assets/radio-packs/README.md`). The SHA-256 is
 /// what gates the download.
 const DEFAULT_MUSIC_URL: &str = "https://crisp-crystal-9a9y.here.now/music-cb6ed704.pak";
-const DEFAULT_MUSIC_SHA256: &str =
+pub(super) const DEFAULT_MUSIC_SHA256: &str =
     "cb6ed704fc1cca3a51d9e0bc2cd36105fbc8828e299bb7dbcec15ed2b5b3784d";
 /// The rap station's pack. The game downloads it into the player's data
 /// folder, so it is never in the release archive; it is one of
@@ -157,6 +162,24 @@ fn download_pinned_pack(
     Ok(())
 }
 
+pub(crate) fn ensure_effects_pack(assets: &Path) -> Result<()> {
+    ensure_pinned_pack(
+        &assets.join("sounds.pak"),
+        SOUNDS_URL,
+        SOUNDS_SHA256,
+        "Sound effects",
+    )
+}
+
+pub(crate) fn fetch_effects(args: &[String]) -> Result<i32> {
+    if !args.is_empty() {
+        return Err("usage: fetch-sounds-pack".into());
+    }
+    ensure_effects_pack(&assets())?;
+    println!("Verified sounds.pak ({SOUNDS_SHA256}).");
+    Ok(0)
+}
+
 /// Download and verify the public music pack when it is not already present.
 pub fn ensure_music_pack(path: Option<&Path>) -> Result<()> {
     let (url, sha) = pinned_config(
@@ -288,7 +311,7 @@ pub fn missing_licensed_engine_entries(names: &[String]) -> Vec<&'static str> {
 
 /// Stage the runtime `sounds.pak` by overlaying the private licensed sound tree
 /// (`FREIGHT_FATE_LICENSED_SOUNDS` or `<assets>/sounds-licensed`) onto the base
-/// `assets/sounds.pak` when present, never touching the tracked repo pack.
+/// cached `assets/sounds.pak` when present, leaving the input intact.
 #[cfg(feature = "world")]
 pub fn stage_effects_pack(assets_dir: &Path, out: &Path) -> Result<()> {
     crate::pack_sounds::stage_effects_pack(assets_dir, out, None)?;
@@ -306,7 +329,7 @@ fn allow_unlicensed_release() -> bool {
 }
 
 #[cfg(feature = "world")]
-fn verify_staged_engine_pack(path: &Path) -> Result<()> {
+pub(super) fn verify_staged_engine_pack(path: &Path) -> Result<()> {
     if allow_unlicensed_release() {
         return Ok(());
     }

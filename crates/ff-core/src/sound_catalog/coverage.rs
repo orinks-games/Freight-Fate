@@ -232,5 +232,4 @@ fn a_folder_glob_reaches_nested_folders() {
     let nested = [("engine_stereo/ladder/*", "It is the running engine.")];
     assert!(listed(&nested, "engine_stereo/ladder/c1100"));
     assert!(!listed(&nested, "engine_stereo/mid"));
-    assert!(is_awaiting_recording("livestock/settled_loop"));
 }

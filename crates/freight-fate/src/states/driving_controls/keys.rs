@@ -6,6 +6,7 @@ use crate::bindings::Action;
 use crate::states::base::{InputEvent, Key};
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::*;
+use crate::states::driving_updates::lanes::TAP_SIGNAL_HOLD;
 
 impl DrivingState {
     /// `handle_event(event)`.
@@ -79,7 +80,9 @@ impl DrivingState {
             if repeat
                 && matches!(
                     action,
-                    Action::Horn
+                    Action::AudioView
+                        | Action::Horn
+                        | Action::ParkingBrake
                         | Action::CruiseUp
                         | Action::CruiseDown
                         | Action::RadioFavorite
@@ -259,6 +262,7 @@ impl DrivingState {
             Action::CycleJake => self.cycle_jake_stage(ctx),
             Action::ParkingBrake => self.toggle_parking_brake(ctx),
             Action::DriverWindow => self.toggle_driver_window(ctx),
+            Action::AudioView => self.cycle_audio_view(ctx),
             Action::Fan => self.step_cab_fan(ctx),
             Action::Climate => self.toggle_cab_climate(ctx),
             Action::Wipers => self.step_wipers(ctx),
@@ -268,7 +272,7 @@ impl DrivingState {
                 // setting; the existing manual shift controls take over.
                 ctx.settings.automatic_transmission = !ctx.settings.automatic_transmission;
                 ctx.audio
-                    .play_with(ff_core::cab_sounds::SWITCH_ROCKER_KEY, 0.95, 0.0);
+                    .play_with(ff_core::cab_sounds::SWITCH_ROCKER_KEY, 0.52, 0.0);
             }
             Action::Rest => {
                 if self.manual_facility_arrival_ready(ctx) {
@@ -354,6 +358,18 @@ impl DrivingState {
         }
     }
 
+    fn start_tap_lane_signal(&self, ctx: &mut GameContext, direction: i64) {
+        if self.exit_blinker_on() {
+            return;
+        }
+        if !self.steer_cue_active {
+            ctx.audio.hold_cue(TAP_SIGNAL_HOLD);
+            self.play_signal_engage(ctx);
+        }
+        let pan = if direction > 0 { -0.6 } else { 0.6 };
+        ctx.audio.play_if_idle("vehicle/turn_signal", 0.8, pan);
+    }
+
     /// `_tap_lane_change(direction)`.
     ///
     /// Assist-off lane change: a timed drift across the line, +1 moves left,
@@ -373,9 +389,7 @@ impl DrivingState {
                 self.assisted_lane_change = self
                     .assisted_lane_change
                     .next(ff_core::sim::lane_change_assist::LaneChangeAssistEvent::Cancel);
-                if !self.exit_blinker_on() {
-                    ctx.audio.release_cue("vehicle/turn_signal");
-                }
+                self.stop_tap_lane_signal(ctx);
                 ctx.say("Lane change canceled.");
                 return;
             }
@@ -434,12 +448,13 @@ impl DrivingState {
             } else {
                 ctx.settings.lane_keeping.as_str()
             };
+            let warn_blind_spot = matches!(mode, "partial" | "full");
+            let wait_for_gap = mode == "full";
             if let Some(side) = side {
-                if mode == "partial" || mode == "full" {
-                    ctx.audio
-                        .play_with(assist_cues::BLIND_SPOT_CHIRP_KEY, 0.85, side.pan());
+                if warn_blind_spot {
+                    self.play_blind_spot(ctx, side);
                 }
-                if mode == "full" {
+                if wait_for_gap {
                     self.assisted_lane_change = self.assisted_lane_change.next(
                         ff_core::sim::lane_change_assist::LaneChangeAssistEvent::TapWaitForGap {
                             target_lane: target,
@@ -447,10 +462,7 @@ impl DrivingState {
                         },
                     );
                     self.lane_signal_timer = 0.0;
-                    let pan = if direction > 0 { -0.6 } else { 0.6 };
-                    if !self.exit_blinker_on() {
-                        ctx.audio.play_if_idle("vehicle/turn_signal", 0.8, pan);
-                    }
+                    self.start_tap_lane_signal(ctx, direction);
                     let side_word = if direction > 0 { "left" } else { "right" };
                     let prefix = blocked.trim_end_matches('.');
                     ctx.say(&format!(
@@ -479,10 +491,7 @@ impl DrivingState {
         self.keeping_lane_change = false;
         self.lane_change_timer = LANE_TAP_CHANGE_S;
         self.lane_signal_timer = 0.0;
-        let pan = if direction > 0 { -0.6 } else { 0.6 };
-        if !self.exit_blinker_on() {
-            ctx.audio.play_if_idle("vehicle/turn_signal", 0.8, pan);
-        }
+        self.start_tap_lane_signal(ctx, direction);
         ctx.say(&format!(
             "Changing to the {} lane.",
             lane_label(target, lane_count)

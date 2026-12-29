@@ -13,9 +13,11 @@ use ff_core::models::trailer_yard::{
     preloaded_trailer, DROP_HOOK_MIN, LIVE_LOAD_MIN, TRAILER_SWAP_MIN,
 };
 use ff_core::sim::vehicle::{TrailerSet, TruckState, KG_PER_TON};
+use ff_core::sim::weather::WeatherKind;
 use freight_fate::app::testing::TestApp;
 use freight_fate::app::GameContext;
-use freight_fate::states::base::{Key, TimedMessageState};
+use freight_fate::audio::{CH_RAIN_GLASS, CH_WEATHER};
+use freight_fate::states::base::{InputEvent, Key, Mods, TimedMessageState};
 use freight_fate::states::city::CityMenuState;
 use freight_fate::states::city_pickup::{
     job_origin_exists, pickup_snapshot, PickupFacilityState, PickupOptions, PickupSnapshotOptions,
@@ -108,6 +110,16 @@ fn test_pickup_facility_walks_check_in_then_loading() {
     let duty_before = profile(&app).hos.duty_min;
     key(&mut app, Key::Return);
     assert!(is::<TimedMessageState>(&app));
+    let remaining = with_state::<TimedMessageState, _>(&app, |s, _| s.remaining);
+    assert_eq!(remaining, 7.0);
+    app.tick(6.75);
+    assert!(is::<TimedMessageState>(&app));
+    assert_eq!(profile(&app).game_hours, hours_before);
+    assert_eq!(profile(&app).hos.duty_min, duty_before);
+    assert_eq!(
+        profile(&app).active_trip.as_ref().unwrap()["loaded"],
+        serde_json::Value::Bool(false)
+    );
     finish_timed_state(&mut app);
 
     assert!(with_state::<PickupFacilityState, _>(&app, |p, _| p.loaded));
@@ -156,7 +168,21 @@ fn test_loading_at_pickup_uses_dock_sound() {
     let duty_before = profile(&app).hos.duty_min;
     key(&mut app, Key::Return); // load cargo
     assert_eq!(app.visible_lines()[0], "Loading cargo");
-    finish_timed_state(&mut app);
+    app.handle_event(&InputEvent::key(Key::Return)); // opening bounce
+    app.tick(0.35);
+    let repeated_choice = InputEvent::KeyDown {
+        key: Key::Return,
+        mods: Mods::NONE,
+        text: None,
+        repeat: true,
+    };
+    app.handle_event(&repeated_choice);
+    assert!(is::<TimedMessageState>(&app));
+    app.handle_event(&InputEvent::key_up(Key::Return));
+    app.handle_event(&InputEvent::key(Key::Return)); // deliberate skip
+    app.handle_event(&repeated_choice); // held Enter does not depart
+    assert!(with_state::<PickupFacilityState, _>(&app, |p, _| p.loaded));
+    app.tick(8.0);
 
     let keys: Vec<String> = played
         .borrow()
@@ -164,8 +190,12 @@ fn test_loading_at_pickup_uses_dock_sound() {
         .iter()
         .map(|(key, _, _)| key.clone())
         .collect();
-    assert!(keys.iter().any(|k| k == "poi/dock_and_deliver"));
+    assert!(keys.iter().any(|k| k == "poi/freight_load"));
     assert!(keys.iter().any(|k| k == "ui/level_up"));
+    assert_eq!(
+        played.borrow().released_cues,
+        [("poi/freight_load".to_string(), 70)]
+    );
     assert_eq!(profile(&app).game_hours, hours_before + plan.minutes / 60.0);
     assert_eq!(profile(&app).hos.duty_min, duty_before + plan.minutes);
 }
@@ -177,6 +207,7 @@ fn test_drop_and_hook_gets_the_truck_out_in_a_fraction_of_the_time() {
     career(&mut app, "Drop Hook", "Chicago");
     let job = job_with_trailer(false);
     push_pickup(&mut app, job, PickupOptions::default());
+    let audio = app.record_audio();
     key(&mut app, Key::Return); // check in
     let plan = with_state::<PickupFacilityState, _>(&app, |p, ctx| p.pickup_plan(ctx));
     assert!(plan.is_drop_hook());
@@ -193,6 +224,15 @@ fn test_drop_and_hook_gets_the_truck_out_in_a_fraction_of_the_time() {
     let hours_before = profile(&app).game_hours;
     key(&mut app, Key::Return); // drop and hook
     assert_eq!(app.visible_lines()[0], "Hooking the loaded trailer");
+    assert_eq!(
+        with_state::<TimedMessageState, _>(&app, |s, _| s.remaining),
+        8.0
+    );
+    assert!(audio
+        .borrow()
+        .played
+        .iter()
+        .any(|(key, ..)| key == "poi/swap_loaded"));
     finish_timed_state(&mut app);
 
     assert_eq!(
@@ -1247,6 +1287,52 @@ fn test_accepting_job_starts_drivable_pickup_leg() {
         .collect();
     assert!(!dispatch.is_empty());
     assert!(dispatch.last().unwrap().contains(" empty to "));
+}
+
+#[test]
+fn test_pickup_rain_carries_from_deadhead_through_loading_and_resume() {
+    let mut app = TestApp::new();
+    accept_pickup_drive(&mut app);
+    let audio = app.record_audio();
+    with_state_mut::<DrivingState, _>(&mut app, |drive, _| {
+        drive.job.origin_type = "warehouse".to_owned();
+        drive.trip.weather.forced = Some(WeatherKind::Rain);
+        drive.trip.weather.current = WeatherKind::Rain;
+        drive.trip.truck.set_parking_brake();
+    });
+    arrive_at_pickup(&mut app, 0.0);
+
+    let rain = audio.borrow().loops[&CH_WEATHER].clone();
+    assert_eq!(rain.key, "weather/dock_canopy");
+    assert!(!audio.borrow().loops.contains_key(&CH_RAIN_GLASS));
+
+    key(&mut app, Key::Return); // check in
+    key(&mut app, Key::Return); // load
+    assert!(is::<TimedMessageState>(&app));
+    assert_eq!(audio.borrow().loops[&CH_WEATHER], rain);
+    finish_timed_state(&mut app);
+
+    let snapshot = profile(&app).active_trip.clone().unwrap();
+    assert_eq!(snapshot["dock_precipitation"], "rain");
+    let resumed = PickupFacilityState::from_snapshot(&app.ctx, &snapshot).unwrap();
+    app.pop_state();
+    assert!(!audio.borrow().loops.contains_key(&CH_WEATHER));
+    app.push_state(resumed);
+    assert_eq!(audio.borrow().loops[&CH_WEATHER], rain);
+
+    let profile = profile_mut(&mut app);
+    profile.business_status = LEASED_OWNER_OPERATOR.to_owned();
+    profile.owned_trucks = vec!["rig".to_owned()];
+    select::<PickupFacilityState>(&mut app, "Depart for destination");
+    assert!(is::<RouteSelectState>(&app));
+    assert!(!audio.borrow().loops.contains_key(&CH_WEATHER));
+    key(&mut app, Key::Escape);
+    assert!(is::<PickupFacilityState>(&app));
+    assert_eq!(audio.borrow().loops[&CH_WEATHER], rain);
+
+    select::<PickupFacilityState>(&mut app, "Cancel pickup and return to terminal");
+    assert!(is::<CityMenuState>(&app));
+    assert!(!audio.borrow().loops.contains_key(&CH_WEATHER));
 }
 
 #[test]

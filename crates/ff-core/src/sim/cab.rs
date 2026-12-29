@@ -352,6 +352,7 @@ impl CabState {
         speed_mps: f64,
         outside_temp_c: Option<f64>,
         engine_on: bool,
+        blower_powered: bool,
         dt_real_s: f64,
     ) -> WindshieldStep {
         let input = WindshieldInput {
@@ -359,6 +360,7 @@ impl CabState {
             speed_mps,
             outside_temp_c,
             engine_on,
+            blower_powered,
             fan: self.fan,
             mode: self.mode,
             window_open: self.window_open(),
