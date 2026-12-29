@@ -12,6 +12,8 @@ use super::AudioView;
 pub(super) const DRIVER_BUS: Bus = Bus("driver_cues");
 pub(super) const HORN_BUS: Bus = Bus("truck_horn");
 pub(super) const REAR_BUS: Bus = Bus("behind_cab");
+pub(super) const JAKE_BUS: Bus = Bus("engine_brake_exhaust");
+const JAKE_IN_CAB: f32 = 0.62;
 pub(super) const INTERIOR_BUS: Bus = Bus("cab_mechanical");
 pub(super) const SPOOL_BUS: Bus = Bus("turbo_spool");
 pub(super) const RELEASE_BUS: Bus = Bus("turbo_release");
@@ -303,6 +305,9 @@ impl CabInserts {
             (SPOOL_BUS, &self.spool),
             (RELEASE_BUS, &self.release),
             (EXTERIOR_BUS, &self.exterior),
+            // Exhaust reaches the driver through the same cab and glass as
+            // the road. Outside views bypass the insert and keep the stack.
+            (JAKE_BUS, &self.exterior),
             (AUTO_SHIFT_BUS, &self.auto_shift),
         ] {
             audio.set_bus_insert(bus, Some(Insert::CabSpeakers(handle.clone())));
@@ -368,6 +373,7 @@ impl Powertrain {
         }
         audio.set_bus_volume(HORN_BUS, 0.82);
         audio.set_bus_volume(REAR_BUS, 0.84);
+        audio.set_bus_volume(JAKE_BUS, JAKE_IN_CAB);
         audio.set_bus_insert(
             TRAFFIC_PASS_BUS,
             Some(Insert::CabSpeakers(powertrain.traffic_pass.clone())),
@@ -454,6 +460,7 @@ impl Powertrain {
             (HORN_BUS, horn),
             (TRAFFIC_PASS_BUS, traffic),
             (REAR_BUS, rear),
+            (JAKE_BUS, if in_cab { JAKE_IN_CAB } else { rear }),
             (INTERIOR_BUS, interior),
             (AUTO_SHIFT_BUS, interior),
             (Bus("roadside_wildlife"), traffic),

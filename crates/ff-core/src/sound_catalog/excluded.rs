@@ -211,6 +211,10 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ),
     ("controls/*", "The selected truck's own dash control sound."),
     (
+        "traffic/field/*",
+        "Listening-mode edits of the passing vehicle cues.",
+    ),
+    (
         "cab/blade_wet_low_a",
         "Replacement recording for the wiper swipe.",
     ),
@@ -257,6 +261,9 @@ pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
     ),
     ("vehicle/fuel_pump", "A fuel pump, at a fuel pump."),
     ("vehicle/horn", "The player is holding the horn key."),
+    ("vehicle/horn_dual", "The selected truck's air horn."),
+    ("vehicle/horn_long", "The selected truck's air horn."),
+    ("vehicle/horn_bright", "The selected truck's air horn."),
     (
         "vehicle/brake_clunk",
         "The brake valve as you press the pedal, right after you pressed it.",

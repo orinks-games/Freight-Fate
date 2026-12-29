@@ -225,6 +225,9 @@
 
 - **The engine no longer revs back up during the last automatic downshift of a hard stop.**
 - **The automatic transmission holds a steadier gear on slow downhill bends.** Cruise eases the engine brake if it slows you too much.
+- **Air horns now vary by truck.** The rig keeps its familiar horn. Other truck families use three new recordings.
+- **The engine brake sounds steadier on a long descent.** Closing the window softens the exhaust growl.
+- **Passing traffic has less hiss.** Cars in the next lane fade as they pull ahead. The sound of wind around the cab is steadier at highway speeds.
 - **Automatic shifts no longer make the engine sound like it’s pulling harder between gears.**
 - **You no longer hear pavement seams before the trailer clears the last bridge joint.**
 - **You can hear birds without traffic mixed in.** The night insects no longer cut out, and light rain has fewer sharp clicks.

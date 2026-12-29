@@ -10,6 +10,23 @@ use crate::audio::CH_WILDLIFE;
 #[cfg(test)]
 mod tests;
 
+/// The two scripted passes have fixed lanes and timing. These alternate
+/// edits carry the whole path, including the change from front to rear.
+/// Use the ordinary source for mono, a different side, or an older pack.
+/// Live traffic keeps following its simulated position on the buses below.
+pub(super) fn pass_field(key: &str, pan: f32, mode: ListeningMode) -> Option<&'static str> {
+    use ListeningMode::{Headphones, Speakers};
+    match (key, mode) {
+        ("traffic/trooper_pass", Headphones) if pan < 0.0 => {
+            Some("traffic/field/patrol_headphones")
+        }
+        ("traffic/trooper_pass", Speakers) if pan < 0.0 => Some("traffic/field/patrol_speakers"),
+        ("traffic/car_pass", Headphones) if pan > 0.0 => Some("traffic/field/overtake_headphones"),
+        ("traffic/car_pass", Speakers) if pan > 0.0 => Some("traffic/field/overtake_speakers"),
+        _ => None,
+    }
+}
+
 pub(super) const BUSES: [Bus; CH_TRAFFIC_SOUNDS.len()] =
     [Bus("vehicle_1"), Bus("vehicle_2"), Bus("vehicle_3")];
 

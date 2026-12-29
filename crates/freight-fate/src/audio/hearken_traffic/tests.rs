@@ -5,6 +5,26 @@ use hearken::audio::{KiraBackend, PanLaw, RecordingBackend};
 use super::*;
 use crate::audio::CH_TRAFFIC_BED;
 
+#[test]
+fn fixed_pass_edits_keep_the_lane_and_leave_mono_on_the_dry_source() {
+    use ListeningMode::{Headphones, Mono, Speakers};
+    let patrol = "traffic/trooper_pass";
+    let car = "traffic/car_pass";
+    assert_eq!(
+        pass_field(patrol, -0.55, Headphones),
+        Some("traffic/field/patrol_headphones")
+    );
+    assert_eq!(
+        pass_field(car, 0.5, Speakers),
+        Some("traffic/field/overtake_speakers")
+    );
+    assert_eq!(pass_field(patrol, 0.0, Headphones), None);
+    assert_eq!(pass_field(patrol, 0.5, Speakers), None);
+    assert_eq!(pass_field(car, -0.5, Headphones), None);
+    assert_eq!(pass_field(patrol, -0.55, Mono), None);
+    assert_eq!(pass_field(car, 0.5, Mono), None);
+}
+
 fn probe(key: &str) {
     let signal: Vec<i16> = (0..8192)
         .map(|i| ((i * 7919) % 5000 - 2500) as i16)

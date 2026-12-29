@@ -74,6 +74,14 @@ impl HearkenBackend {
         bus: Bus,
         start: Start,
     ) -> Sound {
+        if let Some(field) = super::hearken_traffic::pass_field(key, start.pan, self.listening_mode)
+        {
+            if let Some((recording, _)) = FfClips::sfx(field) {
+                // The recorded field already places both ears. Balancing
+                // it a second time would nearly mute the far side.
+                return self.audio.play_clip(field, recording, bus, start.pan(0.0));
+            }
+        }
         if self.cab_scene.is_none() || !blade(key) || start.looping {
             return self.audio.play_clip(key, data, bus, start);
         }

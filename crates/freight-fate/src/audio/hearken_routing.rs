@@ -11,6 +11,8 @@ pub(in crate::audio) fn loop_bus(channel: u32) -> Bus {
         crate::audio::hearken_powertrain::DRIVER_BUS
     } else if channel == crate::audio::CH_HORN {
         crate::audio::hearken_powertrain::HORN_BUS
+    } else if channel == crate::audio::CH_JAKE {
+        crate::audio::hearken_powertrain::JAKE_BUS
     } else if matches!(
         channel,
         crate::audio::CH_REEFER
@@ -19,7 +21,6 @@ pub(in crate::audio) fn loop_bus(channel: u32) -> Bus {
             | crate::audio::CH_APU
             | crate::audio::CH_APU_TRANSITION
             | crate::audio::CH_DIFF
-            | crate::audio::CH_JAKE
             | crate::audio::CH_SURGE
     ) {
         crate::audio::hearken_powertrain::REAR_BUS
@@ -120,7 +121,7 @@ fn driver_only(key: &str) -> bool {
 pub(in crate::audio) fn one_shot_bus(key: &str, category: Category) -> Bus {
     if output::is_listening_preview(key) {
         Bus::EFFECTS
-    } else if key == "vehicle/horn" {
+    } else if key == "vehicle/horn" || key.starts_with("vehicle/horn_") {
         crate::audio::hearken_powertrain::HORN_BUS
     } else if driver_only(key) {
         crate::audio::hearken_powertrain::DRIVER_BUS

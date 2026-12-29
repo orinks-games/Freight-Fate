@@ -76,9 +76,9 @@ effects. The new stereo loops run at 48 kHz.
 - OpenAI Sound generated the rain on the loading canopy in
   `weather/dock_canopy.ogg` and on open concrete in `weather/yard_rain.ogg`.
   The canopy mix includes short reflections from the dock.
-- `vehicle/slipstream.ogg` uses a separate OpenAI Sound take of air flowing
-  around the cab. All three stereo loops were filtered and crossfaded for
-  Freight Fate.
+- `vehicle/slipstream.ogg` uses air flowing around the cab from OpenAI
+  Sound. A longer stereo edit evens out the wind on the two sides of the
+  cab so it doesn't suggest another vehicle passing on the right.
 
 The original project sound effects, and the ElevenLabs-generated assets
 (original project assets subject to the applicable ElevenLabs terms for the
@@ -137,10 +137,12 @@ Learn game sounds use the original yawn.
 | Cab switches and knobs | `controls/<model>/{rocker,detent,cruise,radio}.wav` | Mechanical clicks generated with OpenAI Sound for Freight Fate. Each model has its own edits, blending contacts, housings and short reflections from the cab. |
 | Fallback turbo spool and boost release | `vehicle/turbo_spool.wav`, `vehicle/turbo_blowoff.wav` | Licensed Mack truck recordings with a synthesized compressor tone that rises with boost. See Licensed Driving Sounds below. |
 | Rear axle under load | `vehicle/driveline_whine.ogg` | A steady section of gear mesh generated with OpenAI Sound, filtered, speed matched and looped. |
-| Cars, SUVs, minivans, sports cars and patrol cars | `traffic/car_loop{,_2,_3}.ogg`, `traffic/suv_loop{,_2}.ogg`, `traffic/{minivan,sports_car,trooper}_loop.ogg` | Engine, air and tire sounds generated with OpenAI Sound for Freight Fate. The SUVs and minivan also use the van recording above. The game positions each vehicle as it moves. |
-| Trucks, buses and tractors | `traffic/semi_loop{,_2,_3}.ogg`, `traffic/pickup_loop{,_2}.ogg`, `traffic/{tanker,car_hauler,box_truck,bus,rv,tractor}_loop.ogg` | OpenAI Sound tires, airflow and engines with diesel detail from the trucks and van above. Mixed separately for each vehicle. |
-| Motorcycles | `traffic/motorcycle_loop{,_2}.ogg` | Cruiser and sport exhaust recorded by Free Sounds Library, mixed with OpenAI Sound engines and rolling tires. |
-| Passing and crossing traffic | `traffic/{car,trooper}_pass.ogg`, `traffic/{car,pickup,box_truck,semi,motorcycle,bus,tractor}_cross.ogg` | Original OpenAI Sound vehicle effects, edited for a single pass. The game picks the side. |
+| Cars, SUVs, minivans, sports cars and patrol cars | `traffic/car_loop{,_2,_3}.ogg`, `traffic/suv_loop{,_2}.ogg`, `traffic/{minivan,sports_car,trooper}_loop.ogg` | The moving patrol car combines a stationary V8 and tires recorded on the road. See Road recordings below. Others blend road recordings with OpenAI Sound engine and tire layers. The SUVs and minivan also use the van recording above. Hearken positions each vehicle as it moves. |
+| Trucks, buses and tractors | `traffic/semi_loop{,_2,_3}.ogg`, `traffic/pickup_loop{,_2}.ogg`, `traffic/{tanker,car_hauler,box_truck,bus,rv,tractor}_loop.ogg` | Recorded diesel and road detail from BigSoundBank and the trucks and van above, mixed with OpenAI Sound for each vehicle. |
+| Motorcycles | `traffic/motorcycle_loop{,_2}.ogg` | Free Sounds Library cruiser and sport exhaust, OpenAI Sound engine layers and recorded road texture from BigSoundBank. |
+| Passing and crossing traffic | `traffic/{car,trooper}_pass.ogg`, `traffic/{car,pickup,box_truck,semi,motorcycle,bus,tractor}_cross.ogg` | BigSoundBank car and truck passes. The patrol car combines two recorded cars. The pickup, box truck, semi and bus retain part of the original OpenAI Sound mix. The motorcycle and tractor use cleaned OpenAI Sound takes. |
+| Patrol car on the left and overtaking car on the right | `traffic/field/{patrol,overtake}_{headphones,speakers}.ogg` | The same road recordings, edited for each direction of travel. The headphone versions use Hearken with the MIT KEMAR measurements below. |
+| Cab air horns | `vehicle/horn_{dual,long,bright}.wav` | Three separate cuts from [markuse’s truck horns](https://freesound.org/people/markuse/sounds/272203/), CC0 1.0. Each has its own attack, matched sustain and recorded release. The original rig horn is listed under Licensed Driving Sounds. |
 | Distant freeway traffic | `traffic/{distant_freeway,highway_bed}.ogg` | Distant road and truck traffic generated with OpenAI Sound and mixed into two stereo loops. |
 | Listening mode comparison | `traffic/listen_{headphones,speakers}.ogg` | The same truck crossing from left to right, rendered through Hearken in both listening modes. The headphone mix uses the MIT KEMAR measurements below. |
 | Lane drift | `vehicle/lane_drift.ogg` | ElevenLabs-generated directional lane drift beep |
@@ -150,7 +152,7 @@ Learn game sounds use the original yawn.
 | Tire screech | `vehicle/tire_screech.ogg` | ElevenLabs-generated emergency-braking skid for microsleep forced stops |
 | Brake squeal | `vehicle/brake_squeal.ogg` | ElevenLabs-generated overheated-brake squeal past the fade temperature |
 | Air pressurization fill | `vehicle/air_pressurize.ogg` | Original parametric DSP loop (seeded frequency-domain synthesis, `sound-test/air_fallback.py`); superseded by the Career 1.9 sound-pack version |
-| Jake brake growl | `engine/jake_1600.wav` | Recorded engine-brake growl used across all RPM bands (the earlier synthesized `jake_1200..2200` and `jake_1600_synth` cuts were removed) |
+| Jake brake growl | `engine/jake_1600.wav` | Recorded engine brake with the exhaust pulses aligned over 144 crank revolutions at 1,600 RPM. The game adjusts the pitch to the engine and filters the sound through the cab. |
 | Edge-boundary ladder | `vehicle/edge_clip.wav`, `vehicle/edge_strip.wav`, `vehicle/edge_shoulder.wav` | Original synthesized boundary loops (deterministic pulse-train DSP from the `sound-test/edge_nav.py` audition machinery, baked by `sound-test/edge_ladder.py`); intermittent / periodic / aperiodic structural states |
 | Turn-signal tone | `vehicle/signal_tone.wav` | OpenAI Sound instrument speaker and relay takes edited to a short signal pulse. |
 | Dead-man's-curve strips | `vehicle/transverse_strips.wav` | Original synthesized transverse rumble-bar crossing (`sound-test/transverse_strips.py`): three grouped bar sets under all axles, the real DOT hairpin warning |
@@ -161,13 +163,23 @@ Learn game sounds use the original yawn.
 | Liquid surge, tank trailer | `action/{liquid_wash,liquid_hit,liquid_hit_lateral}.ogg` | Water moving inside a hollow tank and metal impacts generated with OpenAI Sound for Freight Fate. The return from the tank wall emphasizes a different frequency range for each axis. |
 | Liquid surge, tank trailer (fallback) | `vehicle/liquid_wash.wav`, `vehicle/liquid_hit.wav`, `vehicle/liquid_hit_lateral.wav` | Original synthesized tank-surge layer (deterministic seeded spectral-domain DSP, `sound-test/liquid_surge.py`): a wash bed held only while the liquid is running, plus the arrival slap through the shell's modal ring, fore-aft and lateral distinguished by ring. Banded 1.5-4 kHz on purpose -- the engine and road beds own everything below a kilohertz and the jake runs at full gain during exactly the deceleration that produces surge |
 
-Each of the 21 moving traffic sounds has a short lead-in and tail outside
-its marked loop. The vehicle keeps the same sound throughout a pass.
+The 21 moving traffic sounds loop continuously. Each vehicle keeps the
+same recording throughout a pass.
 In Headphones mode, Hearken positions the nearby vehicles using Bill Gardner
 and Keith Martin's [HRTF Measurements of a KEMAR Dummy-Head Microphone](https://sound.media.mit.edu/resources/KEMAR.html),
 MIT Media Lab, 1994. The same measurements position the truck-specific
 diesel, switches, windshield and roof sounds in the stereo assets.
 The HRTF data is copyright 1994 MIT Media Laboratory.
+
+## Road recordings
+
+The moving patrol car combines [Therancher01’s Crown Victoria V8](https://freesound.org/people/Therancher01/sounds/610774/) with [AndrewAlexander’s Honda CR-V on the highway](https://freesound.org/people/AndrewAlexander/sounds/369045/). Both recordings are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Steady sections of engine and road noise form one mono loop. Hearken positions it as the car moves.
+
+The traffic mixes use these [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) field recordings from BigSoundBank.
+
+- Rolling traffic includes [road noise](https://bigsoundbank.com/car-on-a-road-s1286.html) and a [truck engine](https://bigsoundbank.com/truck-engine-s1145.html).
+- Cars include a [car at 50 km/h](https://bigsoundbank.com/car-passing-50km-h-12-s2996.html), [two cars at 90 km/h](https://bigsoundbank.com/2-cars-passing-at-90-km-h-s3435.html), a [car at 90 km/h](https://bigsoundbank.com/car-passage-at-90km-h-s0389.html), [city car 3](https://bigsoundbank.com/car-passing-50km-h-3-s2987.html) and [city car 4](https://bigsoundbank.com/car-passing-50km-h-4-s2988.html).
+- Heavy vehicles include [truck 1](https://bigsoundbank.com/truck-passage-1-s1255.html), [truck 2](https://bigsoundbank.com/truck-passage-2-s1256.html), [truck 3](https://bigsoundbank.com/truck-passage-3-s1257.html) and a [truck at 50 km/h](https://bigsoundbank.com/truck-passage-50km-h-1-s2999.html).
 
 ## Licensed Driving Sounds
 

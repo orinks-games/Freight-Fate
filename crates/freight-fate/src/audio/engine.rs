@@ -438,6 +438,21 @@ impl Audio for AudioEngine {
         self.selected_truck = ff_core::models::trucks::truck_model(truck).map(|_| truck.to_owned());
         self.resolved_control_keys.clear();
         if self.selected_truck.is_some() {
+            // The horn follows the truck, even when the driver chooses the
+            // recorded Mack or Classic engine instead of its usual diesel.
+            use super::diesel::Bank;
+            let horn = match Bank::for_truck(truck) {
+                Some(Bank::Aero | Bank::Touring) => Some("vehicle/horn_dual"),
+                Some(Bank::Classic | Bank::HeavyHauler | Bank::Mountain) => {
+                    Some("vehicle/horn_long")
+                }
+                Some(Bank::City | Bank::Vocational) => Some("vehicle/horn_bright"),
+                Some(Bank::Fleet) | None => None,
+            };
+            if let Some(key) = horn.filter(|key| self.asset_exists(key)) {
+                self.resolved_control_keys
+                    .insert("vehicle/horn".to_owned(), key.to_owned());
+            }
             for (semantic, kind) in [
                 ("cab/switch_rocker", "rocker"),
                 ("cab/switch_detent", "detent"),
@@ -683,7 +698,13 @@ impl Audio for AudioEngine {
     }
 
     fn horn_start(&mut self) {
-        self.start_sustain_loop_with(CH_HORN, "vehicle/horn", HORN_LOOP, 1.0);
+        let horn = self.truck_switch_key("vehicle/horn");
+        self.start_sustain_loop_with(
+            CH_HORN,
+            horn.as_deref().unwrap_or("vehicle/horn"),
+            HORN_LOOP,
+            1.0,
+        );
     }
 
     fn horn_stop(&mut self) {

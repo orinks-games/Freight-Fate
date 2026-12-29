@@ -9,6 +9,25 @@ use hearken::audio::{Call, Recorder, RecordingBackend};
 use crate::audio::CH_WEATHER;
 
 #[test]
+fn air_horn_follows_the_cab_and_falls_back_to_the_original_recording() {
+    let mut engine = AudioEngine::with_backend(Box::new(NullBackend::new()));
+    engine.set_asset_probe(Some(Box::new(|_| true)));
+    for (truck, key) in [
+        ("aero_cruiser", Some("vehicle/horn_dual")),
+        ("old_longnose", Some("vehicle/horn_long")),
+        ("trainer_day_cab", Some("vehicle/horn_bright")),
+        ("rig", None),
+        ("unknown", None),
+    ] {
+        engine.select_truck_engine(truck);
+        assert_eq!(engine.truck_switch_key("vehicle/horn").as_deref(), key);
+    }
+    engine.set_asset_probe(Some(Box::new(|_| false)));
+    engine.select_truck_engine("old_longnose");
+    assert_eq!(engine.truck_switch_key("vehicle/horn"), None);
+}
+
+#[test]
 fn truck_controls_have_four_stable_unique_keys_and_unknowns_keep_semantic_keys() {
     let mut engine = AudioEngine::with_backend(Box::new(NullBackend::new()));
     let mut keys = std::collections::BTreeSet::new();
