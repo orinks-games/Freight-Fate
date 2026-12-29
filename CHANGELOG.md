@@ -138,6 +138,7 @@
 - **Engine sound defaults to Truck-specific.** You can still choose Recorded Mack or Classic in Audio settings.
 - **Listening mode starts on Headphones.** In Audio settings, switch to Speakers or Mono and try Test listening mode.
 - **The main menu starts in a dispatch office.** Owner-operators hear the yard by day, and everyone hears a truck stop after dark.
+- **Sudden lane closures no longer appear as random road hazards.** Construction zones and road closures still close lanes.
 - **You can hear trailer exchanges, loading and unloading.** Press Enter or A to finish early without changing the logged time.
 - **Parking at a rest stop leaves you in the cab.** Press T or hold the right bumper and press D-pad down for services.
 - **You hear how much fuel you’ll use before sleeping.** Extreme heat or cold makes sleep less restful without climate control.

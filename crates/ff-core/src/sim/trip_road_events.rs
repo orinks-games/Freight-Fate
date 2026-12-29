@@ -405,19 +405,21 @@ impl Trip {
         }
         self.hazard_check_mi = self.next_hazard_check_interval_mi();
         if self.rng.random() < self.hazard_risk() {
-            let choices = eligible_hazards(
+            let slots = hazard_draw_slots(
                 self.current_region(),
                 self.weather.current,
                 &self.terrain_at(Some(self.position_mi)),
                 self.local_hour(),
             );
-            if choices.is_empty() {
+            if slots.is_empty() {
                 return;
             }
-            let weights: Vec<f64> = choices.iter().map(|(_, w)| *w).collect();
+            let weights: Vec<f64> = slots.iter().map(|(_, w)| *w).collect();
             let idx = self.rng.choices_indices_weighted(&weights, 1)[0];
-            let hazard = choices[idx].0;
-            self.emit_catalog_hazard(hazard);
+            // A retired row's slot: this check passes with no hazard.
+            if let Some(hazard) = slots[idx].0 {
+                self.emit_catalog_hazard(hazard);
+            }
         }
     }
 
