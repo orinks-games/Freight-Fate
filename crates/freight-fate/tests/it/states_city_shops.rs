@@ -674,6 +674,14 @@ fn test_owner_operator_can_add_specialty_trailer_program() {
         .any(|k| k == "reefer"));
     approx(profile(&app).money(), 12_000.0);
     assert!(profile(&app).dispatch_board_cache.is_none());
+    assert!(current_label::<TrailerProgramState>(&app).contains("leased program active"));
+    key(&mut app, Key::Return);
+    let saved = profile(&app).to_dict();
+    *profile_mut(&mut app) = Profile::from_dict(&saved);
+    app.push_state(TrailerProgramState::new());
+    select::<TrailerProgramState>(&mut app, "Reefer");
+    approx(profile(&app).money(), 12_000.0);
+    assert_eq!(profile(&app).trailer_programs, ["dry_van", "reefer"]);
 }
 
 #[test]
@@ -687,12 +695,16 @@ fn test_own_authority_can_buy_owned_trailer() {
         p.owned_trucks = vec!["rig".to_string()];
         p.trailer_programs = vec!["dry_van".to_string(), "reefer".to_string()];
         p.set_money(reefer.purchase_price + 2_000.0);
-        p.dispatch_board_cache = Some(serde_json::json!({"old": true}));
+        p.dispatch_board_cache = Some(serde_json::json!({
+            "old": true, "tour_index": 4, "tour_second_leg": {"city": "Chicago"},
+            "held_for_rest": {"city": "Chicago"}, "held_index": 1
+        }));
     }
 
     app.push_state(TrailerProgramState::new());
     move_to::<TrailerProgramState>(&mut app, "Reefer");
-    assert!(current_label::<TrailerProgramState>(&app).contains("buy trailer"));
+    assert!(current_label::<TrailerProgramState>(&app)
+        .contains("program active. Optional: buy trailer"));
     key(&mut app, Key::Return);
 
     assert_eq!(profile(&app).visible_owned_trailers(), vec!["reefer"]);
@@ -701,8 +713,17 @@ fn test_own_authority_can_buy_owned_trailer() {
         .iter()
         .any(|k| k == "reefer"));
     approx(profile(&app).money(), 2_000.0);
-    assert!(profile(&app).dispatch_board_cache.is_none());
+    assert_eq!(
+        profile(&app).dispatch_board_cache,
+        Some(serde_json::json!({
+            "tour_second_leg": {"city": "Chicago"}, "held_for_rest": {"city": "Chicago"}
+        }))
+    );
     assert!(current_label::<TrailerProgramState>(&app).contains("owned trailer"));
+    profile_mut(&mut app).set_money(reefer.purchase_price * 2.0);
+    key(&mut app, Key::Return);
+    approx(profile(&app).money(), reefer.purchase_price * 2.0);
+    assert_eq!(profile(&app).owned_trailers, ["reefer"]);
 }
 
 #[test]

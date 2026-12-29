@@ -18972,6 +18972,9 @@ msgstr "キャブのラジオを操作した直後の、ラジオのボタンか
 msgid "The selected truck's own dash control sound."
 msgstr ""
 
+msgid "Listening-mode edits of the passing vehicle cues."
+msgstr ""
+
 msgid "Replacement recording for the wiper swipe."
 msgstr ""
 
@@ -18995,6 +18998,9 @@ msgstr "給油ポンプで、給油ポンプのところで鳴ります。"
 
 msgid "The player is holding the horn key."
 msgstr "プレイヤーがクラクションのキーを押しています。"
+
+msgid "The selected truck's air horn."
+msgstr ""
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
 msgstr "ペダルを踏んだ直後の、ブレーキバルブの音です。"
@@ -23184,6 +23190,9 @@ msgstr "レベル{SENIOR_LOAD_CHOICE_LEVEL}まで"
 msgid "until your standing recovers"
 msgstr "立場が回復するまで"
 
+msgid "Finish your current trip before accepting another load."
+msgstr ""
+
 #. placeholders: {label}
 msgid "Owned trailer: {label}."
 msgstr "所有トレーラー：{label}。"
@@ -23380,13 +23389,12 @@ msgid "{risky} loads need an extra rest on your current hours. "
 msgstr "今の運転時間だと、{risky}件の積荷に追加の休息が必要です。"
 
 #. placeholders: {locked}
-msgid ""
-"{locked} Open Garage, Trailers to lease support or buy a matching trailer."
-msgstr "{locked}ガレージのトレーラーで、支援をリースするか、合うトレーラーを買ってください。"
+msgid "{locked} Open Garage, Trailer programs to buy a matching trailer."
+msgstr ""
 
 #. placeholders: {locked}
-msgid "{locked} Open Garage, Trailers to add it."
-msgstr "{locked}ガレージのトレーラーで追加してください。"
+msgid "{locked} Open Garage, Trailer programs to add it."
+msgstr ""
 
 #. placeholders: {locked}
 msgid "{locked} Courses are under Licenses and training at the terminal."
@@ -23527,6 +23535,13 @@ msgstr "二件の積荷のツアー計画"
 
 msgid "Enter accepts your choice. Escape returns to the dispatch board."
 msgstr "Enterで選んだものを受けます。Escapeで配車ボードに戻ります。"
+
+msgid "The second load is no longer available."
+msgstr ""
+
+#. placeholders: {locked}
+msgid "Second load: {locked} You can still take the first load."
+msgstr ""
 
 #. placeholders: {dest1}, {dest2}
 msgid "Accept two-load tour ({dest1}, then {dest2})"
@@ -24818,9 +24833,13 @@ msgstr "フェリーの便"
 msgid "Destination request: none"
 msgstr "行き先の希望：なし"
 
-#. placeholders: {city}
-msgid "Destination request: {city}"
-msgstr "行き先の希望：{city}"
+#. placeholders: {name}, {distance}
+msgid "Destination request: {name} ({distance} away)"
+msgstr ""
+
+#. placeholders: {name}
+msgid "Destination request: {name}"
+msgstr ""
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}"
@@ -25802,6 +25821,22 @@ msgstr "トレーラープログラムは、レベル18から事業状況で選�
 msgid "{label}: owned trailer"
 msgstr "{label}：所有トレーラー"
 
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Optional: buy trailer outright for {grouped} dollars"
+msgstr ""
+
+#. placeholders: {label}
+#. one sentence of a longer line
+msgid "{label}: program active."
+msgstr ""
+
+#. placeholders: {label}, {grouped}
+msgid ""
+"{label}: program active. Optional: buy trailer outright for {grouped} "
+"dollars"
+msgstr ""
+
 #. placeholders: {label}, {grouped}
 msgid "{label}: buy trailer for {grouped} dollars"
 msgstr "{label}：トレーラーを{grouped}ドルで買う"
@@ -26757,6 +26792,12 @@ msgid ""
 "A fresh chain set is stowed in the side box for {grouped} dollars. You have "
 "{grouped2} dollars left."
 msgstr "新品のチェーン一式を{grouped}ドルでサイドボックスにしまいました。残りは{grouped2}ドルです。"
+
+msgid "You need snow chains before you can stock repair links."
+msgstr ""
+
+msgid "You already have a full set of chain repair links."
+msgstr ""
 
 #. placeholders: {grouped}
 msgid "Repair links cost {grouped} dollars."
@@ -38421,6 +38462,9 @@ msgstr "予備の修理用リンク2つ付きの新しいセットです。"
 #. placeholders: {work_minutes_sentence}
 msgid "A new set with two spare repair links. {work_minutes_sentence}"
 msgstr "予備の修理用リンクが2つ付いた新しいセットです。{work_minutes_sentence}"
+
+msgid "You cannot buy another set of snow chains here."
+msgstr ""
 
 #. placeholders: {grouped}, {grouped2}
 msgid ""
@@ -53332,6 +53376,16 @@ msgstr "Oklahomaの南部平原とTexas Panhandle"
 
 msgid "Double tap to finish now."
 msgstr ""
+
+#~ msgid ""
+#~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."
+#~ msgstr "{locked}ガレージのトレーラーで、支援をリースするか、合うトレーラーを買ってください。"
+
+#~ msgid "{locked} Open Garage, Trailers to add it."
+#~ msgstr "{locked}ガレージのトレーラーで追加してください。"
+
+#~ msgid "Destination request: {city}"
+#~ msgstr "行き先の希望：{city}"
 
 #~ msgid ""
 #~ "A short pair of rising tones, twice over, straight ahead. An enforcement "

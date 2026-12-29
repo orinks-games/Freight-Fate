@@ -20888,6 +20888,9 @@ msgstr ""
 msgid "The selected truck's own dash control sound."
 msgstr ""
 
+msgid "Listening-mode edits of the passing vehicle cues."
+msgstr ""
+
 msgid "Replacement recording for the wiper swipe."
 msgstr ""
 
@@ -20911,6 +20914,9 @@ msgstr "Una pompa di carburante, a una pompa di carburante."
 
 msgid "The player is holding the horn key."
 msgstr "Il giocatore sta tenendo premuto il tasto del clacson."
+
+msgid "The selected truck's air horn."
+msgstr ""
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
 msgstr ""
@@ -25401,6 +25407,9 @@ msgstr "fino al livello {SENIOR_LOAD_CHOICE_LEVEL}"
 msgid "until your standing recovers"
 msgstr "finché la tua posizione non si riprende"
 
+msgid "Finish your current trip before accepting another load."
+msgstr ""
+
 #. placeholders: {label}
 msgid "Owned trailer: {label}."
 msgstr "Rimorchio di proprietà: {label}."
@@ -25619,15 +25628,12 @@ msgstr ""
 "Con le tue ore attuali {risky} carichi richiedono un riposo in più. "
 
 #. placeholders: {locked}
-msgid ""
-"{locked} Open Garage, Trailers to lease support or buy a matching trailer."
+msgid "{locked} Open Garage, Trailer programs to buy a matching trailer."
 msgstr ""
-"{locked} Apri Officina, Rimorchi per noleggiare un supporto o comprare un "
-"rimorchio adatto."
 
 #. placeholders: {locked}
-msgid "{locked} Open Garage, Trailers to add it."
-msgstr "{locked} Apri Officina, Rimorchi per aggiungerlo."
+msgid "{locked} Open Garage, Trailer programs to add it."
+msgstr ""
 
 #. placeholders: {locked}
 msgid "{locked} Courses are under Licenses and training at the terminal."
@@ -25796,6 +25802,13 @@ msgstr "Giro programmato di due carichi"
 msgid "Enter accepts your choice. Escape returns to the dispatch board."
 msgstr ""
 "Enter accetta la tua scelta. Escape torna alla bacheca degli incarichi."
+
+msgid "The second load is no longer available."
+msgstr ""
+
+#. placeholders: {locked}
+msgid "Second load: {locked} You can still take the first load."
+msgstr ""
 
 #. placeholders: {dest1}, {dest2}
 msgid "Accept two-load tour ({dest1}, then {dest2})"
@@ -27219,9 +27232,13 @@ msgstr "Partenze dei traghetti"
 msgid "Destination request: none"
 msgstr "Destinazione richiesta: nessuna"
 
-#. placeholders: {city}
-msgid "Destination request: {city}"
-msgstr "Destinazione richiesta: {city}"
+#. placeholders: {name}, {distance}
+msgid "Destination request: {name} ({distance} away)"
+msgstr ""
+
+#. placeholders: {name}
+msgid "Destination request: {name}"
+msgstr ""
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}"
@@ -28324,6 +28341,22 @@ msgstr ""
 msgid "{label}: owned trailer"
 msgstr "{label}: rimorchio di proprietà"
 
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Optional: buy trailer outright for {grouped} dollars"
+msgstr ""
+
+#. placeholders: {label}
+#. one sentence of a longer line
+msgid "{label}: program active."
+msgstr ""
+
+#. placeholders: {label}, {grouped}
+msgid ""
+"{label}: program active. Optional: buy trailer outright for {grouped} "
+"dollars"
+msgstr ""
+
 #. placeholders: {label}, {grouped}
 msgid "{label}: buy trailer for {grouped} dollars"
 msgstr "{label}: compra il rimorchio per {grouped} dollari"
@@ -29389,6 +29422,12 @@ msgid ""
 msgstr ""
 "Un set di catene nuovo è riposto nel cassone laterale per {grouped} "
 "dollari. Ti restano {grouped2} dollari."
+
+msgid "You need snow chains before you can stock repair links."
+msgstr ""
+
+msgid "You already have a full set of chain repair links."
+msgstr ""
 
 #. placeholders: {grouped}
 msgid "Repair links cost {grouped} dollars."
@@ -42234,6 +42273,9 @@ msgid "A new set with two spare repair links. {work_minutes_sentence}"
 msgstr ""
 "Un set nuovo con due maglie di riparazione di ricambio. "
 "{work_minutes_sentence}"
+
+msgid "You cannot buy another set of snow chains here."
+msgstr ""
 
 #. placeholders: {grouped}, {grouped2}
 msgid ""
@@ -59187,6 +59229,18 @@ msgstr "zona delle pianure meridionali dell'Oklahoma e del Texas Panhandle"
 
 msgid "Double tap to finish now."
 msgstr ""
+
+#~ msgid ""
+#~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."
+#~ msgstr ""
+#~ "{locked} Apri Officina, Rimorchi per noleggiare un supporto o comprare un "
+#~ "rimorchio adatto."
+
+#~ msgid "{locked} Open Garage, Trailers to add it."
+#~ msgstr "{locked} Apri Officina, Rimorchi per aggiungerlo."
+
+#~ msgid "Destination request: {city}"
+#~ msgstr "Destinazione richiesta: {city}"
 
 #~ msgid ""
 #~ "A short pair of rising tones, twice over, straight ahead. An enforcement "

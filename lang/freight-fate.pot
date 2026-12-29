@@ -23314,6 +23314,10 @@ msgid "The selected truck's own dash control sound."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "Listening-mode edits of the passing vehicle cues."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "Replacement recording for the wiper swipe."
 msgstr ""
 
@@ -23343,6 +23347,10 @@ msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
 msgid "The player is holding the horn key."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid "The selected truck's air horn."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
@@ -28349,6 +28357,10 @@ msgstr ""
 msgid "until your standing recovers"
 msgstr ""
 
+#: crates/freight-fate/src/states/city/board.rs
+msgid "Finish your current trip before accepting another load."
+msgstr ""
+
 #. placeholders: {label}
 #: crates/freight-fate/src/states/city/board.rs
 msgid "Owned trailer: {label}."
@@ -28593,13 +28605,12 @@ msgstr ""
 
 #. placeholders: {locked}
 #: crates/freight-fate/src/states/city/board.rs
-msgid ""
-"{locked} Open Garage, Trailers to lease support or buy a matching trailer."
+msgid "{locked} Open Garage, Trailer programs to buy a matching trailer."
 msgstr ""
 
 #. placeholders: {locked}
 #: crates/freight-fate/src/states/city/board.rs
-msgid "{locked} Open Garage, Trailers to add it."
+msgid "{locked} Open Garage, Trailer programs to add it."
 msgstr ""
 
 #. placeholders: {locked}
@@ -28769,6 +28780,15 @@ msgstr ""
 
 #: crates/freight-fate/src/states/city/board.rs
 msgid "Enter accepts your choice. Escape returns to the dispatch board."
+msgstr ""
+
+#: crates/freight-fate/src/states/city/board.rs
+msgid "The second load is no longer available."
+msgstr ""
+
+#. placeholders: {locked}
+#: crates/freight-fate/src/states/city/board.rs
+msgid "Second load: {locked} You can still take the first load."
 msgstr ""
 
 #. placeholders: {dest1}, {dest2}
@@ -30323,9 +30343,14 @@ msgstr ""
 msgid "Destination request: none"
 msgstr ""
 
-#. placeholders: {city}
+#. placeholders: {name}, {distance}
 #: crates/freight-fate/src/states/city/terminal.rs
-msgid "Destination request: {city}"
+msgid "Destination request: {name} ({distance} away)"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/freight-fate/src/states/city/terminal.rs
+msgid "Destination request: {name}"
 msgstr ""
 
 #. placeholders: {city}
@@ -31527,6 +31552,25 @@ msgstr ""
 msgid "{label}: owned trailer"
 msgstr ""
 
+#. placeholders: {grouped}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business.rs
+msgid "Optional: buy trailer outright for {grouped} dollars"
+msgstr ""
+
+#. placeholders: {label}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/city_business.rs
+msgid "{label}: program active."
+msgstr ""
+
+#. placeholders: {label}, {grouped}
+#: crates/freight-fate/src/states/city_business.rs
+msgid ""
+"{label}: program active. Optional: buy trailer outright for {grouped} "
+"dollars"
+msgstr ""
+
 #. placeholders: {label}, {grouped}
 #: crates/freight-fate/src/states/city_business.rs
 msgid "{label}: buy trailer for {grouped} dollars"
@@ -32702,6 +32746,14 @@ msgstr ""
 msgid ""
 "A fresh chain set is stowed in the side box for {grouped} dollars. You have "
 "{grouped2} dollars left."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_garage.rs
+msgid "You need snow chains before you can stock repair links."
+msgstr ""
+
+#: crates/freight-fate/src/states/city_garage.rs
+msgid "You already have a full set of chain repair links."
 msgstr ""
 
 #. placeholders: {grouped}
@@ -46898,6 +46950,10 @@ msgstr ""
 #. placeholders: {work_minutes_sentence}
 #: crates/freight-fate/src/states/driving_rest_states/rest_stop/chains.rs
 msgid "A new set with two spare repair links. {work_minutes_sentence}"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_rest_states/rest_stop/chains.rs
+msgid "You cannot buy another set of snow chains here."
 msgstr ""
 
 #. placeholders: {grouped}, {grouped2}

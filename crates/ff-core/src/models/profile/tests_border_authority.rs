@@ -26,6 +26,15 @@ fn eligibility(p: &Profile) -> (bool, Vec<String>) {
 }
 
 #[test]
+fn filing_rechecks_funds_before_starting_the_wait() {
+    let mut p = independent("northstar", "Chicago");
+    p.set_money(BORDER_AUTHORITY_FEE - 1.0);
+    assert_eq!(p.apply_for_border_authority(), None);
+    assert_eq!(p.border_authority, BorderAuthority::NotHeld);
+    assert_eq!(p.money(), BORDER_AUTHORITY_FEE - 1.0);
+}
+
+#[test]
 fn eligible_with_the_fee_a_clear_cdl_and_a_clean_record() {
     let p = independent("northstar", "seattle_wa_us");
     assert_eq!(eligibility(&p), (true, Vec::new()));

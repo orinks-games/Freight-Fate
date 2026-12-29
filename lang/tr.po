@@ -20377,6 +20377,9 @@ msgstr ""
 msgid "The selected truck's own dash control sound."
 msgstr ""
 
+msgid "Listening-mode edits of the passing vehicle cues."
+msgstr ""
+
 msgid "Replacement recording for the wiper swipe."
 msgstr ""
 
@@ -20400,6 +20403,9 @@ msgstr "Yakıt pompasında bir yakıt pompası."
 
 msgid "The player is holding the horn key."
 msgstr "Oyuncu korna tuşunu basılı tutuyor."
+
+msgid "The selected truck's air horn."
+msgstr ""
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
 msgstr "Pedala bastığınızda fren valfi, bastıktan hemen sonra."
@@ -24819,6 +24825,9 @@ msgstr "seviye {SENIOR_LOAD_CHOICE_LEVEL} olana kadar"
 msgid "until your standing recovers"
 msgstr "durumunuz düzelene kadar"
 
+msgid "Finish your current trip before accepting another load."
+msgstr ""
+
 #. placeholders: {label}
 msgid "Owned trailer: {label}."
 msgstr "Sahip olunan dorse: {label}."
@@ -25032,15 +25041,12 @@ msgstr ""
 "Şu anki sürelerinizle {risky} yük fazladan bir dinlenme gerektiriyor. "
 
 #. placeholders: {locked}
-msgid ""
-"{locked} Open Garage, Trailers to lease support or buy a matching trailer."
+msgid "{locked} Open Garage, Trailer programs to buy a matching trailer."
 msgstr ""
-"{locked} Destek kiralamak ya da uygun bir dorse almak için Garaj, "
-"Dorseler'i açın."
 
 #. placeholders: {locked}
-msgid "{locked} Open Garage, Trailers to add it."
-msgstr "{locked} Eklemek için Garaj, Dorseler'i açın."
+msgid "{locked} Open Garage, Trailer programs to add it."
+msgstr ""
 
 #. placeholders: {locked}
 msgid "{locked} Courses are under Licenses and training at the terminal."
@@ -25203,6 +25209,13 @@ msgstr "Planlı iki yüklü tur"
 
 msgid "Enter accepts your choice. Escape returns to the dispatch board."
 msgstr "Enter seçiminizi kabul eder. Escape iş panosuna döner."
+
+msgid "The second load is no longer available."
+msgstr ""
+
+#. placeholders: {locked}
+msgid "Second load: {locked} You can still take the first load."
+msgstr ""
 
 #. placeholders: {dest1}, {dest2}
 msgid "Accept two-load tour ({dest1}, then {dest2})"
@@ -26598,9 +26611,13 @@ msgstr "Feribot kalkışları"
 msgid "Destination request: none"
 msgstr "Varış isteği: yok"
 
-#. placeholders: {city}
-msgid "Destination request: {city}"
-msgstr "Varış isteği: {city}"
+#. placeholders: {name}, {distance}
+msgid "Destination request: {name} ({distance} away)"
+msgstr ""
+
+#. placeholders: {name}
+msgid "Destination request: {name}"
+msgstr ""
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}"
@@ -27669,6 +27686,22 @@ msgstr ""
 msgid "{label}: owned trailer"
 msgstr "{label}: sizin dorseniz"
 
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Optional: buy trailer outright for {grouped} dollars"
+msgstr ""
+
+#. placeholders: {label}
+#. one sentence of a longer line
+msgid "{label}: program active."
+msgstr ""
+
+#. placeholders: {label}, {grouped}
+msgid ""
+"{label}: program active. Optional: buy trailer outright for {grouped} "
+"dollars"
+msgstr ""
+
 #. placeholders: {label}, {grouped}
 msgid "{label}: buy trailer for {grouped} dollars"
 msgstr "{label}: dorseyi {grouped} dolara satın al"
@@ -28700,6 +28733,12 @@ msgid ""
 msgstr ""
 "Yan dolaba {grouped} dolara yeni bir zincir takımı kondu. {grouped2} "
 "dolarınız kaldı."
+
+msgid "You need snow chains before you can stock repair links."
+msgstr ""
+
+msgid "You already have a full set of chain repair links."
+msgstr ""
 
 #. placeholders: {grouped}
 msgid "Repair links cost {grouped} dollars."
@@ -41249,6 +41288,9 @@ msgstr "İki yedek onarım halkalı yeni bir takım."
 #. placeholders: {work_minutes_sentence}
 msgid "A new set with two spare repair links. {work_minutes_sentence}"
 msgstr "İki yedek onarım baklalı yeni bir takım. {work_minutes_sentence}"
+
+msgid "You cannot buy another set of snow chains here."
+msgstr ""
 
 #. placeholders: {grouped}, {grouped2}
 msgid ""
@@ -57881,6 +57923,18 @@ msgstr "Oklahoma'nın güney ovaları ve Texas Panhandle"
 
 msgid "Double tap to finish now."
 msgstr ""
+
+#~ msgid ""
+#~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."
+#~ msgstr ""
+#~ "{locked} Destek kiralamak ya da uygun bir dorse almak için Garaj, "
+#~ "Dorseler'i açın."
+
+#~ msgid "{locked} Open Garage, Trailers to add it."
+#~ msgstr "{locked} Eklemek için Garaj, Dorseler'i açın."
+
+#~ msgid "Destination request: {city}"
+#~ msgstr "Varış isteği: {city}"
 
 #~ msgid ""
 #~ "A short pair of rising tones, twice over, straight ahead. An enforcement "

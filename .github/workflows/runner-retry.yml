@@ -1,0 +1,88 @@
+name: Retry runner no-shows
+
+# GitHub's hosted macOS runners sometimes never pick a job up. After about
+# 15 minutes the job is cancelled with "The job was not acquired by Runner
+# of type hosted even after multiple attempts", and the run fails although
+# nothing in it ran. From 2026-12-22 to 2026-12-26 that ended about half of
+# the "Freight Fate builds" runs (the macOS build) and several iOS runs.
+#
+# This workflow re-runs the failed jobs of such a run. It acts only when:
+# - at least one job carries that "not acquired" annotation,
+# - no job failed or timed out on a runner (a real failure is left alone),
+# - the run is on its first or second attempt, and
+# - no other run of the same workflow is queued or running, and no newer
+#   one exists on the same branch. A re-run joins its concurrency group, and
+#   a push build there cancels whatever is in flight.
+#
+# A workflow_run trigger runs this file from the DEFAULT branch (main), so a
+# change here takes effect once it reaches main.
+
+on:
+  workflow_run:
+    workflows: ["Freight Fate builds", "iOS TestFlight", "iOS build"]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+
+jobs:
+  retry:
+    name: Re-run jobs no runner picked up
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Re-run when the failure was a runner no-show
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          CREATED: ${{ github.event.workflow_run.created_at }}
+        run: |
+          set -euo pipefail
+          jobs=$(gh api "repos/$REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs?per_page=100")
+
+          real=$(jq -r '[.jobs[] | select(.conclusion == "failure" or .conclusion == "timed_out")] | length' <<<"$jobs")
+          if [ "$real" -gt 0 ]; then
+            echo "Run $RUN_ID has $real job(s) that failed on a runner; not retrying."
+            exit 0
+          fi
+
+          # A snapshot's Mac build gets one attempt. A missing runner can
+          # cancel it before the job's continue-on-error takes effect.
+          optional_mac=$(jq -r '.jobs[] | select(.name == "Build (optional macOS)" and .conclusion == "cancelled") | .id' <<<"$jobs")
+          noshow=0
+          for job in $(jq -r '.jobs[] | select(.conclusion == "cancelled") | .id' <<<"$jobs"); do
+            if [ "$job" = "$optional_mac" ]; then continue; fi
+            if gh api "repos/$REPO/check-runs/$job/annotations" \
+              --jq '.[].message' | grep -q 'was not acquired by Runner'; then
+              noshow=$((noshow + 1))
+              retry_job=$job
+            fi
+          done
+          if [ "$noshow" -eq 0 ]; then
+            echo "Run $RUN_ID has no job that a runner failed to pick up; not retrying."
+            exit 0
+          fi
+
+          busy=$(gh api "repos/$REPO/actions/workflows/$WORKFLOW_ID/runs?per_page=20" \
+            --jq "[.workflow_runs[] | select(.id != $RUN_ID) | select(.status != \"completed\" or (.head_branch == \"$BRANCH\" and .created_at > \"$CREATED\"))] | length")
+          if [ "$busy" -gt 0 ]; then
+            echo "A newer or unfinished run of this workflow exists; leaving run $RUN_ID alone."
+            exit 0
+          fi
+
+          echo "Run $RUN_ID: $noshow job(s) never got a runner. Re-running its failed jobs (attempt $ATTEMPT)."
+          if [ -n "$optional_mac" ]; then
+            # Re-run just the required job and its dependents. A second
+            # no-show, if any, can use the next bounded retry.
+            gh api -X POST "repos/$REPO/actions/jobs/$retry_job/rerun"
+          else
+            gh api -X POST "repos/$REPO/actions/runs/$RUN_ID/rerun-failed-jobs"
+          fi

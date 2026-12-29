@@ -1,6 +1,6 @@
 //! Runtime documents and sound resources shared by the release targets.
 
-use super::{packs, updates, util, Result, LOOSE_SOUND_TREE, SOURCE_ASSETS};
+use super::{is_snapshot_label, packs, util, Result, LOOSE_SOUND_TREE, SOURCE_ASSETS};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -101,9 +101,8 @@ pub(super) fn stage_mobile_effects(repo: &Path, package: &Path, label: &str) -> 
     stage_effects(repo, package, label, &lister)
 }
 
-/// Use the reviewed mix as-is for the alpha. The ordinary builder overlays
-/// everything in its local recording library, including untracked old masters.
-/// Only the alpha omits loose copies already supplied by the player pack.
+/// Snapshots ship the reviewed mix unchanged, without loose copies of packed
+/// audio. Stable releases retain their separate licensed recording overlay.
 pub(super) fn stage_effects(repo: &Path, package: &Path, label: &str, lister: &Path) -> Result<()> {
     // One verified input for desktop, Hearken alpha staging, Android and iOS.
     packs::ensure_effects_pack(&repo.join(SOURCE_ASSETS))?;
@@ -119,7 +118,7 @@ fn stage_from_files(
 ) -> Result<()> {
     let assets = repo.join(SOURCE_ASSETS);
     let pack = package.join("sounds.pak");
-    if updates::channel_of(label) == "alpha" {
+    if is_snapshot_label(label) {
         let source = assets.join("sounds.pak");
         packs::require_real_pack(&source)?;
         util::copy_file(&source, &pack)?;
@@ -235,12 +234,11 @@ mod tests {
     use super::*;
     #[cfg(feature = "world")]
     #[test]
-    fn alpha_keeps_the_reviewed_pack_and_only_the_needed_loose_files() {
+    fn snapshots_keep_the_reviewed_pack_and_only_the_needed_loose_files() {
         use std::fs;
         let work = tempfile::tempdir().unwrap();
         let assets = work.path().join(SOURCE_ASSETS);
         let source = assets.join("sounds");
-        let out = work.path().join("player");
         fs::create_dir_all(source.join("cab")).unwrap();
         crate::pack_sounds::write_test_stereo_ladder(&source);
         fs::write(source.join("cab/diesel.ogg"), b"new take").unwrap();
@@ -248,27 +246,23 @@ mod tests {
         let reviewed = assets.join("sounds.pak");
         ff_core::assets_pack::write_pack(&source, &reviewed, None, None).unwrap();
         fs::write(source.join("cab/loose.wav"), b"loose cue").unwrap();
-        // These old builder files must not get into an alpha.
+        // These old builder files must not get into either snapshot.
         fs::write(source.join("cab/diesel.wav"), b"earlier master").unwrap();
         fs::write(source.join("retired.ogg"), b"retired").unwrap();
         let inputs = ["cab/diesel.ogg", "cab/loose.wav", "CREDITS.md"]
             .map(|name| Path::new(LOOSE_SOUND_TREE).join(name));
-        stage_from_files(
-            work.path(),
-            &out,
-            "alpha-20261226000000",
-            Path::new(""),
-            inputs.to_vec(),
-        )
-        .unwrap();
-        assert_eq!(
-            fs::read(out.join("sounds.pak")).unwrap(),
-            fs::read(reviewed).unwrap()
-        );
-        assert!(!out.join(&inputs[0]).exists());
-        assert_eq!(fs::read(out.join(&inputs[1])).unwrap(), b"loose cue");
-        assert_eq!(fs::read(out.join(&inputs[2])).unwrap(), b"credits");
-        assert!(!out.join(LOOSE_SOUND_TREE).join("retired.ogg").exists());
+        for label in ["alpha-20261226000000", "2.0-tester-20261229"] {
+            let out = work.path().join(label);
+            stage_from_files(work.path(), &out, label, Path::new(""), inputs.to_vec()).unwrap();
+            assert_eq!(
+                fs::read(out.join("sounds.pak")).unwrap(),
+                fs::read(&reviewed).unwrap()
+            );
+            assert!(!out.join(&inputs[0]).exists());
+            assert_eq!(fs::read(out.join(&inputs[1])).unwrap(), b"loose cue");
+            assert_eq!(fs::read(out.join(&inputs[2])).unwrap(), b"credits");
+            assert!(!out.join(LOOSE_SOUND_TREE).join("retired.ogg").exists());
+        }
     }
 
     #[cfg(feature = "world")]
@@ -284,7 +278,7 @@ mod tests {
     }
 
     #[test]
-    fn alpha_only_omits_packaged_audio_with_the_same_full_name() {
+    fn snapshots_only_omit_packaged_audio_with_the_same_full_name() {
         let names = HashSet::from([
             "cab/rain.ogg".to_owned(),
             "CREDITS.md".to_owned(),

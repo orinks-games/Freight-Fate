@@ -34,7 +34,7 @@
 ### Known issues
 
 - **A manual downshift may trigger an over-rev warning only after clutch release.** If unsure, keep the clutch down and choose a higher gear.
-- **On a loaded climb, it can be hard to hear when the engine is struggling in too high a gear.**
+- **On a loaded climb, it can still be hard to hear when to downshift.** In manual, press Space to check RPM.
 - **Some traffic warnings come too late even for full braking.** The game can say “Clear” as you pass through the vehicle ahead.
 - **On Windows, opening a second copy can fail silently.** Check Alt+Tab for an existing Freight Fate window.
 - **Quitting right after startup can take an extra second or two while the newspaper finishes loading.**
@@ -44,6 +44,8 @@
 - **Each truck draws on one of eight diesel sounds.** Work trucks have a rougher idle, while highway sleepers sound smoother under load.
 - **Cab switches and knobs sound different from truck to truck.** A sleeper’s bunk softens the reflections you hear in a day cab.
 - **Alt+V cycles through Driver’s seat, Hood and Outside chase.** On a controller, open Pause, Driving commands, Truck, then Cycle audio view.
+- **The terminal now tells you how far away your requested destination is.**
+
 - **The map now reaches Alaska,** from Tok and Fairbanks to Deadhorse, Anchorage, the Kenai Peninsula and Valdez, with real freight sites and highways.
 - **Skagway and Haines cross into the Yukon,** and Whittier is reached through the Anton Anderson Memorial Tunnel, with its one-lane gate and toll.
 - **Alaska Marine Highway ferries carry trucks to Juneau, Ketchikan, Haines and Skagway.** Some loads ride them, and an empty truck can cross too.
@@ -132,8 +134,7 @@
 
 ### Changed
 
-- Hood and Chase change how the horn, radio, passing vehicles and truck equipment sound. Driving speech and dashboard cues stay in the driver's seat. Press Alt+V to cycle back. Menus and view names still speak.
-
+- **Hood and Outside chase mute driving speech and dashboard cues.** Use Alt+V to cycle back to the driver’s seat.
 - **Engine sound defaults to Truck-specific.** You can still choose Recorded Mack or Classic in Audio settings.
 - **Listening mode starts on Headphones.** In Audio settings, switch to Speakers or Mono and try Test listening mode.
 - **The main menu starts in a dispatch office.** Owner-operators hear the yard by day, and everyone hears a truck stop after dark.
@@ -212,7 +213,7 @@
 - **In Mono, road edges and blind spots have direction cues.** One low tap means left and two higher taps mean right.
 - **Learn game sounds now includes cattle, windshield, brake and driving assistance cues.** Choose a sound and press Enter or A to hear it.
 - **Scrolling through a menu makes a lighter click than choosing an item.**
-- **The Windows alpha ships one copy of each sound.** The sound credits are still in the game folder.
+- **The Windows download includes one copy of each sound.** The sound credits are still in the game folder.
 - **Manual revs stay full volume and spool down gradually on clutch press.**
 - **The driver’s window sounds different going up and down.** Reverse it midway and you’ll only hear the stop it reaches.
 - **Light rain taps on the windshield and roof, and heavy rain drums over the cab.** Snow brushes against the cab in gusts, and the wind no longer repeats the same howl.
@@ -236,9 +237,6 @@
 - **You can hear birds without traffic mixed in.** The night insects no longer cut out, and light rain has fewer sharp clicks.
 - **Rapid menu scrolling no longer stacks clicks, and pausing plays one sound.**
 - **Customs stop warnings survive busy speech and resuming a trip.** Press U to check the distance to the booth.
-- **This alpha restores the new truck sounds if you installed the beta.** Owner-operator detention pay still counts toward lifetime earnings.
-- **Alpha now offers only newer alphas.** The update prompt names the channel.
-- **Choosing Alpha as your update channel now finds a newer alpha even if you already have the 2.0 beta.**
 - **You hear one warning before a staffed enforcement post.** The police car passes without repeating the chime.
 - **Quitting skips a wait of up to half a second.**
 - **Automatic transmissions return to top gear after a climb when the engine can carry the load.**
@@ -247,6 +245,13 @@
 - **Your co-driver tells you when a full parking lot prevents a driver change.**
 - **Holding the parking brake key changes the brake just once.** Setting it after braking no longer plays a second hiss.
 - **The yard tractor is quieter during trailer exchanges.** Its gravel sound no longer resembles rain.
+- **Trailer programs now distinguish an active lease from an optional outright purchase.** Selecting an active lease or owned trailer repeats its status.
+- **Changing equipment or finishing training keeps your reserved second load and any load held for rest.**
+- **Dispatch checks both loads before booking a tour and protects your current trip.**
+- **Returning to company driving pays once per tractor and trailer even if your save lists duplicates.**
+
+- **Customs stop warnings survive busy speech and resuming a trip.** Press U to check the distance to the booth.
+- **Choosing Alpha keeps you on Alpha.** If you installed a beta, you can switch back when a newer alpha is available. The update prompt names the channel.
 - **Owner-operator cloud backups are no longer refused after a load pays detention.** Detention pay now counts in your lifetime earnings.
 - **The game no longer closes when your Windows sound device disconnects or changes mid-drive.** Audio and speech now recover on the new output device.
 - **Holding a key as you leave a menu no longer operates the truck.** Press it again to use it while driving.
@@ -327,7 +332,7 @@
 
 ### Mobile
 
-- **Android no longer treats this alpha as a downgrade from the 2.0 beta.**
+- **Android lets you switch between Alpha and Beta builds of the same version without a downgrade warning.**
 - **Freight Fate now runs on Android 8.0 and newer.**
 - **Freight Fate now requires iOS or iPadOS 15 or later.**
 - **The iPhone, iPad, and Android app icon is now a truck against an orange sun,** replacing the orange FF placeholder.

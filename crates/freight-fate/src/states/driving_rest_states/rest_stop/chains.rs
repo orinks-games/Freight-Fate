@@ -44,6 +44,14 @@ impl RestStopState {
     }
 
     fn buy_chains(&mut self, ctx: &mut GameContext) {
+        if !self
+            .driving
+            .read(|d| self.sells_chains(ctx, d))
+            .unwrap_or(false)
+        {
+            ctx.say("You cannot buy another set of snow chains here.");
+            return;
+        }
         let carrier = !player_pays_operating_costs(&profile_of(ctx).business_status);
         if !carrier && profile_of(ctx).money() < ROAD_CHAIN_SET_COST {
             ctx.audio.play("ui/error");

@@ -20856,6 +20856,9 @@ msgstr "Tiếng tách nút hoặc núm đài ngay sau khi thao tác đài trong 
 msgid "The selected truck's own dash control sound."
 msgstr ""
 
+msgid "Listening-mode edits of the passing vehicle cues."
+msgstr ""
+
 msgid "Replacement recording for the wiper swipe."
 msgstr ""
 
@@ -20879,6 +20882,9 @@ msgstr "Tiếng trụ bơm dầu, khi đang ở trụ bơm dầu."
 
 msgid "The player is holding the horn key."
 msgstr "Người chơi đang giữ phím bấm còi."
+
+msgid "The selected truck's air horn."
+msgstr ""
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
 msgstr "Van phanh khi bạn đạp bàn đạp, ngay sau khi bạn đạp."
@@ -25301,6 +25307,9 @@ msgstr "cho đến cấp {SENIOR_LOAD_CHOICE_LEVEL}"
 msgid "until your standing recovers"
 msgstr "cho đến khi mức tín nhiệm của bạn phục hồi"
 
+msgid "Finish your current trip before accepting another load."
+msgstr ""
+
 #. placeholders: {label}
 msgid "Owned trailer: {label}."
 msgstr "Rơ-moóc riêng: {label}."
@@ -25517,15 +25526,12 @@ msgid "{risky} loads need an extra rest on your current hours. "
 msgstr "Có {risky} lô hàng cần nghỉ thêm theo giờ lái hiện tại. "
 
 #. placeholders: {locked}
-msgid ""
-"{locked} Open Garage, Trailers to lease support or buy a matching trailer."
+msgid "{locked} Open Garage, Trailer programs to buy a matching trailer."
 msgstr ""
-"{locked} Mở Xưởng sửa xe, mục Rơ-moóc để thuê gói hỗ trợ hoặc mua rơ-moóc "
-"phù hợp."
 
 #. placeholders: {locked}
-msgid "{locked} Open Garage, Trailers to add it."
-msgstr "{locked} Mở Xưởng sửa xe, mục Rơ-moóc để thêm gói này."
+msgid "{locked} Open Garage, Trailer programs to add it."
+msgstr ""
 
 #. placeholders: {locked}
 msgid "{locked} Courses are under Licenses and training at the terminal."
@@ -25693,6 +25699,13 @@ msgstr "Tuyến ghép hai lô hàng đã lên kế hoạch"
 
 msgid "Enter accepts your choice. Escape returns to the dispatch board."
 msgstr "Enter để nhận lựa chọn. Escape quay lại bảng đơn hàng."
+
+msgid "The second load is no longer available."
+msgstr ""
+
+#. placeholders: {locked}
+msgid "Second load: {locked} You can still take the first load."
+msgstr ""
 
 #. placeholders: {dest1}, {dest2}
 msgid "Accept two-load tour ({dest1}, then {dest2})"
@@ -27098,9 +27111,13 @@ msgstr "Chuyến phà"
 msgid "Destination request: none"
 msgstr "Yêu cầu điểm đến: không có"
 
-#. placeholders: {city}
-msgid "Destination request: {city}"
-msgstr "Yêu cầu điểm đến: {city}"
+#. placeholders: {name}, {distance}
+msgid "Destination request: {name} ({distance} away)"
+msgstr ""
+
+#. placeholders: {name}
+msgid "Destination request: {name}"
+msgstr ""
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}"
@@ -28176,6 +28193,22 @@ msgstr ""
 msgid "{label}: owned trailer"
 msgstr "{label}: rơ-moóc đã sở hữu"
 
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Optional: buy trailer outright for {grouped} dollars"
+msgstr ""
+
+#. placeholders: {label}
+#. one sentence of a longer line
+msgid "{label}: program active."
+msgstr ""
+
+#. placeholders: {label}, {grouped}
+msgid ""
+"{label}: program active. Optional: buy trailer outright for {grouped} "
+"dollars"
+msgstr ""
+
 #. placeholders: {label}, {grouped}
 msgid "{label}: buy trailer for {grouped} dollars"
 msgstr "{label}: mua rơ-moóc giá {grouped} đô la"
@@ -29212,6 +29245,12 @@ msgid ""
 msgstr ""
 "Một bộ xích mới đã được cất vào thùng đồ hông xe với giá {grouped} đô la. "
 "Bạn còn lại {grouped2} đô la."
+
+msgid "You need snow chains before you can stock repair links."
+msgstr ""
+
+msgid "You already have a full set of chain repair links."
+msgstr ""
 
 #. placeholders: {grouped}
 msgid "Repair links cost {grouped} dollars."
@@ -41824,6 +41863,9 @@ msgstr "Một bộ mới kèm hai mắt xích sửa chữa dự phòng."
 #. placeholders: {work_minutes_sentence}
 msgid "A new set with two spare repair links. {work_minutes_sentence}"
 msgstr "Bộ xích mới kèm hai mắt nối sửa dự phòng. {work_minutes_sentence}"
+
+msgid "You cannot buy another set of snow chains here."
+msgstr ""
 
 #. placeholders: {grouped}, {grouped2}
 msgid ""
@@ -58490,6 +58532,18 @@ msgstr "vùng đồng bằng phía nam Oklahoma và Texas Panhandle"
 
 msgid "Double tap to finish now."
 msgstr ""
+
+#~ msgid ""
+#~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."
+#~ msgstr ""
+#~ "{locked} Mở Xưởng sửa xe, mục Rơ-moóc để thuê gói hỗ trợ hoặc mua rơ-moóc "
+#~ "phù hợp."
+
+#~ msgid "{locked} Open Garage, Trailers to add it."
+#~ msgstr "{locked} Mở Xưởng sửa xe, mục Rơ-moóc để thêm gói này."
+
+#~ msgid "Destination request: {city}"
+#~ msgstr "Yêu cầu điểm đến: {city}"
 
 #~ msgid ""
 #~ "A short pair of rising tones, twice over, straight ahead. An enforcement "

@@ -1189,7 +1189,14 @@ impl Menu for CityMenuState {
                     "Destination request: none".to_string()
                 }
                 ff_core::models::destination_goal::DestinationGoalState::WorkingToward { city } => {
-                    format!("Destination request: {}", ctx.world.spoken_city(city, None))
+                    let name = ctx.world.spoken_city(city, None);
+                    match ctx.world.supported_route(&p.current_city, city, None) {
+                        Ok(Some(route)) => {
+                            let distance = ctx.settings.distance_text(route.miles(), false);
+                            format!("Destination request: {name} ({distance} away)")
+                        }
+                        _ => format!("Destination request: {name}"),
+                    }
                 }
                 ff_core::models::destination_goal::DestinationGoalState::Arrived { city } => {
                     format!(

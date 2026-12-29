@@ -88,12 +88,23 @@ fn destination_request_picker_steers_dispatch_and_time_off_resets_goal() {
             .any(|l| l.contains("Destination request set to Phoenix")),
         "{set_lines:?}"
     );
+    let route = app
+        .ctx
+        .world
+        .supported_route(&profile(&app).current_city, "phoenix_az_us", None)
+        .unwrap()
+        .unwrap();
+    let distance = app.ctx.settings.distance_text(route.miles(), false);
+    let request = format!("Destination request: Phoenix ({distance} away)");
+    move_to::<CityMenuState>(&mut app, "Destination request: Phoenix");
+    key(&mut app, Key::Up);
+    app.clear_speech();
+    key(&mut app, Key::Down);
+    assert_eq!(current_label::<CityMenuState>(&app), request);
+    let spoken = app.main_lines();
     assert!(
-        labels::<CityMenuState>(&app)
-            .iter()
-            .any(|l| l == "Destination request: Phoenix"),
-        "{:?}",
-        labels::<CityMenuState>(&app)
+        spoken.iter().any(|line| line.contains(&request)),
+        "{spoken:?}"
     );
 
     // Changing/clearing submenu opens and backs cleanly.

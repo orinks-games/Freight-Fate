@@ -18733,6 +18733,9 @@ msgstr "操作驾驶室收音机后立即响起的收音机按钮或旋钮咔嗒
 msgid "The selected truck's own dash control sound."
 msgstr ""
 
+msgid "Listening-mode edits of the passing vehicle cues."
+msgstr ""
+
 msgid "Replacement recording for the wiper swipe."
 msgstr ""
 
@@ -18756,6 +18759,9 @@ msgstr "加油泵，就在加油泵旁边。"
 
 msgid "The player is holding the horn key."
 msgstr "玩家正按着喇叭键。"
+
+msgid "The selected truck's air horn."
+msgstr ""
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
 msgstr "你踩下踏板时的制动阀声，紧跟在你踩下之后。"
@@ -22899,6 +22905,9 @@ msgstr "直到{SENIOR_LOAD_CHOICE_LEVEL}级"
 msgid "until your standing recovers"
 msgstr "直到你的信誉恢复"
 
+msgid "Finish your current trip before accepting another load."
+msgstr ""
+
 #. placeholders: {label}
 msgid "Owned trailer: {label}."
 msgstr "自有挂车：{label}。"
@@ -23094,13 +23103,12 @@ msgid "{risky} loads need an extra rest on your current hours. "
 msgstr "按当前工时计算，有{risky}项任务需要额外休息。"
 
 #. placeholders: {locked}
-msgid ""
-"{locked} Open Garage, Trailers to lease support or buy a matching trailer."
-msgstr "{locked}打开修理厂里的挂车，租用支持或购买一节匹配的挂车。"
+msgid "{locked} Open Garage, Trailer programs to buy a matching trailer."
+msgstr ""
 
 #. placeholders: {locked}
-msgid "{locked} Open Garage, Trailers to add it."
-msgstr "{locked}打开修理厂里的挂车来添加它。"
+msgid "{locked} Open Garage, Trailer programs to add it."
+msgstr ""
 
 #. placeholders: {locked}
 msgid "{locked} Courses are under Licenses and training at the terminal."
@@ -23241,6 +23249,13 @@ msgstr "规划好的两单巡回"
 
 msgid "Enter accepts your choice. Escape returns to the dispatch board."
 msgstr "Enter接受你的选择。Escape回到调度板。"
+
+msgid "The second load is no longer available."
+msgstr ""
+
+#. placeholders: {locked}
+msgid "Second load: {locked} You can still take the first load."
+msgstr ""
 
 #. placeholders: {dest1}, {dest2}
 msgid "Accept two-load tour ({dest1}, then {dest2})"
@@ -24512,9 +24527,13 @@ msgstr "渡轮航班"
 msgid "Destination request: none"
 msgstr "目的地申请：无"
 
-#. placeholders: {city}
-msgid "Destination request: {city}"
-msgstr "目的地申请：{city}"
+#. placeholders: {name}, {distance}
+msgid "Destination request: {name} ({distance} away)"
+msgstr ""
+
+#. placeholders: {name}
+msgid "Destination request: {name}"
+msgstr ""
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}"
@@ -25489,6 +25508,22 @@ msgstr "挂车计划在车主司机买断后解锁，从18级起在经营状况�
 msgid "{label}: owned trailer"
 msgstr "{label}：自有挂车"
 
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Optional: buy trailer outright for {grouped} dollars"
+msgstr ""
+
+#. placeholders: {label}
+#. one sentence of a longer line
+msgid "{label}: program active."
+msgstr ""
+
+#. placeholders: {label}, {grouped}
+msgid ""
+"{label}: program active. Optional: buy trailer outright for {grouped} "
+"dollars"
+msgstr ""
+
 #. placeholders: {label}, {grouped}
 msgid "{label}: buy trailer for {grouped} dollars"
 msgstr "{label}：{grouped}美元购买挂车"
@@ -26438,6 +26473,12 @@ msgid ""
 "A fresh chain set is stowed in the side box for {grouped} dollars. You have "
 "{grouped2} dollars left."
 msgstr "一套新防滑链已放进侧箱，花费{grouped}美元。你还剩{grouped2}美元。"
+
+msgid "You need snow chains before you can stock repair links."
+msgstr ""
+
+msgid "You already have a full set of chain repair links."
+msgstr ""
 
 #. placeholders: {grouped}
 msgid "Repair links cost {grouped} dollars."
@@ -37990,6 +38031,9 @@ msgstr "一套新的，带2个备用修补链环。"
 #. placeholders: {work_minutes_sentence}
 msgid "A new set with two spare repair links. {work_minutes_sentence}"
 msgstr "一套新的防滑链，带两个备用修理链节。{work_minutes_sentence}"
+
+msgid "You cannot buy another set of snow chains here."
+msgstr ""
 
 #. placeholders: {grouped}, {grouped2}
 msgid ""
@@ -52426,6 +52470,16 @@ msgstr "Oklahoma南部平原和Texas Panhandle"
 
 msgid "Double tap to finish now."
 msgstr ""
+
+#~ msgid ""
+#~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."
+#~ msgstr "{locked}打开修理厂里的挂车，租用支持或购买一节匹配的挂车。"
+
+#~ msgid "{locked} Open Garage, Trailers to add it."
+#~ msgstr "{locked}打开修理厂里的挂车来添加它。"
+
+#~ msgid "Destination request: {city}"
+#~ msgstr "目的地申请：{city}"
 
 #~ msgid ""
 #~ "A short pair of rising tones, twice over, straight ahead. An enforcement "

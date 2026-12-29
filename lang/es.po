@@ -20931,6 +20931,9 @@ msgstr ""
 msgid "The selected truck's own dash control sound."
 msgstr ""
 
+msgid "Listening-mode edits of the passing vehicle cues."
+msgstr ""
+
 msgid "Replacement recording for the wiper swipe."
 msgstr ""
 
@@ -20954,6 +20957,9 @@ msgstr "Un surtidor de combustible, en un surtidor."
 
 msgid "The player is holding the horn key."
 msgstr "El jugador está pulsando la tecla del claxon."
+
+msgid "The selected truck's air horn."
+msgstr ""
 
 msgid "The brake valve as you press the pedal, right after you pressed it."
 msgstr "La válvula del freno al pisar el pedal, justo después de pisarlo."
@@ -25469,6 +25475,9 @@ msgstr "hasta el nivel {SENIOR_LOAD_CHOICE_LEVEL}"
 msgid "until your standing recovers"
 msgstr "hasta que recuperes tu categoría"
 
+msgid "Finish your current trip before accepting another load."
+msgstr ""
+
 #. placeholders: {label}
 msgid "Owned trailer: {label}."
 msgstr "Remolque propio: {label}."
@@ -25689,15 +25698,12 @@ msgid "{risky} loads need an extra rest on your current hours. "
 msgstr "{risky} cargas necesitan un descanso extra con tus horas actuales. "
 
 #. placeholders: {locked}
-msgid ""
-"{locked} Open Garage, Trailers to lease support or buy a matching trailer."
+msgid "{locked} Open Garage, Trailer programs to buy a matching trailer."
 msgstr ""
-"{locked} Abre Taller, Remolques para contratar apoyo o comprar un remolque "
-"adecuado."
 
 #. placeholders: {locked}
-msgid "{locked} Open Garage, Trailers to add it."
-msgstr "{locked} Abre Taller, Remolques para añadirlo."
+msgid "{locked} Open Garage, Trailer programs to add it."
+msgstr ""
 
 #. placeholders: {locked}
 msgid "{locked} Courses are under Licenses and training at the terminal."
@@ -25862,6 +25868,13 @@ msgstr "Gira planificada de dos cargas"
 
 msgid "Enter accepts your choice. Escape returns to the dispatch board."
 msgstr "Enter acepta tu elección. Escape vuelve al tablón de trabajos."
+
+msgid "The second load is no longer available."
+msgstr ""
+
+#. placeholders: {locked}
+msgid "Second load: {locked} You can still take the first load."
+msgstr ""
 
 #. placeholders: {dest1}, {dest2}
 msgid "Accept two-load tour ({dest1}, then {dest2})"
@@ -27297,9 +27310,13 @@ msgstr "Salidas de ferry"
 msgid "Destination request: none"
 msgstr "Destino pedido: ninguno"
 
-#. placeholders: {city}
-msgid "Destination request: {city}"
-msgstr "Destino pedido: {city}"
+#. placeholders: {name}, {distance}
+msgid "Destination request: {name} ({distance} away)"
+msgstr ""
+
+#. placeholders: {name}
+msgid "Destination request: {name}"
+msgstr ""
 
 #. placeholders: {city}
 msgid "Destination request: arrived in {city}"
@@ -28413,6 +28430,22 @@ msgstr ""
 msgid "{label}: owned trailer"
 msgstr "{label}: remolque propio"
 
+#. placeholders: {grouped}
+#. one sentence of a longer line
+msgid "Optional: buy trailer outright for {grouped} dollars"
+msgstr ""
+
+#. placeholders: {label}
+#. one sentence of a longer line
+msgid "{label}: program active."
+msgstr ""
+
+#. placeholders: {label}, {grouped}
+msgid ""
+"{label}: program active. Optional: buy trailer outright for {grouped} "
+"dollars"
+msgstr ""
+
 #. placeholders: {label}, {grouped}
 msgid "{label}: buy trailer for {grouped} dollars"
 msgstr "{label}: comprar remolque por {grouped} dólares"
@@ -29483,6 +29516,12 @@ msgid ""
 msgstr ""
 "Un juego de cadenas nuevo guardado en el cajón lateral por {grouped} "
 "dólares. Te quedan {grouped2} dólares."
+
+msgid "You need snow chains before you can stock repair links."
+msgstr ""
+
+msgid "You already have a full set of chain repair links."
+msgstr ""
 
 #. placeholders: {grouped}
 msgid "Repair links cost {grouped} dollars."
@@ -42346,6 +42385,9 @@ msgstr "Un juego nuevo con dos eslabones de repuesto."
 msgid "A new set with two spare repair links. {work_minutes_sentence}"
 msgstr ""
 "Un juego nuevo con dos eslabones de repuesto. {work_minutes_sentence}"
+
+msgid "You cannot buy another set of snow chains here."
+msgstr ""
 
 #. placeholders: {grouped}, {grouped2}
 msgid ""
@@ -59380,6 +59422,18 @@ msgstr "las llanuras del sur de Oklahoma y el Panhandle de Texas"
 
 msgid "Double tap to finish now."
 msgstr "Toca dos veces para terminar ahora."
+
+#~ msgid ""
+#~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."
+#~ msgstr ""
+#~ "{locked} Abre Taller, Remolques para contratar apoyo o comprar un remolque "
+#~ "adecuado."
+
+#~ msgid "{locked} Open Garage, Trailers to add it."
+#~ msgstr "{locked} Abre Taller, Remolques para añadirlo."
+
+#~ msgid "Destination request: {city}"
+#~ msgstr "Destino pedido: {city}"
 
 #~ msgid ""
 #~ "A short pair of rising tones, twice over, straight ahead. An enforcement "
