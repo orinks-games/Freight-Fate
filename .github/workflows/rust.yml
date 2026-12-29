@@ -170,13 +170,86 @@ jobs:
       SDL_VIDEODRIVER: dummy
       SDL_AUDIODRIVER: dummy
     steps:
+      # Blobless sparse checkout: skips the 841 MB data/ tree and unused
+      # assets/ while keeping every compile-time file read by build.rs and
+      # include_str!/include_bytes! across all workspace targets.
       - uses: actions/checkout@v6
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.cargo/
+            /.github/actions/
+            /crates/
+            /vendor/
+            /lang/
+            /assets/fonts/
+            /assets/classic_music/
+            /assets/radio-rap/tracks.json
+            /tools/jaws/
+            /tests/fixtures/
+            /tests/python_signed_save.json
+            /tests/python_signed_save.key
+            /docs/billboard-spider-methodology.md
+            /docs/radio-september-2026.json
+            /data/world_data/us/legs/AK.json
+            /data/world_data/ca/legs/YT.json
+            /data/world_data/ca/legs/BC.json
 
       - name: Set up Rust and the build caches
+        id: rust-setup
         uses: ./.github/actions/rust-setup
         with:
           cache-key: clippy
           sccache: "true"
 
+      # vendor/prism-sys is a local path patch, so Swatinem/rust-cache does
+      # not keep its C++/CMake build output. Cache the prebuilt prism.lib
+      # keyed on vendor/prism-sys, MSVC version and rust-toolchain.toml, and
+      # pass PRISM_LIB_DIR so build.rs skips CMake/MSVC on a hit.
+      - name: Restore prebuilt prism-sys library
+        id: prism-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/prism-lib
+          key: prism-lib-clippy-${{ runner.os }}-${{ steps.rust-setup.outputs.msvc-ver }}-${{ hashFiles('vendor/prism-sys/**', 'rust-toolchain.toml') }}
+
+      - name: Use cached prism-sys library
+        if: steps.prism-cache.outputs.cache-hit == 'true'
+        shell: pwsh
+        run: |
+          $dir = "${{ runner.temp }}\prism-lib"
+          if (Test-Path "$dir\prism.lib") {
+            "PRISM_LIB_DIR=$dir" >> $env:GITHUB_ENV
+            Write-Host "Using cached prism-sys library from $dir"
+          }
+
       - name: Lint Rust targets
         run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Stage prebuilt prism-sys library for cache
+        id: prism-stage
+        if: steps.prism-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $lib = Get-ChildItem -Path "target\debug\build\prism-sys-*\out\lib\prism.lib" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          if ($lib) {
+            $dst = "${{ runner.temp }}\prism-lib"
+            New-Item -ItemType Directory -Force -Path $dst | Out-Null
+            Copy-Item -Path "$($lib.DirectoryName)\*" -Destination $dst -Force
+            $binDir = Join-Path (Split-Path $lib.DirectoryName -Parent) "bin"
+            if (Test-Path $binDir) {
+              Copy-Item -Path "$binDir\*" -Destination $dst -Force
+            }
+            "staged=true" >> $env:GITHUB_OUTPUT
+            Write-Host "Staged prism-sys artifacts from $($lib.DirectoryName) into $dst"
+          }
+
+      - name: Save prebuilt prism-sys library
+        if: steps.prism-cache.outputs.cache-hit != 'true' && steps.prism-stage.outputs.staged == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/prism-lib
+          key: prism-lib-clippy-${{ runner.os }}-${{ steps.rust-setup.outputs.msvc-ver }}-${{ hashFiles('vendor/prism-sys/**', 'rust-toolchain.toml') }}
