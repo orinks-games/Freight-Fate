@@ -29,6 +29,8 @@
 
 ### Added
 
+- **The terminal now tells you how far away your requested destination is.**
+
 - **The map now reaches Alaska,** from Tok and Fairbanks to Deadhorse, Anchorage, the Kenai Peninsula and Valdez, with real freight sites and highways.
 - **Skagway and Haines cross into the Yukon,** and Whittier is reached through the Anton Anderson Memorial Tunnel, with its one-lane gate and toll.
 - **Alaska Marine Highway ferries carry trucks to Juneau, Ketchikan, Haines and Skagway.** Some loads ride them, and an empty truck can cross too.
