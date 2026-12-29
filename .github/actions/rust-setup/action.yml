@@ -43,6 +43,10 @@ inputs:
       library into the same 10 GB budget the rust-cache entries need.
     required: false
     default: "false"
+outputs:
+  msvc-ver:
+    description: Installed Visual Studio MSVC toolset version (Windows only).
+    value: ${{ steps.windows-deps.outputs.msvc-ver }}
 runs:
   using: composite
   steps:
@@ -50,7 +54,8 @@ runs:
       if: runner.os == 'Linux'
       with:
         extra-packages: ${{ inputs.linux-packages }}
-    - uses: ./.github/actions/windows-deps
+    - id: windows-deps
+      uses: ./.github/actions/windows-deps
       if: runner.os == 'Windows'
     # Windows Defender's real-time scan inspects every object file rustc
     # writes and every one the linker reads back, a known multiple on a
