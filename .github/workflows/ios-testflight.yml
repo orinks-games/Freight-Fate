@@ -393,11 +393,15 @@ jobs:
         run: |
           set -euo pipefail
           build_number="$BUILD_NUMBER"
+          # TestFlight uses the reviewed snapshot pack. An untagged build
+          # would overlay the older loose cab wind on the approved recording.
           "$FF_TOOLS" build-ios --device --ipa \
+            --tag "beta-ios-$build_number" \
             --build-number "$build_number" \
             --sign-identity "$SIGN_IDENTITY" \
             --provisioning-profile "$SIGNING_DIR/profile.mobileprovision"
           test -f build/ios/FreightFate.ipa
+          unzip -p build/ios/FreightFate.ipa Payload/FreightFate.app/freight_fate/sounds.pak | cmp - assets/sounds.pak
 
       - name: Keep the signed build for one day (verification run)
         # The ipa holds the open-source game binary and the public profile, no
