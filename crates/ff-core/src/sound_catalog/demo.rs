@@ -258,11 +258,10 @@ mod tests {
         }
     }
 
-    /// `audio.asset_length_s` as the real assets measure: the yawn is the
-    /// longest one-shot in the catalog at 3.8 seconds; everything else in
-    /// these fixtures is short.
+    // The screen tests use the recorded durations. Keep these fixtures independent
+    // of the installed sound pack.
     fn demo() -> SoundDemo {
-        SoundDemo::new(|key| if key == "driver/yawn" { 3.8 } else { 0.5 })
+        SoundDemo::new(|_| 0.5)
     }
 
     /// Test entries are built at runtime; `SoundEntry.plays` is `'static`
@@ -425,9 +424,7 @@ mod tests {
         //
         // A one-shot handed to the mixer comes back with no handle, so the demo
         // cannot cut the first copy short; the only way not to double it is not to
-        // start it. `driver/yawn` is the longest one-shot in the catalog at 3.8
-        // seconds, which is long enough that a player mashing Enter really did hear
-        // a sound the road never makes.
+        // start it until the first one has finished.
         let mut audio = FakeAudio::default();
         let mut demo = demo();
         let yawn = entry("Yawn", vec![Cue::new("driver/yawn").volume(0.9)]);
@@ -441,7 +438,7 @@ mod tests {
             "the yawn must not double"
         );
 
-        demo.update(&mut audio, 4.0); // past the end of the clip
+        demo.update(&mut audio, 0.31); // past the end of the half-second fixture
         demo.start(&mut audio, &yawn);
         assert_eq!(
             audio.played.len(),

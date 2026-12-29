@@ -210,22 +210,29 @@ fn test_arrowing_speaks_the_name_and_plays_no_cue() {
 fn test_enter_plays_the_entrys_cue_with_its_volume_and_pan() {
     let mut app = TestApp::new();
     let log = DemoAudio::install(&mut app);
-    let category = CATALOG[0];
-    app.push_state(LearnSoundCategoryState::new(category));
-    // Land on an entry whose first cue is a one-shot so the assert is direct.
-    let index = category
-        .entries
+    let category = CATALOG
         .iter()
-        .position(|e| e.plays[0].hold_s == 0.0)
+        .find(|c| c.entries.iter().any(|entry| entry.name == "Yawn"))
         .unwrap();
-    set_index::<Cat>(&mut app, index);
+    app.push_state(LearnSoundCategoryState::new(*category));
+    move_to::<Cat>(&mut app, "Yawn");
     log.borrow_mut().played.clear();
-    with_state_mut::<Cat, _>(&mut app, |s, ctx| s.activate(ctx));
-    let cue = category.entries[index].plays[0];
-    assert!(log
-        .borrow()
-        .played
-        .contains(&(cue.key.to_string(), cue.volume, cue.pan)));
+    key(&mut app, Key::Return);
+    let yawn = ("driver/yawn".to_string(), 0.9, 0.0);
+    assert_eq!(log.borrow().played.as_slice(), std::slice::from_ref(&yawn));
+
+    if crate::audio_support::shipped_sounds() {
+        // A second Enter in the last 10 ms of the actual clip must not overlap
+        // the tail. The same key should play again as soon as it finishes.
+        let seconds = freight_fate::audio::asset_length_s("driver/yawn");
+        assert!(seconds > 0.01);
+        with_state_mut::<Cat, _>(&mut app, |s, ctx| Menu::update(s, ctx, seconds - 0.01));
+        key(&mut app, Key::Return);
+        assert_eq!(log.borrow().played.len(), 1);
+        with_state_mut::<Cat, _>(&mut app, |s, ctx| Menu::update(s, ctx, 0.02));
+        key(&mut app, Key::Return);
+        assert_eq!(log.borrow().played, [yawn.clone(), yawn]);
+    }
 }
 
 #[test]
