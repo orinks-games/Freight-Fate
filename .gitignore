@@ -63,6 +63,8 @@ assets/radio-*.pak
 # so licensing stays reviewable in a clean clone.
 assets/sounds/**
 !assets/sounds/CREDITS.md
+!assets/sounds/train/
+!assets/sounds/train/*.wav
 # The classic engine voice (donated 1.8.x recording) is player-selectable in
 # Settings, not builder-local material, so it ships through the repo where
 # the licensed overlay can never shadow it. Only the one shipped file is

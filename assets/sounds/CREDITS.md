@@ -451,3 +451,32 @@ represented.
 | FM receiver | `radio/static_burst.ogg`, `radio/fm_hiss_loop.ogg`, `radio/picket_01.ogg` to `radio/picket_06.ogg` | Tuning, carrier noise and short interruptions from an original receiver effect generated with OpenAI Sound. |
 | Overspeed dash chime | `vehicle/overspeed_chime.ogg` | Procedurally synthesized two-partial bell strike (deterministic numpy/soundfile recipe, 2026-07-14) |
 | UI tick | `ui/tick.ogg` | Original synthesized 32 ms wooden keypress tick (`sound-test/audio_polish_2_0.py`, 2026-12-03) |
+
+## Trains and crossings
+
+The cuts below use [Freight Fate: Locomotive at f7f7ca8](https://github.com/orinks-games/freight-fate-rail/tree/f7f7ca8307b1221d37a69d116c9bd88efdd6ea35/sounds)
+and new effects made for the trucking game. Each WAV is mono 48 kHz PCM24.
+The [manifest](../../docs/train-sound-manifest.json) identifies the sources,
+lengths, loop frames, measured levels and file hashes. The suffix
+`_sealed` means the same material with a 1.1 kHz low-pass filter.
+
+| Train keys | Source and rights | Edits |
+|---|---|---|
+| `horn_us`, `release_us` | HarveyHenkelmann, [AirChime K5LA](https://commons.wikimedia.org/wiki/File:AirChime_K5LA.ogg), CC0 1.0 | Resampled attack and sustain, blended seam and separate cutoff |
+| `horn_s3l`, `release_s3l` | HarveyHenkelmann, [Leslie S-3L](https://commons.wikimedia.org/wiki/File:Leslie_S-3L.ogg), CC0 1.0 | Same edits |
+| `horn_s5t`, `release_s5t` | HarveyHenkelmann, [Leslie S-5T](https://commons.wikimedia.org/wiki/File:Leslie_S-5T.ogg), CC0 1.0 | Same edits |
+| `horn_e2`, `release_e2` | HarveyHenkelmann, [WABCO E2](https://commons.wikimedia.org/wiki/File:WABCO_E2.ogg), CC0 1.0 | Same edits |
+| `horn_ca`, `release_ca` | Locomotive's original OpenAI Sound K3LA approximation | Same edits |
+| `loco_bell_loop`, `crossing_mechanical_loop` | stephan, [Striking a bell](https://commons.wikimedia.org/wiki/File:Striking_a_bell_15cm_large.ogg), public domain | Rail's pitched bell cuts, trimmed to whole strikes and leveled |
+| `crossing_ebell_loop`, `crossing_gate_down`, `crossing_gate_up` | Original synthesis for Freight Fate | Overlapping bell partials, geared motor, load changes and mechanical stops |
+| `axle_clack_1` through `_6` | Cassiopeia sweet, [Rail Joint sound OER MSE](https://commons.wikimedia.org/wiki/File:Rail_Joint_sound_OER_MSE.ogg), public domain | Two pitched strikes per bogie, layered with original impact resonances |
+| `tire_rail_1` through `_3` | Original synthesis for Freight Fate | Damped cab and rubber impacts |
+| `cars_slow_loop`, `cars_mid_loop`, `cars_fast_loop` | stephan, [Complete train ride](https://commons.wikimedia.org/wiki/File:Complete_train_ride_4_minutes.ogg), public domain | Rail's welded-rail texture, filtered and retimed, with original steel and air layers |
+| `passenger_loop`, `overhead_loop` | Same public-domain texture and Locomotive's original OpenAI Sound inverter and bridge takes | Filtered, layered and looped |
+| `loco_idle_loop`, `loco_power_loop`, `loco_four_loop`, `electric_loop` | Locomotive's original OpenAI Sound two-stroke, four-stroke, inverter and traction takes | Retimed, layered with original exhaust or fan synthesis and looped |
+
+[Rail's Sound source manifest](https://github.com/orinks-games/freight-fate-rail/blob/f7f7ca8307b1221d37a69d116c9bd88efdd6ea35/sound-specs/generated/sources.json)
+identifies the generated material. The train wheels and rail joints use
+passenger recordings as ingredients in a modeled freight sound. The
+diesel idle is a slowed load layer with independently modeled pulses.
+No Trains21 material, local optional kits or third-party music is included.
