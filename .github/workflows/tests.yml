@@ -6,7 +6,7 @@ name: Tests
 # or a release no longer waits on it. It publishes nothing and nothing waits
 # on it; a red run is the signal.
 #
-# Once a night it tests the head of dev and of feat/career-2.0 (the alpha
+# Once a night it tests the head of dev and of feat/career-2.1 (the 2.1
 # line), one job each, and a job skips the night when its branch's head is
 # the commit it tested last. A manual run tests one branch of your choosing.
 #
@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        branch: ${{ fromJSON(github.event_name == 'schedule' && '["dev", "feat/career-2.0"]' || format('["{0}"]', inputs.branch || 'dev')) }}
+        branch: ${{ fromJSON(github.event_name == 'schedule' && '["dev", "feat/career-2.1"]' || format('["{0}"]', inputs.branch || 'dev')) }}
     env:
       FREIGHT_FATE_NO_SPEECH: "1"
       HEARKEN_TEST_NO_SPEECH: "1"
