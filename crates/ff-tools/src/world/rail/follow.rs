@@ -65,8 +65,18 @@ const NEVER: &[&str] = &[
 ];
 
 /// One leg's follows: the mile of each level crossing node it passes and
-/// the `[ref, name]` of every road its line follows there.
-pub type Follows = Vec<(f64, Vec<[String; 2]>)>;
+/// every road its line follows there, `[ref, name]` with the metres
+/// followed (director, 2026-12-30: the length goes into the reason, so a
+/// later reader can re-judge the match without the planet cut).
+pub type Follows = Vec<FollowPlace>;
+
+/// One place of [`Follows`].
+pub type FollowPlace = (f64, Vec<([String; 2], f64)>);
+
+/// What the line does near one node, for the calibration trace: each road
+/// it runs on, with the metres followed and the mean distance from the
+/// line's samples to the way.
+pub type Measured = BTreeMap<[String; 2], (f64, f64)>;
 
 /// The near roads, indexed by place.
 pub struct RoadIndex {
@@ -108,7 +118,7 @@ impl RoadIndex {
 
     /// The road a point of the line follows, heading `h` degrees in
     /// `plane`: the nearest way piece within [`LINE_M`] that runs with it.
-    fn under(&self, plane: &Plane, at: (f64, f64), h: f64) -> Option<&[String; 2]> {
+    fn under(&self, plane: &Plane, at: (f64, f64), h: f64) -> Option<(&[String; 2], f64)> {
         let p = plane.xy(at.0, at.1);
         let mut best: Option<(f64, u32)> = None;
         let (cy, cx) = cell(at.0, at.1);
@@ -124,7 +134,7 @@ impl RoadIndex {
                 best = Some((d, i));
             }
         }
-        best.map(|(_, i)| &self.roads[i as usize].road)
+        best.map(|(d, i)| (&self.roads[i as usize].road, d))
     }
 }
 
@@ -144,17 +154,12 @@ fn at_mile(route: &Route, plane: &Plane, mi: f64) -> Option<((f64, f64), f64)> {
     Some((p, heading(plane.xy(a.0, a.1), plane.xy(b.0, b.1))))
 }
 
-/// The roads the leg's line follows for [`MIN_M`] or more within
-/// [`REACH_M`] of mile `at_mi`.
-pub fn followed_at(
-    route: &Route,
-    plane: &Plane,
-    index: &RoadIndex,
-    at_mi: f64,
-) -> Vec<[String; 2]> {
+/// Every road the leg's line runs on within [`REACH_M`] of mile `at_mi`:
+/// metres followed and mean distance from the line.
+pub fn measure(route: &Route, plane: &Plane, index: &RoadIndex, at_mi: f64) -> Measured {
     let m_per_mi = 1609.344;
     let total = route.total_mi();
-    let mut len: BTreeMap<[String; 2], f64> = BTreeMap::new();
+    let mut sum: BTreeMap<[String; 2], (f64, f64)> = BTreeMap::new();
     let steps = (REACH_M / STEP_M) as i64;
     for k in -steps..=steps {
         let mi = at_mi + k as f64 * STEP_M / m_per_mi;
@@ -164,53 +169,82 @@ pub fn followed_at(
         let Some((p, h)) = at_mile(route, plane, mi) else {
             continue;
         };
-        if let Some(road) = index.under(plane, p, h) {
-            *len.entry(road.clone()).or_default() += STEP_M;
+        if let Some((road, d)) = index.under(plane, p, h) {
+            let e = sum.entry(road.clone()).or_default();
+            e.0 += STEP_M;
+            e.1 += d;
         }
     }
-    len.into_iter()
-        .filter(|(r, m)| *m >= MIN_M && !(r[0].is_empty() && r[1].is_empty()))
-        .map(|(r, _)| r)
+    sum.into_iter()
+        .map(|(r, (len, dsum))| (r, (len, dsum / (len / STEP_M))))
         .collect()
 }
 
-/// Every level crossing node the leg's line passes, and the roads its line
-/// follows there.
-pub fn follows(route: &Route, cut: &Cut, index: &RoadIndex) -> Follows {
+/// The roads the leg's line follows for at least `min_m` within
+/// [`REACH_M`] of mile `at_mi`, with the metres followed.
+pub fn followed_at(
+    route: &Route,
+    plane: &Plane,
+    index: &RoadIndex,
+    at_mi: f64,
+    min_m: f64,
+) -> Vec<([String; 2], f64)> {
+    measure(route, plane, index, at_mi)
+        .into_iter()
+        .filter(|(r, (m, _))| *m >= min_m && !(r[0].is_empty() && r[1].is_empty()))
+        .map(|(r, (m, _))| (r, m))
+        .collect()
+}
+
+/// The level crossing nodes within `reach_m` of the leg's line: the leg's
+/// mile at each, its distance from the line in metres, and the node.
+pub fn places(route: &Route, cut: &Cut, reach_m: f64) -> Vec<(f64, f64, i64)> {
     if route.points.len() < 2 {
         return Vec::new();
     }
     let plane = Plane::around(&route.points);
     let m_per_mi = 1609.344;
-    // The nodes near the line, from samples no further apart than the
-    // node bound, so none is skipped.
+    // Samples no further apart than the bound, so no node is skipped.
     let mut nodes: Vec<i64> = Vec::new();
     let total = route.total_mi();
-    let step_mi = NODE_LINE_M / m_per_mi;
+    let step_mi = reach_m / m_per_mi;
     let mut mi = 0.0;
     while mi <= total {
         if let Some((p, _)) = at_mile(route, &plane, mi) {
-            nodes.extend(cut.level_crossings_near(p.0, p.1, NODE_LINE_M * 1.5));
+            nodes.extend(cut.level_crossings_near(p.0, p.1, reach_m * 1.5));
         }
         mi += step_mi;
     }
     nodes.sort_unstable();
     nodes.dedup();
-    let mut out: Follows = Vec::new();
+    let mut out = Vec::new();
     for n in nodes {
         let Some((lat, lon)) = cut.node(n) else {
             continue;
         };
         let (at_mi, off_mi, ..) = route.project(lat, lon);
-        if off_mi * m_per_mi > NODE_LINE_M {
-            continue;
+        if off_mi * m_per_mi <= reach_m {
+            out.push((at_mi, off_mi * m_per_mi, n));
         }
-        let roads = followed_at(route, &plane, index, at_mi);
+    }
+    out
+}
+
+/// Every level crossing node the leg's line passes, and the roads its line
+/// follows there.
+pub fn follows(route: &Route, cut: &Cut, index: &RoadIndex) -> Follows {
+    let plane = Plane::around(&route.points);
+    let mut out: Follows = Vec::new();
+    for (at_mi, _, _) in places(route, cut, NODE_LINE_M) {
+        let roads = followed_at(route, &plane, index, at_mi, MIN_M);
         if !roads.is_empty() {
             out.push(((at_mi * 100.0).round() / 100.0, roads));
         }
     }
-    out.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+    out.sort_by(|a, b| {
+        a.0.total_cmp(&b.0)
+            .then_with(|| a.1.partial_cmp(&b.1).unwrap_or(std::cmp::Ordering::Equal))
+    });
     out.dedup();
     out
 }
@@ -273,7 +307,10 @@ mod tests {
         let cum_mi: Vec<f64> = (0..=6).map(|i| 100.0 * i as f64 / 1609.344).collect();
         let route = Route { points, cum_mi };
         let plane = Plane::around(&route.points);
-        let got = followed_at(&route, &plane, &index, 300.0 / 1609.344);
+        let got: Vec<[String; 2]> = followed_at(&route, &plane, &index, 300.0 / 1609.344, MIN_M)
+            .into_iter()
+            .map(|r| r.0)
+            .collect();
         assert_eq!(
             got,
             vec![["IL 251".to_string(), "Kishwaukee Street".to_string()]]
@@ -309,7 +346,7 @@ mod tests {
         let cum_mi = vec![0.0, 300.0 / 1609.344, 600.0 / 1609.344];
         let route = Route { points, cum_mi };
         let plane = Plane::around(&route.points);
-        let got = followed_at(&route, &plane, &index, 330.0 / 1609.344);
+        let got = followed_at(&route, &plane, &index, 330.0 / 1609.344, MIN_M);
         assert_eq!(got.len(), 2, "{got:?}");
     }
 }

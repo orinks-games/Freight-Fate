@@ -673,9 +673,10 @@ mod tests {
         assert_eq!(
             e.regions,
             vec![
-                "CA-SK", "US-CO", "US-DE", "US-IA", "US-IL", "US-IN", "US-KS", "US-KY", "US-MI",
-                "US-MN", "US-MO", "US-ND", "US-NE", "US-NJ", "US-OH", "US-OK", "US-PA", "US-SD",
-                "US-WI", "US-WV", "US-WY"
+                "CA-SK", "US-CO", "US-CT", "US-DC", "US-DE", "US-IA", "US-IL", "US-IN", "US-KS",
+                "US-KY", "US-MA", "US-MD", "US-ME", "US-MI", "US-MN", "US-MO", "US-ND", "US-NE",
+                "US-NH", "US-NJ", "US-NY", "US-OH", "US-OK", "US-PA", "US-RI", "US-SD", "US-VA",
+                "US-VT", "US-WI", "US-WV", "US-WY"
             ]
         );
         // A federal row that names no road at all (fra:413953G in Oklahoma,

@@ -289,13 +289,18 @@ came out with every leg unchanged.
   is the leg's road within 0.05 mile of the node. Service, path and
   frontage ways never count, and a road that only crosses the leg counts
   for nothing. A match that holds only by such a road says
-  `road_followed`. The follows are kept in `osm-railway.json.gz`
+  `road_followed` and the metres followed, so it can be judged again
+  without the planet cut. Calibrated on 4,070 nodes where the leg's own
+  ways name the road (batch 3 report): at 40 m the follow names that road
+  at 83 in 100 and names nothing at 7; the shortest real gains, Vineland's
+  Wood and Elmer Streets, follow 40 m, and the next is 65 m. The follows are kept in `osm-railway.json.gz`
   (`leg_follows`) where they add a ref or name the leg's own ways do not
   give, so `--check` runs offline.
 - Two records at one place: a record on this carriageway before one by
   the other, a text match before a map test, then a counted row before
-  one with no trains, and a road before a bike path (director,
-  2026-12-30: Mansfield keeps fra:502661F, Madison fra:391714S).
+  one with no trains, a road before a bike path, then the row nearer the
+  leg's line, on the road the line drives (director, 2026-12-30:
+  Mansfield keeps fra:502661F, Madison fra:391714S, Kenosha fra:176844Y).
 
 ### Size
 

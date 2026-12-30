@@ -84,3 +84,33 @@ pub fn spread(export: &mut Export) -> (Vec<(String, usize)>, Vec<String>) {
     }
     (touched, left)
 }
+
+/// The figures that decide a railroad's verdict, for the batch reports:
+/// each piece that states a passenger figure, as `trains/passenger kind`,
+/// grouped with a count, and how many pieces state none.
+pub fn figures(export: &Export, op: &str) -> String {
+    let mut seen: BTreeMap<String, usize> = BTreeMap::new();
+    let mut none = 0;
+    for s in export
+        .segments
+        .iter()
+        .filter(|s| s.operator.as_deref() == Some(op))
+    {
+        match s.trains_per_day.as_ref() {
+            Some(t) if t.passenger.is_some() => {
+                let all = t.day.unwrap_or(0.0) + t.night.unwrap_or(0.0);
+                let p = t.passenger.unwrap_or(0.0);
+                let kind = format!("{:?}", t.kind).to_lowercase();
+                let mark = if marked(s) { " tourist" } else { "" };
+                *seen.entry(format!("{all}/{p} {kind}{mark}")).or_default() += 1;
+            }
+            _ => none += 1,
+        }
+    }
+    let mut out: Vec<String> = seen
+        .into_iter()
+        .map(|(k, n)| format!("{n} x {k}"))
+        .collect();
+    out.push(format!("{none} state no passenger figure"));
+    out.join("; ")
+}

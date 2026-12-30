@@ -251,8 +251,12 @@ pub fn map_test(c: &CrossingOut, leg: &RoadAt, nodes: &[NodeWays]) -> MapTest {
             }
             match way_matches_in(&own, &r[0], &r[1], canadian) {
                 RoadMatch::No => {}
-                RoadMatch::Followed(_) => {
-                    found = Some((ri, "road_followed", 0.0));
+                RoadMatch::Followed(d) => {
+                    let len = d
+                        .rsplit_once("; followed ")
+                        .and_then(|(_, l)| l.trim_end_matches(" m").parse::<f64>().ok())
+                        .unwrap_or(0.0);
+                    found = Some((ri, "road_followed", len));
                     break;
                 }
                 _ => {
@@ -386,10 +390,10 @@ pub fn settle(
                         ", a variant of the leg's route, its node {line_m:.0} m from the leg's \
                          line"
                     ),
-                    "road_followed" => {
-                        ", the road the leg's archived line follows here (road_followed)"
-                            .to_string()
-                    }
+                    "road_followed" => format!(
+                        ", the road the leg's archived line follows here for {follow_m:.0} m \
+                         (road_followed)"
+                    ),
                     "name_by_slack" => {
                         ", the name the leg carries here only across a gap in its way list \
                          (name_by_slack)"
@@ -433,7 +437,7 @@ pub fn settle(
     // Rows the map's test kept at one place: the best by the same rank as
     // `settle::resolve_same_place`, and none beside a text match.
     let mut order: Vec<usize> = (0..result.crossings.len()).collect();
-    order.sort_by_key(|&i| super::settle::place_rank(&result.crossings[i]));
+    order.sort_by_key(|&i| super::settle::place_rank(&result.crossings[i], &result.rows));
     let mut kept: Vec<usize> = Vec::new();
     let mut gone: Vec<(String, String)> = Vec::new();
     for i in order {

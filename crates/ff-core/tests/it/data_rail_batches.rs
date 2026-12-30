@@ -267,3 +267,44 @@ fn the_i25_frontage_crossings_stay_off() {
         }
     }
 }
+
+/// Batch 3. Church Street (NH 12A) in Keene crosses the New England
+/// Central at grade with gates, 4 trains a day.
+#[test]
+fn batch_3_keene_church_street_crossing_blocks() {
+    let r = rail("keene_nh_us", "rutland_vt_us");
+    let c = r
+        .crossings
+        .iter()
+        .find(|c| c.id == "fra:052767G")
+        .expect("fra:052767G");
+    assert!((c.at_mi - 22.92).abs() < 0.2, "{c:?}");
+    assert_eq!(c.line.trains_day + c.line.trains_night, 4.0);
+    assert_eq!(c.line.operator, "NECR");
+}
+
+/// Batch 3. The Vermont Railway goes over the road south of Burlington:
+/// the track is on the bridge.
+#[test]
+fn batch_3_vermont_railway_bridges_the_road_south_of_burlington() {
+    let r = rail("burlington_vt_us", "albany_ny_us");
+    let s = r
+        .separations
+        .iter()
+        .find(|s| s.id == "fra:851378G")
+        .expect("fra:851378G");
+    assert!((s.at_mi - 21.69).abs() < 0.2 && s.rail_over, "{s:?}");
+}
+
+/// Two counted road rows at one place: the one nearer the leg's line, on
+/// the road the line drives, is kept (director, 2026-12-30, Kenosha).
+#[test]
+fn the_row_on_the_road_the_line_drives_wins_its_place() {
+    let r = rail("kenosha_wi_us", "milwaukee_wi_us");
+    assert!(
+        r.crossings.iter().any(|c| c.id == "fra:176844Y"),
+        "{:?}",
+        r.crossings
+    );
+    assert!(!r.crossings.iter().any(|c| c.id == "fra:176843S"));
+}
