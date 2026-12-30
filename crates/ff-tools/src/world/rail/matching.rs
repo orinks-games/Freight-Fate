@@ -516,13 +516,17 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
             match c.position {
                 Position::AtGrade => {
                     if !c.may_block {
-                        out.rows.push(row(
-                            "left off",
-                            "the export names its road only by name, and no federal record \
-                             names the leg's road here"
-                                .into(),
-                            at_mi,
-                        ));
+                        let suspect = c.note.as_deref().filter(|n| n.contains("suspect"));
+                        out.rows.push(match suspect {
+                            Some(n) => row("conflict", n.to_string(), at_mi),
+                            None => row(
+                                "left off",
+                                "the export names its road only by name, and no federal \
+                                 record names the leg's road here"
+                                    .into(),
+                                at_mi,
+                            ),
+                        });
                         continue;
                     }
                     if c.access != Access::Public {

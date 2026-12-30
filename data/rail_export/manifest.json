@@ -5,31 +5,31 @@
   "regions": [
     {
       "crossings": 940,
-      "file": "CA-SK.jsonl",
+      "file": "CA-SK.jsonl.gz",
       "id": "CA-SK",
       "note": "Built by cargo tools rail-export-sample from NTAD's North American rail lines and Transport Canada's Grade Crossings Inventory, clipped to 1000 m of a trucking leg. No grade separations, no OpenStreetMap ways and no structures; segment links, usage and line counts are derived, and the day and night split of each daily count is assumed.",
       "segments": 2271,
-      "sha256": "103b560829638c19cd6a378a59e2c8a3f66001c4f4fb89f407aa5d8f96dbbed9",
+      "sha256": "9d2a0645d3bd21be5325324e466202364423e8e6c85c89081eec48564efe0462",
       "status": "partial",
       "verified": "2026-12-30"
     },
     {
       "crossings": 1590,
-      "file": "US-KS.jsonl",
+      "file": "US-KS.jsonl.gz",
       "id": "US-KS",
       "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
       "segments": 2040,
-      "sha256": "3b10fe0538c08bf6763ebf7c0ced7ab09492fcd3b41184571bd072edda06a96a",
+      "sha256": "593957a8b21c6db679a92a96d99de5cd5d3c85bf142e97105cbc47be1a6e7c62",
       "status": "partial",
       "verified": "2026-12-30"
     },
     {
       "crossings": 712,
-      "file": "US-NE.jsonl",
+      "file": "US-NE.jsonl.gz",
       "id": "US-NE",
       "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
       "segments": 1109,
-      "sha256": "ad4711662b053604badfd51a3efcad91660569da20624d89025e4874f1923bc3",
+      "sha256": "d71626f0033fe2dd9313c4d2bc65d7bc149d7709a9eaa0a649b065d2f33f7551",
       "status": "partial",
       "verified": "2026-12-30"
     }
@@ -58,5 +58,22 @@
       "url": "https://open.canada.ca/data/dataset/d0f54727-6c0b-4e5a-aa04-ea1463cf9f4c"
     }
   ],
-  "synthetic": false
+  "synthetic": false,
+  "trim": {
+    "arc_points": {
+      "after_cut": 20003,
+      "before_cut": 22128
+    },
+    "checked_by": "cargo tools rail-layer --export data/rail_export --check (the legs it would write are byte-identical to the stored ones)",
+    "command": "cargo tools rail-export-sample --states NE,KS,SK --tc-inventory <the inventory CSV, from its url> --clip-m 1000",
+    "rows_kept": {
+      "crossings": 3242,
+      "segments": 5420
+    },
+    "rows_read": {
+      "crossings": 17648,
+      "segments": 18202
+    },
+    "rule": "segments whose line comes within 1000 m of a trucking leg, cut to the stretch within 1500 m of one; crossings within 1000 m of a leg and linked to such a segment; everything else is dropped"
+  }
 }

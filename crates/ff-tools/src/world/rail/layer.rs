@@ -436,9 +436,19 @@ impl Totals {
                 "on another road".to_string()
             } else if row.reason.starts_with("same place") {
                 "same place as another record".to_string()
-            } else if row.reason.contains("on which is on top") {
-                "conflict: two records disagree on which is on top; the federal or first one kept"
+            } else if row.reason.contains("no third reading") {
+                "conflict: two sources disagree on which is on top and no third settles it; \
+                 kept as assumed"
                     .to_string()
+            } else if row.reason.contains("on which is on top") {
+                "conflict: outvoted on which is on top by the other sources here".to_string()
+            } else if row.reason.starts_with("names another road") {
+                "names another road; a record here names the leg's road".to_string()
+            } else if row
+                .reason
+                .starts_with("OpenStreetMap has no level crossing")
+            {
+                "Transport Canada row with no OpenStreetMap level crossing within 60 m".to_string()
             } else if row.reason.starts_with("conflict: disagrees") {
                 "conflict: at grade, where a record says separated; nothing blocks".to_string()
             } else if row.reason.starts_with("OpenStreetMap calls") {
@@ -523,7 +533,13 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "federal",
                 "osm-railway",
             ],
-            flags: &["write", "synthetic", "fetch-way-tags", "fetch-osm-railway"],
+            flags: &[
+                "write",
+                "check",
+                "synthetic",
+                "fetch-way-tags",
+                "fetch-osm-railway",
+            ],
         },
     )
     .map_err(|e| format!("{e}\n{USAGE}"))?;
@@ -801,8 +817,23 @@ pub fn main(argv: &[String]) -> Result<i32> {
              crosses the leg's line within 60 m.",
         ),
     );
-    if !only.is_some() && args.flag("write") {
+    let check = args.flag("check");
+    if !only.is_some() && (args.flag("write") || check) {
         run.world.insert(META_KEY, Value::Object(meta));
+    }
+    if check {
+        // What --write would change, written nowhere: proof that a new
+        // export (a trimmed one) leaves the stored legs as they are.
+        let changed = crate::world::changed_files(&run.world, &crate::world::source_root());
+        if changed.is_empty() {
+            println!("the stored legs are what this export writes, byte for byte");
+            return Ok(0);
+        }
+        for p in &changed {
+            println!("  would change {}", p.display());
+        }
+        println!("{} source file(s) would change", changed.len());
+        return Ok(1);
     }
     run.finish(args.flag("write"))
 }
@@ -820,6 +851,15 @@ fn print_locomotive(dir: &Path, r: &super::locomotive::Report) {
         r.segments,
         r.crossings,
         r.may_block
+    );
+    if !r.unread_traffic.is_empty() {
+        let mut w: Vec<_> = r.unread_traffic.iter().collect();
+        w.sort();
+        println!("  traffic words this reader does not know, read as no trains: {w:?}");
+    }
+    println!(
+        "  level records the export marks suspect, listed as conflicts: {}",
+        r.suspect
     );
     if r.federal_linked + r.federal_unlinked > 0 {
         println!(

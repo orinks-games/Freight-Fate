@@ -462,3 +462,73 @@ fn where_the_federal_inventory_and_the_export_disagree_with_no_third_reading_it_
     let row = out.rows.iter().find(|r| r.id == "ovx:rd").unwrap();
     assert_eq!(row.verdict, "conflict", "{row:?}");
 }
+
+/// 1.2.0: `not_operating`, a traffic word no version has yet, `gauges_mm`,
+/// and `suspect` level records, one alone and one beside a rail_over
+/// record.
+fn sample_1_2() -> tempfile::TempDir {
+    let mut dual = across("sp", 0.54, "freight");
+    dual["rail"]["gauges_mm"] = json!([1435, 1000]);
+    let segments = vec![
+        across("no", 0.51, "not_operating"),
+        across("new", 0.52, "teleporting"),
+        dual,
+        across("sps", 0.56, "freight"),
+    ];
+    let mut alone = level("sp", 0.54, "sp", "trunk");
+    alone["suspect"] = json!(true);
+    let mut beside = level("sps", 0.56, "sps", "motorway");
+    beside["suspect"] = json!(true);
+    let crossings = vec![
+        alone,
+        beside,
+        separated("spo", 0.56002, "sps", "rail_over", None),
+    ];
+    let dir = tempfile::tempdir().unwrap();
+    write_export(dir.path(), "1.2.0", &segments, &crossings);
+    dir
+}
+
+#[test]
+fn version_1_2_new_traffic_words_carry_no_trains_and_suspect_level_records_never_block() {
+    let dir = sample_1_2();
+    let (export, report) = read_locomotive(dir.path()).unwrap();
+    assert!(export.refused.is_empty(), "{:?}", export.refused);
+    let seg = |id: &str| &export.segments[export.segment_index[id]];
+    assert_eq!(seg("ovs:no").traffic, Traffic::OutOfUse, "not_operating");
+    assert_eq!(
+        seg("ovs:new").traffic,
+        Traffic::OutOfUse,
+        "a word this reader does not know"
+    );
+    assert_eq!(report.unread_traffic.get("teleporting"), Some(&1));
+    assert!(!report.unread_traffic.contains_key("not_operating"));
+    assert_eq!(seg("ovs:sp").gauge_mm, Some(1435.0), "gauges_mm is ignored");
+    assert_eq!(report.suspect, 2);
+
+    let out = match_leg(&Index::new(&export), &road(), &highway_one);
+    assert!(out.crossings.is_empty());
+    let row = out.rows.iter().find(|r| r.id == "ovc:sp").unwrap();
+    assert_eq!(row.verdict, "conflict", "{row:?}");
+    // A suspect level record does not stop the separation beside it.
+    assert!(out
+        .separations
+        .iter()
+        .any(|s| s.id == "ovx:spo" && s.rail_over));
+
+    // A federal record at the same place blocks only when it names the
+    // leg's road.
+    for (road_name, blocks) in [("SYNTHETIC HIGHWAY 1", true), ("ECK ROAD", false)] {
+        let (mut export, mut report) = read_locomotive(dir.path()).unwrap();
+        let mut fed = federal_at(0.54, "fra:sp");
+        fed.crossings[0].road.name = Some(road_name.to_string());
+        add_federal(&mut export, &fed, &mut report);
+        let out = match_leg(&Index::new(&export), &road(), &highway_one);
+        assert_eq!(
+            out.crossings.iter().any(|c| c.id == "fra:sp"),
+            blocks,
+            "{road_name}: {:#?}",
+            out.rows
+        );
+    }
+}

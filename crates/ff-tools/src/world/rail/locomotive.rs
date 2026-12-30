@@ -188,6 +188,10 @@ struct LocoCrossing {
     lon: f64,
     road: LocoRoad,
     rail: Track,
+    /// 1.2.0: a level record on a motorway or trunk that may be a mapping
+    /// mistake.
+    #[serde(default)]
+    suspect: bool,
 }
 
 /// What the reader did, for the report.
@@ -197,6 +201,12 @@ pub struct Report {
     pub crossings: usize,
     /// Segments by their traffic word as the export gives it.
     pub traffic: HashMap<String, usize>,
+    /// Segments whose traffic word this reader does not know, by word:
+    /// read as no trains.
+    pub unread_traffic: HashMap<String, usize>,
+    /// Level records the export marks `suspect` (1.2.0): listed as
+    /// conflicts.
+    pub suspect: usize,
     /// Crossings left out, by reason.
     pub left_out: HashMap<String, usize>,
     /// Crossings that may block a road (the road carries a route number or
@@ -259,6 +269,17 @@ fn read_tile(dir: &Path, tile: &Tile) -> Result<String> {
     Ok(text)
 }
 
+/// The traffic words this reader knows (1.2.0).
+pub const KNOWN_TRAFFIC: &[&str] = &[
+    "freight",
+    "shared",
+    "passenger",
+    "heritage",
+    "not_operating",
+    "out_of_use",
+    "unknown",
+];
+
 fn traffic_of(activity: &str, track: &str, state: Option<&str>) -> Traffic {
     if track == "out_of_use" || state.is_some_and(|s| s != "in_use") {
         return Traffic::OutOfUse;
@@ -267,10 +288,16 @@ fn traffic_of(activity: &str, track: &str, state: Option<&str>) -> Traffic {
         "freight" => Traffic::Freight,
         "shared" => Traffic::Shared,
         "passenger" => Traffic::PassengerOnly,
-        "out_of_use" => Traffic::OutOfUse,
+        // 1.2.0: a cited document says no trains run.
+        "out_of_use" | "not_operating" => Traffic::OutOfUse,
         // `unknown` must never be shown as active, and heritage lines run
         // too seldom to stop a truck.
-        _ => Traffic::Uncertain,
+        "unknown" | "heritage" => Traffic::Uncertain,
+        // A word a later minor version adds: no trains, and the federal
+        // layer cannot raise it (it is kept as out of use), so a new word
+        // can neither fail the read nor run trains by accident. Counted in
+        // `Report::unread_traffic`.
+        _ => Traffic::OutOfUse,
     }
 }
 
@@ -401,6 +428,12 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
                 .traffic
                 .entry(s.activity.traffic.clone())
                 .or_default() += 1;
+            if !KNOWN_TRAFFIC.contains(&s.activity.traffic.as_str()) {
+                *report
+                    .unread_traffic
+                    .entry(s.activity.traffic.clone())
+                    .or_default() += 1;
+            }
             // The trucking map keeps lines as [lat, lon].
             let line: Vec<[f64; 2]> = s.geometry.iter().map(|p| [p[1], p[0]]).collect();
             let len = length_m(&line);
@@ -572,6 +605,19 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
                             "conflict: the export says level, and its track is {} here",
                             if over { "on a bridge" } else { "in a tunnel" }
                         )),
+                    )
+                }
+                (None, None) if c.suspect => {
+                    report.suspect += 1;
+                    (
+                        Position::AtGrade,
+                        Confidence::Read,
+                        Some(
+                            "conflict: the export marks this level crossing suspect (a \
+                             motorway or trunk); nothing blocks here unless a federal record \
+                             names the leg's road"
+                                .to_string(),
+                        ),
                     )
                 }
                 (None, None) => (Position::AtGrade, Confidence::Read, None),
