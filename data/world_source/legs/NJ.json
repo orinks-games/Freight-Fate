@@ -7248,24 +7248,14 @@
         "rail": {
           "crossings": [
             {
-              "at_mi": 9.73,
+              "at_mi": 9.74,
               "id": "fra:586688W",
               "warning": "lights",
               "horn": "sounded",
-              "angle_deg": 91.6,
+              "angle_deg": 95.0,
               "road": "US-40 / EAST AVENUE",
               "line": "ovs:47eeaa93-ab72-4e9a-a4c2-0742b15725e4 freight tracks=1 day=0 night=0 trains=read mph=20 speed=read op=SLRS",
-              "matched": "ref US-40, and the map's level crossing ovc:d372cc6d-d5c0-463a-a8b8-2fc5e7a437d4 by way 11757436; position derived from the map's level crossing (OpenStreetMap node 3190500695) 1 m from the record and 1 m from the leg's line, since the track is drawn off here"
-            },
-            {
-              "at_mi": 33.9,
-              "id": "fra:586342U",
-              "warning": "gates",
-              "horn": "sounded",
-              "angle_deg": 89.9,
-              "road": "LS / LANDIS AVENUE",
-              "line": "ovs:e59e27a9-9dab-45fb-8e1e-1d1e20ba49a6:0 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read traffic_kind=assumed traffic_confidence=high",
-              "matched": "name LANDIS AVE, and the map's level crossing ovc:45ed5546-0700-4d80-b0fc-0ddc8ba29831 by name LANDIS AVE; it blocks the other carriageway, and OpenStreetMap has a level crossing on this one, 0 m from its line and 0 m from where it meets the record's track (read)"
+              "matched": "ref US-40, and the map's level crossing ovc:d372cc6d-d5c0-463a-a8b8-2fc5e7a437d4 by way 11757436; position derived from the map's level crossing (OpenStreetMap node 3190500695) 1 m from the record: the leg's line crosses the map's track 1 m from the node, since the federal track is drawn off here"
             }
           ],
           "separations": [
@@ -31838,16 +31828,6 @@
               "road": "US-40 / HARDING HIGHWAY",
               "line": "ovs:b952cbe9-57c1-4e61-865d-b88c2c78d2f4 shared tracks=1 day=0 night=0 trains=read mph=25 speed=read traffic_kind=assumed",
               "matched": "ref US-40, and the map's level crossing ovc:b1cf60c7-32b8-4c31-bf59-66f80535b34b by ref US-40"
-            },
-            {
-              "at_mi": 68.99,
-              "id": "fra:586342U",
-              "warning": "gates",
-              "horn": "sounded",
-              "angle_deg": 1.4,
-              "road": "LS / LANDIS AVENUE",
-              "line": "ovs:e59e27a9-9dab-45fb-8e1e-1d1e20ba49a6:0 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read traffic_kind=assumed traffic_confidence=high",
-              "matched": "name LANDIS AVE, and the map's level crossing ovc:45ed5546-0700-4d80-b0fc-0ddc8ba29831 by name LANDIS AVE; position derived from the map's level crossing (OpenStreetMap node 103638597) 1 m from the record and 20 m from the leg's line, since the track is drawn off here"
             }
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",

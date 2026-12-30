@@ -16,3 +16,12 @@ Source for every OpenStreetMap entry: the OpenStreetMap API, read for the
 review on 2026-12-30 (ODbL, © OpenStreetMap contributors). Transport Canada
 inventory: open.canada.ca dataset d0f54727-6c0b-4e5a-aa04-ea1463cf9f4c,
 2023 update.
+
+## Crossings the leg drives over that fail a rule by their own place
+
+The leg really crosses the track here, but the federal row does not pass
+every rule at its own place, so nothing is attached.
+
+| Place | Leg and mile | Federal row | Why it is not attached | Found |
+|---|---|---|---|---|
+| Elmer Street at the Millville Industrial Track, Vineland NJ (OpenStreetMap node 103573272) | Carneys Point to Vineland, mile 33.9 | fra:586343B, Elmer Street, lights, 1 train a day | The row names Elmer Street, and the leg's road there is stored as US-40 with no Elmer Street name, so the road does not match. | review of 54f24218, 2026-12-30 |

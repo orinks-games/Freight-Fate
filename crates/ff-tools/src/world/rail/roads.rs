@@ -298,6 +298,9 @@ pub struct RoadAt {
     pub names: BTreeSet<String>,
     /// The OpenStreetMap ways the leg follows here.
     pub ways: BTreeSet<i64>,
+    /// Every way the leg follows here is one-way: one carriageway of a
+    /// divided road (or a one-way street).
+    pub oneway: bool,
 }
 
 impl RoadAt {

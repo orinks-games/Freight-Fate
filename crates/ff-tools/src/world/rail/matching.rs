@@ -120,6 +120,10 @@ pub struct CrossingOut {
     /// crossing on this one (`rail-layer`, [`CARRIAGEWAY_LEVEL_M`]). Not
     /// stored.
     pub other_carriageway: bool,
+    /// Every OpenStreetMap way the leg follows at the record is one-way:
+    /// the map shows the road divided here. The other carriageway's rule
+    /// needs it (director, 2026-12-30). Not stored.
+    pub divided: bool,
     /// For the other carriageway: where this one crosses the record's
     /// track, and this carriageway's line through it, `(lat, lon)`.
     /// Not stored.
@@ -599,7 +603,7 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
             let mut node_note: Option<String> = None;
             let found = match hit.filter(|(d, _)| *d <= tol) {
                 Some(h) => Some(h),
-                None => node_place(c, seg, &road, &plane, p).map(|(inter, note)| {
+                None => node_place(c, export, &road, &plane, p).map(|(inter, note)| {
                     node_inter = inter;
                     node_note = Some(note);
                     (0.0, &mut node_inter)
@@ -757,8 +761,16 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                     // side: the archive's points can lie further apart than
                     // the reach.
                     let near_span = if other_carriageway {
+                        // The leg's line within a quarter mile of where it
+                        // meets the record's track, a point beyond each end.
                         let i = road.project(hit_xy).2;
-                        i.saturating_sub(1)..(i + 3).min(road.xy.len())
+                        let mi = &road.route.cum_mi;
+                        let here = mi[i.min(mi.len() - 1)];
+                        let lo = (0..=i).rev().find(|&k| here - mi[k] > 0.25).unwrap_or(0);
+                        let hi = (i..mi.len())
+                            .find(|&k| mi[k] - here > 0.25)
+                            .map_or(road.xy.len(), |k| k + 1);
+                        lo..hi.max(i + 3).min(road.xy.len())
                     } else {
                         0..0
                     };
@@ -779,6 +791,7 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                             },
                         ),
                         other_carriageway,
+                        divided: road_at(at_mi).oneway,
                         cross_at,
                         near_road: near_span
                             .clone()
@@ -899,7 +912,7 @@ fn derived_reason(seg: &Segment, it: &Inter) -> &'static str {
 /// how it was found.
 fn node_place(
     c: &Crossing,
-    seg: &Segment,
+    export: &Export,
     road: &Road,
     plane: &Plane,
     rec: (f64, f64),
@@ -912,37 +925,58 @@ fn node_place(
     let node = m.osm_node?;
     let xy = plane.xy(m.at.0, m.at.1);
     let from_rec = dist(xy, rec);
-    let (on, mile, i) = road.project(xy);
+    let (on, _, _) = road.project(xy);
     if on > ON_CARRIAGEWAY_M || from_rec > NODE_AT_RECORD_M || road.xy.len() < 2 {
         return None;
     }
-    let track: Vec<(f64, f64)> = seg.line.iter().map(|q| plane.xy(q[0], q[1])).collect();
-    let angle = if track.len() >= 2 {
-        let (_, j, _, _) = nearest_on(&track, xy);
-        let j = j.min(track.len() - 2);
-        let k = i.min(road.xy.len() - 2);
-        crossing_angle(
-            heading(road.xy[k], road.xy[k + 1]),
-            heading(track[j], track[j + 1]),
-        )
-    } else {
-        90.0
-    };
+    // Nearness is never enough (director, 2026-12-30): the leg's own line
+    // must cross the map's track, the way the node sits on, and the node
+    // must lie within `crossing_reach` of that crossing. A leg that ends or
+    // turns away short of the track gets nothing.
+    let track = seg_xy(
+        plane,
+        &export.segments[*export.segment_index.get(&m.segment)?],
+    );
+    let hit = road_crossings(road, &track)
+        .into_iter()
+        .map(|it| (dist(it.xy, xy), it))
+        .filter(|(d, _)| *d <= super::osm_state::crossing_reach(on))
+        .min_by(|a, b| a.0.total_cmp(&b.0))?;
+    let (from_node, inter) = hit;
     Some((
-        Inter {
-            seg: 0,
-            seg_m: 0.0,
-            at_mi: mile,
-            xy,
-            angle,
-            explained: false,
-        },
+        inter,
         format!(
             "position derived from the map's level crossing (OpenStreetMap node {node}) \
-             {from_rec:.0} m from the record and {on:.0} m from the leg's line, since the track \
-             is drawn off here"
+             {from_rec:.0} m from the record: the leg's line crosses the map's track \
+             {from_node:.0} m from the node, since the federal track is drawn off here"
         ),
     ))
+}
+
+/// Every place the road's line crosses this track line.
+fn road_crossings(road: &Road, line: &[(f64, f64)]) -> Vec<Inter> {
+    let mut out = Vec::new();
+    for j in 1..line.len() {
+        let (c, d) = (line[j - 1], line[j]);
+        for i in 1..road.xy.len() {
+            let (a, b) = (road.xy[i - 1], road.xy[i]);
+            // The leg must go on past the track: a crossing at its very
+            // end is no crossing.
+            let ends =
+                |t: f64| (i == 1 && t <= 1e-6) || (i == road.xy.len() - 1 && t >= 1.0 - 1e-6);
+            if let Some((t, _)) = seg_intersect(a, b, c, d).filter(|(t, _)| !ends(*t)) {
+                out.push(Inter {
+                    seg: 0,
+                    seg_m: 0.0,
+                    at_mi: road.mile_at(i - 1, t),
+                    xy: (a.0 + t * (b.0 - a.0), a.1 + t * (b.1 - a.1)),
+                    angle: crossing_angle(heading(a, b), heading(c, d)),
+                    explained: false,
+                });
+            }
+        }
+    }
+    out
 }
 
 pub(super) fn line_key(s: &Segment) -> String {

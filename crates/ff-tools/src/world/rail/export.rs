@@ -331,6 +331,8 @@ pub struct MapSide {
     /// none where the tags leave it open.
     pub warning: Option<&'static str>,
     pub osm_node: Option<i64>,
+    /// The map's track the crossing is on.
+    pub segment: String,
     /// Where it stands, `(lat, lon)`: within 1 m of its node.
     pub at: (f64, f64),
     /// Linked by the DOT number in its tags, not by place.

@@ -14,6 +14,17 @@ use crate::util::{self, Result};
 pub struct WayTags {
     pub reference: String,
     pub name: String,
+    /// `oneway=yes`, `-1`, `true` or `1`: one carriageway of a divided road,
+    /// or a one-way street.
+    pub oneway: bool,
+    /// Whether `oneway` was read: kept files from before 2026-12-30 hold
+    /// only `ref` and `name`.
+    pub oneway_read: bool,
+}
+
+/// Whether a way's `oneway` tag makes it one-way.
+pub fn is_oneway(tag: &str) -> bool {
+    matches!(tag, "yes" | "-1" | "true" | "1")
 }
 
 /// The kept OpenStreetMap tags of the ways the legs near an export use,
@@ -56,7 +67,8 @@ fn write_kept(path: &Path, text: &str) -> Result<()> {
     }
 }
 
-const WAY_TAGS_SOURCE: &str = "OpenStreetMap API /api/0.6/ways.json: the ref and name tags of \
+const WAY_TAGS_SOURCE: &str =
+    "OpenStreetMap API /api/0.6/ways.json: the ref, name and oneway tags of \
     each way a leg's lane segments name, for the legs that pass through the export's area";
 const WAY_TAGS_LICENCE: &str = "ODbL-1.0, © OpenStreetMap contributors";
 
@@ -85,6 +97,8 @@ pub fn load_way_tags(path: &Path) -> BTreeMap<i64, WayTags> {
                     WayTags {
                         reference: s("ref"),
                         name: s("name"),
+                        oneway: t.get("oneway").and_then(|x| x.as_bool()).unwrap_or(false),
+                        oneway_read: t.get("oneway").is_some(),
                     },
                 );
             }
@@ -108,7 +122,7 @@ pub fn save_way_tags(
 ) -> Result<()> {
     let mut lines = Vec::new();
     for (id, t) in tags.iter().filter(|(id, _)| keep.contains(id)) {
-        let v = serde_json::json!({"ref": t.reference, "name": t.name});
+        let v = serde_json::json!({"ref": t.reference, "name": t.name, "oneway": t.oneway});
         lines.push(format!("    \"{id}\": {v}"));
     }
     let head =
@@ -161,7 +175,13 @@ pub fn fetch_way_tags(ids: &[i64], into: &mut BTreeMap<i64, WayTags>) -> Result<
                     match get(&[id])? {
                         Some(v) => each.push(v),
                         None => {
-                            into.insert(id, WayTags::default());
+                            into.insert(
+                                id,
+                                WayTags {
+                                    oneway_read: true,
+                                    ..WayTags::default()
+                                },
+                            );
                         }
                     }
                 }
@@ -179,6 +199,8 @@ pub fn fetch_way_tags(ids: &[i64], into: &mut BTreeMap<i64, WayTags>) -> Result<
                     WayTags {
                         reference: tag("ref"),
                         name: tag("name"),
+                        oneway: is_oneway(&tag("oneway")),
+                        oneway_read: true,
                     },
                 );
                 fetched += 1;

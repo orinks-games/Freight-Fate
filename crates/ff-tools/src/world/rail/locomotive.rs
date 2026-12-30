@@ -722,8 +722,10 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
             // Its own map facts, for linking a federal row to it.
             let me = out.crossings.len() - 1;
             let road = out.crossings[me].road.clone();
+            let segment = out.crossings[me].segment.clone();
             out.crossings[me].map = Some(MapSide {
                 id: c.id.clone(),
+                segment,
                 road,
                 warning,
                 osm_node: c.osm_node_id,

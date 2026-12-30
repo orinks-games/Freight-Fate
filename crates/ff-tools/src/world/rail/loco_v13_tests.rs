@@ -166,26 +166,36 @@ fn evidence_traffic_is_assumed_for_now() {
 /// nowhere; the federal row names the road and pairs with the map's level
 /// crossing, whose OpenStreetMap node lies on the leg. The node places the
 /// crossing (reviewer's finding at fra:140760B, Lancaster Pike, DE 41).
-#[test]
-fn a_federal_row_whose_track_is_drawn_off_is_placed_at_the_maps_node() {
+/// The federal row lies on a short spur that never reaches the road; the
+/// map's level crossing is on the main track beside it, which the road
+/// crosses. The row is placed where the leg's line crosses that track.
+fn drawn_off(road: &crate::world::layers::Route) -> LegRail {
     let dir = tempfile::tempdir().unwrap();
     let mut c = level_13("n", 0.51, &[77], "Main Street", json!(null), json!(null));
-    c["rail"]["segment_ids"] = json!(["short"]);
+    c["rail"]["segment_ids"] = json!(["main"]);
     write_export(
         dir.path(),
         "1.3.0",
-        &[super::locomotive_tests::track(
-            "short",
-            vec![[0.51, 0.51], [0.5002, 0.51]],
-            "freight",
-            "main",
-        )],
+        &[
+            super::locomotive_tests::track(
+                "spur",
+                vec![[0.5003, 0.5101], [0.5001, 0.5101]],
+                "freight",
+                "main",
+            ),
+            across("main", 0.51, "freight"),
+        ],
         &[c],
     );
     let (mut e, mut report) = read_locomotive(dir.path()).unwrap();
-    let fed = federal_at(0.50005, 0.51, "fra:000002B", "SYNTHETIC HIGHWAY 1");
+    let fed = federal_at(0.50015, 0.5101, "fra:000002B", "SYNTHETIC HIGHWAY 1");
     add_federal(&mut e, &fed, &mut report);
-    let out = match_leg(&Index::new(&e), &road(), &on_way_77);
+    match_leg(&Index::new(&e), road, &on_way_77)
+}
+
+#[test]
+fn a_federal_row_whose_track_is_drawn_off_is_placed_at_the_maps_node() {
+    let out = drawn_off(&road());
     assert_eq!(out.crossings.len(), 1, "{:#?}", out.rows);
     let x = &out.crossings[0];
     assert_eq!(x.id, "fra:000002B");
@@ -197,6 +207,23 @@ fn a_federal_row_whose_track_is_drawn_off_is_placed_at_the_maps_node() {
     let mile = (0.51 - 0.50) * 111_319.5 / crate::world::osm::geo::M_PER_MI;
     assert!((x.at_mi - mile).abs() < 0.02, "{} {mile}", x.at_mi);
     assert!(x.line.day + x.line.night > 0.0);
+}
+
+/// The same place, on a leg that ends 20 m short of the track (Vineland,
+/// fra:586342U): the node is beside the leg's line, but the leg never
+/// crosses the track, so nothing is attached.
+#[test]
+fn a_leg_ending_short_of_the_track_gets_nothing_from_a_node_beside_it() {
+    use crate::world::layers::Route;
+    use crate::world::osm::geo::M_PER_MI;
+    // To 20 m short of longitude 0.51.
+    let end = 0.51 - 20.0 / 111_319.5;
+    let mut pts: Vec<(f64, f64)> = (0..10).map(|i| (0.5, 0.50 + i as f64 * 0.001)).collect();
+    pts.push((0.5, end));
+    let line = crate::world::osm::geo::LegLine::new(pts);
+    let miles = line.length_m() / M_PER_MI;
+    let out = drawn_off(&Route::new(&line, miles));
+    assert!(out.crossings.is_empty(), "{:#?}", out.crossings);
 }
 
 /// Locomotive calls the track heritage and the federal line under it

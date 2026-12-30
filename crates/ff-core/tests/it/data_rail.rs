@@ -503,3 +503,52 @@ fn a_freight_branch_has_no_passenger_trains() {
     assert_eq!(c.line.operator, "NCRC");
     assert_eq!(l.rail().passenger.get(&c.line.segment), None);
 }
+
+/// The Toms River to Vineland leg ends at Vineland's city point, 20 m east
+/// of the Millville track on Landis Avenue, and never crosses it: no
+/// crossing is attached at its end (fra:586342U was, by nearness alone).
+/// The Carneys Point leg leaves Landis Avenue short of the track too, and
+/// Landis Avenue is not divided there, so the row is not its crossing
+/// either.
+#[test]
+fn a_leg_that_ends_short_of_the_track_has_no_crossing_there() {
+    let w = world();
+    let r = rail(leg(w, "toms_river_nj_us", "vineland_nj_us"));
+    let end: Vec<_> = r.crossings.iter().filter(|c| c.at_mi > 68.0).collect();
+    assert!(end.is_empty(), "{end:?}");
+    let r = rail(leg(w, "carneys_point_nj_us", "vineland_nj_us"));
+    assert!(
+        r.crossings.iter().all(|c| c.id != "fra:586342U"),
+        "{:?}",
+        r.crossings
+    );
+}
+
+/// DE 41 at the Wilmington and Western: the row stands where the leg's
+/// line crosses the map's own track (the heritage line the map's level
+/// crossing is on), and is kept out of use, so the load screen drops it.
+/// Read from the stored leg.
+#[test]
+fn the_de_41_crossing_is_placed_by_the_maps_level_crossing() {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../data/world_source/legs/PA.json");
+    let v: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
+    let leg = v["legs"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|l| l["from"] == "lancaster_pa_us" && l["to"] == "wilmington_de_us")
+        .expect("the Lancaster to Wilmington leg");
+    let c = leg["corridor"]["rail"]["crossings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|c| c["id"] == "fra:140760B")
+        .expect("fra:140760B stored");
+    let at = c["at_mi"].as_f64().unwrap();
+    assert!((at - 41.88).abs() < 0.05, "{at}");
+    let line = c["line"].as_str().unwrap();
+    assert!(line.starts_with("ovs:d7bfd15d"), "{c}");
+    assert!(line.contains(" out_of_use "), "{c}");
+}

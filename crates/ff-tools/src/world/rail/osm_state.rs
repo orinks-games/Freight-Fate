@@ -81,6 +81,11 @@ pub struct Readings {
     /// [`CARRIAGEWAY_RECORD_M`] of it, `[lat, lon]`.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub level_nodes: BTreeMap<String, Vec<[f64; 2]>>,
+    /// The same places to the railway ways through those level crossing
+    /// nodes, each as `[lat, lon]` points: the map's track, which a leg's
+    /// line must cross for a node to place a crossing.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub level_tracks: BTreeMap<String, Vec<Vec<[f64; 2]>>>,
 }
 
 /// The director's reach (2026-12-30): a record blocks the other
@@ -250,7 +255,7 @@ pub fn fetch_level_nodes(places: &[(f64, f64)], into: &mut Readings, today: &str
     let mut asked = 0;
     for &p in places {
         let k = key(p);
-        if into.level_nodes.contains_key(&k) {
+        if into.level_nodes.contains_key(&k) && into.level_tracks.contains_key(&k) {
             continue;
         }
         let dlon = half / p.0.to_radians().cos().max(0.05);
@@ -275,6 +280,7 @@ pub fn fetch_level_nodes(places: &[(f64, f64)], into: &mut Readings, today: &str
             ));
         }
         let v: serde_json::Value = serde_json::from_slice(&r.body).map_err(|e| e.to_string())?;
+        into.level_tracks.insert(k.clone(), read_level_tracks(&v));
         into.level_nodes.insert(k, read_level_nodes(&v, p));
         asked += 1;
         std::thread::sleep(Duration::from_millis(300));
@@ -283,6 +289,51 @@ pub fn fetch_level_nodes(places: &[(f64, f64)], into: &mut Readings, today: &str
         into.read = today.to_string();
     }
     Ok(asked)
+}
+
+/// The railway ways through the answer's level crossing nodes, as the
+/// points the answer holds.
+fn read_level_tracks(v: &serde_json::Value) -> Vec<Vec<[f64; 2]>> {
+    let elements = v
+        .get("elements")
+        .and_then(|e| e.as_array())
+        .cloned()
+        .unwrap_or_default();
+    let mut nodes: BTreeMap<i64, [f64; 2]> = BTreeMap::new();
+    let mut level: BTreeSet<i64> = BTreeSet::new();
+    for e in elements.iter().filter(|e| e["type"] == "node") {
+        if let (Some(id), Some(lat), Some(lon)) =
+            (e["id"].as_i64(), e["lat"].as_f64(), e["lon"].as_f64())
+        {
+            nodes.insert(id, [lat, lon]);
+            if e["tags"]["railway"] == "level_crossing" {
+                level.insert(id);
+            }
+        }
+    }
+    let mut out: Vec<Vec<[f64; 2]>> = elements
+        .iter()
+        .filter(|e| e["type"] == "way" && e["tags"]["railway"].is_string())
+        .filter_map(|w| {
+            let refs: Vec<i64> = w["nodes"]
+                .as_array()?
+                .iter()
+                .filter_map(|n| n.as_i64())
+                .collect();
+            refs.iter().any(|r| level.contains(r)).then(|| {
+                refs.iter()
+                    .filter_map(|r| nodes.get(r).copied())
+                    .collect::<Vec<_>>()
+            })
+        })
+        .filter(|l| l.len() >= 2)
+        .collect();
+    out.sort_by(|a, b| {
+        a[0][0]
+            .total_cmp(&b[0][0])
+            .then(a[0][1].total_cmp(&b[0][1]))
+    });
+    out
 }
 
 fn read_level_nodes(v: &serde_json::Value, p: (f64, f64)) -> Vec<[f64; 2]> {
@@ -307,12 +358,27 @@ fn read_level_nodes(v: &serde_json::Value, p: (f64, f64)) -> Vec<[f64; 2]> {
 /// the record and NARN's line meets the road 72 m away).
 pub const NODE_AT_RECORD_M: f64 = 60.0;
 
+/// How far from a level crossing node the leg's line may cross the map's
+/// track and still be that crossing: [`NODE_AT_RECORD_M`], plus the line's
+/// own distance from the node, since a line that lies off the road meets
+/// the track that much farther along it. At Fort Qu'Appelle (tc:12603) the
+/// archived line is 23 m off the node and crosses the track 62 m from it;
+/// at Vineland the Carneys Point leg crosses 118 m away, at Elmer Street,
+/// with the line 18 m off the Landis Avenue node.
+pub fn crossing_reach(on_m: f64) -> f64 {
+    NODE_AT_RECORD_M + on_m
+}
+
 /// The record's own crossing, read from OpenStreetMap: a level crossing
 /// node within [`ON_CARRIAGEWAY_M`] of the leg's line and
 /// [`NODE_AT_RECORD_M`] of the record, with the federal track's meeting
 /// point within [`CARRIAGEWAY_RECORD_M`] of it. Returns `(leg mile nearest
 /// the node, metres from the line, metres from the record)`.
-fn node_at_record(nodes: &[[f64; 2]], c: &CrossingOut) -> Option<(f64, f64, f64)> {
+fn node_at_record(
+    nodes: &[[f64; 2]],
+    tracks: &[Vec<[f64; 2]>],
+    c: &CrossingOut,
+) -> Option<(f64, f64, f64)> {
     let plane = Plane::around(&c.near_road);
     let line: Vec<(f64, f64)> = c.near_road.iter().map(|q| plane.xy(q.0, q.1)).collect();
     if line.len() < 2 {
@@ -320,17 +386,44 @@ fn node_at_record(nodes: &[[f64; 2]], c: &CrossingOut) -> Option<(f64, f64, f64)
     }
     let at = plane.xy(c.cross_at.0, c.cross_at.1);
     let rec = plane.xy(c.line.probe.0, c.line.probe.1);
+    let mi = &c.near_road_mi;
+    // Where the leg's own line crosses the map's track (director,
+    // 2026-12-30: nearness is never enough).
+    let mut crossings: Vec<((f64, f64), f64)> = Vec::new();
+    for track in tracks {
+        let t: Vec<(f64, f64)> = track.iter().map(|q| plane.xy(q[0], q[1])).collect();
+        for j in 1..t.len() {
+            for i in 1..line.len() {
+                if let Some((u, _)) =
+                    super::geom::seg_intersect(line[i - 1], line[i], t[j - 1], t[j])
+                {
+                    let xy = (
+                        line[i - 1].0 + u * (line[i].0 - line[i - 1].0),
+                        line[i - 1].1 + u * (line[i].1 - line[i - 1].1),
+                    );
+                    crossings.push((xy, mi[i - 1] + u * (mi[i] - mi[i - 1])));
+                }
+            }
+        }
+    }
     nodes
         .iter()
         .filter_map(|q| {
             let xy = plane.xy(q[0], q[1]);
-            let (on, i, t, _) = nearest_on(&line, xy);
+            let (on, _, _, _) = nearest_on(&line, xy);
             let from_rec = dist(xy, rec);
             let ok = on <= ON_CARRIAGEWAY_M
                 && from_rec <= NODE_AT_RECORD_M
                 && dist(xy, at) <= CARRIAGEWAY_RECORD_M;
-            let mi = &c.near_road_mi;
-            ok.then(|| (mi[i] + t * (mi[i + 1] - mi[i]), on, from_rec))
+            if !ok {
+                return None;
+            }
+            let (_, mile) = crossings
+                .iter()
+                .map(|(p, m)| (dist(*p, xy), *m))
+                .filter(|(d, _)| *d <= crossing_reach(on))
+                .min_by(|a, b| a.0.total_cmp(&b.0))?;
+            Some((mile, on, from_rec))
         })
         .min_by(|a, b| a.2.total_cmp(&b.2))
 }
@@ -409,16 +502,23 @@ pub fn confirm_other_carriageways(results: &mut BTreeMap<String, LegRail>, readi
             let reading = nodes.map(|n| node_on_carriageway(n, c));
             // The other carriageway's rule first: where it holds, the
             // crossing stays where this carriageway meets the track.
-            let carriageway = blocking.contains(&c.id) && matches!(reading, Some(Some(_)));
+            // Only where the map shows the road divided here (director,
+            // 2026-12-30): two one-way ways of one road.
+            let carriageway =
+                c.divided && blocking.contains(&c.id) && matches!(reading, Some(Some(_)));
             if !carriageway {
                 // The track drawn off, not the road: the map's node at the
                 // record places the crossing.
-                if let Some((mi, on, from_rec)) = nodes.and_then(|n| node_at_record(n, c)) {
+                let tracks = readings
+                    .level_tracks
+                    .get(&key(c.line.probe))
+                    .map_or(&[][..], |t| &t[..]);
+                if let Some((mi, on, from_rec)) = nodes.and_then(|n| node_at_record(n, tracks, c)) {
                     c.at_mi = (mi * 100.0).round() / 100.0;
                     let derived = format!(
                     "position derived from the OpenStreetMap level crossing {from_rec:.0} m from \
-                     the record and {on:.0} m from the leg's line, since the federal track is \
-                     drawn off here"
+                     the record and {on:.0} m from the leg's line, where the leg's line crosses \
+                     the map's track, since the federal track is drawn off here"
                 );
                     c.matched = format!("{}; {derived}", c.matched);
                     notes.push((c.id.clone(), format!("{derived}|{:.2}", c.at_mi)));
@@ -427,6 +527,10 @@ pub fn confirm_other_carriageways(results: &mut BTreeMap<String, LegRail>, readi
             }
             let why = if !blocking.contains(&c.id) {
                 "by the other carriageway, and it blocks neither".to_string()
+            } else if !c.divided {
+                "by the other carriageway, but the map shows no divided road here, and the leg's \
+                 line does not cross the map's track by the record"
+                    .to_string()
             } else {
                 match reading {
                     None => "OpenStreetMap not read here yet (pass --fetch-osm-railway)".into(),
