@@ -5,6 +5,20 @@ worker of Freight Fate: Locomotive ("Expand freight rail map worldwide").
 The map worker owns the final version. This is a proposal, version
 `rail-road-export/1`.
 
+## Status, 2026-12-30: Locomotive published its own format
+
+Locomotive's map worker published `ff-rail-export` 1.0.0 the same day,
+before this proposal reached it (repository `orinks-games/freight-fate-rail`,
+commit `72fa7eb`, `docs/ff-rail-export.md`). The trucking game adopts that
+format for everything Locomotive delivers. This proposal is not sent.
+
+The format below stays in use inside this repository, as the one form
+`cargo tools rail-layer` reads. Two readers convert into it: one for the
+federal crossing inventory and rail line layers, and one for Locomotive's
+export. What Locomotive's export holds and lacks, and how each gap is
+filled, is in `docs/train-activity-design.md`, "Reading Locomotive's
+export".
+
 ## Why the trucking game needs it
 
 Freight Fate (the trucking game) is getting trains: at real grade crossings
