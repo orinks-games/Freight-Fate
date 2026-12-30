@@ -117,6 +117,7 @@ mod sdl_shell;
 mod secret_store_guard;
 mod single_instance;
 mod speech;
+mod speech_collision_flush;
 mod speech_live;
 mod states_assist_picker;
 mod states_border_yards;
