@@ -106,9 +106,19 @@ impl DrivingState {
                     ctx.controller.rumble.impact(TRAIN_HIT_SEVERITY);
                     self.trip.truck.apply_collision(TRAIN_HIT_SEVERITY, true);
                     let damage = self.trip.truck.damage_pct;
-                    self.say_safety_interrupt(
-                        ctx,
-                        &format!("The train hit the truck. Total damage {damage:.0} percent."),
+                    // Queued, never interrupting, as the load's condition is:
+                    // the sound and the rumble mark the moment, and the line
+                    // a hit most often lands on is the citation for running
+                    // the signal. Cutting that line made the speech layer
+                    // finish it afterwards by saying it again, and the
+                    // backlog that left handed the load's line back too, so
+                    // the driver heard both twice (reviewer, 2026-12-30).
+                    // Critical, so nothing drops it as stale.
+                    ctx.say_event_with(
+                        format!("The train hit the truck. Total damage {damage:.0} percent."),
+                        SayEvent::queued()
+                            .priority(EventPriority::Critical)
+                            .category(SpeechCategory::Safety),
                     );
                 }
                 RailEvent::Halted { .. }
