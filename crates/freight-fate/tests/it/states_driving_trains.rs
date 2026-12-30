@@ -295,3 +295,75 @@ fn a_united_states_crossing_is_a_railroad_crossing() {
     assert_eq!(cited.len(), 1, "{cited:?}");
     assert!(cited[0].contains("a railroad crossing signal"), "{cited:?}");
 }
+
+/// Saved while held at the stop line, resumed: the crossing is idle, no
+/// train is waiting, nothing holds the truck, and pulling away across the
+/// rails draws no citation for a signal that is no longer on.
+#[test]
+fn a_drive_saved_while_held_resumes_free_at_the_line() {
+    let (o, d, id) = KANSAS;
+    let (snapshot, held_at) = {
+        let mut rig = real_crossing_rig(o, d, id);
+        rig.step(
+            (120.0 / RIG_DT) as usize,
+            RIG_DT,
+            Some(&|rig: &Rig| rig.drive.trip.rail_holding()),
+        );
+        rig.hold(freight_fate::states::base::Key::Down);
+        rig.step(
+            (60.0 / RIG_DT) as usize,
+            RIG_DT,
+            Some(&|rig: &Rig| rig.drive.trip.truck.speed_mph() < 0.5),
+        );
+        assert!(
+            rig.drive.trip.rail_holding(),
+            "the crossing let the truck go"
+        );
+        let Rig { app, drive, .. } = &mut rig;
+        (drive.snapshot(&app.ctx), drive.trip.position_mi)
+    };
+    let at = 73.11;
+    assert!(held_at < at, "held past the crossing at mile {held_at:.3}");
+
+    let mut app = TestApp::new();
+    let mut p = Profile::named("Rail Held");
+    p.active_trip = Some(snapshot);
+    app.ctx.profile = Some(p);
+    enter_world(&mut app.ctx, false);
+    let state = app.state().expect("a state");
+    let mut state = state.borrow_mut();
+    let drive = state
+        .as_any_mut()
+        .downcast_mut::<DrivingState>()
+        .expect("the save resumes at the wheel");
+    assert!(drive.resumed);
+    assert!(
+        (drive.trip.position_mi - held_at).abs() < 0.01,
+        "resumed at mile {:.3}, saved at {held_at:.3}",
+        drive.trip.position_mi
+    );
+    assert!(drive.trip.trains.sim.trains.is_empty(), "a train was saved");
+    assert!(
+        !drive.trip.rail_holding(),
+        "the resumed truck is still held"
+    );
+    drive.trip.truck.start_engine();
+    drive.trip.truck.set_air_ready(false);
+    drive.trip.truck.parking_brake = false;
+    drive.trip.truck.transmission.automatic = true;
+    let mut held = false;
+    let mut ran = false;
+    for _ in 0..(40.0 / DT) as usize {
+        drive.trip.truck.throttle = 0.5;
+        drive.update_frame(&mut app.ctx, DT);
+        held |= drive.trip.rail_holding();
+        ran |= drive.trip.rail_status().approach.eq("ran");
+    }
+    assert!(!held, "a crossing held the resumed truck");
+    assert!(!ran, "the resumed truck ran a signal");
+    assert!(
+        drive.trip.position_mi > at + 0.05,
+        "the resumed truck never crossed: mile {:.3}",
+        drive.trip.position_mi
+    );
+}
