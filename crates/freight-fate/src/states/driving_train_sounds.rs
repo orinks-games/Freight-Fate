@@ -1,21 +1,36 @@
-//! Train and crossing sounds, from the trip's train scene.
-//!
-//! The sound side owns this file (`docs/train-sound-handoff.md`, "Hooks").
-//! It reads `self.trip.train_scene()` and `self.trip.take_train_events()`
-//! each frame and the "Trains" and "Trains volume" settings. Until it is
-//! filled, trains make no sound and the one-shots are dropped each frame so
-//! none piles up.
+//! The trip owns train timing. Drain its one-shots once per frame, including
+//! silent frames, so a resume or a volume change cannot replay old impacts.
 
 use crate::app::GameContext;
+use crate::audio::TrainMix;
 use crate::states::driving::DrivingState;
+use ff_core::sim::trains::sim::TrainsMode;
 
 impl DrivingState {
-    /// Called once a frame, straight after `update_traffic_sounds`.
-    pub fn update_train_sounds(&mut self, _ctx: &mut GameContext, _dt: f64) {
-        let _ = self.trip.take_train_events();
+    pub fn update_train_sounds(&mut self, ctx: &mut GameContext, _dt: f64) {
+        if ctx.co_driver_fast_forward
+            || ctx.settings.trains_mode() == TrainsMode::Off
+            || ctx.settings.trains_volume <= 0.0
+        {
+            self.reset_train_sounds(ctx);
+            return;
+        }
+        let events = self.trip.take_train_events();
+        ctx.audio.train_scene(
+            self.trip.train_scene(),
+            &events,
+            TrainMix {
+                window: self.cab.glass(),
+                volume: ctx.settings.trains_volume,
+                ..Default::default()
+            },
+        );
     }
 
-    /// Called wherever the drive silences its positioned sounds: a pause, a
-    /// rest, the end of the drive.
-    pub fn reset_train_sounds(&mut self, _ctx: &mut GameContext) {}
+    /// End gate travel and horn tails too, even if a train is still nearby.
+    pub fn reset_train_sounds(&mut self, ctx: &mut GameContext) {
+        let _ = self.trip.take_train_events();
+        ctx.audio
+            .train_scene(&Default::default(), &[], TrainMix::default());
+    }
 }

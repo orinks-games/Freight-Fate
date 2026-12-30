@@ -844,11 +844,11 @@ pub const CATALOG: &[SoundCategory] = &[
                 &[
                     Cue::new("train/crossing_gate_down")
                         .volume(0.28)
-                        .hold_s(6.97),
+                        .hold_s(3.0),
                     Cue::new("train/crossing_gate_up")
                         .volume(0.28)
-                        .delay_s(7.4)
-                        .hold_s(6.97),
+                        .delay_s(3.4)
+                        .hold_s(3.0),
                 ],
                 "The gate lowers, then rises once the train has cleared.",
             ),

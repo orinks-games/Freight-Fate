@@ -19,6 +19,7 @@ mod mechanical;
 mod mixer_profile;
 mod road_surfaces;
 mod traffic_overtakes;
+mod trains;
 
 const RATE: u32 = 48_000;
 

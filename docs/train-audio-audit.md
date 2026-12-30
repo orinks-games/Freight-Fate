@@ -26,6 +26,25 @@ The pinned pack lacks these files. Keep them loose on the feature branch.
 Rebuild the effects pack locally with the existing packer to test them.
 No pack URL or release pin changes here.
 
+## Driving and Learn game sounds
+
+The driving hooks from the first simulation slice now call the mixer.
+They read the cab window and Trains volume each frame and drain one-shots
+even when muted. A pause, Trains Off, a zero level or a co-driver jump
+stops the active sounds. Sounds only uses the same rendering path as On.
+The menu uses the train level for all four previews. The gates preview
+plays three seconds of each direction. Driving plays each full seven-second
+file unless interrupted.
+
+The test `audio::output::tests::trains::train_hooks_drain_once_and_reset_on_pause_mute_and_off`
+uses the simulator’s test placement API, a stopped driving state,
+`Trip::set_route_rail` and the game's native Kira main track. It exercises
+the trip and the audio hooks in isolation from road navigation. Its test
+railway exists only in memory. It does not establish that any real route
+has a crossing. The v1 script schedules the gate motor three seconds after
+the bell. The first simulation slice issues GateDown at the start of the
+warning. The mixer follows the event in each case.
+
 ## Audio path
 
 `Audio::train_scene` takes the current scene, the events drained since
