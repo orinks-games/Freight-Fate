@@ -78,11 +78,13 @@ impl CrossingSignal {
     }
 }
 
-/// How the truck learned of the crossing's current activation (design rule,
-/// 2026-12-30). A truck told "Train at the crossing." has had its warning:
-/// one that drives on meets the train. A truck caught on the rails when the
-/// signal came on is told to clear it, and no train reaches it sooner than
-/// twenty real seconds after the signal came on.
+/// How the truck learned of the crossing's current activation, and what
+/// came of it (design rules, 2026-12-30). A truck told "Train at the
+/// crossing." has had its warning: one that drives on meets the train. A
+/// truck caught on the rails when the signal came on is told to clear it,
+/// and no train reaches it sooner than twenty real seconds after the signal
+/// came on. A truck that ran the signal waits for the outcome: cited once it
+/// clears the crossing unhit, never cited if the train hits it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Activation {
     /// The signal is off, or on with the truck nowhere near.
@@ -92,18 +94,31 @@ pub enum Activation {
     Told,
     /// The signal came on with the truck already on the rails.
     Caught,
+    /// Told to stop, the truck entered the crossing anyway. Nothing is said
+    /// or charged yet; it holds, even past the signal going off, until the
+    /// truck clears the crossing or the train hits it.
+    Ran,
+    /// The train hit the truck on this activation: the hit is the
+    /// consequence, and there is no citation.
+    Struck,
 }
 
 /// What happened between the truck and the crossing's signal.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ActivationEvent {
-    /// The signal went idle: the activation is over.
+    /// The signal went idle.
     SignalOff,
     /// "Train at the crossing." was sent.
     StopCalled,
     /// The signal is on and the truck is on the rails without having been
     /// told to stop.
     OnTheRails,
+    /// The truck entered the crossing against the signal it was told of.
+    Entered,
+    /// The train hit the truck.
+    Hit,
+    /// The truck's rear cleared the crossing.
+    Cleared,
 }
 
 impl Activation {
@@ -111,11 +126,21 @@ impl Activation {
         use Activation::*;
         use ActivationEvent::*;
         match (self, event) {
+            (_, Cleared) => Idle,
+            (Ran, SignalOff) => Ran,
             (_, SignalOff) => Idle,
             (Idle, StopCalled) => Told,
             (Idle, OnTheRails) => Caught,
+            (Told, Entered) => Ran,
+            (Told | Caught | Ran, Hit) => Struck,
             _ => self,
         }
+    }
+
+    /// The truck was told of this activation: it is never treated as caught
+    /// on the rails by it.
+    pub fn was_told(self) -> bool {
+        matches!(self, Self::Told | Self::Ran | Self::Struck)
     }
 
     /// The name the agent server reports.
@@ -124,6 +149,8 @@ impl Activation {
             Self::Idle => "idle",
             Self::Told => "told to stop",
             Self::Caught => "caught on the rails",
+            Self::Ran => "ran the signal",
+            Self::Struck => "hit by the train",
         }
     }
 }
@@ -162,18 +189,38 @@ mod tests {
 
     #[test]
     fn activation_transition_table() {
-        use super::Activation::{Caught, Idle as Off, Told};
+        use super::Activation::{Caught, Idle as Off, Ran, Struck, Told};
         use super::ActivationEvent::*;
         let table = [
             (Off, StopCalled, Told),
             (Off, OnTheRails, Caught),
             (Off, SignalOff, Off),
+            (Off, Entered, Off),
+            (Off, Hit, Off),
+            (Off, Cleared, Off),
             (Told, OnTheRails, Told),
             (Told, StopCalled, Told),
+            (Told, Entered, Ran),
+            (Told, Hit, Struck),
             (Told, SignalOff, Off),
+            (Told, Cleared, Off),
             (Caught, StopCalled, Caught),
             (Caught, OnTheRails, Caught),
+            (Caught, Entered, Caught),
+            (Caught, Hit, Struck),
             (Caught, SignalOff, Off),
+            (Caught, Cleared, Off),
+            // Ran waits for the outcome, past the signal going off.
+            (Ran, SignalOff, Ran),
+            (Ran, StopCalled, Ran),
+            (Ran, OnTheRails, Ran),
+            (Ran, Entered, Ran),
+            (Ran, Hit, Struck),
+            (Ran, Cleared, Off),
+            (Struck, Hit, Struck),
+            (Struck, OnTheRails, Struck),
+            (Struck, SignalOff, Off),
+            (Struck, Cleared, Off),
         ];
         for (from, event, to) in table {
             assert_eq!(from.next(event), to, "{from:?} + {event:?}");

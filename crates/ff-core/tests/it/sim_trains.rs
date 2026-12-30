@@ -685,12 +685,20 @@ fn a_truck_that_runs_the_call_meets_the_train() {
         cleared += usize::from(has(|e| matches!(e, RailEvent::ClearTheCrossing { .. })));
         if has(|e| matches!(e, RailEvent::Collision { .. })) {
             assert!(told, "seed {seed}: hit with no call");
+            assert!(
+                !has(|e| matches!(e, RailEvent::RanSignal { .. })),
+                "seed {seed}: hit and cited"
+            );
             hit += 1;
         }
     }
     eprintln!("2,000 seeds: {called} called, {ran} ran, {hit} hit, {cleared} told to clear");
     assert!(called > 0, "no seed drew a train");
-    assert_eq!(ran, called, "every called truck ran the signal");
+    assert_eq!(
+        ran + hit,
+        called,
+        "every called truck was cited or hit, never both"
+    );
     assert_eq!(
         cleared, 0,
         "a truck that ran the signal is never told to clear it"
@@ -699,7 +707,8 @@ fn a_truck_that_runs_the_call_meets_the_train() {
 }
 
 /// The train already on the crossing, the truck 300 ft short at 40 mph and
-/// never braking: the call, the run, the hit, and no "clear the crossing".
+/// never braking: the call and the hit, no citation, and no "clear the
+/// crossing".
 #[test]
 fn a_truck_driven_into_a_train_on_the_crossing_is_hit() {
     let mut d = Drive::new(gated(1.0), 1, 40.0);
@@ -727,7 +736,7 @@ fn a_truck_driven_into_a_train_on_the_crossing_is_hit() {
             _ => None,
         })
         .collect();
-    assert_eq!(order, ["call", "ran", "hit"]);
+    assert_eq!(order, ["call", "hit"]);
 }
 
 /// The frame cost on a real route: US-30 Columbus to Grand Island, beside
@@ -886,4 +895,49 @@ fn passenger_trains_run_where_the_inventory_counts_them() {
             "Nebraska drew a passenger train (figure {p:?})"
         );
     }
+}
+
+/// Told to stop, the truck enters, stops on the rails, then drives on before
+/// the train comes: nothing at the entry, one citation once it clears.
+#[test]
+fn a_truck_that_runs_and_stops_on_the_rails_is_cited_when_it_clears() {
+    let mut d = Drive::new(gated(1.0), 1, 30.0);
+    d.drive_through = true;
+    d.pos_mi = 1.0 - 600.0 / FT;
+    d.sim.place(d.pos_mi, 30.0);
+    let plan = schedule::Plan {
+        consist: ff_core::sim::trains::train::Consist::Unit,
+        speed_mph: 40.0,
+        length_ft: 4_000.0,
+        arrive_s: 90.0,
+        clear_s: 0.0,
+        wait_s: 0.0,
+    };
+    d.sim.place_crossing_train(0, plan, true, 1.0);
+    d.sim.force_signal(0, CrossingSignal::Warning);
+    d.run_to(1.0 + 10.0 / FT, 60.0);
+    let ran = |d: &Drive| {
+        d.log
+            .iter()
+            .filter(|(_, e)| matches!(e, RailEvent::RanSignal { .. }))
+            .count()
+    };
+    assert!(d
+        .first(|e| matches!(e, RailEvent::MustStop { .. }))
+        .is_some());
+    assert_eq!(ran(&d), 0, "cited on entering");
+    // Stopped on the rails for ten seconds.
+    d.cruise_mph = 0.0;
+    d.mph = 0.0;
+    for _ in 0..(10.0 / DT) as usize {
+        d.step();
+    }
+    assert_eq!(ran(&d), 0, "cited while stopped on the rails");
+    assert_eq!(d.sim.status(d.pos_mi).activation, "ran the signal");
+    d.cruise_mph = 20.0;
+    d.run_to(1.0 + 200.0 / FT, 200.0);
+    assert_eq!(ran(&d), 1, "one citation once clear");
+    assert!(d
+        .first(|e| matches!(e, RailEvent::Collision { .. }))
+        .is_none());
 }
