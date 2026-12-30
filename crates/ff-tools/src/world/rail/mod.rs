@@ -18,6 +18,7 @@ pub mod geom;
 pub mod layer;
 pub mod line_facts;
 pub mod loco_copy;
+mod loco_report;
 pub mod loco_v13;
 #[cfg(test)]
 mod loco_v13_tests;
