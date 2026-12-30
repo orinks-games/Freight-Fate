@@ -91,6 +91,7 @@ mod sim_enforcement_presence;
 mod sim_enforcement_vocabulary;
 mod sim_exit_decompression;
 mod sim_facility_approaches;
+mod sim_hazard_retired;
 mod sim_interchanges;
 mod sim_lane_straighten;
 mod sim_limit_baseline;
