@@ -81,8 +81,46 @@ fn modifier_of(word: &str) -> Option<&'static str> {
         "BYP" | "BYPASS" => "BYP",
         "SPUR" => "SPUR",
         "LOOP" => "LOOP",
+        "TRUCK" | "TRK" => "TRUCK",
+        // A letter written onto the number ("US 14A", "I-35W"); see
+        // `mark_suffixes`.
+        "SFXA" => "A",
+        "SFXB" => "B",
+        "SFXC" => "C",
+        "SFXD" => "D",
+        "SFXE" => "E",
+        "SFXW" => "W",
         _ => return None,
     })
+}
+
+/// A business, alternate, bypass, spur, truck or loop route is a different
+/// road from its parent, and so is a lettered route: "US 14A" in South
+/// Dakota, "SH 64D" in Oklahoma, "I-35W" in Minnesota. A letter written
+/// straight onto the number becomes its own word, `SFX` and the letter,
+/// which [`modifier_of`] reads. Only A to D and the split-route E and W:
+/// Nebraska's "US-136N-4" is a reference post, not a route.
+fn mark_suffixes(text: &str) -> String {
+    static RE: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
+    let re = RE.get_or_init(|| regex::Regex::new(r"(\d)([A-Ea-eWw])\b").expect("a fixed pattern"));
+    re.replace_all(text, |c: &regex::Captures| {
+        format!("{} SFX{}", &c[1], c[2].to_ascii_uppercase())
+    })
+    .into_owned()
+}
+
+/// A Colorado federal row's ref with the Colorado DOT's segment letter
+/// taken off: "US 385C" and "SH 14C" are pieces of US 385 and SH 14, not
+/// lettered routes. Derived, not read: the department's route field is
+/// "a unique (3 number - 1 letter) highway identification code"
+/// (dtdapps.codot.gov/otis/catalog/StrOn/Route), so every Colorado route
+/// carries a letter, and the rows themselves name the parent beside it
+/// ("US 287C / North College Avenue/CO 14/US 287", "US 40A / SH 40").
+/// Only for rows the FRA files under Colorado.
+pub fn cdot_segment_ref(text: &str) -> String {
+    static RE: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
+    let re = RE.get_or_init(|| regex::Regex::new(r"(\d)[A-Za-z]\b").expect("a fixed pattern"));
+    re.replace_all(text, "$1").into_owned()
 }
 
 /// Split into upper-case words, breaking between letters and digits
@@ -117,7 +155,9 @@ fn words(text: &str) -> Vec<String> {
 /// Every route ref written in `text`. A number needs a class word before
 /// it; a lone number is not a route ("6051" is a county road code).
 pub fn parse_refs(text: &str) -> BTreeSet<RouteRef> {
-    let w = words(&text.replace("U.S.", "US").replace("u.s.", "US"));
+    let w = words(&mark_suffixes(
+        &text.replace("U.S.", "US").replace("u.s.", "US"),
+    ));
     let mut out = BTreeSet::new();
     let mut i = 0;
     while i < w.len() {
@@ -127,6 +167,11 @@ pub fn parse_refs(text: &str) -> BTreeSet<RouteRef> {
         };
         let mut j = i + 1;
         let mut class = class;
+        // "Business US 20", "ALT US 20": a route kind written first.
+        let before = i
+            .checked_sub(1)
+            .and_then(|k| modifier_of(&w[k]))
+            .unwrap_or_default();
         // "US HWY 77", "STATE HWY 71": the filler keeps the first class.
         while j < w.len() && is_filler(&w[j]) {
             j += 1;
@@ -146,7 +191,7 @@ pub fn parse_refs(text: &str) -> BTreeSet<RouteRef> {
             let modifier = w
                 .get(j + 1)
                 .and_then(|m| modifier_of(m))
-                .unwrap_or_default()
+                .unwrap_or(before)
                 .to_string();
             if !number.is_empty() {
                 out.insert(RouteRef {
@@ -471,6 +516,42 @@ mod tests {
         assert!(!road_matches(&road, "cr", "i25 east frontage road").matched());
         assert!(is_frontage("I-70 SERVICE RD"));
         assert!(!is_frontage("FRONT STREET"));
+    }
+
+    /// A business, alternate, bypass, spur, truck, loop or lettered route
+    /// is a different road from its parent, written before or after the
+    /// number; Colorado's segment letters are not routes.
+    #[test]
+    fn a_route_kind_never_matches_its_parent() {
+        use super::*;
+        let mut road = RoadAt::default();
+        road.add_ref_text("US-20");
+        road.add_ref_text("I-35");
+        for t in [
+            "US 20 Business",
+            "Business US 20",
+            "BUS US-20",
+            "US 20 Alt",
+            "ALT US 20",
+            "US 20 Bypass",
+            "US 20 Spur",
+            "US 20 Truck",
+            "US 20 Loop",
+            "US 20A",
+            "US Route 20B",
+            "I-35W",
+            "I 35E",
+        ] {
+            assert!(!road_matches(&road, t, "").matched(), "{t}");
+        }
+        assert!(road_matches(&road, "US 20", "").matched());
+        let mut alt = RoadAt::default();
+        alt.add_ref_text("US 14A");
+        assert!(road_matches(&alt, "US Route 14A", "").matched());
+        assert!(!road_matches(&alt, "US 14", "").matched());
+        assert_eq!(cdot_segment_ref("US 385C"), "US 385");
+        assert_eq!(cdot_segment_ref("SH 14C / x"), "SH 14 / x");
+        assert_eq!(refs("21ST AVE"), Vec::<String>::new());
     }
 
     /// A way's ref is a list. "16;20" on Railway Avenue in Yorkton is
