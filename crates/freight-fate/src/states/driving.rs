@@ -374,6 +374,13 @@ pub struct DrivingState {
     pub booth_stop_brake: f64,
     /// That stop came up short of the booth and is closing up at a crawl.
     pub booth_close_up: bool,
+    /// The held brake for an active railroad crossing
+    /// (`update_rail_stop_assist`), one of the assists' pedal floors.
+    pub rail_stop_brake: f64,
+    /// The crossing stop paused speed control and has not handed back yet.
+    pub rail_assist_held: bool,
+    /// The crossing cleared: roll until speed control picks the truck up.
+    pub rail_pull_away: bool,
     /// Chain-law areas the chain-up stop has handled, declined or had
     /// cancelled: never retried.
     pub chain_stop_areas_done: HashSet<usize>,

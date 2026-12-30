@@ -604,6 +604,9 @@ impl DrivingState {
         self.update_chain_stop_assist(ctx, braking_key || emergency || hand_accelerating);
         // The customs booth's stop on All assists, for the same reason.
         self.update_booth_stop_assist(ctx);
+        // An active railroad crossing, for cruise, the keeper and All
+        // assists, for the same reason.
+        self.update_rail_stop_assist(ctx);
         // Curve assistance's approach servo, for the same reason: its
         // pedal has to be set where the physics will see it, and after cruise
         // and the keeper so the max it applies is the one that stands.
@@ -787,7 +790,10 @@ impl DrivingState {
         let trip_already_finished = self.trip.finished;
         self.trip.windshield_clarity = self.cab.windshield_clarity();
         self.update_traffic_clock(ctx, dt);
+        self.trip.set_trains_mode(ctx.settings.trains_mode());
         let mut events = self.trip.update(dt);
+        // The trains' call, green light, citation and collision.
+        self.update_trains(ctx);
         let frame_end_hour = self.absolute_game_hour(ctx, None);
         let frame_elapsed_min = self.trip.last_frame_game_min;
         record_driving_frame(self, ctx, frame_start_hour, frame_end_hour);
@@ -868,6 +874,8 @@ impl DrivingState {
         // After the trip has moved the truck and stepped the bubble, so the
         // voices sit where the vehicles are this frame.
         self.update_traffic_sounds(ctx, dt);
+        // The trains, the same way: placed where the simulation put them.
+        self.update_train_sounds(ctx, dt);
         // Right after the voices, and for the same reason: the lane the driver
         // moved out of is only open once the bubble has been stepped.
         self.update_lane_gap(ctx, dt);

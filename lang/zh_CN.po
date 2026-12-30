@@ -16106,6 +16106,45 @@ msgstr "车流正在排队。"
 msgid "heavy traffic"
 msgstr "车流拥堵"
 
+msgid "approaching"
+msgstr "即将"
+
+msgid "ran"
+msgstr ""
+
+msgid "warning"
+msgstr ""
+
+msgid "occupied"
+msgstr ""
+
+msgid "clearing"
+msgstr ""
+
+msgid "crossing"
+msgstr ""
+
+msgid "beside"
+msgstr ""
+
+msgid "scheduled"
+msgstr ""
+
+msgid "departing"
+msgstr ""
+
+msgid "gone"
+msgstr ""
+
+msgid "unit"
+msgstr ""
+
+msgid "mixed"
+msgstr ""
+
+msgid "passenger"
+msgstr ""
+
 msgid "Transmission is in automatic mode"
 msgstr "变速箱处于自动模式"
 
@@ -16153,6 +16192,9 @@ msgstr "称重站提醒"
 
 msgid "border booth"
 msgstr "边境检查亭"
+
+msgid "railroad crossing"
+msgstr ""
 
 msgid "customs booth stop"
 msgstr "海关检查亭停车"
@@ -16304,9 +16346,6 @@ msgstr "{reason}区结束。"
 #. placeholders: {reason}, {speed_value}
 msgid "End of {reason} zone. Speed limit {speed_value}."
 msgstr "{reason}区结束。限速{speed_value}。"
-
-msgid "approaching"
-msgstr "即将"
 
 msgid "leaving"
 msgstr "离开"
@@ -40207,6 +40246,47 @@ msgid ""
 "{co_driver_name} was pulled in for an inspection at {place}. {outcome}"
 msgstr "{co_driver_name}在{place}被要求驶入检查。{outcome}"
 
+msgid "railway"
+msgstr ""
+
+msgid "railroad"
+msgstr ""
+
+msgid "Train at the crossing."
+msgstr ""
+
+#. placeholders: {rail_word}
+msgid "a {rail_word} crossing signal"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "The train hit the truck."
+msgstr ""
+
+#. placeholders: {damage}
+msgid "The train hit the truck. Total damage {damage} percent."
+msgstr ""
+
+#. placeholders: {rail_word}
+msgid "Waiting at a {rail_word} crossing."
+msgstr ""
+
+#. placeholders: {id}, {consist}, {phase}, {speed_mph}, {length_ft}, {distance_ft}
+msgid ""
+"{id} {consist} {phase} at {speed_mph} mph, {length_ft} ft long, "
+"{distance_ft} ft away"
+msgstr ""
+
+#. placeholders: {kind}, {id}, {at_mi}
+msgid "{kind} {id} at mile {at_mi}"
+msgstr ""
+
+#. placeholders: {approach}, {key}, {as_deref}, {crossing_signal}, {join}, {next}, {sources}
+msgid ""
+"{approach} (setting {key}, crossing {as_deref} {crossing_signal}, trains "
+"[{join}], next {next}, sources {sources})"
+msgstr ""
+
 msgid "advice"
 msgstr "建议"
 
@@ -43382,12 +43462,6 @@ msgstr "“正常”保留常规的随机道路危险，比如杂物、野生动
 msgid "Hours of service planning hints: {else}"
 msgstr "驾驶工时规划提示：{else}"
 
-msgid "Off"
-msgstr "关闭"
-
-msgid "On"
-msgstr "开启"
-
 #. placeholders: {control_rest}
 msgid ""
 "Early advice to stop for a break or sleep while you still have time, plus "
@@ -43627,6 +43701,22 @@ msgstr "车外声音音量：百分之{pct}"
 msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr "白天的鸟叫，夜里的虫鸣，还有你经过的河流。"
 
+#. placeholders: {trains_label}
+msgid "Trains: {trains_label}"
+msgstr ""
+
+msgid ""
+"On: trains run on the tracks near your road, and one can stop you at a "
+"railroad crossing. Sounds only: you hear trains and they never stop you."
+msgstr ""
+
+#. placeholders: {pct}
+msgid "Trains volume: {pct} percent"
+msgstr ""
+
+msgid "Trains and crossing bells."
+msgstr ""
+
 #. placeholders: {pct}
 msgid "Road noise volume: {pct} percent"
 msgstr "路噪音量：百分之{pct}"
@@ -43743,6 +43833,15 @@ msgstr "菜单和界面声音音量：百分之{pct}"
 
 msgid "Menu movement, selection, warning, and cash sounds."
 msgstr "菜单移动、选择、警告和现金的声音。"
+
+msgid "On"
+msgstr "开启"
+
+msgid "Sounds only"
+msgstr ""
+
+msgid "Off"
+msgstr "关闭"
 
 msgid "Controller: disabled"
 msgstr "手柄：已禁用"

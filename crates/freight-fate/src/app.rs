@@ -298,6 +298,9 @@ pub struct DrivingObservation {
     /// What the driver has been told about the no engine brake zone ahead
     /// or under the truck.
     pub jake_zone: &'static str,
+    /// The trains' three machines and the next railway record ahead
+    /// (`ff_core::sim::trains`), one line.
+    pub trains: String,
     /// What a double tap at the wheel answers right now.
     pub road_offer: crate::touch::RoadOffer,
     /// The clutch a touch shift works in a manual truck.
@@ -1594,6 +1597,7 @@ impl App {
                 .destination_arrival_ahead(&self.ctx)
                 .map(|arrival| (arrival.key(), arrival.at_mi())),
             jake_zone: drive.jake_zone_notice.key(),
+            trains: drive.trains_status_line(),
             road_offer: drive.road_offer(&self.ctx),
             touch_clutch: drive.touch_clutch,
             co_driver: drive.team.as_ref().map(|team| {

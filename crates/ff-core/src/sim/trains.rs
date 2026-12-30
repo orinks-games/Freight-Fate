@@ -20,3 +20,10 @@
 pub mod route;
 pub mod scene;
 pub mod scene_fixture;
+
+pub mod approach;
+pub mod horn;
+pub mod schedule;
+pub mod signal;
+pub mod sim;
+pub mod train;

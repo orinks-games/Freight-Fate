@@ -71,6 +71,7 @@ pub mod trip_models;
 pub mod trip_road_events;
 pub mod trip_route_helpers;
 pub mod trip_traffic;
+pub mod trip_trains;
 pub mod truck_parking;
 pub mod tunnel;
 pub mod turbo;
