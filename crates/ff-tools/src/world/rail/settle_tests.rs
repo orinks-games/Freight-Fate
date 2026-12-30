@@ -266,3 +266,94 @@ fn a_federal_record_for_another_road_gives_way_to_the_one_for_the_legs_road() {
         )
     );
 }
+
+/// A read separation and a crossing at grade within 0.03 mi of each other:
+/// on the same track the crossing gives way and is listed as a conflict;
+/// on another track (a bridge over a second line beside a level crossing)
+/// both stand.
+#[test]
+fn a_separation_drops_a_crossing_only_on_the_same_track() {
+    let at_grade = |id: &str, seg: &str, lon: f64| {
+        let mut v = record(id, seg, lon, 5.0, "at_grade", "Synthetic Highway 1");
+        v["warning"] = json!(["gates", "lights", "bell"]);
+        v
+    };
+    // One track: the federal crossing and a bridge record on it.
+    let same = run(
+        &[
+            track("t1", 0.55),
+            at_grade("fra:x", "t1", 0.55),
+            record(
+                "fra:b",
+                "t1",
+                0.5503,
+                5.0,
+                "rail_over",
+                "Synthetic Highway 1",
+            ),
+        ],
+        false,
+    );
+    assert!(same.crossings.is_empty(), "{:#?}", same.crossings);
+    assert_eq!(verdict(&same, "fra:x").0, "conflict");
+    // Two tracks 20 m apart: the crossing on one, the bridge on the other.
+    let two = run(
+        &[
+            track("t1", 0.55),
+            track("t2", 0.5502),
+            at_grade("fra:x", "t1", 0.55),
+            record(
+                "fra:b",
+                "t2",
+                0.5502,
+                5.0,
+                "rail_over",
+                "Synthetic Highway 1",
+            ),
+        ],
+        false,
+    );
+    assert_eq!(two.crossings.len(), 1, "{:#?}", two.rows);
+    assert_eq!(two.separations.len(), 1, "{:#?}", two.rows);
+    assert_eq!(verdict(&two, "fra:x").0, "crossing");
+}
+
+/// Two kinds of record from Locomotive's export, `ovx` and `ovc`, are one
+/// source: against one federal record they do not outvote it, so which is
+/// on top is stored as assumed with the conflict named.
+#[test]
+fn records_from_one_dataset_are_one_vote() {
+    let out = run(
+        &[
+            track("t1", 0.55),
+            record(
+                "fra:u",
+                "t1",
+                0.55,
+                5.0,
+                "rail_under",
+                "Synthetic Highway 1",
+            ),
+            record("ovx:o", "t1", 0.55, 8.0, "rail_over", "Synthetic Highway 1"),
+            record(
+                "ovc:o",
+                "t1",
+                0.55,
+                11.0,
+                "rail_over",
+                "Synthetic Highway 1",
+            ),
+        ],
+        false,
+    );
+    assert_eq!(out.separations.len(), 1, "{:#?}", out.rows);
+    let kept = &out.separations[0];
+    assert_eq!(kept.id, "fra:u");
+    assert_eq!(kept.kind, Confidence::Assumed);
+    assert!(verdict(&out, "fra:u").1.contains("no third reading"));
+    assert_eq!(
+        super::settle::dataset_of("ovx:1"),
+        super::settle::dataset_of("ovc:1")
+    );
+    assert_eq!(super::settle::dataset_of("d:ovs:1"), "Locomotive export");
+}

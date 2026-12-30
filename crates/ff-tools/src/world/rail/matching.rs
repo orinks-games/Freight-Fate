@@ -24,8 +24,7 @@ use std::collections::HashMap;
 
 use super::export::{Access, Confidence, Crossing, Export, Position, Segment, Usage};
 use super::geom::{crossing_angle, dist, heading, nearest_on, seg_intersect, Plane};
-use super::roads::{road_matches, RoadAt};
-use super::settle::settle_place;
+use super::roads::{road_matches_in, RoadAt};
 use crate::world::layers::{Grid, Route};
 
 /// The leg's line is simplified to within 30 m and the track's to within
@@ -53,7 +52,7 @@ const SAMPLE_MI: f64 = 0.05;
 /// off, so a reader can see what was near and why it was not taken.
 const TABLE_NEAR_M: f64 = 100.0;
 /// Two attached records closer than this along the leg are one place.
-const SAME_PLACE_MI: f64 = 0.03;
+pub const SAME_PLACE_MI: f64 = 0.03;
 /// How far from the road a side crossing may lie and still count as on
 /// the track beside it.
 const SIDE_CROSSING_MAX_M: f64 = 1_000.0;
@@ -94,6 +93,8 @@ pub struct LineOut {
     /// A second source that says no trains run, for example
     /// `osm_way_14102655_railway_disused`. Stored in the line string.
     pub conflict: Option<String>,
+    /// The track: the line's operator and name, or its segment. Not stored.
+    pub track: String,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -107,6 +108,17 @@ pub struct CrossingOut {
     pub road: String,
     /// How the road matched: "ref US-77", "name N 9TH ST".
     pub matched: String,
+    /// The record lies by the other carriageway of a divided road: its
+    /// track crosses this one 60 to 150 m from it. Kept only where the
+    /// record blocks the other carriageway and OpenStreetMap has a level
+    /// crossing on this one (`rail-layer`, [`CARRIAGEWAY_LEVEL_M`]). Not
+    /// stored.
+    pub other_carriageway: bool,
+    /// For the other carriageway: where this one crosses the record's
+    /// track, and this carriageway's line through it, `(lat, lon)`.
+    /// Not stored.
+    pub cross_at: (f64, f64),
+    pub near_road: Vec<(f64, f64)>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -275,6 +287,7 @@ pub fn line_facts(seg: &Segment, at: Option<&Crossing>) -> LineOut {
         None => (dmph, Confidence::Assumed),
     };
     LineOut {
+        track: line_key(seg),
         segment: seg.id.clone(),
         traffic: seg.traffic.name(),
         traffic_kind: seg.traffic_kind,
@@ -475,20 +488,26 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                 continue;
             }
             let is_separation = matches!(c.position, Position::RailOver | Position::RailUnder);
+            // A Transport Canada row writes "Hwy 6 & 16" for two highways.
+            let canadian = c.id.starts_with("tc:");
             let (r_ref, r_name) = (
                 c.road.reference.as_deref().unwrap_or_default(),
                 c.road.name.as_deref().unwrap_or_default(),
             );
             let fit = if !is_separation {
                 RoadFit::Unnamed
-            } else if road_matches(&road_at(mile), r_ref, r_name).matched() {
+            } else if road_matches_in(&road_at(mile), r_ref, r_name, canadian).matched() {
                 RoadFit::Leg
             } else if r_ref.trim().is_empty() && super::roads::is_placeholder(r_name) {
                 RoadFit::Unnamed
             } else {
                 RoadFit::Other
             };
-            let tol = if fit == RoadFit::Leg {
+            // An at-grade record by the other carriageway of a divided road
+            // is looked at up to the named-separation reach too, and kept
+            // only on the conditions of [`CrossingOut::other_carriageway`].
+            let at_grade = c.position == Position::AtGrade;
+            let tol = if fit == RoadFit::Leg || at_grade {
                 NAMED_SEPARATION_M
             } else {
                 CROSS_TOL_M
@@ -499,8 +518,10 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                 .filter(|it| it.seg == si as usize)
                 .map(|it| (dist(it.xy, p), it))
                 .min_by(|a, b| a.0.total_cmp(&b.0));
-            let Some((_, hit)) = hit.filter(|(d, _)| *d <= tol) else {
+            let far_m = |d: f64| at_grade && d > CROSS_TOL_M;
+            let Some((hit_m, hit)) = hit.filter(|(d, _)| *d <= tol) else {
                 if near {
+                    let tol = if at_grade { CROSS_TOL_M } else { tol };
                     out.rows.push(row(
                         "left off",
                         format!("its track does not cross the road within {tol:.0} m"),
@@ -509,10 +530,31 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                 }
                 continue;
             };
-            hit.explained = true;
+            let other_carriageway = far_m(hit_m);
+            let left_far = |out: &mut LegRail| {
+                if near {
+                    out.rows.push(row(
+                        "left off",
+                        format!("its track does not cross the road within {CROSS_TOL_M:.0} m"),
+                        mile,
+                    ));
+                }
+            };
+            if other_carriageway && (!c.may_block || c.access != Access::Public) {
+                left_far(&mut out);
+                continue;
+            }
+            // A far record explains the place only once it is kept.
+            if !other_carriageway {
+                hit.explained = true;
+            }
             let (at_mi, angle) = (hit.at_mi, hit.angle);
             let mut line = line_facts(seg, Some(c));
+            // Where a second source is asked: the record, or for the other
+            // carriageway the place this one crosses the track.
             line.probe = (c.lat, c.lon);
+            let cross_at = plane.latlon(hit.xy.0, hit.xy.1);
+            let hit_xy = hit.xy;
             match c.position {
                 Position::AtGrade => {
                     if !c.may_block {
@@ -540,11 +582,16 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         continue;
                     }
                     let here = road_at(at_mi);
-                    let m = road_matches(
+                    let m = road_matches_in(
                         &here,
                         c.road.reference.as_deref().unwrap_or_default(),
                         c.road.name.as_deref().unwrap_or_default(),
+                        canadian,
                     );
+                    if !m.matched() && other_carriageway {
+                        left_far(&mut out);
+                        continue;
+                    }
                     if !m.matched() {
                         let theirs: Vec<String> = here.refs.iter().map(|r| r.to_string()).collect();
                         out.rows.push(row(
@@ -554,11 +601,16 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         ));
                         continue;
                     }
-                    out.rows.push(row(
-                        "crossing",
-                        format!("road matched by {}", m.describe()),
-                        at_mi,
-                    ));
+                    let reason = if other_carriageway {
+                        format!(
+                            "road matched by {}; by the other carriageway, its track crosses \
+                             this one {hit_m:.0} m from it",
+                            m.describe()
+                        )
+                    } else {
+                        format!("road matched by {}", m.describe())
+                    };
+                    out.rows.push(row("crossing", reason, at_mi));
                     own.push((ci, at_mi));
                     out.crossings.push(CrossingOut {
                         at_mi,
@@ -569,6 +621,21 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         line,
                         road: road_text(c),
                         matched: tc_note(c, m.describe()),
+                        other_carriageway,
+                        cross_at,
+                        near_road: if other_carriageway {
+                            // The road's piece through the crossing and one
+                            // either side: the archive's points can lie
+                            // further apart than the reach.
+                            let i = road.project(hit_xy).2;
+                            let (lo, hi) = (i.saturating_sub(1), (i + 3).min(road.xy.len()));
+                            road.xy[lo..hi]
+                                .iter()
+                                .map(|q| plane.latlon(q.0, q.1))
+                                .collect()
+                        } else {
+                            Vec::new()
+                        },
                     });
                 }
                 Position::RailOver | Position::RailUnder => {
@@ -630,7 +697,7 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
         });
     }
 
-    resolve_same_place(&mut out);
+    super::settle::resolve_same_place(&mut out);
     out.beside = beside(index, &road, &seg_lines, &own);
     out.crossings.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi));
     out.separations.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi));
@@ -673,75 +740,6 @@ fn derived_reason(seg: &Segment, it: &Inter) -> &'static str {
         Some(false) => "derived: no level crossing here, and the track is in a tunnel",
         None => "derived: no level crossing here; the road is assumed to bridge the track",
     }
-}
-
-/// Two records at one place: one carriageway's record and the other's, or
-/// a separation and a crossing that disagree. The second of two crossings
-/// is dropped; where a separation and a crossing disagree, the crossing is
-/// dropped, since a train on a bridge cannot block the road.
-fn resolve_same_place(out: &mut LegRail) {
-    out.crossings
-        .sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi).then(a.id.cmp(&b.id)));
-    let mut kept: Vec<CrossingOut> = Vec::new();
-    for c in std::mem::take(&mut out.crossings) {
-        let reason = if let Some(k) = kept
-            .iter()
-            .find(|k| (k.at_mi - c.at_mi).abs() < SAME_PLACE_MI)
-        {
-            Some(format!("same place as {}", k.id))
-        } else {
-            // A separation whose which-on-top is assumed proves nothing
-            // about a crossing at the same place.
-            out.separations
-                .iter()
-                .filter(|s| s.kind != Confidence::Assumed)
-                .find(|s| (s.at_mi - c.at_mi).abs() < SAME_PLACE_MI)
-                .map(|s| {
-                    format!(
-                        "conflict: disagrees with {}, which says the road and track are \
-                         separated; nothing blocks here",
-                        s.id
-                    )
-                })
-        };
-        match reason {
-            Some(r) => {
-                if let Some(row) = out.rows.iter_mut().find(|row| row.id == c.id) {
-                    row.verdict = if r.starts_with("conflict") {
-                        "conflict"
-                    } else {
-                        "left off"
-                    };
-                    row.reason = r;
-                }
-            }
-            None => kept.push(c),
-        }
-    }
-    out.crossings = kept;
-    let mut all = std::mem::take(&mut out.separations);
-    all.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi).then(a.id.cmp(&b.id)));
-    // Separations at one place, chained by SAME_PLACE_MI.
-    let mut groups: Vec<Vec<SeparationOut>> = Vec::new();
-    for s in all {
-        match groups.last_mut() {
-            Some(g) if g.iter().any(|k| (k.at_mi - s.at_mi).abs() < SAME_PLACE_MI) => g.push(s),
-            _ => groups.push(vec![s]),
-        }
-    }
-    let mut seps: Vec<SeparationOut> = Vec::new();
-    for group in groups {
-        let (kept, notes) = settle_place(group);
-        for (id, verdict, reason) in notes {
-            if let Some(row) = out.rows.iter_mut().find(|row| row.id == id) {
-                row.verdict = verdict;
-                row.reason = reason;
-            }
-        }
-        seps.extend(kept);
-    }
-    seps.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi).then(a.id.cmp(&b.id)));
-    out.separations = seps;
 }
 
 /// A line's identity across its short pieces: operator and line name.

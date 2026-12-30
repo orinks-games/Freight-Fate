@@ -20,16 +20,17 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
-use std::time::Duration;
 
 use super::export::{read_export, Confidence, Export, ReadOptions};
 use super::matching::{match_leg, BesideOut, CrossingOut, Index, LegRail, LineOut, SeparationOut};
 use super::osm_state;
 use super::roads::RoadAt;
+use super::way_tags::{
+    default_way_tags, fetch_way_tags, load_way_tags, save_way_tags, way_tags_read, WayTags,
+};
 use crate::cli::{Args, Spec};
-use crate::http;
 use crate::pyjson::{Object, Value};
-use crate::util::{self, Result};
+use crate::util::Result;
 use crate::world::layers::{corridor_mut, highway, leg_id, leg_miles, round, Only, Route, Run};
 
 const USAGE: &str = "usage: rail-layer --export DIR [--export DIR ...] [--federal DIR] \
@@ -42,155 +43,6 @@ const USAGE: &str = "usage: rail-layer --export DIR [--export DIR ...] [--federa
 
 /// The world meta key the run's totals go under.
 pub const META_KEY: &str = "rail_layer_bake";
-
-/// A way's road tags.
-#[derive(Debug, Clone, Default, PartialEq)]
-pub struct WayTags {
-    pub reference: String,
-    pub name: String,
-}
-
-/// The kept OpenStreetMap tags of the ways the legs near an export use,
-/// beside the export: `{"source", "licence", "read", "ways": {id: {"ref",
-/// "name"}}}`. In the repository, so `--check` needs no network.
-pub fn default_way_tags() -> PathBuf {
-    util::repo_root()
-        .join("data")
-        .join("rail_export")
-        .join("osm-way-tags.json")
-}
-
-const WAY_TAGS_SOURCE: &str = "OpenStreetMap API /api/0.6/ways.json: the ref and name tags of \
-    each way a leg's lane segments name, for the legs that pass through the export's area";
-const WAY_TAGS_LICENCE: &str = "ODbL-1.0, © OpenStreetMap contributors";
-
-pub fn load_way_tags(path: &Path) -> BTreeMap<i64, WayTags> {
-    let Some(text) = util::read_text_lf(path) else {
-        return BTreeMap::new();
-    };
-    let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else {
-        return BTreeMap::new();
-    };
-    let mut out = BTreeMap::new();
-    // The kept file holds the ways under "ways"; an older cache is the map
-    // itself.
-    let v = v.get("ways").cloned().unwrap_or(v);
-    if let Some(m) = v.as_object() {
-        for (k, t) in m {
-            if let Ok(id) = k.parse::<i64>() {
-                let s = |key: &str| {
-                    t.get(key)
-                        .and_then(|x| x.as_str())
-                        .unwrap_or_default()
-                        .to_string()
-                };
-                out.insert(
-                    id,
-                    WayTags {
-                        reference: s("ref"),
-                        name: s("name"),
-                    },
-                );
-            }
-        }
-    }
-    out
-}
-
-/// The date a kept way-tags file says its tags were read.
-fn way_tags_read(path: &Path) -> Option<String> {
-    let v: serde_json::Value = serde_json::from_str(&util::read_text_lf(path)?).ok()?;
-    v.get("read")?.as_str().map(String::from)
-}
-
-/// Write the tags of `keep` only, one way to a line.
-fn save_way_tags(
-    path: &Path,
-    tags: &BTreeMap<i64, WayTags>,
-    keep: &BTreeSet<i64>,
-    read: &str,
-) -> Result<()> {
-    let mut lines = Vec::new();
-    for (id, t) in tags.iter().filter(|(id, _)| keep.contains(id)) {
-        let v = serde_json::json!({"ref": t.reference, "name": t.name});
-        lines.push(format!("    \"{id}\": {v}"));
-    }
-    let head =
-        serde_json::json!({"source": WAY_TAGS_SOURCE, "licence": WAY_TAGS_LICENCE, "read": read});
-    let head = head.to_string();
-    let text = format!(
-        "{},\n  \"ways\": {{\n{}\n  }}\n}}\n",
-        &head[..head.len() - 1],
-        lines.join(",\n")
-    );
-    if let Some(dir) = path.parent() {
-        std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
-    }
-    util::write_text(path, &text)
-}
-
-/// Fetch the tags of `ids` from the OpenStreetMap API, 100 at a time. A way
-/// that has been deleted is stored with no tags.
-fn fetch_way_tags(ids: &[i64], into: &mut BTreeMap<i64, WayTags>) -> Result<usize> {
-    let agent = http::agent(Some(Duration::from_secs(90)));
-    let mut fetched = 0;
-    let get = |list: &[i64]| -> Result<Option<serde_json::Value>> {
-        let ids: Vec<String> = list.iter().map(i64::to_string).collect();
-        let url = format!(
-            "https://api.openstreetmap.org/api/0.6/ways.json?ways={}",
-            ids.join(",")
-        );
-        let r = http::request(
-            &agent,
-            "GET",
-            &url,
-            &[("User-Agent", "ff-tools rail-layer")],
-            None,
-        )?;
-        match r.status {
-            200 => serde_json::from_slice(&r.body)
-                .map(Some)
-                .map_err(|e| e.to_string()),
-            404 | 410 => Ok(None),
-            s => Err(format!("the OpenStreetMap API answered {s}")),
-        }
-    };
-    for chunk in ids.chunks(100) {
-        let answers = match get(chunk)? {
-            Some(v) => vec![v],
-            // One deleted way fails the whole list: ask one by one.
-            None => {
-                let mut each = Vec::new();
-                for &id in chunk {
-                    match get(&[id])? {
-                        Some(v) => each.push(v),
-                        None => {
-                            into.insert(id, WayTags::default());
-                        }
-                    }
-                }
-                each
-            }
-        };
-        for v in answers {
-            for el in v["elements"].as_array().into_iter().flatten() {
-                let Some(id) = el["id"].as_i64() else {
-                    continue;
-                };
-                let tag = |k: &str| el["tags"][k].as_str().unwrap_or_default().to_string();
-                into.insert(
-                    id,
-                    WayTags {
-                        reference: tag("ref"),
-                        name: tag("name"),
-                    },
-                );
-                fetched += 1;
-            }
-        }
-    }
-    Ok(fetched)
-}
 
 /// The ways a leg's lane segments follow, as `(start_mi, end_mi, way)`.
 pub fn leg_ways(leg: &Value) -> Vec<(f64, f64, i64)> {
@@ -228,12 +80,52 @@ fn leg_checkpoint_roads(leg: &Value) -> Vec<(f64, String)> {
         .collect()
 }
 
-/// Which road the leg drives at a mile.
+const PROVINCES: &[&str] = &[
+    "Alberta",
+    "British Columbia",
+    "Manitoba",
+    "New Brunswick",
+    "Newfoundland and Labrador",
+    "Nova Scotia",
+    "Ontario",
+    "Prince Edward Island",
+    "Quebec",
+    "Saskatchewan",
+    "Northwest Territories",
+    "Nunavut",
+    "Yukon",
+];
+
+/// The miles of a leg that lie in Canada, as `(from_mi, to_mi)`, from
+/// `corridor.state_miles` (the leg's route cut at the OpenStreetMap
+/// province and state boundaries).
+pub fn canada_spans(leg: &Value) -> Vec<(f64, f64)> {
+    let rows = leg
+        .get("corridor")
+        .and_then(|c| c.get("state_miles"))
+        .and_then(Value::as_array);
+    let mut out = Vec::new();
+    let mut at = 0.0;
+    for r in rows.into_iter().flatten() {
+        let miles = r.get("miles").and_then(Value::as_f64).unwrap_or(0.0);
+        let state = r.get("state").and_then(Value::as_str).unwrap_or_default();
+        if PROVINCES.contains(&state) {
+            out.push((at, at + miles));
+        }
+        at += miles;
+    }
+    out
+}
+
+/// Which road the leg drives at a mile. A way's `ref` tag is read the
+/// Canadian way (a bare number is a highway) only where the way lies in
+/// one of `canada`'s spans.
 pub fn road_at(
     leg_highway: &str,
     ways: &[(f64, f64, i64)],
     checkpoints: &[(f64, String)],
     tags: &BTreeMap<i64, WayTags>,
+    canada: &[(f64, f64)],
     mile: f64,
 ) -> RoadAt {
     let mut road = RoadAt::default();
@@ -247,6 +139,10 @@ pub fn road_at(
     for &(a, b, w) in ways {
         if a - 0.2 <= mile && mile <= b + 0.2 {
             if let Some(t) = tags.get(&w) {
+                let mid = (a + b) / 2.0;
+                if canada.iter().any(|&(f, t)| f <= mid && mid <= t) {
+                    road.add_way_ref_ca(&t.reference);
+                }
                 road.add_ref_text(&t.reference);
                 road.add_name(&t.name);
             }
@@ -700,7 +596,8 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let hw = highway(leg);
         let ways = leg_ways(leg);
         let cps = leg_checkpoint_roads(leg);
-        let at = |m: f64| road_at(&hw, &ways, &cps, &tags, m);
+        let canada = canada_spans(leg);
+        let at = |m: f64| road_at(&hw, &ways, &cps, &tags, &canada, m);
         results.insert(id, match_leg(&index, &route, &at));
     }
     // The second source for whether trains run: OpenStreetMap's railway
@@ -730,6 +627,18 @@ pub fn main(argv: &[String]) -> Result<i32> {
             &mut readings,
             &chrono::Utc::now().format("%Y-%m-%d").to_string(),
         )?;
+        let mut far: Vec<(f64, f64)> = results
+            .values()
+            .flat_map(osm_state::carriageway_places)
+            .collect();
+        far.sort_by_key(|p| osm_state::key(*p));
+        far.dedup_by(|a, b| osm_state::key(*a) == osm_state::key(*b));
+        let f = osm_state::fetch_level_nodes(
+            &far,
+            &mut readings,
+            &chrono::Utc::now().format("%Y-%m-%d").to_string(),
+        )?;
+        println!("{f} records by the other carriageway read for level crossing nodes");
         osm_state::save(&state_path, &readings)?;
         println!(
             "{n} places read for the track and {m} Transport Canada crossings for level \
@@ -742,12 +651,8 @@ pub fn main(argv: &[String]) -> Result<i32> {
         readings.points.len(),
         state_path.display()
     );
-    for leg in run.legs_mut()?.iter_mut() {
-        let id = leg_id(leg);
-        let Some(mut result) = results.remove(&id) else {
-            continue;
-        };
-        for (rec, reason) in osm_state::screen_level_crossings(&mut result, &readings) {
+    for result in results.values_mut() {
+        for (rec, reason) in osm_state::screen_level_crossings(result, &readings) {
             if let Some(row) = result
                 .rows
                 .iter_mut()
@@ -757,6 +662,13 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 row.reason = reason;
             }
         }
+    }
+    osm_state::confirm_other_carriageways(&mut results, &readings);
+    for leg in run.legs_mut()?.iter_mut() {
+        let id = leg_id(leg);
+        let Some(mut result) = results.remove(&id) else {
+            continue;
+        };
         for (rec, reason) in osm_state::apply(&mut result, &readings) {
             match result.rows.iter_mut().find(|r| r.id == rec) {
                 Some(row) => {

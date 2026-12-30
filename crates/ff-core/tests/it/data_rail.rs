@@ -287,3 +287,25 @@ fn saskatchewan_hwy_11_track_beside_the_road_never_blocks() {
         .collect();
     assert!(blocking.is_empty(), "{blocking:?}");
 }
+
+/// Saskatchewan Hwy 7 is divided where CPKC crosses it west of Rosetown.
+/// Transport Canada's row tc:47561 lies by the Saskatoon-bound
+/// carriageway, so only the Kindersley-bound leg met it within 60 m.
+/// OpenStreetMap has a level crossing on each carriageway, so the truck
+/// now stops both ways.
+#[test]
+fn a_divided_highway_crossing_stops_the_truck_both_ways() {
+    let w = world();
+    let west = crossing_near(
+        rail(leg(w, "saskatoon_sk_ca", "kindersley_sk_ca")),
+        "tc:47561",
+        70.65,
+    );
+    let east = crossing_near(
+        rail(leg(w, "kindersley_sk_ca", "saskatoon_sk_ca")),
+        "tc:47561",
+        55.27,
+    );
+    assert_eq!(west.warning, east.warning);
+    assert_eq!(east.line.operator, west.line.operator);
+}

@@ -4,12 +4,28 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use super::export::Confidence;
-use super::matching::{RoadFit, SeparationOut};
+use super::matching::{CrossingOut, LegRail, RoadFit, SeparationOut, SAME_PLACE_MI};
 
 /// Which source a separation's reading comes from: the federal inventory,
 /// Locomotive's export, or the track's own bridge or tunnel.
 fn source_of(id: &str) -> &str {
     id.split(':').next().unwrap_or_default()
+}
+
+/// The dataset a record came from, which is what a vote counts: two kinds
+/// of record from one export are one source. `ovx` and `ovc` are both
+/// Locomotive's export; a derived `d:<segment>` comes from its segment's
+/// dataset, since the bridge or tunnel is that dataset's tag.
+pub fn dataset_of(id: &str) -> &'static str {
+    let id = id.strip_prefix("d:").unwrap_or(id);
+    match source_of(id) {
+        "fra" => "FRA crossing inventory",
+        "tc" => "Transport Canada inventory",
+        "narn" => "North American Rail Network",
+        "a" => "assumed",
+        p if p.starts_with("ov") => "Locomotive export",
+        _ => "other",
+    }
 }
 
 /// The order a source's record is kept in when readings agree, or kept as
@@ -86,7 +102,7 @@ pub fn settle_place(group: Vec<SeparationOut>) -> (Vec<SeparationOut>, Vec<Note>
     let mut sides: BTreeMap<&str, BTreeSet<bool>> = BTreeMap::new();
     for s in &readings {
         sides
-            .entry(source_of(&s.id))
+            .entry(dataset_of(&s.id))
             .or_default()
             .insert(s.rail_over);
     }
@@ -159,4 +175,79 @@ pub fn settle_place(group: Vec<SeparationOut>) -> (Vec<SeparationOut>, Vec<Note>
             (vec![keep], notes)
         }
     }
+}
+
+/// Two records at one place: one carriageway's record and the other's, or
+/// a separation and a crossing that disagree. The second of two crossings
+/// is dropped. Where a read separation and a crossing of the SAME track
+/// disagree, the crossing is dropped and listed as a conflict, since a
+/// train on a bridge cannot block the road; a separation of another track
+/// leaves the crossing standing.
+pub fn resolve_same_place(out: &mut LegRail) {
+    out.crossings
+        .sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi).then(a.id.cmp(&b.id)));
+    // A record on this carriageway is kept before one by the other.
+    out.crossings.sort_by_key(|c| c.other_carriageway);
+    let mut kept: Vec<CrossingOut> = Vec::new();
+    for c in std::mem::take(&mut out.crossings) {
+        let reason = if let Some(k) = kept
+            .iter()
+            .find(|k| (k.at_mi - c.at_mi).abs() < SAME_PLACE_MI)
+        {
+            Some(format!("same place as {}", k.id))
+        } else {
+            // A separation whose which-on-top is assumed proves nothing
+            // about a crossing at the same place.
+            // Only a separation of the same track: a bridge over another
+            // line beside the crossing says nothing about it.
+            out.separations
+                .iter()
+                .filter(|s| s.kind != Confidence::Assumed && s.line.track == c.line.track)
+                .find(|s| (s.at_mi - c.at_mi).abs() < SAME_PLACE_MI)
+                .map(|s| {
+                    format!(
+                        "conflict: disagrees with {}, which says the road and this track are \
+                         separated; nothing blocks here",
+                        s.id
+                    )
+                })
+        };
+        match reason {
+            Some(r) => {
+                if let Some(row) = out.rows.iter_mut().find(|row| row.id == c.id) {
+                    row.verdict = if r.starts_with("conflict") {
+                        "conflict"
+                    } else {
+                        "left off"
+                    };
+                    row.reason = r;
+                }
+            }
+            None => kept.push(c),
+        }
+    }
+    out.crossings = kept;
+    let mut all = std::mem::take(&mut out.separations);
+    all.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi).then(a.id.cmp(&b.id)));
+    // Separations at one place, chained by SAME_PLACE_MI.
+    let mut groups: Vec<Vec<SeparationOut>> = Vec::new();
+    for s in all {
+        match groups.last_mut() {
+            Some(g) if g.iter().any(|k| (k.at_mi - s.at_mi).abs() < SAME_PLACE_MI) => g.push(s),
+            _ => groups.push(vec![s]),
+        }
+    }
+    let mut seps: Vec<SeparationOut> = Vec::new();
+    for group in groups {
+        let (kept, notes) = settle_place(group);
+        for (id, verdict, reason) in notes {
+            if let Some(row) = out.rows.iter_mut().find(|row| row.id == id) {
+                row.verdict = verdict;
+                row.reason = reason;
+            }
+        }
+        seps.extend(kept);
+    }
+    seps.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi).then(a.id.cmp(&b.id)));
+    out.separations = seps;
 }
