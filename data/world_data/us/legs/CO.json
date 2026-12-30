@@ -10722,7 +10722,14 @@
             "name": "Keith County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "152.55 fra:815472A under 138.5 narn:352324 freight tracks=2 day=31.0 night=34.0 trains=read mph=70.0 speed=read op=UP"
+          ],
+          "export": "US-KS,US-NE",
+          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+        }
       },
       "rerouted": true,
       "terrain": "flat",
@@ -12409,7 +12416,37 @@
             "name": "Cheyenne County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 168.45,
+              "id": "fra:815655T",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 86.4,
+              "road": "US-30 / Illinois Street/Lincoln Highway",
+              "line": "narn:366653 freight tracks=1 day=0.0 night=0.0 trains=read mph=15.0 speed=read op=UP",
+              "matched": "ref US-30"
+            }
+          ],
+          "separations": [
+            "136.11 fra:815503W under 52.3 narn:525476 freight tracks=2 day=15.0 night=15.0 trains=read mph=70.0 speed=derived op=UP",
+            "168.11 fra:089035A over 129.1 narn:370818 freight tracks=1 day=7.0 night=6.0 trains=read mph=40.0 speed=read op=BNSF"
+          ],
+          "beside": [
+            {
+              "from_mi": 167.2,
+              "to_mi": 169.0,
+              "side": "right",
+              "offset_ft": 703.0,
+              "line": "narn:351397 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP",
+              "side_crossings": "167.64 gates sounded; 167.64 passive sounded; 167.64 passive sounded"
+            }
+          ],
+          "export": "US-KS,US-NE",
+          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+        }
       },
       "rerouted": true,
       "terrain": "flat",
@@ -67949,7 +67986,36 @@
             "name": "Cheyenne County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            {
+              "from_mi": 137.5,
+              "to_mi": 145.3,
+              "side": "left",
+              "offset_ft": 154.0,
+              "line": "narn:346663 freight tracks=1 day=7.0 night=6.0 trains=derived mph=50.0 speed=derived op=BNSF",
+              "side_crossings": "139.23 passive sounded; 140.29 passive sounded; 141.35 gates sounded"
+            },
+            {
+              "from_mi": 146.15,
+              "to_mi": 146.95,
+              "side": "right",
+              "offset_ft": 1563.0,
+              "line": "narn:364190 freight tracks=1 day=7.0 night=6.0 trains=derived mph=50.0 speed=derived op=BNSF"
+            },
+            {
+              "from_mi": 148.95,
+              "to_mi": 151.9,
+              "side": "left",
+              "offset_ft": 180.0,
+              "line": "narn:363030 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP",
+              "side_crossings": "149.98 gates sounded; 151.81 lights sounded"
+            }
+          ],
+          "export": "US-KS,US-NE",
+          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+        }
       },
       "rerouted": true,
       "terrain": "flat",

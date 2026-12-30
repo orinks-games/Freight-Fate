@@ -56,6 +56,7 @@ mod data_northeast;
 mod data_olympic_peninsula;
 mod data_pavement;
 mod data_place_names;
+mod data_rail;
 mod data_regions;
 mod data_service_plazas;
 mod data_south_central;

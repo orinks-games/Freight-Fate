@@ -38,6 +38,7 @@ mod lookups;
 mod pavement;
 mod place_time;
 mod placement;
+mod rail;
 mod rivers;
 mod stray_postings;
 mod streets;

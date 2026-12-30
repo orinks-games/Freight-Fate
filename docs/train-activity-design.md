@@ -94,6 +94,36 @@ Street chains (the streets between an exit and a facility) take crossings
 the same way. A crossing becomes a control on its street segment, beside
 stop signs and signals.
 
+### Reading Locomotive's export
+
+Locomotive's map worker published `ff-rail-export` 1.0.0 on 2026-12-30
+(`orinks-games/freight-fate-rail`, commit `72fa7eb`). Its sample covers New
+Jersey and Philadelphia: 7,492 level crossings and 14,557 track segments.
+It is built from OpenStreetMap through Overture Maps, under the ODbL. The
+game must show the credit "© OpenStreetMap contributors, Overture Maps
+Foundation".
+
+The table says what the matching rule needs, what version 1.0.0 gives, and
+what the trucking game does about each gap.
+
+| The rule needs | Version 1.0.0 gives | Until it changes |
+|---|---|---|
+| The crossing is at grade | Level crossings only (`kind: level`) | Used as it is |
+| The crossing's road is the leg's road | The road's Overture id, class and name. No route number and no OpenStreetMap way. | No crossing from this export blocks a road by itself. In the United States the federal inventory names the road. Elsewhere crossings wait. |
+| Track over or under the road | No record. Each segment lists the parts of its length on a bridge or in a tunnel. | Derived: the leg's line is intersected with the segment's line. On a bridge part, the track is over. With no level crossing at the place, the two are separated. |
+| Trains run on the line | `freight`, `shared`, `passenger`, `heritage`, `out_of_use` or `unknown`, from map tags | `unknown`, `out_of_use` and `heritage` lines get no trains. In the United States the federal layers say more. |
+| Gates, lights, bell, quiet zone | Nothing | Read from the federal inventory in the United States. Elsewhere assumed passive, and labelled so. |
+| How many trains a day | Nothing, by design | Read from the federal inventory where it has counts. Otherwise assumed from the line's kind, and labelled so. |
+
+Three additions were asked of Locomotive: the road's route numbers and
+OpenStreetMap ways on each crossing, the crossing's own OpenStreetMap node
+with its warning tags and national crossing number, and sample squares for
+Nebraska and Kansas.
+
+About a quarter of the sample's crossings are on lines whose traffic is
+`unknown`, and another quarter are out of use. A third of its segments are
+`unknown`.
+
 ### Size
 
 The layer holds only what touches a leg. The budget is 6 MB in

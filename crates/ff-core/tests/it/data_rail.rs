@@ -1,0 +1,206 @@
+//! The railways on the map's legs (`corridor.rail`), checked at the ten
+//! test places of `docs/train-activity-design.md`. Read from the Nebraska
+//! and Kansas sample (`data/rail_export/`) until the Locomotive export
+//! replaces it. Pairs 5, 8, 9 and 10 are the ones that must attach no
+//! crossing.
+
+use crate::data_support::world;
+use ff_core::data::world_models::Leg;
+use ff_core::sim::trains::route::{RouteRail, Warning};
+
+fn leg(world: &'static ff_core::data::world::World, a: &str, b: &str) -> &'static Leg {
+    world
+        .legs
+        .iter()
+        .find(|l| l.a == a && l.b == b)
+        .unwrap_or_else(|| panic!("no leg {a} to {b}"))
+}
+
+fn rail(leg: &Leg) -> &RouteRail {
+    &leg.rail().rail
+}
+
+fn crossing_near<'a>(
+    r: &'a RouteRail,
+    id: &str,
+    mile: f64,
+) -> &'a ff_core::sim::trains::route::RouteCrossing {
+    let c = r.crossings.iter().find(|c| c.id == id).unwrap_or_else(|| {
+        panic!(
+            "no crossing {id}: {:?}",
+            r.crossings.iter().map(|c| &c.id).collect::<Vec<_>>()
+        )
+    });
+    assert!(
+        (c.at_mi - mile).abs() < 1.0,
+        "{id} at {} not near {mile}",
+        c.at_mi
+    );
+    c
+}
+
+#[test]
+fn pair_1_us77_marysville_crossing_can_stop_the_truck() {
+    let w = world();
+    let r = rail(leg(w, "lincoln_ne_us", "junction_city_ks_us"));
+    let c = crossing_near(r, "fra:813785H", 73.2);
+    assert_eq!(c.warning, Warning::Gates);
+    assert_eq!(c.line.trains_day + c.line.trains_night, 35.0);
+    assert_eq!(c.line.speed_mph, 60.0);
+    assert_eq!(c.line.operator, "UP");
+}
+
+#[test]
+fn pair_2_us183_fast_train_in_a_small_town() {
+    let w = world();
+    let c = crossing_near(
+        rail(leg(w, "kearney_ne_us", "hays_ks_us")),
+        "fra:076565C",
+        35.7,
+    );
+    assert_eq!(c.warning, Warning::Gates);
+    assert_eq!(c.line.speed_mph, 79.0);
+    assert_eq!(c.line.trains_day + c.line.trains_night, 8.0);
+}
+
+#[test]
+fn pair_3_us275_slow_train_on_a_busy_street() {
+    let w = world();
+    let c = crossing_near(
+        rail(leg(w, "norfolk_ne_us", "omaha_ne_us")),
+        "fra:188950R",
+        0.7,
+    );
+    assert_eq!(c.warning, Warning::Gates);
+    assert_eq!(c.line.speed_mph, 10.0);
+}
+
+#[test]
+fn pair_4_us20_rare_train_lights_and_bell() {
+    let w = world();
+    let c = crossing_near(
+        rail(leg(w, "norfolk_ne_us", "sioux_city_ia_us")),
+        "fra:074597B",
+        41.9,
+    );
+    assert_eq!(c.warning, Warning::Lights);
+    assert_eq!(c.line.trains_day + c.line.trains_night, 1.0);
+}
+
+#[test]
+fn pair_5_us30_trains_run_beside_and_never_block() {
+    let w = world();
+    let r = rail(leg(w, "columbus_ne_us", "grand_island_ne_us"));
+    let blocking: Vec<_> = r
+        .crossings
+        .iter()
+        .filter(|c| (5.0..35.0).contains(&c.at_mi))
+        .collect();
+    assert!(
+        blocking.is_empty(),
+        "a crossing on US-30 between miles 5 and 35: {blocking:?}"
+    );
+    let covered: f64 = r
+        .beside
+        .iter()
+        .map(|b| (b.to_mi.min(35.0) - b.from_mi.max(5.0)).max(0.0))
+        .sum();
+    assert!(
+        covered >= 25.0,
+        "only {covered} of 30 miles have the main line beside"
+    );
+    let main = r
+        .beside
+        .iter()
+        .find(|b| b.from_mi < 10.0 && b.to_mi > 30.0)
+        .expect("one long stretch");
+    assert!(main.offset_ft < 400.0, "{}", main.offset_ft);
+    assert!(
+        main.side_crossings.len() >= 20,
+        "{}",
+        main.side_crossings.len()
+    );
+    assert!(main.line.trains_day + main.line.trains_night >= 20.0);
+}
+
+#[test]
+fn pair_6_us30_columbus_road_bridge_over_the_track() {
+    let w = world();
+    let r = rail(leg(w, "columbus_ne_us", "grand_island_ne_us"));
+    let s = r
+        .separations
+        .iter()
+        .find(|s| s.id == "fra:920350G")
+        .expect("920350G");
+    assert!(s.at_mi < 1.0 && !s.rail_over, "{s:?}");
+    assert!(r.crossings.iter().all(|c| c.at_mi > 1.0));
+}
+
+#[test]
+fn pair_7_us385_track_on_a_bridge_over_the_road() {
+    let w = world();
+    let r = rail(leg(w, "scottsbluff_ne_us", "sidney_ne_us"));
+    let s = r
+        .separations
+        .iter()
+        .find(|s| s.id == "fra:089035A")
+        .expect("089035A");
+    assert!((s.at_mi - 80.4).abs() < 1.0 && s.rail_over, "{s:?}");
+}
+
+#[test]
+fn pair_8_us81_side_streets_do_not_block() {
+    let w = world();
+    let r = rail(leg(w, "norfolk_ne_us", "grand_island_ne_us"));
+    let near: Vec<_> = r
+        .crossings
+        .iter()
+        .filter(|c| (43.5..45.2).contains(&c.at_mi))
+        .collect();
+    assert!(near.is_empty(), "{near:?}");
+}
+
+#[test]
+fn pair_9_us385_county_roads_three_metres_away_do_not_block() {
+    let w = world();
+    let r = rail(leg(w, "scottsbluff_ne_us", "sidney_ne_us"));
+    let near: Vec<_> = r
+        .crossings
+        .iter()
+        .filter(|c| (62.0..64.5).contains(&c.at_mi))
+        .collect();
+    assert!(near.is_empty(), "{near:?}");
+}
+
+#[test]
+fn pair_10_no_i80_leg_has_a_crossing_at_grade() {
+    let w = world();
+    let mut bad = Vec::new();
+    for l in w.legs.iter().filter(|l| l.highway == "I-80") {
+        for c in &rail(l).crossings {
+            bad.push(format!("{} to {}: {} at {}", l.a, l.b, c.id, c.at_mi));
+        }
+    }
+    assert!(bad.is_empty(), "{bad:?}");
+}
+
+#[test]
+fn every_stored_record_lies_on_its_leg() {
+    let w = world();
+    for l in &w.legs {
+        let r = rail(l);
+        for c in &r.crossings {
+            assert!(
+                (0.0..=l.miles).contains(&c.at_mi),
+                "{} to {}: {:?}",
+                l.a,
+                l.b,
+                c
+            );
+            assert!(c.line.trains_day + c.line.trains_night > 0.0);
+        }
+        for b in &r.beside {
+            assert!(b.from_mi < b.to_mi && b.to_mi <= l.miles + 1e-9);
+        }
+    }
+}

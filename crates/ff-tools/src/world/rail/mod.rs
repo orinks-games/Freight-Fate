@@ -1,0 +1,18 @@
+//! The railways along the trucking map's roads (`docs/train-activity-design.md`).
+//!
+//! * [`export`] reads the rail export, schema `rail-road-export/1`
+//!   (`docs/rail-road-export-proposal.md`).
+//! * [`sample`] builds a small real export from the federal layers, for the
+//!   regions the Locomotive map worker has not delivered
+//!   (`cargo tools rail-export-sample`).
+//! * [`matching`] and [`roads`] are the rule that decides which records a
+//!   leg takes; [`layer`] runs it over the map (`cargo tools rail-layer`).
+
+pub mod export;
+pub mod geom;
+pub mod layer;
+pub mod matching;
+pub mod roads;
+pub mod sample;
+#[cfg(test)]
+mod tests;

@@ -5,6 +5,20 @@ worker of Freight Fate: Locomotive ("Expand freight rail map worldwide").
 The map worker owns the final version. This is a proposal, version
 `rail-road-export/1`.
 
+## Status, 2026-12-30: Locomotive published its own format
+
+Locomotive's map worker published `ff-rail-export` 1.0.0 the same day,
+before this proposal reached it (repository `orinks-games/freight-fate-rail`,
+commit `72fa7eb`, `docs/ff-rail-export.md`). The trucking game adopts that
+format for everything Locomotive delivers. This proposal is not sent.
+
+The format below stays in use inside this repository, as the one form
+`cargo tools rail-layer` reads. Two readers convert into it: one for the
+federal crossing inventory and rail line layers, and one for Locomotive's
+export. What Locomotive's export holds and lacks, and how each gap is
+filled, is in `docs/train-activity-design.md`, "Reading Locomotive's
+export".
+
 ## Why the trucking game needs it
 
 Freight Fate (the trucking game) is getting trains: at real grade crossings
@@ -155,7 +169,9 @@ Nebraska sits 3 metres from the line of US-385, a road it is not on. The
 - The trucking repository holds a synthetic fixture in this schema, at
   `crates/ff-tools/fixtures/rail-road-export/v1/`. Its manifest says
   `"synthetic": true` and its coordinates are in the Gulf of Guinea. It has
-  one of every case above. The map worker may copy it.
+  one of every case above. The map worker may copy it. Its private
+  crossing, `zz-syn-x3`, names no road. The reader refuses that record,
+  and a test relies on it.
 - The trucking side builds a small real sample in the same schema from the
   two federal layers, for Nebraska and Kansas, to test its own matching. It
   is marked `partial` and `source.key` names the federal layer. The export

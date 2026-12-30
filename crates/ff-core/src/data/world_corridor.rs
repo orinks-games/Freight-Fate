@@ -255,6 +255,7 @@ pub fn build_leg_corridor(
     super::counties::screen_county_runs(&mut counties, &regions);
     let pavement = parse_pavement(corridor.get("pavement"), miles, leg_from, leg_to)?;
     let bridges = parse_bridges(corridor.get("bridges"), miles, leg_from, leg_to)?;
+    let rail = super::rail::parse_rail(corridor.get("rail"), miles, leg_from, leg_to)?;
     Ok(CorridorDetail {
         route_points,
         elevation_samples,
@@ -276,5 +277,6 @@ pub fn build_leg_corridor(
         counties,
         pavement,
         bridges,
+        rail,
     })
 }

@@ -74,6 +74,7 @@ use super::world_models::{
 };
 
 mod bake;
+pub mod rail_record;
 pub mod records;
 
 pub use bake::{bake, bake_bytes, bake_is_deterministic, BakeReport, SectionSize};
@@ -163,7 +164,10 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 ///
 /// 27: an interchange says which direction of travel it is signed for
 /// (`ways`).
-pub const FORMAT_VERSION: u32 = 27;
+///
+/// 28: a corridor carries the railways its leg meets (`rail`): grade
+/// crossings, separations and track beside the road.
+pub const FORMAT_VERSION: u32 = 28;
 
 const HEADER_LEN: usize = 32;
 
