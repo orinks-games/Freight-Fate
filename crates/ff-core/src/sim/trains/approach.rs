@@ -75,7 +75,6 @@ impl TruckAtCrossing {
 mod tests {
     use super::ApproachEvent::*;
     use super::TruckAtCrossing::*;
-    use super::*;
 
     #[test]
     fn transition_table() {

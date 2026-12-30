@@ -203,27 +203,37 @@ file and read back.
 
 ## Hooks
 
-Not on the branch yet. The simulation thread ("Build simulated trains and
-crossings") delivers these in its first push. The names are fixed here so
-that both sides can write against them.
+On the feature branch since the first simulation slice was merged.
 
 - `Trip::train_scene(&self) -> &SoundScene` and
-  `Trip::take_train_events(&mut self) -> Vec<Event>`.
-- `crates/freight-fate/src/states/driving_train_sounds.rs`, created with
-  two empty functions on `DrivingState`. The sound side fills them and
-  owns the file from then on:
-  - `update_train_sounds(&mut self, ctx: &mut GameContext, dt: f64)`,
-    called once a frame straight after `update_traffic_sounds` in
+  `Trip::take_train_events(&mut self) -> Vec<Event>`
+  (`crates/ff-core/src/sim/trip_trains.rs`). The simulation fills the scene
+  on every step of the drive.
+- `crates/freight-fate/src/states/driving_train_sounds.rs` holds two
+  functions on `DrivingState`. Both are empty, apart from one line that
+  throws the one-shots away so that none piles up. The sound side fills
+  them and owns the file:
+  - `update_train_sounds(&mut self, ctx: &mut GameContext, dt: f64)` is
+    called once a frame, straight after `update_traffic_sounds` in
     `states/driving_updates/frame.rs`.
-  - `reset_train_sounds(&mut self, ctx: &mut GameContext)`, called
-    wherever the drive silences its positioned sounds: a pause, a rest,
-    the end of the drive.
-- Settings, read by the sound side and written by the simulation thread:
-  - "Trains": `On`, `Sounds only`, `Off`. With `Off` the scene is empty.
-  - "Trains volume": 0 to 1, with the default "Outside sounds" has.
-- Agent server: `start_at` takes `rail_crossing`, `rail_beside` and
-  `rail_bridge`. `status` reports the signal, the train and the truck at
-  the crossing. `scenario` can place a train.
+  - `reset_train_sounds(&mut self, ctx: &mut GameContext)` is called when
+    the pause menu opens, when it rebuilds, and when the drive ends.
+- Settings, read by the sound side:
+  - `ctx.settings.trains_mode()` gives `TrainsMode::On`, `SoundsOnly` or
+    `Off`. With `Off` the scene is empty, so the sound side need not check.
+  - `ctx.settings.trains_volume` runs from 0 to 1 and starts at 0.65. A
+    settings file from before the feature starts at that player's "Outside
+    sounds" level.
+- Two sounds are played by the simulation's side of the game, from sounds
+  the game already has. Do not play them again: the green light sound
+  (`events/ramp_light_green`) when a crossing releases the truck, and the
+  collision sound (`vehicle/collision`) when a train and the truck meet.
+- Agent server: `status` reports the "Trains" setting, the truck at the
+  crossing, the crossing's signal, each train and the number of sources in
+  the scene. Still to come from the simulation thread: `start_at` for
+  `rail_crossing`, `rail_beside` and `rail_bridge`, and `scenario` control
+  of a train. Until then a test places a railway by hand with
+  `Trip::set_route_rail`.
 
 Patterns to copy, all on the branch:
 
@@ -317,7 +327,16 @@ optional `local/crossing/us_bell` is an OpenAI Sound take as well.
 
 ## What the sound side waits on
 
-- The simulation's first push, for the hooks above. Until then the
-  scripted pass stands in.
-- Map data, for drives at real places. The simulation's tests and the
-  agent server supply a railway by hand until it lands.
+- Nothing blocks a start. The hooks are in, and the scripted pass gives a
+  scene without a drive.
+- The agent server's `start_at` stages, for captures in a real drive.
+- Map data, for drives at real places. Until it lands, tests supply a
+  railway by hand.
+
+## A gap the sound closes
+
+With "Quiet" or "Urgent only" speech the game does not say "Train at the
+crossing.": the bell or the horn carries it, as the light's sound does at a
+red light. Until the crossing bell and the horn play, a player on those
+speech levels gets no warning at all. The feature cannot merge before they
+do.
