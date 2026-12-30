@@ -6,6 +6,7 @@
 
 use ff_core::sim::trains::route::Warning;
 use ff_core::sim::trains::staged::staged_rail;
+use ff_core::speech_pacing::SpeechCategory;
 
 use crate::app::SayEvent;
 use crate::playtest::breaker::{Rig, RigOptions, DT};
@@ -151,7 +152,10 @@ pub(super) fn replay(mut rig: Rig, seconds: f64, flush_after: Option<&str>) -> (
             flushed = true;
             rig.app.ctx.say_event_with(
                 FLUSH_LINE.to_string(),
-                SayEvent::queued().priority(EventPriority::Important),
+                // Tagged as the road's own limit change is: road status.
+                SayEvent::queued()
+                    .priority(EventPriority::Important)
+                    .category(SpeechCategory::Status),
             );
             seen = take_new(&mut rig, &mut voice, seen);
         }

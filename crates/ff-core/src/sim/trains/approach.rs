@@ -33,6 +33,8 @@ pub enum ApproachEvent {
     Entered,
     /// The whole truck is past the crossing.
     Passed,
+    /// The truck that ran the signal backed off the rails with it still on.
+    BackedOff,
     /// The truck was staged or a drive resumed.
     Placed,
 }
@@ -49,6 +51,11 @@ impl TruckAtCrossing {
             (MustStop | Stopped, SignalClear) => Released,
             (Approaching | MustStop | Stopped | Released, Entered) => Ran,
             (Approaching | MustStop | Stopped | Released | Ran, Passed) => Clear,
+            // Each train is its own activation: a truck that ran one signal
+            // meets the next one afresh.
+            (Ran, SignalClear) => Approaching,
+            // Backed off the rails: held short again.
+            (Ran, BackedOff) => MustStop,
             _ => self,
         }
     }
@@ -96,7 +103,15 @@ mod tests {
             (Released, SignalActive, MustStop),
             (Released, Passed, Clear),
             (Released, Entered, Ran),
-            (Ran, SignalClear, Ran),
+            (Ran, SignalClear, Approaching),
+            (Ran, BackedOff, MustStop),
+            (Ran, SignalActive, Ran),
+            (Approaching, BackedOff, Approaching),
+            (MustStop, BackedOff, MustStop),
+            (Stopped, BackedOff, Stopped),
+            (Released, BackedOff, Released),
+            (Clear, BackedOff, Clear),
+            (Clear, SignalClear, Clear),
             (Ran, Passed, Clear),
             (Approaching, Placed, Clear),
             (MustStop, Placed, Clear),
