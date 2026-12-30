@@ -1,0 +1,522 @@
+//! `cargo tools rail-export-sample`: a small real export, in the schema the
+//! Locomotive map worker will deliver, built from two federal layers. It
+//! stands in for those regions until the map worker's export arrives, and
+//! is replaced by it region by region.
+//!
+//! ```text
+//! cargo tools rail-export-sample [--states NE,KS] [--out data/rail_export]
+//!     [--clip-m 1500] [--refresh]
+//! ```
+//!
+//! Sources (both public domain, USDOT/BTS National Transportation Atlas):
+//!
+//! * `NTAD_North_American_Rail_Network_Lines` (NARN): one segment per arc,
+//!   `narn:<FRAARCID>`. Traffic and usage are derived from `NET` and
+//!   `PASSNGR` (see [`traffic_of`]); counts and speed from the crossings on
+//!   the arc (median), else from the arcs of the same subdivision.
+//! * `NTAD_Railroad_Grade_Crossings` (the FRA inventory): one crossing per
+//!   record, `fra:<CrossingID>`. Position, road, warning devices, whistle
+//!   ban, train counts and timetable speed are read. The segment is derived:
+//!   the nearest arc within [`LINK_M`], preferring the railroad the record
+//!   names.
+//!
+//! Only what lies within `--clip-m` of a trucking leg is kept, so the
+//! sample stays small. Answers are cached under `.route-cache/rail-ntad/`.
+
+use std::collections::{BTreeMap, HashMap};
+use std::path::PathBuf;
+
+use serde_json::{json, Value as J};
+use sha2::{Digest, Sha256};
+
+use super::geom::{dist, nearest_on, simplify, Plane};
+use crate::cli::{Args, Spec};
+use crate::util::{self, Result};
+use crate::world::layers::hpms::Client;
+use crate::world::layers::{Grid, Run};
+
+const USAGE: &str =
+    "usage: rail-export-sample [--states NE,KS] [--out DIR] [--clip-m M] [--refresh]";
+
+const NTAD: &str = "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services";
+const LINES: &str = "NTAD_North_American_Rail_Network_Lines";
+const CROSSINGS: &str = "NTAD_Railroad_Grade_Crossings";
+/// A crossing links to an arc this close.
+pub const LINK_M: f64 = 60.0;
+/// Arc lines are kept within this of the track as NARN draws it (the
+/// schema asks for 10 m).
+const SIMPLIFY_M: f64 = 5.0;
+const PAGE: usize = 2000;
+
+/// The releases read, from each layer's own description (checked
+/// 2026-12-30).
+pub const LINES_RELEASE: &str = "2026-10-19";
+pub const CROSSINGS_RELEASE: &str = "2026-10-09";
+
+/// `(traffic, usage, passenger services)` from NARN's `NET` and `PASSNGR`
+/// codes (NARN data dictionary, doi 10.21949/1528950). `None` for a rail
+/// ferry, which is not track. DERIVED: NARN does not tell a main line from
+/// a branch; `usage` is refined later by [`refine_usage`].
+pub fn traffic_of(net: &str, passngr: &str) -> Option<(&'static str, &'static str, Vec<&'static str>)> {
+    let passenger: Vec<&str> = match passngr {
+        "A" => vec!["intercity"],
+        "B" | "E" => vec!["intercity", "commuter"],
+        "C" => vec!["commuter"],
+        "I" => vec!["intercity"],
+        "T" => vec!["tourist"],
+        _ => vec![],
+    };
+    let (traffic, usage) = match net {
+        // Main sub network, and passing sidings on it.
+        "M" | "S" => ("freight", "branch"),
+        "I" | "O" => ("freight", "industrial"),
+        "Y" => ("freight", "yard"),
+        "A" | "R" | "T" | "X" => ("out_of_use", "branch"),
+        "F" => return None,
+        _ => ("uncertain", "branch"),
+    };
+    // Rapid transit is out of scope (streetcars and light rail).
+    let traffic = if passngr == "R" {
+        "uncertain"
+    } else if traffic == "freight" && !passenger.is_empty() {
+        "shared"
+    } else {
+        traffic
+    };
+    Some((traffic, usage, passenger))
+}
+
+/// A line of the main network is `main` when the defence network carries
+/// it, it has two tracks or more, or its crossings report ten trains a day
+/// or more; otherwise `branch`. DERIVED.
+pub fn refine_usage(net: &str, stracnet: &str, tracks: u32, trains: Option<f64>) -> &'static str {
+    if !matches!(net, "M" | "S") {
+        return match net {
+            "I" | "O" => "industrial",
+            "Y" => "yard",
+            _ => "branch",
+        };
+    }
+    if stracnet == "S" || tracks >= 2 || trains.is_some_and(|t| t >= 10.0) {
+        "main"
+    } else {
+        "branch"
+    }
+}
+
+/// The inventory's warning device code, as the schema's words.
+pub fn warning_of(wdcode: &str) -> Vec<&'static str> {
+    match wdcode {
+        "All other Gates" | "Four Quad (full barrier) Gates" => vec!["gates", "lights", "bell"],
+        "Flashing lights" | "Highway signals, bells" | "Special Active Warning Devices" => {
+            vec!["lights", "bell"]
+        }
+        "Crossbucks" => vec!["crossbucks"],
+        "Stop signs" => vec!["crossbucks", "stop_sign"],
+        _ => vec![],
+    }
+}
+
+pub fn horn_of(whistle_ban: &str) -> &'static str {
+    match whistle_ban {
+        "No" => "sounded",
+        "24 hr" => "quiet_zone",
+        _ => "unknown",
+    }
+}
+
+fn s(v: &J, k: &str) -> String {
+    match &v[k] {
+        J::String(x) => x.trim().to_string(),
+        J::Number(n) => n.to_string(),
+        _ => String::new(),
+    }
+}
+
+fn num(v: &J, k: &str) -> Option<f64> {
+    match &v[k] {
+        J::Number(n) => n.as_f64(),
+        J::String(x) => x.trim().parse().ok(),
+        _ => None,
+    }
+}
+
+fn r6(x: f64) -> f64 {
+    (x * 1e6).round() / 1e6
+}
+
+fn fetch_all(client: &Client, layer: &str, where_: &str) -> Result<Vec<J>> {
+    let mut out = Vec::new();
+    let mut offset = 0;
+    loop {
+        let page = client.query(&[
+            ("where", where_.to_string()),
+            ("outFields", "*".into()),
+            ("outSR", "4326".into()),
+            ("geometryPrecision", "6".into()),
+            ("orderByFields", "OBJECTID".into()),
+            ("resultOffset", offset.to_string()),
+            ("resultRecordCount", PAGE.to_string()),
+            ("f", "json".into()),
+        ])?;
+        let feats = page["features"]
+            .as_array()
+            .ok_or_else(|| format!("{layer}: no features in the answer"))?;
+        let n = feats.len();
+        out.extend(feats.iter().cloned());
+        let more = page["exceededTransferLimit"].as_bool().unwrap_or(false);
+        if n == 0 || (!more && n < PAGE) {
+            break;
+        }
+        offset += n;
+    }
+    Ok(out)
+}
+
+struct Arc {
+    attrs: J,
+    pts: Vec<(f64, f64)>,
+    state: String,
+}
+
+pub fn main(argv: &[String]) -> Result<i32> {
+    let args = Args::parse(
+        argv,
+        &Spec {
+            values: &["states", "out", "clip-m"],
+            flags: &["refresh"],
+        },
+    )
+    .map_err(|e| format!("{e}\n{USAGE}"))?;
+    let states: Vec<String> = args
+        .string("states", "NE,KS")
+        .split(',')
+        .map(|x| x.trim().to_ascii_uppercase())
+        .filter(|x| x.len() == 2)
+        .collect();
+    let out_dir = args
+        .path("out")
+        .unwrap_or_else(|| util::repo_root().join("data").join("rail_export"));
+    let clip_m: f64 = args.number("clip-m", 1500.0).map_err(|e| e.to_string())?;
+    let refresh = args.flag("refresh");
+    let list = states.iter().map(|x| format!("'{x}'")).collect::<Vec<_>>().join(",");
+
+    let lines_client = Client::service(
+        "NTAD rail lines",
+        &format!("{NTAD}/{LINES}/FeatureServer/0/query"),
+        "rail-ntad",
+        refresh,
+    );
+    let xing_client = Client::service(
+        "NTAD grade crossings",
+        &format!("{NTAD}/{CROSSINGS}/FeatureServer/0/query"),
+        "rail-ntad",
+        refresh,
+    );
+    let arcs_raw = fetch_all(&lines_client, LINES, &format!("STATEAB IN ({list})"))?;
+    let xings_raw = fetch_all(&xing_client, CROSSINGS, &format!("StateAbbreviation IN ({list})"))?;
+    println!("{} arcs and {} crossings read for {}", arcs_raw.len(), xings_raw.len(), states.join(", "));
+
+    // The trucking legs, filed for a clip test.
+    let run = Run::load()?;
+    let mut road_grid = Grid::new(0.02);
+    let roads: Vec<Vec<(f64, f64)>> = run.archive.values().map(|l| l.points.clone()).collect();
+    for (i, r) in roads.iter().enumerate() {
+        road_grid.insert_line(r, i as u32);
+    }
+    let near_road = |pts: &[(f64, f64)]| -> bool {
+        let plane = Plane::around(pts);
+        let mine: Vec<(f64, f64)> = pts.iter().map(|p| plane.xy(p.0, p.1)).collect();
+        for ri in road_grid.along(pts, 1) {
+            let road: Vec<(f64, f64)> = roads[ri as usize].iter().map(|p| plane.xy(p.0, p.1)).collect();
+            for p in &mine {
+                if nearest_on(&road, *p).0 <= clip_m {
+                    return true;
+                }
+            }
+            for p in &road {
+                if nearest_on(&mine, *p).0 <= clip_m {
+                    return true;
+                }
+            }
+        }
+        false
+    };
+
+    // Arcs near a road, simplified.
+    let mut arcs: Vec<Arc> = Vec::new();
+    for f in &arcs_raw {
+        let a = &f["attributes"];
+        let Some(paths) = f["geometry"]["paths"].as_array() else { continue };
+        let mut pts: Vec<(f64, f64)> = Vec::new();
+        for path in paths {
+            for p in path.as_array().into_iter().flatten() {
+                if let (Some(x), Some(y)) = (p[0].as_f64(), p[1].as_f64()) {
+                    if pts.last() != Some(&(y, x)) {
+                        pts.push((y, x));
+                    }
+                }
+            }
+        }
+        if pts.len() < 2 || traffic_of(&s(a, "NET"), &s(a, "PASSNGR")).is_none() {
+            continue;
+        }
+        if !near_road(&pts) {
+            continue;
+        }
+        let plane = Plane::around(&pts);
+        let xy: Vec<(f64, f64)> = pts.iter().map(|p| plane.xy(p.0, p.1)).collect();
+        let keep = simplify(&xy, SIMPLIFY_M);
+        let pts: Vec<(f64, f64)> = keep.iter().map(|&i| pts[i]).collect();
+        arcs.push(Arc {
+            attrs: a.clone(),
+            pts,
+            state: s(a, "STATEAB"),
+        });
+    }
+    let mut arc_grid = Grid::new(0.005);
+    for (i, a) in arcs.iter().enumerate() {
+        arc_grid.insert_line(&a.pts, i as u32);
+    }
+
+    // Crossings linked to an arc.
+    let mut crossings: Vec<(usize, J, f64)> = Vec::new(); // (arc, attrs, at_m)
+    let mut unlinked = 0;
+    for f in &xings_raw {
+        let a = &f["attributes"];
+        let (Some(lat), Some(lon)) = (num(a, "LATITUDE"), num(a, "Longitude")) else { continue };
+        if lat == 0.0 && lon == 0.0 {
+            continue;
+        }
+        let rr = s(a, "RailroadCode");
+        let mut best: Option<(f64, usize, f64)> = None;
+        let plane = Plane::around(&[(lat, lon)]);
+        let p = plane.xy(lat, lon);
+        for ai in arc_grid.along(&[(lat, lon), (lat, lon)], 1) {
+            let arc = &arcs[ai as usize];
+            let xy: Vec<(f64, f64)> = arc.pts.iter().map(|q| plane.xy(q.0, q.1)).collect();
+            let (d, i, t, _) = nearest_on(&xy, p);
+            if d > LINK_M {
+                continue;
+            }
+            // The record's own railroad wins a near tie (20 m).
+            let own = s(&arc.attrs, "RROWNER1") == rr
+                || (1..=9).any(|k| s(&arc.attrs, &format!("TRKRGHTS{k}")) == rr);
+            let score = if own { d - 20.0 } else { d };
+            let at_m = xy[..=i].windows(2).map(|w| dist(w[0], w[1])).sum::<f64>()
+                + t * dist(xy[i], xy[(i + 1).min(xy.len() - 1)]);
+            if best.is_none_or(|(b, _, _)| score < b) {
+                best = Some((score, ai as usize, at_m));
+            }
+        }
+        match best {
+            Some((_, ai, at_m)) => crossings.push((ai, a.clone(), at_m)),
+            None => unlinked += 1,
+        }
+    }
+    println!("{} arcs and {} crossings lie near a leg; {unlinked} crossings have no arc within {LINK_M} m", arcs.len(), crossings.len());
+
+    // Counts and speeds per arc, then per subdivision.
+    let mut per_arc: HashMap<usize, (Vec<f64>, Vec<f64>, Vec<f64>)> = HashMap::new();
+    for (ai, a, _) in &crossings {
+        let e = per_arc.entry(*ai).or_default();
+        if let (Some(d), Some(n)) = (num(a, "TotalDaylightThruTrains"), num(a, "TotalNighttimeThruTrains")) {
+            e.0.push(d);
+            e.1.push(n);
+        }
+        if let Some(v) = num(a, "MaximumTimetableSpeed").filter(|v| *v > 0.0) {
+            e.2.push(v);
+        }
+    }
+    let med = |v: &[f64]| -> Option<f64> {
+        if v.is_empty() {
+            return None;
+        }
+        let mut w = v.to_vec();
+        w.sort_by(f64::total_cmp);
+        Some(w[w.len() / 2])
+    };
+    let subdiv_key = |a: &J| format!("{}|{}", s(a, "RROWNER1"), s(a, "SUBDIV"));
+    let mut per_sub: HashMap<String, (Vec<f64>, Vec<f64>, Vec<f64>)> = HashMap::new();
+    for (ai, (d, n, v)) in &per_arc {
+        let e = per_sub.entry(subdiv_key(&arcs[*ai].attrs)).or_default();
+        e.0.extend(d);
+        e.1.extend(n);
+        e.2.extend(v);
+    }
+
+    let generated = chrono::Utc::now().format("%Y-%m-%d").to_string();
+    let mut by_region: BTreeMap<String, Vec<(String, J)>> = BTreeMap::new();
+    let region_of = |st: &str| format!("US-{st}");
+    for (ai, arc) in arcs.iter().enumerate() {
+        let a = &arc.attrs;
+        let (net, pass) = (s(a, "NET"), s(a, "PASSNGR"));
+        let Some((traffic, _, passenger)) = traffic_of(&net, &pass) else { continue };
+        let (counts, from) = match per_arc.get(&ai).filter(|e| !e.0.is_empty()) {
+            Some(e) => (Some((e.0.clone(), e.1.clone())), "the median of the FRA inventory counts at its crossings"),
+            None => match per_sub.get(&subdiv_key(a)).filter(|e| !e.0.is_empty() && !s(a, "SUBDIV").is_empty()) {
+                Some(e) => (Some((e.0.clone(), e.1.clone())), "the median of the FRA inventory counts on its subdivision"),
+                None => (None, ""),
+            },
+        };
+        let day = counts.as_ref().and_then(|c| med(&c.0));
+        let night = counts.as_ref().and_then(|c| med(&c.1));
+        let speed = per_arc
+            .get(&ai)
+            .and_then(|e| med(&e.2))
+            .or_else(|| per_sub.get(&subdiv_key(a)).and_then(|e| med(&e.2)));
+        let tracks = num(a, "TRACKS").unwrap_or(0.0).max(0.0) as u32;
+        let usage = refine_usage(&net, &s(a, "STRACNET"), tracks, day.zip(night).map(|(d, n)| d + n));
+        let id = format!("narn:{}", s(a, "FRAARCID"));
+        let name = [s(a, "SUBDIV"), s(a, "BRANCH")]
+            .into_iter()
+            .find(|x| !x.is_empty() && x != "#N\\A" && x != "#N/A")
+            .unwrap_or_default();
+        let rec = json!({
+            "confidence": "derived",
+            "country": "US",
+            "electrification": "none",
+            "gauge_mm": 1435,
+            "id": id,
+            "licence": "public-domain",
+            "line": arc.pts.iter().map(|p| [r6(p.0), r6(p.1)]).collect::<Vec<_>>(),
+            "max_speed_kmh": {"freight": speed.map(|v| (v * 1.609_344).round()), "passenger": null},
+            "name": name,
+            "operator": s(a, "RROWNER1"),
+            "passenger": passenger,
+            "region": region_of(&arc.state),
+            "source": {"id": s(a, "FRAARCID"), "key": "ntad-narn", "release": LINES_RELEASE},
+            "structures": [],
+            "t": "segment",
+            "tracks": tracks.max(1),
+            "traffic": traffic,
+            "trains_per_day": match (day, night) {
+                (Some(d), Some(n)) => json!({"day": d, "night": n, "switching": null, "kind": "derived", "source": from}),
+                _ => J::Null,
+            },
+            "usage": usage,
+            "verified": generated,
+        });
+        by_region.entry(region_of(&arc.state)).or_default().push((id, rec));
+    }
+    for (ai, a, at_m) in &crossings {
+        let arc = &arcs[*ai];
+        let st = s(a, "StateAbbreviation");
+        let position = match s(a, "CrossingPosition").as_str() {
+            "At Grade" => "at_grade",
+            "RR Over" => "rail_over",
+            "RR Under" => "rail_under",
+            _ => continue,
+        };
+        let purpose = match s(a, "CrossingPurpose").as_str() {
+            "Highway" => "highway",
+            p if p.contains("Ped") => "pedestrian",
+            _ => "highway",
+        };
+        let id = format!("fra:{}", s(a, "CrossingID"));
+        let tpd = match (num(a, "TotalDaylightThruTrains"), num(a, "TotalNighttimeThruTrains")) {
+            (Some(d), Some(n)) => json!({"day": d, "night": n, "switching": null, "kind": "read", "source": "FRA crossing inventory"}),
+            _ => J::Null,
+        };
+        let rec = json!({
+            "access": if s(a, "CrossingType") == "Public" { "public" } else { "private" },
+            "at_m": (at_m * 10.0).round() / 10.0,
+            "confidence": "derived",
+            "horn": horn_of(&s(a, "WhistleBan")),
+            "id": id,
+            "ids": {"fra": s(a, "CrossingID"), "osm_node": null, "tc": null},
+            "lat": r6(num(a, "LATITUDE").unwrap_or(0.0)),
+            "licence": "public-domain",
+            "lon": r6(num(a, "Longitude").unwrap_or(0.0)),
+            "main_tracks": num(a, "NumberOfMainTracks").map(|v| v as u32),
+            "max_speed_kmh": num(a, "MaximumTimetableSpeed").filter(|v| *v > 0.0).map(|v| (v * 1.609_344).round()),
+            "position": position,
+            "purpose": purpose,
+            "region": region_of(&st),
+            "road": {"class": null, "name": s(a, "STREET"), "osm_way": null, "ref": s(a, "HighwayName")},
+            "segment": format!("narn:{}", s(&arc.attrs, "FRAARCID")),
+            "source": {"id": s(a, "CrossingID"), "key": "fra-crossings", "release": CROSSINGS_RELEASE},
+            "t": "crossing",
+            "trains_per_day": tpd,
+            "verified": generated,
+            "warning": warning_of(&s(a, "WDCODE")),
+        });
+        by_region.entry(region_of(&st)).or_default().push((id, rec));
+    }
+
+    std::fs::create_dir_all(&out_dir).map_err(|e| format!("{}: {e}", out_dir.display()))?;
+    let mut regions = Vec::new();
+    for (region, mut recs) in by_region {
+        recs.sort_by(|a, b| a.0.cmp(&b.0));
+        let segs = recs.iter().filter(|r| r.1["t"] == "segment").count();
+        let xs = recs.len() - segs;
+        let text: String = recs
+            .iter()
+            .map(|(_, r)| serde_json::to_string(r).unwrap_or_default() + "\n")
+            .collect();
+        let file = format!("{region}.jsonl");
+        let path: PathBuf = out_dir.join(&file);
+        util::write_text(&path, &text)?;
+        let sha = hex::encode(Sha256::digest(text.as_bytes()));
+        println!("{file}: {segs} segments, {xs} crossings, {} bytes", text.len());
+        regions.push(json!({
+            "crossings": xs,
+            "file": file,
+            "id": region,
+            "note": format!(
+                "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to \
+                 {clip_m:.0} m of a trucking leg. Not the Locomotive export: no OpenStreetMap \
+                 ways, no structures, no electrification, and segment links, usage and line \
+                 counts are derived."
+            ),
+            "segments": segs,
+            "sha256": sha,
+            "status": "partial",
+            "verified": generated,
+        }));
+    }
+    let manifest = json!({
+        "attribution": "Rail lines and grade crossings: U.S. DOT, Bureau of Transportation Statistics, National Transportation Atlas Database (public domain).",
+        "generated": generated,
+        "note": "A small real sample for the trucking game's matching tests. The Locomotive map worker's export replaces it region by region.",
+        "regions": regions,
+        "schema": super::export::SCHEMA,
+        "sources": [
+            {"key": "ntad-narn", "licence": "public-domain", "name": "NTAD North American Rail Network Lines", "release": LINES_RELEASE,
+             "url": format!("{NTAD}/{LINES}/FeatureServer/0")},
+            {"key": "fra-crossings", "licence": "public-domain", "name": "NTAD Railroad Grade Crossings (FRA crossing inventory)", "release": CROSSINGS_RELEASE,
+             "url": format!("{NTAD}/{CROSSINGS}/FeatureServer/0")}
+        ],
+        "synthetic": false,
+    });
+    let text = serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n";
+    util::write_text(&out_dir.join("manifest.json"), &text)?;
+    println!("manifest written to {}", out_dir.join("manifest.json").display());
+    Ok(0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn narn_codes_read_into_the_schema() {
+        assert_eq!(traffic_of("M", "").unwrap().0, "freight");
+        assert_eq!(traffic_of("M", "A").unwrap().0, "shared");
+        assert_eq!(traffic_of("X", "").unwrap().0, "out_of_use");
+        assert_eq!(traffic_of("Y", "").unwrap().1, "yard");
+        assert!(traffic_of("F", "").is_none());
+        assert_eq!(refine_usage("M", "S", 1, None), "main");
+        assert_eq!(refine_usage("M", "", 1, Some(4.0)), "branch");
+        assert_eq!(refine_usage("M", "", 2, None), "main");
+    }
+
+    #[test]
+    fn inventory_words_read_into_the_schema() {
+        assert_eq!(warning_of("All other Gates"), vec!["gates", "lights", "bell"]);
+        assert_eq!(warning_of("Crossbucks"), vec!["crossbucks"]);
+        assert!(warning_of("").is_empty());
+        assert_eq!(horn_of("24 hr"), "quiet_zone");
+        assert_eq!(horn_of(""), "unknown");
+    }
+}
