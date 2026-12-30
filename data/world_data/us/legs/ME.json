@@ -40682,7 +40682,7 @@
               "horn": "sounded",
               "angle_deg": 64.5,
               "road": "NH 16 / WHITE MTN HWY",
-              "line": "narn:379629 passenger_only tracks=1 day=2 night=0 trains=read mph=15 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_shared op=CONW",
+              "line": "narn:379629 out_of_use tracks=1 day=2 night=0 trains=read mph=15 speed=read passenger=2 passenger_kind=read conflict=tourist_passenger_only op=CONW",
               "matched": "ref ST-16"
             },
             {
@@ -40722,7 +40722,7 @@
               "horn": "sounded",
               "angle_deg": 14.8,
               "road": "US 302 / NH RT 302",
-              "line": "narn:378701 freight tracks=1 day=0 night=0 trains=read mph=25 speed=read traffic_conflict=narn_shared op=CONW",
+              "line": "narn:378701 out_of_use tracks=1 day=0 night=0 trains=read mph=25 speed=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=CONW",
               "matched": "ref US-302; position derived from the OpenStreetMap level crossing 30 m from the record and 12 m from the leg's line: the leg's line crosses the map's track 48 m from the node, at 15 degrees, since the federal track is drawn off here"
             },
             {
@@ -40767,11 +40767,11 @@
             "84.1 86.95 left 708 | narn:378696 out_of_use tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived passenger=1 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=tourist_passenger_only op=CONW",
             "87.2 87.85 left 1133 | narn:378698 out_of_use tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=assumed passenger=1 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=tourist_passenger_only op=CONW",
             "88.05 91.2 left 867 | narn:378698 out_of_use tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=assumed passenger=1 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=tourist_passenger_only op=CONW",
-            "91.4 92.5 left 1033 | narn:378701 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived split=assumed traffic_conflict=narn_shared op=CONW | 91.6 passive sounded; 91.93 passive sounded",
-            "93.25 93.95 left 335 | narn:378701 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived split=assumed traffic_conflict=narn_shared op=CONW",
-            "94.35 95 left 185 | narn:378701 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived split=assumed traffic_conflict=narn_shared op=CONW",
-            "95.05 99.75 right 304 | narn:376298 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived traffic_conflict=narn_shared op=CONW | 95.24 passive sounded; 96.12 passive sounded",
-            "99.95 100.7 right 2211 | narn:376297 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived traffic_conflict=narn_shared op=CONW | 99.95 lights sounded",
+            "91.4 92.5 left 1033 | narn:378701 out_of_use tracks=1 day=0 night=0 trains=derived mph=25 speed=derived split=assumed traffic_conflict=narn_shared conflict=tourist_passenger_only op=CONW | 91.6 passive sounded; 91.93 passive sounded",
+            "93.25 93.95 left 335 | narn:378701 out_of_use tracks=1 day=0 night=0 trains=derived mph=25 speed=derived split=assumed traffic_conflict=narn_shared conflict=tourist_passenger_only op=CONW",
+            "94.35 95 left 185 | narn:378701 out_of_use tracks=1 day=0 night=0 trains=derived mph=25 speed=derived split=assumed traffic_conflict=narn_shared conflict=tourist_passenger_only op=CONW",
+            "95.05 99.75 right 304 | narn:376298 out_of_use tracks=1 day=0 night=0 trains=derived mph=25 speed=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=CONW | 95.24 passive sounded; 96.12 passive sounded",
+            "99.95 100.7 right 2211 | narn:376297 out_of_use tracks=1 day=0 night=0 trains=derived mph=25 speed=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=CONW | 99.95 lights sounded",
             "168.9 170.75 right 310 | narn:376788 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=VTR | 169.59 passive sounded; 169.94 lights unknown; 170.23 passive sounded; 170.67 passive unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",

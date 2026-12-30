@@ -1725,6 +1725,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.16,
+              "id": "fra:536713R",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 78.3,
+              "road": "LOCAL / HYANNIS-BARNSTABLE  ROAD",
+              "line": "narn:374837 shared tracks=1 day=6 night=2 trains=read mph=30 speed=read passenger=6 passenger_kind=read op=MC",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /Hyannis Road; road_text_disagrees: no text: the row's road is LOCAL / HYANNIS-BARNSTABLE  ROAD, the leg is on ST-3"
+            }
+          ],
           "separations": [
             "0.16 fra:536709B over 78.3 narn:374837 shared tracks=1 day=6 night=2 trains=derived mph=30 speed=derived passenger=6 passenger_kind=read op=MC",
             "16.73 fra:536678E under 93.2 narn:375169 passenger_only tracks=1 day=3 night=3 trains=read mph=30 speed=read passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared op=MC",
@@ -4422,6 +4434,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.16,
+              "id": "fra:536713R",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 80.5,
+              "road": "LOCAL / HYANNIS-BARNSTABLE  ROAD",
+              "line": "narn:374837 shared tracks=1 day=6 night=2 trains=read mph=30 speed=read passenger=6 passenger_kind=read op=MC",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /Hyannis Road; road_text_disagrees: no text: the row's road is LOCAL / HYANNIS-BARNSTABLE  ROAD, the leg is on I-195"
+            }
+          ],
           "separations": [
             "0.16 fra:536709B over 80.5 narn:374837 shared tracks=1 day=6 night=2 trains=derived mph=30 speed=derived passenger=6 passenger_kind=read op=MC",
             "21.13 fra:536675J under 91.4 narn:375038 out_of_use tracks=1 day=3 night=3 trains=read mph=30 speed=read passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=tourist_passenger_only op=MC",
@@ -6502,6 +6526,16 @@
         },
         "rail": {
           "crossings": [
+            {
+              "at_mi": 0.16,
+              "id": "fra:536713R",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 78.2,
+              "road": "LOCAL / HYANNIS-BARNSTABLE  ROAD",
+              "line": "narn:374837 shared tracks=1 day=6 night=2 trains=read mph=30 speed=read passenger=6 passenger_kind=read op=MC",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /Hyannis Road; road_text_disagrees: no text: the row's road is LOCAL / HYANNIS-BARNSTABLE  ROAD, the leg is on US-44"
+            },
             {
               "at_mi": 54.35,
               "id": "fra:546629K",

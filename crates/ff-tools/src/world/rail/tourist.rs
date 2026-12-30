@@ -15,6 +15,12 @@
 //! trains by the counts, and only a piece that counts passenger trains alone
 //! is quiet. A count read from the federal inventory or derived from it is
 //! evidence, where it states the passenger trains; an assumed count is not.
+//!
+//! Evidence of freight counts only from a piece that carries no tourist
+//! mark (director, 2026-12-30, batch 3): Conway Scenic's one such piece,
+//! 3 trains against 2 passenger, is itself marked tourist and derived, so
+//! Conway Scenic runs no trains. BNSF and Maine Central keep theirs by
+//! their unmarked pieces.
 
 use std::collections::BTreeMap;
 
@@ -26,14 +32,14 @@ fn marked(s: &Segment) -> bool {
 }
 
 /// Freight on a piece: a read or derived count above the passenger trains
-/// it states. A piece that states no passenger figure says nothing of the
+/// it states, on a piece with no tourist mark. A piece that states no passenger figure says nothing of the
 /// split: the Durango and Silverton's federal rows count 4 to 8 through
 /// trains a day and no passenger figure, and every one is a tourist train.
 fn reads_freight(s: &Segment) -> bool {
     s.trains_per_day.as_ref().is_some_and(|t| {
         let all = t.day.unwrap_or(0.0) + t.night.unwrap_or(0.0);
         t.kind != Confidence::Assumed && t.passenger.is_some_and(|p| all > p)
-    })
+    }) && !marked(s)
 }
 
 /// Every train a passenger train, on a piece marked tourist.
@@ -68,8 +74,8 @@ pub fn spread(export: &mut Export) -> (Vec<(String, usize)>, Vec<String>) {
         }
         if *freight > 0 {
             left.push(format!(
-                "{op} ({freight} pieces read more trains than passenger trains; \
-                 {tourist} marked tourist)"
+                "{op} ({freight} unmarked pieces read more trains than passenger \
+                 trains; {tourist} marked tourist)"
             ));
             continue;
         }

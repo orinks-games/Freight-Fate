@@ -7,7 +7,7 @@
 //! road at a crossing is DERIVED from the line and the map's road ways:
 //!
 //! * the place is every `railway=level_crossing` node within
-//!   [`NODE_LINE_M`] of the leg's line (the map test's own bound);
+//!   [`NODE_LINE_M`] of the leg's line;
 //! * the leg's line is sampled every [`STEP_M`] for [`REACH_M`] either
 //!   side of the node's foot on it;
 //! * a sample follows a road way when the way lies within [`LINE_M`] of
@@ -29,8 +29,12 @@ use super::roads::is_frontage;
 use crate::world::layers::Route;
 
 /// A level crossing node this close to the leg's line is a place to read.
-/// The map test's own bound (`weak.rs`).
-pub const NODE_LINE_M: f64 = 30.0;
+/// CALIBRATED (director, 2026-12-30, batch 3 calibration): every row the
+/// follow makes block has a node naming its road within 12.3 m of the
+/// line, so 15 m moves no verdict, and the two I-25 frontage nodes that
+/// must stay off sit at 16.8 and 24.2 m. The map test keeps its own 30 m
+/// (`weak.rs`).
+pub const NODE_LINE_M: f64 = 15.0;
 /// How far either side of the node the line is read.
 pub const REACH_M: f64 = 100.0;
 /// Sample spacing along the line.
@@ -43,8 +47,12 @@ pub const LINE_M: f64 = 15.0;
 /// A way runs with the line when their headings agree within this. The
 /// beside rule's bound (`matching.rs`, `PARALLEL_MAX_DEG`).
 pub const PARALLEL_DEG: f64 = 30.0;
-/// The shortest follow that names a road. ASSUMED, then checked against
-/// the reviewer's misses and the rows that must stay off (batch 2 report).
+/// The shortest follow that names a road. CALIBRATED (director,
+/// 2026-12-30, batch 3 calibration): the two shortest real follows are
+/// the Vineland pair (Elmer and Wood Streets) at 40 m, the next is 65 m,
+/// and any bound from 45 to 65 m would drop only Vineland. Over 4,070
+/// nodes where the way list names the road, 40 m names the same road at
+/// 82.7 in 100 against 83.3 at 20 m and 79.7 at 100 m.
 pub const MIN_M: f64 = 40.0;
 /// A follow names the leg's road within this of its mile.
 pub const PLACE_MI: f64 = 0.05;

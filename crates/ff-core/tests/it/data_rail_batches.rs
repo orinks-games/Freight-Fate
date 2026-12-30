@@ -308,3 +308,74 @@ fn the_row_on_the_road_the_line_drives_wins_its_place() {
     );
     assert!(!r.crossings.iter().any(|c| c.id == "fra:176843S"));
 }
+
+fn trains_at(r: &RouteRail, id: &str) -> Option<f64> {
+    r.crossings
+        .iter()
+        .find(|c| c.id == id)
+        .map(|c| c.line.trains_day + c.line.trains_night)
+}
+
+/// Conway Scenic runs tourist trains only: its one piece that reads more
+/// trains than passenger trains is itself marked tourist, so NH 16 at
+/// fra:903611K never blocks (director, 2026-12-30).
+#[test]
+fn conway_scenic_never_blocks() {
+    let r = rail("portland_me_us", "montpelier_vt_us");
+    assert_eq!(
+        trains_at(r, "fra:903611K").unwrap_or(0.0),
+        0.0,
+        "{:?}",
+        r.crossings
+    );
+}
+
+/// Freight railroads with tourist-marked track keep their trains: the
+/// Green Mountain's Bellows Falls line and the Susquehanna main
+/// (reviewer, batch 3).
+#[test]
+fn freight_on_tourist_marked_track_keeps_blocking() {
+    for (a, b, ids) in [
+        (
+            "keene_nh_us",
+            "rutland_vt_us",
+            &[
+                "fra:859813N",
+                "fra:859849W",
+                "fra:859886Y",
+                "fra:859887F",
+                "fra:851286U",
+            ][..],
+        ),
+        ("rutland_vt_us", "albany_ny_us", &["fra:851286U"][..]),
+        ("ithaca_ny_us", "binghamton_ny_us", &["fra:265746D"][..]),
+        ("binghamton_ny_us", "utica_ny_us", &["fra:913192S"][..]),
+    ] {
+        let r = rail(a, b);
+        for id in ids {
+            assert!(
+                trains_at(r, id).unwrap_or(0.0) > 0.0,
+                "{a} {b} {id}: {:?}",
+                r.crossings
+            );
+        }
+    }
+}
+
+/// A bridge that names another road says nothing about a crossing at
+/// grade beside it: Hyannis Road in Barnstable (fra:536713R) blocks
+/// although a farm road passes under the track 44 m off. Tulsa's
+/// fra:413357G stays a conflict, since its separation names the leg's road.
+#[test]
+fn a_bridge_on_another_road_leaves_the_crossing_standing() {
+    for b in ["boston_ma_us", "newport_ri_us", "providence_ri_us"] {
+        let r = rail("barnstable_ma_us", b);
+        assert!(
+            trains_at(r, "fra:536713R").unwrap_or(0.0) > 0.0,
+            "{b}: {:?}",
+            r.crossings
+        );
+    }
+    let r = rail("tulsa_ok_us", "bartlesville_ok_us");
+    assert!(trains_at(r, "fra:413357G").is_none(), "{:?}", r.crossings);
+}
