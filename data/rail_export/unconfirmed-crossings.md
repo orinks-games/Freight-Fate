@@ -24,4 +24,18 @@ every rule at its own place, so nothing is attached.
 
 | Place | Leg and mile | Federal row | Why it is not attached | Found |
 |---|---|---|---|---|
-| Elmer Street at the Millville Industrial Track, Vineland NJ (OpenStreetMap node 103573272) | Carneys Point to Vineland, mile 33.9 | fra:586343B, Elmer Street, lights, 1 train a day | The row names Elmer Street, and the leg's road there is stored as US-40 with no Elmer Street name, so the road does not match. | review of 54f24218, 2026-12-30 |
+| Elmer Street at the Millville Industrial Track, Vineland NJ (OpenStreetMap node 103573272) | Carneys Point to Vineland, mile 33.9 | fra:586343B, Elmer Street, lights, 1 train a day | The row names its road ELMER STREET (route field LS, a local street). The map's level crossing, OpenStreetMap node 103573272, is on Elmer Street, way 11612849 (highway=residential, one-way; no alt_name, old_name or route that adds another name). The leg's lane segments end at mile 33.8 on Landis Avenue, way 1374051785 (name Landis Avenue, alt_name West Landis Avenue, no ref), the leg's last named way. Mile 33.9 lies past it, so the leg's road there is only its own highway field, US-40, and the name ELMER STREET finds nothing to match. This is a gap in the leg's way list, not in the matching rule: the archived line's last 0.2 mi follows a street no lane segment names. | review of 54f24218, 2026-12-30 |
+
+## Federal rows with no level crossing on the map
+
+A federal row at grade blocks only where OpenStreetMap has a level crossing
+node within 60 m of it (brief 04, from 2026-12-30). These rows have none.
+Each sits on track that OpenStreetMap tags `railway=disused`, so it is
+already kept as out of use and never blocks. The rule removes no crossing
+that blocked. Read from the planet file of 2026-12-21.
+
+| Place | Leg and mile | Federal row | Why it does not block |
+|---|---|---|---|
+| 40.59194, -99.86143 | Colby to Lexington, mile 127.75 | fra:077273J, US-283 / Smith Avenue, 1 train a day | No level crossing within 60 m; the track is way 14102655, tagged disused. |
+| 40.74733, -100.72408 | North Platte to Colby, mile 26.71 | fra:077366D, US-83 / Blue Star Memorial Highway, 2 trains a day | No level crossing within 60 m; the track is way 834037791, tagged disused. |
+| 41.11694, -78.73181 | Johnstown to DuBois, mile 83.62 | fra:148682Y, SR 4017 / Shaffer Road, 2 trains a day | No level crossing within 60 m; the track is way 1359777431, tagged disused. |

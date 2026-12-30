@@ -214,3 +214,49 @@ fn a_silent_separated_row_and_the_assumed_table() {
         assert_eq!(row.3, None, "{}", row.0);
     }
 }
+
+/// FRA counts passenger trains inside its through count. Where a row's
+/// passenger figure is above its through count, the passenger figure is
+/// the total, split assumed; the traffic word then follows the counts and
+/// names the word NARN gave.
+#[test]
+fn passenger_trains_set_the_total_and_the_traffic_word() {
+    use super::export::{read_region, Export};
+    use super::matching::line_facts;
+    let row = |id: &str, day: f64, night: f64, passenger: f64| {
+        serde_json::json!({"t":"crossing","id":id,"region":"US-ZZ","lat":0.5,"lon":0.51,
+            "segment":"narn:1","at_m":0,"position":"at_grade","access":"public",
+            "purpose":"highway","road":{"name":"X","ref":null,"class":null,"osm_way":null},
+            "warning":["gates"],"horn":"sounded",
+            "trains_per_day":{"day":day,"night":night,"passenger":passenger,"kind":"read",
+                "source":"FRA crossing inventory"},
+            "source":{"key":"fra","id":id},"verified":"2026-10-09","confidence":"read",
+            "licence":"public-domain"})
+    };
+    let mut e = Export::default();
+    let text = [
+        serde_json::json!({"t":"segment","id":"narn:1","region":"US-ZZ",
+            "line":[[0.49,0.51],[0.51,0.51]],"traffic":"freight","usage":"main","tracks":2,
+            "source":{"key":"narn","id":"1"},"verified":"2026-10-19","confidence":"derived",
+            "licence":"public-domain"}),
+        row("fra:1", 3.0, 1.0, 8.0),
+        row("fra:2", 3.0, 1.0, 2.0),
+    ]
+    .iter()
+    .map(|v| v.to_string())
+    .collect::<Vec<_>>()
+    .join("\n");
+    read_region("US-ZZ", &text, &mut e);
+    assert!(e.refused.is_empty(), "{:?}", e.refused);
+    let seg = &e.segments[0];
+    let at = |id: &str| e.crossings.iter().find(|c| c.id == id).unwrap();
+    let above = line_facts(seg, Some(at("fra:1")));
+    assert_eq!((above.day, above.night), (4.0, 4.0));
+    assert_eq!(above.split_kind.map(|k| k.name()), Some("assumed"));
+    assert_eq!(above.traffic, "passenger_only");
+    assert_eq!(above.traffic_conflict.as_deref(), Some("narn_freight"));
+    let inside = line_facts(seg, Some(at("fra:2")));
+    assert_eq!((inside.day, inside.night), (3.0, 1.0));
+    assert_eq!(inside.split_kind, None);
+    assert_eq!(inside.traffic, "shared");
+}

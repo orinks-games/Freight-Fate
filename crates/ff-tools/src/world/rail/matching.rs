@@ -25,6 +25,7 @@ use std::collections::HashMap;
 
 use super::export::{Access, Confidence, Crossing, Export, Position, Segment, Usage};
 use super::geom::{crossing_angle, dist, heading, nearest_on, seg_intersect, Plane};
+pub use super::line_facts::line_facts;
 use super::roads::{road_matches_ways, RoadAt, RoadMatch};
 use crate::world::layers::{Grid, Route};
 
@@ -90,6 +91,11 @@ pub struct LineOut {
     pub passenger: Option<f64>,
     /// How `passenger` is known.
     pub passenger_kind: Confidence,
+    /// How the day and night split is known, where it differs from
+    /// `trains_kind`.
+    pub split_kind: Option<Confidence>,
+    /// The traffic word another source gave, where the counts set it.
+    pub traffic_conflict: Option<String>,
     pub speed_mph: f64,
     pub speed_kind: Confidence,
     pub operator: String,
@@ -124,6 +130,9 @@ pub struct CrossingOut {
     /// the map shows the road divided here. The other carriageway's rule
     /// needs it (director, 2026-12-30). Not stored.
     pub divided: bool,
+    /// A reason the crossing is kept but must never block, such as
+    /// `motorway_at_grade`: screened at load like a line's conflict.
+    pub conflict: Option<String>,
     /// For the other carriageway: where this one crosses the record's
     /// track, and this carriageway's line through it, `(lat, lon)`.
     /// Not stored.
@@ -262,94 +271,6 @@ impl<'a> Index<'a> {
             grid,
             by_segment,
         }
-    }
-}
-
-fn kmh_to_mph(kmh: f64) -> f64 {
-    // Timetable speeds are whole miles an hour; the export carries km/h.
-    (kmh / 1.609_344).round()
-}
-
-/// A line's facts, from the crossing's own counts where it has them.
-pub fn line_facts(seg: &Segment, at: Option<&Crossing>) -> LineOut {
-    let (dd, dn, dmph) = usage_default(seg.usage);
-    let counts = at
-        .and_then(|c| c.trains_per_day.as_ref())
-        .filter(|t| t.day.is_some() || t.night.is_some())
-        .or(seg
-            .trains_per_day
-            .as_ref()
-            .filter(|t| t.day.is_some() || t.night.is_some()));
-    let own = at
-        .and_then(|c| c.trains_per_day.as_ref())
-        .is_some_and(|t| t.day.is_some() || t.night.is_some());
-    let (mut day, mut night, trains_kind) = match counts {
-        Some(t) => (t.day.unwrap_or(0.0), t.night.unwrap_or(0.0), t.kind),
-        None => (dd, dn, Confidence::Assumed),
-    };
-    // Passenger trains are kept apart from through trains: the row's own
-    // figure where it states one, else the line's.
-    let pass = at
-        .and_then(|c| c.trains_per_day.as_ref())
-        .filter(|t| t.passenger.is_some())
-        .or(seg
-            .trains_per_day
-            .as_ref()
-            .filter(|t| t.passenger.is_some()));
-    let passenger = pass.and_then(|t| t.passenger);
-    let passenger_kind = pass
-        .and_then(|t| t.passenger_kind)
-        .unwrap_or(Confidence::Read);
-    // An assumed count never makes a crossing at grade block: it blocks on
-    // its own row's count, or one derived from counted rows on its line
-    // (director's ruling, 2026-12-30). Transport Canada's counts are
-    // assumed only in their day and night split, so they stand.
-    let class_assumed = counts
-        .is_none_or(|t| t.kind == Confidence::Assumed && !t.source.contains("Transport Canada"));
-    if at.is_some_and(|c| c.position == Position::AtGrade) && !own && class_assumed {
-        day = 0.0;
-        night = 0.0;
-    }
-    let speed = at
-        .and_then(|c| c.max_speed_kmh)
-        .filter(|v| *v > 0.0)
-        .map(|v| (v, Confidence::Read))
-        .or(seg
-            .max_speed_kmh
-            .as_ref()
-            .and_then(|s| s.freight.or(s.passenger))
-            .filter(|v| *v > 0.0)
-            .map(|v| (v, seg.confidence)));
-    let (speed_mph, speed_kind) = match speed {
-        Some((kmh, k)) => (kmh_to_mph(kmh), k),
-        None => (dmph, Confidence::Assumed),
-    };
-    // A heritage or tourist line runs no simulated trains; the record stays,
-    // its line out of use with the source named, like a disused one.
-    let (traffic, conflict) = match &seg.heritage {
-        Some(h) => ("out_of_use", Some(h.clone())),
-        None => (seg.traffic.name(), None),
-    };
-    LineOut {
-        track: line_key(seg),
-        segment: seg.id.clone(),
-        traffic,
-        traffic_kind: seg.traffic_kind,
-        traffic_confidence: seg.traffic_confidence.clone(),
-        tracks: at
-            .and_then(|c| c.main_tracks)
-            .filter(|&t| t > 0)
-            .unwrap_or(seg.tracks.max(1)),
-        day,
-        night,
-        trains_kind,
-        passenger,
-        passenger_kind,
-        speed_mph,
-        speed_kind,
-        operator: seg.operator.clone().unwrap_or_default(),
-        probe: (0.0, 0.0),
-        conflict,
     }
 }
 
@@ -792,6 +713,7 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         ),
                         other_carriageway,
                         divided: road_at(at_mi).oneway,
+                        conflict: None,
                         cross_at,
                         near_road: near_span
                             .clone()
@@ -943,12 +865,14 @@ fn node_place(
         .filter(|(d, _)| *d <= super::osm_state::crossing_reach(on))
         .min_by(|a, b| a.0.total_cmp(&b.0))?;
     let (from_node, inter) = hit;
+    let angle = inter.angle;
     Some((
         inter,
         format!(
             "position derived from the map's level crossing (OpenStreetMap node {node}) \
-             {from_rec:.0} m from the record: the leg's line crosses the map's track \
-             {from_node:.0} m from the node, since the federal track is drawn off here"
+             {from_rec:.0} m from the record and {on:.0} m from the leg's line: the leg's \
+             line crosses the map's track {from_node:.0} m from the node, at {angle:.0} \
+             degrees, since the federal track is drawn off here"
         ),
     ))
 }
