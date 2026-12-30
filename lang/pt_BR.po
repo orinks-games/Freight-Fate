@@ -18596,11 +18596,32 @@ msgstr ""
 msgid "clearing"
 msgstr ""
 
+msgid "no train"
+msgstr ""
+
+msgid "train stops the truck"
+msgstr ""
+
+msgid "train behind: no room to stop"
+msgstr ""
+
+msgid "train behind: a stop within ten minutes"
+msgstr ""
+
+msgid "train behind: a vehicle between"
+msgstr ""
+
+msgid "train behind: enforcement near"
+msgstr ""
+
 msgid "crossing"
 msgstr ""
 
 msgid "beside"
 msgstr ""
+
+msgid "under"
+msgstr "abaixo do"
 
 msgid "scheduled"
 msgstr ""
@@ -19761,6 +19782,31 @@ msgstr "{lanes} afetadas."
 # same as English
 msgid "milepost (\\d+(?:\\.\\d+)?) and (\\d+(?:\\.\\d+)?)"
 msgstr "milepost (\\d+(?:\\.\\d+)?) and (\\d+(?:\\.\\d+)?)"
+
+msgid "this drive has no railway: stage one with start_at's rail"
+msgstr ""
+
+msgid "The next railway the truck reaches draws a train."
+msgstr ""
+
+msgid "no crossing ahead on this drive"
+msgstr ""
+
+#. placeholders: {at_mi}, {ahead_ft}
+msgid ""
+"A train is due at the crossing at mile {at_mi}, {ahead_ft} feet ahead."
+msgstr ""
+
+msgid "signal must be idle, warning, occupied or clearing"
+msgstr ""
+
+#. placeholders: {name}
+msgid "The crossing's signal is {name}."
+msgstr ""
+
+#. placeholders: {other}
+msgid "train action {other} must be due, place or signal"
+msgstr ""
 
 # same as English
 msgid "ohio"
@@ -42071,9 +42117,6 @@ msgstr ""
 msgid "less than 0.1 {unit}s"
 msgstr ""
 
-msgid "under"
-msgstr "abaixo do"
-
 #. placeholders: {label}, {pounds}, {side}
 msgid "{label}: {pounds} pounds {side} the gross-weight limit"
 msgstr "{label}: {pounds} libras {side} limite de peso total"
@@ -45462,7 +45505,13 @@ msgstr ""
 msgid "railroad"
 msgstr ""
 
+msgid "Crossing bell"
+msgstr ""
+
 msgid "Train at the crossing."
+msgstr ""
+
+msgid "Train coming. Clear the crossing."
 msgstr ""
 
 #. placeholders: {rail_word}
@@ -45491,10 +45540,10 @@ msgstr ""
 msgid "{kind} {id} at mile {at_mi}"
 msgstr ""
 
-#. placeholders: {approach}, {key}, {as_deref}, {crossing_signal}, {join}, {next}, {sources}
+#. placeholders: {approach}, {as_deref}, {crossing_signal}, {join}, {next}, {sources}, {last_draw}
 msgid ""
-"{approach} (setting {key}, crossing {as_deref} {crossing_signal}, trains "
-"[{join}], next {next}, sources {sources})"
+"{approach} (crossing {as_deref} {crossing_signal}, trains [{join}], next "
+"{next}, sources {sources}, last draw {last_draw})"
 msgstr ""
 
 msgid "advice"
@@ -49122,6 +49171,12 @@ msgstr ""
 msgid "Hours of service planning hints: {else}"
 msgstr "Dicas de planejamento das horas de serviço: {else}"
 
+msgid "Off"
+msgstr "Desligado"
+
+msgid "On"
+msgstr "Ligado"
+
 #. placeholders: {control_rest}
 msgid ""
 "Early advice to stop for a break or sleep while you still have time, plus "
@@ -49413,15 +49468,6 @@ msgstr "Volume dos sons de fora: {pct} por cento"
 msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr "Pássaros de dia, insetos à noite e os rios por onde você passa."
 
-#. placeholders: {trains_label}
-msgid "Trains: {trains_label}"
-msgstr ""
-
-msgid ""
-"On: trains run on the tracks near your road, and one can stop you at a "
-"railroad crossing. Sounds only: you hear trains and they never stop you."
-msgstr ""
-
 #. placeholders: {pct}
 msgid "Trains volume: {pct} percent"
 msgstr ""
@@ -49563,15 +49609,6 @@ msgstr "Volume dos sons do menu e da interface: {pct} por cento"
 
 msgid "Menu movement, selection, warning, and cash sounds."
 msgstr "Sons de movimento no menu, seleção, aviso e dinheiro."
-
-msgid "On"
-msgstr "Ligado"
-
-msgid "Sounds only"
-msgstr ""
-
-msgid "Off"
-msgstr "Desligado"
 
 msgid "Controller: disabled"
 msgstr "Controle: desativado"

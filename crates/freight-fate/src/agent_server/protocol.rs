@@ -553,7 +553,16 @@ fn tools_list() -> Value {
              lanes your side for two miles or more, widest first), lane-drop (where the \
              road loses lanes your side, the biggest drop first), climbing-lane (a two-way \
              road with an extra lane on one side, yours or the oncoming one, longest \
-             first). \
+             first), rail_crossing (a hand-made crossing on the trip's own road), \
+             rail_beside (track beside the road for five miles, with two side \
+             crossings), rail_bridge (a track over the road, then one under it a mile \
+             on). \
+             rail stages a hand-made railway on any feature: kind (rail_crossing, \
+             rail_beside or rail_bridge; default the feature's own), ahead_mi (miles \
+             past the start; default the feature's mile), warning (gates, lights or \
+             passive; default gates) and train_due (default true: the first railway \
+             reached comes up with a train; a crossing still keeps every fairness \
+             rule). \
              Same seed, same road. pick chooses among multiple matches (1-based). \
              unit plants a staffed enforcement unit unit_ahead_mi up the road (default \
              3) so an encounter can be staged on purpose; the road's own seeded posts \
@@ -587,6 +596,7 @@ fn tools_list() -> Value {
                 "lead_mi": {"type": "number", "description": "miles before the feature to start, default the finder's own"},
                 "speed_mph": {"type": "number", "minimum": 0, "maximum": 85, "description": "initial rolling speed in mph, default 62; ignored at a parked departure"},
                 "weather": {"type": "string", "description": "force the simulated sky for this and later drives: snow, ice, cloudy, clear, rain, heavy_rain, thunderstorm, fog or wind; free unlocks it"},
+                "rail": {"type": "object", "description": "a hand-made railway on the staged trip. Fields: kind (rail_crossing, rail_beside, rail_bridge), ahead_mi (number), warning (gates, lights, passive), train_due (boolean)"},
             }),
             &["feature"],
         ),
@@ -651,6 +661,22 @@ fn tools_list() -> Value {
              audited sandbox. Listen afterwards for the terminal.",
             scenario_properties(),
             &[],
+        ),
+        tool(
+            "train",
+            "Act on the trains of the drive under way (one staged with start_at's \
+             rail or a rail feature). action due: the next railway reached draws a \
+             train, under every fairness rule. action place: a train is due at the \
+             next crossing now, the rules skipped, holding the crossing wait_s \
+             seconds (default 30). action signal: force the next crossing's signal \
+             to idle, warning, occupied or clearing. The STATE line's trains field \
+             reports the three machines and the next railway record.",
+            json!({
+                "action": {"type": "string", "enum": ["due", "place", "signal"]},
+                "signal": {"type": "string", "enum": ["idle", "warning", "occupied", "clearing"]},
+                "wait_s": {"type": "number", "minimum": 1, "maximum": 600},
+            }),
+            &["action"],
         ),
         tool(
             "hazard",
@@ -1239,6 +1265,7 @@ pub fn build_command(name: &str, args: &Map<String, Value>) -> Result<Command, S
                 .and_then(Value::as_str)
                 .map(crate::playtest::scenario::parse_weather)
                 .transpose()?;
+            opts.rail = crate::playtest::road::rail::from_json(&feature, args.get("rail"))?;
             Ok(Command::StageHit {
                 hit: Box::new(hit),
                 found,
@@ -1254,6 +1281,17 @@ pub fn build_command(name: &str, args: &Map<String, Value>) -> Result<Command, S
                 name: name.trim().to_string(),
             }),
             _ => Err("hazard needs name: the hazard's spoken name".to_string()),
+        },
+        "train" => match args.get("action").and_then(Value::as_str) {
+            Some(action) => Ok(Command::Train {
+                action: action.to_string(),
+                signal: args
+                    .get("signal")
+                    .and_then(Value::as_str)
+                    .map(str::to_string),
+                wait_s: args.get("wait_s").and_then(Value::as_f64),
+            }),
+            None => Err("train needs action: due, place or signal".to_string()),
         },
         "nod" => Ok(Command::Nod),
         "duty_clocks" => {
@@ -1315,10 +1353,11 @@ pub(super) fn discover(
     use crate::playtest::road;
     // An unknown term would "search" and find nothing every time; name the
     // real vocabulary instead ("steep grade" cost a session to this).
-    if !road::FEATURES.contains(&feature) {
+    if !road::FEATURES.contains(&feature) && !road::rail::is_rail_feature(feature) {
         return Err(format!(
-            "{feature:?} is not a road feature the finder knows. The features are: {}.",
-            road::FEATURES.join(", ")
+            "{feature:?} is not a road feature the finder knows. The features are: {}, {}.",
+            road::FEATURES.join(", "),
+            ff_core::sim::trains::staged::STAGED_FEATURES.join(", ")
         ));
     }
     let opts = road::RoadOptions {

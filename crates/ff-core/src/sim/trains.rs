@@ -26,4 +26,5 @@ pub mod horn;
 pub mod schedule;
 pub mod signal;
 pub mod sim;
+pub mod staged;
 pub mod train;

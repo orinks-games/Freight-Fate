@@ -16303,11 +16303,32 @@ msgstr ""
 msgid "clearing"
 msgstr ""
 
+msgid "no train"
+msgstr ""
+
+msgid "train stops the truck"
+msgstr ""
+
+msgid "train behind: no room to stop"
+msgstr ""
+
+msgid "train behind: a stop within ten minutes"
+msgstr ""
+
+msgid "train behind: a vehicle between"
+msgstr ""
+
+msgid "train behind: enforcement near"
+msgstr ""
+
 msgid "crossing"
 msgstr ""
 
 msgid "beside"
 msgstr ""
+
+msgid "under"
+msgstr "以内"
 
 msgid "scheduled"
 msgstr ""
@@ -17421,6 +17442,31 @@ msgstr "{lanes}に影響があります。"
 
 msgid "milepost (\\d+(?:\\.\\d+)?) and (\\d+(?:\\.\\d+)?)"
 msgstr "milepost (\\d+(?:\\.\\d+)?) and (\\d+(?:\\.\\d+)?)"
+
+msgid "this drive has no railway: stage one with start_at's rail"
+msgstr ""
+
+msgid "The next railway the truck reaches draws a train."
+msgstr ""
+
+msgid "no crossing ahead on this drive"
+msgstr ""
+
+#. placeholders: {at_mi}, {ahead_ft}
+msgid ""
+"A train is due at the crossing at mile {at_mi}, {ahead_ft} feet ahead."
+msgstr ""
+
+msgid "signal must be idle, warning, occupied or clearing"
+msgstr ""
+
+#. placeholders: {name}
+msgid "The crossing's signal is {name}."
+msgstr ""
+
+#. placeholders: {other}
+msgid "train action {other} must be due, place or signal"
+msgstr ""
 
 msgid "ohio"
 msgstr "ohio"
@@ -37681,9 +37727,6 @@ msgstr ""
 msgid "less than 0.1 {unit}s"
 msgstr ""
 
-msgid "under"
-msgstr "以内"
-
 #. placeholders: {label}, {pounds}, {side}
 msgid "{label}: {pounds} pounds {side} the gross-weight limit"
 msgstr "{label}：総重量制限を{pounds}ポンド{side}"
@@ -40725,7 +40768,13 @@ msgstr ""
 msgid "railroad"
 msgstr ""
 
+msgid "Crossing bell"
+msgstr ""
+
 msgid "Train at the crossing."
+msgstr ""
+
+msgid "Train coming. Clear the crossing."
 msgstr ""
 
 #. placeholders: {rail_word}
@@ -40754,10 +40803,10 @@ msgstr ""
 msgid "{kind} {id} at mile {at_mi}"
 msgstr ""
 
-#. placeholders: {approach}, {key}, {as_deref}, {crossing_signal}, {join}, {next}, {sources}
+#. placeholders: {approach}, {as_deref}, {crossing_signal}, {join}, {next}, {sources}, {last_draw}
 msgid ""
-"{approach} (setting {key}, crossing {as_deref} {crossing_signal}, trains "
-"[{join}], next {next}, sources {sources})"
+"{approach} (crossing {as_deref} {crossing_signal}, trains [{join}], next "
+"{next}, sources {sources}, last draw {last_draw})"
 msgstr ""
 
 msgid "advice"
@@ -43989,6 +44038,12 @@ msgstr ""
 msgid "Hours of service planning hints: {else}"
 msgstr "運転時間規制の計画ヒント：{else}"
 
+msgid "Off"
+msgstr "オフ"
+
+msgid "On"
+msgstr "オン"
+
 #. placeholders: {control_rest}
 msgid ""
 "Early advice to stop for a break or sleep while you still have time, plus "
@@ -44237,15 +44292,6 @@ msgstr "外の音の音量：{pct}パーセント"
 msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr "昼は鳥、夜は虫、そして通り過ぎる川の音です。"
 
-#. placeholders: {trains_label}
-msgid "Trains: {trains_label}"
-msgstr ""
-
-msgid ""
-"On: trains run on the tracks near your road, and one can stop you at a "
-"railroad crossing. Sounds only: you hear trains and they never stop you."
-msgstr ""
-
 #. placeholders: {pct}
 msgid "Trains volume: {pct} percent"
 msgstr ""
@@ -44371,15 +44417,6 @@ msgstr "メニューとUIの音量：{pct}パーセント"
 
 msgid "Menu movement, selection, warning, and cash sounds."
 msgstr "メニューの移動、選択、警告、お金の音です。"
-
-msgid "On"
-msgstr "オン"
-
-msgid "Sounds only"
-msgstr ""
-
-msgid "Off"
-msgstr "オフ"
 
 msgid "Controller: disabled"
 msgstr "コントローラー: 無効"

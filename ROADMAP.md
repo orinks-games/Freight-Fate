@@ -5243,6 +5243,23 @@ Each release after 2.0 carries one feature.
     bridge at 37. Nothing is attached at any of them.
   - [ ] (Found along the way) Street chains: crossings on a facility's
     street chain are not read yet.
+  - [x] (Release gate for trains, 2026-12-30) The warning is never
+        silent. "Train at the crossing." is spoken in Standard speech, and
+        at every speech level when the crossing's own sounds cannot carry
+        it: no train sounds in the build, Trains volume or the master
+        volume at zero, no sound device, or a crossing with neither a bell
+        nor a sounded horn. A truck already on the crossing when its signal
+        comes on hears "Train coming. Clear the crossing." under the same
+        rule, and no train reaches it sooner than 20 seconds after the
+        signal came on.
+  - [x] (2026-12-30) There is no Trains setting (owner, 2026-12-29): a
+        truck waits at an occupied crossing, and track over or under the
+        road is heard only. Trains volume stays.
+  - [ ] (Found along the way, 2026-12-30) Traffic is not held at a
+        crossing. A train stops the truck only when no vehicle is between
+        the truck and the crossing. Otherwise the train passes after the
+        truck has crossed. Holding the vehicles ahead would let a train stop
+        the truck behind a queue.
 - Later: Driving School finished, headlights as a control, realistic
   hiring and probation (the 11 decisions in its plan wait until then),
   each carrier's own home-time promise (it ships with realistic hiring),

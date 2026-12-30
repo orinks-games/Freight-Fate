@@ -218,22 +218,41 @@ On the feature branch since the first simulation slice was merged.
     `states/driving_updates/frame.rs`.
   - `reset_train_sounds(&mut self, ctx: &mut GameContext)` is called when
     the pause menu opens, when it rebuilds, and when the drive ends.
-- Settings, read by the sound side:
-  - `ctx.settings.trains_mode()` gives `TrainsMode::On`, `SoundsOnly` or
-    `Off`. With `Off` the scene is empty, so the sound side need not check.
-  - `ctx.settings.trains_volume` runs from 0 to 1 and starts at 0.65. A
-    settings file from before the feature starts at that player's "Outside
-    sounds" level.
+- One setting, read by the sound side: `ctx.settings.trains_volume` runs
+  from 0 to 1 and starts at 0.65. A settings file from before the feature
+  starts at that player's "Outside sounds" level.
+- **Changed on 2026-12-29 by the owner: there is no "Trains" selector.**
+  `TrainsMode`, `Settings::trains_mode()`, `Trip::set_trains_mode` and the
+  `mode` field of `RailInput` leave the feature branch in the simulation
+  merge that follows this commit. A sound
+  branch cut before that removal uses them in three places:
+  `states/driving_train_sounds.rs` (the import and the `Off` condition),
+  `audio/output/tests/trains.rs` (the import, the `mode` argument and the
+  Sounds only and Off cases) and `docs/train-audio-audit.md` (one
+  sentence). Delete them. Nothing replaces them: with no train near, the
+  scene is empty.
 - Two sounds are played by the simulation's side of the game, from sounds
   the game already has. Do not play them again: the green light sound
   (`events/ramp_light_green`) when a crossing releases the truck, and the
   collision sound (`vehicle/collision`) when a train and the truck meet.
-- Agent server: `status` reports the "Trains" setting, the truck at the
-  crossing, the crossing's signal, each train and the number of sources in
-  the scene. Still to come from the simulation thread: `start_at` for
-  `rail_crossing`, `rail_beside` and `rail_bridge`, and `scenario` control
-  of a train. Until then a test places a railway by hand with
-  `Trip::set_route_rail`.
+- Every trip reads its railways from the map. Nebraska and Kansas have
+  them so far: 70 crossings at grade, 204 places the track passes over or
+  under, and 265 stretches beside the road.
+- Agent server, for a capture in a real drive:
+  - `start_at` takes the features `rail_crossing`, `rail_beside` and
+    `rail_bridge`. On a route with railway records it stages the truck
+    before the route's own first one. On a route with none it lays a
+    hand-made railway. A `rail` object (`kind`, `ahead_mi`, `warning`,
+    `train_due`) puts one at any mile.
+  - The `train` tool acts on the drive under way: `due` (the next railway
+    reached draws a train), `place` and `signal`.
+  - The `trains` field of the STATE line reports the truck at the
+    crossing, the crossing's signal, each train and the number
+    of sources in the scene.
+  - A real crossing to stage: US-77 from Lincoln, Nebraska to Junction
+    City, Kansas, crossing `fra:813785H` near mile 73.2. It has gates and a
+    60 mph line. Driven on 2026-12-30 from mile 71.6 with All assists: the
+    truck stopped short of the line and pulled away when it cleared.
 
 Patterns to copy, all on the branch:
 
@@ -329,14 +348,24 @@ optional `local/crossing/us_bell` is an OpenAI Sound take as well.
 
 - Nothing blocks a start. The hooks are in, and the scripted pass gives a
   scene without a drive.
-- The agent server's `start_at` stages, for captures in a real drive.
-- Map data, for drives at real places. Until it lands, tests supply a
-  railway by hand.
+- Railways outside Nebraska and Kansas. Elsewhere `start_at` lays a
+  hand-made railway.
 
-## A gap the sound closes
+## The warning when no sound can carry it
 
-With "Quiet" or "Urgent only" speech the game does not say "Train at the
-crossing.": the bell or the horn carries it, as the light's sound does at a
-red light. Until the crossing bell and the horn play, a player on those
-speech levels gets no warning at all. The feature cannot merge before they
-do.
+In Quiet and Urgent only speech the game leaves "Train at the crossing." to
+the bell and the horn, as it leaves a red light to the light's sound. The
+warning must never be silent, so the game speaks it at every speech level
+whenever no sound can carry it. The game's side decides that, in
+`states/driving_trains.rs`. No sound code is involved. It counts the
+warning as unheard when any of these holds:
+
+- The build has no train sounds. The test is that Learn game sounds has no
+  entry named "Crossing bell". Keep that entry's name.
+- "Trains volume" is at zero.
+- The game's master volume is at zero, or there is no sound device.
+- The crossing has neither a bell nor a sounded horn.
+
+If the sound side adds another case in which a crossing bell or a horn
+does not play, say so in the pull request, so that the game's side can
+count it.

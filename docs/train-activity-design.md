@@ -108,7 +108,7 @@ what the trucking game does about each gap.
 
 | The rule needs | Version 1.0.0 gives | Until it changes |
 |---|---|---|
-| The crossing is at grade | Level crossings only (`kind: level`) | Used as it is |
+| The crossing is at grade | Level crossings only (`kind: level`). Locomotive's own check found 10 of 711 in a Philadelphia test box (1.4 percent) are really at a bridge, a tunnel or a difference in level. | `level` alone is never trusted. A level crossing inside a bridge or tunnel part of its segment is treated as a separation and listed. A crossing blocks only where a second source says at grade as well. |
 | The crossing's road is the leg's road | The road's Overture id, class and name. No route number and no OpenStreetMap way. | No crossing from this export blocks a road by itself. In the United States the federal inventory names the road. Elsewhere crossings wait. |
 | Track over or under the road | No record. Each segment lists the parts of its length on a bridge or in a tunnel. | Derived: the leg's line is intersected with the segment's line. On a bridge part, the track is over. With no level crossing at the place, the two are separated. |
 | Trains run on the line | `freight`, `shared`, `passenger`, `heritage`, `out_of_use` or `unknown`, from map tags | `unknown`, `out_of_use` and `heritage` lines get no trains. In the United States the federal layers say more. |
@@ -119,6 +119,10 @@ Three additions were asked of Locomotive: the road's route numbers and
 OpenStreetMap ways on each crossing, the crossing's own OpenStreetMap node
 with its warning tags and national crossing number, and sample squares for
 Nebraska and Kansas.
+
+The same check found wrong traffic tags on 4 of 88 lines sampled worldwide,
+for example a busy shared line tagged passenger only. Traffic from map
+tags is stored as assumed, never as read.
 
 About a quarter of the sample's crossings are on lines whose traffic is
 `unknown`, and another quarter are out of use. A third of its segments are
@@ -257,9 +261,17 @@ listening result.
 
 Final wording. Canadian careers hear "railway" where these say "railroad".
 
-- The truck must stop for a train: "Train at the crossing." Standard speech
-  only. Quiet speech and urgent-only speech play the bell or the horn
-  alone, as for a red light.
+- The truck must stop for a train: "Train at the crossing." In Standard
+  speech it is always spoken. In Quiet and Urgent only speech the bell or
+  the horn carries it, as the light's sound does at a red light.
+- A signal comes on while the truck is already on the crossing: "Train
+  coming. Clear the crossing." No train can reach the truck sooner than 20
+  real seconds after that signal came on.
+- The warning is never silent (owner, 2026-12-29). Both lines are spoken at
+  every speech level whenever no sound can carry them: the build has no
+  train sounds, "Trains volume" is at zero, the game's master volume is at
+  zero or there is no sound device, or the crossing has neither a bell nor
+  a sounded horn.
 - The crossing clears: no line. The bell stops and the green light sound
   plays.
 - The status key while stopped: "Waiting at a railroad crossing."
@@ -269,14 +281,18 @@ Final wording. Canadian careers hear "railway" where these say "railroad".
 - Learn game sounds gains "Train horn", "Crossing bell", "Train passing"
   and "Crossing gates".
 
-Settings, in the sound section:
+One setting, in the sound section: "Trains volume".
 
-- "Trains": "On", "Sounds only", "Off". Help: "On: trains run on the tracks
-  near your road, and one can stop you at a railroad crossing. Sounds only:
-  you hear trains and they never stop you."
-- "Trains volume".
+There is no train mode and no switch (owner, 2026-12-29). Trains are part
+of ordinary driving: a truck waits where a real crossing at grade is
+occupied, and a train over or under the road is heard and nothing more.
+The driver's assists, difficulty and speech settings apply as they do
+everywhere else. An earlier draft had a "Trains" selector with "On",
+"Sounds only" and "Off". It was removed, with the simulation paths that
+hung on it. A settings file that still holds its key loads as if the key
+were absent.
 
-No new key. The keyboard and the controller reach all of it through the
+No new key. The keyboard and the controller reach the volume through the
 settings menu.
 
 `docs/ontology.md` gains "railroad crossing" (Canada: "railway crossing")
@@ -355,7 +371,7 @@ position and heading and of the output (headphones with the head model, or
 speakers).
 
 Also tested: a save and resume beside a railway, traffic stopped at a
-crossing, a customs booth close to a crossing, the three "Trains" settings,
+crossing, a customs booth close to a crossing, "Trains volume" at zero,
 each speech level, frame time with a train in hearing, and the existing
 sound and speech tests unchanged.
 
