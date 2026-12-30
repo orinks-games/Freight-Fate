@@ -2621,6 +2621,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 106.1,
+              "id": "fra:593363E",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 22.1,
+              "road": "SR 34 / BALTIMORE AVENUE",
+              "line": "narn:396866 freight tracks=1 day=0 night=1 trains=read mph=10 speed=read op=NS",
+              "matched": "ref ST-34"
+            }
+          ],
           "separations": [
             "85.51 fra:832143V under 83.8 narn:396291 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=read op=CSXT",
             "107.5 fra:592308B over 96.1 narn:396865 freight tracks=1 day=9 night=9 trains=read mph=50 speed=read op=NS"

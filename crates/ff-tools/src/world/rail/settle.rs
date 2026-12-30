@@ -186,8 +186,10 @@ pub fn settle_place(group: Vec<SeparationOut>) -> (Vec<SeparationOut>, Vec<Note>
 pub fn resolve_same_place(out: &mut LegRail) {
     out.crossings
         .sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi).then(a.id.cmp(&b.id)));
-    // A record on this carriageway is kept before one by the other.
-    out.crossings.sort_by_key(|c| c.other_carriageway);
+    // A record on this carriageway is kept before one by the other, and a
+    // text match before a row left for the map's test (`weak.rs`).
+    out.crossings
+        .sort_by_key(|c| (c.other_carriageway, c.weak.is_some()));
     let mut kept: Vec<CrossingOut> = Vec::new();
     for c in std::mem::take(&mut out.crossings) {
         let reason = if let Some(k) = kept

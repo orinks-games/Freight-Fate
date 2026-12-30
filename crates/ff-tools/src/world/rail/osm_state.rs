@@ -92,6 +92,19 @@ pub struct Readings {
     /// cut's `crossroads.osm.pbf` only.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub level_node_roads: BTreeMap<String, Vec<[String; 2]>>,
+    /// The same rows to each of those level crossing nodes, its place and
+    /// the `[ref, name]` of the road ways through it: the map's own word on
+    /// which road crosses there (director, 2026-12-30, the road rule's map
+    /// test). Read from a planet cut only.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub level_node_ways: BTreeMap<String, Vec<NodeWays>>,
+}
+
+/// One level crossing node and the road ways through it.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct NodeWays {
+    pub at: [f64; 2],
+    pub roads: Vec<[String; 2]>,
 }
 
 /// The director's reach (2026-12-30): a record blocks the other

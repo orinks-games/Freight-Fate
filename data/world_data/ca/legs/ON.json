@@ -147672,20 +147672,30 @@
               "angle_deg": 26.8,
               "road": "MN61 / MN-61",
               "line": "narn:515579 freight tracks=1 day=0 night=0 trains=read mph=15 speed=read op=NSM",
-              "matched": "name MN 61"
+              "matched": "ref ST-61"
+            },
+            {
+              "at_mi": 178.92,
+              "id": "fra:252187T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 25.8,
+              "road": "MN61 / Congdon Blvd",
+              "line": "narn:509341 out_of_use tracks=1 day=2 night=0 trains=read mph=25 speed=read passenger=2 passenger_kind=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=NSSR",
+              "matched": "ref ST-61"
             }
           ],
           "separations": [
             "158.77 fra:252217H over 74.6 narn:518471 freight tracks=1 day=4 night=4 trains=read mph=40 speed=read op=CN",
             "160.2 fra:252240C over 111.1 narn:511107 freight tracks=1 day=2 night=2 trains=read mph=20 speed=read op=CN",
-            "182.82 fra:252165T under 157.3 narn:509341 out_of_use tracks=1 day=2 night=0 trains=read mph=20 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_shared conflict=osm_way_144897614_railway_preserved op=NSSR"
+            "182.82 fra:252165T under 157.3 narn:509341 out_of_use tracks=1 day=2 night=0 trains=read mph=20 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=NSSR"
           ],
           "beside": [
             "130.45 133.05 right 2047 | narn:512469 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=assumed op=NSM",
             "159.75 168.2 left 898 | narn:514503 freight tracks=1 day=0 night=0 trains=derived mph=30 speed=derived traffic_conflict=narn_shared op=NSSR | 160.6 passive sounded; 163.53 passive sounded; 163.89 passive sounded; 164.57 passive sounded; 166.08 passive sounded; 166.38 passive sounded; 166.67 passive sounded",
-            "168.5 178.7 left 863 | narn:509341 passenger_only tracks=1 day=2 night=0 trains=derived mph=20 speed=derived passenger=2 passenger_kind=derived traffic_conflict=narn_shared op=NSSR | 169.59 passive sounded; 172.68 passive sounded; 174.11 passive sounded; 176.67 passive sounded; 178.45 passive sounded",
-            "178.95 182.8 right 389 | narn:509341 out_of_use tracks=1 day=2 night=0 trains=derived mph=20 speed=derived passenger=2 passenger_kind=derived traffic_conflict=narn_shared conflict=osm_way_1381838148_railway_preserved op=NSSR | 179.49 passive quiet_zone; 179.67 gates quiet_zone; 179.79 passive quiet_zone; 179.93 passive quiet_zone; 180.03 passive quiet_zone; 180.21 passive quiet_zone; 180.31 passive quiet_zone; 180.47 passive quiet_zone; 180.73 lights quiet_zone; 180.76 lights quiet_zone; 180.94 passive sounded; 180.99 gates quiet_zone; 181.13 passive quiet_zone; 181.24 passive quiet_zone; 181.45 passive quiet_zone; 181.54 passive quiet_zone; 181.63 lights quiet_zone; 182.78 passive unknown",
-            "182.85 185.8 left 132 | narn:509341 out_of_use tracks=1 day=2 night=0 trains=derived mph=20 speed=derived passenger=2 passenger_kind=derived traffic_conflict=narn_shared conflict=osm_way_853019014_railway_preserved op=NSSR | 185.02 passive unknown; 185.56 lights sounded"
+            "168.5 178.7 left 863 | narn:509341 out_of_use tracks=1 day=2 night=0 trains=derived mph=20 speed=derived passenger=2 passenger_kind=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=NSSR | 169.59 passive sounded; 172.68 passive sounded; 174.11 passive sounded; 176.67 passive sounded; 178.45 passive sounded",
+            "178.95 182.8 right 389 | narn:509341 out_of_use tracks=1 day=2 night=0 trains=derived mph=20 speed=derived passenger=2 passenger_kind=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=NSSR | 179.49 passive quiet_zone; 179.67 gates quiet_zone; 179.79 passive quiet_zone; 179.93 passive quiet_zone; 180.03 passive quiet_zone; 180.21 passive quiet_zone; 180.31 passive quiet_zone; 180.47 passive quiet_zone; 180.73 lights quiet_zone; 180.76 lights quiet_zone; 180.94 passive sounded; 180.99 gates quiet_zone; 181.13 passive quiet_zone; 181.24 passive quiet_zone; 181.45 passive quiet_zone; 181.54 passive quiet_zone; 181.63 lights quiet_zone; 182.78 passive unknown",
+            "182.85 185.8 left 132 | narn:509341 out_of_use tracks=1 day=2 night=0 trains=derived mph=20 speed=derived passenger=2 passenger_kind=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=NSSR | 185.02 passive unknown; 185.56 lights sounded"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"

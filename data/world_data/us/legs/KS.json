@@ -26286,6 +26286,28 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.45,
+              "id": "fra:008901A",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 98.5,
+              "road": "LS / MAIN ST",
+              "line": "narn:360579 shared tracks=1 day=3 night=3 trains=read mph=30 speed=read passenger=2 passenger_kind=read op=BNSF",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /North Main Street; road_text_disagrees: no text: the row's road is LS / MAIN ST, the leg is on ST-96"
+            },
+            {
+              "at_mi": 1.72,
+              "id": "fra:445318E",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 98.4,
+              "road": "LS / Woody Seat Boulevard",
+              "line": "narn:348127 freight tracks=1 day=4 night=2 trains=read mph=20 speed=read op=KO",
+              "matched": "by the map: its level crossing, 1 m from the row and 1 m from the leg's line, is on /Woodie Seat Freeway; road_text_disagrees: no text: the row's road is LS / Woody Seat Boulevard, the leg is on ST-96"
+            }
+          ],
           "separations": [
             "1.39 fra:445300U under 90.1 narn:366010 freight tracks=1 day=4 night=2 trains=derived mph=20 speed=derived op=KO",
             "1.47 fra:605268W under 89.2 narn:359110 freight tracks=1 day=7 night=7 trains=read mph=30 speed=read op=UP",
@@ -33786,6 +33808,16 @@
               "road": "US83 Hwy / US-83 Highway",
               "line": "narn:346191 freight tracks=1 day=1 night=1 trains=read mph=25 speed=read op=CVR",
               "matched": "ref US-83"
+            },
+            {
+              "at_mi": 66.46,
+              "id": "fra:012939D",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 88.8,
+              "road": "US-63 LS / MAIN ST",
+              "line": "narn:362756 shared tracks=1 day=3 night=2 trains=read mph=60 speed=read passenger=2 passenger_kind=derived traffic_conflict=narn_freight op=BNSF",
+              "matched": "by the map: its level crossing, 1 m from the row and 12 m from the leg's line, is on US 83 Business/South Main Street; road_text_disagrees: no text: the row's road is US-63 LS / MAIN ST, the leg is on US-83"
             }
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",

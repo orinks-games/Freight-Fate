@@ -4130,7 +4130,7 @@
               "horn": "sounded",
               "angle_deg": 87.8,
               "road": "US 285A / US 285 SEO SH 17",
-              "line": "narn:536532 out_of_use tracks=1 day=2 night=0 trains=read mph=8 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_shared conflict=osm_way_1137973295_usage_tourism op=CTSR",
+              "line": "narn:536532 out_of_use tracks=1 day=2 night=0 trains=read mph=8 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=CTSR",
               "matched": "ref US-285"
             }
           ],
@@ -7049,6 +7049,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 71.54,
+              "id": "fra:245093A",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 143.3,
+              "road": "FAP 160 / 7TH ST",
+              "line": "narn:354122 freight tracks=1 day=3 night=3 trains=read mph=20 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 4 m from the row and 1 m from the leg's line, is on US 160/West 7th Street; road_text_disagrees: no text: the row's road is FAP 160 / 7TH ST, the leg is on US-160"
+            }
+          ],
           "separations": [
             "69.99 fra:253472V under 139.8 narn:536757 freight tracks=1 day=4 night=4 trains=derived mph=20 speed=read op=UP"
           ],
@@ -7976,6 +7988,16 @@
               "road": "US 385C / EAST 5TH STREET",
               "line": "narn:347029 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=UP",
               "matched": "ref US-385"
+            },
+            {
+              "at_mi": 118.73,
+              "id": "fra:003231T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 89.9,
+              "road": "FAP 50 / MAIN ST",
+              "line": "narn:347820 shared tracks=1 day=2 night=2 trains=read mph=79 speed=read passenger=2 passenger_kind=derived op=BNSF",
+              "matched": "by the map: its level crossing, 6 m from the row and 13 m from the leg's line, is on US 50;US 287/North Main Street; road_text_disagrees: no text: the row's road is FAP 50 / MAIN ST, the leg is on US-287, US-50"
             }
           ],
           "beside": [
@@ -10824,6 +10846,16 @@
               "road": "FAP 385 / US HWY 385",
               "line": "narn:363429 shared tracks=1 day=4 night=3 trains=read mph=79 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_freight op=BNSF",
               "matched": "ref US-385"
+            },
+            {
+              "at_mi": 91.7,
+              "id": "fra:057386K",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 48.2,
+              "road": "FAP 385 / INTEROCEAN AVE",
+              "line": "narn:352606 freight tracks=1 day=2 night=0 trains=read mph=40 speed=read op=NKCR",
+              "matched": "by the map: its level crossing, 2 m from the row and 10 m from the leg's line, is on US 385/US Highway 385; road_text_disagrees: no text: the row's road is FAP 385 / INTEROCEAN AVE, the leg is on US-385"
             }
           ],
           "separations": [
@@ -12540,6 +12572,16 @@
               "road": "FAP 385 / US HWY 385",
               "line": "narn:363429 shared tracks=1 day=4 night=3 trains=read mph=79 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_freight op=BNSF",
               "matched": "ref US-385"
+            },
+            {
+              "at_mi": 91.62,
+              "id": "fra:057386K",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 48.1,
+              "road": "FAP 385 / INTEROCEAN AVE",
+              "line": "narn:352606 freight tracks=1 day=2 night=0 trains=read mph=40 speed=read op=NKCR",
+              "matched": "by the map: its level crossing, 2 m from the row and 10 m from the leg's line, is on US 385/US Highway 385; road_text_disagrees: no text: the row's road is FAP 385 / INTEROCEAN AVE, the leg is on US-385"
             },
             {
               "at_mi": 168.45,
@@ -35572,7 +35614,7 @@
             "175.06 fra:440693M over 91 narn:353418 freight tracks=1 day=0 night=0 trains=derived mph=40 speed=read op=UP"
           ],
           "beside": [
-            "45.45 46.55 left 243 | narn:536778 out_of_use tracks=1 day=6 night=6 trains=derived mph=50 speed=assumed passenger=12 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=osm_way_99649898_usage_tourism op=GLRX",
+            "45.45 46.55 left 243 | narn:536778 out_of_use tracks=1 day=6 night=6 trains=derived mph=50 speed=assumed passenger=12 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=tourist_passenger_only op=GLRX",
             "102.85 103.75 left 409 | narn:374150 freight tracks=2 day=1 night=0 trains=assumed mph=25 speed=assumed op=UP",
             "151.75 152.75 left 2343 | narn:357649 freight tracks=1 day=0 night=0 trains=derived mph=50 speed=derived op=UP",
             "154 157.15 left 632 | narn:357649 freight tracks=1 day=0 night=0 trains=derived mph=50 speed=derived op=UP | 154.3 gates sounded; 154.48 gates sounded; 154.79 gates sounded; 155 lights sounded; 155.71 gates sounded; 156.33 gates sounded",
@@ -38130,7 +38172,7 @@
             "2.26 fra:245398X under 84.3 narn:346944 freight tracks=1 day=14 night=14 trains=derived mph=10 speed=read op=BNSF"
           ],
           "beside": [
-            "45.3 46.4 left 262 | narn:536778 out_of_use tracks=1 day=6 night=6 trains=derived mph=50 speed=assumed passenger=12 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=osm_way_99649898_usage_tourism op=GLRX"
+            "45.3 46.4 left 262 | narn:536778 out_of_use tracks=1 day=6 night=6 trains=derived mph=50 speed=assumed passenger=12 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=tourist_passenger_only op=GLRX"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -42142,23 +42184,33 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.27,
+              "id": "fra:253705P",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 66.1,
+              "road": "LS 14th, main / MAIN AVE 14TH ST",
+              "line": "narn:357932 freight tracks=1 day=8 night=0 trains=read mph=15 speed=read traffic_conflict=narn_shared op=DSNG",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /Main Avenue; road_text_disagrees: no text: the row's road is LS 14th, main / MAIN AVE 14TH ST, the leg is on US-550"
+            },
+            {
               "at_mi": 10.61,
               "id": "fra:253709S",
               "warning": "gates",
               "horn": "sounded",
               "angle_deg": 154.3,
               "road": "US 550B / US 550 NO CR 203",
-              "line": "narn:354260 shared tracks=1 day=8 night=0 trains=read mph=15 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_passenger_only op=DSNG",
+              "line": "narn:354260 out_of_use tracks=1 day=8 night=0 trains=read mph=15 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=DSNG",
               "matched": "ref US-550"
             }
           ],
           "separations": [
-            "14.9 fra:971723T under 68.7 narn:354260 passenger_only tracks=1 day=4 night=0 trains=read mph=10 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_shared op=DSNG"
+            "14.9 fra:971723T under 68.7 narn:354260 out_of_use tracks=1 day=4 night=0 trains=read mph=10 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=DSNG"
           ],
           "beside": [
             "0.65 10.6 right 119 | narn:357932 freight tracks=1 day=4 night=0 trains=derived mph=20 speed=derived traffic_conflict=narn_shared op=DSNG | 1.19 passive unknown; 1.84 lights sounded; 2.28 passive sounded; 2.49 passive sounded; 8.58 gates sounded",
-            "10.7 14.4 left 404 | narn:354260 passenger_only tracks=1 day=4 night=0 trains=derived mph=15 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_shared op=DSNG",
-            "15.3 16.25 right 1789 | narn:354260 passenger_only tracks=1 day=4 night=0 trains=derived mph=15 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_shared op=DSNG | 16.05 passive sounded",
+            "10.7 14.4 left 404 | narn:354260 out_of_use tracks=1 day=4 night=0 trains=derived mph=15 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=DSNG",
+            "15.3 16.25 right 1789 | narn:354260 out_of_use tracks=1 day=4 night=0 trains=derived mph=15 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=DSNG | 16.05 passive sounded",
             "44.15 46.55 right 1473 | narn:355885 shared tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=DSNG"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
@@ -46477,6 +46529,16 @@
               "road": "SH 14C / East Mulberry Road",
               "line": "narn:371649 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=GWR",
               "matched": "ref ST-14"
+            },
+            {
+              "at_mi": 45.8,
+              "id": "fra:245696X",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 80.7,
+              "road": "US 30 business / LINCOLN WAY",
+              "line": "narn:352667 freight tracks=1 day=2 night=1 trains=read mph=10 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 5 m from the row and 1 m from the leg's line, is on I 80 Business;US 30/West Lincolnway; road_text_disagrees: no text: the row's road is US 30 business / LINCOLN WAY (the row names a variant of US-30), the leg is on I-25, I-80 BUS, US-30"
             }
           ],
           "separations": [
@@ -61392,6 +61454,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.28,
+              "id": "fra:003231T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.1,
+              "road": "FAP 50 / MAIN ST",
+              "line": "narn:347820 shared tracks=1 day=2 night=2 trains=read mph=79 speed=read passenger=2 passenger_kind=derived op=BNSF",
+              "matched": "by the map: its level crossing, 6 m from the row and 1 m from the leg's line, is on US 50;US 287/North Main Street; road_text_disagrees: no text: the row's road is FAP 50 / MAIN ST, the leg is on US-287, US-50"
+            }
+          ],
           "separations": [
             "55.71 fra:805474L under 147.2 narn:524144 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=UP"
           ],
@@ -63180,6 +63254,16 @@
         ],
         "rail": {
           "crossings": [
+            {
+              "at_mi": 0.28,
+              "id": "fra:003231T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.1,
+              "road": "FAP 50 / MAIN ST",
+              "line": "narn:347820 shared tracks=1 day=2 night=2 trains=read mph=79 speed=read passenger=2 passenger_kind=derived op=BNSF",
+              "matched": "by the map: its level crossing, 6 m from the row and 0 m from the leg's line, is on US 50;US 287/North Main Street; road_text_disagrees: no text: the row's road is FAP 50 / MAIN ST, the leg is on US-50"
+            },
             {
               "at_mi": 67.52,
               "id": "fra:003389F",
@@ -68620,7 +68704,7 @@
           ],
           "beside": [
             "0.3 0.85 right 704 | narn:354925 freight tracks=2 day=1 night=0 trains=assumed mph=25 speed=assumed op=KYLE",
-            "73.55 74.35 right 551 | narn:533606 shared tracks=1 day=3 night=3 trains=derived mph=60 speed=derived passenger=2 passenger_kind=read op=BNSF | 73.69 gates sounded",
+            "73.55 74.35 right 551 | narn:533606 shared tracks=1 day=3 night=3 trains=derived mph=60 speed=derived passenger=2 passenger_kind=read op=BNSF",
             "74.4 75.5 left 1938 | narn:532158 freight tracks=1 day=2 night=2 trains=derived mph=60 speed=derived op=BNSF",
             "110.15 110.65 right 853 | narn:359825 freight tracks=2 day=3 night=2 trains=derived mph=20 speed=derived op=UP",
             "110.85 119.15 right 93 | narn:365383 freight tracks=1 day=1 night=0 trains=derived mph=25 speed=derived op=UP | 111.19 passive sounded; 111.55 gates sounded; 111.55 gates sounded; 112.87 gates sounded; 113.78 passive sounded; 114.95 passive sounded; 115.83 passive sounded; 117.51 passive sounded",
@@ -92184,7 +92268,7 @@
         ],
         "rail": {
           "beside": [
-            "30.4 31.5 right 227 | narn:536778 out_of_use tracks=1 day=6 night=6 trains=derived mph=50 speed=assumed passenger=12 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=osm_way_99649898_usage_tourism op=GLRX",
+            "30.4 31.5 right 227 | narn:536778 out_of_use tracks=1 day=6 night=6 trains=derived mph=50 speed=assumed passenger=12 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=tourist_passenger_only op=GLRX",
             "74.65 75.5 right 989 | narn:346944 freight tracks=2 day=14 night=14 trains=derived mph=30 speed=derived op=BNSF | 75.5 gates sounded"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
@@ -96397,6 +96481,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.19,
+              "id": "fra:245089K",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 76.8,
+              "road": "FAP 925 / MAIN ST",
+              "line": "narn:351020 freight tracks=2 day=3 night=3 trains=read mph=40 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 3 m from the row and 1 m from the leg's line, is on I 25 Business/Main Street; road_text_disagrees: no text: the row's road is FAP 925 / MAIN ST, the leg is on I-25"
+            }
+          ],
           "separations": [
             "47.97 fra:253464D over 101.1 narn:351116 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=read op=UP"
           ],

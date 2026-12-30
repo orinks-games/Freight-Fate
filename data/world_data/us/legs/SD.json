@@ -669,6 +669,16 @@
               "road": "Hwy 281 / 82nd Ave SE",
               "line": "narn:303587 freight tracks=1 day=4 night=0 trains=read mph=25 speed=read op=RRVW",
               "matched": "bare number HWY-281"
+            },
+            {
+              "at_mi": 103.9,
+              "id": "fra:071257E",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 92.5,
+              "road": "city street / US52 bl/1ST AVE N",
+              "line": "narn:303339 freight tracks=2 day=2 night=2 trains=read mph=35 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 5 m from the row and 0 m from the leg's line, is on US 52;US 281/1st Avenue North; road_text_disagrees: no text: the row's road is city street / US52 bl/1ST AVE N (the row names a variant of US-52), the leg is on US-281, US-52"
             }
           ],
           "separations": [
@@ -1722,6 +1732,26 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 42.75,
+              "id": "fra:189420E",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 98.8,
+              "road": "US Route 212 / US 212",
+              "line": "narn:300450 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=RCPE",
+              "matched": "by the map: its level crossing, 3 m from the row and 0 m from the leg's line, is on US 212;US 281/; road_text_disagrees: no text: the row's road is US Route 212 / US 212, the leg is on US-281"
+            },
+            {
+              "at_mi": 75.6,
+              "id": "fra:189716D",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 103.5,
+              "road": "US Route 14 / US 14",
+              "line": "narn:306493 freight tracks=1 day=3 night=1 trains=read mph=10 speed=read op=RCPE",
+              "matched": "by the map: its level crossing, 0 m from the row and 3 m from the leg's line, is on US 14;US 281/Commercial Avenue Northwest;Commercial Avenue Northeast; road_text_disagrees: no text: the row's road is US Route 14 / US 14, the leg is on US-281"
+            },
+            {
               "at_mi": 78.78,
               "id": "fra:394747P",
               "warning": "gates",
@@ -1746,7 +1776,7 @@
             "49.84 fra:929010B under 30.2 narn:529171 freight tracks=1 day=1 night=1 trains=read mph=40 speed=read op=BNSF"
           ],
           "beside": [
-            "0.35 1.85 right 1818 | narn:523971 freight tracks=1 day=3 night=2 trains=derived mph=40 speed=derived op=BNSF | 0.48 lights sounded; 0.89 passive sounded; 0.89 passive sounded; 0.89 passive sounded; 0.89 lights sounded",
+            "0.35 1.85 right 1818 | narn:523971 freight tracks=1 day=3 night=2 trains=derived mph=40 speed=derived op=BNSF | 0.48 lights sounded; 0.89 passive sounded; 0.89 passive sounded; 0.89 passive sounded",
             "48.25 49.6 left 931 | narn:529171 freight tracks=1 day=1 night=1 trains=derived mph=40 speed=derived op=BNSF | 48.75 passive sounded",
             "50 65.6 right 226 | narn:303737 freight tracks=1 day=1 night=1 trains=derived mph=40 speed=derived op=BNSF | 50.78 passive sounded; 51.78 passive sounded; 52.28 passive sounded; 52.53 lights sounded; 52.78 passive sounded; 53.78 passive sounded; 54.78 passive sounded; 55.78 passive sounded; 56.78 passive sounded; 57.78 passive sounded; 58.78 passive sounded; 59.78 passive sounded; 60.77 passive sounded; 62.78 passive sounded; 63.28 passive sounded; 63.79 passive sounded; 64.79 passive sounded",
             "65.8 78.75 right 1049 | narn:305924 freight tracks=1 day=1 night=1 trains=derived mph=40 speed=derived op=BNSF | 66.95 passive sounded; 67.96 passive sounded; 68.99 passive sounded; 69.96 passive sounded; 70.97 passive sounded; 71.97 lights sounded; 73.4 passive sounded; 74.04 passive sounded; 75.58 passive sounded; 75.78 passive sounded; 76.44 passive sounded; 77.5 passive sounded; 78.57 passive sounded",
@@ -2687,7 +2717,7 @@
             "41.97 fra:393821N under 25 narn:305452 freight tracks=1 day=3 night=3 trains=read mph=40 speed=read op=BNSF"
           ],
           "beside": [
-            "0.35 13.5 right 510 | narn:306010 freight tracks=1 day=3 night=2 trains=derived mph=40 speed=derived op=BNSF | 0.49 lights sounded; 0.89 passive sounded; 0.89 passive sounded; 0.89 lights sounded; 0.9 passive sounded; 2.89 lights sounded; 3.93 passive sounded; 4.97 passive sounded; 6.09 gates sounded; 7.1 gates sounded; 8.1 passive sounded; 9.11 passive sounded; 10.12 passive sounded; 11.11 passive sounded; 12.61 lights sounded",
+            "0.35 13.5 right 510 | narn:306010 freight tracks=1 day=3 night=2 trains=derived mph=40 speed=derived op=BNSF | 0.49 lights sounded; 0.89 passive sounded; 0.89 passive sounded; 0.9 passive sounded; 2.89 lights sounded; 3.93 passive sounded; 4.97 passive sounded; 6.09 gates sounded; 7.1 gates sounded; 8.1 passive sounded; 9.11 passive sounded; 10.12 passive sounded; 11.11 passive sounded; 12.61 lights sounded",
             "14.2 41.95 left 1956 | narn:305951 freight tracks=1 day=3 night=2 trains=derived mph=40 speed=derived op=BNSF | 14.36 passive sounded; 15.44 passive sounded; 17.44 passive sounded; 18.35 passive sounded; 20.36 passive sounded; 21.36 passive sounded; 22.36 gates sounded; 23.36 passive sounded; 24.37 passive sounded; 25.37 passive sounded; 26.38 passive sounded; 27.13 passive sounded; 27.38 gates sounded; 28.38 passive sounded; 29.38 passive sounded; 30.44 passive sounded; 31.44 passive sounded; 32.45 passive sounded; 33.45 passive sounded; 34.45 passive sounded; 35.46 passive sounded; 36.44 passive sounded; 37.44 passive sounded; 38.44 passive sounded; 39.44 passive sounded; 41.45 passive sounded",
             "42 56.95 right 752 | narn:305942 freight tracks=1 day=3 night=2 trains=derived mph=40 speed=derived op=BNSF | 42.39 passive sounded; 42.46 lights sounded; 43.45 gates sounded; 45.46 passive sounded; 46.47 passive sounded; 47.47 passive sounded; 48.43 lights sounded; 49.44 passive sounded; 50.44 passive sounded; 51.44 passive sounded; 52.44 passive sounded; 53.45 passive sounded; 54.42 passive sounded; 55.5 passive sounded; 56.51 passive sounded"
           ],
@@ -18182,6 +18212,16 @@
         },
         "rail": {
           "crossings": [
+            {
+              "at_mi": 1.0,
+              "id": "fra:189846A",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 43.3,
+              "road": "US Route 14B / US 14B",
+              "line": "narn:305987 freight tracks=1 day=3 night=1 trains=read mph=25 speed=read op=RCPE",
+              "matched": "by the map: its level crossing, 0 m from the row and 0 m from the leg's line, is on US 14;US 83;SD 34/South Washington Avenue; road_text_disagrees: no text: the row's road is US Route 14B / US 14B (the row names a variant of US-14), the leg is on US-14, US-83, ST-34"
+            },
             {
               "at_mi": 22.99,
               "id": "fra:189665V",
@@ -35687,6 +35727,38 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.82,
+              "id": "fra:075587Y",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 69.4,
+              "road": "Local Street / 8th Street E",
+              "line": "narn:536932 freight tracks=1 day=2 night=1 trains=read mph=10 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /East 8th Street; road_text_disagrees: no text: the row's road is Local Street / 8th Street E, the leg is on ST-60"
+            },
+            {
+              "at_mi": 2.72,
+              "id": "fra:097878A",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 92.1,
+              "road": "Local Street / Rice Street",
+              "line": "narn:318547 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=EE",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /East Rice Street; road_text_disagrees: no text: the row's road is Local Street / Rice Street, the leg is on ST-60"
+            },
+            {
+              "at_mi": 5.01,
+              "id": "fra:097870V",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 169.3,
+              "road": "Local Street / Rice Street E",
+              "line": "narn:306105 freight tracks=1 day=2 night=1 trains=read mph=25 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 9 m from the row and 6 m from the leg's line, is on /East Rice Street; road_text_disagrees: no text: the row's road is Local Street / Rice Street E, the leg is on ST-60"
+            }
+          ],
           "separations": [
             "10.68 fra:966526U under 120.5 narn:306148 freight tracks=1 day=2 night=1 trains=read mph=40 speed=read op=BNSF",
             "17.38 fra:966551C under 92.1 narn:301296 freight tracks=1 day=4 night=4 trains=read mph=40 speed=read op=BNSF",
@@ -35697,7 +35769,7 @@
           ],
           "beside": [
             "1.75 2.6 right 1043 | narn:533327 freight tracks=1 day=2 night=1 trains=derived mph=10 speed=derived op=BNSF",
-            "2.8 5 right 97 | narn:305614 freight tracks=1 day=2 night=1 trains=derived mph=10 speed=derived op=BNSF | 2.88 gates sounded; 3.15 lights sounded; 3.59 passive sounded; 4.97 lights sounded",
+            "2.8 5 right 97 | narn:305614 freight tracks=1 day=2 night=1 trains=derived mph=10 speed=derived op=BNSF | 2.88 gates sounded; 3.15 lights sounded; 3.59 passive sounded",
             "5.05 5.95 left 283 | narn:306105 freight tracks=1 day=2 night=1 trains=derived mph=25 speed=derived op=BNSF",
             "7.15 10 right 1201 | narn:306148 freight tracks=1 day=2 night=1 trains=derived mph=40 speed=derived op=BNSF",
             "26.55 28.35 left 2226 | narn:515507 freight tracks=1 day=2 night=0 trains=derived mph=10 speed=derived op=MSWY | 26.56 passive sounded; 27.59 passive sounded",

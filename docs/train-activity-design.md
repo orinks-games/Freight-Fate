@@ -212,6 +212,24 @@ came out with every leg unchanged.
   Colorado's federal rows are the exception: "US 385C" is the Colorado
   DOT's code for a piece of US 385, so the letter is taken off (derived
   from the department's route field, three digits and a letter).
+- A crossing's road agrees by either of two tests (director, 2026-12-30,
+  after the review of batch 1). By text: the row names the leg's own road
+  at that mile, with a level crossing node within 60 m; a variant of the
+  leg's route, or a name the leg carries only through the 0.2-mile slack
+  across a gap in its way list, is not a text match. By the map: the leg's
+  line passes a level crossing node within 30 m (the calibrated
+  carriageway offset); that node lies on a road way carrying the leg's ref
+  or name there, or a business or other variant of its route, never a
+  frontage or service way; and a counted national inventory row at grade
+  lies within 15 m of the node (the reviewer's reach). Then the row's road
+  text does not matter, and `matched` says `road_text_disagrees`. On the
+  first fourteen regions the rows the map's test placed lie 0.5 to 11.6 m
+  from their node; rows placed by text, median 3.4 m, 90 in 100 within
+  16 m. The road ways through every node are kept per row in
+  `osm-railway.json` (`level_node_ways`).
+- A line a source marks tourist whose every train is a passenger train is
+  a tourist railway: no trains, conflict `tourist_passenger_only` (the
+  Durango and Silverton, which OpenStreetMap tags no tourism or heritage).
 - A frontage or service road ("E I25 FRNTGE RD", "East Service Rd")
   matches the leg only by its own name, never by the freeway's number.
   Batch 1 found two I-25 frontage crossings in Colorado blocking the
