@@ -180,6 +180,15 @@ pub(crate) fn fetch_effects(args: &[String]) -> Result<i32> {
     Ok(0)
 }
 
+pub(crate) fn fetch_music(args: &[String]) -> Result<i32> {
+    if !args.is_empty() {
+        return Err("usage: fetch-music-pack".into());
+    }
+    ensure_music_pack(None)?;
+    println!("Verified music.pak ({DEFAULT_MUSIC_SHA256}).");
+    Ok(0)
+}
+
 /// Download and verify the public music pack when it is not already present.
 pub fn ensure_music_pack(path: Option<&Path>) -> Result<()> {
     let (url, sha) = pinned_config(
