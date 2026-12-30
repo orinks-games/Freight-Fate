@@ -291,3 +291,172 @@ fn another_major_version_and_a_changed_file_are_refused() {
     let err = read_locomotive(dir.path()).unwrap_err();
     assert!(err.contains("SHA-256"), "{err}");
 }
+
+/// A crossing record of 1.1.0's other kinds, on the track `seg` at `lon`.
+fn separated(
+    id: &str,
+    lon: f64,
+    seg: &str,
+    kind: &str,
+    in_tunnel: Option<&str>,
+) -> serde_json::Value {
+    let mut c = level(id, lon, seg, "primary");
+    c["id"] = json!(format!("ovx:{id}"));
+    c["group"] = c["id"].clone();
+    c["kind"] = json!(kind);
+    if let Some(t) = in_tunnel {
+        c["in_tunnel"] = json!(t);
+    }
+    c
+}
+
+/// 1.1.0: a record of each separation kind, a disused track, a line whose
+/// traffic a cited document gives, and a crossing whose track is not in
+/// the export.
+fn sample_1_1() -> tempfile::TempDir {
+    let mut disused = across("dis", 0.58, "freight");
+    disused["rail"]["state"] = json!("disused");
+    let mut evidence = across("ev", 0.59, "freight");
+    evidence["activity"]["basis"] = json!("evidence");
+    evidence["activity"]["confidence"] = json!("high");
+    let segments = vec![
+        across("ro", 0.51, "freight"),
+        across("rd", 0.52, "freight"),
+        across("tr", 0.53, "freight"),
+        across("tw", 0.54, "freight"),
+        across("su", 0.55, "freight"),
+        across("lv", 0.56, "freight"),
+        disused,
+        evidence,
+    ];
+    let mut missing = level("gone", 0.595, "not-in-the-sample", "primary");
+    missing["rail"]["segment_ids"] = json!(["not-in-the-sample"]);
+    let crossings = vec![
+        separated("ro", 0.51, "ro", "rail_over", None),
+        separated("rd", 0.52, "rd", "road_over", None),
+        separated("tr", 0.53, "tr", "tunnel", Some("rail")),
+        separated("tw", 0.54, "tw", "tunnel", Some("road")),
+        separated("su", 0.55, "su", "separated_unknown", None),
+        // A level record and a rail_over record at one place.
+        level("lv", 0.56, "lv", "primary"),
+        separated("lvo", 0.56002, "lv", "rail_over", None),
+        missing,
+    ];
+    let dir = tempfile::tempdir().unwrap();
+    write_export(dir.path(), "1.1.0", &segments, &crossings);
+    dir
+}
+
+#[test]
+fn version_1_1_separation_kinds_are_read_and_never_block() {
+    let dir = sample_1_1();
+    let (export, report) = read_locomotive(dir.path()).unwrap();
+    assert_eq!(
+        report.left_out.get("its track is not in the export"),
+        Some(&1),
+        "a crossing whose segment is absent is skipped and counted"
+    );
+    assert_eq!(
+        report.level_vs_separation,
+        vec![("ovc:lv".to_string(), "ovx:lvo".to_string())]
+    );
+    let seg = |id: &str| &export.segments[export.segment_index[id]];
+    assert_eq!(
+        seg("ovs:dis").traffic,
+        Traffic::OutOfUse,
+        "rail.state disused"
+    );
+    assert_eq!(seg("ovs:ev").traffic_kind, Confidence::Read);
+    assert_eq!(seg("ovs:ev").traffic_confidence.as_deref(), Some("high"));
+    assert_eq!(seg("ovs:ro").traffic_kind, Confidence::Assumed, "tagged");
+
+    let index = Index::new(&export);
+    let out = match_leg(&index, &road(), &highway_one);
+    assert!(out.crossings.is_empty());
+    let seps: Vec<(&str, bool, Confidence)> = out
+        .separations
+        .iter()
+        .map(|s| (s.id.as_str(), s.rail_over, s.kind))
+        .collect();
+    assert_eq!(
+        seps,
+        vec![
+            ("ovx:ro", true, Confidence::Read),
+            ("ovx:rd", false, Confidence::Read),
+            ("ovx:tr", false, Confidence::Read),
+            ("ovx:tw", true, Confidence::Read),
+            ("ovx:su", false, Confidence::Assumed),
+            ("ovx:lvo", true, Confidence::Read),
+            ("a:ovs:ev", false, Confidence::Assumed),
+        ],
+        "{:#?}",
+        out.rows
+    );
+    // No separation is derived where a record already says how.
+    assert!(!out.separations.iter().any(|s| s.id == "a:ovs:ro"));
+    let ev = out.separations.iter().find(|s| s.id == "a:ovs:ev").unwrap();
+    assert_eq!(ev.line.traffic_confidence.as_deref(), Some("high"));
+}
+
+fn federal_at(lon: f64, id: &str) -> Export {
+    let mut f = Export::default();
+    let line = json!({"t":"crossing","id":id,"region":"US-ZZ","lat":0.5,"lon":lon,"segment":"n1",
+        "at_m":0,"position":"at_grade","access":"public","purpose":"highway",
+        "road":{"name":"SYNTHETIC HIGHWAY 1","ref":null,"class":null,"osm_way":null},
+        "warning":["gates"],"horn":"sounded",
+        "trains_per_day":{"day":4,"night":2,"kind":"read","source":"FRA"},
+        "source":{"key":"fra","id":"1"},"verified":"2026-10-09","confidence":"read",
+        "licence":"public-domain"});
+    read_region("US-ZZ", &line.to_string(), &mut f);
+    f
+}
+
+#[test]
+fn a_federal_crossing_beside_a_read_separation_blocks_nothing_but_separated_unknown_proves_nothing()
+{
+    for (lon, id, blocks) in [
+        (0.51, "fra:ro", false),
+        (0.55, "fra:su", true),
+        (0.58, "fra:dis", false),
+    ] {
+        let dir = sample_1_1();
+        let (mut export, mut report) = read_locomotive(dir.path()).unwrap();
+        add_federal(&mut export, &federal_at(lon, id), &mut report);
+        let index = Index::new(&export);
+        let out = match_leg(&index, &road(), &highway_one);
+        let attached = out.crossings.iter().any(|c| c.id == id);
+        assert_eq!(attached, blocks, "{id}: {:#?}", out.rows);
+        if lon == 0.51 {
+            let row = out.rows.iter().find(|r| r.id == id).unwrap();
+            assert_eq!(row.verdict, "conflict", "{row:?}");
+        }
+        if lon == 0.58 {
+            let row = out.rows.iter().find(|r| r.id == id).unwrap();
+            assert_eq!(row.reason, "line is out_of_use", "{row:?}");
+        }
+    }
+}
+
+#[test]
+fn where_the_federal_inventory_and_the_export_disagree_on_which_is_on_top_the_inventory_wins() {
+    let dir = sample_1_1();
+    let (mut export, mut report) = read_locomotive(dir.path()).unwrap();
+    let mut fed = Export::default();
+    // The export says road_over at 0.52; the inventory says the track is over.
+    let line = federal_at(0.52, "fra:rr").crossings[0].clone();
+    let mut over = line;
+    over.position = Position::RailOver;
+    fed.crossings.push(over);
+    add_federal(&mut export, &fed, &mut report);
+    let index = Index::new(&export);
+    let out = match_leg(&index, &road(), &highway_one);
+    let here: Vec<(&str, bool)> = out
+        .separations
+        .iter()
+        .filter(|s| (s.at_mi - mile(0.52)).abs() < 0.05)
+        .map(|s| (s.id.as_str(), s.rail_over))
+        .collect();
+    assert_eq!(here, vec![("fra:rr", true)]);
+    let row = out.rows.iter().find(|r| r.id == "ovx:rd").unwrap();
+    assert_eq!(row.verdict, "conflict", "{row:?}");
+}

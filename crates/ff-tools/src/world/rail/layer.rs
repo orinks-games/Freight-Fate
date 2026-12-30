@@ -248,6 +248,9 @@ pub fn line_text(l: &LineOut) -> String {
     if l.traffic_kind != Confidence::Read {
         t.push_str(&format!(" traffic_kind={}", l.traffic_kind.name()));
     }
+    if let Some(c) = &l.traffic_confidence {
+        t.push_str(&format!(" traffic_confidence={c}"));
+    }
     if let Some(c) = &l.conflict {
         t.push_str(&format!(" conflict={c}"));
     }
@@ -424,13 +427,25 @@ impl Totals {
             .iter()
             .map(|b| b.side_crossings.len())
             .sum::<usize>();
-        for row in r.rows.iter().filter(|r| r.verdict == "left off") {
+        for row in r
+            .rows
+            .iter()
+            .filter(|r| r.verdict == "left off" || r.verdict == "conflict")
+        {
             let key = if row.reason.starts_with("on another road") {
                 "on another road".to_string()
             } else if row.reason.starts_with("same place") {
                 "same place as another record".to_string()
-            } else if row.reason.starts_with("disagrees") {
-                "disagrees with a separation".to_string()
+            } else if row.reason.contains("on which is on top") {
+                "conflict: two records disagree on which is on top; the federal or first one kept"
+                    .to_string()
+            } else if row.reason.starts_with("conflict: disagrees") {
+                "conflict: at grade, where a record says separated; nothing blocks".to_string()
+            } else if row.reason.starts_with("OpenStreetMap calls") {
+                "conflict: OpenStreetMap calls the track out of use; kept with no trains"
+                    .to_string()
+            } else if row.reason.starts_with("conflict: the export says level") {
+                "conflict: \"level\" on its own track's bridge or tunnel; a separation".to_string()
             } else {
                 row.reason.clone()
             };
@@ -638,7 +653,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut readings = osm_state::load(&state_path);
     if args.flag("fetch-osm-railway") {
         let mut places: Vec<(f64, f64)> = results.values().flat_map(osm_state::places).collect();
-        places.sort_by_key(|a| osm_state::key(*a));
+        places.sort_by_key(|p| osm_state::key(*p));
         places.dedup_by(|a, b| osm_state::key(*a) == osm_state::key(*b));
         println!(
             "asking OpenStreetMap about the track at {} places",
@@ -801,6 +816,13 @@ fn print_locomotive(dir: &Path, r: &super::locomotive::Report) {
         r.level_on_structure.len(),
         r.level_on_structure.len() - over
     );
+    let mut kinds: Vec<_> = r.kinds.iter().collect();
+    kinds.sort();
+    println!(
+        "  crossing records by kind {kinds:?}; {} level records stand within 20 m of a \
+         separation record (listed, neither blocks)",
+        r.level_vs_separation.len()
+    );
     if r.federal_lines > 0 {
         println!(
             "  federal lines: {} tracks run with one; traffic disagrees on {}",
@@ -816,6 +838,11 @@ fn locomotive_tables(r: &super::locomotive::Report) -> String {
     let mut t = String::from("kind\tid\tours\tfederal\tfederal_id\twon\n");
     for (id, ours, fed, fid, won) in &r.traffic_disagrees {
         t.push_str(&format!("traffic\t{id}\t{ours}\t{fed}\t{fid}\t{won}\n"));
+    }
+    for (level, sep) in &r.level_vs_separation {
+        t.push_str(&format!(
+            "level beside a separation\t{level}\t{sep}\t\t\t\n"
+        ));
     }
     for (id, over, lat, lon) in &r.level_on_structure {
         t.push_str(&format!(

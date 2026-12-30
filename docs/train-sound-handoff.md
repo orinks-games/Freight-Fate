@@ -353,19 +353,30 @@ optional `local/crossing/us_bell` is an OpenAI Sound take as well.
 
 ## The warning when no sound can carry it
 
-In Quiet and Urgent only speech the game leaves "Train at the crossing." to
-the bell and the horn, as it leaves a red light to the light's sound. The
-warning must never be silent, so the game speaks it at every speech level
-whenever no sound can carry it. The game's side decides that, in
-`states/driving_trains.rs`. No sound code is involved. It counts the
-warning as unheard when any of these holds:
+In Quiet and Urgent only speech the game may leave "Train at the crossing."
+to the bell and the horn, as it leaves a red light to the light's sound.
+The warning must never be silent (owner, 2026-12-29). So the game speaks
+it at every speech level unless the sound side has said, in this drive,
+that its output can be heard. Silence is never the default.
 
-- The build has no train sounds. The test is that Learn game sounds has no
-  entry named "Crossing bell". Keep that entry's name.
-- "Trains volume" is at zero.
-- The game's master volume is at zero, or there is no sound device.
-- The crossing has neither a bell nor a sounded horn.
+The sound side says so through one field on `DrivingState`:
 
-If the sound side adds another case in which a crossing bell or a horn
-does not play, say so in the pull request, so that the game's side can
-count it.
+- `train_sounds_audible: bool`. The game's side sets it false when a drive
+  starts, resumes or is staged, and never sets it true.
+- `update_train_sounds` sets it each frame. Set it true only when a train
+  sound started now would reach the player: a real sound device is open
+  and has not been lost, the run is not headless or on a dummy driver, and
+  the train mix is not muted or silenced. Set it false in every other
+  case, and in `reset_train_sounds`.
+- A sound branch that never sets the field is safe: both crossing calls
+  are then spoken at every speech level.
+
+The game's side, in `states/driving_trains.rs`, leaves the call to the
+sounds only when all of these hold: the field is true, "Trains volume" is
+above zero, the master volume is above zero, and the crossing has a bell
+or a sounded horn. No sound code is read for that. The Learn game sounds
+entry is no longer part of the test.
+
+This field is an addition to the hooks, not a change to interface version
+1 in `scene.rs`. If the sound side adds another case in which a crossing
+bell or a horn does not play, make the field false for it.
