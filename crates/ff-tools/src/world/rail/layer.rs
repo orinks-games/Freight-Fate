@@ -638,7 +638,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut readings = osm_state::load(&state_path);
     if args.flag("fetch-osm-railway") {
         let mut places: Vec<(f64, f64)> = results.values().flat_map(osm_state::places).collect();
-        places.sort_by(|a, b| osm_state::key(*a).cmp(&osm_state::key(*b)));
+        places.sort_by_key(|a| osm_state::key(*a));
         places.dedup_by(|a, b| osm_state::key(*a) == osm_state::key(*b));
         println!(
             "asking OpenStreetMap about the track at {} places",
