@@ -1,8 +1,9 @@
 name: Freight Fate builds
 
-# Pushes to dev publish Beta when the changelog has new entries. A dispatch
-# can select Alpha from feat/soundscape. The nightly fallback runs this file
-# from main, so keep its release workflow in sync with both source branches.
+# Pushes to dev publish Beta when the changelog has new entries. The Alpha
+# channel was retired on 2026-12-30; its old releases and tags stay. The
+# nightly fallback runs this file from main, so keep main's copy in sync
+# with dev's.
 # Windows, both Linux builds and Android gate a snapshot. Mac builds once in
 # parallel and may attach to that exact release later. A v*.*.* tag still
 # requires all platforms. Only the owner pushes stable tags.
@@ -12,7 +13,7 @@ name: Freight Fate builds
 
 on:
   # The snapshot's main start. Only dev: a feature branch is built by hand
-  # through workflow_dispatch with the alpha channel, never by its pushes.
+  # through workflow_dispatch with a branch override, never by its pushes.
   push:
     branches: [dev]
     # Stable releases: push a v*.*.* tag on the commit to ship. Do not
@@ -35,13 +36,13 @@ on:
         type: boolean
         default: false
       branch:
-        description: "Optional branch override. Beta uses dev and Alpha uses feat/soundscape."
+        description: "Optional branch override. Beta uses dev."
         type: string
         default: ""
       channel:
         description: "Update channel for this branch build"
         type: choice
-        options: [beta, alpha]
+        options: [beta]
         default: beta
 permissions:
   contents: write
@@ -89,7 +90,7 @@ jobs:
         if: github.event_name != 'push'
         with:
           channel: ${{ inputs.channel || 'beta' }}
-          channel-branches: '{"beta":"dev","alpha":"feat/soundscape"}'
+          channel-branches: '{"beta":"dev"}'
           branch: ${{ inputs.branch }}
 
       - name: Name the career branch
@@ -160,7 +161,7 @@ jobs:
         if: steps.early.outputs.skip != 'true'
         with:
           shared-key: tools-light
-          save-if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/feat/soundscape' }}
+          save-if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' }}
 
       - name: Build the release tooling
         if: steps.early.outputs.skip != 'true'
