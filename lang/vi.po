@@ -6063,121 +6063,6 @@ msgstr "District of Columbia"
 msgid "the District of Columbia"
 msgstr "District of Columbia"
 
-msgid "freight"
-msgstr ""
-
-msgid "shared"
-msgstr ""
-
-msgid "read"
-msgstr "đã đọc"
-
-# leave empty: matched against or logged from the weather service's English text, never spoken
-msgid "derived"
-msgstr ""
-
-msgid "assumed"
-msgstr "giả định"
-
-msgid "gates"
-msgstr ""
-
-msgid "lights"
-msgstr "đèn giao thông"
-
-msgid "passive"
-msgstr ""
-
-msgid "sounded"
-msgstr ""
-
-msgid "unknown"
-msgstr "không rõ"
-
-msgid "an empty line"
-msgstr ""
-
-msgid "a line with no traffic"
-msgstr ""
-
-#. placeholders: {k}, {v}
-msgid "{k}={v} is not a count"
-msgstr ""
-
-#. placeholders: {w}
-msgid "{w} is not key=value"
-msgstr ""
-
-#. placeholders: {k}
-msgid "unknown key {k}"
-msgstr ""
-
-#. placeholders: {segment}, {traffic_name}, {tracks}, {trains_day}, {trains_night}, {kind_name}, {speed_mph}, {kind_name2}
-msgid ""
-"{segment} {traffic_name} tracks={tracks} day={trains_day} "
-"night={trains_night} trains={kind_name} mph={speed_mph} speed={kind_name2}"
-msgstr ""
-
-#. placeholders: {from_city}, {to_city}, {what}
-msgid "{from_city} to {to_city} rail: {what}"
-msgstr ""
-
-msgid "must be an object"
-msgstr ""
-
-# leave empty: an agent server status line or word, never spoken
-msgid "line"
-msgstr ""
-
-msgid "crossings"
-msgstr ""
-
-#. placeholders: {c}
-msgid "crossing {c} has no at_mi"
-msgstr ""
-
-msgid "warning"
-msgstr ""
-
-#. placeholders: {c}
-msgid "warning {c}"
-msgstr ""
-
-msgid "horn"
-msgstr "còi"
-
-#. placeholders: {c}
-msgid "horn {c}"
-msgstr ""
-
-msgid "separations"
-msgstr ""
-
-#. placeholders: {text}
-msgid "separation {text}"
-msgstr ""
-
-#. placeholders: {id}, {other}
-msgid "separation {id}: {other} is not over or under"
-msgstr ""
-
-msgid "beside"
-msgstr ""
-
-msgid "a stretch beside the road lacks from_mi, to_mi or offset_ft"
-msgstr ""
-
-msgid "side"
-msgstr ""
-
-#. placeholders: {other}
-msgid "side {other} is not left or right"
-msgstr ""
-
-#. placeholders: {text}
-msgid "side crossing {text}"
-msgstr ""
-
 msgid "northeast"
 msgstr "đông bắc"
 
@@ -6984,6 +6869,9 @@ msgstr "bãi đỗ xe tải hạn chế"
 msgid "parking not verified"
 msgstr "chưa xác minh bãi đỗ xe"
 
+msgid "unknown"
+msgstr "không rõ"
+
 msgid "no truck parking"
 msgstr "không có bãi đỗ xe tải"
 
@@ -6992,6 +6880,12 @@ msgstr "curated"
 
 msgid "placeholder"
 msgstr "placeholder"
+
+msgid "assumed"
+msgstr "giả định"
+
+msgid "read"
+msgstr "đã đọc"
 
 msgid "ta "
 msgstr "ta "
@@ -7779,6 +7673,10 @@ msgstr "{p} đường tiếp cận nội bộ {rid} là dự phòng mà không c
 msgid "{p} local approach {rid} segment exposes raw source text"
 msgstr "{p} đường tiếp cận nội bộ {rid}: đoạn đường để lộ văn bản nguồn thô"
 
+# leave empty: matched against or logged from the weather service's English text, never spoken
+msgid "derived"
+msgstr ""
+
 msgid "statutory"
 msgstr "theo luật định"
 
@@ -8360,6 +8258,9 @@ msgstr "vuốt mạnh xuống"
 
 msgid "a two-finger hold"
 msgstr "chạm giữ hai ngón"
+
+msgid "horn"
+msgstr "còi"
 
 msgid "a two-finger turn to the right"
 msgstr "xoay hai ngón sang phải"
@@ -14922,6 +14823,10 @@ msgid "{masthead}, issue {issue}. {dates}."
 msgstr ""
 
 # leave empty: an agent server status line or word, never spoken
+msgid "line"
+msgstr ""
+
+# leave empty: an agent server status line or word, never spoken
 msgid "heading"
 msgstr ""
 
@@ -18070,6 +17975,9 @@ msgstr "khi vào gần"
 msgid "ran"
 msgstr ""
 
+msgid "warning"
+msgstr ""
+
 msgid "occupied"
 msgstr ""
 
@@ -18095,6 +18003,9 @@ msgid "train behind: enforcement near"
 msgstr ""
 
 msgid "crossing"
+msgstr ""
+
+msgid "beside"
 msgstr ""
 
 msgid "under"
@@ -33680,6 +33591,9 @@ msgstr "đường trường"
 
 msgid "school"
 msgstr "trường học"
+
+msgid "lights"
+msgstr "đèn giao thông"
 
 msgid "save point"
 msgstr "lưu tiến trình"

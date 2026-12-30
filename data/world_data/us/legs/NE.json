@@ -624,7 +624,7 @@
               "horn": "sounded",
               "angle_deg": 108.6,
               "road": "US-30 / Lincoln Highway",
-              "line": "narn:519950 freight tracks=1 day=2.0 night=2.0 trains=read mph=10.0 speed=read op=NCRC",
+              "line": "narn:519950 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=NCRC",
               "matched": "ref US-30"
             },
             {
@@ -634,48 +634,19 @@
               "horn": "sounded",
               "angle_deg": 118.9,
               "road": "US-30 / Lincoln Highway",
-              "line": "narn:367981 freight tracks=1 day=0.0 night=0.0 trains=read mph=10.0 speed=read op=UP",
+              "line": "narn:367981 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP",
               "matched": "ref US-30"
             }
           ],
           "separations": [
-            "0.17 fra:920350G under 84.9 narn:359893 freight tracks=2 day=16.0 night=16.0 trains=read mph=70.0 speed=read op=UP"
+            "0.17 fra:920350G under 84.9 narn:359893 freight tracks=2 day=16 night=16 trains=read mph=70 speed=read op=UP"
           ],
           "beside": [
-            {
-              "from_mi": 4.35,
-              "to_mi": 39.7,
-              "side": "right",
-              "offset_ft": 115.0,
-              "line": "narn:371235 freight tracks=2 day=21.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "5.37 gates sounded; 6.52 passive sounded; 7.65 gates sounded; 7.89 passive sounded; 8.24 gates sounded; 10.7 passive sounded; 12.24 gates sounded; 13.47 passive sounded; 14.55 gates sounded; 15.7 passive sounded; 16.88 gates sounded; 18.03 gates sounded; 18.5 gates sounded; 18.51 passive sounded; 18.97 gates sounded; 19.51 passive sounded; 21.15 gates sounded; 22.82 passive sounded; 24.33 passive sounded; 25.61 passive sounded; 26.13 passive sounded; 26.86 passive sounded; 28.13 passive sounded; 29.4 gates sounded; 29.91 gates sounded; 29.92 passive sounded; 29.98 lights sounded; 30.66 gates sounded; 31.94 passive sounded; 34.51 gates sounded; 35.81 passive sounded; 37.1 passive sounded; 38.39 passive sounded; 39.64 gates sounded"
-            },
-            {
-              "from_mi": 40.6,
-              "to_mi": 41.25,
-              "side": "right",
-              "offset_ft": 2016.0,
-              "line": "narn:369902 freight tracks=1 day=2.0 night=2.0 trains=derived mph=10.0 speed=derived op=NCRC",
-              "side_crossings": "40.87 passive sounded"
-            },
-            {
-              "from_mi": 41.3,
-              "to_mi": 62.85,
-              "side": "right",
-              "offset_ft": 149.0,
-              "line": "narn:533136 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "41.4 gates sounded; 41.4 passive sounded; 41.47 passive sounded; 41.6 gates sounded; 41.6 passive sounded; 42.5 gates sounded; 43.79 gates sounded; 45.08 gates sounded; 45.08 passive unknown; 46.36 passive sounded; 47.61 gates sounded; 48.89 passive sounded; 51.21 gates sounded; 51.66 gates sounded; 51.66 passive sounded; 52.46 gates sounded; 53.74 passive sounded; 55.02 passive sounded; 56.3 gates sounded; 57.58 gates sounded; 58.24 gates sounded; 58.88 gates sounded; 60.09 gates sounded; 60.81 gates sounded; 61.16 gates sounded; 61.23 passive unknown"
-            },
-            {
-              "from_mi": 62.9,
-              "to_mi": 63.7,
-              "side": "right",
-              "offset_ft": 899.0,
-              "line": "narn:368211 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP"
-            }
+            "4.35 39.7 right 115 | narn:371235 freight tracks=2 day=21 night=21 trains=derived mph=70 speed=derived op=UP | 5.37 gates sounded; 6.52 passive sounded; 7.65 gates sounded; 7.89 passive sounded; 8.24 gates sounded; 10.7 passive sounded; 12.24 gates sounded; 13.47 passive sounded; 14.55 gates sounded; 15.7 passive sounded; 16.88 gates sounded; 18.03 gates sounded; 18.5 gates sounded; 18.51 passive sounded; 18.97 gates sounded; 19.51 passive sounded; 21.15 gates sounded; 22.82 passive sounded; 24.33 passive sounded; 25.61 passive sounded; 26.13 passive sounded; 26.86 passive sounded; 28.13 passive sounded; 29.4 gates sounded; 29.91 gates sounded; 29.92 passive sounded; 29.98 lights sounded; 30.66 gates sounded; 31.94 passive sounded; 34.51 gates sounded; 35.81 passive sounded; 37.1 passive sounded; 38.39 passive sounded; 39.64 gates sounded",
+            "41.3 63.7 right 149 | narn:533136 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP | 41.4 gates sounded; 41.4 passive sounded; 41.47 passive sounded; 41.6 gates sounded; 41.6 passive sounded; 42.5 gates sounded; 43.79 gates sounded; 45.08 gates sounded; 45.08 passive unknown; 46.36 passive sounded; 47.61 gates sounded; 48.89 passive sounded; 51.21 gates sounded; 51.66 gates sounded; 51.66 passive sounded; 52.46 gates sounded; 53.74 passive sounded; 55.02 passive sounded; 56.3 gates sounded; 57.58 gates sounded; 58.24 gates sounded; 58.88 gates sounded; 60.09 gates sounded; 60.81 gates sounded; 61.16 gates sounded; 61.23 passive unknown; 63.35 gates quiet_zone"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -2243,7 +2214,7 @@
               "horn": "sounded",
               "angle_deg": 83.2,
               "road": "State / US 81 / A Road",
-              "line": "narn:359570 freight tracks=1 day=2.0 night=1.0 trains=read mph=25.0 speed=read op=NCRC",
+              "line": "narn:359570 freight tracks=1 day=2 night=1 trains=read mph=25 speed=read op=NCRC",
               "matched": "ref US-81"
             },
             {
@@ -2253,7 +2224,7 @@
               "horn": "sounded",
               "angle_deg": 147.2,
               "road": "N-92 / STATE HIGHWAY",
-              "line": "narn:347814 freight tracks=1 day=1.0 night=0.0 trains=read mph=25.0 speed=read op=BNSF",
+              "line": "narn:347814 freight tracks=1 day=1 night=0 trains=read mph=25 speed=read op=BNSF",
               "matched": "ref ST-92"
             },
             {
@@ -2263,63 +2234,23 @@
               "horn": "sounded",
               "angle_deg": 66.8,
               "road": "N-92 / 32 Road",
-              "line": "narn:536746 freight tracks=1 day=1.0 night=1.0 trains=read mph=25.0 speed=read op=NCRC",
+              "line": "narn:536746 freight tracks=1 day=1 night=1 trains=read mph=25 speed=read op=NCRC",
               "matched": "ref ST-92"
             }
           ],
           "separations": [
-            "0.17 fra:920350G under 85.2 narn:359893 freight tracks=2 day=16.0 night=16.0 trains=read mph=70.0 speed=read op=UP",
-            "55.12 fra:920301K under 86.6 narn:354439 freight tracks=1 day=0.0 night=0.0 trains=read mph=25.0 speed=read op=UP"
+            "0.17 fra:920350G under 85.2 narn:359893 freight tracks=2 day=16 night=16 trains=read mph=70 speed=read op=UP",
+            "55.12 fra:920301K under 86.6 narn:354439 freight tracks=1 day=0 night=0 trains=read mph=25 speed=read op=UP"
           ],
           "beside": [
-            {
-              "from_mi": 16.5,
-              "to_mi": 17.1,
-              "side": "left",
-              "offset_ft": 2503.0,
-              "line": "narn:363343 freight tracks=1 day=2.0 night=1.0 trains=derived mph=25.0 speed=derived op=NCRC"
-            },
-            {
-              "from_mi": 19.45,
-              "to_mi": 20.45,
-              "side": "left",
-              "offset_ft": 2435.0,
-              "line": "narn:348732 freight tracks=1 day=2.0 night=1.0 trains=derived mph=25.0 speed=derived op=NCRC",
-              "side_crossings": "19.88 passive sounded; 20.02 passive sounded; 20.09 passive sounded; 20.16 passive sounded"
-            },
-            {
-              "from_mi": 27.35,
-              "to_mi": 28.25,
-              "side": "right",
-              "offset_ft": 170.0,
-              "line": "narn:347814 freight tracks=1 day=1.0 night=0.0 trains=derived mph=25.0 speed=derived op=BNSF"
-            },
-            {
-              "from_mi": 49.7,
-              "to_mi": 51.0,
-              "side": "right",
-              "offset_ft": 2147.0,
-              "line": "narn:354439 freight tracks=1 day=0.0 night=0.0 trains=derived mph=25.0 speed=derived op=UP",
-              "side_crossings": "50.66 passive sounded"
-            },
-            {
-              "from_mi": 53.8,
-              "to_mi": 54.85,
-              "side": "right",
-              "offset_ft": 1966.0,
-              "line": "narn:354439 freight tracks=1 day=0.0 night=0.0 trains=derived mph=25.0 speed=derived op=UP",
-              "side_crossings": "54.56 passive sounded"
-            },
-            {
-              "from_mi": 83.85,
-              "to_mi": 84.65,
-              "side": "right",
-              "offset_ft": 915.0,
-              "line": "narn:363869 shared tracks=1 day=6.0 night=6.0 trains=derived mph=25.0 speed=derived op=BNSF"
-            }
+            "16.5 17.1 left 2503 | narn:363343 freight tracks=1 day=2 night=1 trains=derived mph=25 speed=derived op=NCRC",
+            "19.45 20.45 left 2435 | narn:348732 freight tracks=1 day=2 night=1 trains=derived mph=25 speed=derived op=NCRC | 19.88 passive sounded; 20.02 passive sounded; 20.09 passive sounded; 20.16 passive sounded",
+            "27.35 28.25 right 170 | narn:347814 freight tracks=1 day=1 night=0 trains=derived mph=25 speed=derived op=BNSF",
+            "49.7 51 right 2147 | narn:354439 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=UP | 50.66 passive sounded",
+            "53.8 54.85 right 1966 | narn:354439 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=UP | 54.56 passive sounded"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "rerouted": true,
@@ -3030,20 +2961,13 @@
         },
         "rail": {
           "separations": [
-            "47.79 fra:974544M under 86.6 narn:354514 freight tracks=1 day=4.0 night=2.0 trains=read mph=10.0 speed=read op=NCRC"
+            "47.79 fra:974544M under 86.6 narn:354514 freight tracks=1 day=4 night=2 trains=read mph=10 speed=read op=NCRC"
           ],
           "beside": [
-            {
-              "from_mi": 1.65,
-              "to_mi": 5.15,
-              "side": "left",
-              "offset_ft": 122.0,
-              "line": "narn:349820 freight tracks=1 day=2.0 night=0.0 trains=derived mph=10.0 speed=derived op=NCRC",
-              "side_crossings": "1.65 gates sounded; 1.86 gates sounded; 2.37 passive sounded; 4.66 passive sounded"
-            }
+            "1.65 5.15 left 122 | narn:349820 freight tracks=1 day=2 night=0 trains=derived mph=10 speed=derived op=NCRC | 1.65 gates sounded; 1.86 gates sounded; 2.37 passive sounded; 4.66 passive sounded"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -4363,54 +4287,20 @@
         },
         "rail": {
           "separations": [
-            "47.51 fra:924604H under 127.8 narn:361525 freight tracks=1 day=5.0 night=5.0 trains=read mph=49.0 speed=read op=BNSF",
-            "52.41 fra:920409U under 79.0 narn:369229 freight tracks=1 day=11.0 night=10.0 trains=read mph=10.0 speed=read op=UP",
-            "65.47 fra:816864E under 137.9 narn:359191 freight tracks=1 day=10.0 night=10.0 trains=read mph=70.0 speed=read op=UP",
-            "73.27 fra:816858B under 57.0 narn:368838 freight tracks=2 day=10.0 night=10.0 trains=read mph=60.0 speed=derived op=UP"
+            "47.51 fra:924604H under 127.8 narn:361525 freight tracks=1 day=5 night=5 trains=read mph=49 speed=read op=BNSF",
+            "52.41 fra:920409U under 79 narn:369229 freight tracks=1 day=11 night=10 trains=read mph=10 speed=read op=UP",
+            "65.47 fra:816864E under 137.9 narn:359191 freight tracks=1 day=10 night=10 trains=read mph=70 speed=read op=UP",
+            "73.27 fra:816858B under 57 narn:368838 freight tracks=2 day=10 night=10 trains=read mph=60 speed=derived op=UP"
           ],
           "beside": [
-            {
-              "from_mi": 3.65,
-              "to_mi": 8.2,
-              "side": "right",
-              "offset_ft": 1457.0,
-              "line": "narn:362998 freight tracks=2 day=21.0 night=20.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "5.65 gates sounded; 6.64 gates sounded; 7.63 passive sounded"
-            },
-            {
-              "from_mi": 14.4,
-              "to_mi": 15.1,
-              "side": "right",
-              "offset_ft": 2621.0,
-              "line": "narn:362226 freight tracks=2 day=21.0 night=20.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "15.0 gates sounded"
-            },
-            {
-              "from_mi": 23.8,
-              "to_mi": 28.6,
-              "side": "right",
-              "offset_ft": 1485.0,
-              "line": "narn:354151 freight tracks=2 day=21.0 night=20.0 trains=derived mph=70.0 speed=derived op=UP"
-            },
-            {
-              "from_mi": 54.6,
-              "to_mi": 58.5,
-              "side": "right",
-              "offset_ft": 962.0,
-              "line": "narn:354980 freight tracks=2 day=9.0 night=9.0 trains=derived mph=60.0 speed=derived op=UP",
-              "side_crossings": "54.83 passive sounded"
-            },
-            {
-              "from_mi": 62.75,
-              "to_mi": 65.4,
-              "side": "right",
-              "offset_ft": 385.0,
-              "line": "narn:359191 freight tracks=2 day=9.0 night=9.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "65.27 gates sounded"
-            }
+            "3.65 8.2 right 1457 | narn:362998 freight tracks=2 day=21 night=20 trains=derived mph=70 speed=derived op=UP | 5.65 gates sounded; 6.64 gates sounded; 7.63 passive sounded",
+            "14.4 15.1 right 2621 | narn:362226 freight tracks=2 day=21 night=20 trains=derived mph=70 speed=derived op=UP | 15 gates sounded",
+            "23.8 28.6 right 1492 | narn:354151 freight tracks=2 day=21 night=20 trains=derived mph=70 speed=derived op=UP",
+            "54.6 58.5 right 962 | narn:354980 freight tracks=2 day=9 night=9 trains=derived mph=60 speed=derived op=UP | 54.83 passive sounded",
+            "62.75 65.4 right 385 | narn:359191 freight tracks=2 day=9 night=9 trains=derived mph=70 speed=derived op=UP | 65.27 gates sounded"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -5462,30 +5352,17 @@
         },
         "rail": {
           "separations": [
-            "1.67 fra:817628D under 135.4 narn:356917 freight tracks=2 day=33.0 night=32.0 trains=read mph=70.0 speed=read op=UP",
-            "3.04 fra:817630E under 59.7 narn:349618 freight tracks=2 day=33.0 night=32.0 trains=read mph=70.0 speed=read op=UP",
-            "29.92 fra:813315A under 59.1 narn:353098 freight tracks=2 day=20.0 night=19.0 trains=read mph=60.0 speed=derived op=UP",
-            "50.41 fra:816983N under 83.1 narn:372188 freight tracks=3 day=39.0 night=38.0 trains=read mph=70.0 speed=read op=UP"
+            "1.67 fra:817628D under 135.4 narn:356917 freight tracks=2 day=33 night=32 trains=read mph=70 speed=read op=UP",
+            "3.04 fra:817630E under 59.7 narn:349618 freight tracks=2 day=33 night=32 trains=read mph=70 speed=read op=UP",
+            "29.92 fra:813315A under 59.1 narn:353098 freight tracks=2 day=20 night=19 trains=read mph=60 speed=derived op=UP",
+            "50.41 fra:816983N under 83.1 narn:372188 freight tracks=3 day=39 night=38 trains=read mph=70 speed=read op=UP"
           ],
           "beside": [
-            {
-              "from_mi": 0.3,
-              "to_mi": 1.5,
-              "side": "right",
-              "offset_ft": 766.0,
-              "line": "narn:354055 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "0.72 gates sounded; 0.72 passive sounded; 1.11 gates sounded"
-            },
-            {
-              "from_mi": 1.8,
-              "to_mi": 2.45,
-              "side": "left",
-              "offset_ft": 1269.0,
-              "line": "narn:362368 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP"
-            }
+            "0.3 1.5 right 766 | narn:354055 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP | 0.72 gates sounded; 0.72 passive sounded; 1.11 gates sounded",
+            "1.8 2.45 left 1269 | narn:362368 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -7613,46 +7490,20 @@
         },
         "rail": {
           "separations": [
-            "1.65 fra:817628D under 135.3 narn:356917 freight tracks=2 day=33.0 night=32.0 trains=read mph=70.0 speed=read op=UP",
-            "3.01 fra:817630E under 59.6 narn:349618 freight tracks=2 day=33.0 night=32.0 trains=read mph=70.0 speed=read op=UP",
-            "25.06 fra:070382N under 139.4 narn:350642 freight tracks=1 day=1.0 night=1.0 trains=read mph=49.0 speed=read op=BNSF",
-            "77.43 fra:073210R under 75.8 narn:367424 freight tracks=1 day=9.0 night=8.0 trains=read mph=60.0 speed=read op=BNSF",
-            "96.52 fra:070134P over 90.1 narn:364828 shared tracks=1 day=5.0 night=5.0 trains=read mph=25.0 speed=read op=BNSF"
+            "1.65 fra:817628D under 135.3 narn:356917 freight tracks=2 day=33 night=32 trains=read mph=70 speed=read op=UP",
+            "3.01 fra:817630E under 59.6 narn:349618 freight tracks=2 day=33 night=32 trains=read mph=70 speed=read op=UP",
+            "25.06 fra:070382N under 139.4 narn:350642 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=BNSF",
+            "77.43 fra:073210R under 75.8 narn:367424 freight tracks=1 day=9 night=8 trains=read mph=60 speed=read op=BNSF",
+            "96.52 fra:070134P over 90.1 narn:364828 shared tracks=1 day=5 night=5 trains=read mph=25 speed=read op=BNSF"
           ],
           "beside": [
-            {
-              "from_mi": 0.3,
-              "to_mi": 1.5,
-              "side": "right",
-              "offset_ft": 764.0,
-              "line": "narn:354055 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "0.71 gates sounded; 0.71 passive sounded; 1.1 gates sounded"
-            },
-            {
-              "from_mi": 1.8,
-              "to_mi": 2.5,
-              "side": "left",
-              "offset_ft": 1319.0,
-              "line": "narn:362368 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP"
-            },
-            {
-              "from_mi": 88.45,
-              "to_mi": 91.55,
-              "side": "right",
-              "offset_ft": 1202.0,
-              "line": "narn:361795 freight tracks=2 day=14.0 night=13.0 trains=derived mph=60.0 speed=derived op=BNSF",
-              "side_crossings": "89.37 gates sounded"
-            },
-            {
-              "from_mi": 92.6,
-              "to_mi": 96.05,
-              "side": "right",
-              "offset_ft": 2181.0,
-              "line": "narn:370060 freight tracks=2 day=6.0 night=6.0 trains=derived mph=25.0 speed=derived op=BNSF"
-            }
+            "0.3 1.5 right 764 | narn:354055 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP | 0.71 gates sounded; 0.71 passive sounded; 1.1 gates sounded",
+            "1.8 2.5 left 1319 | narn:362368 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP",
+            "88.45 91.55 right 1202 | narn:361795 freight tracks=2 day=14 night=13 trains=derived mph=60 speed=derived op=BNSF | 89.37 gates sounded",
+            "92.6 96.05 right 2181 | narn:370060 freight tracks=2 day=6 night=6 trains=derived mph=25 speed=derived op=BNSF"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -10153,7 +10004,7 @@
               "horn": "sounded",
               "angle_deg": 68.3,
               "road": "LS / n 9th Street",
-              "line": "narn:366166 freight tracks=1 day=3.0 night=2.0 trains=read mph=10.0 speed=read op=UP",
+              "line": "narn:366166 freight tracks=1 day=3 night=2 trains=read mph=10 speed=read op=UP",
               "matched": "name N 9TH ST"
             },
             {
@@ -10163,20 +10014,20 @@
               "horn": "sounded",
               "angle_deg": 78.8,
               "road": "LS / N 9th Street",
-              "line": "narn:359665 freight tracks=1 day=2.0 night=0.0 trains=read mph=15.0 speed=read op=UP",
+              "line": "narn:359665 freight tracks=1 day=2 night=0 trains=read mph=15 speed=read op=UP",
               "matched": "name N 9TH ST"
             }
           ],
           "separations": [
-            "21.24 fra:070382N under 139.7 narn:350642 freight tracks=1 day=1.0 night=1.0 trains=read mph=49.0 speed=read op=BNSF",
-            "59.26 fra:073483K under 85.7 narn:362117 freight tracks=1 day=4.0 night=4.0 trains=read mph=79.0 speed=read op=BNSF",
-            "86.34 fra:813625U under 123.3 narn:364094 freight tracks=1 day=20.0 night=19.0 trains=read mph=60.0 speed=read op=UP",
-            "117.8 fra:598861F under 72.9 narn:370501 freight tracks=1 day=1.0 night=1.0 trains=read mph=10.0 speed=read op=KYLE",
-            "135.48 fra:011031E under 89.0 narn:370592 freight tracks=1 day=2.0 night=1.0 trains=read mph=10.0 speed=read op=BNSF",
-            "170.6 fra:815248P under 131.6 narn:532546 freight tracks=1 day=1.0 night=1.0 trains=read mph=25.0 speed=read op=KYLE"
+            "21.24 fra:070382N under 139.7 narn:350642 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=BNSF",
+            "59.26 fra:073483K under 85.7 narn:362117 freight tracks=1 day=4 night=4 trains=read mph=79 speed=read op=BNSF",
+            "86.34 fra:813625U under 123.3 narn:364094 freight tracks=1 day=20 night=19 trains=read mph=60 speed=read op=UP",
+            "117.8 fra:598861F under 72.9 narn:370501 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=KYLE",
+            "135.48 fra:011031E under 89 narn:370592 freight tracks=1 day=2 night=1 trains=read mph=10 speed=read op=BNSF",
+            "170.6 fra:815248P under 131.6 narn:532546 freight tracks=1 day=1 night=1 trains=read mph=25 speed=read op=KYLE"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "rerouted": true,
@@ -12117,7 +11968,7 @@
               "horn": "sounded",
               "angle_deg": 75.4,
               "road": "US 183 / BURLINGTON ST",
-              "line": "narn:351321 freight tracks=1 day=4.0 night=4.0 trains=read mph=79.0 speed=read op=BNSF",
+              "line": "narn:351321 freight tracks=1 day=4 night=4 trains=read mph=79 speed=read op=BNSF",
               "matched": "ref US-183"
             },
             {
@@ -12127,32 +11978,19 @@
               "horn": "sounded",
               "angle_deg": 84.3,
               "road": "US-183 Hwy / US 183 Highway or Railroad Avenue",
-              "line": "narn:367401 freight tracks=1 day=1.0 night=1.0 trains=read mph=10.0 speed=read op=KYLE",
+              "line": "narn:367401 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=KYLE",
               "matched": "ref US-183"
             }
           ],
           "separations": [
-            "0.61 fra:816983N under 82.9 narn:372188 freight tracks=3 day=39.0 night=38.0 trains=read mph=70.0 speed=read op=UP",
-            "58.27 fra:077174L over 92.1 narn:527733 freight tracks=1 day=0.0 night=0.0 trains=read mph=10.0 speed=read op=NKCR"
+            "0.61 fra:816983N under 82.9 narn:372188 freight tracks=3 day=39 night=38 trains=read mph=70 speed=read op=UP",
+            "58.27 fra:077174L over 92.1 narn:527733 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=NKCR"
           ],
           "beside": [
-            {
-              "from_mi": 83.35,
-              "to_mi": 84.25,
-              "side": "left",
-              "offset_ft": 493.0,
-              "line": "narn:373469 freight tracks=1 day=1.0 night=1.0 trains=derived mph=30.0 speed=derived op=KYLE"
-            },
-            {
-              "from_mi": 84.4,
-              "to_mi": 85.2,
-              "side": "left",
-              "offset_ft": 1750.0,
-              "line": "narn:362613 freight tracks=1 day=1.0 night=1.0 trains=derived mph=10.0 speed=derived op=KYLE"
-            }
+            "84.55 85.2 left 1710 | narn:362613 freight tracks=1 day=1 night=1 trains=derived mph=10 speed=derived op=KYLE"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -12933,11 +12771,11 @@
         },
         "rail": {
           "separations": [
-            "0.6 fra:816983N under 82.8 narn:372188 freight tracks=3 day=39.0 night=38.0 trains=read mph=70.0 speed=read op=UP",
-            "39.47 fra:816899F under 89.3 narn:354089 freight tracks=2 day=45.0 night=44.0 trains=read mph=70.0 speed=read op=UP"
+            "0.6 fra:816983N under 82.8 narn:372188 freight tracks=3 day=39 night=38 trains=read mph=70 speed=read op=UP",
+            "39.47 fra:816899F under 89.3 narn:354089 freight tracks=2 day=45 night=44 trains=read mph=70 speed=read op=UP"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -14441,27 +14279,14 @@
         },
         "rail": {
           "separations": [
-            "0.61 fra:816983N under 82.8 narn:372188 freight tracks=3 day=39.0 night=38.0 trains=read mph=70.0 speed=read op=UP"
+            "0.61 fra:816983N under 82.8 narn:372188 freight tracks=3 day=39 night=38 trains=read mph=70 speed=read op=UP"
           ],
           "beside": [
-            {
-              "from_mi": 71.1,
-              "to_mi": 72.95,
-              "side": "right",
-              "offset_ft": 1629.0,
-              "line": "narn:350231 freight tracks=3 day=37.0 night=36.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "71.89 passive sounded"
-            },
-            {
-              "from_mi": 73.25,
-              "to_mi": 74.2,
-              "side": "right",
-              "offset_ft": 2334.0,
-              "line": "narn:360956 freight tracks=3 day=37.0 night=36.0 trains=derived mph=70.0 speed=derived op=UP"
-            }
+            "71.1 72.95 right 1629 | narn:350231 freight tracks=3 day=37 night=36 trains=derived mph=70 speed=derived op=UP | 71.89 passive sounded",
+            "73.25 74.2 right 2334 | narn:360956 freight tracks=3 day=37 night=36 trains=derived mph=70 speed=derived op=UP"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -15549,27 +15374,14 @@
         },
         "rail": {
           "separations": [
-            "0.54 fra:816899F under 89.4 narn:354089 freight tracks=2 day=45.0 night=44.0 trains=read mph=70.0 speed=read op=UP"
+            "0.54 fra:816899F under 89.4 narn:354089 freight tracks=2 day=45 night=44 trains=read mph=70 speed=read op=UP"
           ],
           "beside": [
-            {
-              "from_mi": 36.1,
-              "to_mi": 38.0,
-              "side": "right",
-              "offset_ft": 1630.0,
-              "line": "narn:350231 freight tracks=3 day=37.0 night=36.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "36.92 passive sounded"
-            },
-            {
-              "from_mi": 38.3,
-              "to_mi": 39.2,
-              "side": "right",
-              "offset_ft": 2314.0,
-              "line": "narn:360956 freight tracks=3 day=37.0 night=36.0 trains=derived mph=70.0 speed=derived op=UP"
-            }
+            "36.1 38 right 1630 | narn:350231 freight tracks=3 day=37 night=36 trains=derived mph=70 speed=derived op=UP | 36.92 passive sounded",
+            "38.3 39.2 right 2314 | narn:360956 freight tracks=3 day=37 night=36 trains=derived mph=70 speed=derived op=UP"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -21344,30 +21156,16 @@
         },
         "rail": {
           "separations": [
-            "29.59 fra:073008F under 102.3 narn:369012 freight tracks=1 day=6.0 night=6.0 trains=read mph=50.0 speed=read op=BNSF",
-            "44.71 fra:073037R under 68.6 narn:362049 shared tracks=1 day=2.0 night=2.0 trains=read mph=60.0 speed=read op=BNSF",
-            "48.33 fra:815672J under 67.3 narn:346565 freight tracks=2 day=3.0 night=3.0 trains=read mph=50.0 speed=derived op=UP",
-            "55.56 fra:074704N under 108.7 narn:366124 freight tracks=1 day=2.0 night=2.0 trains=read mph=30.0 speed=read op=UP"
+            "29.59 fra:073008F under 102.3 narn:369012 freight tracks=1 day=6 night=6 trains=read mph=50 speed=read op=BNSF",
+            "44.71 fra:073037R under 68.6 narn:362049 shared tracks=1 day=2 night=2 trains=read mph=60 speed=read op=BNSF",
+            "48.33 fra:815672J under 67.3 narn:346565 freight tracks=2 day=3 night=3 trains=read mph=50 speed=derived op=UP",
+            "55.56 fra:074704N under 108.7 narn:366124 freight tracks=1 day=2 night=2 trains=read mph=30 speed=read op=UP"
           ],
           "beside": [
-            {
-              "from_mi": 0.4,
-              "to_mi": 1.25,
-              "side": "left",
-              "offset_ft": 1289.0,
-              "line": "narn:363869 shared tracks=1 day=6.0 night=6.0 trains=derived mph=25.0 speed=derived op=BNSF"
-            },
-            {
-              "from_mi": 48.55,
-              "to_mi": 55.75,
-              "side": "right",
-              "offset_ft": 629.0,
-              "line": "narn:349907 freight tracks=2 day=16.0 night=16.0 trains=derived mph=50.0 speed=derived op=UP",
-              "side_crossings": "55.24 gates sounded"
-            }
+            "48.55 55.7 right 629 | narn:349907 freight tracks=2 day=16 night=16 trains=derived mph=50 speed=derived op=UP | 55.24 gates sounded"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -24333,34 +24131,21 @@
               "horn": "sounded",
               "angle_deg": 150.7,
               "road": "US 77 / US 77 Highway",
-              "line": "narn:353918 freight tracks=2 day=18.0 night=17.0 trains=read mph=60.0 speed=read op=UP",
+              "line": "narn:353918 freight tracks=2 day=18 night=17 trains=read mph=60 speed=read op=UP",
               "matched": "ref US-77"
             }
           ],
           "separations": [
-            "1.08 fra:983805J under 133.5 narn:355581 shared tracks=3 day=5.0 night=5.0 trains=read mph=25.0 speed=read op=BNSF",
-            "75.86 fra:922300K under 91.0 narn:354679 freight tracks=8 day=7.0 night=6.0 trains=read mph=40.0 speed=read op=UP",
-            "77.06 fra:922199N under 91.7 narn:354468 freight tracks=8 day=7.0 night=6.0 trains=read mph=40.0 speed=read op=UP"
+            "1.08 fra:983805J under 133.5 narn:355581 shared tracks=3 day=5 night=5 trains=read mph=25 speed=read op=BNSF",
+            "75.86 fra:922300K under 91 narn:354679 freight tracks=8 day=7 night=6 trains=read mph=40 speed=read op=UP",
+            "77.06 fra:922199N under 91.7 narn:354468 freight tracks=8 day=7 night=6 trains=read mph=40 speed=read op=UP"
           ],
           "beside": [
-            {
-              "from_mi": 0.6,
-              "to_mi": 2.45,
-              "side": "right",
-              "offset_ft": 749.0,
-              "line": "narn:370060 freight tracks=2 day=6.0 night=6.0 trains=derived mph=25.0 speed=derived op=BNSF",
-              "side_crossings": "1.2 gates quiet_zone"
-            },
-            {
-              "from_mi": 6.4,
-              "to_mi": 8.25,
-              "side": "left",
-              "offset_ft": 2259.0,
-              "line": "narn:348114 freight tracks=2 day=8.0 night=7.0 trains=derived mph=50.0 speed=derived op=BNSF"
-            }
+            "0.65 2.45 right 701 | narn:370060 freight tracks=2 day=6 night=6 trains=derived mph=25 speed=derived op=BNSF | 1.2 gates quiet_zone; 1.22 lights sounded; 1.54 gates sounded",
+            "6.4 8.25 left 2259 | narn:348114 freight tracks=2 day=8 night=7 trains=derived mph=50 speed=derived op=BNSF"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -26568,29 +26353,15 @@
         },
         "rail": {
           "separations": [
-            "29.36 fra:073008F under 102.2 narn:369012 freight tracks=1 day=6.0 night=6.0 trains=read mph=50.0 speed=read op=BNSF",
-            "44.36 fra:073037R under 68.5 narn:362049 shared tracks=1 day=2.0 night=2.0 trains=read mph=60.0 speed=read op=BNSF",
-            "47.95 fra:815672J under 67.3 narn:346565 freight tracks=2 day=3.0 night=3.0 trains=read mph=50.0 speed=derived op=UP"
+            "29.36 fra:073008F under 102.2 narn:369012 freight tracks=1 day=6 night=6 trains=read mph=50 speed=read op=BNSF",
+            "44.36 fra:073037R under 68.5 narn:362049 shared tracks=1 day=2 night=2 trains=read mph=60 speed=read op=BNSF",
+            "47.95 fra:815672J under 67.3 narn:346565 freight tracks=2 day=3 night=3 trains=read mph=50 speed=derived op=UP"
           ],
           "beside": [
-            {
-              "from_mi": 0.4,
-              "to_mi": 1.2,
-              "side": "left",
-              "offset_ft": 1281.0,
-              "line": "narn:363869 shared tracks=1 day=6.0 night=6.0 trains=derived mph=25.0 speed=derived op=BNSF"
-            },
-            {
-              "from_mi": 48.2,
-              "to_mi": 56.0,
-              "side": "right",
-              "offset_ft": 610.0,
-              "line": "narn:349907 freight tracks=2 day=16.0 night=16.0 trains=derived mph=50.0 speed=derived op=UP",
-              "side_crossings": "54.82 gates sounded; 56.0 passive sounded"
-            }
+            "48.2 56 right 610 | narn:349907 freight tracks=2 day=16 night=16 trains=derived mph=50 speed=derived op=UP | 54.82 gates sounded; 56 passive sounded"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -30140,61 +29911,21 @@
         ],
         "rail": {
           "separations": [
-            "1.09 fra:983805J under 134.9 narn:355581 shared tracks=3 day=5.0 night=5.0 trains=read mph=25.0 speed=read op=BNSF",
-            "55.07 fra:972590G under 126.0 narn:365140 freight tracks=1 day=0.0 night=0.0 trains=read mph=25.0 speed=read op=PVTX",
-            "56.2 fra:816154S under 65.7 narn:347999 freight tracks=1 day=5.0 night=4.0 trains=read mph=50.0 speed=read op=UP",
-            "59.04 fra:972595R under 93.3 narn:350265 freight tracks=1 day=0.0 night=0.0 trains=read mph=10.0 speed=derived op=PVTX"
+            "1.09 fra:983805J under 134.9 narn:355581 shared tracks=3 day=5 night=5 trains=read mph=25 speed=read op=BNSF",
+            "55.07 fra:972590G under 126 narn:365140 freight tracks=1 day=0 night=0 trains=read mph=25 speed=read op=PVTX",
+            "56.2 fra:816154S under 65.7 narn:347999 freight tracks=1 day=5 night=4 trains=read mph=50 speed=read op=UP",
+            "59.04 fra:972595R under 93.3 narn:350265 freight tracks=1 day=0 night=0 trains=read mph=10 speed=derived op=PVTX"
           ],
           "beside": [
-            {
-              "from_mi": 0.35,
-              "to_mi": 2.45,
-              "side": "right",
-              "offset_ft": 893.0,
-              "line": "narn:370060 freight tracks=2 day=6.0 night=6.0 trains=derived mph=25.0 speed=derived op=BNSF",
-              "side_crossings": "1.2 gates quiet_zone"
-            },
-            {
-              "from_mi": 6.4,
-              "to_mi": 8.25,
-              "side": "left",
-              "offset_ft": 2102.0,
-              "line": "narn:348114 freight tracks=2 day=8.0 night=7.0 trains=derived mph=50.0 speed=derived op=BNSF"
-            },
-            {
-              "from_mi": 18.35,
-              "to_mi": 20.1,
-              "side": "right",
-              "offset_ft": 1020.0,
-              "line": "narn:356867 freight tracks=1 day=0.0 night=0.0 trains=derived mph=25.0 speed=derived op=PVTX",
-              "side_crossings": "18.4 gates unknown; 18.58 passive sounded; 19.73 passive sounded"
-            },
-            {
-              "from_mi": 33.15,
-              "to_mi": 35.75,
-              "side": "right",
-              "offset_ft": 1475.0,
-              "line": "narn:359969 freight tracks=1 day=0.0 night=0.0 trains=derived mph=10.0 speed=derived op=PVTX",
-              "side_crossings": "34.63 passive sounded; 34.65 passive sounded; 35.46 passive sounded"
-            },
-            {
-              "from_mi": 44.15,
-              "to_mi": 45.85,
-              "side": "right",
-              "offset_ft": 1635.0,
-              "line": "narn:360792 freight tracks=1 day=0.0 night=0.0 trains=derived mph=25.0 speed=derived op=PVTX",
-              "side_crossings": "44.57 passive sounded; 45.62 passive sounded"
-            },
-            {
-              "from_mi": 46.85,
-              "to_mi": 47.6,
-              "side": "right",
-              "offset_ft": 449.0,
-              "line": "narn:360792 freight tracks=1 day=0.0 night=0.0 trains=derived mph=25.0 speed=derived op=PVTX"
-            }
+            "0.35 2.45 right 782 | narn:370060 freight tracks=2 day=6 night=6 trains=derived mph=25 speed=derived op=BNSF | 1.2 gates quiet_zone; 1.22 lights sounded; 1.55 gates sounded",
+            "6.4 8.25 left 2102 | narn:348114 freight tracks=2 day=8 night=7 trains=derived mph=50 speed=derived op=BNSF",
+            "18.35 20.1 right 1020 | narn:356867 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=PVTX | 18.4 gates unknown; 18.58 passive sounded; 19.73 passive sounded",
+            "33.15 35.75 right 1475 | narn:359969 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=PVTX | 34.63 passive sounded; 34.65 passive sounded; 35.46 passive sounded",
+            "44.15 45.85 right 1635 | narn:360792 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=PVTX | 44.57 passive sounded; 45.62 passive sounded",
+            "46.85 47.6 right 449 | narn:360792 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=PVTX"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "rerouted": true,
@@ -31389,7 +31120,7 @@
               "horn": "sounded",
               "angle_deg": 108.9,
               "road": "US-30 / Lincoln Highway",
-              "line": "narn:519950 freight tracks=1 day=2.0 night=2.0 trains=read mph=10.0 speed=read op=NCRC",
+              "line": "narn:519950 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=NCRC",
               "matched": "ref US-30"
             },
             {
@@ -31399,57 +31130,22 @@
               "horn": "sounded",
               "angle_deg": 119.0,
               "road": "US-30 / Lincoln Highway",
-              "line": "narn:367981 freight tracks=1 day=0.0 night=0.0 trains=read mph=10.0 speed=read op=UP",
+              "line": "narn:367981 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP",
               "matched": "ref US-30"
             }
           ],
           "separations": [
-            "2.06 fra:974544M under 86.7 narn:354514 freight tracks=1 day=4.0 night=2.0 trains=read mph=10.0 speed=read op=NCRC",
-            "46.38 fra:920350G under 84.9 narn:359893 freight tracks=2 day=16.0 night=16.0 trains=read mph=70.0 speed=read op=UP"
+            "2.06 fra:974544M under 86.7 narn:354514 freight tracks=1 day=4 night=2 trains=read mph=10 speed=read op=NCRC",
+            "46.38 fra:920350G under 84.9 narn:359893 freight tracks=2 day=16 night=16 trains=read mph=70 speed=read op=UP"
           ],
           "beside": [
-            {
-              "from_mi": 41.5,
-              "to_mi": 44.75,
-              "side": "right",
-              "offset_ft": 85.0,
-              "line": "narn:349820 freight tracks=1 day=2.0 night=0.0 trains=derived mph=10.0 speed=derived op=NCRC",
-              "side_crossings": "41.95 passive sounded; 44.08 passive sounded; 44.55 gates sounded; 44.74 gates sounded"
-            },
-            {
-              "from_mi": 50.5,
-              "to_mi": 85.8,
-              "side": "right",
-              "offset_ft": 170.0,
-              "line": "narn:371235 freight tracks=2 day=21.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "51.56 gates sounded; 52.71 passive sounded; 53.84 gates sounded; 54.07 passive sounded; 54.43 gates sounded; 56.87 passive sounded; 58.41 gates sounded; 59.64 passive sounded; 60.71 gates sounded; 61.86 passive sounded; 63.03 gates sounded; 64.18 gates sounded; 64.65 gates sounded; 64.66 passive sounded; 65.11 gates sounded; 65.66 passive sounded; 67.29 gates sounded; 68.96 passive sounded; 70.47 passive sounded; 71.73 passive sounded; 72.26 passive sounded; 72.98 passive sounded; 74.25 passive sounded; 75.51 gates sounded; 76.03 gates sounded; 76.04 passive sounded; 76.1 lights sounded; 76.77 gates sounded; 78.05 passive sounded; 80.61 gates sounded; 81.91 passive sounded; 83.19 passive sounded; 84.47 passive sounded; 85.72 gates sounded"
-            },
-            {
-              "from_mi": 86.7,
-              "to_mi": 87.35,
-              "side": "right",
-              "offset_ft": 2056.0,
-              "line": "narn:369902 freight tracks=1 day=2.0 night=2.0 trains=derived mph=10.0 speed=derived op=NCRC",
-              "side_crossings": "86.94 passive sounded"
-            },
-            {
-              "from_mi": 87.4,
-              "to_mi": 108.85,
-              "side": "right",
-              "offset_ft": 148.0,
-              "line": "narn:533136 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "87.47 gates sounded; 87.47 passive sounded; 87.55 passive sounded; 87.67 gates sounded; 87.67 passive sounded; 88.56 gates sounded; 89.85 gates sounded; 91.14 passive unknown; 91.15 gates sounded; 92.42 passive sounded; 93.67 gates sounded; 94.94 passive sounded; 97.26 gates sounded; 97.7 gates sounded; 97.7 passive sounded; 98.5 gates sounded; 99.77 passive sounded; 101.05 passive sounded; 102.32 gates sounded; 103.6 gates sounded; 104.26 gates sounded; 104.9 gates sounded; 106.1 gates sounded; 106.82 gates sounded; 107.17 gates sounded; 107.24 passive unknown"
-            },
-            {
-              "from_mi": 108.9,
-              "to_mi": 109.7,
-              "side": "right",
-              "offset_ft": 898.0,
-              "line": "narn:368211 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP"
-            }
+            "41.5 44.75 right 85 | narn:349820 freight tracks=1 day=2 night=0 trains=derived mph=10 speed=derived op=NCRC | 41.95 passive sounded; 44.08 passive sounded; 44.55 gates sounded; 44.74 gates sounded",
+            "50.5 85.8 right 170 | narn:371235 freight tracks=2 day=21 night=21 trains=derived mph=70 speed=derived op=UP | 51.56 gates sounded; 52.71 passive sounded; 53.84 gates sounded; 54.07 passive sounded; 54.43 gates sounded; 56.87 passive sounded; 58.41 gates sounded; 59.64 passive sounded; 60.71 gates sounded; 61.86 passive sounded; 63.03 gates sounded; 64.18 gates sounded; 64.65 gates sounded; 64.66 passive sounded; 65.11 gates sounded; 65.66 passive sounded; 67.29 gates sounded; 68.96 passive sounded; 70.47 passive sounded; 71.73 passive sounded; 72.26 passive sounded; 72.98 passive sounded; 74.25 passive sounded; 75.51 gates sounded; 76.03 gates sounded; 76.04 passive sounded; 76.1 lights sounded; 76.77 gates sounded; 78.05 passive sounded; 80.61 gates sounded; 81.91 passive sounded; 83.19 passive sounded; 84.47 passive sounded; 85.72 gates sounded",
+            "86.35 86.85 right 2493 | narn:354581 freight tracks=2 day=21 night=21 trains=derived mph=70 speed=derived op=UP",
+            "87.4 109.7 right 149 | narn:533136 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP | 87.47 gates sounded; 87.47 passive sounded; 87.55 passive sounded; 87.67 gates sounded; 87.67 passive sounded; 88.56 gates sounded; 89.85 gates sounded; 91.14 passive unknown; 91.15 gates sounded; 92.42 passive sounded; 93.67 gates sounded; 94.94 passive sounded; 97.26 gates sounded; 97.7 gates sounded; 97.7 passive sounded; 98.5 gates sounded; 99.77 passive sounded; 101.05 passive sounded; 102.32 gates sounded; 103.6 gates sounded; 104.26 gates sounded; 104.9 gates sounded; 106.1 gates sounded; 106.82 gates sounded; 107.17 gates sounded; 107.24 passive unknown; 109.35 gates quiet_zone"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -33250,36 +32946,22 @@
               "horn": "sounded",
               "angle_deg": 90.8,
               "road": "US-275 / Omaha Avenue",
-              "line": "narn:373018 freight tracks=1 day=4.0 night=2.0 trains=read mph=10.0 speed=read op=NCRC",
+              "line": "narn:373018 freight tracks=1 day=4 night=2 trains=read mph=10 speed=read op=NCRC",
               "matched": "ref US-275"
             }
           ],
           "separations": [
-            "74.59 fra:924604H under 128.5 narn:361525 freight tracks=1 day=5.0 night=5.0 trains=read mph=49.0 speed=read op=BNSF",
-            "79.48 fra:920409U under 78.8 narn:369229 freight tracks=1 day=11.0 night=10.0 trains=read mph=10.0 speed=read op=UP",
-            "92.52 fra:816864E under 137.9 narn:359191 freight tracks=1 day=10.0 night=10.0 trains=read mph=70.0 speed=read op=UP",
-            "100.3 fra:816858B under 57.1 narn:368838 freight tracks=2 day=10.0 night=10.0 trains=read mph=60.0 speed=derived op=UP"
+            "74.59 fra:924604H under 128.5 narn:361525 freight tracks=1 day=5 night=5 trains=read mph=49 speed=read op=BNSF",
+            "79.48 fra:920409U under 78.8 narn:369229 freight tracks=1 day=11 night=10 trains=read mph=10 speed=read op=UP",
+            "92.52 fra:816864E under 137.9 narn:359191 freight tracks=1 day=10 night=10 trains=read mph=70 speed=read op=UP",
+            "100.3 fra:816858B under 57.1 narn:368838 freight tracks=2 day=10 night=10 trains=read mph=60 speed=derived op=UP"
           ],
           "beside": [
-            {
-              "from_mi": 81.7,
-              "to_mi": 85.6,
-              "side": "right",
-              "offset_ft": 961.0,
-              "line": "narn:354980 freight tracks=2 day=9.0 night=9.0 trains=derived mph=60.0 speed=derived op=UP",
-              "side_crossings": "81.9 passive sounded"
-            },
-            {
-              "from_mi": 89.8,
-              "to_mi": 92.45,
-              "side": "right",
-              "offset_ft": 387.0,
-              "line": "narn:359191 freight tracks=2 day=9.0 night=9.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "92.31 gates sounded"
-            }
+            "81.7 85.6 right 961 | narn:354980 freight tracks=2 day=9 night=9 trains=derived mph=60 speed=derived op=UP | 81.9 passive sounded",
+            "89.8 92.45 right 387 | narn:359191 freight tracks=2 day=9 night=9 trains=derived mph=70 speed=derived op=UP | 92.31 gates sounded"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -34844,30 +34526,16 @@
               "horn": "sounded",
               "angle_deg": 103.0,
               "road": "US 20 / US HWY",
-              "line": "narn:374007 freight tracks=1 day=1.0 night=0.0 trains=read mph=25.0 speed=read op=BNSF",
+              "line": "narn:374007 freight tracks=1 day=1 night=0 trains=read mph=25 speed=read op=BNSF",
               "matched": "ref US-20"
             }
           ],
           "beside": [
-            {
-              "from_mi": 25.25,
-              "to_mi": 39.75,
-              "side": "left",
-              "offset_ft": 100.0,
-              "line": "narn:366112 freight tracks=1 day=1.0 night=0.0 trains=derived mph=10.0 speed=derived op=BNSF",
-              "side_crossings": "25.86 passive sounded; 26.99 passive sounded; 27.35 passive sounded; 27.56 passive sounded; 28.01 passive sounded; 29.02 passive sounded; 30.03 passive sounded; 31.1 passive sounded; 32.19 passive sounded; 33.29 passive sounded; 34.31 passive sounded; 35.31 lights sounded; 36.34 passive sounded; 37.39 passive sounded; 38.39 passive sounded"
-            },
-            {
-              "from_mi": 67.55,
-              "to_mi": 73.95,
-              "side": "right",
-              "offset_ft": 443.0,
-              "line": "narn:371033 freight tracks=1 day=1.0 night=0.0 trains=derived mph=25.0 speed=derived op=BNSF",
-              "side_crossings": "69.45 passive sounded; 69.94 passive sounded; 70.55 passive sounded; 71.49 passive sounded; 71.74 passive sounded; 72.48 passive sounded"
-            }
+            "25.25 39.75 left 100 | narn:366112 freight tracks=1 day=1 night=0 trains=derived mph=10 speed=derived op=BNSF | 25.86 passive sounded; 26.99 passive sounded; 27.35 passive sounded; 27.56 passive sounded; 28.01 passive sounded; 29.02 passive sounded; 30.03 passive sounded; 31.1 passive sounded; 32.19 passive sounded; 33.29 passive sounded; 34.31 passive sounded; 35.31 lights sounded; 36.34 passive sounded; 37.39 passive sounded; 38.39 passive sounded",
+            "67.55 73.95 right 443 | narn:371033 freight tracks=1 day=1 night=0 trains=derived mph=25 speed=derived op=BNSF | 69.45 passive sounded; 69.94 passive sounded; 70.55 passive sounded; 71.49 passive sounded; 71.74 passive sounded; 72.48 passive sounded"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -36550,7 +36218,7 @@
               "horn": "sounded",
               "angle_deg": 138.9,
               "road": "US-83N-23 / Blue Star Memorial Highway",
-              "line": "narn:359690 freight tracks=1 day=1.0 night=1.0 trains=read mph=10.0 speed=read op=NKCR",
+              "line": "narn:359690 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=NKCR",
               "matched": "ref US-83"
             },
             {
@@ -36560,48 +36228,21 @@
               "horn": "sounded",
               "angle_deg": 72.9,
               "road": "US 83 Hwy / US-83 Highway",
-              "line": "narn:369908 freight tracks=1 day=1.0 night=1.0 trains=read mph=25.0 speed=read op=KYLE",
+              "line": "narn:369908 freight tracks=1 day=1 night=1 trains=read mph=25 speed=read op=KYLE",
               "matched": "ref US-83"
             }
           ],
           "separations": [
-            "67.98 fra:077581P under 93.0 narn:348303 shared tracks=1 day=2.0 night=2.0 trains=read mph=79.0 speed=read op=BNSF"
+            "67.98 fra:077581P under 93 narn:348303 shared tracks=1 day=2 night=2 trains=read mph=79 speed=read op=BNSF"
           ],
           "beside": [
-            {
-              "from_mi": 66.45,
-              "to_mi": 67.85,
-              "side": "right",
-              "offset_ft": 522.0,
-              "line": "narn:354737 shared tracks=1 day=4.0 night=4.0 trains=derived mph=40.0 speed=derived op=BNSF"
-            },
-            {
-              "from_mi": 113.35,
-              "to_mi": 125.7,
-              "side": "right",
-              "offset_ft": 150.0,
-              "line": "narn:364631 freight tracks=1 day=1.0 night=1.0 trains=derived mph=30.0 speed=derived op=KYLE",
-              "side_crossings": "114.44 passive sounded; 115.59 passive sounded; 116.21 passive sounded; 116.74 passive sounded; 117.83 passive sounded; 120.12 passive sounded; 120.25 passive sounded; 122.41 passive sounded; 124.64 passive sounded; 125.61 passive sounded"
-            },
-            {
-              "from_mi": 126.2,
-              "to_mi": 133.3,
-              "side": "right",
-              "offset_ft": 154.0,
-              "line": "narn:351477 freight tracks=1 day=1.0 night=1.0 trains=derived mph=30.0 speed=derived op=KYLE",
-              "side_crossings": "126.29 passive sounded; 126.58 passive sounded; 127.07 passive sounded; 128.14 passive sounded; 129.21 passive sounded; 130.3 passive sounded; 132.35 passive sounded"
-            },
-            {
-              "from_mi": 144.95,
-              "to_mi": 146.0,
-              "side": "right",
-              "offset_ft": 1572.0,
-              "line": "narn:351587 freight tracks=1 day=1.0 night=1.0 trains=derived mph=30.0 speed=derived op=KYLE",
-              "side_crossings": "145.16 gates sounded; 145.58 passive sounded; 145.9 gates sounded"
-            }
+            "66.45 67.85 right 523 | narn:354737 shared tracks=1 day=4 night=4 trains=derived mph=40 speed=derived op=BNSF",
+            "113.35 125.7 right 150 | narn:364631 freight tracks=1 day=1 night=1 trains=derived mph=30 speed=derived op=KYLE | 114.44 passive sounded; 115.59 passive sounded; 116.21 passive sounded; 116.74 passive sounded; 117.83 passive sounded; 120.12 passive sounded; 120.25 passive sounded; 122.41 passive sounded; 124.64 passive sounded; 125.61 passive sounded",
+            "126.2 133.3 right 154 | narn:351477 freight tracks=1 day=1 night=1 trains=derived mph=30 speed=derived op=KYLE | 126.29 passive sounded; 126.58 passive sounded; 127.07 passive sounded; 128.14 passive sounded; 129.21 passive sounded; 130.3 passive sounded; 132.35 passive sounded",
+            "145.05 146 right 1567 | narn:351587 freight tracks=1 day=1 night=1 trains=derived mph=30 speed=derived op=KYLE | 145.16 gates sounded; 145.58 passive sounded; 145.9 gates sounded"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -37305,11 +36946,11 @@
         },
         "rail": {
           "separations": [
-            "23.35 fra:906583U over 92.6 narn:362410 freight tracks=1 day=0.0 night=0.0 trains=read mph=40.0 speed=read op=PVTX",
-            "51.56 fra:815472A under 138.3 narn:352324 freight tracks=2 day=31.0 night=34.0 trains=read mph=70.0 speed=read op=UP"
+            "23.35 fra:906583U over 92.6 narn:362410 freight tracks=1 day=0 night=0 trains=read mph=40 speed=read op=PVTX",
+            "51.56 fra:815472A under 138.3 narn:352324 freight tracks=2 day=31 night=34 trains=read mph=70 speed=read op=UP"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -38616,35 +38257,22 @@
               "horn": "sounded",
               "angle_deg": 86.3,
               "road": "US-30 / Illinois Street/Lincoln Highway",
-              "line": "narn:366653 freight tracks=1 day=0.0 night=0.0 trains=read mph=15.0 speed=read op=UP",
+              "line": "narn:366653 freight tracks=1 day=0 night=0 trains=read mph=15 speed=read op=UP",
               "matched": "ref US-30"
             }
           ],
           "separations": [
-            "0.4 fra:815472A under 137.9 narn:352324 freight tracks=2 day=31.0 night=34.0 trains=read mph=70.0 speed=read op=UP",
-            "26.08 fra:815496N under 132.1 narn:359296 freight tracks=2 day=15.0 night=15.0 trains=read mph=70.0 speed=derived op=UP",
-            "38.43 fra:815503W under 52.3 narn:525476 freight tracks=2 day=15.0 night=15.0 trains=read mph=70.0 speed=derived op=UP",
-            "70.12 fra:089035A over 128.8 narn:370818 freight tracks=1 day=7.0 night=6.0 trains=read mph=40.0 speed=read op=BNSF"
+            "0.4 fra:815472A under 137.9 narn:352324 freight tracks=2 day=31 night=34 trains=read mph=70 speed=read op=UP",
+            "26.08 fra:815496N under 132.1 narn:359296 freight tracks=2 day=15 night=15 trains=read mph=70 speed=derived op=UP",
+            "38.43 fra:815503W under 52.3 narn:525476 freight tracks=2 day=15 night=15 trains=read mph=70 speed=derived op=UP",
+            "70.12 fra:089035A over 128.8 narn:370818 freight tracks=1 day=7 night=6 trains=read mph=40 speed=read op=BNSF"
           ],
           "beside": [
-            {
-              "from_mi": 1.65,
-              "to_mi": 2.3,
-              "side": "right",
-              "offset_ft": 2580.0,
-              "line": "narn:359409 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP"
-            },
-            {
-              "from_mi": 69.2,
-              "to_mi": 70.8,
-              "side": "right",
-              "offset_ft": 685.0,
-              "line": "narn:351397 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "69.65 gates sounded; 69.65 passive sounded; 69.65 passive sounded"
-            }
+            "1.65 2.3 right 2580 | narn:359409 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP",
+            "69.2 70.8 right 685 | narn:351397 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP | 69.65 gates sounded; 69.65 passive sounded; 69.65 passive sounded"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -46690,93 +46318,31 @@
         },
         "rail": {
           "separations": [
-            "10.02 fra:815672J under 66.2 narn:346565 freight tracks=2 day=3.0 night=3.0 trains=read mph=50.0 speed=derived op=UP",
-            "13.64 fra:073037R under 68.4 narn:362049 shared tracks=1 day=2.0 night=2.0 trains=read mph=60.0 speed=read op=BNSF",
-            "28.75 fra:073008F under 102.1 narn:369012 freight tracks=1 day=6.0 night=6.0 trains=read mph=50.0 speed=read op=BNSF",
-            "45.92 fra:074936D under 118.7 narn:370701 shared tracks=1 day=10.0 night=10.0 trains=read mph=79.0 speed=read op=BNSF",
-            "56.63 fra:815571X under 107.4 narn:355148 freight tracks=1 day=0.0 night=0.0 trains=read mph=10.0 speed=read op=UP",
-            "75.01 fra:073210R under 75.9 narn:367424 freight tracks=1 day=9.0 night=8.0 trains=read mph=60.0 speed=read op=BNSF",
-            "127.53 fra:070382N under 139.3 narn:350642 freight tracks=1 day=1.0 night=1.0 trains=read mph=49.0 speed=read op=BNSF",
-            "164.03 fra:813315A under 59.2 narn:353098 freight tracks=2 day=20.0 night=19.0 trains=read mph=60.0 speed=derived op=UP",
-            "300.58 fra:906583U over 89.7 narn:362410 freight tracks=1 day=0.0 night=0.0 trains=read mph=40.0 speed=read op=PVTX",
-            "353.59 fra:815496N under 132.3 narn:359296 freight tracks=2 day=15.0 night=15.0 trains=read mph=70.0 speed=derived op=UP",
-            "366.03 fra:815503W under 52.3 narn:525476 freight tracks=2 day=15.0 night=15.0 trains=read mph=70.0 speed=derived op=UP",
-            "398.52 fra:089028P under 107.8 narn:364190 freight tracks=1 day=7.0 night=6.0 trains=read mph=50.0 speed=read op=BNSF"
+            "10.02 fra:815672J under 66.2 narn:346565 freight tracks=2 day=3 night=3 trains=read mph=50 speed=derived op=UP",
+            "13.64 fra:073037R under 68.4 narn:362049 shared tracks=1 day=2 night=2 trains=read mph=60 speed=read op=BNSF",
+            "28.75 fra:073008F under 102.1 narn:369012 freight tracks=1 day=6 night=6 trains=read mph=50 speed=read op=BNSF",
+            "45.92 fra:074936D under 118.7 narn:370701 shared tracks=1 day=10 night=10 trains=read mph=79 speed=read op=BNSF",
+            "56.63 fra:815571X under 107.4 narn:355148 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP",
+            "75.01 fra:073210R under 75.9 narn:367424 freight tracks=1 day=9 night=8 trains=read mph=60 speed=read op=BNSF",
+            "127.53 fra:070382N under 139.3 narn:350642 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=BNSF",
+            "164.03 fra:813315A under 59.2 narn:353098 freight tracks=2 day=20 night=19 trains=read mph=60 speed=derived op=UP",
+            "300.58 fra:906583U over 89.7 narn:362410 freight tracks=1 day=0 night=0 trains=read mph=40 speed=read op=PVTX",
+            "353.59 fra:815496N under 132.3 narn:359296 freight tracks=2 day=15 night=15 trains=read mph=70 speed=derived op=UP",
+            "366.03 fra:815503W under 52.3 narn:525476 freight tracks=2 day=15 night=15 trains=read mph=70 speed=derived op=UP",
+            "398.52 fra:089028P under 107.8 narn:364190 freight tracks=1 day=7 night=6 trains=read mph=50 speed=read op=BNSF"
           ],
           "beside": [
-            {
-              "from_mi": 1.95,
-              "to_mi": 9.8,
-              "side": "left",
-              "offset_ft": 807.0,
-              "line": "narn:349907 freight tracks=2 day=16.0 night=16.0 trains=derived mph=50.0 speed=derived op=UP",
-              "side_crossings": "1.97 passive sounded; 3.1 gates sounded"
-            },
-            {
-              "from_mi": 44.9,
-              "to_mi": 45.45,
-              "side": "right",
-              "offset_ft": 2340.0,
-              "line": "narn:370701 shared tracks=2 day=19.0 night=18.0 trains=derived mph=79.0 speed=derived op=BNSF",
-              "side_crossings": "45.26 passive sounded"
-            },
-            {
-              "from_mi": 60.85,
-              "to_mi": 63.95,
-              "side": "left",
-              "offset_ft": 1240.0,
-              "line": "narn:361795 freight tracks=2 day=14.0 night=13.0 trains=derived mph=60.0 speed=derived op=BNSF",
-              "side_crossings": "63.03 gates sounded"
-            },
-            {
-              "from_mi": 164.3,
-              "to_mi": 164.85,
-              "side": "right",
-              "offset_ft": 2050.0,
-              "line": "narn:353098 freight tracks=2 day=18.0 night=17.0 trains=derived mph=60.0 speed=derived op=UP",
-              "side_crossings": "164.55 passive sounded"
-            },
-            {
-              "from_mi": 251.35,
-              "to_mi": 253.2,
-              "side": "right",
-              "offset_ft": 1648.0,
-              "line": "narn:350231 freight tracks=3 day=37.0 night=36.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "252.13 passive sounded"
-            },
-            {
-              "from_mi": 253.5,
-              "to_mi": 254.45,
-              "side": "right",
-              "offset_ft": 2345.0,
-              "line": "narn:360956 freight tracks=3 day=37.0 night=36.0 trains=derived mph=70.0 speed=derived op=UP"
-            },
-            {
-              "from_mi": 328.95,
-              "to_mi": 329.65,
-              "side": "right",
-              "offset_ft": 2564.0,
-              "line": "narn:359409 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP"
-            },
-            {
-              "from_mi": 417.0,
-              "to_mi": 421.6,
-              "side": "right",
-              "offset_ft": 1460.0,
-              "line": "narn:365216 freight tracks=2 day=31.0 night=34.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "417.98 passive sounded; 419.97 passive sounded; 421.29 passive sounded"
-            },
-            {
-              "from_mi": 450.05,
-              "to_mi": 454.6,
-              "side": "right",
-              "offset_ft": 1169.0,
-              "line": "narn:356643 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "454.1 gates sounded"
-            }
+            "1.95 9.8 left 807 | narn:349907 freight tracks=2 day=16 night=16 trains=derived mph=50 speed=derived op=UP | 1.97 passive sounded; 3.1 gates sounded",
+            "44.9 45.45 right 2340 | narn:370701 shared tracks=2 day=19 night=18 trains=derived mph=79 speed=derived op=BNSF | 45.26 passive sounded",
+            "60.85 63.95 left 1240 | narn:361795 freight tracks=2 day=14 night=13 trains=derived mph=60 speed=derived op=BNSF | 63.03 gates sounded",
+            "251.35 253.2 right 1648 | narn:350231 freight tracks=3 day=37 night=36 trains=derived mph=70 speed=derived op=UP | 252.13 passive sounded",
+            "253.5 254.45 right 2345 | narn:360956 freight tracks=3 day=37 night=36 trains=derived mph=70 speed=derived op=UP",
+            "328.95 329.65 right 2564 | narn:359409 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP",
+            "417 421.6 right 1460 | narn:365216 freight tracks=2 day=31 night=34 trains=derived mph=70 speed=derived op=UP | 417.98 passive sounded; 419.97 passive sounded; 421.29 passive sounded",
+            "450.05 454.5 right 1153 | narn:356643 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP | 454.1 gates sounded"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -48871,22 +48437,15 @@
         },
         "rail": {
           "separations": [
-            "3.25 fra:924655T under 79.8 narn:371537 freight tracks=1 day=9.0 night=9.0 trains=read mph=50.0 speed=read op=BNSF",
-            "5.27 fra:920240W under 85.8 narn:349121 freight tracks=1 day=11.0 night=10.0 trains=read mph=60.0 speed=read op=UP",
-            "48.45 fra:924348U under 90.5 narn:519734 freight tracks=2 day=15.0 night=15.0 trains=read mph=70.0 speed=derived op=UP"
+            "3.25 fra:924655T under 79.8 narn:371537 freight tracks=1 day=9 night=9 trains=read mph=50 speed=read op=BNSF",
+            "5.27 fra:920240W under 85.8 narn:349121 freight tracks=1 day=11 night=10 trains=read mph=60 speed=read op=UP",
+            "48.45 fra:924348U under 90.5 narn:519734 freight tracks=2 day=15 night=15 trains=read mph=70 speed=derived op=UP"
           ],
           "beside": [
-            {
-              "from_mi": 67.95,
-              "to_mi": 72.5,
-              "side": "right",
-              "offset_ft": 1172.0,
-              "line": "narn:356643 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "72.01 gates sounded"
-            }
+            "67.95 72.4 right 1148 | narn:356643 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP | 72.01 gates sounded"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -49724,80 +49283,28 @@
               "horn": "sounded",
               "angle_deg": 86.5,
               "road": "US-30 / Illinois Street/Lincoln Highway",
-              "line": "narn:366653 freight tracks=1 day=0.0 night=0.0 trains=read mph=15.0 speed=read op=UP",
+              "line": "narn:366653 freight tracks=1 day=0 night=0 trains=read mph=15 speed=read op=UP",
               "matched": "ref US-30"
             }
           ],
           "separations": [
-            "36.15 fra:089083P under 49.9 narn:372279 freight tracks=1 day=2.0 night=2.0 trains=read mph=50.0 speed=read op=BNSF",
-            "38.06 fra:981737D under 73.2 narn:356513 freight tracks=2 day=0.0 night=0.0 trains=read mph=60.0 speed=derived op=UP",
-            "78.99 fra:924278G under 88.5 narn:368536 freight tracks=1 day=15.0 night=15.0 trains=read mph=70.0 speed=read op=UP",
-            "80.12 fra:089035A over 128.7 narn:370818 freight tracks=1 day=7.0 night=6.0 trains=read mph=40.0 speed=read op=BNSF"
+            "36.15 fra:089083P under 49.9 narn:372279 freight tracks=1 day=2 night=2 trains=read mph=50 speed=read op=BNSF",
+            "38.06 fra:981737D under 73.2 narn:356513 freight tracks=2 day=0 night=0 trains=read mph=60 speed=derived op=UP",
+            "78.99 fra:924278G under 88.5 narn:368536 freight tracks=1 day=15 night=15 trains=read mph=70 speed=read op=UP",
+            "80.12 fra:089035A over 128.7 narn:370818 freight tracks=1 day=7 night=6 trains=read mph=40 speed=read op=BNSF"
           ],
           "beside": [
-            {
-              "from_mi": 3.4,
-              "to_mi": 9.7,
-              "side": "right",
-              "offset_ft": 117.0,
-              "line": "narn:371537 freight tracks=1 day=9.0 night=9.0 trains=derived mph=50.0 speed=derived op=BNSF",
-              "side_crossings": "3.45 gates sounded; 7.85 passive sounded; 8.57 passive sounded; 8.9 gates sounded; 9.5 gates sounded"
-            },
-            {
-              "from_mi": 32.5,
-              "to_mi": 34.9,
-              "side": "left",
-              "offset_ft": 410.0,
-              "line": "narn:372279 freight tracks=1 day=4.0 night=4.0 trains=derived mph=50.0 speed=derived op=BNSF"
-            },
-            {
-              "from_mi": 35.25,
-              "to_mi": 35.8,
-              "side": "left",
-              "offset_ft": 1929.0,
-              "line": "narn:372279 freight tracks=1 day=4.0 night=4.0 trains=derived mph=50.0 speed=derived op=BNSF"
-            },
-            {
-              "from_mi": 37.05,
-              "to_mi": 37.9,
-              "side": "right",
-              "offset_ft": 1699.0,
-              "line": "narn:366641 freight tracks=2 day=11.0 night=10.0 trains=derived mph=60.0 speed=derived op=UP"
-            },
-            {
-              "from_mi": 39.4,
-              "to_mi": 42.85,
-              "side": "right",
-              "offset_ft": 133.0,
-              "line": "narn:357508 freight tracks=1 day=7.0 night=6.0 trains=derived mph=50.0 speed=derived op=BNSF",
-              "side_crossings": "39.42 gates sounded; 41.46 passive sounded"
-            },
-            {
-              "from_mi": 58.15,
-              "to_mi": 59.15,
-              "side": "right",
-              "offset_ft": 1903.0,
-              "line": "narn:366736 freight tracks=1 day=6.0 night=6.0 trains=derived mph=50.0 speed=derived op=BNSF"
-            },
-            {
-              "from_mi": 59.6,
-              "to_mi": 77.4,
-              "side": "right",
-              "offset_ft": 136.0,
-              "line": "narn:360808 freight tracks=1 day=7.0 night=6.0 trains=derived mph=50.0 speed=derived op=BNSF",
-              "side_crossings": "60.49 gates sounded; 61.52 passive sounded; 62.47 passive sounded; 63.48 passive sounded; 64.49 passive sounded; 65.5 passive sounded; 66.51 gates sounded; 66.79 passive sounded; 69.52 passive sounded; 70.53 passive sounded; 71.54 passive sounded; 72.55 passive sounded; 73.54 gates sounded"
-            },
-            {
-              "from_mi": 79.2,
-              "to_mi": 80.8,
-              "side": "right",
-              "offset_ft": 690.0,
-              "line": "narn:351397 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "79.64 gates sounded; 79.64 passive sounded; 79.64 passive sounded"
-            }
+            "3.4 9.7 right 117 | narn:371537 freight tracks=1 day=9 night=9 trains=derived mph=50 speed=derived op=BNSF | 3.45 gates sounded; 7.85 passive sounded; 8.57 passive sounded; 8.9 gates sounded; 9.5 gates sounded",
+            "32.5 34.9 left 410 | narn:372279 freight tracks=1 day=4 night=4 trains=derived mph=50 speed=derived op=BNSF",
+            "35.25 35.8 left 1929 | narn:372279 freight tracks=1 day=4 night=4 trains=derived mph=50 speed=derived op=BNSF",
+            "37.05 37.9 right 1699 | narn:366641 freight tracks=2 day=11 night=10 trains=derived mph=60 speed=derived op=UP",
+            "39.4 42.85 right 133 | narn:357508 freight tracks=1 day=7 night=6 trains=derived mph=50 speed=derived op=BNSF | 39.42 gates sounded; 41.46 passive sounded",
+            "58.15 59.15 right 1903 | narn:366736 freight tracks=1 day=6 night=6 trains=derived mph=50 speed=derived op=BNSF",
+            "59.6 77.4 right 136 | narn:360808 freight tracks=1 day=7 night=6 trains=derived mph=50 speed=derived op=BNSF | 60.49 gates sounded; 61.52 passive sounded; 62.47 passive sounded; 63.48 passive sounded; 64.49 passive sounded; 65.5 passive sounded; 66.51 gates sounded; 66.79 passive sounded; 69.52 passive sounded; 70.53 passive sounded; 71.54 passive sounded; 72.55 passive sounded; 73.54 gates sounded",
+            "79.2 80.8 right 690 | narn:351397 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP | 79.64 gates sounded; 79.64 passive sounded; 79.64 passive sounded"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -51001,33 +50508,19 @@
               "horn": "sounded",
               "angle_deg": 18.6,
               "road": "US-26 / Webster Street",
-              "line": "narn:365187 freight tracks=1 day=14.0 night=14.0 trains=read mph=50.0 speed=read op=BNSF",
+              "line": "narn:365187 freight tracks=1 day=14 night=14 trains=read mph=50 speed=read op=BNSF",
               "matched": "ref US-26"
             }
           ],
           "separations": [
-            "18.95 fra:909795H over 85.1 narn:348529 freight tracks=2 day=11.0 night=10.0 trains=read mph=60.0 speed=read op=UP"
+            "18.95 fra:909795H over 85.1 narn:348529 freight tracks=2 day=11 night=10 trains=read mph=60 speed=read op=UP"
           ],
           "beside": [
-            {
-              "from_mi": 2.2,
-              "to_mi": 8.85,
-              "side": "left",
-              "offset_ft": 792.0,
-              "line": "narn:360300 freight tracks=1 day=9.0 night=9.0 trains=derived mph=50.0 speed=derived op=BNSF",
-              "side_crossings": "2.9 gates sounded; 3.75 gates sounded; 4.81 gates sounded; 7.48 passive sounded; 8.62 passive sounded"
-            },
-            {
-              "from_mi": 9.05,
-              "to_mi": 24.1,
-              "side": "left",
-              "offset_ft": 284.0,
-              "line": "narn:361806 freight tracks=1 day=9.0 night=9.0 trains=derived mph=50.0 speed=derived op=BNSF",
-              "side_crossings": "9.18 gates sounded; 9.73 gates sounded; 9.97 gates sounded; 10.21 gates sounded; 10.22 gates sounded; 11.05 passive sounded; 12.16 passive sounded; 12.68 gates sounded; 13.11 passive sounded; 15.3 passive sounded; 15.78 gates sounded; 16.36 gates sounded; 17.36 passive sounded; 18.91 gates sounded; 23.29 gates sounded; 23.59 lights sounded"
-            }
+            "2.2 8.85 left 792 | narn:360300 freight tracks=1 day=9 night=9 trains=derived mph=50 speed=derived op=BNSF | 2.9 gates sounded; 3.75 gates sounded; 4.81 gates sounded; 7.48 passive sounded; 8.62 passive sounded",
+            "9.05 23.6 left 273 | narn:361806 freight tracks=2 day=9 night=9 trains=derived mph=50 speed=derived op=BNSF | 9.18 gates sounded; 9.73 gates sounded; 9.97 gates sounded; 10.21 gates sounded; 10.22 gates sounded; 11.05 passive sounded; 12.16 passive sounded; 12.68 gates sounded; 13.11 passive sounded; 15.3 passive sounded; 15.78 gates sounded; 16.36 gates sounded; 17.36 passive sounded; 18.91 gates sounded; 23.29 gates sounded; 23.59 lights sounded"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "rerouted": true,
@@ -52660,33 +52153,12 @@
         },
         "rail": {
           "beside": [
-            {
-              "from_mi": 0.1,
-              "to_mi": 3.0,
-              "side": "right",
-              "offset_ft": 185.0,
-              "line": "narn:363030 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "0.19 lights sounded; 2.02 gates sounded"
-            },
-            {
-              "from_mi": 21.95,
-              "to_mi": 26.6,
-              "side": "right",
-              "offset_ft": 1440.0,
-              "line": "narn:365216 freight tracks=2 day=31.0 night=34.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "23.0 passive sounded; 24.97 passive sounded; 26.29 passive sounded"
-            },
-            {
-              "from_mi": 55.05,
-              "to_mi": 59.6,
-              "side": "right",
-              "offset_ft": 1174.0,
-              "line": "narn:356643 freight tracks=2 day=22.0 night=21.0 trains=derived mph=70.0 speed=derived op=UP",
-              "side_crossings": "59.1 gates sounded"
-            }
+            "0.2 3 right 176 | narn:363030 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP | 2.02 gates sounded",
+            "21.95 26.6 right 1440 | narn:365216 freight tracks=2 day=31 night=34 trains=derived mph=70 speed=derived op=UP | 23 passive sounded; 24.97 passive sounded; 26.29 passive sounded",
+            "55.05 59.5 right 1152 | narn:356643 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP | 59.1 gates sounded"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [

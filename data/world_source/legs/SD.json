@@ -10233,12 +10233,12 @@
               "horn": "sounded",
               "angle_deg": 92.6,
               "road": "US-81 / US HWY",
-              "line": "narn:364123 freight tracks=1 day=1.0 night=0.0 trains=read mph=10.0 speed=read op=BNSF",
+              "line": "narn:364123 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read op=BNSF",
               "matched": "ref US-81"
             }
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "rerouted": true,
@@ -44832,10 +44832,10 @@
         },
         "rail": {
           "separations": [
-            "179.96 fra:922402D under 53.1 narn:533514 freight tracks=1 day=2.0 night=2.0 trains=read mph=10.0 speed=read op=UP"
+            "179.96 fra:922402D under 53.1 narn:533514 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=UP"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [

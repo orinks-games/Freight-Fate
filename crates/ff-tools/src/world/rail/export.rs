@@ -193,6 +193,14 @@ pub struct Segment {
     pub verified: String,
     pub confidence: Confidence,
     pub licence: String,
+    /// How the traffic word is known. A map tag is assumed (Locomotive's
+    /// export); the federal layer is read.
+    #[serde(default = "read")]
+    pub traffic_kind: Confidence,
+}
+
+fn read() -> Confidence {
+    Confidence::Read
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
@@ -279,6 +287,19 @@ pub struct Crossing {
     pub verified: String,
     pub confidence: Confidence,
     pub licence: String,
+    /// Whether this record may block a road. A record that names its road
+    /// only by name (Locomotive's export) may not: it marks the place as
+    /// level and no more.
+    #[serde(default = "yes")]
+    pub may_block: bool,
+    /// Why the reader changed the record, for the table: a "level" record
+    /// found on a bridge or in a tunnel of its own track.
+    #[serde(default)]
+    pub note: Option<String>,
+}
+
+fn yes() -> bool {
+    true
 }
 
 /// The warning words the schema names.
@@ -313,6 +334,9 @@ pub struct Export {
     pub regions: Vec<String>,
     pub skipped: Vec<Skipped>,
     pub refused: Vec<Refused>,
+    /// The export has no over or under records, so a place where the lines
+    /// cross with no level crossing is a separation, derived.
+    pub derive_separations: bool,
 }
 
 /// How to read an export.
