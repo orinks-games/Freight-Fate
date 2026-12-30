@@ -1,6 +1,8 @@
 //! The sounds Learn game sounds deliberately does not teach, and the ones
 //! that wait on a recording before it can.
 
+const TRAIN_VARIATION: &str =
+    "Alternate speeds, traction, cab filters and impacts in the four train demonstrations.";
 const DRIVER_WINDOW: &str =
     "The driver window, right after the key that moved it, which says what changed.";
 
@@ -21,6 +23,57 @@ const ROAD_WEATHER: &str =
 // bed itself, by its everyday name) and as Where you sit in the lane (its
 // pan, which is what teaches a decision).
 pub const SELF_EXPLANATORY: &[(&str, &str)] = &[
+    ("train/axle_clack_1_sealed", TRAIN_VARIATION),
+    ("train/axle_clack_2_sealed", TRAIN_VARIATION),
+    ("train/axle_clack_3_sealed", TRAIN_VARIATION),
+    ("train/axle_clack_4_sealed", TRAIN_VARIATION),
+    ("train/axle_clack_5", TRAIN_VARIATION),
+    ("train/axle_clack_5_sealed", TRAIN_VARIATION),
+    ("train/axle_clack_6", TRAIN_VARIATION),
+    ("train/axle_clack_6_sealed", TRAIN_VARIATION),
+    ("train/cars_fast_loop", TRAIN_VARIATION),
+    ("train/cars_fast_loop_sealed", TRAIN_VARIATION),
+    ("train/cars_mid_loop_sealed", TRAIN_VARIATION),
+    ("train/cars_slow_loop", TRAIN_VARIATION),
+    ("train/cars_slow_loop_sealed", TRAIN_VARIATION),
+    ("train/crossing_ebell_loop_sealed", TRAIN_VARIATION),
+    ("train/crossing_mechanical_loop", TRAIN_VARIATION),
+    ("train/crossing_mechanical_loop_sealed", TRAIN_VARIATION),
+    ("train/electric_loop", TRAIN_VARIATION),
+    ("train/electric_loop_sealed", TRAIN_VARIATION),
+    ("train/horn_ca_sealed", TRAIN_VARIATION),
+    ("train/horn_e2", TRAIN_VARIATION),
+    ("train/horn_e2_sealed", TRAIN_VARIATION),
+    ("train/horn_s3l", TRAIN_VARIATION),
+    ("train/horn_s3l_sealed", TRAIN_VARIATION),
+    ("train/horn_s5t", TRAIN_VARIATION),
+    ("train/horn_s5t_sealed", TRAIN_VARIATION),
+    ("train/horn_us_sealed", TRAIN_VARIATION),
+    ("train/loco_bell_loop", TRAIN_VARIATION),
+    ("train/loco_bell_loop_sealed", TRAIN_VARIATION),
+    ("train/loco_four_loop", TRAIN_VARIATION),
+    ("train/loco_four_loop_sealed", TRAIN_VARIATION),
+    ("train/loco_idle_loop", TRAIN_VARIATION),
+    ("train/loco_idle_loop_sealed", TRAIN_VARIATION),
+    ("train/loco_power_loop", TRAIN_VARIATION),
+    ("train/loco_power_loop_sealed", TRAIN_VARIATION),
+    ("train/overhead_loop", TRAIN_VARIATION),
+    ("train/overhead_loop_sealed", TRAIN_VARIATION),
+    ("train/passenger_loop", TRAIN_VARIATION),
+    ("train/passenger_loop_sealed", TRAIN_VARIATION),
+    ("train/release_ca", TRAIN_VARIATION),
+    ("train/release_ca_sealed", TRAIN_VARIATION),
+    ("train/release_e2", TRAIN_VARIATION),
+    ("train/release_e2_sealed", TRAIN_VARIATION),
+    ("train/release_s3l", TRAIN_VARIATION),
+    ("train/release_s3l_sealed", TRAIN_VARIATION),
+    ("train/release_s5t", TRAIN_VARIATION),
+    ("train/release_s5t_sealed", TRAIN_VARIATION),
+    ("train/release_us", TRAIN_VARIATION),
+    ("train/release_us_sealed", TRAIN_VARIATION),
+    ("train/tire_rail_1", TRAIN_VARIATION),
+    ("train/tire_rail_2", TRAIN_VARIATION),
+    ("train/tire_rail_3", TRAIN_VARIATION),
     ("poi/swap_loaded", FREIGHT_HANDLING),
     ("poi/swap_empty", FREIGHT_HANDLING),
     ("poi/freight_load", FREIGHT_HANDLING),

@@ -13,6 +13,7 @@
 
 ### Highlights
 
+- **Learn game sounds now plays train horns, crossing bells, gates and passing freight cars.**
 - **You hear the diesel work harder uphill even at a steady speed.** The engine and turbo respond to your gear, throttle and load.
 - **Press Alt+V to listen from the driver’s seat, over the hood or behind the truck.**
 - **Choose Headphones, Speakers or Mono in Audio settings.** Headphones is the default.

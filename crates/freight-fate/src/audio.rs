@@ -41,6 +41,8 @@ mod hearken_music;
 mod hearken_powertrain;
 mod hearken_radio;
 mod hearken_traffic;
+mod trains;
+pub use trains::{Traction, TrainMix};
 mod hearken_turbo;
 mod hearken_windshield;
 mod null;
@@ -795,8 +797,15 @@ pub trait Audio {
     fn horn_stop(&mut self);
     fn reverse_start(&mut self);
     fn reverse_stop(&mut self);
-    /// Stop engine, road, weather, ambience, held cues, and any held alert tone
-    /// (leaving UI sfx alone).
+    /// Apply the current railway scene, including empty frames between trains.
+    fn train_scene(
+        &mut self,
+        _scene: &ff_core::sim::trains::scene::SoundScene,
+        _events: &[ff_core::sim::trains::scene::Event],
+        _mix: TrainMix,
+    ) {
+    }
+    /// Stop engine, road, trains, weather, ambience and held cues, leaving UI sounds alone.
     fn stop_world(&mut self);
 
     // -- music ------------------------------------------------------------------

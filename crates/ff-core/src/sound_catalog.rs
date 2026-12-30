@@ -807,6 +807,53 @@ pub const CATALOG: &[SoundCategory] = &[
     LOAD,
     WINDSHIELD,
     MONO_DIRECTIONS,
+    SoundCategory {
+        name: "Trains",
+        entries: &[
+            SoundEntry::new(
+                "Train horn",
+                &[
+                    Cue::new("train/horn_us").volume(0.52).hold_s(1.9),
+                    Cue::new("train/horn_ca")
+                        .volume(0.52)
+                        .delay_s(2.35)
+                        .hold_s(1.5),
+                ],
+                "A train is warning traffic at a crossing. It may be on a side road.",
+            ),
+            SoundEntry::new(
+                "Crossing bell",
+                &[Cue::new("train/crossing_ebell_loop")
+                    .volume(0.31)
+                    .hold_s(3.0)],
+                "The crossing signal is active.",
+            ),
+            SoundEntry::new(
+                "Train passing",
+                &[
+                    Cue::new("train/cars_mid_loop").volume(0.35).hold_s(3.5),
+                    Cue::new("train/axle_clack_1").volume(0.35).delay_s(0.5),
+                    Cue::new("train/axle_clack_2").volume(0.35).delay_s(1.1),
+                    Cue::new("train/axle_clack_3").volume(0.35).delay_s(2.0),
+                    Cue::new("train/axle_clack_4").volume(0.35).delay_s(2.6),
+                ],
+                "Wheels roll past and strike the rail joints.",
+            ),
+            SoundEntry::new(
+                "Crossing gates",
+                &[
+                    Cue::new("train/crossing_gate_down")
+                        .volume(0.28)
+                        .hold_s(6.97),
+                    Cue::new("train/crossing_gate_up")
+                        .volume(0.28)
+                        .delay_s(7.4)
+                        .hold_s(6.97),
+                ],
+                "The gate lowers, then rises once the train has cleared.",
+            ),
+        ],
+    },
 ];
 
 /// Every entry, in catalog order.
