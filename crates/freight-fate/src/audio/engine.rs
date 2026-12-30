@@ -725,10 +725,9 @@ impl Audio for AudioEngine {
         scene: &ff_core::sim::trains::scene::SoundScene,
         events: &[ff_core::sim::trains::scene::Event],
         mix: super::TrainMix,
-    ) {
-        if let Some(backend) = self.hearken_mut() {
-            backend.train_scene(scene, events, mix);
-        }
+    ) -> bool {
+        self.hearken_mut()
+            .is_some_and(|backend| backend.train_scene(scene, events, mix))
     }
 
     fn stop_world(&mut self) {

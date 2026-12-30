@@ -370,3 +370,56 @@ fn packed_train_wavs_match_manifest_and_loop_within_the_normal_sample_step() {
         }
     }
 }
+
+#[test]
+fn moving_gate_and_horn_tail_follow_their_owners() {
+    let mut audio = engine();
+    let mut scene = stopped_at_gated_crossing(9.0, 9.1);
+    let mast = scene
+        .sources
+        .iter_mut()
+        .find(|s| s.kind == CrossingBell)
+        .unwrap();
+    mast.place.ahead_ft = 24.0;
+    mast.place.right_ft = 12.0;
+    let event = Event {
+        owner: mast.owner,
+        kind: GateDown,
+        place: mast.place,
+        effort: 1.0,
+    };
+    audio.train_scene(&scene, &[event], mix(0.0, 0.65));
+    block(&mut audio);
+    let gate = |engine: &AudioEngine| {
+        let v = engine
+            .hearken()
+            .unwrap()
+            .trains
+            .active
+            .iter()
+            .find(|v| v.kind == Shot(GateDown))
+            .unwrap();
+        (v.sound, v.pos.degrees, v.gain)
+    };
+    let (id, angle, closed) = gate(&audio);
+    assert!((angle - 26.565).abs() < 0.01);
+    scene.sources.retain(|s| s.kind != Horn);
+    for source in &mut scene.sources {
+        source.place.ahead_ft = 0.0;
+        source.place.right_ft = 12.0;
+    }
+    audio.train_scene(&scene, &[], mix(1.0, 0.65));
+    let (same, angle, open) = gate(&audio);
+    assert_eq!(id, same);
+    assert!(open > closed && (angle - 90.0).abs() < 0.01);
+    block(&mut audio);
+    for source in &mut scene.sources {
+        source.place.right_ft = -180.0;
+    }
+    audio.train_scene(&scene, &[], mix(0.25, 0.65));
+    assert!(gate(&audio).2 < closed);
+    let tails = &audio.hearken().unwrap().trains.active;
+    assert!(tails
+        .iter()
+        .any(|v| v.kind == Release && v.gain > 0.0 && (v.pos.degrees + 90.0).abs() < 0.01));
+}

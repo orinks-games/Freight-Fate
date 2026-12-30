@@ -4,19 +4,19 @@
 use crate::app::GameContext;
 use crate::audio::TrainMix;
 use crate::states::driving::DrivingState;
-use ff_core::sim::trains::sim::TrainsMode;
 
 impl DrivingState {
     pub fn update_train_sounds(&mut self, ctx: &mut GameContext, _dt: f64) {
         if ctx.co_driver_fast_forward
-            || ctx.settings.trains_mode() == TrainsMode::Off
+            || !ctx.settings.master_volume.is_finite()
+            || ctx.settings.master_volume <= 0.0
             || ctx.settings.trains_volume <= 0.0
         {
             self.reset_train_sounds(ctx);
             return;
         }
         let events = self.trip.take_train_events();
-        ctx.audio.train_scene(
+        self.train_sounds_audible = ctx.audio.train_scene(
             self.trip.train_scene(),
             &events,
             TrainMix {
@@ -29,6 +29,7 @@ impl DrivingState {
 
     /// End gate travel and horn tails too, even if a train is still nearby.
     pub fn reset_train_sounds(&mut self, ctx: &mut GameContext) {
+        self.train_sounds_audible = false;
         let _ = self.trip.take_train_events();
         ctx.audio
             .train_scene(&Default::default(), &[], TrainMix::default());

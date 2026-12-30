@@ -92,28 +92,28 @@
     "rights": "Original OpenAI Sound effect for Locomotive"
   },
   "train/horn_s3l": {
-    "duration_s": 0.970187,
+    "duration_s": 4.121437,
     "loop_frames_exclusive": [
       23279,
-      46569
+      197829
     ],
-    "peak_dbfs": -11.61,
+    "peak_dbfs": -11.2,
     "rms_dbfs": -20.0,
-    "source": "Rail horn/leslie_s3l",
-    "sha256": "554eaa116c4fc1eed31c5f671815a1588a82d2d3c807ae8e42b51f7e04944140",
+    "source": "Rail horn/leslie_s3l, phase-matched sustained sections",
+    "sha256": "0338d7b42bdac4520ebe09d906a7ca77e7d0b323c97fbcff44571b3381bb5175",
     "filename": "train/horn_s3l.wav",
     "rights": "CC0 1.0 source recording"
   },
   "train/horn_s3l_sealed": {
-    "duration_s": 0.970187,
+    "duration_s": 4.121437,
     "loop_frames_exclusive": [
       23279,
-      46569
+      197829
     ],
-    "peak_dbfs": -13.05,
+    "peak_dbfs": -12.97,
     "rms_dbfs": -22.42,
     "source": "horn_s3l filtered at 1.1 kHz",
-    "sha256": "04bbcf3d47e10560f5506dc644c7f7abf9f4069f3d9d7d6148092e1866a0c780",
+    "sha256": "0e0229df5fb3e408c1881a98d54d96c1520b6c31eb36827e559bc7d6ae1aca86",
     "filename": "train/horn_s3l_sealed.wav",
     "rights": "CC0 1.0 source recording"
   },
@@ -230,28 +230,28 @@
     "rights": "CC0 1.0 source recording"
   },
   "train/crossing_mechanical_loop": {
-    "duration_s": 3.0,
+    "duration_s": 4.0,
     "loop_frames_exclusive": [
       0,
-      144000
+      192000
     ],
     "peak_dbfs": -3.74,
-    "rms_dbfs": -24.03,
-    "source": "Rail crossing/us_bell",
-    "sha256": "fa287654cb92bcb05a0139580c1da6f3b40fc686822bfe35061f4b475f27cd26",
+    "rms_dbfs": -24.89,
+    "source": "Rail crossing/us_bell strike, modeled mechanical cadence of 90 per minute",
+    "sha256": "13d6fa8f88bad10d09919a5fee72eaa3b7adb0482c8661a6c320e87aebfa8571",
     "filename": "train/crossing_mechanical_loop.wav",
     "rights": "Public domain source recording"
   },
   "train/crossing_mechanical_loop_sealed": {
-    "duration_s": 3.0,
+    "duration_s": 4.0,
     "loop_frames_exclusive": [
       0,
-      144000
+      192000
     ],
-    "peak_dbfs": -27.08,
-    "rms_dbfs": -40.81,
+    "peak_dbfs": -26.63,
+    "rms_dbfs": -42.42,
     "source": "crossing_mechanical_loop filtered at 1.1 kHz",
-    "sha256": "84fa8fe2a79ebbf5035f22f4ade6a2b4a3f8973cc7955b969162c16f322bbc5b",
+    "sha256": "520c06893453344a459667583af765a9428d8e8f13916215c4f9f98769f3a16f",
     "filename": "train/crossing_mechanical_loop_sealed.wav",
     "rights": "Public domain source recording"
   },
@@ -261,10 +261,10 @@
       0,
       158400
     ],
-    "peak_dbfs": -3.74,
-    "rms_dbfs": -28.49,
-    "source": "Rail loco/bell",
-    "sha256": "5b6520952db4e12e59d6d644cc94f69f62a28be161f0cd8cf1cc8f5fe8b3119c",
+    "peak_dbfs": -6.75,
+    "rms_dbfs": -22.0,
+    "source": "Rail loco/bell strike repeated at its specified 0.55 s period",
+    "sha256": "ed12c5047bac25f22f8338b2ccaa92f574784af892ed9eeaebbb7128ca755018",
     "filename": "train/loco_bell_loop.wav",
     "rights": "Public domain source recording"
   },
@@ -274,10 +274,10 @@
       0,
       158400
     ],
-    "peak_dbfs": -22.37,
-    "rms_dbfs": -38.08,
+    "peak_dbfs": -20.13,
+    "rms_dbfs": -30.42,
     "source": "loco_bell_loop filtered at 1.1 kHz",
-    "sha256": "6ca7e05aeeadaac9c17f52a88f89c27cc2b84d3eff2e097a39dcac4538ee1fad",
+    "sha256": "c881ebb8f252f24a9576d8e80fea88a705a5417f5e64cc06c808bd1efd1165a0",
     "filename": "train/loco_bell_loop_sealed.wav",
     "rights": "Public domain source recording"
   },

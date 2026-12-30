@@ -463,11 +463,11 @@ lengths, loop frames, measured levels and file hashes. The suffix
 | Train keys | Source and rights | Edits |
 |---|---|---|
 | `horn_us`, `release_us` | HarveyHenkelmann, [AirChime K5LA](https://commons.wikimedia.org/wiki/File:AirChime_K5LA.ogg), CC0 1.0 | Resampled attack and sustain, blended seam and separate cutoff |
-| `horn_s3l`, `release_s3l` | HarveyHenkelmann, [Leslie S-3L](https://commons.wikimedia.org/wiki/File:Leslie_S-3L.ogg), CC0 1.0 | Same edits |
-| `horn_s5t`, `release_s5t` | HarveyHenkelmann, [Leslie S-5T](https://commons.wikimedia.org/wiki/File:Leslie_S-5T.ogg), CC0 1.0 | Same edits |
-| `horn_e2`, `release_e2` | HarveyHenkelmann, [WABCO E2](https://commons.wikimedia.org/wiki/File:WABCO_E2.ogg), CC0 1.0 | Same edits |
-| `horn_ca`, `release_ca` | Locomotive's original OpenAI Sound K3LA approximation | Same edits |
-| `loco_bell_loop`, `crossing_mechanical_loop` | stephan, [Striking a bell](https://commons.wikimedia.org/wiki/File:Striking_a_bell_15cm_large.ogg), public domain | Rail's pitched bell cuts, trimmed to whole strikes and leveled |
+| `horn_s3l`, `release_s3l` | HarveyHenkelmann, [Leslie S-3L](https://commons.wikimedia.org/wiki/File:Leslie_S-3L.ogg), CC0 1.0 | Retained attack and cutoff. Aligned and crossfaded multiple parts of the hold for a 3.636 s sustain |
+| `horn_s5t`, `release_s5t` | HarveyHenkelmann, [Leslie S-5T](https://commons.wikimedia.org/wiki/File:Leslie_S-5T.ogg), CC0 1.0 | Resampled attack and sustain, blended seam and separate cutoff |
+| `horn_e2`, `release_e2` | HarveyHenkelmann, [WABCO E2](https://commons.wikimedia.org/wiki/File:WABCO_E2.ogg), CC0 1.0 | Resampled attack and sustain, blended seam and separate cutoff |
+| `horn_ca`, `release_ca` | Locomotive's original OpenAI Sound K3LA approximation | Resampled attack and sustain, blended seam and separate cutoff |
+| `loco_bell_loop`, `crossing_mechanical_loop` | stephan, [Striking a bell](https://commons.wikimedia.org/wiki/File:Striking_a_bell_15cm_large.ogg), public domain | Rail's pitched strikes, layered every 0.55 s for the locomotive and every two-thirds of a second for the mechanical signal |
 | `crossing_ebell_loop`, `crossing_gate_down`, `crossing_gate_up` | Original synthesis for Freight Fate | Overlapping bell partials, geared motor, load changes and mechanical stops |
 | `axle_clack_1` through `_6` | Cassiopeia sweet, [Rail Joint sound OER MSE](https://commons.wikimedia.org/wiki/File:Rail_Joint_sound_OER_MSE.ogg), public domain | Two pitched strikes per bogie, layered with original impact resonances |
 | `tire_rail_1` through `_3` | Original synthesis for Freight Fate | Damped cab and rubber impacts |

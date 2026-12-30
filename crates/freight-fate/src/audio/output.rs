@@ -2,7 +2,7 @@
 //! Screen-reader and other external speech use their own outputs.
 
 use std::sync::{
-    atomic::{AtomicU32, Ordering},
+    atomic::{AtomicBool, AtomicU32, Ordering},
     Arc,
 };
 
@@ -27,23 +27,48 @@ fn width(mode: ListeningMode) -> f32 {
 }
 
 #[derive(Clone)]
-pub(super) struct OutputWidth(Arc<AtomicU32>);
+pub(super) struct OutputWidth(Arc<OutputState>);
+
+struct OutputState {
+    width: AtomicU32,
+    hardware: AtomicBool,
+    rendered: AtomicBool,
+}
+
+// Hearken silences an interrupted iOS stream after rendering the main track.
+pub(super) static SUSPENDED: AtomicBool = AtomicBool::new(false);
 
 impl Default for OutputWidth {
     fn default() -> Self {
-        Self(Arc::new(AtomicU32::new(
-            width(ListeningMode::default()).to_bits(),
-        )))
+        Self(Arc::new(OutputState {
+            width: AtomicU32::new(width(ListeningMode::default()).to_bits()),
+            hardware: AtomicBool::new(false),
+            rendered: AtomicBool::new(false),
+        }))
     }
 }
 
 impl OutputWidth {
     pub(super) fn set(&self, mode: ListeningMode) {
-        self.0.store(width(mode).to_bits(), Ordering::Relaxed);
+        self.0.width.store(width(mode).to_bits(), Ordering::Relaxed);
+    }
+
+    // Only open_device marks hardware. A test, a recorder or a silent backend
+    // cannot qualify, even if its offline renderer processes real samples.
+    fn device_opened(&self) {
+        self.0.hardware.store(true, Ordering::Release);
+    }
+
+    /// Require fresh callback progress since the last driving frame. A lost
+    /// device can leave the renderer allocated while the watcher reconnects.
+    pub(super) fn take_live_output(&self) -> bool {
+        self.0.rendered.swap(false, Ordering::AcqRel)
+            && self.0.hardware.load(Ordering::Acquire)
+            && !SUSPENDED.load(Ordering::Acquire)
     }
 
     fn get(&self) -> f32 {
-        f32::from_bits(self.0.load(Ordering::Relaxed))
+        f32::from_bits(self.0.width.load(Ordering::Relaxed))
     }
 }
 
@@ -93,6 +118,9 @@ impl OutputMix {
 impl Effect for OutputMix {
     fn process(&mut self, input: &mut [Frame], dt: f64, _info: &kira::info::Info) {
         self.mix(input, dt);
+        if !input.is_empty() {
+            self.target.0.rendered.store(true, Ordering::Release);
+        }
     }
 }
 
@@ -115,8 +143,12 @@ fn open_with_output<B: kira::backend::Backend>(
 }
 
 pub(super) fn open_device(output: OutputWidth) -> Result<KiraBackend<DeviceBackend>, String> {
-    let backend = open_with_output(AudioManagerSettings::<DeviceBackend>::default(), output)
-        .map_err(|err| format!("no sound device ({err})"))?;
+    let backend = open_with_output(
+        AudioManagerSettings::<DeviceBackend>::default(),
+        output.clone(),
+    )
+    .map_err(|err| format!("no sound device ({err})"))?;
+    output.device_opened();
     log::info!("kira: default sound device open");
     Ok(backend)
 }

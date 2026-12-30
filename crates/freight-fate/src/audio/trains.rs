@@ -70,6 +70,7 @@ pub(super) struct Trains {
     clack: usize,
     tire: usize,
     volume: f32,
+    warning: Option<u32>,
 }
 
 #[derive(Clone, Copy)]
@@ -102,6 +103,51 @@ impl Position {
             pan: angle.sin(),
             degrees: angle.to_degrees() as f32,
         })
+    }
+}
+
+// Model the much greater reach of a warning on the driver's own road.
+// Preserve cover, the direction of movement and inverse-distance falloff
+// beyond the warning radius. Other railways retain the ordinary point law.
+fn warning_position(
+    scene: &SoundScene,
+    owner: u32,
+    kind: SourceKind,
+    place: &Place,
+    mut pos: Position,
+) -> (Position, bool) {
+    let crossing = match kind {
+        Horn => scene.train(owner).and_then(|t| t.crossing),
+        CrossingBell => Some(owner),
+        _ => None,
+    };
+    let on_route = crossing
+        .and_then(|id| scene.crossing(id))
+        .is_some_and(|c| c.on_route);
+    if on_route {
+        let radius: f64 = if kind == Horn { 1450.0 } else { 260.0 };
+        let d = place.distance_ft();
+        pos.gain *= (d.max(50.0) / 50.0 * radius / radius.hypot(d)) as f32;
+    }
+    (pos, on_route)
+}
+
+fn exposure(window: f32, below: bool, warning: bool) -> (f32, f32) {
+    if below {
+        (0.0, 0.73)
+    } else if warning {
+        // Keep some horn harmonics and bell attack through closed glass.
+        (0.38 + 0.62 * window, (1.0 - window) * 0.58)
+    } else {
+        (window, (1.0 - window) * 0.73)
+    }
+}
+
+fn horn_weight(warning: bool) -> f32 {
+    if warning {
+        1.03
+    } else {
+        0.52
     }
 }
 
@@ -142,12 +188,13 @@ fn release(key: &str) -> Option<&'static str> {
 
 impl HearkenBackend {
     pub(super) fn stop_trains(&mut self) {
+        self.trains.warning = None;
         for v in self.trains.active.drain(..) {
             self.audio.stop(v.sound, 12);
         }
     }
 
-    pub(super) fn train_levels(&mut self) {
+    pub(super) fn train_levels(&mut self) -> f32 {
         // Limit the sum in busy scenes and leave the speech channel alone.
         let total: f32 = self.trains.active.iter().map(|v| v.gain).sum();
         let trim = self.trains.volume
@@ -156,13 +203,20 @@ impl HearkenBackend {
         for v in &self.trains.active {
             self.audio.set_volume_over(v.sound, v.gain * trim, 24);
         }
+        trim
     }
 
-    pub(super) fn train_scene(&mut self, scene: &SoundScene, events: &[Event], mix: TrainMix) {
+    pub(super) fn train_scene(
+        &mut self,
+        scene: &SoundScene,
+        events: &[Event],
+        mix: TrainMix,
+    ) -> bool {
+        let live = self.output_width.take_live_output() && !self.no_device && !self.opening;
         if !self.enabled || !mix.volume.is_finite() || mix.volume <= 0.0 || !mix.window.is_finite()
         {
             self.stop_trains();
-            return;
+            return false;
         }
         self.trains.volume = mix.volume.min(1.0) as f32;
         let window = if self.powertrain.view() == super::AudioView::Driver {
@@ -182,14 +236,11 @@ impl HearkenBackend {
                 continue;
             }
             let train = scene.train(s.owner);
-            let open = if s.place.cover == Cover::Below {
-                0.0
-            } else {
-                window
-            };
+            let (pos, warning) = warning_position(scene, s.owner, s.kind, &s.place, pos);
+            let (open, closed) = exposure(window, s.place.cover == Cover::Below, warning);
             let effort = s.effort.clamp(0.0, 1.0) as f32;
             let mut pair = |clear, sealed, weight: f32| {
-                for (key, level) in [(clear, open), (sealed, (1.0 - open) * 0.73)] {
+                for (key, level) in [(clear, open), (sealed, closed)] {
                     self.train_voice(Layer {
                         owner: s.owner,
                         kind: Bed(s.kind),
@@ -227,7 +278,7 @@ impl HearkenBackend {
                 }
                 Horn => {
                     let (a, b) = horn_keys(train.map(|f| f.horn).unwrap_or_default());
-                    pair(a, b, 0.52);
+                    pair(a, b, horn_weight(warning));
                 }
                 LocoBell => pair("train/loco_bell_loop", "train/loco_bell_loop_sealed", 0.16),
                 CrossingBell => {
@@ -241,12 +292,12 @@ impl HearkenBackend {
                         BellKind::Mechanical => pair(
                             "train/crossing_mechanical_loop",
                             "train/crossing_mechanical_loop_sealed",
-                            0.31,
+                            if warning { 0.46 } else { 0.31 },
                         ),
                         BellKind::Electronic => pair(
                             "train/crossing_ebell_loop",
                             "train/crossing_ebell_loop_sealed",
-                            0.31,
+                            if warning { 0.46 } else { 0.31 },
                         ),
                     }
                 }
@@ -280,7 +331,6 @@ impl HearkenBackend {
                 return true;
             }
             if v.kind == Bed(Horn)
-                && v.gain > 0.0
                 && !scene
                     .sources
                     .iter()
@@ -373,7 +423,95 @@ impl HearkenBackend {
                 gain,
             });
         }
-        self.train_levels();
+        self.follow_train_tails(scene, window);
+        let trim = self.train_levels();
+        // The output may stand in for speech only after a real callback has
+        // had a chance to play this same crossing's warning. Fail closed on
+        // absent assets, ambiguous crossings or a heavily ducked mix.
+        let mut crossings = scene.crossings.iter().filter(|c| c.on_route);
+        let warning = crossings
+            .next()
+            .filter(|c| {
+                crossings.next().is_none()
+                    && self.trains.active.iter().any(|v| {
+                        let matches = match v.kind {
+                            Bed(CrossingBell) => v.owner == c.owner,
+                            Bed(Horn) => {
+                                scene.train(v.owner).and_then(|t| t.crossing) == Some(c.owner)
+                            }
+                            _ => false,
+                        };
+                        matches && v.gain * trim >= 0.10 && self.audio.is_playing(v.sound)
+                    })
+            })
+            .map(|c| c.owner);
+        let heard = live && warning.is_some() && self.trains.warning == warning;
+        self.trains.warning = warning;
+        heard
+    }
+
+    /// A gate follows its signal mast. A horn release follows the locomotive,
+    /// even though the simulation correctly stopped listing the horn.
+    fn follow_train_tails(&mut self, scene: &SoundScene, window: f32) {
+        let headphones = self.listening_mode == ListeningMode::Headphones;
+        let mono = self.listening_mode == ListeningMode::Mono;
+        for v in &mut self.trains.active {
+            let anchor = match v.kind {
+                Shot(GateDown | GateUp) => CrossingBell,
+                Release => Engine,
+                _ => continue,
+            };
+            let Some(source) = scene
+                .sources
+                .iter()
+                .find(|s| s.kind == anchor && s.owner == v.owner)
+            else {
+                // The mast leaves the scene just before the motor stops.
+                // Preserve its last measured position for the final tail.
+                if v.kind != Release {
+                    v.gain = if scene.crossing(v.owner).is_some() {
+                        0.0
+                    } else {
+                        v.pos.gain * 0.28 * (0.6 + 0.4 * window)
+                    };
+                }
+                continue;
+            };
+            let Some(mut pos) = Position::new(&source.place, false) else {
+                v.gain = 0.0;
+                continue;
+            };
+            if v.kind == Release {
+                let (moving, warning) = warning_position(scene, v.owner, Horn, &source.place, pos);
+                pos = moving;
+                let (open, closed) = exposure(window, source.place.cover == Cover::Below, warning);
+                v.gain = pos.gain
+                    * horn_weight(warning)
+                    * if v.key.ends_with("_sealed") {
+                        closed
+                    } else {
+                        open
+                    };
+            } else {
+                v.gain = pos.gain * 0.28 * (0.6 + 0.4 * window);
+            }
+            v.pos = pos;
+            if headphones {
+                v.ears.set_azimuth(pos.degrees);
+            } else {
+                v.ears.bypass();
+            }
+            self.audio.set_pitch_over(v.sound, pos.pitch, 32);
+            self.audio.set_pan_over(
+                v.sound,
+                if headphones || mono {
+                    0.0
+                } else {
+                    pos.pan as f32
+                },
+                32,
+            );
+        }
     }
 
     fn train_voice(&mut self, layer: Layer) {
