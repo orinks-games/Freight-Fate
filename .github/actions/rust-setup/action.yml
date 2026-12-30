@@ -50,12 +50,12 @@ outputs:
 runs:
   using: composite
   steps:
-    - uses: ./.github/actions/linux-deps
+    - uses: orinks-games/hearken/.github/actions/linux-deps@fcb1a376fefa34f32e03b194c33f9b9b9e2d7035
       if: runner.os == 'Linux'
       with:
         extra-packages: ${{ inputs.linux-packages }}
     - id: windows-deps
-      uses: ./.github/actions/windows-deps
+      uses: orinks-games/hearken/.github/actions/windows-deps@fcb1a376fefa34f32e03b194c33f9b9b9e2d7035
       if: runner.os == 'Windows'
     # Windows Defender's real-time scan inspects every object file rustc
     # writes and every one the linker reads back, a known multiple on a
