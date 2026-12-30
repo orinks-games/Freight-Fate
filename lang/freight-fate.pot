@@ -6610,7 +6610,7 @@ msgstr ""
 msgid "separation {id}: {other} is not over or under"
 msgstr ""
 
-#: crates/ff-core/src/data/rail.rs crates/ff-core/src/sim/trains/sim.rs
+#: crates/ff-core/src/data/rail.rs crates/ff-core/src/sim/trains/sim.rs crates/ff-core/src/sim/trains/staged.rs
 msgid "beside"
 msgstr ""
 
@@ -18623,7 +18623,7 @@ msgstr ""
 msgid "running"
 msgstr ""
 
-#: crates/ff-core/src/sim/livestock/limit.rs crates/ff-core/src/sim/outside.rs crates/freight-fate/src/states/driving_rest_states/fuel_pump.rs
+#: crates/ff-core/src/sim/livestock/limit.rs crates/ff-core/src/sim/outside.rs crates/ff-core/src/sim/trains/staged.rs crates/freight-fate/src/states/driving_rest_states/fuel_pump.rs
 msgid "over"
 msgstr ""
 
@@ -20156,7 +20156,39 @@ msgid "clearing"
 msgstr ""
 
 #: crates/ff-core/src/sim/trains/sim.rs
+msgid "no train"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/sim.rs
+msgid "train stops the truck"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/sim.rs
+msgid "train behind: sounds only"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/sim.rs
+msgid "train behind: no room to stop"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/sim.rs
+msgid "train behind: a stop within ten minutes"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/sim.rs
+msgid "train behind: a vehicle between"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/sim.rs
+msgid "train behind: enforcement near"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/sim.rs crates/ff-core/src/sim/trains/staged.rs
 msgid "crossing"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/staged.rs crates/freight-fate/src/states/driving_rest_states/fuel_pump.rs
+msgid "under"
 msgstr ""
 
 #: crates/ff-core/src/sim/trains/train.rs
@@ -21584,6 +21616,38 @@ msgstr ""
 
 #: crates/ff-core/src/sim/trip_traffic.rs
 msgid "milepost (\\d+(?:\\.\\d+)?) and (\\d+(?:\\.\\d+)?)"
+msgstr ""
+
+#: crates/ff-core/src/sim/trip_trains.rs
+msgid "this drive has no railway: stage one with start_at's rail"
+msgstr ""
+
+#: crates/ff-core/src/sim/trip_trains.rs
+msgid "The next railway the truck reaches draws a train."
+msgstr ""
+
+#: crates/ff-core/src/sim/trip_trains.rs
+msgid "no crossing ahead on this drive"
+msgstr ""
+
+#. placeholders: {at_mi}, {ahead_ft}
+#: crates/ff-core/src/sim/trip_trains.rs
+msgid ""
+"A train is due at the crossing at mile {at_mi}, {ahead_ft} feet ahead."
+msgstr ""
+
+#: crates/ff-core/src/sim/trip_trains.rs
+msgid "signal must be idle, warning, occupied or clearing"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/sim/trip_trains.rs
+msgid "The crossing's signal is {name}."
+msgstr ""
+
+#. placeholders: {other}
+#: crates/ff-core/src/sim/trip_trains.rs
+msgid "train action {other} must be due, place or signal"
 msgstr ""
 
 #: crates/ff-core/src/sim/truck_parking.rs
@@ -46136,10 +46200,6 @@ msgstr ""
 msgid "less than 0.1 {unit}s"
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_rest_states/fuel_pump.rs
-msgid "under"
-msgstr ""
-
 #. placeholders: {label}, {pounds}, {side}
 #: crates/freight-fate/src/states/driving_rest_states/fuel_pump.rs
 msgid "{label}: {pounds} pounds {side} the gross-weight limit"
@@ -49773,11 +49833,11 @@ msgstr ""
 msgid "{kind} {id} at mile {at_mi}"
 msgstr ""
 
-#. placeholders: {approach}, {key}, {as_deref}, {crossing_signal}, {join}, {next}, {sources}
+#. placeholders: {approach}, {key}, {as_deref}, {crossing_signal}, {join}, {next}, {sources}, {last_draw}
 #: crates/freight-fate/src/states/driving_trains.rs
 msgid ""
 "{approach} (setting {key}, crossing {as_deref} {crossing_signal}, trains "
-"[{join}], next {next}, sources {sources})"
+"[{join}], next {next}, sources {sources}, last draw {last_draw})"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_turns.rs

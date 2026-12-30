@@ -228,12 +228,24 @@ On the feature branch since the first simulation slice was merged.
   the game already has. Do not play them again: the green light sound
   (`events/ramp_light_green`) when a crossing releases the truck, and the
   collision sound (`vehicle/collision`) when a train and the truck meet.
-- Agent server: `status` reports the "Trains" setting, the truck at the
-  crossing, the crossing's signal, each train and the number of sources in
-  the scene. Still to come from the simulation thread: `start_at` for
-  `rail_crossing`, `rail_beside` and `rail_bridge`, and `scenario` control
-  of a train. Until then a test places a railway by hand with
-  `Trip::set_route_rail`.
+- Every trip reads its railways from the map. Nebraska and Kansas have
+  them so far: 70 crossings at grade, 204 places the track passes over or
+  under, and 265 stretches beside the road.
+- Agent server, for a capture in a real drive:
+  - `start_at` takes the features `rail_crossing`, `rail_beside` and
+    `rail_bridge`. On a route with railway records it stages the truck
+    before the route's own first one. On a route with none it lays a
+    hand-made railway. A `rail` object (`kind`, `ahead_mi`, `warning`,
+    `train_due`) puts one at any mile.
+  - The `train` tool acts on the drive under way: `due` (the next railway
+    reached draws a train), `place` and `signal`.
+  - The `trains` field of the STATE line reports the "Trains" setting, the
+    truck at the crossing, the crossing's signal, each train and the number
+    of sources in the scene.
+  - A real crossing to stage: US-77 from Lincoln, Nebraska to Junction
+    City, Kansas, crossing `fra:813785H` near mile 73.2. It has gates and a
+    60 mph line. Driven on 2026-12-30 from mile 71.6 with All assists: the
+    truck stopped short of the line and pulled away when it cleared.
 
 Patterns to copy, all on the branch:
 
@@ -329,9 +341,8 @@ optional `local/crossing/us_bell` is an OpenAI Sound take as well.
 
 - Nothing blocks a start. The hooks are in, and the scripted pass gives a
   scene without a drive.
-- The agent server's `start_at` stages, for captures in a real drive.
-- Map data, for drives at real places. Until it lands, tests supply a
-  railway by hand.
+- Railways outside Nebraska and Kansas. Elsewhere `start_at` lays a
+  hand-made railway.
 
 ## A gap the sound closes
 
