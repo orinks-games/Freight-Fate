@@ -200,3 +200,98 @@ fn the_status_screen_leads_with_the_wait_at_a_crossing() {
         "{lines:?}"
     );
 }
+
+/// A rig on a real route, a mile short of the real crossing `id`, a train
+/// drawn for it, the truck at 45.
+fn real_crossing_rig(origin: &str, destination: &str, id: &str) -> Rig {
+    let mut rig = Rig::new_for_route(RigOptions::default(), origin, destination);
+    let at = rig
+        .drive
+        .trip
+        .trains
+        .sim
+        .rail
+        .crossings
+        .iter()
+        .find(|c| c.id == id)
+        .map(|c| c.at_mi)
+        .unwrap_or_else(|| panic!("{id} on {origin} to {destination}"));
+    rig.drive.trip.position_mi = at - 1.0;
+    rig.drive.reset_trains();
+    rig.drive.trip.trains.sim.force_draw = true;
+    rig.prepare(45.0, None);
+    rig
+}
+
+/// Held and stopped at the crossing: the status screen's first line.
+fn held_status_line(origin: &str, destination: &str, id: &str) -> String {
+    let mut rig = real_crossing_rig(origin, destination, id);
+    rig.step(
+        (120.0 / RIG_DT) as usize,
+        RIG_DT,
+        Some(&|rig: &Rig| rig.drive.trip.rail_holding()),
+    );
+    rig.hold(freight_fate::states::base::Key::Down);
+    rig.step(
+        (60.0 / RIG_DT) as usize,
+        RIG_DT,
+        Some(&|rig: &Rig| rig.drive.trip.truck.speed_mph() < 0.5),
+    );
+    assert!(
+        rig.drive.trip.rail_holding(),
+        "{id} let the truck go before it stopped"
+    );
+    let Rig { app, drive, .. } = &mut rig;
+    drive.status_lines(&mut app.ctx).remove(0)
+}
+
+/// The throttle held through the active signal, over trip seeds until a
+/// patrol catches it (a run is caught about one time in three): every
+/// citation line said on the first seed that was caught.
+fn citations(origin: &str, destination: &str, id: &str) -> Vec<String> {
+    for seed in 0..40 {
+        let mut rig = real_crossing_rig(origin, destination, id);
+        rig.drive.trip_seed = seed;
+        rig.hold(freight_fate::states::base::Key::Up);
+        let past = rig.drive.trip.position_mi + 1.3;
+        rig.step(
+            (180.0 / RIG_DT) as usize,
+            RIG_DT,
+            Some(&move |rig: &Rig| rig.drive.trip.position_mi > past),
+        );
+        assert!(
+            rig.said("Train at the crossing.") > 0,
+            "no train was drawn at {id}"
+        );
+        let cited = rig.lines_with("crossing signal");
+        if !cited.is_empty() {
+            return cited;
+        }
+    }
+    panic!("no patrol caught the run at {id} in 40 trip seeds");
+}
+
+const SASKATCHEWAN: (&str, &str, &str) =
+    ("north_battleford_sk_ca", "lloydminster_ab_ca", "tc:35559");
+const KANSAS: (&str, &str, &str) = ("lincoln_ne_us", "junction_city_ks_us", "fra:813785H");
+
+#[test]
+fn a_canadian_crossing_is_a_railway_crossing() {
+    let (o, d, id) = SASKATCHEWAN;
+    assert_eq!(held_status_line(o, d, id), "Waiting at a railway crossing.");
+    let cited = citations(o, d, id);
+    assert_eq!(cited.len(), 1, "{cited:?}");
+    assert!(cited[0].contains("a railway crossing signal"), "{cited:?}");
+}
+
+#[test]
+fn a_united_states_crossing_is_a_railroad_crossing() {
+    let (o, d, id) = KANSAS;
+    assert_eq!(
+        held_status_line(o, d, id),
+        "Waiting at a railroad crossing."
+    );
+    let cited = citations(o, d, id);
+    assert_eq!(cited.len(), 1, "{cited:?}");
+    assert!(cited[0].contains("a railroad crossing signal"), "{cited:?}");
+}
