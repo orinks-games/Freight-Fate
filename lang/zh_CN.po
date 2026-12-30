@@ -40301,9 +40301,6 @@ msgstr ""
 msgid "railroad"
 msgstr ""
 
-msgid "Crossing bell"
-msgstr ""
-
 msgid "Train at the crossing."
 msgstr ""
 
@@ -40336,10 +40333,17 @@ msgstr ""
 msgid "{kind} {id} at mile {at_mi}"
 msgstr ""
 
-#. placeholders: {approach}, {as_deref}, {crossing_signal}, {activation}, {join}, {next}, {sources}, {last_draw}
+#. placeholders: {approach}, {as_deref}, {crossing_signal}, {activation}, {join}, {next}, {sources}, {last_draw}, {else}
 msgid ""
 "{approach} (crossing {as_deref} {crossing_signal}, {activation}, trains "
-"[{join}], next {next}, sources {sources}, last draw {last_draw})"
+"[{join}], next {next}, sources {sources}, last draw {last_draw}, sounds "
+"{else})"
+msgstr ""
+
+msgid "audible"
+msgstr ""
+
+msgid "not audible, calls spoken"
 msgstr ""
 
 msgid "advice"
