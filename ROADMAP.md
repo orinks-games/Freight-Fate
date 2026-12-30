@@ -5228,10 +5228,25 @@ Each release after 2.0 carries one feature.
   Train sound is Codex Cloud's work (owner, 2026-12-29), built against
   [docs/train-sound-handoff.md](docs/train-sound-handoff.md).
   The work is on its own branch and merges only on the owner's word.
-  - [ ] (Release gate for trains) In quiet and urgent-only speech the
-        driver gets no warning of an active crossing until the crossing
-        bell and the train horn play. No stand-in line is spoken. The
-        feature cannot merge before those sounds play.
+  - [x] Map data, first slices (2026-12-30): `cargo tools rail-layer` reads
+    a rail export and writes `corridor.rail`; Nebraska and Kansas come from
+    the federal rail layers (`data/rail_export/`); Locomotive's
+    `ff-rail-export` 1.x reads too, with the federal layers on top in the
+    United States (tested on its New Jersey and Philadelphia sample, not
+    written).
+  - [ ] (Found along the way) The rail layer is not a row of
+    `cargo tools osm-refresh`: it reads the federal layers and Locomotive's
+    export, not the planet cut. Re-run it by hand when either publishes,
+    until the world export has a home and a schedule.
+  - [ ] (Found along the way) 53 places in Nebraska and Kansas where a
+    track crosses a leg and no record says how; OpenStreetMap shows a
+    bridge at 37. Nothing is attached at any of them.
+  - [ ] (Found along the way) Street chains: crossings on a facility's
+    street chain are not read yet.
+  - [ ] (Release gate for trains) A crossing warning is never silent
+        (owner, 2026-12-29). In quiet and urgent-only speech the bell and
+        the horn carry it. The call is spoken at every speech level
+        whenever no sound can carry it.
   - [ ] (Found along the way, 2026-12-30) Traffic is not held at a
         crossing. A train stops the truck only when no vehicle is between
         the truck and the crossing. Otherwise the train passes after the

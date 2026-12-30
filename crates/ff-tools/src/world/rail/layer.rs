@@ -22,7 +22,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use super::export::{read_export, Export, ReadOptions};
+use super::export::{read_export, Confidence, Export, ReadOptions};
 use super::matching::{match_leg, BesideOut, CrossingOut, Index, LegRail, LineOut, SeparationOut};
 use super::roads::RoadAt;
 use crate::cli::{Args, Spec};
@@ -31,8 +31,13 @@ use crate::pyjson::{Object, Value};
 use crate::util::{self, Result};
 use crate::world::layers::{corridor_mut, highway, leg_id, leg_miles, round, Only, Route, Run};
 
-const USAGE: &str = "usage: rail-layer --export DIR [--export DIR ...] [--only from:to;from:to] \
-                     [--table FILE] [--way-tags FILE] [--fetch-way-tags] [--synthetic] [--write]";
+const USAGE: &str = "usage: rail-layer --export DIR [--export DIR ...] [--federal DIR] \
+                     [--only from:to;from:to] [--table FILE] [--way-tags FILE] [--fetch-way-tags] \
+                     [--synthetic] [--write]\n\
+                     An --export folder is rail-road-export/1 or Locomotive's ff-rail-export 1.x. \
+                     --federal names a rail-road-export/1 folder built from the federal layers: \
+                     its lines' traffic wins over the ff-rail-export's tags, and its crossings are \
+                     linked onto the ff-rail-export's track.";
 
 /// The world meta key the run's totals go under.
 pub const META_KEY: &str = "rail_layer_bake";
@@ -233,12 +238,15 @@ pub fn line_text(l: &LineOut) -> String {
         l.segment,
         l.traffic,
         l.tracks,
-        crate::pyjson::float_repr(l.day),
-        crate::pyjson::float_repr(l.night),
+        num(l.day),
+        num(l.night),
         l.trains_kind.name(),
-        crate::pyjson::float_repr(l.speed_mph),
+        num(l.speed_mph),
         l.speed_kind.name()
     );
+    if l.traffic_kind != Confidence::Read {
+        t.push_str(&format!(" traffic_kind={}", l.traffic_kind.name()));
+    }
     if !l.operator.is_empty() && !l.operator.contains(char::is_whitespace) {
         t.push_str(&format!(" op={}", l.operator));
     }
@@ -267,39 +275,43 @@ fn crossing_value(c: &CrossingOut) -> Value {
 fn separation_value(s: &SeparationOut) -> Value {
     Value::from(format!(
         "{} {} {} {} {}",
-        crate::pyjson::float_repr(round(s.at_mi, 2)),
+        num(round(s.at_mi, 2)),
         s.id,
         if s.rail_over { "over" } else { "under" },
-        crate::pyjson::float_repr(s.angle_deg),
+        num(s.angle_deg),
         line_text(&s.line)
     ))
 }
 
+/// `"<from_mi> <to_mi> left|right <offset_ft> | <line> | <side crossings>"`:
+/// one string, since a stretch is the layer's commonest record (the size
+/// budget). Each side crossing is `"<at_mi> <warning> <horn>"`, joined by
+/// `"; "`; the last part is left out when there are none.
 fn beside_value(b: &BesideOut) -> Value {
-    let mut o = Object::new();
-    o.insert("from_mi", Value::from(b.from_mi));
-    o.insert("to_mi", Value::from(b.to_mi));
-    o.insert("side", Value::from(if b.left { "left" } else { "right" }));
-    o.insert("offset_ft", Value::from(b.offset_ft));
-    o.insert("line", line_value(&b.line));
-    // "<at_mi> <warning> <horn>" for each public crossing on the track,
-    // joined by "; " into one string: a stretch can hold dozens.
     let sides: Vec<String> = b
         .side_crossings
         .iter()
-        .map(|s| {
-            format!(
-                "{} {} {}",
-                crate::pyjson::float_repr(s.at_mi),
-                s.warning,
-                s.horn
-            )
-        })
+        .map(|s| format!("{} {} {}", num(s.at_mi), s.warning, s.horn))
         .collect();
+    let mut t = format!(
+        "{} {} {} {} | {}",
+        num(b.from_mi),
+        num(b.to_mi),
+        if b.left { "left" } else { "right" },
+        num(b.offset_ft),
+        line_text(&b.line)
+    );
     if !sides.is_empty() {
-        o.insert("side_crossings", Value::from(sides.join("; ")));
+        t.push_str(" | ");
+        t.push_str(&sides.join("; "));
     }
-    Value::Object(o)
+    Value::from(t)
+}
+
+/// A number as short as it reads: `21`, not `21.0`.
+fn num(x: f64) -> String {
+    let t = crate::pyjson::float_repr(x);
+    t.strip_suffix(".0").map(String::from).unwrap_or(t)
 }
 
 /// The `corridor.rail` object for one leg's result.
@@ -334,13 +346,16 @@ pub const RAIL_SOURCE: &str = "cargo tools rail-layer over the rail export named
      (within 60 m of the record's point); a stretch beside the road, where a main or branch \
      line runs within 800 m of the road and within 30 degrees of its heading for 0.5 mi or \
      more (offset is the median). Each line's trains_kind and speed_kind say read, derived \
-     or assumed. A crossing at grade is attached only where the record's road is the leg's \
-     road at that mile; `matched` says how.";
+     or assumed; traffic_kind, where present, says how the traffic word is known (a map \
+     tag is assumed). A crossing at grade is attached only where the record's road is the \
+     leg's road at that mile; `matched` says how. From an export with no over or under \
+     records (ff-rail-export), a place where the lines cross with no level crossing is a \
+     separation: `d:` where the track's bridge or tunnel says which is on top (derived), \
+     `a:` where neither does and the road is assumed to bridge the track.";
 
 /// What each leg's layer carries in place of the whole note, which goes in
 /// the world meta once.
-pub const RAIL_SOURCE_SHORT: &str =
-    "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says";
+pub const RAIL_SOURCE_SHORT: &str = "rail-layer; see meta rail_layer_bake.source";
 
 pub const TABLE_HEADER: &str = "leg\tat_mi\tid\tposition\toff_m\troad\tverdict\treason\n";
 
@@ -356,6 +371,18 @@ pub fn table_rows(leg: &str, r: &LegRail) -> String {
         s.push_str(&format!(
             "{leg}\t{:.2}\t{}\tunknown\t0\t\tno record\tthe lines cross at {:.5},{:.5} and no record says how\n",
             u.at_mi, u.segment, u.lat, u.lon
+        ));
+    }
+    for b in &r.beside {
+        s.push_str(&format!(
+            "{leg}\t{:.2}\t{}\tbeside\t{:.0}\t\tbeside\tto mile {:.2} on the {}, {} tracks, {} side crossings\n",
+            b.from_mi,
+            b.line.segment,
+            b.offset_ft * 0.3048,
+            b.to_mi,
+            if b.left { "left" } else { "right" },
+            b.line.tracks,
+            b.side_crossings.len()
         ));
     }
     s
@@ -455,7 +482,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let args = Args::parse(
         argv,
         &Spec {
-            values: &["export", "only", "table", "way-tags"],
+            values: &["export", "only", "table", "way-tags", "federal"],
             flags: &["write", "synthetic", "fetch-way-tags"],
         },
     )
@@ -468,8 +495,25 @@ pub fn main(argv: &[String]) -> Result<i32> {
         allow_synthetic: args.flag("synthetic"),
     };
     let mut export = Export::default();
+    let mut credits: Vec<String> = Vec::new();
     for dir in &dirs {
-        let e = read_export(dir, options)?;
+        let e = if super::locomotive::is_locomotive(dir) {
+            let (mut e, mut report) = super::locomotive::read_locomotive(dir)?;
+            if let Some(fed) = args.value("federal") {
+                let f = read_export(Path::new(fed), options)?;
+                super::locomotive::add_federal(&mut e, &f, &mut report);
+            }
+            print_locomotive(dir, &report);
+            if let Some(path) = args.value("table") {
+                let path = format!("{path}.locomotive.tsv");
+                std::fs::write(&path, locomotive_tables(&report))
+                    .map_err(|e| format!("{path}: {e}"))?;
+            }
+            credits.push(report.credit.clone());
+            e
+        } else {
+            read_export(dir, options)?
+        };
         println!(
             "{}: regions {:?}, {} segments, {} crossings; skipped {:?}; {} records refused",
             dir.display(),
@@ -539,8 +583,17 @@ pub fn main(argv: &[String]) -> Result<i32> {
             continue;
         };
         if !touching.contains(&id) {
+            // A leg outside this export's area keeps what another export
+            // gave it, unless it came from this one.
             if let Ok(c) = corridor_mut(leg) {
-                c.remove("rail");
+                let ours = c
+                    .get("rail")
+                    .and_then(|r| r.get("export"))
+                    .and_then(|v| v.as_str())
+                    .is_some_and(|r| r == regions);
+                if ours {
+                    c.remove("rail");
+                }
             }
             continue;
         }
@@ -615,6 +668,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
         Value::from(round(totals.assumed_share(), 3)),
     );
     meta.insert("source", Value::from(RAIL_SOURCE));
+    if !credits.is_empty() {
+        credits.dedup();
+        meta.insert("credit", Value::from(credits.join("; ")));
+    }
     meta.insert(
         "rule",
         Value::from(
@@ -627,6 +684,62 @@ pub fn main(argv: &[String]) -> Result<i32> {
         run.world.insert(META_KEY, Value::Object(meta));
     }
     run.finish(args.flag("write"))
+}
+
+fn print_locomotive(dir: &Path, r: &super::locomotive::Report) {
+    let mut traffic: Vec<_> = r.traffic.iter().collect();
+    traffic.sort();
+    let mut left: Vec<_> = r.left_out.iter().collect();
+    left.sort();
+    println!(
+        "{}: {}; {} segments by traffic {traffic:?}; {} crossings kept, {} of them may block a \
+         road; left out {left:?}",
+        dir.display(),
+        r.source,
+        r.segments,
+        r.crossings,
+        r.may_block
+    );
+    if r.federal_linked + r.federal_unlinked > 0 {
+        println!(
+            "  federal crossings: {} linked onto the track, {} with no track within 60 m; {} \
+             Locomotive crossings replaced by them; {} unknown lines given trains by a federal \
+             count",
+            r.federal_linked, r.federal_unlinked, r.federal_replaced, r.raised_by_federal
+        );
+    }
+    let over = r.level_on_structure.iter().filter(|l| l.1).count();
+    let mut fed: Vec<_> = r.level_on_structure_federal.iter().collect();
+    fed.sort();
+    println!(
+        "  \"level\" records on their track's bridge or tunnel, made separations: {} ({over} \
+         on a bridge, {} in a tunnel); the federal record within 60 m says {fed:?}",
+        r.level_on_structure.len(),
+        r.level_on_structure.len() - over
+    );
+    if r.federal_lines > 0 {
+        println!(
+            "  federal lines: {} tracks run with one; traffic disagrees on {}",
+            r.federal_lines,
+            r.traffic_disagrees.len()
+        );
+    }
+    println!("  credit: {}", r.credit);
+}
+
+/// The Locomotive reader's lists, for the evidence folder.
+fn locomotive_tables(r: &super::locomotive::Report) -> String {
+    let mut t = String::from("kind\tid\tours\tfederal\tfederal_id\twon\n");
+    for (id, ours, fed, fid, won) in &r.traffic_disagrees {
+        t.push_str(&format!("traffic\t{id}\t{ours}\t{fed}\t{fid}\t{won}\n"));
+    }
+    for (id, over, lat, lon) in &r.level_on_structure {
+        t.push_str(&format!(
+            "level on {}\t{id}\t{lat:.6},{lon:.6}\t\t\t\n",
+            if *over { "bridge" } else { "tunnel" }
+        ));
+    }
+    t
 }
 
 /// `(min_lat, min_lon, max_lat, max_lon)` of every segment, padded by
@@ -649,6 +762,7 @@ fn merge_export(into: &mut Export, e: Export) {
         }
     }
     into.crossings.extend(e.crossings);
+    into.derive_separations |= e.derive_separations;
     into.regions.extend(e.regions);
     into.skipped.extend(e.skipped);
     into.refused.extend(e.refused);

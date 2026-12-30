@@ -47454,7 +47454,7 @@
               "horn": "sounded",
               "angle_deg": 19.0,
               "road": "US-26 / Webster Street",
-              "line": "narn:365187 freight tracks=1 day=14.0 night=14.0 trains=read mph=50.0 speed=read op=BNSF",
+              "line": "narn:365187 freight tracks=1 day=14 night=14 trains=read mph=50 speed=read op=BNSF",
               "matched": "ref US-26"
             },
             {
@@ -47464,25 +47464,18 @@
               "horn": "quiet_zone",
               "angle_deg": 133.3,
               "road": "5703 / AVE I",
-              "line": "narn:351118 freight tracks=1 day=9.0 night=9.0 trains=read mph=50.0 speed=read op=BNSF",
+              "line": "narn:351118 freight tracks=1 day=9 night=9 trains=read mph=50 speed=read op=BNSF",
               "matched": "name AVE I"
             }
           ],
           "separations": [
-            "69.01 fra:909795H over 85.1 narn:348529 freight tracks=2 day=11.0 night=10.0 trains=read mph=60.0 speed=read op=UP"
+            "69.01 fra:909795H over 85.1 narn:348529 freight tracks=2 day=11 night=10 trains=read mph=60 speed=read op=UP"
           ],
           "beside": [
-            {
-              "from_mi": 63.9,
-              "to_mi": 85.7,
-              "side": "right",
-              "offset_ft": 320.0,
-              "line": "narn:361806 freight tracks=1 day=9.0 night=9.0 trains=derived mph=50.0 speed=derived op=BNSF",
-              "side_crossings": "64.39 lights sounded; 64.68 gates sounded; 69.06 gates sounded; 70.6 passive sounded; 71.6 gates sounded; 72.17 gates sounded; 72.65 passive sounded; 74.83 passive sounded; 75.26 gates sounded; 75.77 passive sounded; 76.88 passive sounded; 77.71 gates sounded; 77.73 gates sounded; 77.96 gates sounded; 78.21 gates sounded; 78.7 gates sounded; 79.3 passive sounded; 80.42 passive sounded; 83.1 gates sounded; 84.16 gates sounded; 85.01 gates sounded"
-            }
+            "64.4 85.7 right 296 | narn:361806 freight tracks=1 day=9 night=9 trains=derived mph=50 speed=derived op=BNSF | 64.68 gates sounded; 69.06 gates sounded; 70.6 passive sounded; 71.6 gates sounded; 72.17 gates sounded; 72.65 passive sounded; 74.83 passive sounded; 75.26 gates sounded; 75.77 passive sounded; 76.88 passive sounded; 77.71 gates sounded; 77.73 gates sounded; 77.96 gates sounded; 78.21 gates sounded; 78.7 gates sounded; 79.3 passive sounded; 80.42 passive sounded; 83.1 gates sounded; 84.16 gates sounded; 85.01 gates sounded"
           ],
           "export": "US-KS,US-NE",
-          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "rerouted": true,

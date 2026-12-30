@@ -95,6 +95,9 @@ const SKIP_PATH_PARTS: &[&str] = &[
     "/models/carryover.rs",
     // The profile's test modules: fixture names and keys.
     "/profile/tests_",
+    // The railway layer's parser words (traffic, warning, read/derived/assumed):
+    // map record fields, never spoken.
+    "/data/rail.rs", "/data/baked/rail_record.rs",
 ];
 
 /// The hole an English plural ending ("s", "es") fills; a translation may

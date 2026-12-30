@@ -8,7 +8,7 @@
 //! "rail": {
 //!   "crossings":   [{"at_mi", "id", "warning", "horn", "angle_deg", "road", "line", "matched"}],
 //!   "separations": ["<at_mi> <id> over|under <angle_deg> <line>"],
-//!   "beside":      [{"from_mi", "to_mi", "side", "offset_ft", "line", "side_crossings"}],
+//!   "beside":      ["<from_mi> <to_mi> left|right <offset_ft> | <line> | <side crossings>"],
 //!   "export", "source"
 //! }
 //! ```
@@ -16,8 +16,12 @@
 //! `line` is one string, `"<segment> <traffic> tracks=N day=D night=N
 //! trains=<kind> mph=S speed=<kind> [op=<operator>]"`, and a side crossing
 //! is `"<at_mi> <warning> <horn>"`, a stretch's side crossings joined by
-//! `"; "` into one string. Separations and side crossings are strings
-//! because there are many of them (the size budget in the design). Angles are measured from the leg's
+//! `"; "` into one string. Separations and stretches beside the road are
+//! strings because there are many of them (the size budget in the design);
+//! a stretch written as an object, `{"from_mi", "to_mi", "side",
+//! "offset_ft", "line", "side_crossings"}`, reads too. A line may also carry
+//! `traffic_kind=<kind>`, how its traffic word is known; it is checked but
+//! not kept, since the simulation's line facts have no place for it yet. Angles are measured from the leg's
 //! heading in its own direction, clockwise to the track, 0 to 180. `side`
 //! is the track's side heading from the leg's `from` city.
 //!
@@ -144,6 +148,11 @@ pub fn parse_line(text: &str) -> Result<Option<LineFacts>, String> {
             "mph" => line.speed_mph = num(k, v)?,
             "speed" => line.speed_kind = kind_from(v).ok_or(format!("speed={v}"))?,
             "op" => line.operator = v.to_string(),
+            // How the traffic word is known. Checked here; the simulation's
+            // line facts do not carry it yet.
+            "traffic_kind" => {
+                kind_from(v).ok_or(format!("traffic_kind={v}"))?;
+            }
             _ => return Err(format!("unknown key {k:?}")),
         }
     }
@@ -178,6 +187,22 @@ fn s<'a>(v: &'a Value, k: &str) -> &'a str {
 }
 
 /// Parse `corridor.rail`; empty when the leg has none.
+/// A stretch's string as the object form, so both read the same way.
+fn beside_object(text: &str) -> Option<Value> {
+    let mut parts = text.splitn(3, " | ");
+    let head: Vec<&str> = parts.next()?.split_whitespace().collect();
+    let line = parts.next()?;
+    let sides = parts.next().unwrap_or_default();
+    let [from, to, side, offset] = head.as_slice() else {
+        return None;
+    };
+    let n = |t: &str| t.parse::<f64>().ok();
+    Some(serde_json::json!({
+        "from_mi": n(from)?, "to_mi": n(to)?, "side": side, "offset_ft": n(offset)?,
+        "line": line, "side_crossings": sides,
+    }))
+}
+
 pub fn parse_rail(
     raw: Option<&Value>,
     leg_miles: f64,
@@ -262,6 +287,10 @@ pub fn parse_rail(
         });
     }
     for b in list("beside") {
+        let b = match b.as_str() {
+            Some(text) => beside_object(text).ok_or_else(|| err(format!("beside {text:?}")))?,
+            None => b,
+        };
         let Some(line) = line_of(&b)? else {
             out.screened += 1;
             continue;
@@ -402,9 +431,8 @@ mod tests {
                 "30 fra:3 over 60 narn:3 shared tracks=2 day=16 night=16 trains=read mph=70 speed=read"
             ],
             "beside": [
-                {"from_mi": 40.0, "to_mi": 60.0, "side": "right", "offset_ft": 150.0,
-                 "line": "narn:4 freight tracks=2 day=21 night=21 trains=derived mph=70 speed=derived",
-                 "side_crossings": "45.5 gates sounded; 50.25 passive quiet_zone"},
+                "40 60 right 150 | narn:4 freight tracks=2 day=21 night=21 trains=derived mph=70 \
+                 speed=derived traffic_kind=assumed | 45.5 gates sounded; 50.25 passive quiet_zone",
                 {"from_mi": 70.0, "to_mi": 70.1, "side": "left", "offset_ft": 2000.0,
                  "line": "narn:7 freight tracks=1 day=2 night=1 trains=derived mph=25 speed=assumed"}
             ]
