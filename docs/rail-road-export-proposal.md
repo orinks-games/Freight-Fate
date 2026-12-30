@@ -169,7 +169,9 @@ Nebraska sits 3 metres from the line of US-385, a road it is not on. The
 - The trucking repository holds a synthetic fixture in this schema, at
   `crates/ff-tools/fixtures/rail-road-export/v1/`. Its manifest says
   `"synthetic": true` and its coordinates are in the Gulf of Guinea. It has
-  one of every case above. The map worker may copy it.
+  one of every case above. The map worker may copy it. Its private
+  crossing, `zz-syn-x3`, names no road. The reader refuses that record,
+  and a test relies on it.
 - The trucking side builds a small real sample in the same schema from the
   two federal layers, for Nebraska and Kansas, to test its own matching. It
   is marked `partial` and `source.key` names the federal layer. The export
