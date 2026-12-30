@@ -1,6 +1,7 @@
 //! Trains on a resumed drive: a save never holds a train, and a drive
 //! resumed beside a railway or just short of a crossing starts with every
-//! crossing idle and no stop it could not make.
+//! crossing idle and no stop it could not make, and a run of the signal
+//! saved before it cleared is never cited.
 
 use serde_json::{json, Value};
 
@@ -365,5 +366,133 @@ fn a_drive_saved_while_held_resumes_free_at_the_line() {
         drive.trip.position_mi > at + 0.05,
         "the resumed truck never crossed: mile {:.3}",
         drive.trip.position_mi
+    );
+}
+
+/// Ran the signal and stopped on the rails, saved there, resumed: no train
+/// was saved, so nothing is waiting to be cited. Pulling away across the
+/// rails says nothing about the run and charges nothing, on a trip seed
+/// whose patrol would have caught it.
+#[test]
+fn a_drive_saved_after_running_the_signal_resumes_with_no_citation() {
+    use ff_core::sim::trains::signal::Activation;
+    use freight_fate::states::base::Key;
+    let (o, d, id) = KANSAS;
+    let ran = |rig: &Rig| {
+        rig.drive
+            .trip
+            .trains
+            .sim
+            .crossings
+            .iter()
+            .any(|c| c.activation == Activation::Ran)
+    };
+    let mut saved = None;
+    for seed in 0..40 {
+        // The same seed driven through: the patrol catches this run.
+        let caught = {
+            let mut through = real_crossing_rig(o, d, id);
+            through.drive.trip_seed = seed;
+            through.hold(Key::Up);
+            let past = through.drive.trip.position_mi + 1.3;
+            through.step(
+                (180.0 / RIG_DT) as usize,
+                RIG_DT,
+                Some(&move |rig: &Rig| rig.drive.trip.position_mi > past),
+            );
+            !through.lines_with("crossing signal").is_empty()
+        };
+        if !caught {
+            continue;
+        }
+        let mut rig = real_crossing_rig(o, d, id);
+        rig.drive.trip_seed = seed;
+        rig.hold(Key::Up);
+        rig.step((180.0 / RIG_DT) as usize, RIG_DT, Some(&ran));
+        assert!(ran(&rig), "seed {seed}: the truck never ran the signal");
+        // Stopped dead with the front on the rails, brake held a second.
+        rig.release(Key::Up);
+        rig.hold(Key::Down);
+        for _ in 0..(1.0 / RIG_DT) as usize {
+            rig.drive.trip.truck.throttle = 0.0;
+            rig.drive.trip.truck.velocity_mps = 0.0;
+            rig.step(1, RIG_DT, None);
+        }
+        if !ran(&rig) {
+            continue; // the train came first; try another seed
+        }
+        assert!(rig.drive.trip.truck.speed_mph() < 0.5, "never stopped");
+        assert!(
+            rig.lines_with("crossing signal").is_empty(),
+            "cited before clearing"
+        );
+        let Rig { app, drive, .. } = &mut rig;
+        saved = Some((drive.snapshot(&app.ctx), drive.trip.position_mi));
+        break;
+    }
+    let (snapshot, saved_at) = saved.expect("a seed that is caught and stops on the rails unhit");
+    let at = 73.11;
+    assert!(
+        saved_at > at - 0.01,
+        "stopped short of the rails at {saved_at:.3}"
+    );
+
+    let mut app = TestApp::new();
+    let mut p = Profile::named("Rail Ran");
+    p.active_trip = Some(snapshot);
+    app.ctx.profile = Some(p);
+    enter_world(&mut app.ctx, false);
+    let money = app.ctx.profile.as_ref().expect("a profile").money();
+    let state = app.state().expect("a state");
+    let mut state = state.borrow_mut();
+    let drive = state
+        .as_any_mut()
+        .downcast_mut::<DrivingState>()
+        .expect("the save resumes at the wheel");
+    assert!(drive.resumed);
+    assert!(drive.trip.trains.sim.trains.is_empty(), "a train was saved");
+    assert!(
+        drive
+            .trip
+            .trains
+            .sim
+            .crossings
+            .iter()
+            .all(|c| c.activation == Activation::Idle),
+        "a crossing remembers the run"
+    );
+    drive.trip.truck.start_engine();
+    drive.trip.truck.set_air_ready(false);
+    drive.trip.truck.parking_brake = false;
+    drive.trip.truck.transmission.automatic = true;
+    for _ in 0..(40.0 / DT) as usize {
+        drive.trip.truck.throttle = 0.5;
+        drive.update_frame(&mut app.ctx, DT);
+    }
+    assert!(
+        drive.trip.position_mi > at + 0.05,
+        "the resumed truck never cleared: mile {:.3}",
+        drive.trip.position_mi
+    );
+    assert_eq!(drive.ticket_fines_paid, 0.0, "a fine was charged");
+    drop(state);
+    app.ctx.run_deferred();
+    let said: Vec<String> = app
+        .event_calls()
+        .into_iter()
+        .map(|(text, _)| text)
+        .filter(|t| {
+            let t = t.to_lowercase();
+            t.contains("signal") || t.contains("train") || t.contains("crossing")
+        })
+        .collect();
+    assert!(
+        said.is_empty(),
+        "the resumed drive spoke of the run: {said:?}"
+    );
+    let after = app.ctx.profile.as_ref().expect("a profile").money();
+    assert!(
+        (after - money).abs() < 1e-9,
+        "money moved: {money} to {after}"
     );
 }
