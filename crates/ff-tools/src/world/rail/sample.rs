@@ -727,6 +727,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
         "generated": generated,
         "note": "A small real sample for the trucking game's matching tests. The Locomotive map worker's export replaces it region by region.",
         "regions": regions,
+        "kept_readings": [
+            {"file": "osm-railway.json", "what": "OpenStreetMap's railway tag where each record's track was looked at, and the level crossings near each Transport Canada crossing", "licence": "ODbL-1.0", "refresh": "cargo tools rail-layer --export data/rail_export --fetch-osm-railway", "read": "the file's own `read` date"},
+            {"file": "osm-way-tags.json", "what": "OpenStreetMap ref and name tags of the ways the legs near the export use", "licence": "ODbL-1.0", "refresh": "cargo tools rail-layer --export data/rail_export --fetch-way-tags", "read": "the file's own `read` date"}
+        ],
         "trim": {
             "rule": format!("segments whose line comes within {clip_m:.0} m of a trucking leg, cut to \
                 the stretch within {TRIM_M:.0} m of one; crossings within {clip_m:.0} m of a leg and \
