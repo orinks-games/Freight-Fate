@@ -33445,7 +33445,27 @@
             "province": "Saskatchewan",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 91.26,
+              "id": "tc:12036",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 132.9,
+              "road": "Highway 7 / Highway 7",
+              "line": "narn:701818 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=read op=CN",
+              "matched": "bare number HWY-7; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "88.95 90.2 right 1144 | narn:701818 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=40 speed=derived op=CN | 89.6 passive unknown",
+            "94.75 95.95 left 1984 | narn:701818 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=40 speed=derived op=CN"
+          ],
+          "export": "CA-SK,US-KS,US-NE",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
       "rerouted": true,
@@ -48964,7 +48984,31 @@
             "province": "Saskatchewan",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 74.96,
+              "id": "tc:35559",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 130.9,
+              "road": "Yellowhead Highway 16",
+              "line": "narn:762971 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=25 speed=read op=CN",
+              "matched": "bare number HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "1.45 3.3 left 1855 | narn:702009 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=derived op=CN | 1.47 gates unknown; 1.56 gates unknown; 1.68 gates unknown; 2.57 lights unknown",
+            "3.8 12.5 right 149 | narn:702000 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 5.93 passive unknown; 7.11 lights unknown; 7.49 passive unknown; 8.28 passive unknown; 9.71 passive unknown; 10.74 passive unknown",
+            "12.9 29.2 right 158 | narn:701983 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 12.96 lights unknown; 14.37 passive unknown; 15.63 passive unknown; 16.83 passive unknown; 17.94 passive unknown; 19.26 gates unknown; 20.48 passive unknown; 22.21 gates unknown; 23.07 lights unknown; 24.2 passive unknown; 26.16 passive unknown; 27.17 passive unknown; 28.19 lights unknown; 29.2 passive unknown",
+            "37.2 37.7 right 1921 | narn:763751 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 37.24 passive unknown",
+            "37.9 67.55 right 189 | narn:701812 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 38.09 passive unknown; 39.07 passive unknown; 40.27 passive unknown; 41.37 passive unknown; 42.41 passive unknown; 43.64 passive unknown; 44.46 passive unknown; 45.63 passive unknown; 46.74 passive unknown; 49.14 passive unknown; 50.24 passive unknown; 51.26 passive unknown; 52.47 gates unknown; 53.46 passive unknown; 54.62 passive unknown; 55.67 passive unknown; 56.75 passive unknown; 59.02 passive unknown; 60.13 passive unknown; 61.24 passive unknown; 62.36 passive unknown; 63.46 passive unknown; 65.59 passive unknown; 66.65 passive unknown; 66.92 passive unknown",
+            "67.9 74.5 right 204 | narn:762971 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 68.05 passive unknown; 69.17 passive unknown; 70.23 passive unknown; 71.44 passive unknown; 72.61 passive unknown; 73.71 passive unknown"
+          ],
+          "export": "CA-SK,US-KS,US-NE",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
       "rerouted": true,
@@ -51439,7 +51483,19 @@
             "province": "Saskatchewan",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            "77.8 81.25 right 408 | narn:700086 freight tracks=1 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC",
+            "82 85.65 right 828 | narn:700086 freight tracks=1 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC",
+            "86.65 87.3 right 2401 | narn:700186 freight tracks=1 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC | 87.28 passive unknown",
+            "90 92.85 right 660 | narn:700186 freight tracks=1 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC | 91.86 lights unknown",
+            "101.55 120.1 right 1121 | narn:700359 freight tracks=1 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC | 101.96 passive unknown; 104.23 gates unknown; 105.96 passive unknown; 106.63 gates unknown; 107.97 passive unknown; 109.28 passive unknown; 110.45 passive unknown; 112.61 gates unknown; 115.71 passive unknown; 117.09 passive unknown; 118.07 passive unknown; 119.27 passive unknown",
+            "131.45 140.15 right 1143 | narn:700406 freight tracks=2 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC | 132.45 passive unknown; 133.68 passive unknown; 137.17 gates unknown; 139.21 gates unknown"
+          ],
+          "export": "CA-SK,US-KS,US-NE",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
       "rerouted": true,

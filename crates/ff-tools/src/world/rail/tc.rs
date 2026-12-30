@@ -65,6 +65,8 @@ pub struct Report {
     pub in_provinces: usize,
     pub no_position: usize,
     pub coarse_position: usize,
+    /// Rows whose `Location` names no road before its bracket.
+    pub no_road: usize,
 }
 
 /// One CSV line, with quoted fields.
@@ -168,6 +170,11 @@ pub fn read(text: &str, provinces: &[String]) -> Result<(Vec<Crossing>, Report),
             report.coarse_position += 1;
             continue;
         }
+        let road = road_of(get(c_loc));
+        if road.is_empty() || road == "-" {
+            report.no_road += 1;
+            continue;
+        }
         let number = |i: usize| get(i).parse::<f64>().ok().filter(|v| *v >= 0.0);
         out.push(Crossing {
             number: get(c_num).to_string(),
@@ -177,7 +184,7 @@ pub fn read(text: &str, provinces: &[String]) -> Result<(Vec<Crossing>, Report),
             public: get(c_access) == "Public",
             lat,
             lon,
-            road: road_of(get(c_loc)),
+            road,
             location: get(c_loc).to_string(),
             authority: get(c_auth).to_string(),
             warning: warning_of(get(c_prot)),
@@ -212,6 +219,7 @@ mod tests {
 3,1394,Carlton Trail Railway,PNR,SK,Public,F,3.0,Carlton,-,-,10-15-49-3-,-,-,Shellbrook,Passive,0,0,0,1,5,10,80,2,1,N
 4,9389,Canadian National Railway,PNR,SK,Public,F,4.0,Margo,-,-,8-9-37-19,52.163,-104.6731,St. Peter,Passive,0,0,0,3,5,25,80,2,1,N
 6,4145,Canadian National Railway,PNR,SK,Public,F,6.0,Watrous,-,-,27-32-27,51.7744,-105.759,Morris,Passive,0,0,0,2,5,25,80,2,1,N
+7,28674,Canadian Pacific Railway,PNR,SK,Public,F,7.0,Outlook - CP,-,-,(21-32-17),51.7744,-105.7591,Morris,Passive,0,0,0,2,5,25,80,2,1,N
 5,11635,GO Transit ,ONT,ON,Public,P,15.06,\"Oakville, GO\",-,-,Lorne Park Rd,43.5314,-79.6141,Mississauga (ON),Active - FLBG,0,0,0,162,7000,95,50,2,3,N
 ";
 
@@ -221,10 +229,11 @@ mod tests {
         assert_eq!(
             report,
             Report {
-                rows: 6,
-                in_provinces: 5,
+                rows: 7,
+                in_provinces: 6,
                 no_position: 1,
-                coarse_position: 1
+                coarse_position: 1,
+                no_road: 1,
             }
         );
         // Three decimals of latitude (55 m) is too coarse; three of

@@ -405,13 +405,14 @@ pub fn main(argv: &[String]) -> Result<i32> {
         }
         println!(
             "Transport Canada inventory: {} rows in {}; {} with no position and {} with a \
-             position rounded to more than {} m left out; {far} not near a leg; {none} near a leg \
+             position rounded to more than {} m left out; {} naming no road left out; {far} not near a leg; {none} near a leg \
              with no arc within {LINK_M} m; {} linked",
             report.in_provinces,
             canadian.join(", "),
             report.no_position,
             report.coarse_position,
             tc::MAX_ROUNDING_M,
+            report.no_road,
             tc_linked.len()
         );
     }

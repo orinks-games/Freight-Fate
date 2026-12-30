@@ -1,8 +1,18 @@
 {
-  "attribution": "Rail lines and grade crossings: U.S. DOT, Bureau of Transportation Statistics, National Transportation Atlas Database (public domain).",
+  "attribution": "Rail lines and grade crossings: U.S. DOT, Bureau of Transportation Statistics, National Transportation Atlas Database (public domain). Contains information licensed under the Open Government Licence - Canada (Transport Canada, Grade Crossings Inventory).",
   "generated": "2026-12-30",
   "note": "A small real sample for the trucking game's matching tests. The Locomotive map worker's export replaces it region by region.",
   "regions": [
+    {
+      "crossings": 940,
+      "file": "CA-SK.jsonl",
+      "id": "CA-SK",
+      "note": "Built by cargo tools rail-export-sample from NTAD's North American rail lines and Transport Canada's Grade Crossings Inventory, clipped to 1000 m of a trucking leg. No grade separations, no OpenStreetMap ways and no structures; segment links, usage and line counts are derived, and the day and night split of each daily count is assumed.",
+      "segments": 2271,
+      "sha256": "103b560829638c19cd6a378a59e2c8a3f66001c4f4fb89f407aa5d8f96dbbed9",
+      "status": "partial",
+      "verified": "2026-12-30"
+    },
     {
       "crossings": 1590,
       "file": "US-KS.jsonl",
@@ -39,6 +49,13 @@
       "name": "NTAD Railroad Grade Crossings (FRA crossing inventory)",
       "release": "2026-10-09",
       "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Railroad_Grade_Crossings/FeatureServer/0"
+    },
+    {
+      "key": "tc-crossings",
+      "licence": "OGL-Canada-2.0",
+      "name": "Transport Canada Grade Crossings Inventory",
+      "release": "2023-update",
+      "url": "https://open.canada.ca/data/dataset/d0f54727-6c0b-4e5a-aa04-ea1463cf9f4c"
     }
   ],
   "synthetic": false

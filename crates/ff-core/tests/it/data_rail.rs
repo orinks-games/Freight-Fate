@@ -241,3 +241,49 @@ fn crossings_on_a_line_openstreetmap_calls_disused_never_block() {
         );
     }
 }
+
+/// Saskatchewan, from Transport Canada's inventory: the Hwy 7 crossing of
+/// CPKC's track west of Saskatoon blocks. Its row is at grade, names Hwy 7,
+/// and OpenStreetMap has a level crossing within 60 m of it. The day and
+/// night split is assumed, and so is the horn.
+#[test]
+fn saskatchewan_hwy_7_crossing_from_transport_canada_can_stop_the_truck() {
+    use ff_core::sim::trains::route::{Horn, Kind};
+    let w = world();
+    let c = crossing_near(
+        rail(leg(w, "kindersley_sk_ca", "saskatoon_sk_ca")),
+        "tc:30451",
+        119.3,
+    );
+    assert_eq!(c.warning, Warning::Lights);
+    assert_eq!(c.horn, Horn::Sounded);
+    assert_eq!(c.line.trains_day + c.line.trains_night, 4.0);
+    assert_eq!(c.line.trains_kind, Kind::Assumed);
+    assert_eq!(c.line.operator, "CPKC");
+}
+
+/// Saskatchewan: CPKC's track runs beside Hwy 11 from Saskatoon toward
+/// Regina for about 40 miles. Its side crossings are on other roads and
+/// never block.
+#[test]
+fn saskatchewan_hwy_11_track_beside_the_road_never_blocks() {
+    let w = world();
+    let r = rail(leg(w, "saskatoon_sk_ca", "regina_sk_ca"));
+    let stretch = r
+        .beside
+        .iter()
+        .find(|b| b.from_mi < 95.0 && b.to_mi > 125.0)
+        .expect("a stretch beside Hwy 11 from about mile 90 to 132");
+    assert!(stretch.offset_ft < 400.0, "{}", stretch.offset_ft);
+    assert!(
+        stretch.side_crossings.len() >= 20,
+        "{}",
+        stretch.side_crossings.len()
+    );
+    let blocking: Vec<_> = r
+        .crossings
+        .iter()
+        .filter(|c| (stretch.from_mi..stretch.to_mi).contains(&c.at_mi))
+        .collect();
+    assert!(blocking.is_empty(), "{blocking:?}");
+}
