@@ -5,7 +5,7 @@
 //!
 //! ```text
 //! cargo tools rail-export-sample [--states NE,KS] [--out data/rail_export]
-//!     [--clip-m 1500] [--refresh]
+//!     [--clip-m 1000] [--refresh]
 //! ```
 //!
 //! Sources (both public domain, USDOT/BTS National Transportation Atlas):
@@ -57,7 +57,10 @@ pub const CROSSINGS_RELEASE: &str = "2026-10-09";
 /// codes (NARN data dictionary, doi 10.21949/1528950). `None` for a rail
 /// ferry, which is not track. DERIVED: NARN does not tell a main line from
 /// a branch; `usage` is refined later by [`refine_usage`].
-pub fn traffic_of(net: &str, passngr: &str) -> Option<(&'static str, &'static str, Vec<&'static str>)> {
+pub fn traffic_of(
+    net: &str,
+    passngr: &str,
+) -> Option<(&'static str, &'static str, Vec<&'static str>)> {
     let passenger: Vec<&str> = match passngr {
         "A" => vec!["intercity"],
         "B" | "E" => vec!["intercity", "commuter"],
@@ -197,9 +200,13 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let out_dir = args
         .path("out")
         .unwrap_or_else(|| util::repo_root().join("data").join("rail_export"));
-    let clip_m: f64 = args.number("clip-m", 1500.0).map_err(|e| e.to_string())?;
+    let clip_m: f64 = args.number("clip-m", 1000.0).map_err(|e| e.to_string())?;
     let refresh = args.flag("refresh");
-    let list = states.iter().map(|x| format!("'{x}'")).collect::<Vec<_>>().join(",");
+    let list = states
+        .iter()
+        .map(|x| format!("'{x}'"))
+        .collect::<Vec<_>>()
+        .join(",");
 
     let lines_client = Client::service(
         "NTAD rail lines",
@@ -214,8 +221,17 @@ pub fn main(argv: &[String]) -> Result<i32> {
         refresh,
     );
     let arcs_raw = fetch_all(&lines_client, LINES, &format!("STATEAB IN ({list})"))?;
-    let xings_raw = fetch_all(&xing_client, CROSSINGS, &format!("StateAbbreviation IN ({list})"))?;
-    println!("{} arcs and {} crossings read for {}", arcs_raw.len(), xings_raw.len(), states.join(", "));
+    let xings_raw = fetch_all(
+        &xing_client,
+        CROSSINGS,
+        &format!("StateAbbreviation IN ({list})"),
+    )?;
+    println!(
+        "{} arcs and {} crossings read for {}",
+        arcs_raw.len(),
+        xings_raw.len(),
+        states.join(", ")
+    );
 
     // The trucking legs, filed for a clip test.
     let run = Run::load()?;
@@ -228,7 +244,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let plane = Plane::around(pts);
         let mine: Vec<(f64, f64)> = pts.iter().map(|p| plane.xy(p.0, p.1)).collect();
         for ri in road_grid.along(pts, 1) {
-            let road: Vec<(f64, f64)> = roads[ri as usize].iter().map(|p| plane.xy(p.0, p.1)).collect();
+            let road: Vec<(f64, f64)> = roads[ri as usize]
+                .iter()
+                .map(|p| plane.xy(p.0, p.1))
+                .collect();
             for p in &mine {
                 if nearest_on(&road, *p).0 <= clip_m {
                     return true;
@@ -247,7 +266,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut arcs: Vec<Arc> = Vec::new();
     for f in &arcs_raw {
         let a = &f["attributes"];
-        let Some(paths) = f["geometry"]["paths"].as_array() else { continue };
+        let Some(paths) = f["geometry"]["paths"].as_array() else {
+            continue;
+        };
         let mut pts: Vec<(f64, f64)> = Vec::new();
         for path in paths {
             for p in path.as_array().into_iter().flatten() {
@@ -284,8 +305,13 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut unlinked = 0;
     for f in &xings_raw {
         let a = &f["attributes"];
-        let (Some(lat), Some(lon)) = (num(a, "LATITUDE"), num(a, "Longitude")) else { continue };
+        let (Some(lat), Some(lon)) = (num(a, "LATITUDE"), num(a, "Longitude")) else {
+            continue;
+        };
         if lat == 0.0 && lon == 0.0 {
+            continue;
+        }
+        if !near_road(&[(lat, lon), (lat, lon)]) {
             continue;
         }
         let rr = s(a, "RailroadCode");
@@ -314,13 +340,16 @@ pub fn main(argv: &[String]) -> Result<i32> {
             None => unlinked += 1,
         }
     }
-    println!("{} arcs and {} crossings lie near a leg; {unlinked} crossings have no arc within {LINK_M} m", arcs.len(), crossings.len());
+    println!("{} arcs and {} crossings lie near a leg; {unlinked} crossings near a leg have no arc within {LINK_M} m and are left out", arcs.len(), crossings.len());
 
     // Counts and speeds per arc, then per subdivision.
     let mut per_arc: HashMap<usize, (Vec<f64>, Vec<f64>, Vec<f64>)> = HashMap::new();
     for (ai, a, _) in &crossings {
         let e = per_arc.entry(*ai).or_default();
-        if let (Some(d), Some(n)) = (num(a, "TotalDaylightThruTrains"), num(a, "TotalNighttimeThruTrains")) {
+        if let (Some(d), Some(n)) = (
+            num(a, "TotalDaylightThruTrains"),
+            num(a, "TotalNighttimeThruTrains"),
+        ) {
             e.0.push(d);
             e.1.push(n);
         }
@@ -351,11 +380,22 @@ pub fn main(argv: &[String]) -> Result<i32> {
     for (ai, arc) in arcs.iter().enumerate() {
         let a = &arc.attrs;
         let (net, pass) = (s(a, "NET"), s(a, "PASSNGR"));
-        let Some((traffic, _, passenger)) = traffic_of(&net, &pass) else { continue };
+        let Some((traffic, _, passenger)) = traffic_of(&net, &pass) else {
+            continue;
+        };
         let (counts, from) = match per_arc.get(&ai).filter(|e| !e.0.is_empty()) {
-            Some(e) => (Some((e.0.clone(), e.1.clone())), "the median of the FRA inventory counts at its crossings"),
-            None => match per_sub.get(&subdiv_key(a)).filter(|e| !e.0.is_empty() && !s(a, "SUBDIV").is_empty()) {
-                Some(e) => (Some((e.0.clone(), e.1.clone())), "the median of the FRA inventory counts on its subdivision"),
+            Some(e) => (
+                Some((e.0.clone(), e.1.clone())),
+                "the median of the FRA inventory counts at its crossings",
+            ),
+            None => match per_sub
+                .get(&subdiv_key(a))
+                .filter(|e| !e.0.is_empty() && !s(a, "SUBDIV").is_empty())
+            {
+                Some(e) => (
+                    Some((e.0.clone(), e.1.clone())),
+                    "the median of the FRA inventory counts on its subdivision",
+                ),
                 None => (None, ""),
             },
         };
@@ -366,7 +406,12 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .and_then(|e| med(&e.2))
             .or_else(|| per_sub.get(&subdiv_key(a)).and_then(|e| med(&e.2)));
         let tracks = num(a, "TRACKS").unwrap_or(0.0).max(0.0) as u32;
-        let usage = refine_usage(&net, &s(a, "STRACNET"), tracks, day.zip(night).map(|(d, n)| d + n));
+        let usage = refine_usage(
+            &net,
+            &s(a, "STRACNET"),
+            tracks,
+            day.zip(night).map(|(d, n)| d + n),
+        );
         let id = format!("narn:{}", s(a, "FRAARCID"));
         let name = [s(a, "SUBDIV"), s(a, "BRANCH")]
             .into_iter()
@@ -397,7 +442,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "usage": usage,
             "verified": generated,
         });
-        by_region.entry(region_of(&arc.state)).or_default().push((id, rec));
+        by_region
+            .entry(region_of(&arc.state))
+            .or_default()
+            .push((id, rec));
     }
     for (ai, a, at_m) in &crossings {
         let arc = &arcs[*ai];
@@ -414,8 +462,13 @@ pub fn main(argv: &[String]) -> Result<i32> {
             _ => "highway",
         };
         let id = format!("fra:{}", s(a, "CrossingID"));
-        let tpd = match (num(a, "TotalDaylightThruTrains"), num(a, "TotalNighttimeThruTrains")) {
-            (Some(d), Some(n)) => json!({"day": d, "night": n, "switching": null, "kind": "read", "source": "FRA crossing inventory"}),
+        let tpd = match (
+            num(a, "TotalDaylightThruTrains"),
+            num(a, "TotalNighttimeThruTrains"),
+        ) {
+            (Some(d), Some(n)) => {
+                json!({"day": d, "night": n, "switching": null, "kind": "read", "source": "FRA crossing inventory"})
+            }
             _ => J::Null,
         };
         let rec = json!({
@@ -458,7 +511,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let path: PathBuf = out_dir.join(&file);
         util::write_text(&path, &text)?;
         let sha = hex::encode(Sha256::digest(text.as_bytes()));
-        println!("{file}: {segs} segments, {xs} crossings, {} bytes", text.len());
+        println!(
+            "{file}: {segs} segments, {xs} crossings, {} bytes",
+            text.len()
+        );
         regions.push(json!({
             "crossings": xs,
             "file": file,
@@ -491,7 +547,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
     });
     let text = serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n";
     util::write_text(&out_dir.join("manifest.json"), &text)?;
-    println!("manifest written to {}", out_dir.join("manifest.json").display());
+    println!(
+        "manifest written to {}",
+        out_dir.join("manifest.json").display()
+    );
     Ok(0)
 }
 
@@ -513,7 +572,10 @@ mod tests {
 
     #[test]
     fn inventory_words_read_into_the_schema() {
-        assert_eq!(warning_of("All other Gates"), vec!["gates", "lights", "bell"]);
+        assert_eq!(
+            warning_of("All other Gates"),
+            vec!["gates", "lights", "bell"]
+        );
         assert_eq!(warning_of("Crossbucks"), vec!["crossbucks"]);
         assert!(warning_of("").is_empty());
         assert_eq!(horn_of("24 hr"), "quiet_zone");

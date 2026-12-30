@@ -68,7 +68,10 @@ fn class_of(word: &str) -> Option<RouteClass> {
 /// Words that may sit between a class and its number ("US HWY 77",
 /// "STATE HWY 71").
 fn is_filler(word: &str) -> bool {
-    matches!(word, "HWY" | "HIGHWAY" | "HY" | "ROUTE" | "RT" | "RTE" | "NO" | "#")
+    matches!(
+        word,
+        "HWY" | "HIGHWAY" | "HY" | "ROUTE" | "RT" | "RTE" | "NO" | "#"
+    )
 }
 
 fn modifier_of(word: &str) -> Option<&'static str> {
@@ -200,9 +203,22 @@ pub fn is_placeholder(text: &str) -> bool {
     f.is_empty()
         || matches!(
             f.as_str(),
-            "TBD" | "NA" | "N A" | "BLANK" | "NONE" | "UNKNOWN" | "PRIVATE" | "PRIVATE RD" | "LS"
-                | "CNTY" | "COUNTY RD" | "CITY ST" | "NOT YET REPORTED BY STATE" | "US HWY"
-                | "STATE HWY" | "HWY"
+            "TBD"
+                | "NA"
+                | "N A"
+                | "BLANK"
+                | "NONE"
+                | "UNKNOWN"
+                | "PRIVATE"
+                | "PRIVATE RD"
+                | "LS"
+                | "CNTY"
+                | "COUNTY RD"
+                | "CITY ST"
+                | "NOT YET REPORTED BY STATE"
+                | "US HWY"
+                | "STATE HWY"
+                | "HWY"
         )
 }
 
@@ -294,7 +310,14 @@ mod tests {
 
     #[test]
     fn route_numbers_read_every_way_they_are_written() {
-        for t in ["US 77", "US-77", "US HWY 77", "US77", "US 77 Highway", "U.S. 77"] {
+        for t in [
+            "US 77",
+            "US-77",
+            "US HWY 77",
+            "US77",
+            "US 77 Highway",
+            "U.S. 77",
+        ] {
             assert_eq!(refs(t), vec!["US-77"], "{t}");
         }
         assert_eq!(refs("US-183 Hwy"), vec!["US-183"]);

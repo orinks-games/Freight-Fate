@@ -1,0 +1,471 @@
+//! The railways a leg meets (`corridor.rail`), in the leg's native frame.
+//!
+//! Written by `cargo tools rail-layer` from a rail export
+//! (`docs/rail-road-export-proposal.md`; the rule is in
+//! `docs/train-activity-design.md`, "Matching a railway to a road"):
+//!
+//! ```text
+//! "rail": {
+//!   "crossings":   [{"at_mi", "id", "warning", "horn", "angle_deg", "road", "line", "matched"}],
+//!   "separations": ["<at_mi> <id> over|under <angle_deg> <line>"],
+//!   "beside":      [{"from_mi", "to_mi", "side", "offset_ft", "line", "side_crossings"}],
+//!   "export", "source"
+//! }
+//! ```
+//!
+//! `line` is one string, `"<segment> <traffic> tracks=N day=D night=N
+//! trains=<kind> mph=S speed=<kind> [op=<operator>]"`, and a side crossing
+//! is `"<at_mi> <warning> <horn>"`, a stretch's side crossings joined by
+//! `"; "` into one string. Separations and side crossings are strings
+//! because there are many of them (the size budget in the design). Angles are measured from the leg's
+//! heading in its own direction, clockwise to the track, 0 to 180. `side`
+//! is the track's side heading from the leg's `from` city.
+//!
+//! Screened on the way in, never edited in the bake (`CLAUDE.md`,
+//! "Provenance"): a crossing whose line carries no trains (no through
+//! trains by day or night), a stretch beside the road shorter than its own
+//! offset, a record off the leg's miles, or a line whose traffic carries no
+//! trains is dropped and counted in [`LegRail::screened`].
+
+use serde_json::Value;
+
+use crate::data::world_models::DataError;
+use crate::sim::trains::route::{
+    Horn, Kind, LineFacts, RouteBeside, RouteCrossing, RouteRail, RouteSeparation, SideCrossing,
+    Traffic, Warning,
+};
+
+/// How far past the leg's ends a record may sit: the projection rounds.
+const END_SLACK_MI: f64 = 0.02;
+
+/// A leg's whole layer, native frame.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct LegRail {
+    pub rail: RouteRail,
+    /// Records the load screens dropped.
+    pub screened: usize,
+}
+
+pub fn traffic_name(t: Traffic) -> &'static str {
+    match t {
+        Traffic::Freight => "freight",
+        Traffic::Shared => "shared",
+        Traffic::PassengerOnly => "passenger_only",
+    }
+}
+
+pub fn traffic_from(s: &str) -> Option<Traffic> {
+    Some(match s {
+        "freight" => Traffic::Freight,
+        "shared" => Traffic::Shared,
+        "passenger_only" => Traffic::PassengerOnly,
+        _ => return None,
+    })
+}
+
+pub fn kind_name(k: Kind) -> &'static str {
+    match k {
+        Kind::Read => "read",
+        Kind::Derived => "derived",
+        Kind::Assumed => "assumed",
+    }
+}
+
+pub fn kind_from(s: &str) -> Option<Kind> {
+    Some(match s {
+        "read" => Kind::Read,
+        "derived" => Kind::Derived,
+        "assumed" => Kind::Assumed,
+        _ => return None,
+    })
+}
+
+pub fn warning_name(w: Warning) -> &'static str {
+    match w {
+        Warning::Gates => "gates",
+        Warning::Lights => "lights",
+        Warning::Passive => "passive",
+    }
+}
+
+pub fn warning_from(s: &str) -> Option<Warning> {
+    Some(match s {
+        "gates" => Warning::Gates,
+        "lights" => Warning::Lights,
+        "passive" => Warning::Passive,
+        _ => return None,
+    })
+}
+
+pub fn horn_name(h: Horn) -> &'static str {
+    match h {
+        Horn::Sounded => "sounded",
+        Horn::QuietZone => "quiet_zone",
+        Horn::Unknown => "unknown",
+    }
+}
+
+pub fn horn_from(s: &str) -> Option<Horn> {
+    Some(match s {
+        "sounded" => Horn::Sounded,
+        "quiet_zone" => Horn::QuietZone,
+        "unknown" => Horn::Unknown,
+        _ => return None,
+    })
+}
+
+/// Why a line string did not read, or `Ok(None)` when its traffic carries
+/// no trains (screened, not an error).
+pub fn parse_line(text: &str) -> Result<Option<LineFacts>, String> {
+    let mut words = text.split_whitespace();
+    let segment = words.next().ok_or("an empty line")?.to_string();
+    let traffic = words.next().ok_or("a line with no traffic")?;
+    let Some(traffic) = traffic_from(traffic) else {
+        return Ok(None);
+    };
+    let mut line = LineFacts {
+        segment,
+        traffic,
+        ..LineFacts::default()
+    };
+    let num = |k: &str, v: &str| -> Result<f64, String> {
+        v.parse::<f64>()
+            .ok()
+            .filter(|x| x.is_finite() && *x >= 0.0)
+            .ok_or(format!("{k}={v} is not a count"))
+    };
+    for w in words {
+        let (k, v) = w.split_once('=').ok_or(format!("{w:?} is not key=value"))?;
+        match k {
+            "tracks" => line.tracks = num(k, v)?.min(f64::from(u8::MAX)) as u8,
+            "day" => line.trains_day = num(k, v)?,
+            "night" => line.trains_night = num(k, v)?,
+            "trains" => line.trains_kind = kind_from(v).ok_or(format!("trains={v}"))?,
+            "mph" => line.speed_mph = num(k, v)?,
+            "speed" => line.speed_kind = kind_from(v).ok_or(format!("speed={v}"))?,
+            "op" => line.operator = v.to_string(),
+            _ => return Err(format!("unknown key {k:?}")),
+        }
+    }
+    Ok(Some(line))
+}
+
+/// The line string [`parse_line`] reads.
+pub fn line_text(l: &LineFacts) -> String {
+    let mut t = format!(
+        "{} {} tracks={} day={} night={} trains={} mph={} speed={}",
+        l.segment,
+        traffic_name(l.traffic),
+        l.tracks,
+        l.trains_day,
+        l.trains_night,
+        kind_name(l.trains_kind),
+        l.speed_mph,
+        kind_name(l.speed_kind)
+    );
+    if !l.operator.is_empty() {
+        t.push_str(&format!(" op={}", l.operator));
+    }
+    t
+}
+
+fn f(v: &Value, k: &str) -> Option<f64> {
+    v.get(k).and_then(Value::as_f64).filter(|x| x.is_finite())
+}
+
+fn s<'a>(v: &'a Value, k: &str) -> &'a str {
+    v.get(k).and_then(Value::as_str).unwrap_or_default()
+}
+
+/// Parse `corridor.rail`; empty when the leg has none.
+pub fn parse_rail(
+    raw: Option<&Value>,
+    leg_miles: f64,
+    from_city: &str,
+    to_city: &str,
+) -> Result<LegRail, DataError> {
+    let mut out = LegRail::default();
+    let Some(raw) = raw.filter(|v| !v.is_null()) else {
+        return Ok(out);
+    };
+    let err = |what: String| DataError::value(format!("{from_city} to {to_city} rail: {what}"));
+    if !raw.is_object() {
+        return Err(err("must be an object".into()));
+    }
+    let on_leg = |m: f64| (-END_SLACK_MI..=leg_miles + END_SLACK_MI).contains(&m);
+    let list = |k: &str| {
+        raw.get(k)
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default()
+    };
+    let line_of = |v: &Value| -> Result<Option<LineFacts>, DataError> {
+        parse_line(s(v, "line")).map_err(|e| err(format!("{}: {e}", s(v, "id"))))
+    };
+    for c in list("crossings") {
+        let Some(line) = line_of(&c)? else {
+            out.screened += 1;
+            continue;
+        };
+        let at_mi =
+            f(&c, "at_mi").ok_or_else(|| err(format!("crossing {} has no at_mi", s(&c, "id"))))?;
+        let carries = line.trains_day + line.trains_night > 0.0;
+        if !on_leg(at_mi) || !carries {
+            out.screened += 1;
+            continue;
+        }
+        out.rail.crossings.push(RouteCrossing {
+            at_mi: at_mi.clamp(0.0, leg_miles),
+            id: s(&c, "id").to_string(),
+            warning: warning_from(s(&c, "warning"))
+                .ok_or_else(|| err(format!("warning {:?}", s(&c, "warning"))))?,
+            horn: horn_from(s(&c, "horn"))
+                .ok_or_else(|| err(format!("horn {:?}", s(&c, "horn"))))?,
+            line,
+            angle_deg: f(&c, "angle_deg").unwrap_or(90.0),
+        });
+    }
+    for c in list("separations") {
+        let text = c.as_str().unwrap_or_default();
+        let mut w = text.splitn(5, ' ');
+        let (Some(at), Some(id), Some(pos), Some(angle), Some(line)) =
+            (w.next(), w.next(), w.next(), w.next(), w.next())
+        else {
+            return Err(err(format!("separation {text:?}")));
+        };
+        let rail_over = match pos {
+            "over" => true,
+            "under" => false,
+            other => {
+                return Err(err(format!(
+                    "separation {id}: {other:?} is not over or under"
+                )))
+            }
+        };
+        let (Ok(at_mi), Ok(angle_deg)) = (at.parse::<f64>(), angle.parse::<f64>()) else {
+            return Err(err(format!("separation {text:?}")));
+        };
+        let Some(line) = parse_line(line).map_err(|e| err(format!("{id}: {e}")))? else {
+            out.screened += 1;
+            continue;
+        };
+        if !on_leg(at_mi) {
+            out.screened += 1;
+            continue;
+        }
+        out.rail.separations.push(RouteSeparation {
+            at_mi: at_mi.clamp(0.0, leg_miles),
+            id: id.to_string(),
+            rail_over,
+            line,
+            angle_deg,
+        });
+    }
+    for b in list("beside") {
+        let Some(line) = line_of(&b)? else {
+            out.screened += 1;
+            continue;
+        };
+        let (Some(from_mi), Some(to_mi), Some(offset_ft)) =
+            (f(&b, "from_mi"), f(&b, "to_mi"), f(&b, "offset_ft"))
+        else {
+            return Err(err(
+                "a stretch beside the road lacks from_mi, to_mi or offset_ft".into(),
+            ));
+        };
+        let left = match s(&b, "side") {
+            "left" => true,
+            "right" => false,
+            other => return Err(err(format!("side {other:?} is not left or right"))),
+        };
+        // Self-contradiction: "beside" for less road than the track is far.
+        let short = (to_mi - from_mi) * 5280.0 < offset_ft;
+        if to_mi <= from_mi || !on_leg(from_mi) || !on_leg(to_mi) || short {
+            out.screened += 1;
+            continue;
+        }
+        let mut side_crossings = Vec::new();
+        let joined = s(&b, "side_crossings");
+        for text in joined.split(';').map(str::trim).filter(|t| !t.is_empty()) {
+            let w: Vec<&str> = text.split_whitespace().collect();
+            let parsed = match w.as_slice() {
+                [at, warning, horn] => at
+                    .parse::<f64>()
+                    .ok()
+                    .zip(warning_from(warning))
+                    .zip(horn_from(horn))
+                    .map(|((at_mi, warning), horn)| SideCrossing {
+                        at_mi,
+                        warning,
+                        horn,
+                    }),
+                _ => None,
+            };
+            match parsed {
+                Some(sc)
+                    if sc.at_mi >= from_mi - END_SLACK_MI && sc.at_mi <= to_mi + END_SLACK_MI =>
+                {
+                    side_crossings.push(sc)
+                }
+                Some(_) => out.screened += 1,
+                None => return Err(err(format!("side crossing {text:?}"))),
+            }
+        }
+        out.rail.beside.push(RouteBeside {
+            from_mi: from_mi.max(0.0),
+            to_mi: to_mi.min(leg_miles),
+            left,
+            offset_ft,
+            line,
+            side_crossings,
+        });
+    }
+    out.rail
+        .crossings
+        .sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi));
+    out.rail
+        .separations
+        .sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi));
+    out.rail
+        .beside
+        .sort_by(|a, b| a.from_mi.total_cmp(&b.from_mi));
+    Ok(out)
+}
+
+/// The leg's railways for a trip heading `forward` (from the leg's `a`
+/// city), starting at route mile `start`: miles moved to the route and
+/// sides turned for a reverse trip. The angle needs no turn: a skewed
+/// crossing looks the same from either way along the road.
+pub fn for_direction(rail: &RouteRail, leg_miles: f64, forward: bool, start: f64) -> RouteRail {
+    let at = |m: f64| start + if forward { m } else { leg_miles - m };
+    let mut out = RouteRail {
+        crossings: rail
+            .crossings
+            .iter()
+            .map(|c| RouteCrossing {
+                at_mi: at(c.at_mi),
+                ..c.clone()
+            })
+            .collect(),
+        separations: rail
+            .separations
+            .iter()
+            .map(|s| RouteSeparation {
+                at_mi: at(s.at_mi),
+                ..s.clone()
+            })
+            .collect(),
+        beside: rail
+            .beside
+            .iter()
+            .map(|b| {
+                let (x, y) = (at(b.from_mi), at(b.to_mi));
+                let mut sides: Vec<SideCrossing> = b
+                    .side_crossings
+                    .iter()
+                    .map(|s| SideCrossing {
+                        at_mi: at(s.at_mi),
+                        ..s.clone()
+                    })
+                    .collect();
+                sides.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi));
+                RouteBeside {
+                    from_mi: x.min(y),
+                    to_mi: x.max(y),
+                    left: if forward { b.left } else { !b.left },
+                    side_crossings: sides,
+                    ..b.clone()
+                }
+            })
+            .collect(),
+    };
+    out.crossings.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi));
+    out.separations.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi));
+    out.beside.sort_by(|a, b| a.from_mi.total_cmp(&b.from_mi));
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn raw() -> Value {
+        json!({
+            "crossings": [
+                {"at_mi": 10.0, "id": "fra:1", "warning": "gates", "horn": "sounded", "angle_deg": 80.0,
+                 "line": "narn:1 freight tracks=2 day=18 night=17 trains=read mph=60 speed=read op=UP"},
+                {"at_mi": 20.0, "id": "fra:2", "warning": "lights", "horn": "sounded", "angle_deg": 90.0,
+                 "line": "narn:2 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read"}
+            ],
+            "separations": [
+                "30 fra:3 over 60 narn:3 shared tracks=2 day=16 night=16 trains=read mph=70 speed=read"
+            ],
+            "beside": [
+                {"from_mi": 40.0, "to_mi": 60.0, "side": "right", "offset_ft": 150.0,
+                 "line": "narn:4 freight tracks=2 day=21 night=21 trains=derived mph=70 speed=derived",
+                 "side_crossings": "45.5 gates sounded; 50.25 passive quiet_zone"},
+                {"from_mi": 70.0, "to_mi": 70.1, "side": "left", "offset_ft": 2000.0,
+                 "line": "narn:7 freight tracks=1 day=2 night=1 trains=derived mph=25 speed=assumed"}
+            ]
+        })
+    }
+
+    #[test]
+    fn the_layer_reads_and_screens() {
+        let r = parse_rail(Some(&raw()), 100.0, "a", "b").unwrap();
+        // fra:2 carries no trains; the 0.1 mi stretch is shorter than its
+        // own 2,000 ft offset.
+        assert_eq!(r.screened, 2);
+        assert_eq!(r.rail.crossings.len(), 1);
+        let c = &r.rail.crossings[0];
+        assert_eq!(c.warning, Warning::Gates);
+        assert_eq!(c.line.trains_day, 18.0);
+        assert_eq!(c.line.operator, "UP");
+        assert_eq!(c.line.trains_kind, Kind::Read);
+        assert!(r.rail.separations[0].rail_over);
+        assert_eq!(r.rail.separations[0].line.traffic, Traffic::Shared);
+        let b = &r.rail.beside[0];
+        assert!(!b.left);
+        assert_eq!(b.side_crossings.len(), 2);
+        assert_eq!(b.side_crossings[1].horn, Horn::QuietZone);
+        assert_eq!(b.line.speed_kind, Kind::Derived);
+    }
+
+    #[test]
+    fn a_reverse_trip_turns_miles_and_sides() {
+        let r = parse_rail(Some(&raw()), 100.0, "a", "b").unwrap().rail;
+        let back = for_direction(&r, 100.0, false, 5.0);
+        assert_eq!(back.crossings[0].at_mi, 95.0);
+        assert_eq!(back.crossings[0].angle_deg, 80.0);
+        assert_eq!(back.separations[0].at_mi, 75.0);
+        let b = &back.beside[0];
+        assert_eq!((b.from_mi, b.to_mi), (45.0, 65.0));
+        assert!(b.left);
+        assert_eq!(b.side_crossings[0].at_mi, 54.75);
+        let fwd = for_direction(&r, 100.0, true, 5.0);
+        assert_eq!(fwd.crossings[0].at_mi, 15.0);
+        assert_eq!(fwd.crossings[0].angle_deg, 80.0);
+    }
+
+    #[test]
+    fn a_bad_record_fails_the_load() {
+        let bad = json!({"crossings": [{"at_mi": 1.0, "id": "x", "warning": "flags", "horn": "sounded",
+            "line": "s freight tracks=1 day=1 night=1 trains=read mph=10 speed=read"}]});
+        assert!(parse_rail(Some(&bad), 10.0, "a", "b").is_err());
+        let line = json!({"crossings": [{"at_mi": 1.0, "id": "x", "warning": "gates", "horn": "sounded",
+            "line": "s freight colour=blue"}]});
+        assert!(parse_rail(Some(&line), 10.0, "a", "b").is_err());
+    }
+
+    #[test]
+    fn the_line_string_round_trips() {
+        let l = parse_line(
+            "narn:9 shared tracks=2 day=3.5 night=1 trains=derived mph=79 speed=read op=BNSF",
+        )
+        .unwrap()
+        .unwrap();
+        assert_eq!(parse_line(&line_text(&l)).unwrap().unwrap(), l);
+        assert!(parse_line("narn:9 out_of_use tracks=1").unwrap().is_none());
+    }
+}

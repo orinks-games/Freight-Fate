@@ -12,7 +12,13 @@ use crate::world::osm::geo::LegLine;
 
 fn fixture() -> super::export::Export {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("fixtures/rail-road-export/v1");
-    read_export(&dir, ReadOptions { allow_synthetic: true }).unwrap()
+    read_export(
+        &dir,
+        ReadOptions {
+            allow_synthetic: true,
+        },
+    )
+    .unwrap()
 }
 
 fn synthetic_road() -> Route {
@@ -36,7 +42,10 @@ fn the_fixture_attaches_each_case_once() {
     let out = match_leg(&index, &route, &highway_one);
     let ids = |v: Vec<&str>| v.into_iter().map(String::from).collect::<Vec<_>>();
     assert_eq!(
-        out.crossings.iter().map(|c| c.id.clone()).collect::<Vec<_>>(),
+        out.crossings
+            .iter()
+            .map(|c| c.id.clone())
+            .collect::<Vec<_>>(),
         ids(vec!["zz-syn-x1", "zz-syn-x8"]),
         "{:#?}",
         out.rows
@@ -46,12 +55,33 @@ fn the_fixture_attaches_each_case_once() {
     assert_eq!(x8.warning, "lights");
     assert_eq!(out.crossings[0].warning, "gates");
     assert!((out.crossings[0].angle_deg - 90.0).abs() < 1.0);
-    let seps: Vec<(String, bool)> = out.separations.iter().map(|s| (s.id.clone(), s.rail_over)).collect();
-    assert_eq!(seps, vec![("zz-syn-x4".into(), true), ("zz-syn-x5".into(), false)]);
+    let seps: Vec<(String, bool)> = out
+        .separations
+        .iter()
+        .map(|s| (s.id.clone(), s.rail_over))
+        .collect();
+    assert_eq!(
+        seps,
+        vec![("zz-syn-x4".into(), true), ("zz-syn-x5".into(), false)]
+    );
     // The out-of-use and uncertain lines carry no trains.
-    let left = |id: &str| out.rows.iter().find(|r| r.id == id).map(|r| r.reason.clone()).unwrap_or_default();
-    assert!(left("zz-syn-x6").contains("out_of_use"), "{}", left("zz-syn-x6"));
-    assert!(left("zz-syn-x7").contains("uncertain"), "{}", left("zz-syn-x7"));
+    let left = |id: &str| {
+        out.rows
+            .iter()
+            .find(|r| r.id == id)
+            .map(|r| r.reason.clone())
+            .unwrap_or_default()
+    };
+    assert!(
+        left("zz-syn-x6").contains("out_of_use"),
+        "{}",
+        left("zz-syn-x6")
+    );
+    assert!(
+        left("zz-syn-x7").contains("uncertain"),
+        "{}",
+        left("zz-syn-x7")
+    );
     // The branch 60 m north runs beside the road, with its public side
     // road crossing and not the private one.
     assert_eq!(out.beside.len(), 1, "{:#?}", out.beside);
@@ -59,7 +89,13 @@ fn the_fixture_attaches_each_case_once() {
     assert!(b.left, "north of an eastbound road is on the left");
     assert!((b.offset_ft - 197.0).abs() < 10.0, "{}", b.offset_ft);
     assert!(b.to_mi - b.from_mi > 2.0);
-    assert_eq!(b.side_crossings.iter().map(|s| s.id.as_str()).collect::<Vec<_>>(), vec!["zz-syn-x2"]);
+    assert_eq!(
+        b.side_crossings
+            .iter()
+            .map(|s| s.id.as_str())
+            .collect::<Vec<_>>(),
+        vec!["zz-syn-x2"]
+    );
     assert!(out.unexplained.is_empty(), "{:?}", out.unexplained);
 }
 

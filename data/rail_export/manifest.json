@@ -1,0 +1,45 @@
+{
+  "attribution": "Rail lines and grade crossings: U.S. DOT, Bureau of Transportation Statistics, National Transportation Atlas Database (public domain).",
+  "generated": "2026-12-30",
+  "note": "A small real sample for the trucking game's matching tests. The Locomotive map worker's export replaces it region by region.",
+  "regions": [
+    {
+      "crossings": 1590,
+      "file": "US-KS.jsonl",
+      "id": "US-KS",
+      "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
+      "segments": 2040,
+      "sha256": "3b10fe0538c08bf6763ebf7c0ced7ab09492fcd3b41184571bd072edda06a96a",
+      "status": "partial",
+      "verified": "2026-12-30"
+    },
+    {
+      "crossings": 712,
+      "file": "US-NE.jsonl",
+      "id": "US-NE",
+      "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
+      "segments": 1109,
+      "sha256": "ad4711662b053604badfd51a3efcad91660569da20624d89025e4874f1923bc3",
+      "status": "partial",
+      "verified": "2026-12-30"
+    }
+  ],
+  "schema": "rail-road-export/1",
+  "sources": [
+    {
+      "key": "ntad-narn",
+      "licence": "public-domain",
+      "name": "NTAD North American Rail Network Lines",
+      "release": "2026-10-19",
+      "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_North_American_Rail_Network_Lines/FeatureServer/0"
+    },
+    {
+      "key": "fra-crossings",
+      "licence": "public-domain",
+      "name": "NTAD Railroad Grade Crossings (FRA crossing inventory)",
+      "release": "2026-10-09",
+      "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_Railroad_Grade_Crossings/FeatureServer/0"
+    }
+  ],
+  "synthetic": false
+}

@@ -315,17 +315,6 @@ pub struct Export {
     pub refused: Vec<Refused>,
 }
 
-impl Export {
-    /// The manifest's release line for a source key, "NTAD ... 2026-10-09".
-    pub fn source_release(&self, key: &str) -> String {
-        self.manifest
-            .as_ref()
-            .and_then(|m| m.sources.iter().find(|s| s.key == key))
-            .map(|s| format!("{} {}", s.name, s.release).trim().to_string())
-            .unwrap_or_else(|| key.to_string())
-    }
-}
-
 /// How to read an export.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct ReadOptions {
@@ -338,8 +327,12 @@ pub fn read_export(dir: &Path, options: ReadOptions) -> Result<Export> {
     let manifest_path = dir.join("manifest.json");
     let text = std::fs::read_to_string(&manifest_path)
         .map_err(|e| format!("{}: {e}", manifest_path.display()))?;
-    let manifest: Manifest = serde_json::from_str(&text)
-        .map_err(|e| format!("{}: not a rail export manifest: {e}", manifest_path.display()))?;
+    let manifest: Manifest = serde_json::from_str(&text).map_err(|e| {
+        format!(
+            "{}: not a rail export manifest: {e}",
+            manifest_path.display()
+        )
+    })?;
     if manifest.schema != SCHEMA {
         return Err(format!(
             "{}: schema {:?} is not one this reader knows ({SCHEMA})",
@@ -368,7 +361,10 @@ pub fn read_export(dir: &Path, options: ReadOptions) -> Result<Export> {
             continue;
         }
         if region.file.contains("..") || region.file.contains('/') || region.file.contains('\\') {
-            return Err(format!("region {}: file {:?} is not a plain name", region.id, region.file));
+            return Err(format!(
+                "region {}: file {:?} is not a plain name",
+                region.id, region.file
+            ));
         }
         let path = dir.join(&region.file);
         let bytes = std::fs::read(&path).map_err(|e| format!("{}: {e}", path.display()))?;
@@ -409,7 +405,11 @@ pub fn read_region(region: &str, text: &str, out: &mut Export) {
                 continue;
             }
         };
-        let id = raw.get("id").and_then(|v| v.as_str()).unwrap_or_default().to_string();
+        let id = raw
+            .get("id")
+            .and_then(|v| v.as_str())
+            .unwrap_or_default()
+            .to_string();
         match raw.get("t").and_then(|v| v.as_str()) {
             Some("segment") => match serde_json::from_value::<Segment>(raw) {
                 Ok(s) => match check_segment(&s) {
@@ -432,13 +432,20 @@ pub fn read_region(region: &str, text: &str, out: &mut Export) {
                 },
                 Err(e) => refuse(out, id, format!("crossing: {e}")),
             },
-            other => refuse(out, id, format!("record type {other:?} is not segment or crossing")),
+            other => refuse(
+                out,
+                id,
+                format!("record type {other:?} is not segment or crossing"),
+            ),
         }
     }
 }
 
 fn check_lat_lon(lat: f64, lon: f64) -> bool {
-    lat.is_finite() && lon.is_finite() && (-90.0..=90.0).contains(&lat) && (-180.0..=180.0).contains(&lon)
+    lat.is_finite()
+        && lon.is_finite()
+        && (-90.0..=90.0).contains(&lat)
+        && (-180.0..=180.0).contains(&lon)
 }
 
 fn check_segment(s: &Segment) -> std::result::Result<(), String> {
@@ -523,13 +530,32 @@ mod tests {
 
     #[test]
     fn the_synthetic_fixture_reads_whole() {
-        let e = read_export(&fixture_dir(), ReadOptions { allow_synthetic: true }).unwrap();
+        let e = read_export(
+            &fixture_dir(),
+            ReadOptions {
+                allow_synthetic: true,
+            },
+        )
+        .unwrap();
         assert_eq!(e.segments.len(), 7);
         // zz-syn-x3 names no road at all, which the schema does not allow.
         assert_eq!(e.crossings.len(), 7);
         assert_eq!(e.refused.len(), 1, "{:?}", e.refused);
         assert_eq!(e.refused[0].id, "zz-syn-x3");
         assert_eq!(e.regions, vec!["ZZ-SYN".to_string()]);
+    }
+
+    #[test]
+    fn the_nebraska_and_kansas_sample_reads_whole() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/rail_export");
+        let e = read_export(&dir, ReadOptions::default()).unwrap();
+        assert_eq!(e.regions, vec!["US-KS".to_string(), "US-NE".to_string()]);
+        assert!(
+            e.refused.is_empty(),
+            "{:?}",
+            &e.refused[..e.refused.len().min(5)]
+        );
+        assert!(e.segments.len() > 1000 && e.crossings.len() > 1000);
     }
 
     #[test]
@@ -543,7 +569,11 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let sha = hex::encode(Sha256::digest(region.as_bytes()));
         std::fs::write(dir.path().join("R.jsonl"), region).unwrap();
-        std::fs::write(dir.path().join("manifest.json"), manifest.replace("SHA", &sha)).unwrap();
+        std::fs::write(
+            dir.path().join("manifest.json"),
+            manifest.replace("SHA", &sha),
+        )
+        .unwrap();
         dir
     }
 
@@ -570,7 +600,9 @@ mod tests {
     fn a_changed_file_fails_its_checksum() {
         let m = r#"{"schema":"rail-road-export/1","regions":[{"id":"R","file":"R.jsonl","sha256":"00","status":"partial"}]}"#;
         let dir = scratch(m, SEG);
-        assert!(read_export(dir.path(), ReadOptions::default()).unwrap_err().contains("SHA-256"));
+        assert!(read_export(dir.path(), ReadOptions::default())
+            .unwrap_err()
+            .contains("SHA-256"));
     }
 
     #[test]
@@ -586,7 +618,9 @@ mod tests {
         assert!(e.crossings.is_empty());
         let reasons: Vec<&str> = e.refused.iter().map(|r| r.reason.as_str()).collect();
         assert_eq!(reasons.len(), 3, "{reasons:?}");
-        assert!(reasons.iter().any(|r| r.contains("no ref, name or osm_way")));
+        assert!(reasons
+            .iter()
+            .any(|r| r.contains("no ref, name or osm_way")));
         assert!(reasons.iter().any(|r| r.contains("not in the export")));
         assert!(reasons.iter().any(|r| r.contains("crossing:")));
     }
