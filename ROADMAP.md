@@ -5228,6 +5228,15 @@ Each release after 2.0 carries one feature.
   Train sound is Codex Cloud's work (owner, 2026-12-29), built against
   [docs/train-sound-handoff.md](docs/train-sound-handoff.md).
   The work is on its own branch and merges only on the owner's word.
+  - [ ] (Release gate for trains) In quiet and urgent-only speech the
+        driver gets no warning of an active crossing until the crossing
+        bell and the train horn play. No stand-in line is spoken. The
+        feature cannot merge before those sounds play.
+  - [ ] (Found along the way, 2026-12-30) Traffic is not held at a
+        crossing. A train stops the truck only when no vehicle is between
+        the truck and the crossing. Otherwise the train passes after the
+        truck has crossed. Holding the vehicles ahead would let a train stop
+        the truck behind a queue.
 - Later: Driving School finished, headlights as a control, realistic
   hiring and probation (the 11 decisions in its plan wait until then),
   each carrier's own home-time promise (it ships with realistic hiring),

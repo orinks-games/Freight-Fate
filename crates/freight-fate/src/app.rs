@@ -998,6 +998,25 @@ impl PlayerInputFrame<'_> {
         ))
     }
 
+    /// The agent server's `train` tool: act on the drive's trains.
+    pub fn stage_train(
+        &mut self,
+        action: &str,
+        signal: Option<&str>,
+        wait_s: Option<f64>,
+    ) -> Result<String, String> {
+        let state = self
+            .app
+            .state()
+            .ok_or_else(|| "not at the wheel: no screen is up".to_string())?;
+        let mut state = state.borrow_mut();
+        let drive = state
+            .as_any_mut()
+            .downcast_mut::<crate::states::driving::DrivingState>()
+            .ok_or_else(|| "not at the wheel (a menu or stop screen is up)".to_string())?;
+        drive.trip.stage_train(action, signal, wait_s)
+    }
+
     /// The agent server's `weather` tool, and `start_at`'s `weather` field:
     /// force the simulated sky (or free it with `None`) on every drive
     /// staged from here on, and on the drive under way when there is one,

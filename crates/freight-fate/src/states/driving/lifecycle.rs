@@ -312,6 +312,9 @@ impl DrivingState {
             return;
         }
         self.entered_once = true;
+        // A resumed or staged drive starts with every crossing idle, where
+        // the truck now is.
+        self.reset_trains();
         let truck_key = ctx
             .profile
             .as_ref()
