@@ -20,10 +20,20 @@ use crate::world::layers::Grid;
 ///   may block a road.
 pub fn add_federal(into: &mut Export, federal: &Export, report: &mut Report) {
     let fed_grid = grid_of(&federal.segments);
-    for seg in into.segments.iter_mut() {
+    // Which federal line each track runs with, and the federal lines a
+    // track calls heritage: every track of such a line is heritage too, so
+    // a spur beside a heritage line that takes the federal traffic runs no
+    // trains either.
+    let mut runs_with: Vec<(usize, usize)> = Vec::new();
+    let mut heritage_lines: HashMap<usize, String> = HashMap::new();
+    for (si, seg) in into.segments.iter_mut().enumerate() {
         let Some(fi) = same_line(seg, federal, &fed_grid) else {
             continue;
         };
+        runs_with.push((si, fi));
+        if let Some(h) = &seg.heritage {
+            heritage_lines.entry(fi).or_insert_with(|| h.clone());
+        }
         let f = &federal.segments[fi];
         report.federal_lines += 1;
         // A federal line is a corridor's centre; a track the map calls out
@@ -54,6 +64,12 @@ pub fn add_federal(into: &mut Export, federal: &Export, report: &mut Report) {
         }
         if seg.operator.is_none() {
             seg.operator = f.operator.clone();
+        }
+    }
+    for (si, fi) in runs_with {
+        let seg = &mut into.segments[si];
+        if seg.heritage.is_none() {
+            seg.heritage = heritage_lines.get(&fi).cloned();
         }
     }
 
@@ -163,6 +179,14 @@ pub fn add_federal(into: &mut Export, federal: &Export, report: &mut Report) {
                 .push((fc.id.clone(), side.id.clone(), ours.into(), w.into()));
         }
         linked.insert(side.id.clone());
+        // The map's level crossing is on a heritage track: the federal row
+        // is that track's crossing, whatever carrying track lies nearer.
+        let theirs = &into.crossings[i].segment;
+        if let Some(&ti) = into.segment_index.get(theirs) {
+            if into.segments[ti].heritage.is_some() {
+                fc.segment = theirs.clone();
+            }
+        }
         fc.map = Some(side);
     }
     let before = into.crossings.len();

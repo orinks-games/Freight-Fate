@@ -167,7 +167,10 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 ///
 /// 28: a corridor carries the railways its leg meets (`rail`): grade
 /// crossings, separations and track beside the road.
-pub const FORMAT_VERSION: u32 = 28;
+///
+/// 29: a leg's railways carry the passenger trains a day of each line that
+/// says (`passenger`).
+pub const FORMAT_VERSION: u32 = 29;
 
 const HEADER_LEN: usize = 32;
 

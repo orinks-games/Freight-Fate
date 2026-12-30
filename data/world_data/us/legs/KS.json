@@ -2125,15 +2125,15 @@
             "34.56 fra:906621B under 69.8 narn:364803 freight tracks=1 day=7 night=6 trains=read mph=60 speed=read op=UP",
             "64.75 fra:428354F under 55 narn:366248 freight tracks=1 day=7 night=6 trains=read mph=50 speed=read op=UP",
             "119.65 fra:006277S under 139.1 narn:352446 freight tracks=1 day=15 night=14 trains=read mph=70 speed=read op=BNSF",
-            "137.85 fra:006065N under 114.6 narn:372527 shared tracks=1 day=0 night=0 trains=read mph=79 speed=read op=BNSF"
+            "137.85 fra:006065N under 114.6 narn:372527 shared tracks=1 day=2 night=2 trains=derived mph=79 speed=read passenger=2 passenger_kind=assumed op=BNSF"
           ],
           "beside": [
             "21.1 24.85 right 536 | narn:357911 freight tracks=1 day=2 night=0 trains=derived mph=10 speed=derived op=SKOL | 22.19 gates sounded; 24.24 gates sounded",
             "44.8 47.15 left 1343 | narn:370286 freight tracks=1 day=6 night=5 trains=derived mph=50 speed=derived op=UP | 45.78 gates sounded; 46.85 passive sounded",
             "47.45 49.05 left 1076 | narn:370286 freight tracks=1 day=6 night=5 trains=derived mph=50 speed=derived op=UP | 47.87 gates sounded; 48.33 gates sounded; 48.42 gates sounded; 48.58 gates sounded; 48.83 gates sounded",
             "65.85 66.4 right 467 | narn:366248 freight tracks=1 day=7 night=6 trains=derived mph=50 speed=derived op=UP",
-            "136.4 137.25 right 2543 | narn:372527 shared tracks=1 day=0 night=0 trains=derived mph=79 speed=derived op=BNSF | 137.09 passive sounded",
-            "137.45 139 left 1355 | narn:365966 shared tracks=3 day=33 night=32 trains=derived mph=40 speed=derived op=BNSF | 137.45 gates sounded; 137.83 gates sounded; 138.08 gates sounded; 138.34 gates sounded; 138.42 gates sounded; 138.48 gates sounded; 138.56 gates sounded; 138.63 gates sounded; 138.69 gates sounded; 138.99 gates sounded; 138.99 gates sounded; 139 gates sounded"
+            "136.4 137.25 right 2543 | narn:372527 shared tracks=1 day=2 night=2 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 137.09 passive sounded",
+            "137.45 139 left 1355 | narn:365966 shared tracks=3 day=33 night=32 trains=derived mph=40 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 137.45 gates sounded; 137.83 gates sounded; 138.08 gates sounded; 138.34 gates sounded; 138.42 gates sounded; 138.48 gates sounded; 138.56 gates sounded; 138.63 gates sounded; 138.69 gates sounded; 138.99 gates sounded; 138.99 gates sounded; 139 gates sounded"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -5726,11 +5726,12 @@
             }
           ],
           "separations": [
-            "47.24 fra:007418C over 81.6 narn:365878 freight tracks=1 day=0 night=0 trains=read mph=10 speed=derived op=SKOL",
-            "54.36 fra:006912F under 108.8 narn:352870 freight tracks=1 day=0 night=0 trains=read mph=20 speed=derived op=SKOL",
+            "47.24 fra:007418C over 81.6 narn:365878 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=SKOL",
+            "54.36 fra:006912F under 108.8 narn:352870 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=SKOL",
             "94.64 fra:439429H over 72.1 narn:369846 freight tracks=1 day=7 night=6 trains=read mph=45 speed=read op=UP",
             "123.7 fra:927479H under 98.9 narn:365012 freight tracks=1 day=14 night=14 trains=read mph=70 speed=read op=BNSF",
-            "125.51 fra:006593P under 46.1 narn:536777 freight tracks=1 day=0 night=1 trains=read mph=10 speed=read op=ON"
+            "125.51 fra:006593P under 46.1 narn:536777 freight tracks=1 day=0 night=1 trains=read mph=10 speed=read op=ON",
+            "147.78 fra:005861U under 52.7 narn:349408 shared tracks=1 day=3 night=2 trains=read mph=35 speed=read op=BNSF"
           ],
           "beside": [
             "20.85 44.2 right 277 | narn:356030 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=SKOL | 22.15 gates sounded; 24.19 gates sounded; 25.43 passive sounded; 26.49 passive sounded; 27.56 passive sounded; 28.6 passive sounded; 29.66 passive sounded; 30.94 passive sounded; 31.27 passive sounded; 32.83 passive sounded; 33.9 gates sounded; 34.43 passive sounded; 34.92 gates sounded; 35.08 gates sounded; 36.42 passive sounded; 36.91 passive sounded; 37.91 gates sounded; 38.93 passive sounded; 40.22 passive sounded; 40.94 passive sounded; 41.94 gates sounded; 42.08 passive sounded; 43.05 passive sounded; 44.05 passive sounded"
@@ -7757,7 +7758,7 @@
             "34.41 fra:906621B under 69.9 narn:364803 freight tracks=1 day=7 night=6 trains=read mph=60 speed=read op=UP",
             "117.18 fra:009602W under 122.6 narn:368899 freight tracks=1 day=7 night=7 trains=read mph=70 speed=read op=BNSF",
             "136.71 fra:009278J under 78.7 narn:354828 freight tracks=1 day=4 night=4 trains=read mph=40 speed=read op=BNSF",
-            "136.76 fra:009343M under 88.5 narn:363106 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=BNSF"
+            "136.76 fra:009343M under 88.5 narn:363106 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=BNSF"
           ],
           "beside": [
             "21 24.75 right 544 | narn:357911 freight tracks=1 day=2 night=0 trains=derived mph=10 speed=derived op=SKOL | 22.09 gates sounded; 24.13 gates sounded",
@@ -11406,9 +11407,9 @@
         },
         "rail": {
           "beside": [
-            "1.1 25.65 left 222 | narn:367216 shared tracks=1 day=2 night=2 trains=derived mph=60 speed=derived op=BNSF | 2.1 gates quiet_zone; 3.12 gates sounded; 9.48 gates sounded; 18.74 gates sounded; 18.91 gates sounded; 19.05 gates sounded; 19.28 gates sounded; 19.74 passive sounded; 20.74 passive sounded; 23.08 passive sounded; 25.1 gates sounded",
-            "28.7 39.35 left 214 | narn:357494 shared tracks=1 day=2 night=2 trains=derived mph=79 speed=derived op=BNSF | 32.15 gates sounded; 34.7 passive sounded; 36.74 passive sounded; 38.4 gates sounded",
-            "49.5 52.55 left 1042 | narn:350337 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived op=BNSF | 52.26 gates sounded; 52.41 gates sounded"
+            "1.1 25.65 left 222 | narn:367216 shared tracks=1 day=2 night=2 trains=derived mph=60 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 2.1 gates quiet_zone; 3.12 gates sounded; 9.48 gates sounded; 18.74 gates sounded; 18.91 gates sounded; 19.05 gates sounded; 19.28 gates sounded; 19.74 passive sounded; 20.74 passive sounded; 23.08 passive sounded; 25.1 gates sounded",
+            "28.7 39.35 left 214 | narn:357494 shared tracks=1 day=2 night=2 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 32.15 gates sounded; 34.7 passive sounded; 36.74 passive sounded; 38.4 gates sounded",
+            "49.5 52.55 left 1042 | narn:350337 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 52.26 gates sounded; 52.41 gates sounded"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -12198,8 +12199,8 @@
             }
           ],
           "beside": [
-            "0.05 4.3 right 441 | narn:361413 shared tracks=2 day=3 night=3 trains=derived mph=60 speed=derived op=BNSF | 0.46 lights sounded",
-            "7.5 37.2 right 162 | narn:353285 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived op=BNSF | 7.65 gates sounded; 9.54 passive sounded; 10.72 passive sounded; 11.93 passive sounded; 13.67 passive sounded; 16.39 gates sounded; 16.86 gates sounded; 17.17 gates sounded; 18.24 gates sounded; 20.31 passive sounded; 21.33 passive sounded; 22.35 passive sounded; 23.4 gates sounded; 24.44 passive sounded; 25.46 passive sounded; 26.49 passive sounded; 27.53 passive sounded; 28.21 gates sounded; 28.58 gates sounded; 29.62 passive sounded; 30.65 passive sounded; 31.68 gates sounded; 32.71 passive sounded; 33.74 passive sounded; 34.75 passive sounded; 35.98 gates sounded; 36.49 gates sounded; 36.71 gates sounded; 36.73 passive sounded",
+            "0.05 4.3 right 441 | narn:361413 shared tracks=2 day=3 night=3 trains=derived mph=60 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 0.46 lights sounded",
+            "7.5 37.2 right 162 | narn:353285 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 7.65 gates sounded; 9.54 passive sounded; 10.72 passive sounded; 11.93 passive sounded; 13.67 passive sounded; 16.39 gates sounded; 16.86 gates sounded; 17.17 gates sounded; 18.24 gates sounded; 20.31 passive sounded; 21.33 passive sounded; 22.35 passive sounded; 23.4 gates sounded; 24.44 passive sounded; 25.46 passive sounded; 26.49 passive sounded; 27.53 passive sounded; 28.21 gates sounded; 28.58 gates sounded; 29.62 passive sounded; 30.65 passive sounded; 31.68 gates sounded; 32.71 passive sounded; 33.74 passive sounded; 34.75 passive sounded; 35.98 gates sounded; 36.49 gates sounded; 36.71 gates sounded; 36.73 passive sounded",
             "60.9 81.15 right 93 | narn:357103 freight tracks=1 day=3 night=2 trains=derived mph=25 speed=derived op=KO | 61.19 passive sounded; 61.31 lights sounded; 61.42 lights sounded; 61.64 passive sounded; 61.71 passive sounded; 61.73 passive unknown; 61.86 passive sounded; 61.9 lights sounded; 62.6 passive sounded; 63.11 passive sounded; 64.03 passive sounded; 64.52 passive sounded; 65.44 passive sounded; 65.97 passive sounded; 66.86 passive sounded; 67.39 passive sounded; 68.77 passive sounded; 69.96 passive sounded; 70.17 passive sounded; 70.29 lights sounded; 70.3 passive unknown; 70.56 passive sounded; 71.75 passive sounded; 71.86 passive sounded; 72.93 passive sounded; 74.11 passive sounded; 75.28 passive sounded; 76.47 passive sounded; 76.91 passive sounded; 77.46 passive sounded; 77.64 passive sounded; 78.84 passive sounded; 78.98 gates sounded"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
@@ -13041,8 +13042,8 @@
             }
           ],
           "beside": [
-            "0.05 4.25 right 444 | narn:361413 shared tracks=2 day=3 night=3 trains=derived mph=60 speed=derived op=BNSF | 0.45 lights sounded",
-            "7.45 36.75 right 162 | narn:353285 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived op=BNSF | 7.59 gates sounded; 9.46 passive sounded; 10.64 passive sounded; 11.84 passive sounded; 13.57 passive sounded; 16.26 gates sounded; 16.73 gates sounded; 17.04 gates sounded; 18.1 gates sounded; 20.15 passive sounded; 21.17 passive sounded; 22.17 passive sounded; 23.21 gates sounded; 24.24 passive sounded; 25.26 passive sounded; 26.28 passive sounded; 27.31 passive sounded; 27.99 gates sounded; 28.35 gates sounded; 29.39 passive sounded; 30.41 passive sounded; 31.43 gates sounded; 32.45 passive sounded; 33.47 passive sounded; 34.47 passive sounded; 35.53 gates sounded; 36.06 gates sounded; 36.28 gates sounded; 36.3 passive sounded",
+            "0.05 4.25 right 444 | narn:361413 shared tracks=2 day=3 night=3 trains=derived mph=60 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 0.45 lights sounded",
+            "7.45 36.75 right 162 | narn:353285 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 7.59 gates sounded; 9.46 passive sounded; 10.64 passive sounded; 11.84 passive sounded; 13.57 passive sounded; 16.26 gates sounded; 16.73 gates sounded; 17.04 gates sounded; 18.1 gates sounded; 20.15 passive sounded; 21.17 passive sounded; 22.17 passive sounded; 23.21 gates sounded; 24.24 passive sounded; 25.26 passive sounded; 26.28 passive sounded; 27.31 passive sounded; 27.99 gates sounded; 28.35 gates sounded; 29.39 passive sounded; 30.41 passive sounded; 31.43 gates sounded; 32.45 passive sounded; 33.47 passive sounded; 34.47 passive sounded; 35.53 gates sounded; 36.06 gates sounded; 36.28 gates sounded; 36.3 passive sounded",
             "103.5 104.25 right 307 | narn:347855 freight tracks=2 day=1 night=1 trains=derived mph=49 speed=derived op=UP | 104 gates sounded; 104.2 gates sounded"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
@@ -14614,19 +14615,19 @@
             "112.09 fra:008955F under 146.8 narn:348819 shared tracks=1 day=3 night=3 trains=read mph=79 speed=read op=BNSF",
             "112.13 fra:605247D under 146.8 narn:366494 freight tracks=1 day=7 night=7 trains=read mph=70 speed=read op=UP",
             "137.54 fra:445244P under 29.7 narn:355374 freight tracks=1 day=4 night=2 trains=read mph=40 speed=read op=KO",
-            "160.9 fra:670148E under 89.9 narn:346198 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=BNSF",
+            "160.9 fra:670148E under 89.9 narn:346198 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=BNSF",
             "162.59 fra:595027C under 48 narn:349633 freight tracks=1 day=4 night=3 trains=read mph=20 speed=read op=UP",
             "162.75 fra:439349P under 67.3 narn:350440 freight tracks=1 day=3 night=2 trains=read mph=10 speed=read op=UP",
             "166.81 fra:009274G over 89.6 narn:353860 freight tracks=1 day=14 night=13 trains=read mph=40 speed=read op=BNSF"
           ],
           "beside": [
-            "0.05 4.3 right 458 | narn:361413 shared tracks=2 day=3 night=3 trains=derived mph=60 speed=derived op=BNSF | 0.46 lights sounded",
-            "7.5 35.95 right 154 | narn:353285 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived op=BNSF | 7.64 gates sounded; 9.52 passive sounded; 10.7 passive sounded; 11.91 passive sounded; 13.64 passive sounded; 16.35 gates sounded; 16.83 gates sounded; 17.12 gates sounded; 18.2 gates sounded; 20.26 passive sounded; 21.29 passive sounded; 22.3 passive sounded; 23.35 gates sounded; 24.38 passive sounded; 25.4 passive sounded; 26.43 passive sounded; 27.47 passive sounded; 28.15 gates sounded; 28.51 gates sounded; 29.56 passive sounded; 30.58 passive sounded; 31.61 gates sounded; 32.63 passive sounded; 33.66 passive sounded; 34.67 passive sounded; 35.71 gates sounded",
-            "37.3 38.9 left 2074 | narn:355061 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived op=BNSF | 38.04 passive sounded",
-            "39.95 41.9 left 2328 | narn:355061 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived op=BNSF",
-            "46.3 51.7 left 1148 | narn:531013 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived op=BNSF | 46.35 gates sounded; 47.25 gates sounded; 48.26 passive sounded; 49.25 passive sounded; 50.25 passive sounded; 51.25 passive sounded",
-            "54.95 61.7 left 828 | narn:361848 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived op=BNSF | 55.56 passive sounded; 56.57 passive sounded; 57.57 passive sounded; 58.57 passive sounded; 59.55 passive sounded; 60.54 passive sounded; 61.54 gates sounded",
-            "85.4 91.35 left 1228 | narn:366035 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived op=BNSF | 85.63 passive sounded; 86.63 passive sounded; 87.51 passive sounded; 87.63 lights sounded; 88.63 passive sounded; 89.62 gates sounded; 90.62 passive sounded",
+            "0.05 4.3 right 458 | narn:361413 shared tracks=2 day=3 night=3 trains=derived mph=60 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 0.46 lights sounded",
+            "7.5 35.95 right 154 | narn:353285 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 7.64 gates sounded; 9.52 passive sounded; 10.7 passive sounded; 11.91 passive sounded; 13.64 passive sounded; 16.35 gates sounded; 16.83 gates sounded; 17.12 gates sounded; 18.2 gates sounded; 20.26 passive sounded; 21.29 passive sounded; 22.3 passive sounded; 23.35 gates sounded; 24.38 passive sounded; 25.4 passive sounded; 26.43 passive sounded; 27.47 passive sounded; 28.15 gates sounded; 28.51 gates sounded; 29.56 passive sounded; 30.58 passive sounded; 31.61 gates sounded; 32.63 passive sounded; 33.66 passive sounded; 34.67 passive sounded; 35.71 gates sounded",
+            "37.3 38.9 left 2074 | narn:355061 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 38.04 passive sounded",
+            "39.95 41.9 left 2328 | narn:355061 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF",
+            "46.3 51.7 left 1148 | narn:531013 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 46.35 gates sounded; 47.25 gates sounded; 48.26 passive sounded; 49.25 passive sounded; 50.25 passive sounded; 51.25 passive sounded",
+            "54.95 61.7 left 828 | narn:361848 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 55.56 passive sounded; 56.57 passive sounded; 57.57 passive sounded; 58.57 passive sounded; 59.55 passive sounded; 60.54 passive sounded; 61.54 gates sounded",
+            "85.4 91.35 left 1228 | narn:366035 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 85.63 passive sounded; 86.63 passive sounded; 87.51 passive sounded; 87.63 lights sounded; 88.63 passive sounded; 89.62 gates sounded; 90.62 passive sounded",
             "112.4 116.2 left 313 | narn:366494 freight tracks=1 day=7 night=6 trains=derived mph=70 speed=derived op=UP | 112.55 gates sounded; 113.85 gates sounded; 115.07 gates sounded; 115.72 gates sounded",
             "122.45 137.5 left 224 | narn:354193 freight tracks=1 day=2 night=0 trains=derived mph=40 speed=derived op=KO | 123.05 passive sounded; 124.24 passive sounded; 125.34 passive sounded; 126.41 gates sounded; 126.55 passive sounded; 126.72 gates sounded; 127.84 passive sounded; 129.02 passive sounded; 130.2 passive sounded; 131.36 passive sounded; 131.6 gates sounded; 132.18 gates sounded; 132.43 lights sounded; 132.63 gates sounded; 133.66 passive sounded; 134.72 passive sounded; 135.77 passive sounded; 136.79 passive sounded",
             "137.55 138.55 right 1325 | narn:355374 freight tracks=1 day=4 night=2 trains=derived mph=40 speed=derived op=KO | 137.83 passive sounded; 138.47 gates sounded",
@@ -16039,9 +16040,9 @@
             "84.61 fra:818531K under 100.8 narn:349420 freight tracks=1 day=2 night=2 trains=read mph=45 speed=read op=UP"
           ],
           "beside": [
-            "0.1 2.1 left 1329 | narn:528075 shared tracks=2 day=25 night=24 trains=derived mph=70 speed=derived op=BNSF",
-            "5.9 12.7 left 370 | narn:352972 shared tracks=3 day=28 night=28 trains=derived mph=79 speed=derived op=BNSF | 6.69 gates sounded; 6.69 gates sounded; 7.17 gates sounded; 7.17 gates sounded; 7.65 gates sounded; 7.65 gates sounded; 8.15 passive sounded; 8.15 passive sounded; 8.45 passive sounded; 8.45 passive sounded; 8.65 passive sounded; 8.65 passive sounded; 9.63 gates sounded; 9.63 gates sounded; 10.63 passive sounded; 10.63 passive sounded; 11.66 gates sounded; 11.66 gates sounded",
-            "19.4 20.6 left 1364 | narn:528074 shared tracks=1 day=12 night=12 trains=derived mph=79 speed=derived op=BNSF | 19.71 gates sounded"
+            "0.1 2.1 left 1329 | narn:528075 shared tracks=2 day=25 night=24 trains=derived mph=70 speed=derived passenger=2 passenger_kind=assumed op=BNSF",
+            "5.9 12.7 left 370 | narn:352972 shared tracks=3 day=28 night=28 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 6.69 gates sounded; 6.69 gates sounded; 7.17 gates sounded; 7.17 gates sounded; 7.65 gates sounded; 7.65 gates sounded; 8.15 passive sounded; 8.15 passive sounded; 8.45 passive sounded; 8.45 passive sounded; 8.65 passive sounded; 8.65 passive sounded; 9.63 gates sounded; 9.63 gates sounded; 10.63 passive sounded; 10.63 passive sounded; 11.66 gates sounded; 11.66 gates sounded",
+            "19.4 20.6 left 1364 | narn:528074 shared tracks=1 day=12 night=12 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 19.71 gates sounded"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -17705,11 +17706,11 @@
           "separations": [
             "4.8 fra:006098B under 61.1 narn:366160 shared tracks=1 day=15 night=15 trains=read mph=79 speed=read op=BNSF",
             "37.8 fra:009530V under 140.5 narn:371394 freight tracks=1 day=6 night=6 trains=read mph=70 speed=read op=BNSF",
-            "61.32 fra:439301M under 46.5 narn:370073 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP",
+            "61.32 fra:439301M under 46.5 narn:370073 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=UP",
             "89.84 fra:009276V over 91 narn:353860 freight tracks=1 day=4 night=4 trains=read mph=40 speed=read op=BNSF"
           ],
           "beside": [
-            "0.15 2.15 left 1328 | narn:528075 shared tracks=2 day=25 night=24 trains=derived mph=70 speed=derived op=BNSF",
+            "0.15 2.15 left 1328 | narn:528075 shared tracks=2 day=25 night=24 trains=derived mph=70 speed=derived passenger=2 passenger_kind=assumed op=BNSF",
             "38.4 39.4 left 2253 | narn:371394 freight tracks=2 day=7 night=7 trains=derived mph=70 speed=derived op=BNSF",
             "52.05 53.6 left 1827 | narn:365338 freight tracks=1 day=20 night=20 trains=derived mph=70 speed=derived op=BNSF | 52.88 gates sounded"
           ],
@@ -18639,7 +18640,7 @@
             }
           ],
           "separations": [
-            "97.94 fra:814343G under 44.6 narn:368628 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP"
+            "97.94 fra:814343G under 44.6 narn:368628 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=UP"
           ],
           "beside": [
             "3.15 5.95 left 2614 | narn:360037 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=GCW | 3.92 passive sounded; 4.93 passive sounded; 5.94 passive sounded",
@@ -19777,10 +19778,10 @@
           "beside": [
             "1.75 2.35 right 2615 | narn:360037 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=GCW | 2.26 lights sounded",
             "5 6 right 1769 | narn:371945 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=GCW | 5.25 passive sounded",
-            "11.05 12.5 left 2242 | narn:358357 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived op=BNSF",
-            "17.35 19 left 1126 | narn:519711 shared tracks=1 day=2 night=2 trains=derived mph=79 speed=derived op=BNSF",
-            "20.4 23.45 left 1949 | narn:519711 shared tracks=1 day=2 night=2 trains=derived mph=79 speed=derived op=BNSF | 23.44 passive sounded",
-            "40.15 67.8 left 159 | narn:364508 shared tracks=1 day=2 night=2 trains=derived mph=79 speed=derived op=BNSF | 45.59 gates sounded; 46.11 gates sounded; 47.62 gates sounded; 50.71 gates sounded; 51.3 gates sounded; 65.84 gates sounded"
+            "11.05 12.5 left 2242 | narn:358357 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF",
+            "17.35 19 left 1126 | narn:519711 shared tracks=1 day=2 night=2 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF",
+            "20.4 23.45 left 1949 | narn:519711 shared tracks=1 day=2 night=2 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 23.44 passive sounded",
+            "40.15 67.8 left 159 | narn:364508 shared tracks=1 day=2 night=2 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 45.59 gates sounded; 46.11 gates sounded; 47.62 gates sounded; 50.71 gates sounded; 51.3 gates sounded; 65.84 gates sounded"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -21263,7 +21264,7 @@
             }
           ],
           "separations": [
-            "39.97 fra:981158U under 64.2 narn:368978 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=KO",
+            "39.97 fra:981158U under 64.2 narn:368978 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=KO",
             "55.85 fra:975879F under 139.8 narn:370028 freight tracks=1 day=3 night=2 trains=read mph=20 speed=read op=KO",
             "60.06 fra:009832X under 19.8 narn:348601 freight tracks=1 day=3 night=2 trains=read mph=25 speed=read op=KO"
           ],
@@ -21272,7 +21273,7 @@
             "31.25 36.9 left 2608 | narn:355438 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=KO | 31.72 passive sounded; 32.23 lights sounded; 33.24 passive sounded; 34.25 passive sounded; 35.26 gates sounded; 36.27 passive sounded",
             "52.7 55.65 right 920 | narn:370028 freight tracks=1 day=3 night=2 trains=derived mph=20 speed=derived op=KO | 52.76 passive sounded; 53.87 passive sounded; 55.28 passive sounded",
             "59 60.05 left 1052 | narn:348601 freight tracks=1 day=3 night=2 trains=derived mph=20 speed=derived op=KO | 59.15 gates sounded; 59.41 passive sounded; 59.46 passive sounded; 59.52 passive sounded; 59.59 passive sounded; 59.66 gates sounded; 59.67 passive sounded; 59.92 passive sounded",
-            "60.1 60.6 right 311 | narn:360579 shared tracks=2 day=3 night=3 trains=derived mph=30 speed=derived op=BNSF | 60.16 gates sounded; 60.45 gates sounded; 60.45 gates sounded; 60.56 gates sounded; 60.57 gates sounded"
+            "60.1 60.6 right 311 | narn:360579 shared tracks=2 day=3 night=3 trains=derived mph=30 speed=derived passenger=2 passenger_kind=assumed op=BNSF | 60.16 gates sounded; 60.45 gates sounded; 60.45 gates sounded; 60.56 gates sounded; 60.57 gates sounded"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -24177,7 +24178,8 @@
         "rail": {
           "separations": [
             "24.01 fra:815133V under 42.6 narn:369800 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=UP",
-            "101 fra:814343G under 44.6 narn:368628 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP"
+            "85.16 fra:815055R under 126.6 narn:362155 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=UP",
+            "101 fra:814343G under 44.6 narn:368628 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=UP"
           ],
           "beside": [
             "24.3 25.15 right 1946 | narn:369800 freight tracks=1 day=1 night=1 trains=derived mph=49 speed=derived op=UP | 24.81 passive sounded",
@@ -25416,10 +25418,10 @@
           ],
           "separations": [
             "24.16 fra:602950H under 132 narn:353587 freight tracks=1 day=7 night=7 trains=read mph=70 speed=read op=UP",
-            "25.76 fra:445513E under 77.2 narn:361081 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=KO",
+            "25.76 fra:445513E under 77.2 narn:361081 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=KO",
             "31.14 fra:602937U under 56.6 narn:358936 freight tracks=1 day=7 night=7 trains=read mph=70 speed=read op=UP",
             "31.31 fra:010489C under 74.1 narn:349998 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=KO",
-            "60.9 fra:429002D under 73.6 narn:373888 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP"
+            "60.9 fra:429002D under 73.6 narn:373888 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=UP"
           ],
           "beside": [
             "2 5.35 right 670 | narn:371119 freight tracks=1 day=7 night=7 trains=derived mph=70 speed=derived op=UP | 2.21 gates sounded; 2.72 gates sounded",
@@ -26279,10 +26281,10 @@
         },
         "rail": {
           "separations": [
-            "1.39 fra:445300U under 90.1 narn:366010 freight tracks=1 day=0 night=0 trains=read mph=20 speed=derived op=KO",
+            "1.39 fra:445300U under 90.1 narn:366010 freight tracks=1 day=4 night=2 trains=derived mph=20 speed=derived op=KO",
             "1.47 fra:605268W under 89.2 narn:359110 freight tracks=1 day=7 night=7 trains=read mph=30 speed=read op=UP",
             "22.37 fra:445244P under 29.7 narn:355374 freight tracks=1 day=4 night=2 trains=read mph=40 speed=read op=KO",
-            "45.87 fra:670148E under 89.9 narn:346198 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=BNSF",
+            "45.87 fra:670148E under 89.9 narn:346198 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=BNSF",
             "47.56 fra:595027C under 48 narn:349633 freight tracks=1 day=4 night=3 trains=read mph=20 speed=read op=UP",
             "47.73 fra:439349P under 67.3 narn:350440 freight tracks=1 day=3 night=2 trains=read mph=10 speed=read op=UP",
             "51.81 fra:009274G over 89.6 narn:353860 freight tracks=1 day=14 night=13 trains=read mph=40 speed=read op=BNSF"
@@ -29553,7 +29555,7 @@
           "beside": [
             "0.65 1.35 left 532 | narn:364655 freight tracks=2 day=19 night=18 trains=derived mph=40 speed=derived op=UP",
             "31.05 35.85 right 647 | narn:356221 freight tracks=2 day=3 night=2 trains=derived mph=10 speed=derived op=UP",
-            "36.25 37.3 right 175 | narn:360535 freight tracks=2 day=10 night=10 trains=assumed mph=50 speed=assumed op=KCTL"
+            "36.25 37.3 right 175 | narn:360535 freight tracks=2 day=9 night=9 trains=assumed mph=50 speed=assumed op=KCTL"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -38191,7 +38193,7 @@
             }
           ],
           "separations": [
-            "2.86 fra:011366U under 109.9 narn:365733 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=KO",
+            "2.86 fra:011366U under 109.9 narn:365733 freight tracks=1 day=2 night=0 trains=derived mph=10 speed=read op=KO",
             "13.5 fra:011387M under 38.1 narn:358875 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=KO",
             "57.92 fra:814558F under 38.4 narn:359270 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=UP",
             "83.09 fra:814306E under 135.1 narn:367326 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=UP"
@@ -40609,7 +40611,7 @@
             }
           ],
           "separations": [
-            "4.3 fra:429001W under 67.9 narn:373888 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP",
+            "4.3 fra:429001W under 67.9 narn:373888 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=UP",
             "34.12 fra:010489C under 74.2 narn:349998 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=KO",
             "34.3 fra:602937U under 56.3 narn:358936 freight tracks=1 day=7 night=7 trains=read mph=70 speed=read op=UP",
             "63.05 fra:009174C under 53.3 narn:355016 shared tracks=1 day=14 night=13 trains=read mph=79 speed=read op=BNSF",
@@ -41792,8 +41794,8 @@
         },
         "rail": {
           "beside": [
-            "1.7 4.15 left 2302 | narn:369300 shared tracks=1 day=3 night=2 trains=derived mph=79 speed=derived op=BNSF",
-            "56.9 58.9 right 1328 | narn:528075 shared tracks=2 day=25 night=24 trains=derived mph=70 speed=derived op=BNSF"
+            "1.7 4.15 left 2302 | narn:369300 shared tracks=1 day=3 night=2 trains=derived mph=79 speed=derived passenger=2 passenger_kind=assumed op=BNSF",
+            "56.9 58.9 right 1328 | narn:528075 shared tracks=2 day=25 night=24 trains=derived mph=70 speed=derived passenger=2 passenger_kind=assumed op=BNSF"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -48115,7 +48117,7 @@
             "63.74 fra:922119T under 90 narn:373556 freight tracks=1 day=5 night=4 trains=read mph=60 speed=read op=UP",
             "98.82 fra:432889L under 136.2 narn:369353 freight tracks=1 day=5 night=4 trains=read mph=60 speed=read op=UP",
             "117.51 fra:816154S under 70.4 narn:347999 freight tracks=1 day=5 night=4 trains=read mph=50 speed=read op=UP",
-            "118.61 fra:972590G under 123 narn:365140 freight tracks=1 day=0 night=0 trains=read mph=25 speed=read op=PVTX"
+            "118.61 fra:972590G under 123 narn:365140 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=read op=PVTX"
           ],
           "beside": [
             "1.1 4.05 right 261 | narn:350503 freight tracks=1 day=9 night=9 trains=derived mph=70 speed=derived op=UP | 1.17 gates sounded; 1.24 passive sounded; 1.25 passive sounded; 2.49 gates sounded",
@@ -52900,10 +52902,10 @@
         "rail": {
           "separations": [
             "0.06 fra:009275N over 89.6 narn:353860 freight tracks=1 day=14 night=13 trains=read mph=40 speed=read op=BNSF",
-            "28.28 fra:439301M under 46.7 narn:370073 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP",
+            "28.28 fra:439301M under 46.7 narn:370073 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=UP",
             "50.91 fra:009530V under 140.5 narn:371394 freight tracks=1 day=6 night=6 trains=read mph=70 speed=read op=BNSF",
             "82.73 fra:006098B under 60.9 narn:366160 shared tracks=1 day=15 night=15 trains=read mph=79 speed=read op=BNSF",
-            "88.75 fra:006063A under 145.4 narn:372527 shared tracks=1 day=0 night=0 trains=read mph=79 speed=read op=BNSF",
+            "88.75 fra:006063A under 145.4 narn:372527 shared tracks=1 day=2 night=2 trains=derived mph=79 speed=read passenger=2 passenger_kind=assumed op=BNSF",
             "106.44 fra:006277S under 138.7 narn:352446 freight tracks=1 day=15 night=14 trains=read mph=70 speed=read op=BNSF",
             "172.79 fra:663588D under 137.3 narn:351598 freight tracks=1 day=4 night=4 trains=read mph=60 speed=read op=BNSF",
             "190.23 fra:663545K under 42.8 narn:368683 freight tracks=1 day=3 night=3 trains=read mph=30 speed=read op=BNSF"

@@ -85,6 +85,11 @@ pub struct LineOut {
     pub day: f64,
     pub night: f64,
     pub trains_kind: Confidence,
+    /// Of the day's trains, how many carry passengers, where the source
+    /// gives it.
+    pub passenger: Option<f64>,
+    /// How `passenger` is known.
+    pub passenger_kind: Confidence,
     pub speed_mph: f64,
     pub speed_kind: Confidence,
     pub operator: String,
@@ -271,10 +276,29 @@ pub fn line_facts(seg: &Segment, at: Option<&Crossing>) -> LineOut {
             .trains_per_day
             .as_ref()
             .filter(|t| t.day.is_some() || t.night.is_some()));
-    let (day, night, trains_kind) = match counts {
-        Some(t) => (t.day.unwrap_or(0.0), t.night.unwrap_or(0.0), t.kind),
-        None => (dd, dn, Confidence::Assumed),
+    let own = at
+        .and_then(|c| c.trains_per_day.as_ref())
+        .is_some_and(|t| t.day.is_some() || t.night.is_some());
+    let (mut day, mut night, trains_kind, passenger) = match counts {
+        Some(t) => (
+            t.day.unwrap_or(0.0),
+            t.night.unwrap_or(0.0),
+            t.kind,
+            t.passenger,
+        ),
+        None => (dd, dn, Confidence::Assumed, None),
     };
+    let passenger_kind = counts.and_then(|t| t.passenger_kind).unwrap_or(trains_kind);
+    // An assumed count never makes a crossing at grade block: it blocks on
+    // its own row's count, or one derived from counted rows on its line
+    // (director's ruling, 2026-12-30). Transport Canada's counts are
+    // assumed only in their day and night split, so they stand.
+    let class_assumed = counts
+        .is_none_or(|t| t.kind == Confidence::Assumed && !t.source.contains("Transport Canada"));
+    if at.is_some_and(|c| c.position == Position::AtGrade) && !own && class_assumed {
+        day = 0.0;
+        night = 0.0;
+    }
     let speed = at
         .and_then(|c| c.max_speed_kmh)
         .filter(|v| *v > 0.0)
@@ -289,10 +313,16 @@ pub fn line_facts(seg: &Segment, at: Option<&Crossing>) -> LineOut {
         Some((kmh, k)) => (kmh_to_mph(kmh), k),
         None => (dmph, Confidence::Assumed),
     };
+    // A heritage or tourist line runs no simulated trains; the record stays,
+    // its line out of use with the source named, like a disused one.
+    let (traffic, conflict) = match &seg.heritage {
+        Some(h) => ("out_of_use", Some(h.clone())),
+        None => (seg.traffic.name(), None),
+    };
     LineOut {
         track: line_key(seg),
         segment: seg.id.clone(),
-        traffic: seg.traffic.name(),
+        traffic,
         traffic_kind: seg.traffic_kind,
         traffic_confidence: seg.traffic_confidence.clone(),
         tracks: at
@@ -302,11 +332,13 @@ pub fn line_facts(seg: &Segment, at: Option<&Crossing>) -> LineOut {
         day,
         night,
         trains_kind,
+        passenger,
+        passenger_kind,
         speed_mph,
         speed_kind,
         operator: seg.operator.clone().unwrap_or_default(),
         probe: (0.0, 0.0),
-        conflict: None,
+        conflict,
     }
 }
 
@@ -480,7 +512,10 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                 verdict,
                 reason,
             };
-            if !seg.traffic.carries_trains() {
+            // A federal row on a heritage track is kept with no trains and
+            // the source named, like one on a disused track.
+            let heritage_row = seg.heritage.is_some() && !c.id.starts_with("ov");
+            if !seg.traffic.carries_trains() && !heritage_row {
                 if near {
                     out.rows.push(row(
                         "left off",
@@ -517,14 +552,53 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
             } else {
                 CROSS_TOL_M
             };
-            // The segment's own crossing of the road nearest the record.
+            // The segment's own crossing of the road nearest the record; if
+            // it has none in reach, the same named line's, since a track is
+            // split into segments where roads meet it and the leg's line can
+            // lie off the real road.
+            let own_hit = inters
+                .iter()
+                .filter(|it| it.seg == si as usize)
+                .map(|it| dist(it.xy, p))
+                .min_by(f64::total_cmp)
+                .is_some_and(|d| d <= tol);
+            let same_line = |other: usize| {
+                let o = &export.segments[other];
+                other == si as usize
+                    || (!own_hit
+                        && seg.name.as_deref().is_some_and(|n| !n.is_empty())
+                        && o.name == seg.name
+                        && o.operator == seg.operator)
+            };
             let hit = inters
                 .iter_mut()
-                .filter(|it| it.seg == si as usize)
+                .filter(|it| same_line(it.seg))
                 .map(|it| (dist(it.xy, p), it))
                 .min_by(|a, b| a.0.total_cmp(&b.0));
             let far_m = |d: f64| at_grade && d > CROSS_TOL_M;
-            let Some((hit_m, hit)) = hit.filter(|(d, _)| *d <= tol) else {
+            // With no crossing of the road in reach, a federal row at grade
+            // is placed by the map's own level crossing paired with it: an
+            // OpenStreetMap node within NODE_AT_RECORD_M of the row and
+            // ON_CARRIAGEWAY_M of the leg's line. The track is drawn off,
+            // not the road.
+            let mut node_inter = Inter {
+                seg: si as usize,
+                seg_m: 0.0,
+                at_mi: 0.0,
+                xy: (0.0, 0.0),
+                angle: 90.0,
+                explained: false,
+            };
+            let mut node_note: Option<String> = None;
+            let found = match hit.filter(|(d, _)| *d <= tol) {
+                Some(h) => Some(h),
+                None => node_place(c, seg, &road, &plane, p).map(|(inter, note)| {
+                    node_inter = inter;
+                    node_note = Some(note);
+                    (0.0, &mut node_inter)
+                }),
+            };
+            let Some((hit_m, hit)) = found else {
                 if near {
                     let tol = if at_grade { CROSS_TOL_M } else { tol };
                     out.rows.push(row(
@@ -667,7 +741,11 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                     } else {
                         format!("road matched by {}", m.describe())
                     };
-                    out.rows.push(row("crossing", reason, at_mi));
+                    let reason = match &node_note {
+                        Some(n) => format!("{reason}; {n}"),
+                        None => reason,
+                    };
+                    out.rows.push(row("crossing", reason.clone(), at_mi));
                     // The road's piece through the crossing and one either
                     // side: the archive's points can lie further apart than
                     // the reach.
@@ -686,7 +764,13 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         angle_deg: (angle * 10.0).round() / 10.0,
                         line,
                         road: road_text(c),
-                        matched: tc_note(c, m.describe()),
+                        matched: tc_note(
+                            c,
+                            match &node_note {
+                                Some(n) => format!("{}; {n}", m.describe()),
+                                None => m.describe(),
+                            },
+                        ),
                         other_carriageway,
                         cross_at,
                         near_road: near_span
@@ -800,6 +884,60 @@ fn derived_reason(seg: &Segment, it: &Inter) -> &'static str {
 }
 
 /// A line's identity across its short pieces: operator and line name.
+/// Where the map's level crossing paired with a federal row at grade
+/// places it on the leg, when the row's track meets the leg nowhere near:
+/// the node, an OpenStreetMap level crossing, must lie within
+/// [`super::osm_state::ON_CARRIAGEWAY_M`] of the leg's line and
+/// [`super::osm_state::NODE_AT_RECORD_M`] of the row. Returns the place and
+/// how it was found.
+fn node_place(
+    c: &Crossing,
+    seg: &Segment,
+    road: &Road,
+    plane: &Plane,
+    rec: (f64, f64),
+) -> Option<(Inter, String)> {
+    use super::osm_state::{NODE_AT_RECORD_M, ON_CARRIAGEWAY_M};
+    if c.position != Position::AtGrade || c.id.starts_with("ov") {
+        return None;
+    }
+    let m = c.map.as_ref()?;
+    let node = m.osm_node?;
+    let xy = plane.xy(m.at.0, m.at.1);
+    let from_rec = dist(xy, rec);
+    let (on, mile, i) = road.project(xy);
+    if on > ON_CARRIAGEWAY_M || from_rec > NODE_AT_RECORD_M || road.xy.len() < 2 {
+        return None;
+    }
+    let track: Vec<(f64, f64)> = seg.line.iter().map(|q| plane.xy(q[0], q[1])).collect();
+    let angle = if track.len() >= 2 {
+        let (_, j, _, _) = nearest_on(&track, xy);
+        let j = j.min(track.len() - 2);
+        let k = i.min(road.xy.len() - 2);
+        crossing_angle(
+            heading(road.xy[k], road.xy[k + 1]),
+            heading(track[j], track[j + 1]),
+        )
+    } else {
+        90.0
+    };
+    Some((
+        Inter {
+            seg: 0,
+            seg_m: 0.0,
+            at_mi: mile,
+            xy,
+            angle,
+            explained: false,
+        },
+        format!(
+            "position derived from the map's level crossing (OpenStreetMap node {node}) \
+             {from_rec:.0} m from the record and {on:.0} m from the leg's line, since the track \
+             is drawn off here"
+        ),
+    ))
+}
+
 pub(super) fn line_key(s: &Segment) -> String {
     match (&s.operator, &s.name) {
         (Some(o), Some(n)) if !n.is_empty() => format!("{o}|{n}"),

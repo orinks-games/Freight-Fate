@@ -131,3 +131,84 @@ fn reversing_the_road_flips_the_side_only() {
     let total = fwd.total_mi();
     assert!((a.crossings[0].at_mi - (total - b.crossings[1].at_mi)).abs() < 0.01);
 }
+
+/// A crossing at grade blocks only on its own row's count or one derived
+/// from counted rows on its line: a line's assumed count (no row counts
+/// it) gives a crossing with no count of its own no trains. A row that says
+/// 0 and 0 keeps its 0.
+#[test]
+fn an_assumed_line_count_never_makes_a_crossing_block() {
+    use super::export::{read_region, Export};
+    use super::matching::line_facts;
+    let mut e = Export::default();
+    let text = [
+        serde_json::json!({"t":"segment","id":"narn:1","region":"US-ZZ",
+            "line":[[0.49,0.51],[0.51,0.51]],"traffic":"freight","usage":"main","tracks":2,
+            "trains_per_day":{"day":9,"night":9,"kind":"assumed","passenger":null,
+                "source":"no at-grade row counts this line; assumed for a main line: test"},
+            "source":{"key":"narn","id":"1"},"verified":"2026-10-19","confidence":"derived",
+            "licence":"public-domain"}),
+        serde_json::json!({"t":"crossing","id":"fra:1","region":"US-ZZ","lat":0.5,"lon":0.51,
+            "segment":"narn:1","at_m":0,"position":"at_grade","access":"public",
+            "purpose":"highway","road":{"name":"X","ref":null,"class":null,"osm_way":null},
+            "warning":["gates"],"horn":"sounded","trains_per_day":null,
+            "source":{"key":"fra","id":"1"},"verified":"2026-10-09","confidence":"read",
+            "licence":"public-domain"}),
+        serde_json::json!({"t":"crossing","id":"fra:2","region":"US-ZZ","lat":0.5,"lon":0.51,
+            "segment":"narn:1","at_m":0,"position":"rail_over","access":"public",
+            "purpose":"highway","road":{"name":"X","ref":null,"class":null,"osm_way":null},
+            "warning":[],"horn":"sounded","trains_per_day":null,
+            "source":{"key":"fra","id":"2"},"verified":"2026-10-09","confidence":"read",
+            "licence":"public-domain"}),
+        serde_json::json!({"t":"crossing","id":"fra:3","region":"US-ZZ","lat":0.5,"lon":0.51,
+            "segment":"narn:1","at_m":0,"position":"at_grade","access":"public",
+            "purpose":"highway","road":{"name":"X","ref":null,"class":null,"osm_way":null},
+            "warning":["gates"],"horn":"sounded",
+            "trains_per_day":{"day":0,"night":0,"kind":"read","source":"FRA"},
+            "source":{"key":"fra","id":"3"},"verified":"2026-10-09","confidence":"read",
+            "licence":"public-domain"}),
+    ]
+    .iter()
+    .map(|v| v.to_string())
+    .collect::<Vec<_>>()
+    .join("\n");
+    read_region("US-ZZ", &text, &mut e);
+    assert!(e.refused.is_empty(), "{:?}", e.refused);
+    let seg = &e.segments[0];
+    let at = |id: &str| e.crossings.iter().find(|c| c.id == id).unwrap();
+    let grade = line_facts(seg, Some(at("fra:1")));
+    assert_eq!((grade.day, grade.night), (0.0, 0.0), "{grade:?}");
+    let over = line_facts(seg, Some(at("fra:2")));
+    assert_eq!((over.day, over.night), (9.0, 9.0), "heard over the road");
+    let zero = line_facts(seg, Some(at("fra:3")));
+    assert_eq!(
+        (zero.day, zero.night, zero.trains_kind.name()),
+        (0.0, 0.0, "read")
+    );
+}
+
+#[test]
+fn a_silent_separated_row_and_the_assumed_table() {
+    use super::sample::{assumed_counts, silent_count, ASSUMED_COUNTS};
+    assert!(silent_count("RR Over", 0.0, 0.0));
+    assert!(
+        !silent_count("At Grade", 0.0, 0.0),
+        "a 0 at grade is a reading"
+    );
+    assert!(!silent_count("RR Under", 3.0, 4.0));
+    // Passenger trains only where the rail layer marks passenger service.
+    assert_eq!(
+        assumed_counts("main", &["intercity", "commuter"]).0,
+        "passenger"
+    );
+    assert_eq!(assumed_counts("main", &["tourist"]).0, "main");
+    assert_eq!(assumed_counts("branch", &[]).3, None);
+    for row in ASSUMED_COUNTS {
+        assert!(
+            row.4.contains("median"),
+            "{}: every figure has a source",
+            row.0
+        );
+        assert_eq!(row.3.is_some(), row.0 == "passenger");
+    }
+}
