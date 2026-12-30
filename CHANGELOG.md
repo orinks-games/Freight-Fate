@@ -228,6 +228,7 @@
 - **The engine no longer revs back up during the last automatic downshift of a hard stop.**
 - **The automatic transmission holds a steadier gear on slow downhill bends.** Cruise eases the engine brake if it slows you too much.
 - **Air horns now vary by truck.** The rig keeps its familiar horn. Other truck families use three new recordings.
+- **A hazard no longer strikes early when tire debris or an animal is called with it.** You keep its full braking time.
 - **The engine brake sounds steadier on a long descent.** Closing the window softens the exhaust growl.
 - **Passing traffic has less hiss.** Cars in the next lane fade as they pull ahead. The sound of wind around the cab is steadier at highway speeds.
 - **The Mountain Spec Hauler and four other trucks have less engine clatter with the window up, especially during acceleration and cruise.**

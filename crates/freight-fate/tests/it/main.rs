@@ -196,6 +196,7 @@ mod states_driving_full_lot;
 mod states_driving_gate_ramp_speech;
 mod states_driving_grades;
 mod states_driving_hazard_dodge;
+mod states_driving_hazard_group_time;
 mod states_driving_hazard_realism;
 mod states_driving_hazards;
 mod states_driving_help_text;

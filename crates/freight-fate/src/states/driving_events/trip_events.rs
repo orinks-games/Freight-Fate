@@ -499,6 +499,13 @@ impl DrivingState {
             // wording; the shorter deadline is the one still governing
             // how much time is actually left.
             self.hazard_names.push(name);
+            // Whose time the group runs on. Two real obstacles run on the
+            // shorter deadline. Tread and animals ask for no stop, so one
+            // arriving leaves the group's time alone, and a real obstacle
+            // arriving on one of them brings its own stopping time. The
+            // shorter deadline billed a lane closure's collision at the
+            // tread's call time, five seconds early at pacing 20.
+            let mut folded_deadline = self.hazard_deadline.map(|live| live.min(new_deadline));
             // An animal never changes how the group is answered: the
             // ladder it arrived with is still gone around or braked for as
             // the ladder asks, and a deer folding into a lane change does
@@ -507,6 +514,7 @@ impl DrivingState {
             if animal || debris == Some(DebrisClass::Small) {
                 // The group's answer stands: tread is driven over, so it
                 // adds nothing to how the group is braked for either.
+                folded_deadline = self.hazard_deadline;
             } else if self.hazard_animal || self.hazard_debris == Some(DebrisClass::Small) {
                 // A tread-only group, like an all-animal one, has no
                 // braking answer of its own, so the newcomer's is the one.
@@ -515,6 +523,7 @@ impl DrivingState {
                 self.hazard_brake_to_mph = brake_to_mph;
                 self.hazard_lead_mph = lead_mph;
                 self.hazard_lead_key = lead_key;
+                folded_deadline = Some(new_deadline);
             } else {
                 // The slower demand wins, and a thing that is not moving has
                 // no lead speed at all, so it takes the group back to the
@@ -560,7 +569,7 @@ impl DrivingState {
                 };
                 self.hazard_strike_pct = self.hazard_strike_pct.max(strike_pct);
             }
-            self.hazard_deadline = self.hazard_deadline.map(|live| live.min(new_deadline));
+            self.hazard_deadline = folded_deadline;
         }
         // _hazard_lane is stamped by the two FRESH branches above and by
         // nothing else. Re-stamping it here put the hazard in whatever
