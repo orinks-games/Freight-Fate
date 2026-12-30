@@ -72,7 +72,12 @@ fn run(delay: f64) -> Vec<(String, f64)> {
             .category(SpeechCategory::Money),
     );
     take(&app, 0.0, &mut timed);
-    clock.advance(delay);
+    for i in 1..=(delay * 10.0).round() as usize {
+        let now = i as f64 / 10.0;
+        clock.set(100.0 + now);
+        app.ctx.update_event_voice_report();
+        take(&app, now, &mut timed);
+    }
     app.ctx.say_event_with(
         LIMIT,
         SayEvent::queued()
@@ -80,6 +85,12 @@ fn run(delay: f64) -> Vec<(String, f64)> {
             .category(SpeechCategory::Status),
     );
     take(&app, delay, &mut timed);
+    for i in 1..=200 {
+        let now = delay + i as f64 / 10.0;
+        clock.set(100.0 + now);
+        app.ctx.update_event_voice_report();
+        take(&app, now, &mut timed);
+    }
     app.shutdown();
     heard(&timed)
 }
@@ -164,4 +175,222 @@ fn held_turn(collision_s: f64) {
     );
     assert_eq!(app.ctx.held_event_count(), 0);
     app.shutdown();
+}
+
+const TURN: &str = "Keep right for US-93 North.";
+fn turn(app: &mut TestApp) {
+    app.ctx.say_event_with(
+        TURN,
+        SayEvent::queued()
+            .priority(EventPriority::Important)
+            .category(SpeechCategory::Navigation),
+    );
+}
+
+fn load(app: &mut TestApp) {
+    app.ctx.say_event_with(
+        LOAD,
+        SayEvent::queued()
+            .priority(EventPriority::Important)
+            .key("cargo_condition")
+            .category(SpeechCategory::Money),
+    );
+}
+
+#[test]
+fn gps_maneuver_beats_or_interrupts_cargo_on_both_voice_types() {
+    use ff_core::sim::trip_models::{NavigationCue, TripEvent, TripEventData, TripEventKind};
+    use ff_core::speech_text::SpokenMessage;
+    use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
+    for reporting in [false, true] {
+        for rate in [13., 6.5] {
+            for after in [false, true] {
+                let mut h = PlaytestHarness::new();
+                let clock = h.app.fake_pacer_clock();
+                h.start_delivery(StartDelivery::named("Collision timing"));
+                h.clear_speech();
+                h.app.ctx.settings.sapi_events = true;
+                h.app.ctx.event_pacer = freight_fate::speech::EventSpeechPacer::with_clock(
+                    freight_fate::speech::PacerConfig {
+                        chars_per_s: rate,
+                        ..freight_fate::app::FF_PACER
+                    },
+                    clock.boxed(),
+                );
+                let length = |s: &str| 0.4 + s.chars().count() as f64 / rate;
+                // Project actual playback from the voice calls. In reporting
+                // cases feed that busy state back at ten frames a second.
+                let mut until = 0.0_f64;
+                let mut seen = 0;
+                let mut trace = Vec::new();
+                let at = if after {
+                    length(COLLISION).ceil() + 1.0
+                } else {
+                    1.0
+                };
+                for i in 0..500 {
+                    let now = i as f64 * 0.1;
+                    // Leave startup readouts and their grace period behind.
+                    clock.set(500.0 + now);
+                    if i == 0 {
+                        h.app.ctx.say_event_with(
+                            COLLISION,
+                            SayEvent::new().category(SpeechCategory::Safety),
+                        );
+                        if reporting {
+                            h.app.speech_mut().set_voice_speaking(Some(true));
+                            h.app.ctx.update_event_voice_report();
+                        }
+                        load(&mut h.app);
+                    }
+                    if now == at {
+                        h.with_drive(|d, ctx| {
+                            d.tutorial = None;
+                            d.handle_trip_event(
+                                ctx,
+                                &TripEvent {
+                                    kind: TripEventKind::GpsCue,
+                                    message: SpokenMessage::new(TURN),
+                                    data: TripEventData {
+                                        cue: Some(NavigationCue::new(
+                                            "junction",
+                                            "maneuver",
+                                            d.trip.position_mi,
+                                            TURN,
+                                            "",
+                                        )),
+                                        ..Default::default()
+                                    },
+                                },
+                            );
+                        });
+                    }
+                    if reporting {
+                        h.app
+                            .speech_mut()
+                            .set_voice_speaking(Some(i == 0 || now < until));
+                    }
+                    h.app.ctx.update_event_voice_report();
+                    for (text, cut) in h.app.event_calls().into_iter().skip(seen) {
+                        seen += 1;
+                        if cut {
+                            until = now;
+                        }
+                        let start = until.max(now);
+                        until = start + length(&text);
+                        trace.push((text, (start * 100.).round() / 100., cut));
+                    }
+                }
+                let first_idle = (length(COLLISION) * 10.).ceil() / 10.;
+                let turn_start = at.max(first_idle);
+                let load_start = ((turn_start + length(TURN)) * 10.).ceil() / 10.;
+                let mut expected = vec![(COLLISION.to_string(), 0., true)];
+                if after {
+                    expected.push((LOAD.to_string(), first_idle, false));
+                }
+                expected.push((TURN.to_string(), turn_start, after));
+                expected.push((LOAD.to_string(), load_start, false));
+                assert_eq!(trace, expected, "reporting={reporting} rate={rate} at={at}");
+                assert!(until <= 49.9);
+                assert_eq!(h.app.ctx.held_event_count(), 0);
+            }
+        }
+    }
+}
+
+#[test]
+fn brake_beats_a_turn_and_the_interrupted_report_returns_only_once() {
+    const BRAKE: &str = "Brake now! Stopped traffic.";
+    for reporting in [false, true] {
+        let mut app = TestApp::new();
+        app.ctx.settings.sapi_events = true;
+        let clock = app.fake_pacer_clock();
+        load(&mut app);
+        clock.advance(1.0);
+        if reporting {
+            app.speech_mut().set_voice_speaking(Some(true));
+            app.ctx.update_event_voice_report();
+        }
+        app.ctx
+            .say_event_with(BRAKE, SayEvent::new().category(SpeechCategory::Safety));
+        turn(&mut app);
+        turn(&mut app);
+        load(&mut app);
+        assert_eq!(
+            app.event_calls(),
+            [(LOAD.to_string(), false), (BRAKE.to_string(), true)]
+        );
+        for line in [BRAKE, TURN, LOAD] {
+            clock.advance(duration(line) + 0.1);
+            if reporting {
+                app.speech_mut().set_voice_speaking(Some(false));
+            }
+            app.ctx.update_event_voice_report();
+        }
+        assert_eq!(app.event_lines(), [LOAD, BRAKE, TURN, LOAD]);
+        assert_eq!(app.ctx.handed_back_count(LOAD), 1);
+        assert_eq!(app.ctx.held_event_count(), 0);
+    }
+}
+
+#[test]
+fn advance_notice_does_not_cut_cargo_and_pause_discards_the_hand_back() {
+    for separate in [false, true] {
+        let mut app = TestApp::new();
+        app.ctx.settings.sapi_events = separate;
+        let clock = app.fake_pacer_clock();
+        load(&mut app);
+        clock.advance(1.0);
+        app.ctx.say_event_with(
+            "In one mile, keep right.",
+            SayEvent::queued()
+                .priority(EventPriority::Important)
+                .category(SpeechCategory::NavigationAdvisory),
+        );
+        assert_eq!(app.ctx.held_event_count(), 1);
+        turn(&mut app);
+        assert_eq!(app.ctx.handed_back_count(LOAD), 1);
+        app.ctx.pause_event_speech();
+        app.ctx.resume_event_speech();
+        clock.advance(30.0);
+        app.ctx.update_event_voice_report();
+        assert_eq!(app.ctx.held_event_count(), 0);
+        let lines = if separate {
+            app.event_lines()
+        } else {
+            app.main_lines()
+        };
+        assert_eq!(lines, [LOAD, TURN]);
+    }
+}
+
+#[test]
+fn busy_report_outlasts_the_estimate_and_quiet_retires_cargo() {
+    const STOP: &str = "Stop at the booth.";
+    for busy in [true, false] {
+        let mut app = TestApp::new();
+        app.ctx.settings.sapi_events = true;
+        let clock = app.fake_pacer_clock();
+        load(&mut app);
+        clock.advance(if busy { duration(LOAD) + 2.0 } else { 2.0 });
+        app.speech_mut().set_voice_speaking(Some(busy));
+        app.ctx.update_event_voice_report();
+        app.ctx.say_event_with(
+            STOP,
+            SayEvent::queued()
+                .priority(EventPriority::Critical)
+                .category(SpeechCategory::Navigation),
+        );
+        assert_eq!(
+            app.event_calls(),
+            [(LOAD.to_string(), false), (STOP.to_string(), busy)]
+        );
+        clock.advance(duration(STOP) + 0.1);
+        app.speech_mut().set_voice_speaking(Some(false));
+        app.ctx.update_event_voice_report();
+        assert_eq!(
+            app.event_lines().iter().filter(|s| *s == LOAD).count(),
+            if busy { 2 } else { 1 }
+        );
+    }
 }

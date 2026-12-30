@@ -226,7 +226,7 @@
 
 ### Fixed
 
-- **A turn waiting behind a collision report now comes before the cargo damage details when the voice reports its progress.**
+- **After a collision, you hear the damage total and urgent turns before the full cargo report.**
 - **Holding Right now steers into an open exit lane even during a right bend.**
 - **A road call right after a collision no longer cuts off the collision report.** You hear the damage total in full, then the load's condition.
 - **Changing lanes in time avoids a sudden lane closure even when the next lane opens after the warning.** (#1135)

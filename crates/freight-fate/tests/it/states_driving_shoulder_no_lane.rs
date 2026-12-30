@@ -51,6 +51,7 @@ fn through_the_hazard(harness: &mut PlaytestHarness) {
             // A little more, for anything queued behind the outcome.
             for _ in 0..(10.0 / DT) as usize {
                 frame(harness, DT);
+                harness.app.ctx.update_event_voice_report();
             }
             return;
         }
