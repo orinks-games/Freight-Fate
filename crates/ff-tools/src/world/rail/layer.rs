@@ -138,9 +138,11 @@ pub fn road_at(
             road.add_ref_text(h);
         }
     }
+    let mut all_oneway = true;
     for &(a, b, w) in ways {
         if a - 0.2 <= mile && mile <= b + 0.2 {
             road.ways.insert(w);
+            all_oneway &= tags.get(&w).is_some_and(|t| t.oneway);
             if let Some(t) = tags.get(&w) {
                 let mid = (a + b) / 2.0;
                 if canada.iter().any(|&(f, t)| f <= mid && mid <= t) {
@@ -151,6 +153,7 @@ pub fn road_at(
             }
         }
     }
+    road.oneway = all_oneway && !road.ways.is_empty();
     road
 }
 
@@ -440,7 +443,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let missing: Vec<i64> = want
             .iter()
             .copied()
-            .filter(|w| !tags.contains_key(w))
+            .filter(|w| tags.get(w).is_none_or(|t| !t.oneway_read))
             .collect();
         println!("fetching the tags of {} OpenStreetMap ways", missing.len());
         let n = fetch_way_tags(&missing, &mut tags)?;
