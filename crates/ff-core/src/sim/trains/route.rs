@@ -24,7 +24,7 @@ pub enum Traffic {
 }
 
 /// What warns a driver at a crossing.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
 pub enum Warning {
     /// Gates, with lights and a bell.
     Gates,

@@ -17,9 +17,12 @@ use serde::Serialize;
 use super::approach::{ApproachEvent, TruckAtCrossing};
 use super::horn::Horn;
 use super::route::{Horn as HornRule, RouteRail, Warning};
-use super::scene::{Cover, Source, SourceKind, SoundScene};
+use super::scene::{
+    self, BellKind, Cover, CrossingFacts, Event, EventKind, Place, SignalState, SoundScene,
+};
 use super::schedule::{self, Plan};
 use super::signal::{CrossingSignal, SignalEvent};
+use super::scene::{Source, SourceKind};
 use super::train::{self, Consist, Track, Train, TrainPhase, FPS_PER_MPH, FT_PER_MI, HEARING_FT};
 
 /// The "Trains" setting.
@@ -57,8 +60,9 @@ pub struct RailInput {
     /// Real seconds since the last frame.
     pub real_dt: f64,
     /// Seconds on the road's clock: `real_dt` times the effective time
-    /// scale. Trains away from a committed crossing run on it, as traffic
-    /// does.
+    /// scale. The truck covers road on it. Trains run on real seconds, so
+    /// the pacing setting never speeds one up; this clock only places a
+    /// train where it will meet the truck.
     pub road_dt: f64,
     pub position_mi: f64,
     pub speed_mph: f64,
@@ -71,6 +75,19 @@ pub struct RailInput {
     pub vehicle_ahead_mi: Option<f64>,
     /// Bumper to the trailer's rear, feet.
     pub truck_length_ft: f64,
+}
+
+impl RailInput {
+    /// The truck's speed over the road on the real clock: its speed times
+    /// the compression.
+    pub fn road_mph(&self) -> f64 {
+        let scale = if self.real_dt > 0.0 {
+            (self.road_dt / self.real_dt).max(1.0)
+        } else {
+            1.0
+        };
+        self.speed_mph * scale
+    }
 }
 
 /// What changed this frame that the game answers.
@@ -108,13 +125,14 @@ pub struct CrossingState {
     pub drawn: bool,
     /// The truck's axles that have crossed the rails.
     pub axles_over: u8,
+    /// The crossing's `owner` in the scene, from the same counter as the
+    /// trains'.
+    pub owner: u32,
 }
 
 /// Where the truck's axles sit behind the front bumper, feet (assumed: a
 /// day cab and a 53-foot trailer).
 pub const AXLES_FT: [f64; 5] = [4.0, 20.0, 24.5, 64.0, 68.5];
-/// Owner ids at or above this are crossings, not trains.
-pub const CROSSING_OWNER_BASE: u32 = 1_000_000;
 
 /// The trains on one trip.
 #[derive(Debug, Clone, Default)]
@@ -137,6 +155,8 @@ pub struct RailSim {
     pub last_stop_s: Option<f64>,
     pub scene: SoundScene,
     pub events: Vec<RailEvent>,
+    /// The route is in Canada: the horn pick follows it.
+    pub canada: bool,
 }
 
 impl RailSim {
@@ -150,7 +170,12 @@ impl RailSim {
     }
 
     pub fn set_rail(&mut self, rail: RouteRail) {
-        self.crossings = vec![CrossingState::default(); rail.crossings.len()];
+        self.crossings = (0..rail.crossings.len())
+            .map(|_| CrossingState {
+                owner: self.new_id(),
+                ..Default::default()
+            })
+            .collect();
         self.beside_drawn = vec![false; rail.beside.len()];
         self.separation_drawn = vec![false; rail.separations.len()];
         self.rail = rail;
@@ -170,6 +195,7 @@ impl RailSim {
             let ahead_ft = (at - position_mi) * FT_PER_MI;
             *state = CrossingState {
                 drawn: ahead_ft < schedule::commit_ft(speed_mph),
+                owner: state.owner,
                 ..Default::default()
             };
         }
@@ -184,7 +210,7 @@ impl RailSim {
         self.plans.clear();
         self.approach = self.approach.next(ApproachEvent::Placed);
         self.approach_crossing = None;
-        self.scene.sources.clear();
+        self.scene = SoundScene::default();
         self.last_stop_s = None;
     }
 
@@ -221,6 +247,7 @@ impl RailSim {
             angle_deg: if record.angle_deg > 0.0 { record.angle_deg } else { 90.0 },
             up_ft: 0.0,
             cover: Cover::Open,
+            on_bridge: false,
         };
         let dir = if toward >= 0.0 { 1.0 } else { -1.0 };
         let horn_points = match record.horn {
@@ -240,6 +267,7 @@ impl RailSim {
             horn_points,
             clack_at_s: Some(0.0),
             axles_past: 0,
+            horn_model: train::horn_model(plan.consist, self.canada, id),
         });
         if real_clock {
             self.real_clock.push(id);
@@ -278,6 +306,8 @@ impl RailSim {
     pub fn tick(&mut self, input: &RailInput) -> &[RailEvent] {
         self.events.clear();
         self.scene.sources.clear();
+        self.scene.trains.clear();
+        self.scene.crossings.clear();
         self.clock_s += input.real_dt;
         if input.mode == TrainsMode::Off || self.rail.is_empty() {
             if !self.trains.is_empty() || self.approach != TruckAtCrossing::Clear {
@@ -347,7 +377,7 @@ impl RailSim {
                 // The train waits until the truck has cleared: it reaches the
                 // crossing BEHIND_S after the truck would, on the road clock.
                 let speed = schedule::line_speed(&line, consist);
-                let truck_s = ahead_ft / (input.speed_mph.max(5.0) * FPS_PER_MPH);
+                let truck_s = ahead_ft / (input.road_mph().max(5.0) * FPS_PER_MPH);
                 let row = train::row(consist);
                 let cars = row.min_cars
                     + (f64::from(row.max_cars - row.min_cars) * share) as u32;
@@ -376,7 +406,7 @@ impl RailSim {
                 continue;
             }
             let mut rng = schedule::stream(self.seed, &b.line.segment, input.hour);
-            let truck_mph = input.speed_mph.max(30.0);
+            let truck_mph = input.road_mph().max(30.0);
             let hours = (b.to_mi - input.position_mi.max(b.from_mi)) / truck_mph;
             // Trains both ways meet the truck: opposing ones close, same-way
             // ones are overtaken or overtake.
@@ -411,6 +441,7 @@ impl RailSim {
                 angle_deg: 0.0,
                 up_ft: 0.0,
                 cover: Cover::Open,
+                on_bridge: false,
             };
             let horn_points = b
                 .side_crossings
@@ -431,6 +462,7 @@ impl RailSim {
                 horn_points,
                 clack_at_s: None,
                 axles_past: 0,
+                horn_model: train::horn_model(consist, self.canada, id),
             });
         }
     }
@@ -463,7 +495,7 @@ impl RailSim {
             let cars = row.min_cars + (f64::from(row.max_cars - row.min_cars) * share) as u32;
             let length = f64::from(cars) * row.car_ft + f64::from(row.locos) * train::LOCO_FT;
             let t = (s.at_mi - input.position_mi) * FT_PER_MI
-                / (input.speed_mph.max(30.0) * FPS_PER_MPH)
+                / (input.road_mph().max(30.0) * FPS_PER_MPH)
                 + offset;
             let track = Track {
                 at_mi: s.at_mi,
@@ -473,6 +505,7 @@ impl RailSim {
                 // the same for the track under the road.
                 up_ft: if s.rail_over { 23.0 } else { -23.0 },
                 cover: if s.rail_over { Cover::Open } else { Cover::Below },
+                on_bridge: s.rail_over,
             };
             let id = self.new_id();
             self.trains.push(Train {
@@ -487,18 +520,14 @@ impl RailSim {
                 horn_points: Vec::new(),
                 clack_at_s: Some(0.0),
                 axles_past: 0,
+                horn_model: train::horn_model(consist, self.canada, id),
             });
         }
     }
 
     fn move_trains(&mut self, input: &RailInput) {
         for train in &mut self.trains {
-            let dt = if self.real_clock.contains(&train.id) {
-                input.real_dt
-            } else {
-                input.road_dt
-            };
-            train.advance(dt);
+            train.advance(input.real_dt);
             let before = train.phase;
             train.update_phase(input.position_mi);
             if train.phase != before {
@@ -629,14 +658,11 @@ impl RailSim {
     }
 
     fn collect_sounds(&mut self, input: &RailInput) {
-        let mut out = std::mem::take(&mut self.scene.sources);
+        let mut sources = std::mem::take(&mut self.scene.sources);
+        let mut events = Vec::new();
+        let truck_mph = input.speed_mph;
         for train in &mut self.trains {
-            let dt = if self.real_clock.contains(&train.id) {
-                input.real_dt
-            } else {
-                input.road_dt
-            };
-            train.sounds(dt, input.position_mi, input.speed_mph, &mut out);
+            train.sounds(input.real_dt, input.position_mi, truck_mph, &mut sources, &mut events);
         }
         let entered: Vec<(usize, &'static str)> = self
             .events
@@ -649,48 +675,105 @@ impl RailSim {
         let pos = input.position_mi;
         for (i, record) in self.rail.crossings.iter().enumerate() {
             let ahead = (record.at_mi - pos) * FT_PER_MI;
-            if ahead.abs() > HEARING_FT {
-                continue;
-            }
-            let owner = CROSSING_OWNER_BASE + i as u32;
-            let at = |kind: SourceKind, one_shot: bool| Source {
-                kind,
-                owner,
-                ahead_ft: ahead,
-                right_ft: 0.0,
-                up_ft: 0.0,
-                closing_mph: input.speed_mph,
-                effort: 1.0,
-                cover: Cover::Open,
-                line_source: false,
-                one_shot,
-            };
             let state = &mut self.crossings[i];
-            if record.warning != Warning::Passive && state.signal.active() {
-                out.push(at(SourceKind::CrossingBell, false));
-            }
-            if record.warning == Warning::Gates {
-                for &(c, to) in &entered {
-                    if c == i && to == "warning" {
-                        out.push(at(SourceKind::GateDown, true));
-                    }
-                    if c == i && to == "clearing" {
-                        out.push(at(SourceKind::GateUp, true));
-                    }
-                }
-            }
+            let place = Place {
+                ahead_ft: ahead,
+                // Assumed: the signal mast stands at the roadside, on the
+                // right.
+                right_ft: 12.0,
+                up_ft: 0.0,
+                closing_mph: truck_mph,
+                cover: Cover::Open,
+                on_bridge: false,
+            };
             // The truck's own axles over the rails.
             let behind_ft = -ahead;
             let over = AXLES_FT.iter().filter(|&&a| behind_ft >= a).count() as u8;
             let fresh = over.saturating_sub(state.axles_over);
             state.axles_over = over;
+            let rail_place = Place {
+                ahead_ft: 0.0,
+                right_ft: 0.0,
+                ..place
+            };
             for _ in 0..fresh {
-                let mut s = at(SourceKind::TireRail, true);
-                s.ahead_ft = 0.0;
-                out.push(s);
+                events.push(Event {
+                    kind: EventKind::TireRail,
+                    owner: state.owner,
+                    place: rail_place,
+                    effort: (truck_mph / 70.0).clamp(0.0, 1.0),
+                });
+            }
+            let signal = match state.signal {
+                CrossingSignal::Idle => continue,
+                CrossingSignal::Warning => SignalState::Warning,
+                CrossingSignal::Occupied => SignalState::Occupied,
+                CrossingSignal::Clearing => SignalState::Clearing,
+            };
+            if place.distance_ft() > SourceKind::Horn.hearing_ft() {
+                continue;
+            }
+            self.scene.crossings.push(CrossingFacts {
+                owner: state.owner,
+                warning: record.warning,
+                bell: match record.warning {
+                    Warning::Lights => BellKind::Mechanical,
+                    _ => BellKind::Electronic,
+                },
+                signal,
+                on_route: true,
+            });
+            if record.warning != Warning::Passive
+                && place.distance_ft() <= SourceKind::CrossingBell.hearing_ft()
+            {
+                sources.push(Source {
+                    kind: SourceKind::CrossingBell,
+                    owner: state.owner,
+                    place,
+                    effort: 1.0,
+                    line_source: false,
+                });
+            }
+            if record.warning == Warning::Gates {
+                for &(c, to) in &entered {
+                    let kind = match (c == i, to) {
+                        (true, "warning") => EventKind::GateDown,
+                        (true, "clearing") => EventKind::GateUp,
+                        _ => continue,
+                    };
+                    events.push(Event {
+                        kind,
+                        owner: state.owner,
+                        place,
+                        effort: 1.0,
+                    });
+                }
             }
         }
-        self.scene.sources = out;
+        // The nearest twelve lasting sounds; the nearest four one-shots.
+        sources.sort_by(|a, b| a.place.distance_ft().total_cmp(&b.place.distance_ft()));
+        sources.truncate(scene::MAX_SOURCES);
+        events.sort_by(|a, b| a.place.distance_ft().total_cmp(&b.place.distance_ft()));
+        events.truncate(scene::MAX_EVENTS_PER_STEP);
+        self.scene.sources = sources;
+        self.scene.events.extend(events);
+        // Bound the queue if the audio side never takes it (no sound
+        // device): the oldest go.
+        let excess = self.scene.events.len().saturating_sub(64);
+        self.scene.events.drain(..excess);
+        let crossing_of = |t: &Train| {
+            self.crossings
+                .iter()
+                .find(|c| c.train == Some(t.id))
+                .map(|c| c.owner)
+        };
+        let facts: Vec<_> = self
+            .trains
+            .iter()
+            .filter(|t| t.distance_ft(pos) <= HEARING_FT)
+            .filter_map(|t| t.facts(crossing_of(t)))
+            .collect();
+        self.scene.trains = facts;
     }
 
     /// The states for the agent server.

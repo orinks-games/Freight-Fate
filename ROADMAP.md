@@ -5225,6 +5225,8 @@ Each release after 2.0 carries one feature.
   beside the road and bridges over and under it, with simulated trains
   heard from where they are. It reads the rail map that Freight Fate:
   Locomotive builds. Design: [docs/train-activity-design.md](docs/train-activity-design.md).
+  Train sound is Codex Cloud's work (owner, 2026-12-29), built against
+  [docs/train-sound-handoff.md](docs/train-sound-handoff.md).
   The work is on its own branch and merges only on the owner's word.
 - Later: Driving School finished, headlights as a control, realistic
   hiring and probation (the 11 decisions in its plan wait until then),

@@ -9,14 +9,13 @@
 
 use super::horn::Horn;
 use super::route::Traffic;
-use super::scene::{Cover, Source, SourceKind};
+use super::scene::{self, Cover, Event, EventKind, HornModel, Place, Service, Source, SourceKind, TrainFacts};
 
 pub const FT_PER_MI: f64 = 5_280.0;
 pub const FPS_PER_MPH: f64 = 5_280.0 / 3_600.0;
-/// A train is in the scene while any part of it is this close to the cab.
-/// Assumed: a road freight engine under load carries about this far in open
-/// country.
-pub const HEARING_FT: f64 = 1.5 * FT_PER_MI;
+/// A train is in hearing while any part of it is this close to the cab:
+/// the horn's listing distance (`SourceKind::hearing_ft`).
+pub const HEARING_FT: f64 = 7_920.0;
 
 /// Where one train is in its life.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -192,6 +191,8 @@ pub struct Track {
     /// Height of the rails above the road.
     pub up_ft: f64,
     pub cover: Cover,
+    /// The track is on a bridge over the road.
+    pub on_bridge: bool,
 }
 
 impl Track {
@@ -241,6 +242,7 @@ pub struct Train {
     /// The axle groups that had passed `clack_at_s` (or the nearest joint)
     /// last frame.
     pub axles_past: i64,
+    pub horn_model: HornModel,
 }
 
 impl Train {
@@ -299,35 +301,65 @@ impl Train {
         (da * v, dr * v)
     }
 
-    fn source_at(&self, kind: SourceKind, s: f64, truck_mi: f64, truck_mph: f64) -> Source {
+    /// Where track foot `s` is, and how fast it closes on the cab.
+    pub fn place_at(&self, s: f64, truck_mi: f64, truck_mph: f64) -> Place {
         let (ahead, right) = self.track.point(s, truck_mi);
         let (va, vr) = self.velocity();
         let (ra, rr) = (va - truck_mph, vr);
         let dist = ahead.hypot(right).max(1.0);
-        let closing = -(ahead * ra + right * rr) / dist;
-        let row = row(self.consist);
-        let effort = match kind {
-            SourceKind::Engine => row.effort,
-            SourceKind::Cars => (self.speed_mph / 70.0).clamp(0.0, 1.0),
-            _ => 1.0,
-        };
-        Source {
-            kind,
-            owner: self.id,
+        Place {
             ahead_ft: ahead,
             right_ft: right,
             up_ft: self.track.up_ft,
-            closing_mph: closing,
-            effort,
+            closing_mph: -(ahead * ra + right * rr) / dist,
             cover: self.track.cover,
-            line_source: kind == SourceKind::Cars,
-            one_shot: kind == SourceKind::Clack,
+            on_bridge: self.track.on_bridge,
         }
     }
 
-    /// Advance the horns and list this frame's sources. `dt` is the train's
-    /// clock.
-    pub fn sounds(&mut self, dt: f64, truck_mi: f64, truck_mph: f64, out: &mut Vec<Source>) {
+    /// The phase as the scene names it; `None` while scheduled or gone.
+    pub fn scene_phase(&self) -> Option<scene::TrainPhase> {
+        match self.phase {
+            TrainPhase::Approaching => Some(scene::TrainPhase::Approaching),
+            TrainPhase::Passing => Some(scene::TrainPhase::Passing),
+            TrainPhase::Departing => Some(scene::TrainPhase::Departing),
+            TrainPhase::Scheduled | TrainPhase::Gone => None,
+        }
+    }
+
+    /// What the scene says about this train.
+    pub fn facts(&self, crossing: Option<u32>) -> Option<TrainFacts> {
+        let r = row(self.consist);
+        let cars = ((self.length_ft - f64::from(r.locos) * LOCO_FT) / r.car_ft)
+            .round()
+            .max(0.0);
+        Some(TrainFacts {
+            owner: self.id,
+            service: if self.consist == Consist::Passenger {
+                Service::Passenger
+            } else {
+                Service::Freight
+            },
+            horn: self.horn_model,
+            locomotives: r.locos as u8,
+            cars: cars.min(f64::from(u16::MAX)) as u16,
+            length_ft: self.length_ft,
+            speed_mph: self.speed_mph,
+            phase: self.scene_phase()?,
+            crossing,
+        })
+    }
+
+    /// Advance the horns and list this frame's sources and one-shots. `dt`
+    /// is the train's clock.
+    pub fn sounds(
+        &mut self,
+        dt: f64,
+        truck_mi: f64,
+        truck_mph: f64,
+        sources: &mut Vec<Source>,
+        events: &mut Vec<Event>,
+    ) {
         let head = self.head_s;
         let mut horn_on = false;
         let mut bell_on = false;
@@ -340,40 +372,69 @@ impl Train {
                 bell_on = true;
             }
         }
-        if self.track.cover == Cover::Tunnel || self.phase == TrainPhase::Gone {
+        if self.track.cover == Cover::Tunnel || self.scene_phase().is_none() {
             return;
         }
-        if self.distance_ft(truck_mi) > HEARING_FT {
-            return;
-        }
-        out.push(self.source_at(SourceKind::Engine, head, truck_mi, truck_mph));
+        let r = row(self.consist);
+        let mut push = |kind: SourceKind, s: f64, effort: f64| {
+            let place = self.place_at(s, truck_mi, truck_mph);
+            if place.distance_ft() <= kind.hearing_ft() {
+                sources.push(Source {
+                    kind,
+                    owner: self.id,
+                    place,
+                    effort,
+                    line_source: kind == SourceKind::Cars,
+                });
+            }
+        };
+        push(SourceKind::Engine, head, r.effort);
         if horn_on {
-            out.push(self.source_at(SourceKind::Horn, head, truck_mi, truck_mph));
+            push(SourceKind::Horn, head, 1.0);
         }
         if bell_on {
-            out.push(self.source_at(SourceKind::LocoBell, head, truck_mi, truck_mph));
+            push(SourceKind::LocoBell, head, 1.0);
         }
         let (lo, hi) = self.span();
         let near = self.track.nearest_s(truck_mi).clamp(lo, hi);
-        out.push(self.source_at(SourceKind::Cars, near, truck_mi, truck_mph));
+        let cars_effort = (self.speed_mph / 70.0).clamp(0.0, 1.0);
+        push(SourceKind::Cars, near, cars_effort);
         // Axle groups: two trucks a car, at a tenth of the car from each end.
-        let car = row(self.consist).car_ft;
         let at = self.clack_at_s.unwrap_or(near);
         let behind = (head - at) * self.dir;
-        let past = if behind < 0.0 || behind > self.length_ft {
-            if behind < 0.0 {
-                0
-            } else {
-                axle_groups(self.length_ft, car)
-            }
+        let past = if behind < 0.0 {
+            0
         } else {
-            axle_count(behind, car)
+            axle_count(behind.min(self.length_ft), r.car_ft)
         };
-        let fresh = (past - self.axles_past).clamp(0, 8);
+        let fresh = (past - self.axles_past).max(0);
         self.axles_past = past;
-        for _ in 0..fresh {
-            out.push(self.source_at(SourceKind::Clack, at, truck_mi, truck_mph));
+        let place = self.place_at(at, truck_mi, truck_mph);
+        if place.distance_ft() <= SourceKind::Cars.hearing_ft() {
+            for _ in 0..fresh.min(scene::MAX_EVENTS_PER_STEP as i64) {
+                events.push(Event {
+                    kind: EventKind::Clack,
+                    owner: self.id,
+                    place,
+                    effort: cars_effort,
+                });
+            }
         }
+    }
+}
+
+/// The horn a train carries: an assumption, because no source says. Road
+/// power in the United States carries the five-chime, in Canada the
+/// three-chime; a local takes one of the older horns.
+pub fn horn_model(consist: Consist, canada: bool, id: u32) -> HornModel {
+    match (consist, canada) {
+        (Consist::Local, _) => match id % 3 {
+            0 => HornModel::LeslieS3l,
+            1 => HornModel::LeslieS5t,
+            _ => HornModel::WabcoE2,
+        },
+        (_, true) => HornModel::NathanK3la,
+        _ => HornModel::NathanK5la,
     }
 }
 
@@ -389,10 +450,6 @@ fn axle_count(behind_ft: f64, car_ft: f64) -> i64 {
         n += 1;
     }
     n
-}
-
-fn axle_groups(length_ft: f64, car_ft: f64) -> i64 {
-    axle_count(length_ft, car_ft)
 }
 
 #[cfg(test)]
@@ -432,6 +489,7 @@ mod tests {
             angle_deg: 90.0,
             up_ft: 0.0,
             cover: Cover::Open,
+            on_bridge: false,
         };
         let (a, r) = track.point(100.0, 0.0);
         assert!((a - FT_PER_MI).abs() < 1e-6 && (r - 100.0).abs() < 1e-6);

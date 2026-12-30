@@ -341,10 +341,10 @@ fn bridges_and_tracks_beside_the_road_never_stop_the_truck() {
             d.step();
             assert!(d.sim.stop_at_mi().is_none());
             for s in &d.sim.scene.sources {
-                if s.kind == SourceKind::Cars && s.right_ft > 100.0 {
+                if s.kind == SourceKind::Cars && s.place.right_ft > 100.0 {
                     heard_beside += 1;
                 }
-                if s.kind == SourceKind::Cars && s.up_ft < 0.0 {
+                if s.kind == SourceKind::Cars && s.place.up_ft < 0.0 {
                     heard_below += 1;
                 }
                 if s.kind == SourceKind::Horn {
@@ -438,7 +438,7 @@ fn trains_off_is_silent() {
         d.mode = TrainsMode::Off;
         while d.pos_mi < 2.0 {
             d.step();
-            assert!(d.sim.scene.sources.is_empty());
+            assert!(d.sim.scene.is_empty());
         }
         assert!(d.log.is_empty());
     }
@@ -464,3 +464,41 @@ fn a_tick_with_a_train_in_hearing_is_cheap() {
     assert!(per_ms < 1.0, "{per_ms} ms a tick");
 }
 
+
+#[test]
+fn the_scene_keeps_its_limits_and_names_each_owner() {
+    use ff_core::sim::trains::scene::{MAX_EVENTS_PER_STEP, MAX_SOURCES};
+    let rail = gated(1.5);
+    for seed in seeds_that_stop(&rail, 55.0, 200).into_iter().take(6) {
+        let mut d = Drive::new(rail.clone(), seed, 55.0);
+        let mut gate_down = 0;
+        let mut clacks = 0;
+        let mut tires = 0;
+        while d.pos_mi < 2.0 && d.t < 400.0 {
+            d.step();
+            let scene = &d.sim.scene;
+            assert!(scene.sources.len() <= MAX_SOURCES);
+            for s in &scene.sources {
+                assert!(s.place.distance_ft() <= s.kind.hearing_ft() + 1e-6);
+                assert!(
+                    scene.train(s.owner).is_some() || scene.crossing(s.owner).is_some(),
+                    "{s:?}"
+                );
+            }
+            let events = d.sim.scene.take_events();
+            assert!(events.len() <= MAX_EVENTS_PER_STEP);
+            for e in events {
+                use ff_core::sim::trains::scene::EventKind::*;
+                match e.kind {
+                    GateDown => gate_down += 1,
+                    Clack => clacks += 1,
+                    TireRail => tires += 1,
+                    _ => {}
+                }
+            }
+        }
+        assert!(gate_down <= 1, "seed {seed}");
+        assert!(clacks > 10, "seed {seed}: {clacks} clacks");
+        assert_eq!(tires, 5, "seed {seed}: five axle groups over the rails");
+    }
+}
