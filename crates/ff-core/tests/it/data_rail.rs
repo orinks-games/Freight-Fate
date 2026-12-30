@@ -204,3 +204,40 @@ fn every_stored_record_lies_on_its_leg() {
         }
     }
 }
+
+/// The two crossings on the Nebraska, Kansas and Colorado Railway's Wallace
+/// line. The federal layers call the line active and count a train a day,
+/// and OpenStreetMap tags the track disused. A line any source calls out of
+/// use carries no trains: each record stays in the layer with the reading
+/// named, and the load screen drops it.
+#[test]
+fn crossings_on_a_line_openstreetmap_calls_disused_never_block() {
+    let w = world();
+    let source =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/world_source/legs");
+    for (a, b, id, shard) in [
+        ("colby_ks_us", "lexington_ne_us", "fra:077273J", "KS.json"),
+        (
+            "north_platte_ne_us",
+            "colby_ks_us",
+            "fra:077366D",
+            "NE.json",
+        ),
+    ] {
+        let r = rail(leg(w, a, b));
+        assert!(
+            r.crossings.iter().all(|c| c.id != id),
+            "{id} on {a} to {b} still blocks"
+        );
+        let text = std::fs::read_to_string(source.join(shard)).unwrap();
+        let at = text
+            .find(&format!("\"id\": \"{id}\""))
+            .unwrap_or_else(|| panic!("{id} is gone from {shard}: it must stay, marked"));
+        let line_end = text[at..].find("\"matched\"").unwrap();
+        let record = &text[at..at + line_end];
+        assert!(
+            record.contains(" out_of_use ") && record.contains("_railway_disused"),
+            "{id} is not marked with the reading: {record}"
+        );
+    }
+}

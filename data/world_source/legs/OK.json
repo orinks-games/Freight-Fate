@@ -86664,7 +86664,7 @@
             "186.4 187.1 left 1918 | narn:357699 freight tracks=1 day=8 night=8 trains=derived mph=60 speed=derived op=BNSF",
             "257.5 258.15 left 1440 | narn:365006 freight tracks=2 day=8 night=7 trains=derived mph=40 speed=derived op=BNSF | 257.55 passive sounded; 258.15 gates sounded",
             "258.45 265.85 left 566 | narn:365006 freight tracks=2 day=8 night=7 trains=derived mph=40 speed=derived op=BNSF | 258.55 gates sounded; 259.13 gates quiet_zone; 260.21 gates sounded; 260.47 gates sounded; 261.28 gates sounded; 263.86 gates sounded; 264.13 gates sounded; 264.59 gates sounded; 265.02 gates sounded; 265.81 gates sounded",
-            "266.1 267.75 right 768 | narn:349148 freight tracks=2 day=10 night=10 trains=derived mph=30 speed=derived op=BNSF"
+            "266.1 267.75 right 768 | narn:349148 out_of_use tracks=2 day=10 night=10 trains=derived mph=30 speed=derived conflict=osm_way_13398609_railway_disused op=BNSF"
           ],
           "export": "US-KS,US-NE",
           "source": "rail-layer; see meta rail_layer_bake.source"

@@ -5355,7 +5355,7 @@
             "1.67 fra:817628D under 135.4 narn:356917 freight tracks=2 day=33 night=32 trains=read mph=70 speed=read op=UP",
             "3.04 fra:817630E under 59.7 narn:349618 freight tracks=2 day=33 night=32 trains=read mph=70 speed=read op=UP",
             "29.92 fra:813315A under 59.1 narn:353098 freight tracks=2 day=20 night=19 trains=read mph=60 speed=derived op=UP",
-            "50.41 fra:816983N under 83.1 narn:372188 freight tracks=3 day=39 night=38 trains=read mph=70 speed=read op=UP"
+            "50.41 fra:816983N under 83.1 narn:372188 out_of_use tracks=3 day=39 night=38 trains=read mph=70 speed=read conflict=osm_way_865158253_railway_abandoned op=UP"
           ],
           "beside": [
             "0.3 1.5 right 766 | narn:354055 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP | 0.72 gates sounded; 0.72 passive sounded; 1.11 gates sounded",
@@ -11983,7 +11983,7 @@
             }
           ],
           "separations": [
-            "0.61 fra:816983N under 82.9 narn:372188 freight tracks=3 day=39 night=38 trains=read mph=70 speed=read op=UP",
+            "0.61 fra:816983N under 82.9 narn:372188 out_of_use tracks=3 day=39 night=38 trains=read mph=70 speed=read conflict=osm_way_865158253_railway_abandoned op=UP",
             "58.27 fra:077174L over 92.1 narn:527733 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=NKCR"
           ],
           "beside": [
@@ -12771,7 +12771,7 @@
         },
         "rail": {
           "separations": [
-            "0.6 fra:816983N under 82.8 narn:372188 freight tracks=3 day=39 night=38 trains=read mph=70 speed=read op=UP",
+            "0.6 fra:816983N under 82.8 narn:372188 out_of_use tracks=3 day=39 night=38 trains=read mph=70 speed=read conflict=osm_way_865158253_railway_abandoned op=UP",
             "39.47 fra:816899F under 89.3 narn:354089 freight tracks=2 day=45 night=44 trains=read mph=70 speed=read op=UP"
           ],
           "export": "US-KS,US-NE",
@@ -14279,7 +14279,7 @@
         },
         "rail": {
           "separations": [
-            "0.61 fra:816983N under 82.8 narn:372188 freight tracks=3 day=39 night=38 trains=read mph=70 speed=read op=UP"
+            "0.61 fra:816983N under 82.8 narn:372188 out_of_use tracks=3 day=39 night=38 trains=read mph=70 speed=read conflict=osm_way_865158253_railway_abandoned op=UP"
           ],
           "beside": [
             "71.1 72.95 right 1629 | narn:350231 freight tracks=3 day=37 night=36 trains=derived mph=70 speed=derived op=UP | 71.89 passive sounded",
@@ -36218,7 +36218,7 @@
               "horn": "sounded",
               "angle_deg": 138.9,
               "road": "US-83N-23 / Blue Star Memorial Highway",
-              "line": "narn:359690 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=NKCR",
+              "line": "narn:359690 out_of_use tracks=1 day=1 night=1 trains=read mph=10 speed=read conflict=osm_way_834037791_railway_disused op=NKCR",
               "matched": "ref US-83"
             },
             {

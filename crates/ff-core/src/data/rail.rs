@@ -21,7 +21,10 @@
 //! a stretch written as an object, `{"from_mi", "to_mi", "side",
 //! "offset_ft", "line", "side_crossings"}`, reads too. A line may also carry
 //! `traffic_kind=<kind>`, how its traffic word is known; it is checked but
-//! not kept, since the simulation's line facts have no place for it yet. Angles are measured from the leg's
+//! not kept, since the simulation's line facts have no place for it yet.
+//! A line a second source calls out of use is written with traffic
+//! `out_of_use` and `conflict=<reading>`, and is screened here like any line
+//! with no trains. Angles are measured from the leg's
 //! heading in its own direction, clockwise to the track, 0 to 180. `side`
 //! is the track's side heading from the leg's `from` city.
 //!
@@ -153,6 +156,9 @@ pub fn parse_line(text: &str) -> Result<Option<LineFacts>, String> {
             "traffic_kind" => {
                 kind_from(v).ok_or(format!("traffic_kind={v}"))?;
             }
+            // A second source that says no trains run; such a line's
+            // traffic is `out_of_use`, so it never reaches this loop.
+            "conflict" => {}
             _ => return Err(format!("unknown key {k:?}")),
         }
     }

@@ -24,6 +24,7 @@ use std::time::Duration;
 
 use super::export::{read_export, Confidence, Export, ReadOptions};
 use super::matching::{match_leg, BesideOut, CrossingOut, Index, LegRail, LineOut, SeparationOut};
+use super::osm_state;
 use super::roads::RoadAt;
 use crate::cli::{Args, Spec};
 use crate::http;
@@ -33,7 +34,7 @@ use crate::world::layers::{corridor_mut, highway, leg_id, leg_miles, round, Only
 
 const USAGE: &str = "usage: rail-layer --export DIR [--export DIR ...] [--federal DIR] \
                      [--only from:to;from:to] [--table FILE] [--way-tags FILE] [--fetch-way-tags] \
-                     [--synthetic] [--write]\n\
+                     [--osm-railway FILE] [--fetch-osm-railway] [--synthetic] [--write]\n\
                      An --export folder is rail-road-export/1 or Locomotive's ff-rail-export 1.x. \
                      --federal names a rail-road-export/1 folder built from the federal layers: \
                      its lines' traffic wins over the ff-rail-export's tags, and its crossings are \
@@ -247,6 +248,9 @@ pub fn line_text(l: &LineOut) -> String {
     if l.traffic_kind != Confidence::Read {
         t.push_str(&format!(" traffic_kind={}", l.traffic_kind.name()));
     }
+    if let Some(c) = &l.conflict {
+        t.push_str(&format!(" conflict={c}"));
+    }
     if !l.operator.is_empty() && !l.operator.contains(char::is_whitespace) {
         t.push_str(&format!(" op={}", l.operator));
     }
@@ -402,6 +406,9 @@ pub struct Totals {
     pub unexplained: usize,
     pub assumed: usize,
     pub values: usize,
+    /// Records kept whose line a second source says carries no trains:
+    /// `(crossings, separations, beside)`.
+    pub conflicts: (usize, usize, usize),
 }
 
 impl Totals {
@@ -430,6 +437,10 @@ impl Totals {
             *self.left_off.entry(key).or_default() += 1;
         }
         self.unexplained += r.unexplained.len();
+        let c = |l: &super::matching::LineOut| usize::from(l.conflict.is_some());
+        self.conflicts.0 += r.crossings.iter().map(|x| c(&x.line)).sum::<usize>();
+        self.conflicts.1 += r.separations.iter().map(|x| c(&x.line)).sum::<usize>();
+        self.conflicts.2 += r.beside.iter().map(|x| c(&x.line)).sum::<usize>();
         let (a, n) = r.assumed_values();
         self.assumed += a;
         self.values += n;
@@ -455,6 +466,13 @@ impl Totals {
             self.beside_mi,
             self.side_crossings
         );
+        if self.conflicts != (0, 0, 0) {
+            println!(
+                "Kept with no trains, a second source calling the track out of use: {} crossings, \
+                 {} separations, {} stretches beside the road.",
+                self.conflicts.0, self.conflicts.1, self.conflicts.2
+            );
+        }
         println!("Records near the road left off:");
         for (why, n) in &self.left_off {
             println!("  {n:>5}  {why}");
@@ -482,8 +500,15 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let args = Args::parse(
         argv,
         &Spec {
-            values: &["export", "only", "table", "way-tags", "federal"],
-            flags: &["write", "synthetic", "fetch-way-tags"],
+            values: &[
+                "export",
+                "only",
+                "table",
+                "way-tags",
+                "federal",
+                "osm-railway",
+            ],
+            flags: &["write", "synthetic", "fetch-way-tags", "fetch-osm-railway"],
         },
     )
     .map_err(|e| format!("{e}\n{USAGE}"))?;
@@ -573,6 +598,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut table = String::from(TABLE_HEADER);
     let mut totals = Totals::default();
     let mut no_archive = 0;
+    let mut results: BTreeMap<String, LegRail> = BTreeMap::new();
     for leg in run.legs_mut()?.iter_mut() {
         let id = leg_id(leg);
         if !only.wants(&id) {
@@ -602,7 +628,57 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let ways = leg_ways(leg);
         let cps = leg_checkpoint_roads(leg);
         let at = |m: f64| road_at(&hw, &ways, &cps, &tags, m);
-        let result = match_leg(&index, &route, &at);
+        results.insert(id, match_leg(&index, &route, &at));
+    }
+    // The second source for whether trains run: OpenStreetMap's railway
+    // tag where each record's track was looked at.
+    let state_path = args
+        .path("osm-railway")
+        .unwrap_or_else(osm_state::default_path);
+    let mut readings = osm_state::load(&state_path);
+    if args.flag("fetch-osm-railway") {
+        let mut places: Vec<(f64, f64)> = results.values().flat_map(osm_state::places).collect();
+        places.sort_by(|a, b| osm_state::key(*a).cmp(&osm_state::key(*b)));
+        places.dedup_by(|a, b| osm_state::key(*a) == osm_state::key(*b));
+        println!(
+            "asking OpenStreetMap about the track at {} places",
+            places.len()
+        );
+        let n = osm_state::fetch(
+            &places,
+            &mut readings,
+            &chrono::Utc::now().format("%Y-%m-%d").to_string(),
+        )?;
+        osm_state::save(&state_path, &readings)?;
+        println!("{n} places read into {}", state_path.display());
+    }
+    println!(
+        "{} OpenStreetMap track readings from {}",
+        readings.points.len(),
+        state_path.display()
+    );
+    for leg in run.legs_mut()?.iter_mut() {
+        let id = leg_id(leg);
+        let Some(mut result) = results.remove(&id) else {
+            continue;
+        };
+        for (rec, reason) in osm_state::apply(&mut result, &readings) {
+            match result.rows.iter_mut().find(|r| r.id == rec) {
+                Some(row) => {
+                    row.verdict = "conflict";
+                    row.reason = reason;
+                }
+                None => result.rows.push(super::matching::Row {
+                    id: rec,
+                    at_mi: 0.0,
+                    off_m: 0.0,
+                    position: "beside",
+                    road: String::new(),
+                    verdict: "conflict",
+                    reason,
+                }),
+            }
+        }
         table.push_str(&table_rows(&id, &result));
         for u in &result.unexplained {
             println!(
@@ -663,6 +739,14 @@ pub fn main(argv: &[String]) -> Result<i32> {
     meta.insert("beside", Value::from(totals.beside));
     meta.insert("beside_mi", Value::from(round(totals.beside_mi, 1)));
     meta.insert("unexplained", Value::from(totals.unexplained));
+    meta.insert(
+        "conflicts",
+        Value::from(format!(
+            "{} crossings, {} separations, {} beside kept with no trains: OpenStreetMap \
+             (data/rail_export/osm-railway.json) calls the track out of use",
+            totals.conflicts.0, totals.conflicts.1, totals.conflicts.2
+        )),
+    );
     meta.insert(
         "assumed_share",
         Value::from(round(totals.assumed_share(), 3)),
