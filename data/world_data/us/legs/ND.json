@@ -4110,6 +4110,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 101.9,
+              "id": "fra:071257E",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 91.2,
+              "road": "city street / US52 bl/1ST AVE N",
+              "line": "narn:303339 freight tracks=2 day=2 night=2 trains=read mph=35 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 5 m from the row and 1 m from the leg's line, is on US 52;US 281/1st Avenue North; road_text_disagrees: no text: the row's road is city street / US52 bl/1ST AVE N (the row names a variant of US-52), the leg is on I-94, US-281, US-52"
+            }
+          ],
           "separations": [
             "3.1 fra:693499T under 63.8 narn:303504 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=DMVW",
             "64.75 fra:087698A under 125.1 narn:303514 freight tracks=1 day=4 night=3 trains=read mph=60 speed=read op=BNSF"
@@ -18547,6 +18559,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 80.51,
+              "id": "fra:691749W",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 95.6,
+              "road": "MN55 / MN-55",
+              "line": "narn:516633 freight tracks=2 day=6 night=6 trains=read mph=60 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 3 m from the row and 0 m from the leg's line, is on US 59;MN 55/2nd Street; road_text_disagrees: no text: the row's road is MN55 / MN-55, the leg is on I-94, US-59"
+            }
+          ],
           "separations": [
             "5.35 fra:080727J over 53.4 narn:512812 freight tracks=1 day=1 night=1 trains=derived mph=20 speed=read op=OTVR",
             "24.63 fra:071272G under 52.2 narn:510968 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read op=OTVR",
@@ -19665,6 +19689,16 @@
               "road": "US2 / USTH 2",
               "line": "narn:518696 freight tracks=1 day=4 night=2 trains=read mph=49 speed=read op=CPKC",
               "matched": "ref US-2"
+            },
+            {
+              "at_mi": 114.08,
+              "id": "fra:075710V",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 58.0,
+              "road": "MSAS104 / 5th ST NW",
+              "line": "narn:508253 freight tracks=1 day=1 night=0 trains=read mph=49 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 1 m from the row and 1 m from the leg's line, is on CR 7/5th Street Northwest; road_text_disagrees: no text: the row's road is MSAS104 / 5th ST NW, the leg is on US-2"
             }
           ],
           "separations": [
@@ -21163,16 +21197,6 @@
               "road": "US 2 / GATEWAY DRIVE",
               "line": "narn:303225 freight tracks=1 day=1 night=1 trains=read mph=25 speed=read op=BNSF",
               "matched": "ref US-2"
-            },
-            {
-              "at_mi": 80.34,
-              "id": "fra:070868R",
-              "warning": "lights",
-              "horn": "sounded",
-              "angle_deg": 145.6,
-              "road": "US 52 / MAIN AVE",
-              "line": "narn:304338 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=BNSF",
-              "matched": "name MAIN AVE"
             }
           ],
           "separations": [
@@ -25566,18 +25590,6 @@
           }
         },
         "rail": {
-          "crossings": [
-            {
-              "at_mi": 92.34,
-              "id": "fra:070868R",
-              "warning": "lights",
-              "horn": "sounded",
-              "angle_deg": 145.9,
-              "road": "US 52 / MAIN AVE",
-              "line": "narn:304338 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=BNSF",
-              "matched": "name MAIN AVE"
-            }
-          ],
           "separations": [
             "2.96 fra:966535T under 82.7 narn:304412 freight tracks=1 day=0 night=0 trains=assumed mph=10 speed=read op=BNSF",
             "3.14 fra:103725N over 55.2 narn:303345 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=RRVW",
@@ -28832,6 +28844,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 18.37,
+              "id": "fra:081558C",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 45.3,
+              "road": "major coll rural / ND 1804",
+              "line": "narn:323317 shared tracks=1 day=12 night=11 trains=read mph=79 speed=read passenger=2 passenger_kind=read op=BNSF",
+              "matched": "ref ST-1804"
+            }
+          ],
           "beside": [
             "0 3.45 left 1046 | narn:303686 shared tracks=2 day=12 night=11 trains=derived mph=60 speed=derived passenger=2 passenger_kind=read op=BNSF | 0.91 passive sounded; 1.89 gates sounded",
             "11.8 18.15 left 143 | narn:320462 shared tracks=1 day=11 night=11 trains=derived mph=79 speed=derived passenger=2 passenger_kind=read traffic_conflict=narn_freight op=BNSF | 11.84 gates sounded; 13.56 gates sounded; 15.47 gates sounded",

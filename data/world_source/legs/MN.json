@@ -3112,6 +3112,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.92,
+              "id": "fra:075710V",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 57.7,
+              "road": "MSAS104 / 5th ST NW",
+              "line": "narn:508253 freight tracks=1 day=1 night=0 trains=read mph=49 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 1 m from the row and 1 m from the leg's line, is on CR 7/5th Street Northwest; road_text_disagrees: no text: the row's road is MSAS104 / 5th ST NW, the leg is on US-2"
+            }
+          ],
           "separations": [
             "7.01 fra:086549V under 49.3 narn:510912 freight tracks=1 day=1 night=0 trains=read mph=49 speed=read op=BNSF"
           ],
@@ -5025,6 +5037,28 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.6,
+              "id": "fra:097817J",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 141.1,
+              "road": "TH 197 / WASHINGTON AVE",
+              "line": "narn:510477 freight tracks=1 day=1 night=0 trains=read mph=49 speed=read op=BNSF",
+              "matched": "ref ST-197"
+            },
+            {
+              "at_mi": 16.9,
+              "id": "fra:097805P",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.3,
+              "road": "MN371 / Aspen Ave N",
+              "line": "narn:509969 freight tracks=1 day=1 night=1 trains=read mph=50 speed=read op=BNSF",
+              "matched": "ref ST-371"
+            }
+          ],
           "separations": [
             "4.84 fra:086549V under 48.3 narn:510912 freight tracks=1 day=1 night=0 trains=read mph=49 speed=read op=BNSF",
             "157.95 fra:067247S over 92.7 narn:510008 shared tracks=1 day=12 night=12 trains=read mph=70 speed=read passenger=2 passenger_kind=read op=BNSF"
@@ -17082,6 +17116,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 7.22,
+              "id": "fra:252187T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 29.1,
+              "road": "MN61 / Congdon Blvd",
+              "line": "narn:509341 out_of_use tracks=1 day=2 night=0 trains=read mph=25 speed=read passenger=2 passenger_kind=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=NSSR",
+              "matched": "ref ST-61"
+            },
+            {
               "at_mi": 55.36,
               "id": "fra:858623G",
               "warning": "gates",
@@ -17089,19 +17133,19 @@
               "angle_deg": 26.6,
               "road": "MN61 / MN-61",
               "line": "narn:515579 freight tracks=1 day=0 night=0 trains=read mph=15 speed=read op=NSM",
-              "matched": "name MN 61"
+              "matched": "ref ST-61"
             }
           ],
           "separations": [
-            "1.66 fra:970692T under 178 narn:509341 out_of_use tracks=1 day=2 night=0 trains=read mph=20 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_shared conflict=osm_way_853019014_railway_preserved op=NSSR",
-            "3.27 fra:252165T under 158.8 narn:509341 out_of_use tracks=1 day=2 night=0 trains=read mph=20 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_shared conflict=osm_way_144897614_railway_preserved op=NSSR",
+            "1.66 fra:970692T under 178 narn:509341 out_of_use tracks=1 day=2 night=0 trains=read mph=20 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=NSSR",
+            "3.27 fra:252165T under 158.8 narn:509341 out_of_use tracks=1 day=2 night=0 trains=read mph=20 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=NSSR",
             "25.88 fra:252240C over 111.8 narn:511107 freight tracks=1 day=2 night=2 trains=read mph=20 speed=read op=CN",
             "27.32 fra:252217H over 74.8 narn:518471 freight tracks=1 day=4 night=4 trains=read mph=40 speed=read op=CN"
           ],
           "beside": [
-            "0.3 3.25 right 74 | narn:509341 out_of_use tracks=1 day=2 night=0 trains=derived mph=20 speed=derived passenger=2 passenger_kind=derived traffic_conflict=narn_shared conflict=osm_way_853019014_railway_preserved op=NSSR | 0.53 lights sounded; 1.03 passive unknown",
-            "3.3 7.2 left 383 | narn:509341 out_of_use tracks=1 day=2 night=0 trains=derived mph=20 speed=derived passenger=2 passenger_kind=derived traffic_conflict=narn_shared conflict=osm_way_144897618_railway_preserved op=NSSR | 3.33 passive unknown; 4.48 lights quiet_zone; 4.56 passive quiet_zone; 4.67 passive quiet_zone; 4.86 passive quiet_zone; 4.96 passive quiet_zone; 5.11 gates quiet_zone; 5.16 passive sounded; 5.34 lights quiet_zone; 5.38 lights quiet_zone; 5.63 passive quiet_zone; 5.78 passive quiet_zone; 5.89 passive quiet_zone; 6.08 passive quiet_zone; 6.18 passive quiet_zone; 6.31 passive quiet_zone; 6.43 gates quiet_zone; 6.61 passive quiet_zone",
-            "7.45 17.6 right 736 | narn:509341 passenger_only tracks=1 day=2 night=0 trains=derived mph=20 speed=derived passenger=2 passenger_kind=derived traffic_conflict=narn_shared op=NSSR | 7.65 passive sounded; 9.43 passive sounded; 11.98 passive sounded; 13.42 passive sounded; 16.49 passive sounded",
+            "0.3 3.25 right 74 | narn:509341 out_of_use tracks=1 day=2 night=0 trains=derived mph=20 speed=derived passenger=2 passenger_kind=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=NSSR | 0.53 lights sounded; 1.03 passive unknown",
+            "3.3 7.2 left 383 | narn:509341 out_of_use tracks=1 day=2 night=0 trains=derived mph=20 speed=derived passenger=2 passenger_kind=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=NSSR | 3.33 passive unknown; 4.48 lights quiet_zone; 4.56 passive quiet_zone; 4.67 passive quiet_zone; 4.86 passive quiet_zone; 4.96 passive quiet_zone; 5.11 gates quiet_zone; 5.16 passive sounded; 5.34 lights quiet_zone; 5.38 lights quiet_zone; 5.63 passive quiet_zone; 5.78 passive quiet_zone; 5.89 passive quiet_zone; 6.08 passive quiet_zone; 6.18 passive quiet_zone; 6.31 passive quiet_zone; 6.43 gates quiet_zone; 6.61 passive quiet_zone",
+            "7.45 17.6 right 736 | narn:509341 out_of_use tracks=1 day=2 night=0 trains=derived mph=20 speed=derived passenger=2 passenger_kind=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=NSSR | 7.65 passive sounded; 9.43 passive sounded; 11.98 passive sounded; 13.42 passive sounded; 16.49 passive sounded",
             "17.85 26.35 right 803 | narn:514503 freight tracks=1 day=0 night=0 trains=derived mph=30 speed=derived traffic_conflict=narn_shared op=NSSR | 19.42 passive sounded; 19.71 passive sounded; 20.01 passive sounded; 21.52 passive sounded; 22.19 passive sounded; 22.56 passive sounded; 25.49 passive sounded",
             "53 55.6 left 2010 | narn:512469 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=assumed op=NSM"
           ],
@@ -22637,6 +22681,16 @@
               "road": "US169 / N Pokegama Ave",
               "line": "narn:513983 freight tracks=1 day=1 night=1 trains=read mph=25 speed=read op=BNSF",
               "matched": "ref US-169"
+            },
+            {
+              "at_mi": 85.01,
+              "id": "fra:917433S",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 78.5,
+              "road": "MN371 / MNTH 371",
+              "line": "narn:511641 freight tracks=1 day=2 night=1 trains=read mph=49 speed=read op=BNSF",
+              "matched": "ref ST-371"
             }
           ],
           "separations": [
@@ -32198,6 +32252,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 45.08,
+              "id": "fra:913604C",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 86.4,
+              "road": "MNTH 15 / 551ST AVE",
+              "line": "narn:512456 freight tracks=1 day=1 night=1 trains=read mph=20 speed=read op=MPLI",
+              "matched": "ref ST-15"
+            },
+            {
               "at_mi": 91.25,
               "id": "fra:393465V",
               "warning": "gates",
@@ -40766,7 +40830,8 @@
           "separations": [
             "2.89 fra:082974H over 116.2 narn:509764 freight tracks=1 day=10 night=9 trains=read mph=45 speed=read op=BNSF",
             "4.64 fra:928830V under 129.3 narn:518573 freight tracks=1 day=6 night=0 trains=read mph=10 speed=read op=MNNR",
-            "10.29 fra:689024U over 115.7 narn:514658 freight tracks=1 day=5 night=5 trains=read mph=25 speed=read op=CPKC"
+            "10.29 fra:689024U over 115.7 narn:514658 freight tracks=1 day=5 night=5 trains=read mph=25 speed=read op=CPKC",
+            "25.74 fra:440812U under 81.7 narn:518380 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=UP"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"

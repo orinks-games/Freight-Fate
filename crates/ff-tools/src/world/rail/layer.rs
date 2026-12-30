@@ -142,7 +142,16 @@ pub fn road_at(
         }
     }
     let mut all_oneway = true;
+    let mut covering = RoadAt::default();
+    let mut slack = RoadAt::default();
     for &(a, b, w) in ways {
+        if let Some(t) = tags.get(&w).filter(|_| a - 0.2 <= mile && mile <= b + 0.2) {
+            if a <= mile && mile <= b {
+                covering.add_name(&t.name);
+            } else {
+                slack.add_name(&t.name);
+            }
+        }
         if a - 0.2 <= mile && mile <= b + 0.2 {
             road.ways.insert(w);
             all_oneway &= tags.get(&w).is_some_and(|t| t.oneway);
@@ -159,7 +168,26 @@ pub fn road_at(
         }
     }
     road.oneway = all_oneway && !road.ways.is_empty();
+    road.slack_names = slack
+        .names
+        .difference(&covering.names)
+        .filter(|n| !road_named(leg_highway, checkpoints, mile, n))
+        .cloned()
+        .collect();
     road
+}
+
+/// Whether `name` is the leg's own highway field or a checkpoint's road
+/// here, so a way in the slack is not its only source.
+fn road_named(leg_highway: &str, checkpoints: &[(f64, String)], mile: f64, name: &str) -> bool {
+    let mut own = RoadAt::default();
+    own.add_name(leg_highway);
+    for (at, h) in checkpoints {
+        if (at - mile).abs() <= 1.0 {
+            own.add_name(h);
+        }
+    }
+    own.names.contains(name)
 }
 
 /// A line's facts in one compact string, the way `corridor.pavement`
@@ -623,14 +651,33 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 let (Some(lat), Some(lon)) = (it.next(), it.next()) else {
                     continue;
                 };
-                let mut roads: Vec<[String; 2]> = c
-                    .level_crossings_near(lat, lon, osm_state::LEVEL_CROSSING_M)
+                let near = c.level_crossings_near(lat, lon, osm_state::LEVEL_CROSSING_M);
+                let mut roads: Vec<[String; 2]> = near
                     .iter()
                     .flat_map(|n| node_roads.get(n).into_iter().flatten().cloned())
                     .collect();
                 roads.sort();
                 roads.dedup();
-                readings.level_node_roads.insert(k, roads);
+                readings.level_node_roads.insert(k.clone(), roads);
+                let mut ways: Vec<osm_state::NodeWays> = near
+                    .iter()
+                    .filter_map(|n| {
+                        let (la, lo) = c.node(*n)?;
+                        let mut roads = node_roads.get(n).cloned().unwrap_or_default();
+                        roads.sort();
+                        roads.dedup();
+                        Some(osm_state::NodeWays {
+                            at: [la, lo],
+                            roads,
+                        })
+                    })
+                    .collect();
+                ways.sort_by(|a, b| {
+                    a.at[0]
+                        .total_cmp(&b.at[0])
+                        .then(a.at[1].total_cmp(&b.at[1]))
+                });
+                readings.level_node_ways.insert(k, ways);
             }
         }
         osm_state::save(&state_path, &readings)?;
@@ -691,6 +738,22 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 }),
             }
         }
+        super::weak::settle(
+            &id,
+            &mut result,
+            &|mi| {
+                leg_roads
+                    .get(&id)
+                    .map(|(hw, ways, cps, canada)| road_at(hw, ways, cps, &tags, canada, mi))
+            },
+            &|probe| {
+                readings
+                    .level_node_ways
+                    .get(&osm_state::key(probe))
+                    .cloned()
+                    .unwrap_or_default()
+            },
+        );
         // The motorway rule (director, 2026-12-30): where the leg's way is
         // a motorway, a crossing blocks only if its level crossing node lies
         // on a road way whose ref or name is the leg's road there, so the map

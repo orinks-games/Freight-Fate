@@ -60,6 +60,12 @@ fn class_of(word: &str) -> Option<RouteClass> {
         | "STHWY" | "M" | "MO" | "IA" | "CO" | "OK" | "WY" | "SD" | "TX" | "PR" | "RTE" | "R" => {
             RouteClass::State
         }
+        // Every other state's postal code, as OpenStreetMap writes a state
+        // route ("MN 371", "IL 64"), and Minnesota's trunk highway words.
+        "AL" | "AK" | "AZ" | "AR" | "CA" | "CT" | "DE" | "FL" | "GA" | "HI" | "ID" | "IL"
+        | "IN" | "KY" | "LA" | "ME" | "MD" | "MA" | "MI" | "MN" | "MS" | "MT" | "NV" | "NH"
+        | "NJ" | "NM" | "NY" | "NC" | "ND" | "OH" | "OR" | "PA" | "RI" | "SC" | "TN" | "UT"
+        | "VT" | "VA" | "WA" | "WV" | "WI" | "MNTH" | "TH" => RouteClass::State,
         "HWY" | "HIGHWAY" | "HY" | "HGWY" | "ROUTE" | "RT" => RouteClass::Bare,
         _ => return None,
     })
@@ -364,6 +370,10 @@ pub struct RoadAt {
     /// A way the leg follows at this very mile is `highway=motorway`: no
     /// road there crosses a railway at grade.
     pub motorway: bool,
+    /// Names that reach this mile only through the 0.2-mile slack around
+    /// a way that does not itself cover it: a gap in the leg's way list. A
+    /// match by one of them is weak (see `weak.rs`).
+    pub slack_names: BTreeSet<String>,
 }
 
 impl RoadAt {

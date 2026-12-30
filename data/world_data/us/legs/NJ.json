@@ -7259,7 +7259,7 @@
             }
           ],
           "separations": [
-            "30.89 ovx:d3031d72-73cf-4271-89cd-f9eae5bd0374:bfc2cb70-d8bf-4c7d-a53b-163d3dabd500 under 84.2 ovs:d3031d72-73cf-4271-89cd-f9eae5bd0374:0 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=read traffic_confidence=high"
+            "30.89 fra:960574N under 84.2 ovs:d3031d72-73cf-4271-89cd-f9eae5bd0374:0 freight tracks=1 day=2 night=2 trains=read mph=45 speed=read traffic_confidence=high"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -11359,7 +11359,7 @@
             "49.11 ovx:4943441b-0c71-4ac2-9fde-afeef9c23a30:a36ea6b7-4a71-41f8-ae21-9f1612287e95:1 under 49.5 ovs:4943441b-0c71-4ac2-9fde-afeef9c23a30:1 freight tracks=2 day=10 night=10 trains=assumed mph=40 speed=read traffic_kind=assumed traffic_confidence=high",
             "50.43 fra:362801S under 156.4 ovs:c06c03ce-b096-49b0-8c6f-394a66a765fc freight tracks=1 day=11 night=9 trains=read mph=25 speed=read traffic_confidence=high",
             "56.44 fra:950279G over 83.4 ovs:4943441b-0c71-4ac2-9fde-afeef9c23a30:0 freight tracks=1 day=11 night=9 trains=read mph=50 speed=read traffic_confidence=high",
-            "79.28 fra:592416X under 90.5 ovs:a4623a79-419c-4d02-8412-571a91cc2da3:3 freight tracks=2 day=15 night=14 trains=read mph=30 speed=read traffic_confidence=high"
+            "79.28 ovx:e5a44a84-328a-4aae-a197-8a3967be7354:c7f42a6c-57d3-4144-8612-71e84d381206 under 90.5 ovs:e5a44a84-328a-4aae-a197-8a3967be7354:1 freight tracks=2 day=15 night=14 trains=derived mph=30 speed=read traffic_confidence=high"
           ],
           "beside": [
             "45.9 47.2 left 2140 | ovs:1e7fa72b-94c5-4aea-9267-8564adc47957:0 freight tracks=2 day=10 night=10 trains=assumed mph=50 speed=read traffic_kind=assumed traffic_confidence=high",
@@ -30310,7 +30310,7 @@
         ],
         "rail": {
           "separations": [
-            "41.79 ovx:10da2c4f-3538-4248-950e-0fd4698ea30d:16eecdb6-d7be-42ab-933a-60db84853065 under 29.5 ovs:10da2c4f-3538-4248-950e-0fd4698ea30d:0 shared tracks=2 day=10 night=10 trains=assumed mph=65 speed=read traffic_kind=assumed"
+            "41.79 fra:960572A under 29.5 ovs:10da2c4f-3538-4248-950e-0fd4698ea30d:0 freight tracks=1 day=2 night=2 trains=read mph=25 speed=read traffic_conflict=locomotive_shared traffic_kind=assumed"
           ],
           "beside": [
             "40.3 41.6 left 485 | ovs:63d27228-78cb-458c-8d65-aa0f9bb4b9fa:0 shared tracks=2 day=10 night=10 trains=assumed mph=65 speed=read traffic_kind=assumed",
@@ -40447,7 +40447,7 @@
         "rail": {
           "separations": [
             "3.36 fra:960574N under 85.9 ovs:d3031d72-73cf-4271-89cd-f9eae5bd0374:0 freight tracks=1 day=2 night=2 trains=read mph=45 speed=read traffic_confidence=high",
-            "23.78 ovx:1d4cb6dc-a361-49f4-a79d-b464d6a7f23e:918a8daf-e035-463b-8bae-dcbe54e74b8b over 112.3 ovs:1d4cb6dc-a361-49f4-a79d-b464d6a7f23e freight tracks=3 day=2 night=1 trains=assumed mph=25 speed=read traffic_kind=assumed traffic_confidence=high",
+            "23.78 fra:960576C over 112.3 ovs:1d4cb6dc-a361-49f4-a79d-b464d6a7f23e freight tracks=1 day=2 night=2 trains=read mph=45 speed=read traffic_kind=assumed traffic_confidence=high",
             "34.11 fra:586260M over 96.4 ovs:659789a1-4528-462b-a38b-0daea0cfd80e freight tracks=2 day=0 night=0 trains=derived mph=10 speed=read traffic_confidence=high",
             "35.62 ovx:74d87e64-fee2-4b3f-a997-086f1f55aecb:930b70a8-d27f-4c88-b385-5787b1181d4f over 121.4 ovs:74d87e64-fee2-4b3f-a997-086f1f55aecb:1 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read",
             "39.11 fra:501688L over 115.9 ovs:bdb06024-27f4-4481-89a2-2ae89cba04bd:0 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=read traffic_confidence=high",

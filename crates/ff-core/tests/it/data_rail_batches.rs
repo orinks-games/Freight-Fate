@@ -46,7 +46,7 @@ fn batch_1_i80_at_laramie_bridges_the_union_pacific() {
 }
 
 /// Batch 1. East of Rock Springs the Union Pacific main runs beside I-80
-/// for 13 miles; no crossing at grade on the leg.
+/// for 13 miles; no crossing at grade along it.
 #[test]
 fn batch_1_union_pacific_beside_i80_never_blocks() {
     let r = rail("rock_springs_wy_us", "cheyenne_wy_us");
@@ -56,5 +56,42 @@ fn batch_1_union_pacific_beside_i80_never_blocks() {
         .find(|b| b.from_mi < 5.0 && b.to_mi > 15.0 && b.line.operator == "UP")
         .unwrap_or_else(|| panic!("{:?}", r.beside));
     assert!(b.line.trains_day + b.line.trains_night >= 40.0);
-    assert!(r.crossings.is_empty(), "{:?}", r.crossings);
+    // The only crossing is fra:245696X on Lincolnway in Cheyenne, at the
+    // leg's far end.
+    assert!(
+        r.crossings.iter().all(|c| c.at_mi > b.to_mi + 100.0),
+        "{:?}",
+        r.crossings
+    );
+}
+
+/// The road rule's map test (director, 2026-12-30). The federal row in
+/// Pierre says "US Route 14B", but the map's level crossing sits on the
+/// leg's own US 14 (S Washington Avenue), 0 m from the leg's line, so the
+/// crossing blocks.
+#[test]
+fn pierre_crossing_blocks_by_the_map_despite_its_route_label() {
+    let r = rail("pierre_sd_us", "mitchell_sd_us");
+    let c = r
+        .crossings
+        .iter()
+        .find(|c| c.id == "fra:189846A")
+        .expect("fra:189846A");
+    assert!((c.at_mi - 1.0).abs() < 0.2, "{c:?}");
+    assert!(c.line.trains_day + c.line.trains_night > 0.0);
+}
+
+/// The Durango and Silverton runs only tourist passenger trains: a
+/// tourist railway, so nothing on US 550 north of Durango blocks for it.
+#[test]
+fn the_durango_and_silverton_never_blocks() {
+    let r = rail("durango_co_us", "montrose_co_us");
+    assert!(
+        r.crossings
+            .iter()
+            .filter(|c| c.id == "fra:253709S")
+            .all(|c| c.line.trains_day + c.line.trains_night == 0.0),
+        "{:?}",
+        r.crossings
+    );
 }

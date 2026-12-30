@@ -38,3 +38,4 @@ pub mod tc;
 mod tests;
 pub mod totals;
 pub mod way_tags;
+pub mod weak;

@@ -12392,7 +12392,7 @@
               "angle_deg": 82.3,
               "road": "L / BRYAN STOCK TRAIL",
               "line": "narn:309497 freight tracks=1 day=2 night=1 trains=read mph=49 speed=read op=BNSF",
-              "matched": "name BRYAN STOCK TRAIL"
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on I 25 Business;US 20;US 26;US 87/North Beverly Street; road_text_disagrees: no text: the row's road is L / BRYAN STOCK TRAIL (name BRYAN STOCK TRAIL reaches this mile only across a gap in the leg's way list), the leg is on US-20"
             }
           ],
           "separations": [
@@ -16261,7 +16261,7 @@
               "angle_deg": 82.3,
               "road": "L / BRYAN STOCK TRAIL",
               "line": "narn:309497 freight tracks=1 day=2 night=1 trains=read mph=49 speed=read op=BNSF",
-              "matched": "name BRYAN STOCK TRAIL"
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on I 25 Business;US 20;US 26;US 87/North Beverly Street; road_text_disagrees: no text: the row's road is L / BRYAN STOCK TRAIL (name BRYAN STOCK TRAIL reaches this mile only across a gap in the leg's way list), the leg is on I-25"
             }
           ],
           "separations": [
@@ -24753,6 +24753,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.07,
+              "id": "fra:245696X",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 80.9,
+              "road": "US 30 business / LINCOLN WAY",
+              "line": "narn:352667 freight tracks=1 day=2 night=1 trains=read mph=10 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 5 m from the row and 1 m from the leg's line, is on I 80 Business;US 30/West Lincolnway; road_text_disagrees: no text: the row's road is US 30 business / LINCOLN WAY (the row names a variant of US-30), the leg is on I-80, I-80 BUS, US-30"
+            }
+          ],
           "separations": [
             "2 fra:245615V over 95.5 narn:349811 freight tracks=1 day=2 night=2 trains=read mph=20 speed=read op=BNSF",
             "15.89 fra:810254B under 43.9 narn:348348 freight tracks=2 day=21 night=21 trains=read mph=50 speed=read op=UP",
@@ -47722,16 +47734,6 @@
               "road": "US-26 / Webster Street",
               "line": "narn:365187 freight tracks=1 day=14 night=14 trains=read mph=50 speed=read op=BNSF",
               "matched": "ref US-26"
-            },
-            {
-              "at_mi": 87.37,
-              "id": "fra:089157E",
-              "warning": "gates",
-              "horn": "quiet_zone",
-              "angle_deg": 133.3,
-              "road": "5703 / AVE I",
-              "line": "narn:351118 freight tracks=1 day=9 night=9 trains=read mph=50 speed=read op=BNSF",
-              "matched": "name AVE I"
             }
           ],
           "separations": [
@@ -56037,6 +56039,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 256.79,
+              "id": "fra:245696X",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 81.1,
+              "road": "US 30 business / LINCOLN WAY",
+              "line": "narn:352667 freight tracks=1 day=2 night=1 trains=read mph=10 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 5 m from the row and 1 m from the leg's line, is on I 80 Business;US 30/West Lincolnway; road_text_disagrees: no text: the row's road is US 30 business / LINCOLN WAY (the row names a variant of US-30), the leg is on I-80, I-80 BUS, US-30"
+            }
+          ],
           "separations": [
             "0.77 fra:906062D under 114.8 narn:309259 freight tracks=2 day=20 night=19 trains=read mph=55 speed=read op=UP",
             "27.09 fra:810392P over 121.9 narn:309694 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=UP",

@@ -133,6 +133,8 @@ pub struct CrossingOut {
     /// A reason the crossing is kept but must never block, such as
     /// `motorway_at_grade`: screened at load like a line's conflict.
     pub conflict: Option<String>,
+    /// A weak road match the map must confirm (`weak.rs`). Not stored.
+    pub weak: Option<super::weak::Weak>,
     /// For the other carriageway: where this one crosses the record's
     /// track, and this carriageway's line through it, `(lat, lon)`.
     /// Not stored.
@@ -615,7 +617,23 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         continue;
                     }
                     let here = road_at(at_mi);
-                    let fed = road_matches_ways(&here, &c.road.osm_ways, r_ref, r_name, canadian);
+                    let mut fed =
+                        road_matches_ways(&here, &c.road.osm_ways, r_ref, r_name, canadian);
+                    // Not a text match (director, 2026-12-30): a variant of
+                    // the leg's route, or a name the leg carries here only
+                    // through the slack across a gap in its way list.
+                    let mut text_doubt: Option<String> = None;
+                    if super::weak::by_slack(&fed, &here) {
+                        text_doubt = Some(format!(
+                            "{} reaches this mile only across a gap in the leg's way list",
+                            fed.describe()
+                        ));
+                        fed = RoadMatch::No;
+                    } else if !fed.matched() {
+                        if let Some(p) = super::weak::variant_of(&here, r_ref, r_name, canadian) {
+                            text_doubt = Some(format!("the row names a variant of {p}"));
+                        }
+                    }
                     // The map's own level crossing for this row, where one
                     // is linked: its ways settle the road, and a pair that
                     // names different roads blocks nothing.
@@ -659,7 +677,11 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         left_far(&mut out);
                         continue;
                     }
-                    if !m.matched() {
+                    // A national inventory row the text does not place on
+                    // the leg's road is kept for the map's test
+                    // (`weak.rs`), which settles it after the reading.
+                    let by_map = !m.matched() && super::osm_state::needs_level_node(&c.id);
+                    if !m.matched() && !by_map {
                         let theirs: Vec<String> = here.refs.iter().map(|r| r.to_string()).collect();
                         out.rows.push(row(
                             "left off",
@@ -668,6 +690,25 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         ));
                         continue;
                     }
+                    let theirs: Vec<String> = here.refs.iter().map(|r| r.to_string()).collect();
+                    let m = if by_map {
+                        RoadMatch::Pair(format!(
+                            "no text: the row's road is {}{}, the leg is on {}",
+                            road_text(c),
+                            text_doubt
+                                .as_deref()
+                                .map_or(String::new(), |d| format!(" ({d})")),
+                            theirs.join(", ")
+                        ))
+                    } else {
+                        m
+                    };
+                    let weak = by_map.then(|| super::weak::Weak {
+                        kind: "by_map",
+                        parent: None,
+                        row_ref: r_ref.to_string(),
+                        row_name: r_name.to_string(),
+                    });
                     let reason = if other_carriageway {
                         format!(
                             "road matched by {}; by the other carriageway, its track crosses \
@@ -685,7 +726,7 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                     // The road's piece through the crossing and one either
                     // side: the archive's points can lie further apart than
                     // the reach.
-                    let near_span = if other_carriageway {
+                    let near_span = if other_carriageway || by_map {
                         // The leg's line within a quarter mile of where it
                         // meets the record's track, a point beyond each end.
                         let i = road.project(hit_xy).2;
@@ -718,6 +759,7 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         other_carriageway,
                         divided: road_at(at_mi).oneway,
                         conflict: None,
+                        weak,
                         cross_at,
                         near_road: near_span
                             .clone()

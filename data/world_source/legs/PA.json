@@ -10685,7 +10685,7 @@
           "separations": [
             "3.04 fra:361659M under 103.7 ovs:f1573fdd-c32d-4aaf-9d69-4053c6d28077:2 freight tracks=1 day=2 night=1 trains=read mph=30 speed=read traffic_confidence=high",
             "10.28 ovx:08a65aca-f5a5-4508-8228-8e9113f36775:b04c6c19-bb8f-426d-a4d3-61cb90e93a51 under 139.3 ovs:08a65aca-f5a5-4508-8228-8e9113f36775 freight tracks=1 day=2 night=1 trains=assumed mph=25 speed=read traffic_kind=assumed traffic_confidence=high",
-            "16.39 ovx:0f3026e2-db11-4c1a-a4bf-804556152b87:e840443c-f1d2-4924-9872-406139b013ca under 116.4 ovs:0f3026e2-db11-4c1a-a4bf-804556152b87 freight tracks=6 day=10 night=10 trains=assumed mph=40 speed=read traffic_kind=assumed traffic_confidence=high",
+            "16.39 fra:929973W under 116.1 ovs:39fc2135-03c7-454d-bb6a-529c7cc61d55:1 freight tracks=2 day=12 night=11 trains=read mph=40 speed=read traffic_kind=assumed traffic_confidence=high",
             "26.23 fra:950279G over 83.9 ovs:4943441b-0c71-4ac2-9fde-afeef9c23a30:0 freight tracks=1 day=11 night=9 trains=read mph=50 speed=read traffic_confidence=high",
             "32.37 fra:362801S under 154.8 ovs:c06c03ce-b096-49b0-8c6f-394a66a765fc freight tracks=1 day=11 night=9 trains=read mph=25 speed=read traffic_confidence=high",
             "33.77 ovx:4943441b-0c71-4ac2-9fde-afeef9c23a30:b8e507a9-63d9-49dd-a613-27ea2c97bc75:1 under 46.8 ovs:4943441b-0c71-4ac2-9fde-afeef9c23a30:1 freight tracks=2 day=10 night=10 trains=assumed mph=40 speed=read traffic_kind=assumed traffic_confidence=high",
@@ -14421,6 +14421,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 16.28,
+              "id": "fra:592637A",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.9,
+              "road": "SR 0313 / Broad Street",
+              "line": "ovs:6508a802-e7fe-45b5-a0b3-5c8be38ac039 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read traffic_kind=assumed",
+              "matched": "ref ST-313, and the map's level crossing ovc:7f1087e7-3eae-41a3-b726-81586ecb724f by ref ST-313"
+            }
+          ],
           "separations": [
             "2.65 fra:592416X under 91.8 ovs:a4623a79-419c-4d02-8412-571a91cc2da3:3 freight tracks=2 day=15 night=14 trains=read mph=30 speed=read traffic_confidence=high",
             "50.75 ovx:04765ddd-3396-4380-a957-df50309830b5:145a09e9-a4ad-4eb6-b723-d13afb962433 under 37.2 ovs:04765ddd-3396-4380-a957-df50309830b5 passenger_only tracks=3 day=10 night=10 trains=assumed mph=70 speed=read traffic_kind=assumed",
@@ -42817,18 +42829,6 @@
           }
         ],
         "rail": {
-          "crossings": [
-            {
-              "at_mi": 1.12,
-              "id": "fra:524137T",
-              "warning": "gates",
-              "horn": "sounded",
-              "angle_deg": 76.2,
-              "road": "PA 5A / EAST 6TH STREET",
-              "line": "narn:384705 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CSXT",
-              "matched": "name E 6TH ST"
-            }
-          ],
           "separations": [
             "1.79 fra:928668H under 147.2 narn:384705 shared tracks=1 day=26 night=26 trains=read mph=79 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_freight op=CSXT",
             "2.01 fra:471889S over 111.3 narn:384761 freight tracks=1 day=8 night=5 trains=read mph=40 speed=read op=NS",
@@ -50218,7 +50218,27 @@
               "angle_deg": 98.9,
               "road": "SR 0094 / Carlisle Street",
               "line": "narn:409793 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=YRC",
-              "matched": "name CARLISLE ST"
+              "matched": "ref ST-94"
+            },
+            {
+              "at_mi": 0.36,
+              "id": "fra:832115S",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 128.4,
+              "road": "SR 0094 / Carlilse Street",
+              "line": "narn:391009 freight tracks=1 day=2 night=1 trains=read mph=10 speed=read op=CSXT",
+              "matched": "ref ST-94"
+            },
+            {
+              "at_mi": 24.1,
+              "id": "fra:593363E",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 21.9,
+              "road": "SR 34 / BALTIMORE AVENUE",
+              "line": "narn:396866 freight tracks=1 day=0 night=1 trains=read mph=10 speed=read op=NS",
+              "matched": "ref ST-34"
             }
           ],
           "separations": [
@@ -51824,7 +51844,17 @@
               "angle_deg": 99.1,
               "road": "SR 0094 / Carlisle Street",
               "line": "narn:409793 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=YRC",
-              "matched": "name CARLISLE ST"
+              "matched": "ref ST-94"
+            },
+            {
+              "at_mi": 0.36,
+              "id": "fra:832115S",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 128.4,
+              "road": "SR 0094 / Carlilse Street",
+              "line": "narn:391009 freight tracks=1 day=2 night=1 trains=read mph=10 speed=read op=CSXT",
+              "matched": "ref ST-94"
             }
           ],
           "separations": [
@@ -53584,6 +53614,38 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 6.43,
+              "id": "fra:872280L",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 129.1,
+              "road": "SR 0116 / RT 116 GOOTY''S",
+              "line": "narn:409780 freight tracks=1 day=0 night=0 trains=read mph=20 speed=read op=YRC",
+              "matched": "ref ST-116"
+            },
+            {
+              "at_mi": 8.66,
+              "id": "fra:872285V",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 105.5,
+              "road": "SR 0116 / South Main Street",
+              "line": "narn:395891 freight tracks=1 day=0 night=0 trains=read mph=12 speed=read op=YRC",
+              "matched": "ref ST-116"
+            },
+            {
+              "at_mi": 10.33,
+              "id": "fra:872292F",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 148.8,
+              "road": "SR 0116 / Hanover Road",
+              "line": "narn:390474 freight tracks=1 day=0 night=0 trains=read mph=20 speed=read op=YRC",
+              "matched": "ref ST-116"
+            }
+          ],
           "separations": [
             "15.23 fra:872467G under 85.9 narn:410043 freight tracks=1 day=2 night=0 trains=read mph=20 speed=read op=YRC",
             "21.97 fra:501498H under 93.5 narn:397822 freight tracks=1 day=4 night=1 trains=read mph=10 speed=read op=NS",
@@ -90539,18 +90601,6 @@
           }
         ],
         "rail": {
-          "crossings": [
-            {
-              "at_mi": 37.63,
-              "id": "fra:591910B",
-              "warning": "lights",
-              "horn": "sounded",
-              "angle_deg": 77.5,
-              "road": "SR 3009 / PAXTON STREET",
-              "line": "narn:398153 freight tracks=1 day=0 night=2 trains=read mph=10 speed=read op=NS",
-              "matched": "name PAXTON ST"
-            }
-          ],
           "separations": [
             "1.04 fra:518171L under 80.8 narn:396346 passenger_only tracks=2 day=14 night=14 trains=read mph=10 speed=derived passenger=28 passenger_kind=read split=assumed traffic_conflict=narn_shared op=AMTK",
             "4.67 fra:518163U under 35.4 narn:415186 passenger_only tracks=1 day=14 night=14 trains=read mph=10 speed=derived passenger=28 passenger_kind=read split=assumed traffic_conflict=narn_freight op=NS",
@@ -92751,7 +92801,7 @@
               "angle_deg": 156.9,
               "road": "SR 0041 / Pennsylvania Ave",
               "line": "ovs:38a9dd7e-18a3-4148-a4b3-70cf9f259ba2:0 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read traffic_kind=derived",
-              "matched": "name PENNSYLVANIA AVE, and the map's level crossing ovc:de4cd760-4f13-4034-b8ed-b2ec100f8592 by name GAP NEWPORT PIKE"
+              "matched": "ref ST-41, and the map's level crossing ovc:de4cd760-4f13-4034-b8ed-b2ec100f8592 by ref ST-41"
             },
             {
               "at_mi": 41.88,
@@ -92761,7 +92811,7 @@
               "angle_deg": 136.9,
               "road": "SR-41 / Lancaster Pike",
               "line": "ovs:d7bfd15d-36ae-495d-966c-0d1285e88d6b out_of_use tracks=1 day=2 night=0 trains=read mph=15 speed=read passenger=1 passenger_kind=read traffic_kind=derived conflict=locomotive_traffic_heritage",
-              "matched": "name LANCASTER PIKE, and the map's level crossing ovc:1f1c8546-a74c-4d7d-8b8f-7b759ee364fb by name LANCASTER PIKE"
+              "matched": "ref ST-41, and the map's level crossing ovc:1f1c8546-a74c-4d7d-8b8f-7b759ee364fb by ref ST-41"
             },
             {
               "at_mi": 45.44,
@@ -92771,7 +92821,7 @@
               "angle_deg": 70.6,
               "road": "SR-48 / Lancaster Pike",
               "line": "ovs:04164327-acc5-4de3-be06-b092a1c30f54:0 out_of_use tracks=1 day=2 night=0 trains=read mph=15 speed=read passenger=1 passenger_kind=read traffic_kind=derived conflict=locomotive_traffic_heritage",
-              "matched": "name LANCASTER PIKE, and the map's level crossing ovc:3620a7af-b7a5-4a14-8cd1-00e05c67d9f8 by name LANCASTER PIKE"
+              "matched": "ref ST-48, and the map's level crossing ovc:3620a7af-b7a5-4a14-8cd1-00e05c67d9f8 by ref ST-48"
             }
           ],
           "separations": [
@@ -92779,7 +92829,7 @@
             "5.53 fra:517723V under 142.1 narn:419455 freight tracks=1 day=4 night=0 trains=read mph=10 speed=read op=NS",
             "5.6 fra:518179R under 119.6 narn:401392 passenger_only tracks=2 day=14 night=14 trains=read mph=10 speed=derived passenger=28 passenger_kind=read split=assumed traffic_conflict=narn_shared op=AMTK",
             "13.32 fra:518152G under 32.8 narn:415157 passenger_only tracks=2 day=14 night=14 trains=read mph=10 speed=derived passenger=28 passenger_kind=read split=assumed traffic_conflict=narn_shared op=AMTK",
-            "49.55 ovx:dd8a6817-7459-4f5c-b1cd-696a58b4cb15:be7c56f6-cbbb-4780-9234-97d520c837a3 under 103.7 ovs:dd8a6817-7459-4f5c-b1cd-696a58b4cb15:4 freight tracks=5 day=10 night=10 trains=assumed mph=50 speed=read traffic_kind=assumed traffic_confidence=high",
+            "49.55 fra:155013F under 103.7 ovs:dd8a6817-7459-4f5c-b1cd-696a58b4cb15:4 freight tracks=5 day=6 night=8 trains=read mph=50 speed=read traffic_kind=assumed traffic_confidence=high",
             "50.98 ovx:768fa667-2874-44f0-bfa7-31329a874872:19681f26-c85a-4503-a858-d68763fd5256 under 89.3 ovs:768fa667-2874-44f0-bfa7-31329a874872:4 passenger_only tracks=3 day=53.5 night=53.5 trains=derived mph=130 speed=read passenger=107 passenger_kind=read split=assumed op=Amtrak",
             "54.08 fra:593542V under 31.8 ovs:342dc985-5c42-44e6-b40a-ee26f7b02d81 freight tracks=1 day=2 night=1 trains=assumed mph=10 speed=read traffic_kind=assumed traffic_confidence=high",
             "55.41 ovx:a658321e-74e1-4e2f-82bd-4cb7f1f9e605:4ccd3d81-04fd-4e14-b20b-346ec8fd5074 under 14.5 ovs:a658321e-74e1-4e2f-82bd-4cb7f1f9e605 freight tracks=1 day=1 night=0 trains=assumed mph=10 speed=read traffic_kind=assumed",
@@ -102882,7 +102932,7 @@
             "0.29 ovx:1c273913-2461-44b2-9e4c-8631d8b441fb:1c3bcf16-ed80-4028-8cc9-5a32b258e3eb under 90.1 ovs:1c273913-2461-44b2-9e4c-8631d8b441fb shared tracks=10 day=3 night=3 trains=assumed mph=20 speed=read",
             "0.42 ovx:1c273913-2461-44b2-9e4c-8631d8b441fb:e3b380c8-4f94-4ec4-b17e-c956319a117b under 7.6 ovs:1c273913-2461-44b2-9e4c-8631d8b441fb shared tracks=10 day=3 night=3 trains=assumed mph=20 speed=read",
             "0.97 ovx:20ba1b2f-1b13-46da-a567-370481dd33f4:3f520693-8066-4090-a334-e05755a17fdd under 97.7 ovs:20ba1b2f-1b13-46da-a567-370481dd33f4:2 freight tracks=4 day=8 night=7 trains=derived mph=25 speed=read traffic_confidence=high",
-            "1.1 ovx:6d465985-f67f-42f7-a0b7-f1c977bcbb4d:f626dcf2-fb50-457b-bd0b-efd6c9ef4030 over 79.5 ovs:6d465985-f67f-42f7-a0b7-f1c977bcbb4d:0 passenger_only tracks=7 day=10 night=10 trains=assumed mph=25 speed=read traffic_kind=assumed",
+            "1.09 ovx:3354eedb-7201-4c3f-8d2a-f22e6759932c:902cf751-8940-45c4-80bb-52874fc2af6f over 78.7 ovs:3354eedb-7201-4c3f-8d2a-f22e6759932c:0 passenger_only tracks=7 day=80 night=80 trains=derived mph=25 speed=read passenger=160 passenger_kind=read split=assumed",
             "2.74 fra:842572B over 89.5 ovs:99b01459-e7e7-47ae-a648-47a816d964dc passenger_only tracks=4 day=99.5 night=99.5 trains=read mph=30 speed=read passenger=199 passenger_kind=read split=assumed op=Amtrak",
             "3.09 ovx:d64e250c-5ebc-49e5-ac3a-64db7e28d13b:1bb4c06b-de40-43b2-8055-11526b35e256 over 30 ovs:d64e250c-5ebc-49e5-ac3a-64db7e28d13b freight tracks=1 day=3 night=3 trains=derived mph=20 speed=read split=assumed traffic_confidence=high",
             "7.25 fra:592871R under 164.6 ovs:d5a334d7-18cd-4eb3-af71-9320e889c5f1 freight tracks=2 day=3 night=5 trains=read mph=30 speed=read traffic_kind=assumed traffic_confidence=high",
@@ -131447,6 +131497,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 53.79,
+              "id": "fra:591840N",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 108.7,
+              "road": "SR 0054 / SR 0054",
+              "line": "narn:397264 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=SVRR",
+              "matched": "ref ST-54"
+            }
+          ],
           "separations": [
             "0.67 ovx:68502a76-2531-4f19-811b-d33751aad669:8c24981b-2343-45c4-b569-71f7051725b8 under 91.1 ovs:68502a76-2531-4f19-811b-d33751aad669:1 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=assumed op=NS",
             "1.43 ovx:771cbf0f-bf2e-4c74-89a0-cf4ccebb16b2:ca2ae518-d59d-4f38-889d-19a0d82e8cca over 127.2 ovs:771cbf0f-bf2e-4c74-89a0-cf4ccebb16b2:1 freight tracks=3 day=3 night=7 trains=derived mph=50 speed=read traffic_confidence=high",
