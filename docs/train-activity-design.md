@@ -141,9 +141,14 @@ These rules were set by the director on 2026-12-30.
 - A line with no counted row on it or its subdivision takes assumed counts
   from a table by its class (main, passenger, branch, industrial, yard).
   The table and each figure's source are in the export manifest's
-  `assumed_counts`. A passenger share is given only where the rail layer
-  marks intercity or commuter service, and it is stored as
-  `passenger_kind=assumed`.
+  `assumed_counts`.
+- Passenger trains are counted apart from through trains, and never
+  assumed. Each US row's figure is read from FRA's current crossing
+  inventory (public domain), joined by crossing number. A line's figure is
+  read where every row on it states one, derived where only some do or
+  from its subdivision, and absent otherwise. A line with no figure runs no
+  passenger trains. A figure on a line NARN marks with no passenger service
+  is kept and listed in the manifest's `passenger_counts.screen`.
 - An assumed count never makes a crossing at grade block. A crossing blocks
   only on its own row's count, or a count derived from counted rows on its
   line.

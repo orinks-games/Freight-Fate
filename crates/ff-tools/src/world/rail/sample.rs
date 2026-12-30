@@ -36,7 +36,7 @@ use serde_json::{json, Value as J};
 use sha2::{Digest, Sha256};
 
 use super::geom::{dist, nearest_on, simplify, Plane};
-use super::tc;
+use super::{fra_passenger, tc};
 use crate::cli::{Args, Spec};
 use crate::util::{self, Result};
 use crate::world::layers::hpms::Client;
@@ -59,58 +59,7 @@ pub const LINK_M: f64 = 60.0;
 const SIMPLIFY_M: f64 = 5.0;
 const PAGE: usize = 2000;
 
-/// A US line no at-grade row counts, by the rail layer's class: `(day,
-/// night, passenger trains a day, source)`. ASSUMED for that line; each
-/// figure is the median at the at-grade rows of lines of the same class in
-/// Nebraska, Kansas, New Jersey, Pennsylvania and Delaware, measured once
-/// on 2026-12-30 and frozen here, so a run's states never change another
-/// state's figures. A passenger line is one whose `PASSNGR` code names
-/// intercity or commuter service; its passenger figure is the median of
-/// FRA's "number of passenger trains per day" at those rows.
-pub const ASSUMED_COUNTS: [(&str, f64, f64, Option<f64>, &str); 5] = [
-    ("main", 9.0, 9.0, None, "the median FRA inventory count at 599 at-grade rows on NARN main lines (NTAD Railroad Grade Crossings 2026-10-09; NE, KS, NJ, PA, DE)"),
-    ("passenger", 3.0, 3.0, Some(2.0), "the median FRA inventory count at 334 at-grade rows on lines NARN marks with intercity or commuter service (NTAD Railroad Grade Crossings 2026-10-09; NE, KS, NJ, PA, DE); passenger trains: the median of FRA's number of passenger trains per day at the same rows (FRA Crossing Inventory, data.transportation.gov vhwz-raag, newest revision of each row, read 2026-12-30)"),
-    ("branch", 1.0, 0.0, None, "the median FRA inventory count at 1,644 at-grade rows on NARN branch lines (NTAD Railroad Grade Crossings 2026-10-09; NE, KS, NJ, PA, DE)"),
-    ("industrial", 0.0, 0.0, None, "the median FRA inventory count at 928 at-grade rows on NARN industrial lines (NTAD Railroad Grade Crossings 2026-10-09; NE, KS, NJ, PA, DE)"),
-    ("yard", 0.0, 0.0, None, "the median FRA inventory count at 75 at-grade rows on NARN yard tracks (NTAD Railroad Grade Crossings 2026-10-09; NE, KS, NJ, PA, DE)"),
-];
-
-/// The assumed counts for a US line of this class.
-pub fn assumed_counts(
-    usage: &str,
-    passenger: &[&str],
-) -> &'static (&'static str, f64, f64, Option<f64>, &'static str) {
-    let class = if passenger
-        .iter()
-        .any(|p| *p == "intercity" || *p == "commuter")
-    {
-        "passenger"
-    } else {
-        usage
-    };
-    ASSUMED_COUNTS
-        .iter()
-        .find(|r| r.0 == class)
-        .unwrap_or(&ASSUMED_COUNTS[2])
-}
-
-/// A grade-separated row that reports 0 through trains by day and by
-/// night says nothing: FRA rows on passenger lines mostly report 0 there
-/// (Northeast Corridor rows give their trains as passenger trains, which
-/// this layer does not carry). Director's ruling 2026-12-30.
-pub fn silent_count(position: &str, day: f64, night: f64) -> bool {
-    position != "At Grade" && day == 0.0 && night == 0.0
-}
-
-/// Whether NARN's `PASSNGR` marks intercity or commuter service. On such
-/// a line an FRA row's through-train counts leave the passenger trains out
-/// (the Northeast Corridor's 531574F reads 0 through trains and, in FRA's
-/// own inventory, 173 passenger trains a day), so a row there reading 0
-/// and 0 does not speak for the line's count.
-pub fn carries_passengers(passngr: &str) -> bool {
-    traffic_of("M", passngr)
-        .is_some_and(|(_, _, p)| p.iter().any(|p| *p == "intercity" || *p == "commuter"))
-}
+pub use super::counts::{assumed_counts, carries_passengers, silent_count, ASSUMED_COUNTS};
 
 /// The releases read, from each layer's own description (checked
 /// 2026-12-30).
@@ -453,6 +402,26 @@ pub fn main(argv: &[String]) -> Result<i32> {
             None => unlinked += 1,
         }
     }
+    // Passenger trains per day at each kept US row, from FRA's inventory.
+    let us_ids: Vec<String> = crossings
+        .iter()
+        .map(|(_, a, _)| s(a, "CrossingID"))
+        .filter(|x| !x.is_empty())
+        .collect();
+    let (fra_pass, fra_release) = if us_ids.is_empty() {
+        (HashMap::new(), String::new())
+    } else {
+        (
+            fra_passenger::fetch(&us_ids, refresh)?,
+            fra_passenger::release(refresh)?,
+        )
+    };
+    println!(
+        "{NAME}: {} of {} kept US rows state passenger trains per day (rows updated {fra_release})",
+        fra_pass.len(),
+        us_ids.len(),
+        NAME = fra_passenger::NAME
+    );
     let mut tc_linked: Vec<(usize, tc::Crossing, f64)> = Vec::new();
     let mut tc_rows = 0;
     if let Some(path) = &tc_path {
@@ -497,9 +466,14 @@ pub fn main(argv: &[String]) -> Result<i32> {
 
     // Counts and speeds per arc, then per subdivision.
     let mut per_arc: HashMap<usize, Readings> = HashMap::new();
+    let mut pass_arc: HashMap<usize, Vec<Option<f64>>> = HashMap::new();
     let mut silent = 0;
     let mut silent_passenger = 0;
     for (ai, a, _) in &crossings {
+        pass_arc
+            .entry(*ai)
+            .or_default()
+            .push(fra_pass.get(&s(a, "CrossingID")).copied());
         let e = per_arc.entry(*ai).or_default();
         if let (Some(d), Some(n)) = (
             num(a, "TotalDaylightThruTrains"),
@@ -549,6 +523,15 @@ pub fn main(argv: &[String]) -> Result<i32> {
         e.2.extend(v);
     }
 
+    let mut pass_sub: HashMap<String, Vec<f64>> = HashMap::new();
+    for (ai, v) in &pass_arc {
+        pass_sub
+            .entry(subdiv_key(&arcs[*ai].attrs))
+            .or_default()
+            .extend(v.iter().flatten());
+    }
+    let mut passenger_lines = (0, 0);
+    let mut passenger_screen: Vec<J> = Vec::new();
     println!("{silent} grade-separated rows report 0 and 0 through trains; read as no count");
     println!(
         "{silent_passenger} rows at grade on passenger lines report 0 and 0 through trains; \
@@ -646,20 +629,8 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "tracks": tracks.max(1),
             "traffic": traffic,
             "trains_per_day": match (day, night, assumed) {
-                (Some(d), Some(n), _) => {
-                    let mut t = json!({"day": d, "night": n, "switching": null,
-                        "kind": if canada { "assumed" } else { "derived" }, "source": from});
-                    // On a line NARN marks for intercity or commuter service the
-                    // FRA through counts leave passenger trains out; the share
-                    // is the assumed passenger figure, labelled.
-                    let pass = assumed_counts("main", &passenger);
-                    if let (false, Some(p)) = (canada, pass.3.filter(|_| pass.0 == "passenger")) {
-                        t["passenger"] = json!(p);
-                        t["passenger_kind"] = json!("assumed");
-                        t["source"] = json!(format!("{from}; passenger trains assumed: {}", pass.4));
-                    }
-                    t
-                }
+                (Some(d), Some(n), _) => json!({"day": d, "night": n, "switching": null,
+                    "kind": if canada { "assumed" } else { "derived" }, "source": from}),
                 (_, _, Some(&(class, d, n, p, src))) => {
                     let mut t = json!({"day": d, "night": n, "switching": null,
                         "kind": "assumed", "source": format!("no at-grade row counts this line; \
@@ -675,11 +646,50 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "usage": usage,
             "verified": generated,
         });
+        let mut rec = rec;
+        if !canada {
+            let own = pass_arc.get(&ai).map_or(&[][..], |v| &v[..]);
+            let sub = pass_sub
+                .get(&subdiv_key(a))
+                .filter(|_| !s(a, "SUBDIV").is_empty())
+                .map_or(&[][..], |v| &v[..]);
+            if let Some((p, kind, from)) = fra_passenger::line_passenger(own, sub) {
+                let t = &mut rec["trains_per_day"];
+                if t.is_object() {
+                    t["passenger"] = json!(p);
+                    t["passenger_kind"] = json!(kind.name());
+                    let was = t["source"].as_str().unwrap_or_default().to_string();
+                    t["source"] = json!(format!("{was}; passenger trains: {from}"));
+                }
+                match kind {
+                    fra_passenger::Known::Read => passenger_lines.0 += 1,
+                    fra_passenger::Known::Derived => passenger_lines.1 += 1,
+                }
+                // Self-contradiction: FRA counts passenger trains on a
+                // line NARN marks with no passenger service. Listed, kept.
+                if passenger.is_empty() {
+                    passenger_screen.push(json!(format!(
+                        "{} {} ({}): {p} {}",
+                        rec["id"].as_str().unwrap_or_default(),
+                        rec["name"].as_str().unwrap_or_default(),
+                        rec["operator"].as_str().unwrap_or_default(),
+                        kind.name()
+                    )));
+                }
+            }
+        }
         by_region
             .entry(region_of(&arc.state))
             .or_default()
             .push((id, rec));
     }
+    println!(
+        "passenger trains: {} lines read, {} derived; {} on lines NARN marks with no \
+         passenger service (listed in the manifest, kept)",
+        passenger_lines.0,
+        passenger_lines.1,
+        passenger_screen.len()
+    );
     println!(
         "{assumed_lines} of {} US lines have no counted row on them or their subdivision; \
          their counts are assumed by class",
@@ -708,6 +718,23 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 json!({"day": d, "night": n, "switching": null, "kind": "read", "source": "FRA crossing inventory"})
             }
             _ => J::Null,
+        };
+        // The row's own passenger trains, read from FRA's inventory.
+        let tpd = match (tpd, fra_pass.get(&s(a, "CrossingID"))) {
+            // A row stating 0 passenger trains gives none: no passenger service.
+            (mut t, Some(&p)) if t.is_object() && p > 0.0 => {
+                t["passenger"] = json!(p);
+                t["passenger_kind"] = json!("read");
+                t["source"] = json!(format!(
+                    "FRA crossing inventory; passenger trains: {}",
+                    fra_passenger::NAME
+                ));
+                t
+            }
+            (_, Some(&p)) if p > 0.0 => json!({"day": null, "night": null, "switching": null,
+                "passenger": p, "passenger_kind": "read", "kind": "read",
+                "source": format!("passenger trains: {}; through trains not stated", fra_passenger::NAME)}),
+            (t, _) => t,
         };
         let rec = json!({
             "access": if s(a, "CrossingType") == "Public" { "public" } else { "private" },
@@ -839,6 +866,21 @@ pub fn main(argv: &[String]) -> Result<i32> {
             {"file": "osm-railway.json", "what": "OpenStreetMap's railway tag where each record's track was looked at, and the level crossings near each Transport Canada crossing", "licence": "ODbL-1.0", "refresh": "cargo tools rail-layer --export data/rail_export/locomotive --federal data/rail_export --fetch-osm-railway", "read": "the file's own `read` date"},
             {"file": "osm-way-tags.json.gz", "what": "OpenStreetMap ref and name tags of the ways the legs near the export use", "licence": "ODbL-1.0", "refresh": "cargo tools rail-layer --export data/rail_export/locomotive --federal data/rail_export --fetch-way-tags", "read": "the file's own `read` date"}
         ],
+        "passenger_counts": {
+            "source": fra_passenger::NAME,
+            "dataset": fra_passenger::DATASET,
+            "metadata": fra_passenger::METADATA,
+            "licence": fra_passenger::LICENCE,
+            "publisher": "Federal Railroad Administration",
+            "rows_updated": fra_release,
+            "fields": fra_passenger::FIELDS,
+            "rows_asked": us_ids.len(),
+            "rows_stating_one": fra_pass.len(),
+            "lines_read": passenger_lines.0,
+            "lines_derived": passenger_lines.1,
+            "rule": "Passenger trains per day are READ at each kept US row from FRA's current inventory, joined by crossing number (the newest revision). A line's count is read where every row on it states one, derived (the median) where only some do or from its subdivision, and absent otherwise; a median of 0 is no passenger service. Through and passenger trains are kept apart. Nothing is assumed.",
+            "screen": {"conflict": "FRA counts passenger trains on these lines; NARN marks them with no passenger service. Listed, kept.", "lines": passenger_screen},
+        },
         "assumed_counts": {
             "lines": assumed_lines,
             "of": arcs.len(),

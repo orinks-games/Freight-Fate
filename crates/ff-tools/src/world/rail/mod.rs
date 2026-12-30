@@ -9,8 +9,10 @@
 //!   leg takes; [`layer`] runs it over the map (`cargo tools rail-layer`).
 
 mod beside;
+pub mod counts;
 pub mod export;
 pub mod federal_link;
+pub mod fra_passenger;
 pub mod geom;
 pub mod layer;
 pub mod loco_copy;

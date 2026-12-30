@@ -435,8 +435,7 @@ fn the_northeast_corridor_beside_i95_never_blocks() {
     assert!(stretch.offset_ft < 400.0, "{}", stretch.offset_ft);
     // Most of its federal rows give no through trains (FRA counts its
     // passenger trains apart), so those rows do not speak for the line:
-    // its count comes from the rows that count trains, and its passenger
-    // share is assumed, labelled.
+    // its count comes from the rows that count trains.
     assert!(
         stretch.line.trains_day + stretch.line.trains_night > 0.0,
         "{:?}",
@@ -447,7 +446,9 @@ fn the_northeast_corridor_beside_i95_never_blocks() {
         .passenger
         .get(&stretch.line.segment)
         .copied();
-    assert!(passenger.is_some_and(|p| p > 0.0), "{passenger:?}");
+    // Read from FRA's inventory: the Corridor carries passenger trains in
+    // the hundreds a day.
+    assert!(passenger.is_some_and(|p| p >= 100.0), "{passenger:?}");
     let blocking: Vec<_> = r
         .crossings
         .iter()
@@ -489,4 +490,16 @@ fn the_wilmington_and_western_heritage_line_never_blocks() {
         .filter(|c| c.id == "fra:140760B" || c.id == "fra:140742D")
         .collect();
     assert!(on_it.is_empty(), "{on_it:?}");
+}
+
+/// The Nebraska Central branch that US-30 crosses at FRA row 815628W, east
+/// of Grand Island, carries freight alone: FRA states no passenger trains
+/// there, so the line has none.
+#[test]
+fn a_freight_branch_has_no_passenger_trains() {
+    let w = world();
+    let l = leg(w, "columbus_ne_us", "grand_island_ne_us");
+    let c = crossing_near(rail(l), "fra:815628W", 40.3);
+    assert_eq!(c.line.operator, "NCRC");
+    assert_eq!(l.rail().passenger.get(&c.line.segment), None);
 }
