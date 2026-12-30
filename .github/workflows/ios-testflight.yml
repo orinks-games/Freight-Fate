@@ -209,9 +209,6 @@ jobs:
           set -euo pipefail
           COMMIT_SUBJECT="$(git log -1 --format=%s "$GITHUB_SHA")" \
             node .github/scripts/what-to-test.cjs write
-          note_file="$RUNNER_TEMP/whats-new.txt"
-          printf '%s' "$WHATS_NEW" > "$note_file"
-          echo "WHATS_NEW_FILE=$note_file" >> "$GITHUB_ENV"
 
       - name: Select Xcode 27 or later and verify the iOS SDK
         shell: bash
@@ -373,16 +370,18 @@ jobs:
           WHATS_NEW_INPUT: ${{ inputs.whats_new }}
         run: |
           set -euo pipefail
+          note_file="$RUNNER_TEMP/whats-new.txt"
+          printf '%s' "${WHATS_NEW:-}" > "$note_file"
           groups="all"
           extra_flags=()
           if [ "$TESTERS" = "internal" ] || [ "$GITHUB_EVENT_NAME" = "push" ]; then
             groups="internal"
             extra_flags+=(--allow-empty-internal)
             if [ -n "$WHATS_NEW_INPUT" ]; then
-              extra_flags+=(--whats-new-file="$WHATS_NEW_FILE")
+              extra_flags+=(--whats-new-file="$note_file")
             fi
           else
-            extra_flags+=(--whats-new-file="$WHATS_NEW_FILE")
+            extra_flags+=(--whats-new-file="$note_file")
           fi
           hearken ios-distribute \
             --ipa=build/ios/FreightFate.ipa \
