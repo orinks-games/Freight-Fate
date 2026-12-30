@@ -194,3 +194,37 @@ fn with_no_cruise_the_truck_waits_for_the_pedal_after_the_crossing() {
         "the assist kept the brake on"
     );
 }
+
+/// Run the signal, be cited, and be hit by the train while the citation is
+/// still being spoken: what the voice receives, at one speech level.
+fn run_cited_and_hit(speech: &str) -> Rig {
+    let mut rig = Rig::new(RigOptions::default());
+    rig.app.ctx.settings.driving_speech = speech.to_string();
+    let at = rig.drive.trip.position_mi + 1.0;
+    let rail = staged_rail("rail_crossing", at, Warning::Gates).expect("a staged crossing");
+    rig.drive.trip.set_route_rail(rail);
+    rig.drive.trip.trains.sim.force_draw = true;
+    rig.prepare(30.0, None);
+    rig.hold(crate::states::base::Key::Up);
+    rig.step(
+        (120.0 / DT) as usize,
+        DT,
+        Some(&move |rig: &Rig| rig.drive.trip.position_mi > at + 0.3),
+    );
+    rig.release(crate::states::base::Key::Up);
+    rig.step((15.0 / DT) as usize, DT, None);
+    rig
+}
+
+/// The citation and the hit each reach the voice once. (The load's
+/// condition after the hit is not pinned here: a later line's backlog flush
+/// hands it back, which is the shared pacer's ruling, not a train line's.)
+#[test]
+fn a_hit_during_the_citation_says_each_line_once() {
+    for speech in ["standard", "quiet", "urgent_only"] {
+        let rig = run_cited_and_hit(speech);
+        let t = rig.transcript();
+        assert_eq!(rig.said("crossing signal"), 1, "{speech}: {t:?}");
+        assert_eq!(rig.said("The train hit the truck."), 1, "{speech}: {t:?}");
+    }
+}
