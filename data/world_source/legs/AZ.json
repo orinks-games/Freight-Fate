@@ -30775,6 +30775,33 @@
             "deck_read_share": 1.0,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 94.88,
+              "id": "fra:024951U",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 89.3,
+              "road": "FL 4424 / 3RD ST",
+              "line": "narn:434501 shared tracks=2 day=28 night=28 trains=read mph=45 speed=read passenger=2 passenger_kind=read op=BNSF",
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on NM 610/South 3rd Street, the road the leg's archived line follows here for 130 m (road_followed); road_text_disagrees: no text: the row's road is FL 4424 / 3RD ST, the leg is on I-40, I-40 BUS, US-66, ST-118, ST-610"
+            }
+          ],
+          "separations": [
+            "73.73 fra:024970Y under 150.9 narn:436933 shared tracks=1 day=15 night=15 trains=read mph=90 speed=read passenger=2 passenger_kind=derived op=BNSF",
+            "89.54 fra:024955W under 43 narn:445547 shared tracks=1 day=15 night=14 trains=read mph=90 speed=read passenger=2 passenger_kind=derived op=BNSF"
+          ],
+          "beside": [
+            "72.95 73.7 right 311 | narn:332616 freight tracks=2 day=1 night=0 trains=assumed mph=25 speed=assumed op=BNSF",
+            "74.15 74.85 left 1911 | narn:436933 shared tracks=2 day=15 night=15 trains=derived mph=90 speed=derived passenger=2 passenger_kind=derived op=BNSF",
+            "76.25 88.8 left 1523 | narn:436497 shared tracks=2 day=31 night=31 trains=derived mph=90 speed=derived passenger=2 passenger_kind=derived op=BNSF | 84.97 gates unknown",
+            "89.75 93.6 right 1883 | narn:434501 shared tracks=2 day=28 night=28 trains=derived mph=90 speed=derived passenger=2 passenger_kind=derived op=BNSF | 92.67 gates sounded",
+            "94 94.65 right 1286 | narn:434501 shared tracks=2 day=28 night=28 trains=derived mph=90 speed=derived passenger=2 passenger_kind=derived op=BNSF"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AL,US-AR,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NY,US-OH,US-OK,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "terrain": "flat",

@@ -433,9 +433,16 @@ pub struct ReadOptions {
 
 /// Read every region of the export in `dir` that the status rule takes.
 pub fn read_export(dir: &Path, options: ReadOptions) -> Result<Export> {
-    let manifest_path = dir.join("manifest.json");
-    let text = std::fs::read_to_string(&manifest_path)
-        .map_err(|e| format!("{}: {e}", manifest_path.display()))?;
+    // Gzipped in the committed layout since the size plan (director,
+    // 2026-12-30); a plain manifest.json is read too (the fixtures).
+    let gz = dir.join("manifest.json.gz");
+    let manifest_path = if gz.is_file() {
+        gz
+    } else {
+        dir.join("manifest.json")
+    };
+    let text = super::way_tags::read_kept(&manifest_path)
+        .ok_or_else(|| format!("{}: cannot be read", manifest_path.display()))?;
     let manifest: Manifest = serde_json::from_str(&text).map_err(|e| {
         format!(
             "{}: not a rail export manifest: {e}",
@@ -673,11 +680,11 @@ mod tests {
         assert_eq!(
             e.regions,
             vec![
-                "CA-SK", "US-AL", "US-CO", "US-CT", "US-DC", "US-DE", "US-FL", "US-GA", "US-IA",
-                "US-IL", "US-IN", "US-KS", "US-KY", "US-MA", "US-MD", "US-ME", "US-MI", "US-MN",
-                "US-MO", "US-MS", "US-NC", "US-ND", "US-NE", "US-NH", "US-NJ", "US-NY", "US-OH",
-                "US-OK", "US-PA", "US-RI", "US-SC", "US-SD", "US-TN", "US-VA", "US-VT", "US-WI",
-                "US-WV", "US-WY"
+                "CA-SK", "US-AL", "US-AR", "US-CO", "US-CT", "US-DC", "US-DE", "US-FL", "US-GA",
+                "US-IA", "US-IL", "US-IN", "US-KS", "US-KY", "US-LA", "US-MA", "US-MD", "US-ME",
+                "US-MI", "US-MN", "US-MO", "US-MS", "US-NC", "US-ND", "US-NE", "US-NH", "US-NJ",
+                "US-NM", "US-NY", "US-OH", "US-OK", "US-PA", "US-RI", "US-SC", "US-SD", "US-TN",
+                "US-TX", "US-VA", "US-VT", "US-WI", "US-WV", "US-WY"
             ]
         );
         // A federal row that names no road at all (fra:413953G in Oklahoma,

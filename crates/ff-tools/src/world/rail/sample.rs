@@ -572,9 +572,6 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .unwrap_or_default();
         let rec = json!({
             "confidence": "derived",
-            "country": if canada { "CA" } else { "US" },
-            "electrification": "none",
-            "gauge_mm": 1435,
             "id": id,
             "licence": "public-domain",
             "line": arc.pts.iter().map(|p| [r6(p.0), r6(p.1)]).collect::<Vec<_>>(),
@@ -583,7 +580,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "operator": s(a, "RROWNER1"),
             "passenger": passenger,
             "region": region_of(&arc.state),
-            "source": {"id": s(a, "FRAARCID"), "key": "ntad-narn", "release": LINES_RELEASE},
+            "source": {"key": "ntad-narn", "release": LINES_RELEASE},
             "structures": [],
             "t": "segment",
             "tracks": tracks.max(1),
@@ -766,7 +763,6 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "confidence": "derived",
             "horn": horn_of(&s(a, "WhistleBan")),
             "id": id,
-            "ids": {"fra": s(a, "CrossingID"), "osm_node": null, "tc": null},
             "lat": r6(num(a, "LATITUDE").unwrap_or(0.0)),
             "licence": "public-domain",
             "lon": r6(num(a, "Longitude").unwrap_or(0.0)),
@@ -777,7 +773,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "region": region_of(&st),
             "road": {"class": null, "name": s(a, "STREET"), "osm_way": null, "ref": s(a, "HighwayName")},
             "segment": format!("narn:{}", s(&arc.attrs, "FRAARCID")),
-            "source": {"id": s(a, "CrossingID"), "key": "fra-crossings", "release": CROSSINGS_RELEASE},
+            "source": {"key": "fra-crossings", "release": CROSSINGS_RELEASE},
             "t": "crossing",
             "trains_per_day": tpd,
             "verified": generated,
@@ -795,7 +791,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "confidence": "derived",
             "horn": "unknown",
             "id": id,
-            "ids": {"fra": null, "osm_node": null, "tc": c.number},
+            "ids": {"tc": c.number},
             "lat": r6(c.lat),
             "licence": tc::LICENCE,
             "lon": r6(c.lon),
@@ -806,7 +802,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "region": region_of(&c.province),
             "road": {"class": null, "name": c.road, "osm_way": null, "ref": tc_ref(&c.road)},
             "segment": format!("narn:{}", s(&arc.attrs, "FRAARCID")),
-            "source": {"id": c.number, "key": "tc-crossings", "release": tc::RELEASE},
+            "source": {"key": "tc-crossings", "release": tc::RELEASE},
             "t": "crossing",
             "trains_per_day": c.trains_daily.map(|t| json!({"day": t / 2.0, "night": t / 2.0,
                 "switching": null, "kind": "assumed",
@@ -932,6 +928,16 @@ pub fn main(argv: &[String]) -> Result<i32> {
             ),
             "checked_by": "cargo tools rail-layer --check (with no --export it reads the committed layout, locomotive/ with this folder as --federal; the legs it would write are byte-identical to the stored ones)"
         },
+        "dropped": {
+            "rule": "fields the layer never reads are not written (director, 2026-12-30, the size plan)",
+            "fields": {
+                "country": "the region's country, from the region id (US-, CA-)",
+                "electrification": "always none in the federal layers; NARN itself has no such field",
+                "gauge_mm": "always 1435 in the federal layers (standard gauge, assumed)",
+                "source.id": "the record id after its prefix (narn:, fra:, tc:)",
+                "ids.fra": "the record id after fra:"
+            }
+        },
         "schema": super::export::SCHEMA,
         "sources": [
             {"key": "ntad-narn", "licence": "public-domain", "name": "NTAD North American Rail Network Lines", "release": LINES_RELEASE,
@@ -944,10 +950,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
         "synthetic": false,
     });
     let text = serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n";
-    util::write_text(&out_dir.join("manifest.json"), &text)?;
+    super::way_tags::write_kept(&out_dir.join("manifest.json.gz"), &text)?;
     println!(
         "manifest written to {}",
-        out_dir.join("manifest.json").display()
+        out_dir.join("manifest.json.gz").display()
     );
     Ok(0)
 }
