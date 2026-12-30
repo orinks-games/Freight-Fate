@@ -80,8 +80,10 @@ pub enum RailEvent {
     Halted { crossing: usize },
     /// The crossing cleared while the truck was held: the green light sound.
     Released { crossing: usize },
-    /// The truck ran this crossing's active signal and has cleared it
-    /// unhit: the citation. A truck the train hit is never cited.
+    /// The truck ran this crossing's active signal and the outcome came
+    /// unhit: off the rails on either side, or the signal off, whichever was
+    /// first. The citation, at most once a train. A truck the train hit is
+    /// never cited.
     RanSignal { crossing: usize },
     /// The truck was on the crossing with the train: the collision.
     Collision { crossing: usize },
@@ -585,11 +587,6 @@ impl RailSim {
             self.crossings[i].in_state_s += input.real_dt;
             if self.crossings[i].signal.active() {
                 self.crossings[i].active_s += input.real_dt;
-            } else {
-                self.crossings[i].active_s = 0.0;
-                self.crossings[i].activation = self.crossings[i]
-                    .activation
-                    .next(ActivationEvent::SignalOff);
             }
             let train = self.crossings[i]
                 .train
@@ -622,6 +619,13 @@ impl RailSim {
                     self.set_signal(i, SignalEvent::GatesUp);
                 }
                 _ => {}
+            }
+            // Gone idle, this frame or before: each train is its own
+            // activation and its own hit, settled before the approach runs.
+            if !self.crossings[i].signal.active() {
+                self.crossings[i].active_s = 0.0;
+                self.crossings[i].collided = false;
+                self.activation_event(i, ActivationEvent::SignalOff);
             }
         }
     }

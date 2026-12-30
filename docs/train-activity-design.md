@@ -312,10 +312,16 @@ machine in `sim/booth.rs`.
 - **Driving through.** A truck that enters an active crossing after it was
   told to stop waits for the outcome. Nothing is said and nothing is
   charged as it enters. If the train hits it, the collision is the whole
-  consequence. There is no citation and no fine. If it clears the crossing
-  unhit, the red light citation comes then, once, with its fine or its
-  warning. A truck that stops on the rails after running stays waiting
-  until it is hit or clears (design rule, 2026-12-30).
+  consequence. There is no citation and no fine. Otherwise the red light
+  citation comes once, with its fine or its warning, at the first of these:
+  the truck is off the rails on either side, or the signal goes off. A
+  truck that backs off with the signal still on is held short again
+  without another call. It can still be hit if it enters again, but it is
+  not cited twice for one train.
+- **Each train is its own activation.** When a signal goes off, the
+  crossing forgets the truck. The next train's signal starts afresh: a
+  truck short of the rails is called and held, and a truck on the rails is
+  told to clear it (design rules, 2026-12-30).
 
 ### Which train
 
@@ -388,9 +394,10 @@ Final wording. Canadian careers hear "railway" where these say "railroad".
 - The crossing clears: no line. The bell stops and the green light sound
   plays.
 - The status key while stopped: "Waiting at a railroad crossing."
-- The truck drove through an active crossing and cleared it unhit: the
-  citation names "a railroad crossing signal". It is said, and the fine is
-  charged, once the truck's rear is past the crossing, not as it enters.
+- The truck drove into an active crossing and the train did not hit it:
+  the citation names "a railroad crossing signal". It is said, and the
+  fine is charged, once the truck is off the rails on either side or the
+  signal goes off, not as it enters.
 - The train hit the truck: "The train hit the truck. Total damage N
   percent." It interrupts, so it is heard at the moment of the hit. A
   truck the train hit is not cited and pays no fine for the run.

@@ -84,7 +84,9 @@ impl CrossingSignal {
 /// truck caught on the rails when the signal came on is told to clear it,
 /// and no train reaches it sooner than twenty real seconds after the signal
 /// came on. A truck that ran the signal waits for the outcome: cited once it
-/// clears the crossing unhit, never cited if the train hits it.
+/// is off the rails again or the signal goes off, never cited if the train
+/// hits it. Each train is its own activation: the signal going off returns
+/// every state to idle, so the next train's signal starts clean.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Activation {
     /// The signal is off, or on with the truck nowhere near.
@@ -95,9 +97,15 @@ pub enum Activation {
     /// The signal came on with the truck already on the rails.
     Caught,
     /// Told to stop, the truck entered the crossing anyway. Nothing is said
-    /// or charged yet; it holds, even past the signal going off, until the
-    /// truck clears the crossing or the train hits it.
+    /// or charged yet: the citation comes when the truck is off the rails on
+    /// either side or the signal goes off, whichever is first, unless the
+    /// train hits it.
     Ran,
+    /// The truck ran this activation's signal, then backed off the rails
+    /// with the signal still on, and was cited for it. It is held short
+    /// again without a word, can still be hit if it enters again, and is
+    /// never cited twice for one train.
+    Cited,
     /// The train hit the truck on this activation: the hit is the
     /// consequence, and there is no citation.
     Struck,
@@ -119,6 +127,8 @@ pub enum ActivationEvent {
     Hit,
     /// The truck's rear cleared the crossing.
     Cleared,
+    /// The truck's front backed off the rails, short of the crossing.
+    BackedOff,
 }
 
 impl Activation {
@@ -126,13 +136,12 @@ impl Activation {
         use Activation::*;
         use ActivationEvent::*;
         match (self, event) {
-            (_, Cleared) => Idle,
-            (Ran, SignalOff) => Ran,
-            (_, SignalOff) => Idle,
+            (_, Cleared | SignalOff) => Idle,
             (Idle, StopCalled) => Told,
             (Idle, OnTheRails) => Caught,
             (Told, Entered) => Ran,
-            (Told | Caught | Ran, Hit) => Struck,
+            (Ran, BackedOff) => Cited,
+            (Told | Caught | Ran | Cited, Hit) => Struck,
             _ => self,
         }
     }
@@ -140,7 +149,13 @@ impl Activation {
     /// The truck was told of this activation: it is never treated as caught
     /// on the rails by it.
     pub fn was_told(self) -> bool {
-        matches!(self, Self::Told | Self::Ran | Self::Struck)
+        matches!(self, Self::Told | Self::Ran | Self::Cited | Self::Struck)
+    }
+
+    /// Leaving this state for `to` issues the citation: the truck ran the
+    /// signal and the outcome came without a hit.
+    pub fn cites_on(self, to: Self) -> bool {
+        self == Self::Ran && !matches!(to, Self::Ran | Self::Struck)
     }
 
     /// The name the agent server reports.
@@ -150,6 +165,7 @@ impl Activation {
             Self::Told => "told to stop",
             Self::Caught => "caught on the rails",
             Self::Ran => "ran the signal",
+            Self::Cited => "cited for the signal",
             Self::Struck => "hit by the train",
         }
     }
@@ -189,7 +205,7 @@ mod tests {
 
     #[test]
     fn activation_transition_table() {
-        use super::Activation::{Caught, Idle as Off, Ran, Struck, Told};
+        use super::Activation::{Caught, Cited, Idle as Off, Ran, Struck, Told};
         use super::ActivationEvent::*;
         let table = [
             (Off, StopCalled, Told),
@@ -198,32 +214,74 @@ mod tests {
             (Off, Entered, Off),
             (Off, Hit, Off),
             (Off, Cleared, Off),
+            (Off, BackedOff, Off),
             (Told, OnTheRails, Told),
             (Told, StopCalled, Told),
             (Told, Entered, Ran),
             (Told, Hit, Struck),
             (Told, SignalOff, Off),
             (Told, Cleared, Off),
+            (Told, BackedOff, Told),
             (Caught, StopCalled, Caught),
             (Caught, OnTheRails, Caught),
             (Caught, Entered, Caught),
             (Caught, Hit, Struck),
             (Caught, SignalOff, Off),
             (Caught, Cleared, Off),
-            // Ran waits for the outcome, past the signal going off.
-            (Ran, SignalOff, Ran),
+            (Caught, BackedOff, Caught),
+            // Ran waits for the outcome: off the rails either way, or the
+            // signal off, cites (`cites_on`); a hit does not.
+            (Ran, SignalOff, Off),
             (Ran, StopCalled, Ran),
             (Ran, OnTheRails, Ran),
             (Ran, Entered, Ran),
             (Ran, Hit, Struck),
             (Ran, Cleared, Off),
+            (Ran, BackedOff, Cited),
+            // Cited: held again, silent, hit if it enters, never cited again.
+            (Cited, StopCalled, Cited),
+            (Cited, OnTheRails, Cited),
+            (Cited, Entered, Cited),
+            (Cited, BackedOff, Cited),
+            (Cited, Hit, Struck),
+            (Cited, SignalOff, Off),
+            (Cited, Cleared, Off),
             (Struck, Hit, Struck),
             (Struck, OnTheRails, Struck),
+            (Struck, Entered, Struck),
+            (Struck, BackedOff, Struck),
             (Struck, SignalOff, Off),
             (Struck, Cleared, Off),
         ];
         for (from, event, to) in table {
             assert_eq!(from.next(event), to, "{from:?} + {event:?}");
+        }
+    }
+
+    #[test]
+    fn only_an_unhit_way_out_of_ran_cites() {
+        use super::Activation as A;
+        use super::ActivationEvent as E;
+        let states = [A::Idle, A::Told, A::Caught, A::Ran, A::Cited, A::Struck];
+        let events = [
+            E::SignalOff,
+            E::StopCalled,
+            E::OnTheRails,
+            E::Entered,
+            E::Hit,
+            E::Cleared,
+            E::BackedOff,
+        ];
+        for from in states {
+            for event in events {
+                let cites =
+                    from == A::Ran && matches!(event, E::SignalOff | E::Cleared | E::BackedOff);
+                assert_eq!(
+                    from.cites_on(from.next(event)),
+                    cites,
+                    "{from:?} + {event:?}"
+                );
+            }
         }
     }
 

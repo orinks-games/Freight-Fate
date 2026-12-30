@@ -47,8 +47,13 @@ impl RailSim {
         let blocks = ahead_ft > 0.0 || self.approach.holding();
         if signal.active() && blocks {
             self.step_approach(ApproachEvent::SignalActive, Some(i));
-        } else {
+        } else if !signal.active() {
             self.step_approach(ApproachEvent::SignalClear, Some(i));
+        }
+        // Ran the signal, then backed the front off the rails with it still
+        // on: cited now, and held short again without a word.
+        if self.approach == TruckAtCrossing::Ran && ahead_ft > 0.0 && signal.active() {
+            self.step_approach(ApproachEvent::BackedOff, Some(i));
         }
         if input.speed_mph < 0.5 && ahead_ft > 0.0 {
             self.step_approach(ApproachEvent::Halted, Some(i));
@@ -63,7 +68,7 @@ impl RailSim {
             // clock from here, so the warning is real seconds, and the cab
             // is told to clear the crossing once.
             let was = self.crossings[i].activation;
-            self.crossings[i].activation = was.next(ActivationEvent::OnTheRails);
+            self.activation_event(i, ActivationEvent::OnTheRails);
             if was == Activation::Idle {
                 self.events
                     .push(RailEvent::ClearTheCrossing { crossing: i });
@@ -92,14 +97,13 @@ impl RailSim {
         // stop, or twenty seconds of the signal over a truck caught on the
         // rails.
         let warned = match self.crossings[i].activation {
-            Activation::Told | Activation::Ran => true,
+            Activation::Told | Activation::Ran | Activation::Cited => true,
             Activation::Caught => self.crossings[i].active_s >= MIN_WARNING_BEFORE_HIT_S,
             Activation::Idle | Activation::Struck => false,
         };
         if warned && on_crossing && train_on && !self.crossings[i].collided {
             self.crossings[i].collided = true;
-            let state = &mut self.crossings[i];
-            state.activation = state.activation.next(ActivationEvent::Hit);
+            self.activation_event(i, ActivationEvent::Hit);
             self.events.push(RailEvent::Collision { crossing: i });
         }
         if pos >= at + len_mi {
@@ -116,34 +120,39 @@ impl RailSim {
         }
         if let Some(c) = crossing {
             match next {
+                // Backed off after running: held again, nothing said.
+                TruckAtCrossing::MustStop if self.approach == TruckAtCrossing::Ran => {
+                    self.activation_event(c, ActivationEvent::BackedOff);
+                }
                 TruckAtCrossing::MustStop => {
                     self.events.push(RailEvent::MustStop { crossing: c });
-                    let state = &mut self.crossings[c];
-                    state.activation = state.activation.next(ActivationEvent::StopCalled);
+                    self.activation_event(c, ActivationEvent::StopCalled);
                 }
                 TruckAtCrossing::Stopped => self.events.push(RailEvent::Halted { crossing: c }),
                 TruckAtCrossing::Released => self.events.push(RailEvent::Released { crossing: c }),
                 // Nothing said or charged yet: the citation waits for the
                 // outcome (`truck_cleared`).
-                TruckAtCrossing::Ran => {
-                    let state = &mut self.crossings[c];
-                    state.activation = state.activation.next(ActivationEvent::Entered);
-                }
+                TruckAtCrossing::Ran => self.activation_event(c, ActivationEvent::Entered),
                 _ => {}
             }
         }
         self.approach = next;
     }
 
-    /// The truck's rear cleared crossing `i`. A truck that ran its signal
-    /// and was not hit is cited now, once.
+    /// The truck's rear cleared crossing `i`.
     fn truck_cleared(&mut self, i: usize) {
+        self.activation_event(i, ActivationEvent::Cleared);
+    }
+
+    /// Move crossing `i`'s activation. Leaving Ran by any way but a hit is
+    /// the outcome the citation waited for: it is sent now, once.
+    pub(super) fn activation_event(&mut self, i: usize, event: ActivationEvent) {
         let Some(state) = self.crossings.get_mut(i) else {
             return;
         };
-        let ran = state.activation == Activation::Ran;
-        state.activation = state.activation.next(ActivationEvent::Cleared);
-        if ran {
+        let was = state.activation;
+        state.activation = was.next(event);
+        if was.cites_on(state.activation) {
             self.events.push(RailEvent::RanSignal { crossing: i });
         }
     }

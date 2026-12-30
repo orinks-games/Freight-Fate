@@ -89,8 +89,9 @@ impl DrivingState {
                     // No line: the bell stops and the green light sound plays.
                     ctx.audio.play_with("events/ramp_light_green", 0.8, 0.0);
                 }
-                // Sent once the truck that ran the signal has cleared the
-                // crossing unhit; a truck the train hit is not cited.
+                // Sent once the truck that ran the signal is off the rails
+                // or the signal is off, unhit; a truck the train hit is not
+                // cited.
                 RailEvent::RanSignal { crossing } => {
                     let at_mi = self
                         .trip
