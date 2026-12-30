@@ -67,10 +67,7 @@ pub use hearken_backend::{headless_requested, BandRole, HearkenBackend, HearkenE
 pub use hearken::audio::{probe_clip, ClipInfo};
 // The system gave the sound back: a silent output reopens at once.
 #[cfg(target_os = "ios")]
-pub(crate) fn set_output_suspended(suspended: bool) {
-    output::SUSPENDED.store(suspended, std::sync::atomic::Ordering::Release);
-    hearken::audio::set_output_suspended(suspended);
-}
+pub(crate) use hearken::audio::set_output_suspended;
 pub use hearken::audio::{output_wakes, wake_output};
 pub use hearken_radio::radio_stream_options;
 pub use null::NullBackend;
@@ -801,15 +798,12 @@ pub trait Audio {
     fn reverse_start(&mut self);
     fn reverse_stop(&mut self);
     /// Apply the current railway scene, including empty frames between trains.
-    /// Only a live output carrying a crossing warning may return true.
-    /// Unconfirmed output keeps the spoken safety call enabled.
     fn train_scene(
         &mut self,
         _scene: &ff_core::sim::trains::scene::SoundScene,
         _events: &[ff_core::sim::trains::scene::Event],
         _mix: TrainMix,
-    ) -> bool {
-        false
+    ) {
     }
     /// Stop engine, road, trains, weather, ambience and held cues, leaving UI sounds alone.
     fn stop_world(&mut self);

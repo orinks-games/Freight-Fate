@@ -582,8 +582,8 @@ impl Audio for TeeAudio {
         scene: &ff_core::sim::trains::scene::SoundScene,
         events: &[ff_core::sim::trains::scene::Event],
         mix: crate::audio::TrainMix,
-    ) -> bool {
-        self.inner.train_scene(scene, events, mix)
+    ) {
+        self.inner.train_scene(scene, events, mix);
     }
     fn stop_world(&mut self) {
         // The engine loop drops silently with the rest of the road (a pause,

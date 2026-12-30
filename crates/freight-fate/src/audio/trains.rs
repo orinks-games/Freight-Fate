@@ -70,7 +70,6 @@ pub(super) struct Trains {
     clack: usize,
     tire: usize,
     volume: f32,
-    warning: Option<u32>,
 }
 
 #[derive(Clone, Copy)]
@@ -188,13 +187,12 @@ fn release(key: &str) -> Option<&'static str> {
 
 impl HearkenBackend {
     pub(super) fn stop_trains(&mut self) {
-        self.trains.warning = None;
         for v in self.trains.active.drain(..) {
             self.audio.stop(v.sound, 12);
         }
     }
 
-    pub(super) fn train_levels(&mut self) -> f32 {
+    pub(super) fn train_levels(&mut self) {
         // Limit the sum in busy scenes and leave the speech channel alone.
         let total: f32 = self.trains.active.iter().map(|v| v.gain).sum();
         let trim = self.trains.volume
@@ -203,20 +201,13 @@ impl HearkenBackend {
         for v in &self.trains.active {
             self.audio.set_volume_over(v.sound, v.gain * trim, 24);
         }
-        trim
     }
 
-    pub(super) fn train_scene(
-        &mut self,
-        scene: &SoundScene,
-        events: &[Event],
-        mix: TrainMix,
-    ) -> bool {
-        let live = self.output_width.take_live_output() && !self.no_device && !self.opening;
+    pub(super) fn train_scene(&mut self, scene: &SoundScene, events: &[Event], mix: TrainMix) {
         if !self.enabled || !mix.volume.is_finite() || mix.volume <= 0.0 || !mix.window.is_finite()
         {
             self.stop_trains();
-            return false;
+            return;
         }
         self.trains.volume = mix.volume.min(1.0) as f32;
         let window = if self.powertrain.view() == super::AudioView::Driver {
@@ -424,30 +415,7 @@ impl HearkenBackend {
             });
         }
         self.follow_train_tails(scene, window);
-        let trim = self.train_levels();
-        // The output may stand in for speech only after a real callback has
-        // had a chance to play this same crossing's warning. Fail closed on
-        // absent assets, ambiguous crossings or a heavily ducked mix.
-        let mut crossings = scene.crossings.iter().filter(|c| c.on_route);
-        let warning = crossings
-            .next()
-            .filter(|c| {
-                crossings.next().is_none()
-                    && self.trains.active.iter().any(|v| {
-                        let matches = match v.kind {
-                            Bed(CrossingBell) => v.owner == c.owner,
-                            Bed(Horn) => {
-                                scene.train(v.owner).and_then(|t| t.crossing) == Some(c.owner)
-                            }
-                            _ => false,
-                        };
-                        matches && v.gain * trim >= 0.10 && self.audio.is_playing(v.sound)
-                    })
-            })
-            .map(|c| c.owner);
-        let heard = live && warning.is_some() && self.trains.warning == warning;
-        self.trains.warning = warning;
-        heard
+        self.train_levels();
     }
 
     /// A gate follows its signal mast. A horn release follows the locomotive,

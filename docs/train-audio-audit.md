@@ -95,17 +95,19 @@ followed by engines, cars, bell and horn tails, then incidental
 clatter. The normal fixture uses ten sustained tracks at its busiest.
 The train mixer trims the sum of requested gains above 1.9.
 
-## When a warning can carry the call
+## Spoken crossing warnings
 
-The audio hook returns false unless a single on-route crossing has an
-active bell or horn at a post-trim layer gain of at least 0.10, with
-that crossing qualifying on the preceding frame as well. Only a real
-device open marks an output as hardware. A new callback must have run
-since the preceding update. A stalled or reopening device, a suspension,
-absent warning assets, a mute, headless playback or an offline capture
-keeps the spoken fallback. A callback confirms rendering. Physical
-speaker volume and hearing remain unknown. The driving state uses
-the most recent completed audio frame when deciding whether to speak.
+Keep both existing calls, “Train at the crossing.” and “Train coming.
+Clear the crossing.”, at every speech level including Quiet and Urgent
+only. The simulation decides when each applies. The audio update and
+reset hooks always set `train_sounds_audible` to false. The scene and
+events still go through the mixer at the selected volume.
+
+Speech handles crossing events before the next audio update. The v1
+flag cannot identify which crossing produced a sound or whether the
+player received it. Even a working mixer can produce a silent block at
+onset or lose it during suspension. A rendered horn at one crossing
+therefore cannot authorize skipping the next warning at either crossing.
 
 ## Reproduce the listening checks
 
@@ -209,10 +211,12 @@ where route mileage advances in one step. All three finished without
 a train collision or damage. The spoken call is counted in the driving
 log. The WAVs contain only the game mix.
 
-Offline rendering never suppresses a spoken warning. The live-device
-test injects the open flag, stalls and resumes the real mixer and
-simulates device loss and reopening. Physical unplug and recovery and
-headphone listening remain manual checks.
+The regression tests cover a silent first sample, 1.25 seconds with
+no further callback, a block discarded during suspension, valid silent
+horn replacements and two crossings with only one horn. They also
+cover device loss and reopening, missing clips, headless playback,
+mute and reset. These are controlled tests. Physical unplug and
+recovery and headphone listening remain manual checks.
 
 ### File checks
 

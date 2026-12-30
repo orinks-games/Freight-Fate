@@ -109,55 +109,175 @@ fn train_hooks_drain_once_and_reset_on_pause_and_mute() {
     assert_eq!(count("train/crossing_gate_down"), 1);
 }
 
-#[test]
-fn train_speech_needs_live_render_progress_and_a_working_warning() {
-    use crate::audio::{Audio, TrainMix, VolumeUpdate};
-    use ff_core::sim::trains::scene_fixture::stopped_at_gated_crossing;
-    let scene = stopped_at_gated_crossing(9.0, 9.1);
-    let mix = TrainMix {
-        volume: 0.65,
+/// Use the driving hook itself. Speech reads its last result before the next
+/// scene is delivered, and a route can contain more than one crossing.
+fn horn_probe() -> (
+    crate::app::testing::TestApp,
+    crate::states::driving::DrivingState,
+    Offline,
+) {
+    use ff_core::sim::trains::{scene::SourceKind, scene_fixture::stopped_at_gated_crossing};
+    let (mut app, mut drive) = stage_drive();
+    let crossing = |id: &str, at_mi| RouteCrossing {
+        at_mi,
+        id: id.into(),
+        warning: Warning::Gates,
+        horn: Horn::Sounded,
         ..Default::default()
     };
-    let output = OutputWidth::default();
-    let (offline, backend) = Offline::open(output.clone());
-    let mut audio = AudioEngine::with_backend(Box::new(backend));
-    assert!(!audio.train_scene(&scene, &[], mix));
+    drive.trip.set_route_rail(RouteRail {
+        crossings: vec![crossing("A", 1.0), crossing("B", 1.1)],
+        ..Default::default()
+    });
+    let mut scene = stopped_at_gated_crossing(9.0, 9.1);
+    scene.sources.retain(|s| s.kind == SourceKind::Horn);
+    assert_eq!(scene.sources.len(), 1);
+    drive.trip.trains.sim.scene = scene;
+    app.ctx.settings.driving_speech = "urgent_only".into();
+    app.ctx.settings.trains_volume = 0.65;
+    let (offline, backend) = Offline::open(OutputWidth::default());
+    app.ctx.audio = Box::new(AudioEngine::with_backend(Box::new(backend)));
+    (app, drive, offline)
+}
+
+#[test]
+fn silent_callback_before_horn_onset_keeps_speech() {
+    let (mut app, mut drive, offline) = horn_probe();
+    drive.update_train_sounds(&mut app.ctx, 0.05);
+    assert_eq!(offline.render(1), [[0.0, 0.0]]);
+    drive.update_train_sounds(&mut app.ctx, 0.05);
+    assert!(!drive.train_sounds_audible);
+}
+
+#[test]
+fn stale_callback_after_a_stall_keeps_speech() {
+    let (mut app, mut drive, offline) = horn_probe();
+    drive.update_train_sounds(&mut app.ctx, 0.05);
+    assert!(offline
+        .render(4800)
+        .iter()
+        .flatten()
+        .any(|v| v.abs() > 0.001));
+    std::thread::sleep(std::time::Duration::from_millis(1250));
+    drive.update_train_sounds(&mut app.ctx, 1.25);
+    assert!(!drive.train_sounds_audible);
+}
+
+#[test]
+fn callback_discarded_during_suspension_keeps_speech_on_resume() {
+    let (mut app, mut drive, offline) = horn_probe();
+    drive.update_train_sounds(&mut app.ctx, 0.05);
+    // Model Hearken's device callback: suspension discards the block after
+    // the main track has rendered it. No subsequent callback before resume.
+    let mut discarded = offline.render(2400);
+    assert!(discarded.iter().flatten().any(|v| v.abs() > 0.001));
+    discarded.fill([0.0; 2]);
+    drive.update_train_sounds(&mut app.ctx, 0.05);
+    assert!(!drive.train_sounds_audible);
+}
+
+#[test]
+fn silent_replacement_horn_keeps_speech() {
+    // Generated clip keys are process-wide. Isolate the two substitutions
+    // from other tests and the mapped captures running in parallel.
+    const CHILD: &str = "FF_TEST_SILENT_TRAIN_HORN";
+    if std::env::var_os(CHILD).is_none() {
+        let result = std::process::Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "audio::output::tests::trains::silent_replacement_horn_keeps_speech",
+            ])
+            .env(CHILD, "1")
+            .output()
+            .unwrap();
+        let log = String::from_utf8_lossy(&result.stdout);
+        assert!(result.status.success() && log.contains("1 passed"), "{log}");
+        return;
+    }
+    let (mut app, mut drive, offline) = horn_probe();
+    for key in ["train/horn_us", "train/horn_us_sealed"] {
+        let silence = ff_core::wav::pcm16_wav(&vec![0; 96000], 1, super::RATE);
+        assert!(crate::audio::probe_clip(silence.clone().into()).is_ok());
+        ff_core::assets_pack::register_generated_sound(key, silence, "wav");
+    }
+    drive.update_train_sounds(&mut app.ctx, 0.05);
+    assert!(offline.render(4800).iter().flatten().all(|v| *v == 0.0));
+    drive.update_train_sounds(&mut app.ctx, 0.05);
+    assert!(!drive.train_sounds_audible);
+}
+
+#[test]
+fn a_rendered_warning_at_one_crossing_cannot_suppress_either_call() {
+    let (mut app, mut drive, offline) = horn_probe();
+    drive.update_train_sounds(&mut app.ctx, 0.05);
+    assert!(offline
+        .render(4800)
+        .iter()
+        .flatten()
+        .any(|v| v.abs() > 0.001));
+    drive.update_train_sounds(&mut app.ctx, 0.05);
+    for crossing in [0, 1] {
+        assert!(!drive.crossing_sounds_carry(&app.ctx, crossing));
+    }
+    // The next frame answers B's event before refreshing the sound scene.
+    use ff_core::sim::trains::sim::RailEvent;
+    drive
+        .trip
+        .trains
+        .events
+        .push(RailEvent::ClearTheCrossing { crossing: 1 });
+    drive.update_trains(&mut app.ctx);
+    assert!(app
+        .speech()
+        .transcript_lines()
+        .iter()
+        .any(|line| line.contains("Train coming. Clear the crossing.")));
+}
+
+#[test]
+fn device_loss_headless_mute_and_reset_keep_speech() {
+    let (mut app, mut drive, offline) = horn_probe();
+    drive.update_train_sounds(&mut app.ctx, 0.05);
     offline.render(2400);
-    assert!(!audio.train_scene(&scene, &[], mix), "offline");
-    // Inject just the device-open indication. The callback, voice starts,
-    // gain and speaker mix are real. No physical device is needed.
-    output.device_opened();
-    offline.render(2400);
-    assert!(audio.train_scene(&scene, &[], mix));
-    assert!(!audio.train_scene(&scene, &[], mix), "renderer stalled");
-    offline.render(2400);
-    assert!(audio.train_scene(&scene, &[], mix));
-    audio.hearken_mut().unwrap().no_device = true;
-    offline.render(2400);
-    assert!(!audio.train_scene(&scene, &[], mix), "device lost");
-    audio.hearken_mut().unwrap().no_device = false;
-    audio.hearken_mut().unwrap().opening = true;
-    offline.render(2400);
-    assert!(!audio.train_scene(&scene, &[], mix), "reopening");
-    audio.hearken_mut().unwrap().opening = false;
-    audio.set_volumes(&VolumeUpdate::default().master(0.0));
-    offline.render(2400);
-    assert!(!audio.train_scene(&scene, &[], mix));
-    audio.set_volumes(&VolumeUpdate::default().master(1.0));
-    audio.set_speech_duck(0.0);
-    offline.render(2400);
-    assert!(!audio.train_scene(&scene, &[], mix));
-    audio.set_speech_duck(1.0);
-    audio.stop_world();
-    audio
-        .hearken_mut()
-        .unwrap()
-        .set_key_filter(Some(Box::new(|key| {
-            !key.starts_with("train/horn_") && !key.starts_with("train/crossing_")
-        })));
-    for _ in 0..3 {
-        offline.render(2400);
-        assert!(!audio.train_scene(&scene, &[], mix), "warnings missing");
+    for state in [
+        "lost",
+        "reopening",
+        "missing",
+        "headless",
+        "dummy",
+        "duck",
+        "master",
+        "train",
+        "pause",
+    ] {
+        let (_, mut backend) = Offline::open(OutputWidth::default());
+        backend.no_device = state == "lost";
+        backend.opening = state == "reopening";
+        if state == "missing" {
+            backend.set_key_filter(Some(Box::new(|_| false)));
+        }
+        let audio = match state {
+            "headless" => AudioEngine::with_backend(Box::new(crate::audio::NullBackend::new())),
+            "dummy" => {
+                AudioEngine::with_backend(Box::new(crate::audio::HearkenBackend::with_backend(
+                    Box::<hearken::audio::SilentBackend>::default(),
+                )))
+            }
+            _ => AudioEngine::with_backend(Box::new(backend)),
+        };
+        app.ctx.audio = Box::new(audio);
+        if state == "duck" {
+            app.ctx.audio.set_speech_duck(0.0);
+        }
+        app.ctx.settings.master_volume = if state == "master" { 0.0 } else { 1.0 };
+        app.ctx.settings.trains_volume = if state == "train" { 0.0 } else { 0.65 };
+        drive.train_sounds_audible = true;
+        if state == "pause" {
+            drive.reset_train_sounds(&mut app.ctx);
+        } else {
+            drive.update_train_sounds(&mut app.ctx, 0.05);
+        }
+        assert!(!drive.train_sounds_audible, "{state}");
     }
 }
 
