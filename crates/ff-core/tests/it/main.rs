@@ -114,6 +114,7 @@ mod sim_through_town;
 mod sim_town_limits;
 mod sim_traffic_bubble;
 mod sim_traffic_manager;
+mod sim_trains;
 mod sim_trip_cues;
 mod sim_trip_properties;
 mod sim_trip_resume;

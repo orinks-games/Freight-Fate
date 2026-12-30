@@ -209,6 +209,10 @@ impl DrivingState {
         if let Some(windshield) = self.cab.windshield_status_line() {
             lines.push(windshield.to_string());
         }
+        // Held at a crossing: the wait leads.
+        if let Some(line) = self.rail_status_line() {
+            lines.insert(0, line);
+        }
         lines
     }
 

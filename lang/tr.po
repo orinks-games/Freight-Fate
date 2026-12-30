@@ -17514,6 +17514,45 @@ msgstr "Trafik birikiyor."
 msgid "heavy traffic"
 msgstr "yoğun trafik"
 
+msgid "approaching"
+msgstr "yaklaşırken"
+
+msgid "ran"
+msgstr ""
+
+msgid "warning"
+msgstr ""
+
+msgid "occupied"
+msgstr ""
+
+msgid "clearing"
+msgstr ""
+
+msgid "crossing"
+msgstr ""
+
+msgid "beside"
+msgstr ""
+
+msgid "scheduled"
+msgstr ""
+
+msgid "departing"
+msgstr ""
+
+msgid "gone"
+msgstr ""
+
+msgid "unit"
+msgstr ""
+
+msgid "mixed"
+msgstr ""
+
+msgid "passenger"
+msgstr ""
+
 msgid "Transmission is in automatic mode"
 msgstr "Şanzıman otomatik modda"
 
@@ -17561,6 +17600,9 @@ msgstr "kantar hatırlatması"
 
 msgid "border booth"
 msgstr "sınır kulübesi"
+
+msgid "railroad crossing"
+msgstr ""
 
 msgid "customs booth stop"
 msgstr "gümrük kulübesi durağı"
@@ -17713,9 +17755,6 @@ msgstr "{reason} bölgesi bitti."
 #. placeholders: {reason}, {speed_value}
 msgid "End of {reason} zone. Speed limit {speed_value}."
 msgstr "{reason} bölgesi bitti. Hız sınırı {speed_value}."
-
-msgid "approaching"
-msgstr "yaklaşırken"
 
 msgid "leaving"
 msgstr "çıkarken"
@@ -43717,6 +43756,47 @@ msgid ""
 "{co_driver_name} was pulled in for an inspection at {place}. {outcome}"
 msgstr "{co_driver_name}, {place} konumunda denetime alındı. {outcome}"
 
+msgid "railway"
+msgstr ""
+
+msgid "railroad"
+msgstr ""
+
+msgid "Train at the crossing."
+msgstr ""
+
+#. placeholders: {rail_word}
+msgid "a {rail_word} crossing signal"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "The train hit the truck."
+msgstr ""
+
+#. placeholders: {damage}
+msgid "The train hit the truck. Total damage {damage} percent."
+msgstr ""
+
+#. placeholders: {rail_word}
+msgid "Waiting at a {rail_word} crossing."
+msgstr ""
+
+#. placeholders: {id}, {consist}, {phase}, {speed_mph}, {length_ft}, {distance_ft}
+msgid ""
+"{id} {consist} {phase} at {speed_mph} mph, {length_ft} ft long, "
+"{distance_ft} ft away"
+msgstr ""
+
+#. placeholders: {kind}, {id}, {at_mi}
+msgid "{kind} {id} at mile {at_mi}"
+msgstr ""
+
+#. placeholders: {approach}, {key}, {as_deref}, {crossing_signal}, {join}, {next}, {sources}
+msgid ""
+"{approach} (setting {key}, crossing {as_deref} {crossing_signal}, trains "
+"[{join}], next {next}, sources {sources})"
+msgstr ""
+
 msgid "advice"
 msgstr "tavsiye"
 
@@ -47307,12 +47387,6 @@ msgstr ""
 msgid "Hours of service planning hints: {else}"
 msgstr "Çalışma ve dinlenme süreleri planlama ipuçları: {else}"
 
-msgid "Off"
-msgstr "Kapalı"
-
-msgid "On"
-msgstr "Açık"
-
 #. placeholders: {control_rest}
 msgid ""
 "Early advice to stop for a break or sleep while you still have time, plus "
@@ -47600,6 +47674,22 @@ msgstr "Dış sesler ses düzeyi: yüzde {pct}"
 msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr "Gündüz kuşlar, gece böcekler ve yanından geçtiğiniz nehirler."
 
+#. placeholders: {trains_label}
+msgid "Trains: {trains_label}"
+msgstr ""
+
+msgid ""
+"On: trains run on the tracks near your road, and one can stop you at a "
+"railroad crossing. Sounds only: you hear trains and they never stop you."
+msgstr ""
+
+#. placeholders: {pct}
+msgid "Trains volume: {pct} percent"
+msgstr ""
+
+msgid "Trains and crossing bells."
+msgstr ""
+
 #. placeholders: {pct}
 msgid "Road noise volume: {pct} percent"
 msgstr "Lastik sesi ses düzeyi: yüzde {pct}"
@@ -47731,6 +47821,15 @@ msgstr "Menü ve arayüz sesleri ses düzeyi: yüzde {pct}"
 
 msgid "Menu movement, selection, warning, and cash sounds."
 msgstr "Menüde gezinme, seçim, uyarı ve para sesleri."
+
+msgid "On"
+msgstr "Açık"
+
+msgid "Sounds only"
+msgstr ""
+
+msgid "Off"
+msgstr "Kapalı"
 
 msgid "Controller: disabled"
 msgstr "Oyun kumandası: devre dışı"

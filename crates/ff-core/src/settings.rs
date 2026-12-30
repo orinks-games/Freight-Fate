@@ -952,11 +952,22 @@ settings_fields! {
     event_speech_pan: f64 = 0.0 => pan,
     /// Output mix preference for this device.
     listening_mode: String = "headphones" => str_plain,
+    /// Trains near the road (`docs/train-activity-design.md`): "on", one
+    /// can stop the truck at a crossing; "sounds_only", heard and never
+    /// stopping it; "off". Read through [`Settings::trains_mode`].
+    trains: String = "on" => str_plain,
+    /// Train and crossing sounds. A settings file from before it starts at
+    /// that player's Outside sounds level.
+    trains_volume: f64 = 0.65 => level,
 }
 
 impl Settings {
     pub fn engine_voice_mode(&self) -> EngineVoiceMode {
         EngineVoiceMode::from_tag(&self.engine_voice)
+    }
+
+    pub fn trains_mode(&self) -> crate::sim::trains::sim::TrainsMode {
+        crate::sim::trains::sim::TrainsMode::from_key(self.trains.trim())
     }
 
     pub fn listening_mode(&self) -> ListeningMode {

@@ -336,6 +336,10 @@ impl DrivingState {
         if self.trip.booth_stop_active {
             return;
         }
+        // And for an active railroad crossing: cruise waits for it to clear.
+        if self.trip.rail_holding() {
+            return;
+        }
         if self.speed_control_paused_at_stop && !self.lift_transit_pause(braking) {
             return;
         }
@@ -993,7 +997,7 @@ impl DrivingState {
 /// The road speed at which armed speed control picks a rolling truck up:
 /// lower where a press spins the drive wheels, since a tap there never
 /// reaches the ordinary pick-up.
-fn keeper_pickup_mph(truck: &ff_core::sim::vehicle::TruckState) -> f64 {
+pub(crate) fn keeper_pickup_mph(truck: &ff_core::sim::vehicle::TruckState) -> f64 {
     if truck.effective_grip() < truck.physics_tuning().wheelspin_grip_ceiling {
         KEEPER_SLICK_MIN_MPH
     } else {
