@@ -34,6 +34,7 @@ pub mod resources;
 pub mod settings_misc;
 pub mod text;
 pub mod today_1_9;
+pub mod trains;
 pub mod unlawful;
 
 use super::breaker::Scenario;
@@ -326,5 +327,17 @@ pub static SCENARIOS: &[Scenario] = &[
         description: "A weigh-in-motion green light must clear the scale; driving on cannot \
                       then be charged as a bypass.",
         run: unlawful::prepass_green_is_not_a_bypass_charge,
+    },
+    Scenario {
+        name: "floor_it_at_a_closing_gate",
+        description: "Hold the floor into a railroad crossing as its train is drawn; the hold \
+                      must end across it and the clock come back.",
+        run: trains::floor_it_at_a_closing_gate,
+    },
+    Scenario {
+        name: "stop_on_the_tracks",
+        description: "Stop with the trailer on a railroad crossing and bring a train; one hit, \
+                      spoken once.",
+        run: trains::stop_on_the_tracks,
     },
 ];

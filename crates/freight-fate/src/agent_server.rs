@@ -307,6 +307,12 @@ pub enum Command {
     Hazard {
         name: String,
     },
+    /// Act on the live drive's trains (`Trip::stage_train`).
+    Train {
+        action: String,
+        signal: Option<String>,
+        wait_s: Option<f64>,
+    },
     /// Open a nod-off's reaction window on the live drive
     /// (`PlayerInputFrame::stage_nod`).
     Nod,
@@ -1294,6 +1300,13 @@ impl AgentPolicy {
                 }
                 Command::Hazard { name } => {
                     let _ = reply.send(input.stage_hazard(&name));
+                }
+                Command::Train {
+                    action,
+                    signal,
+                    wait_s,
+                } => {
+                    let _ = reply.send(input.stage_train(&action, signal.as_deref(), wait_s));
                 }
                 Command::DutyClocks {
                     quiet_s,

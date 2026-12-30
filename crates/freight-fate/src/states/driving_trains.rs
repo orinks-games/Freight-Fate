@@ -9,8 +9,10 @@
 
 use ff_core::models::enforcement::RED_LIGHT_FINE;
 use ff_core::sim::trains::sim::RailEvent;
+use ff_core::speech_pacing::SpeechCategory;
 
-use crate::app::GameContext;
+use crate::app::{GameContext, SayEvent};
+use crate::speech::EventPriority;
 use crate::states::driving::DrivingState;
 use crate::states::driving_core::{
     LINE_CLOSE_UP_THROTTLE, RAMP_ASSIST_DECEL_RELEASE_MPS2, RAMP_ASSIST_DECEL_START_MPS2,
@@ -18,6 +20,7 @@ use crate::states::driving_core::{
 };
 use crate::states::driving_speed_control::keeper_pickup_mph;
 use crate::states::driving_stops::assist_servo_brake;
+use crate::states::driving_updates::live;
 
 const METERS_PER_MILE: f64 = 1_609.344;
 /// The collision with a train: the heavy cross-traffic hit's scale, and a
@@ -37,14 +40,20 @@ impl DrivingState {
     /// Once a frame, after the trip has moved: the setting into the trip,
     /// then the simulation's events answered.
     pub fn update_trains(&mut self, ctx: &mut GameContext) {
-        self.trip.set_trains_mode(ctx.settings.trains_mode());
+        live::set_rail_holding(self.trip.rail_holding());
         for event in self.trip.take_rail_events() {
             match event {
                 RailEvent::MustStop { .. } => {
                     // Standard speech only. Quiet and urgent-only hear the
-                    // bell or the horn alone, as for a red light.
+                    // bell or the horn alone, as for a red light. Spoken
+                    // the way "Red light." is, and dropped from the queue
+                    // once the crossing has let the truck go.
                     if !ctx.settings.renders_terse() {
-                        self.say_route_navigation(ctx, "Train at the crossing.");
+                        let opts = SayEvent::queued()
+                            .priority(EventPriority::Important)
+                            .category(SpeechCategory::Confirmation)
+                            .valid(live::rail_holding);
+                        ctx.say_event_with("Train at the crossing.".to_string(), opts);
                     }
                 }
                 RailEvent::Released { .. } => {
@@ -184,13 +193,14 @@ impl DrivingState {
             format!("{} {} at mile {:.2}", n.kind, n.id, n.at_mi)
         });
         format!(
-            "{} (setting {}, crossing {} {}, trains [{}], next {next}, sources {})",
+            "{} (setting {}, crossing {} {}, trains [{}], next {next}, sources {}, last draw {})",
             status.approach,
             self.trip.trains.mode.key(),
             status.crossing_id.as_deref().unwrap_or("none"),
             status.crossing_signal,
             trains.join("; "),
-            status.sources
+            status.sources,
+            status.last_draw
         )
     }
 }

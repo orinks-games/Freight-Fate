@@ -8,7 +8,10 @@
 
 use super::trains::route::RouteRail;
 use super::trains::scene::{Event, SoundScene};
+use super::trains::schedule;
+use super::trains::signal::CrossingSignal;
 use super::trains::sim::{RailEvent, RailInput, RailSim, RailStatus, TrainsMode};
+use super::trains::train::Consist;
 use super::trip::Trip;
 
 /// Real seconds after a booth, a scale or an inspection before a train may
@@ -17,7 +20,7 @@ pub use super::trains::schedule::ENFORCEMENT_CLEAR_S;
 
 /// What the trip keeps for its trains. Never saved: a resumed drive builds
 /// a fresh one and every crossing starts idle.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone)]
 pub struct TripTrains {
     pub sim: RailSim,
     pub mode: TrainsMode,
@@ -26,6 +29,19 @@ pub struct TripTrains {
     /// Real seconds since a booth, a scale stop or a police stop was last
     /// active.
     pub since_enforcement_s: f64,
+}
+
+impl Default for TripTrains {
+    fn default() -> Self {
+        TripTrains {
+            sim: RailSim::default(),
+            mode: TrainsMode::default(),
+            events: Vec::new(),
+            // No booth or stop behind a trip that has only begun. At zero,
+            // every trip's first two minutes read as just past one.
+            since_enforcement_s: f64::INFINITY,
+        }
+    }
 }
 
 impl Trip {
@@ -80,6 +96,66 @@ impl Trip {
             return None;
         }
         self.trains.sim.stop_at_mi()
+    }
+
+    /// The agent server's `train` tool on the drive under way. `due`: the
+    /// next railway reached comes up with a train, under every fairness
+    /// rule. `place`: a train due at the next crossing now, the rules
+    /// skipped, waiting `wait_s` (default 30). `signal`: force the next
+    /// crossing's signal to `idle`, `warning`, `occupied` or `clearing`.
+    pub fn stage_train(
+        &mut self,
+        action: &str,
+        signal: Option<&str>,
+        wait_s: Option<f64>,
+    ) -> Result<String, String> {
+        if self.trains.sim.rail.is_empty() {
+            return Err("this drive has no railway: stage one with start_at's rail".to_string());
+        }
+        let next = self
+            .trains
+            .sim
+            .rail
+            .crossings
+            .iter()
+            .position(|c| c.at_mi > self.position_mi);
+        match action {
+            "due" => {
+                self.trains.sim.force_draw = true;
+                Ok("The next railway the truck reaches draws a train.".to_string())
+            }
+            "place" => {
+                let i = next.ok_or("no crossing ahead on this drive")?;
+                let record = self.trains.sim.rail.crossings[i].clone();
+                let ahead_ft = (record.at_mi - self.position_mi) * 5_280.0;
+                let wait = wait_s.unwrap_or(30.0).clamp(1.0, 600.0);
+                let plan = schedule::plan(
+                    &record.line,
+                    Consist::Intermodal,
+                    ahead_ft,
+                    self.truck.speed_mph(),
+                    wait,
+                    0.5,
+                );
+                self.trains.sim.place_crossing_train(i, plan, true, 1.0);
+                self.trains.sim.force_signal(i, CrossingSignal::Warning);
+                Ok(format!(
+                    "A train is due at the crossing at mile {:.2}, {:.0} feet ahead.",
+                    record.at_mi, ahead_ft
+                ))
+            }
+            "signal" => {
+                let i = next.ok_or("no crossing ahead on this drive")?;
+                let name = signal.unwrap_or("");
+                let state = CrossingSignal::from_name(name)
+                    .ok_or("signal must be idle, warning, occupied or clearing")?;
+                self.trains.sim.force_signal(i, state);
+                Ok(format!("The crossing's signal is {name}."))
+            }
+            other => Err(format!(
+                "train action {other:?} must be due, place or signal"
+            )),
+        }
     }
 
     pub fn rail_status(&self) -> RailStatus {
@@ -162,5 +238,15 @@ impl Trip {
         // Bounded: a game that never takes them keeps the newest.
         let excess = self.trains.events.len().saturating_sub(64);
         self.trains.events.drain(..excess);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_new_trip_has_no_enforcement_behind_it() {
+        assert!(TripTrains::default().since_enforcement_s >= ENFORCEMENT_CLEAR_S);
     }
 }

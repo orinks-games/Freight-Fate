@@ -564,3 +564,25 @@ fn the_scene_keeps_its_limits_and_names_each_owner() {
         assert_eq!(tires, 5, "seed {seed}: five axle groups over the rails");
     }
 }
+
+/// A signal that comes on with the cab already over the crossing never
+/// calls a stop and never cites the truck for running it.
+#[test]
+fn a_signal_that_comes_on_over_the_truck_is_not_run() {
+    let mut drive = Drive::new(gated(1.0), 1, 0.0);
+    drive.mph = 0.0;
+    drive.pos_mi = 1.0 + 20.0 / FT;
+    drive.sim.place(drive.pos_mi, 0.0);
+    drive.sim.force_signal(0, CrossingSignal::Warning);
+    for _ in 0..200 {
+        drive.step();
+    }
+    assert!(
+        !drive
+            .log
+            .iter()
+            .any(|(_, e)| matches!(e, RailEvent::MustStop { .. } | RailEvent::RanSignal { .. })),
+        "{:?}",
+        drive.log
+    );
+}
