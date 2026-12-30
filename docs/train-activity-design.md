@@ -269,9 +269,13 @@ machine in `sim/booth.rs`.
 - **Traffic.** Vehicles ahead stop at an active crossing where the traffic
   code can hold them. Where it cannot, the train is committed only when no
   vehicle is between the truck and the crossing.
-- **Driving through.** A truck that enters an active crossing gets the
-  red light citation. A truck that meets the train gets the existing
-  collision.
+- **Driving through.** A truck that enters an active crossing after it was
+  told to stop waits for the outcome. Nothing is said and nothing is
+  charged as it enters. If the train hits it, the collision is the whole
+  consequence. There is no citation and no fine. If it clears the crossing
+  unhit, the red light citation comes then, once, with its fine or its
+  warning. A truck that stops on the rails after running stays waiting
+  until it is hit or clears (design rule, 2026-12-30).
 
 ### Which train
 
@@ -344,8 +348,12 @@ Final wording. Canadian careers hear "railway" where these say "railroad".
 - The crossing clears: no line. The bell stops and the green light sound
   plays.
 - The status key while stopped: "Waiting at a railroad crossing."
-- The truck drove through an active crossing: the citation names "a
-  railroad crossing signal".
+- The truck drove through an active crossing and cleared it unhit: the
+  citation names "a railroad crossing signal". It is said, and the fine is
+  charged, once the truck's rear is past the crossing, not as it enters.
+- The train hit the truck: "The train hit the truck. Total damage N
+  percent." It interrupts, so it is heard at the moment of the hit. A
+  truck the train hit is not cited and pays no fine for the run.
 - A train beside the road, over it or under it: nothing is said.
 - Learn game sounds gains "Train horn", "Crossing bell", "Train passing"
   and "Crossing gates".

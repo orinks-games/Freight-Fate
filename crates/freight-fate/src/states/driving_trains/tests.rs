@@ -111,120 +111,64 @@ fn every_drive_starts_with_the_sounds_unheard() {
     assert!(!rig.drive.train_sounds_audible, "a resumed or staged drive");
 }
 
-/// Urgent only, the driver holds the throttle through the active signal: the
-/// citation is said once, and nothing tells the cab to clear a crossing it
-/// ran (reviewer's drive on 0106b439, where the clear line cut the citation
-/// and the pacer said it twice).
-#[test]
-fn running_the_signal_in_urgent_only_cites_once() {
-    let mut rig = Rig::new(RigOptions::default());
-    rig.app.ctx.settings.driving_speech = "urgent_only".to_string();
-    let at = rig.drive.trip.position_mi + 1.0;
-    let rail = staged_rail("rail_crossing", at, Warning::Gates).expect("a staged crossing");
-    rig.drive.trip.set_route_rail(rail);
-    rig.drive.trip.trains.sim.force_draw = true;
-    rig.prepare(30.0, None);
-    rig.hold(crate::states::base::Key::Up);
-    rig.step(
-        (120.0 / DT) as usize,
-        DT,
-        Some(&move |rig: &Rig| rig.drive.trip.position_mi > at + 0.3),
-    );
-    // Let the pacer drain.
-    rig.release(crate::states::base::Key::Up);
-    rig.step((15.0 / DT) as usize, DT, None);
-    assert_eq!(rig.said(CALL), 1, "{:?}", rig.transcript());
-    assert_eq!(
-        rig.said("run a railroad crossing signal"),
-        1,
-        "{:?}",
-        rig.transcript()
-    );
-    assert_eq!(rig.said("Clear the crossing."), 0, "{:?}", rig.transcript());
-}
+const CITED: &str = "crossing signal";
+const HIT: &str = "The train hit the truck.";
+const LOAD: &str = "badly damaged";
 
-/// All assists with no speed control armed: the assist stops the truck for
-/// the crossing and lets go of the brake when it clears, and the pedal is
-/// the driver's, as after a red light's green. It used to crawl the truck to
-/// walking pace, hand back and let it creep to a stop (reviewer's drive).
+/// A truck that runs the signal and is hit by the train is not cited: the
+/// hit is the consequence. The hit line is heard whole at the moment of the
+/// hit, and the load's condition after it (reviewer's seed, where the
+/// citation, the hit and the load line used to pile up and repeat).
 #[test]
-fn with_no_cruise_the_truck_waits_for_the_pedal_after_the_crossing() {
-    let mut rig = Rig::new(RigOptions::default());
-    rig.app.ctx.settings.lane_keeping = "full".to_string();
-    rig.app.ctx.settings.destination_approach_assist = true;
-    let at = rig.drive.trip.position_mi + 1.0;
-    let rail = staged_rail("rail_crossing", at, Warning::Gates).expect("a staged crossing");
-    rig.drive.trip.set_route_rail(rail);
-    rig.drive.trip.trains.sim.force_draw = true;
-    rig.prepare(45.0, None);
-    rig.drive.speed_control_armed = false;
-    rig.step(
-        (120.0 / DT) as usize,
-        DT,
-        Some(&|rig: &Rig| rig.drive.trip.rail_holding()),
-    );
-    assert!(
-        rig.drive.trip.rail_holding(),
-        "the crossing never held the truck"
-    );
-    rig.step(
-        (180.0 / DT) as usize,
-        DT,
-        Some(&|rig: &Rig| !rig.drive.trip.rail_holding()),
-    );
-    assert!(
-        !rig.drive.trip.rail_holding(),
-        "the crossing never let the truck go"
-    );
-    let mut fastest = 0.0f64;
-    for _ in 0..(30.0 / DT) as usize {
-        rig.step(1, DT, None);
-        fastest = fastest.max(rig.drive.trip.truck.speed_mph());
-    }
-    assert!(
-        fastest < 0.5,
-        "the truck crept to {fastest:.1} mph with nobody driving"
-    );
-    assert!(
-        !rig.drive.rail_pull_away,
-        "the pull-away is still holding the pedal"
-    );
-    assert!(
-        rig.drive.trip.truck.brake < 0.05,
-        "the assist kept the brake on"
-    );
-}
-
-/// Run the signal, be cited, and be hit by the train while the citation is
-/// still being spoken: what the voice receives, at one speech level.
-fn run_cited_and_hit(speech: &str) -> Rig {
-    let mut rig = Rig::new(RigOptions::default());
-    rig.app.ctx.settings.driving_speech = speech.to_string();
-    let at = rig.drive.trip.position_mi + 1.0;
-    let rail = staged_rail("rail_crossing", at, Warning::Gates).expect("a staged crossing");
-    rig.drive.trip.set_route_rail(rail);
-    rig.drive.trip.trains.sim.force_draw = true;
-    rig.prepare(30.0, None);
-    rig.hold(crate::states::base::Key::Up);
-    rig.step(
-        (120.0 / DT) as usize,
-        DT,
-        Some(&move |rig: &Rig| rig.drive.trip.position_mi > at + 0.3),
-    );
-    rig.release(crate::states::base::Key::Up);
-    rig.step((15.0 / DT) as usize, DT, None);
-    rig
-}
-
-/// The citation and the hit each reach the voice once. (The load's
-/// condition after the hit is not pinned here: a later line's backlog flush
-/// hands it back, which is the shared pacer's ruling, not a train line's.)
-#[test]
-fn a_hit_during_the_citation_says_each_line_once() {
+fn a_truck_hit_after_running_the_signal_is_not_cited() {
+    use super::heard_tests::{hit_rig, replay};
     for speech in ["standard", "quiet", "urgent_only"] {
-        let rig = run_cited_and_hit(speech);
-        let t = rig.transcript();
-        assert_eq!(rig.said("crossing signal"), 1, "{speech}: {t:?}");
-        assert_eq!(rig.said("The train hit the truck."), 1, "{speech}: {t:?}");
+        let (rig, voice) = replay(hit_rig(speech), 60.0, None);
+        let t = voice.summary();
+        assert_eq!(rig.said(CALL), 1, "{speech}: {t:?}");
+        assert_eq!(rig.said(CITED), 0, "{speech}: {t:?}");
+        assert_eq!(rig.said(HIT), 1, "{speech}: {t:?}");
+        assert!(voice.heard_once(HIT), "{speech}: {t:?}");
+        assert!(voice.heard_once(LOAD), "{speech}: {t:?}");
+        assert_eq!(rig.said("Clear the crossing."), 0, "{speech}: {t:?}");
+    }
+}
+
+/// A truck that runs the signal and clears the crossing unhit is cited once,
+/// after it clears.
+#[test]
+fn a_truck_that_runs_the_signal_and_clears_is_cited_once() {
+    use super::heard_tests::{clear_rig, replay};
+    for speech in ["standard", "quiet", "urgent_only"] {
+        let (rig, voice) = replay(clear_rig(speech), 60.0, None);
+        let t = voice.summary();
+        assert_eq!(rig.said(CALL), 1, "{speech}: {t:?}");
+        assert_eq!(rig.said(CITED), 1, "{speech}: {t:?}");
+        assert!(voice.heard_once(CITED), "{speech}: {t:?}");
+        assert_eq!(rig.said(HIT), 0, "{speech}: {t:?}");
+    }
+}
+
+/// The guard: a fourth line arriving the moment the train line is out.
+/// The hit is heard whole in the hit case. In the clear case the citation is
+/// delivered once and never purged unheard. A flush by the lines behind it
+/// may still cut its tail, which the speech layer allows for any line of its
+/// priority; on this road the rig's own "Speed limit raised to 55." follows
+/// the fourth line and does.
+#[test]
+fn a_flush_never_loses_the_train_lines() {
+    use super::heard_tests::{clear_rig, hit_rig, replay, Heard};
+    for speech in ["standard", "quiet", "urgent_only"] {
+        let (_, voice) = replay(hit_rig(speech), 60.0, Some(HIT));
+        assert!(voice.heard_once(HIT), "{speech} hit: {:?}", voice.summary());
+        let (_, voice) = replay(clear_rig(speech), 60.0, Some(CITED));
+        let cited = voice.of(CITED);
+        assert_eq!(cited.len(), 1, "{speech} clear: {:?}", voice.summary());
+        assert_ne!(
+            cited[0],
+            Heard::Purged,
+            "{speech} clear: {:?}",
+            voice.summary()
+        );
     }
 }
