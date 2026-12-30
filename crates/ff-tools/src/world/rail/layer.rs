@@ -533,7 +533,13 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "federal",
                 "osm-railway",
             ],
-            flags: &["write", "synthetic", "fetch-way-tags", "fetch-osm-railway"],
+            flags: &[
+                "write",
+                "check",
+                "synthetic",
+                "fetch-way-tags",
+                "fetch-osm-railway",
+            ],
         },
     )
     .map_err(|e| format!("{e}\n{USAGE}"))?;
@@ -811,8 +817,23 @@ pub fn main(argv: &[String]) -> Result<i32> {
              crosses the leg's line within 60 m.",
         ),
     );
-    if !only.is_some() && args.flag("write") {
+    let check = args.flag("check");
+    if !only.is_some() && (args.flag("write") || check) {
         run.world.insert(META_KEY, Value::Object(meta));
+    }
+    if check {
+        // What --write would change, written nowhere: proof that a new
+        // export (a trimmed one) leaves the stored legs as they are.
+        let changed = crate::world::changed_files(&run.world, &crate::world::source_root());
+        if changed.is_empty() {
+            println!("the stored legs are what this export writes, byte for byte");
+            return Ok(0);
+        }
+        for p in &changed {
+            println!("  would change {}", p.display());
+        }
+        println!("{} source file(s) would change", changed.len());
+        return Ok(1);
     }
     run.finish(args.flag("write"))
 }

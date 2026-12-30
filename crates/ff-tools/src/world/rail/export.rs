@@ -402,7 +402,19 @@ pub fn read_export(dir: &Path, options: ReadOptions) -> Result<Export> {
                 region.id, region.file, region.sha256
             ));
         }
-        let text = String::from_utf8(bytes).map_err(|e| format!("{}: {e}", path.display()))?;
+        // A `.gz` region file is gzip-compressed JSONL; the SHA-256 is of
+        // the file as stored.
+        let text = if region.file.ends_with(".gz") {
+            let mut t = String::new();
+            std::io::Read::read_to_string(
+                &mut flate2::read::GzDecoder::new(bytes.as_slice()),
+                &mut t,
+            )
+            .map_err(|e| format!("{}: {e}", path.display()))?;
+            t
+        } else {
+            String::from_utf8(bytes).map_err(|e| format!("{}: {e}", path.display()))?
+        };
         read_region(&region.id, &text, &mut out);
         out.regions.push(region.id.clone());
     }
@@ -612,6 +624,22 @@ mod tests {
         let dir = scratch(m, "");
         let err = read_export(dir.path(), ReadOptions::default()).unwrap_err();
         assert!(err.contains("rail-road-export/2"), "{err}");
+    }
+
+    #[test]
+    fn a_gzip_region_file_is_read_and_checked_as_stored() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut gz = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::best());
+        std::io::Write::write_all(&mut gz, SEG.as_bytes()).unwrap();
+        let bytes = gz.finish().unwrap();
+        std::fs::write(dir.path().join("R.jsonl.gz"), &bytes).unwrap();
+        let m = format!(
+            r#"{{"schema":"rail-road-export/1","regions":[{{"id":"R","file":"R.jsonl.gz","sha256":"{}","status":"partial"}}]}}"#,
+            hex::encode(Sha256::digest(&bytes))
+        );
+        std::fs::write(dir.path().join("manifest.json"), m).unwrap();
+        let e = read_export(dir.path(), ReadOptions::default()).unwrap();
+        assert_eq!(e.segments.len(), 1);
     }
 
     #[test]

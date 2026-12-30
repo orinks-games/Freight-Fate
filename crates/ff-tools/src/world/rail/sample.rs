@@ -48,6 +48,10 @@ const USAGE: &str =
 const NTAD: &str = "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services";
 const LINES: &str = "NTAD_North_American_Rail_Network_Lines";
 const CROSSINGS: &str = "NTAD_Railroad_Grade_Crossings";
+/// Arc lines are cut to the part within this of a leg: the 800 m reach of
+/// a stretch beside the road, and a margin (director's ruling,
+/// 2026-12-30). A crossing is kept within `--clip-m`.
+pub const TRIM_M: f64 = 1500.0;
 /// A crossing links to an arc this close.
 pub const LINK_M: f64 = 60.0;
 /// Arc lines are kept within this of the track as NARN draws it (the
@@ -278,7 +282,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     for (i, r) in roads.iter().enumerate() {
         road_grid.insert_line(r, i as u32);
     }
-    let near_road = |pts: &[(f64, f64)]| -> bool {
+    let within = |pts: &[(f64, f64)], clip_m: f64| -> bool {
         let plane = Plane::around(pts);
         let mine: Vec<(f64, f64)> = pts.iter().map(|p| plane.xy(p.0, p.1)).collect();
         for ri in road_grid.along(pts, 1) {
@@ -299,8 +303,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
         }
         false
     };
+    let near_road = |pts: &[(f64, f64)]| within(pts, clip_m);
 
-    // Arcs near a road, simplified.
+    let mut trim = (0usize, 0usize); // arc points before and after the cut
+                                     // Arcs near a road, simplified, then cut to the part within TRIM_M of
+                                     // a leg.
     let mut arcs: Vec<Arc> = Vec::new();
     for f in &arcs_raw {
         let a = &f["attributes"];
@@ -327,6 +334,17 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let xy: Vec<(f64, f64)> = pts.iter().map(|p| plane.xy(p.0, p.1)).collect();
         let keep = simplify(&xy, SIMPLIFY_M);
         let pts: Vec<(f64, f64)> = keep.iter().map(|&i| pts[i]).collect();
+        // The first to the last piece within reach. Simplified first, so
+        // the points kept are the ones the whole arc keeps.
+        let reach: Vec<usize> = (0..pts.len() - 1)
+            .filter(|&i| within(&pts[i..=i + 1], TRIM_M))
+            .collect();
+        trim.0 += pts.len();
+        let pts = match (reach.first(), reach.last()) {
+            (Some(&a), Some(&b)) => pts[a..=b + 1].to_vec(),
+            _ => pts,
+        };
+        trim.1 += pts.len();
         arcs.push(Arc {
             attrs: a.clone(),
             pts,
@@ -383,6 +401,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         }
     }
     let mut tc_linked: Vec<(usize, tc::Crossing, f64)> = Vec::new();
+    let mut tc_rows = 0;
     if let Some(path) = &tc_path {
         let canadian: Vec<String> = states
             .iter()
@@ -390,6 +409,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .cloned()
             .collect();
         let (rows, report) = tc::read_file(path, &canadian)?;
+        tc_rows = report.in_provinces;
         let (mut far, mut none) = (0, 0);
         for c in rows {
             if !near_road(&[(c.lat, c.lon), (c.lat, c.lon)]) {
@@ -416,6 +436,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
             tc_linked.len()
         );
     }
+    println!(
+        "arc lines cut to {TRIM_M:.0} m of a leg: {} points kept of {}",
+        trim.1, trim.0
+    );
     println!("{} arcs and {} crossings lie near a leg; {unlinked} crossings near a leg have no arc within {LINK_M} m and are left out", arcs.len(), crossings.len());
 
     // Counts and speeds per arc, then per subdivision.
@@ -647,12 +671,25 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .iter()
             .map(|(_, r)| serde_json::to_string(r).unwrap_or_default() + "\n")
             .collect();
-        let file = format!("{region}.jsonl");
+        // Stored gzip-compressed: the records repeat their keys and
+        // sources, and compress about tenfold. Level 9, no file name or
+        // time in the header, so a rebuild is byte-identical.
+        let file = format!("{region}.jsonl.gz");
         let path: PathBuf = out_dir.join(&file);
-        util::write_text(&path, &text)?;
-        let sha = hex::encode(Sha256::digest(text.as_bytes()));
+        let mut gz = flate2::GzBuilder::new()
+            .mtime(0)
+            .write(Vec::new(), flate2::Compression::best());
+        std::io::Write::write_all(&mut gz, text.as_bytes()).map_err(|e| e.to_string())?;
+        let bytes = gz.finish().map_err(|e| e.to_string())?;
+        std::fs::write(&path, &bytes).map_err(|e| format!("{}: {e}", path.display()))?;
+        let stale = out_dir.join(format!("{region}.jsonl"));
+        if stale.exists() {
+            std::fs::remove_file(&stale).map_err(|e| format!("{}: {e}", stale.display()))?;
+        }
+        let sha = hex::encode(Sha256::digest(&bytes));
         println!(
-            "{file}: {segs} segments, {xs} crossings, {} bytes",
+            "{file}: {segs} segments, {xs} crossings, {} bytes ({} uncompressed)",
+            bytes.len(),
             text.len()
         );
         regions.push(json!({
@@ -690,6 +727,20 @@ pub fn main(argv: &[String]) -> Result<i32> {
         "generated": generated,
         "note": "A small real sample for the trucking game's matching tests. The Locomotive map worker's export replaces it region by region.",
         "regions": regions,
+        "trim": {
+            "rule": format!("segments whose line comes within {clip_m:.0} m of a trucking leg, cut to \
+                the stretch within {TRIM_M:.0} m of one; crossings within {clip_m:.0} m of a leg and \
+                linked to such a segment; everything else is dropped"),
+            "rows_read": {"segments": arcs_raw.len(), "crossings": xings_raw.len() + tc_rows},
+            "rows_kept": {"segments": arcs.len(), "crossings": crossings.len() + tc_linked.len()},
+            "arc_points": {"before_cut": trim.0, "after_cut": trim.1},
+            "command": format!(
+                "cargo tools rail-export-sample --states {}{} --clip-m {clip_m:.0}",
+                states.join(","),
+                if tc_path.is_some() { " --tc-inventory <the inventory CSV, from its url>" } else { "" }
+            ),
+            "checked_by": "cargo tools rail-layer --export data/rail_export --check (the legs it would write are byte-identical to the stored ones)"
+        },
         "schema": super::export::SCHEMA,
         "sources": [
             {"key": "ntad-narn", "licence": "public-domain", "name": "NTAD North American Rail Network Lines", "release": LINES_RELEASE,
