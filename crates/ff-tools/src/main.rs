@@ -287,6 +287,18 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "rail-layer",
+        "attach the railways each leg meets (crossings, bridges over and under, track beside) from a rail export",
+        world::rail::layer::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "rail-export-sample",
+        "build a small real rail export for some states from the federal crossing and rail line layers",
+        world::rail::sample::main,
+    ),
+    #[cfg(feature = "world")]
+    (
         "osm-villages",
         "re-place the towns and villages every leg passes (run after osm-landmarks)",
         world::layers::villages::main,

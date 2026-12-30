@@ -10223,7 +10223,23 @@
             "name": "Madison County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 125.4,
+              "id": "fra:083539E",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 92.6,
+              "road": "US-81 / US HWY",
+              "line": "narn:364123 freight tracks=1 day=1.0 night=0.0 trains=read mph=10.0 speed=read op=BNSF",
+              "matched": "ref US-81"
+            }
+          ],
+          "export": "US-KS,US-NE",
+          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
+        }
       },
       "rerouted": true,
       "terrain": "flat",
@@ -44813,6 +44829,13 @@
             "deck_read_share": 0.889,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "179.96 fra:922402D under 53.1 narn:533514 freight tracks=1 day=2.0 night=2.0 trains=read mph=10.0 speed=read op=UP"
+          ],
+          "export": "US-KS,US-NE",
+          "source": "cargo tools rail-layer; read, derived and assumed as the meta's rail_layer_bake.source says"
         }
       },
       "stops": [
