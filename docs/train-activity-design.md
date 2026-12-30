@@ -186,6 +186,12 @@ the line type and is marked `assumed`.
 
 ## Sound
 
+On 2026-12-29 the owner moved all train sound and audio work to Codex
+Cloud: the sounds themselves, and the playback and mixing code. This
+section is the intent. `docs/train-sound-handoff.md` is what the sound side
+builds against: the interface, the file ownership, the sounds to make and
+the licence check. Where the two differ, the handoff is right.
+
 Every source is placed where the thing is and follows it, as
 `driving_traffic_sounds.rs` does for traffic.
 
@@ -248,14 +254,15 @@ and "train".
 
 ## Sounds: what exists and what is missing
 
-Candidates in the Locomotive repository, by its `CREDITS.md`. Each needs its
-source page checked again before it is copied:
+Candidates in the Locomotive repository, by its `CREDITS.md`. The source
+page of each was read on 2026-12-30. The result is in
+`docs/train-sound-handoff.md`, "Locomotive's sounds: licence check".
 
 | Locomotive key | Stated licence | Use here |
 |---|---|---|
 | `horn/nathan_k5la`, `release/nathan_k5la` | CC0 | Freight and passenger horn, United States |
 | `horn/leslie_s3l`, `horn/leslie_s5t`, `horn/wabco_e2` | CC0 | Older and short-line power |
-| `horn/nathan_k3la` | made for Locomotive with genny (Klang attribution) | Horn for Canadian power |
+| `horn/nathan_k3la` | made for Locomotive with OpenAI Sound | Horn for Canadian power |
 | `loco/bell` | public domain | Locomotive bell |
 | `crossing/us_bell` | public domain | Mechanical crossing bell |
 | `world/passing_train` | CC0 | A whole pass with its own motion. A far train only. |
@@ -282,13 +289,12 @@ adds distance, direction and Doppler.
 | `train/tire_rail_1` to `_3` | One truck axle crossing a rail, heard in the cab: a short double thump | 0.25 s | One shots. Three takes. |
 | `train/overhead_loop` | A freight train on a steel bridge, heard from the road below | 8 s | Seamless loop. Low rumble and girder ring. |
 
-The list is final once the provenance check of the Locomotive sounds is
-done. That check may remove rows (a Locomotive sound already serves) or add
-one.
+The licence check is done. Whether a Locomotive sound already serves for a
+row is the sound side's decision, by measuring and by a listening review.
+The handoff names the rows that have a candidate.
 
-Only finished, checked files go into the pack. Until then each key plays a
-stand-in from the reusable sounds above, and the pull request lists every
-stand-in as an audio gap.
+Only finished, checked files go into the pack. The pull request lists
+every sound still missing as an audio gap.
 
 ## Test places
 
@@ -330,8 +336,10 @@ sound and speech tests unchanged.
    pairs.
 2. Simulation: the three machines, the rules above, the assists, the
    spoken lines, agent server support.
-3. Sound: the sources, settings, Learn game sounds, the provenance check,
-   stand-ins, captures and measurements.
+3. Sound, by Codex Cloud on its own branch: the sounds, playback and
+   mixing, Learn game sounds, captures and measurements. This project
+   gives it the interface in `ff_core::sim::trains::scene` and the hooks
+   named in `docs/train-sound-handoff.md`.
 4. Drives of the ten pairs, the full test suite, the adversarial battery,
    and builds on Windows, macOS and Linux.
 5. More regions as the Locomotive map worker delivers them.
