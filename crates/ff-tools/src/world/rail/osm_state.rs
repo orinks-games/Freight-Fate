@@ -536,10 +536,84 @@ fn read_place(v: &serde_json::Value, p: (f64, f64)) -> Option<Reading> {
 /// Every place a leg's records were looked at.
 pub fn places(r: &LegRail) -> Vec<(f64, f64)> {
     lines(r)
-        .filter(|l| carries(l))
+        .filter(|l| carries(l) && !on_map_track(l))
         .map(|l| l.probe)
         .filter(|p| *p != (0.0, 0.0))
         .collect()
+}
+
+/// A line on Locomotive's own track (`ovs:`): the export already carries
+/// the map's word on whether it runs, so it needs no reading of ours.
+fn on_map_track(l: &LineOut) -> bool {
+    l.segment.starts_with("ovs:")
+}
+
+/// What Locomotive's export (1.3.0) already says in place of our own
+/// OpenStreetMap reads: the level crossing nodes it names (each record
+/// stands within 1 m of its node), around each Transport Canada crossing
+/// and each record by the other carriageway, and how many track readings
+/// its own track spares.
+#[derive(Debug, Default)]
+pub struct FromExport {
+    pub level_crossings: BTreeMap<String, Option<f64>>,
+    pub level_nodes: BTreeMap<String, Vec<[f64; 2]>>,
+    pub track_places: usize,
+}
+
+pub fn from_export(
+    results: &BTreeMap<String, LegRail>,
+    export: &super::export::Export,
+) -> FromExport {
+    let mut nodes: Vec<(f64, f64)> = export
+        .crossings
+        .iter()
+        .filter(|c| c.position == super::export::Position::AtGrade)
+        .filter_map(|c| {
+            let m = c.map.as_ref()?;
+            m.osm_node.map(|_| m.at)
+        })
+        .collect();
+    nodes.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.total_cmp(&b.1)));
+    nodes.dedup();
+    let mut out = FromExport::default();
+    if nodes.is_empty() {
+        return out;
+    }
+    let near = |p: (f64, f64), reach: f64| -> Vec<(f64, [f64; 2])> {
+        let plane = Plane::around(&[p]);
+        let here = plane.xy(p.0, p.1);
+        let dlat = reach / 111_000.0 * 1.2;
+        nodes
+            .iter()
+            .filter(|q| (q.0 - p.0).abs() <= dlat && (q.1 - p.1).abs() <= dlat * 2.5)
+            .map(|q| (dist(plane.xy(q.0, q.1), here), [q.0, q.1]))
+            .filter(|(d, _)| *d <= reach)
+            .collect()
+    };
+    for r in results.values() {
+        out.track_places += lines(r)
+            .filter(|l| carries(l) && on_map_track(l) && l.probe != (0.0, 0.0))
+            .count();
+        for p in tc_places(r) {
+            let best = near(p, LEVEL_CROSSING_M)
+                .into_iter()
+                .map(|(d, _)| (d * 10.0).round() / 10.0)
+                .min_by(f64::total_cmp);
+            if best.is_some() {
+                out.level_crossings.insert(key(p), best);
+            }
+        }
+        for p in carriageway_places(r) {
+            let list: Vec<[f64; 2]> = near(p, CARRIAGEWAY_RECORD_M)
+                .into_iter()
+                .map(|(_, q)| q)
+                .collect();
+            if !list.is_empty() {
+                out.level_nodes.insert(key(p), list);
+            }
+        }
+    }
+    out
 }
 
 fn lines(r: &LegRail) -> impl Iterator<Item = &LineOut> {

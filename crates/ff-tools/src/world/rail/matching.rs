@@ -24,7 +24,7 @@ use std::collections::HashMap;
 
 use super::export::{Access, Confidence, Crossing, Export, Position, Segment, Usage};
 use super::geom::{crossing_angle, dist, heading, nearest_on, seg_intersect, Plane};
-use super::roads::{road_matches_in, RoadAt};
+use super::roads::{road_matches_ways, RoadAt, RoadMatch};
 use crate::world::layers::{Grid, Route};
 
 /// The leg's line is simplified to within 30 m and the track's to within
@@ -45,9 +45,9 @@ pub const BESIDE_MIN_MI: f64 = 0.5;
 /// A track runs with the road when its heading is within this of the
 /// road's. ASSUMED: no standard defines "beside"; 30 degrees keeps a line
 /// that crosses the road at a long skew out of the beside list.
-const PARALLEL_MAX_DEG: f64 = 30.0;
+pub(super) const PARALLEL_MAX_DEG: f64 = 30.0;
 /// How far apart the beside test samples the road.
-const SAMPLE_MI: f64 = 0.05;
+pub(super) const SAMPLE_MI: f64 = 0.05;
 /// A record this close to the road goes in the table even when it is left
 /// off, so a reader can see what was near and why it was not taken.
 const TABLE_NEAR_M: f64 = 100.0;
@@ -55,12 +55,12 @@ const TABLE_NEAR_M: f64 = 100.0;
 pub const SAME_PLACE_MI: f64 = 0.03;
 /// How far from the road a side crossing may lie and still count as on
 /// the track beside it.
-const SIDE_CROSSING_MAX_M: f64 = 1_000.0;
+pub(super) const SIDE_CROSSING_MAX_M: f64 = 1_000.0;
 /// Tracks this close together beside the road are one line: an export that
 /// keeps each track as its own segment (Locomotive's) is joined back into
 /// one stretch. ASSUMED from track spacing: running tracks are about 4 to
 /// 5 m apart between centres, so 25 m holds a four-track main.
-const TRACK_GROUP_M: f64 = 25.0;
+pub(super) const TRACK_GROUP_M: f64 = 25.0;
 
 /// Labelled defaults for a line the source gives no count or speed for,
 /// by usage: `(day, night, mph)`. ASSUMED placeholders; the simulation
@@ -233,7 +233,7 @@ impl LegRail {
 pub struct Index<'a> {
     pub export: &'a Export,
     grid: Grid,
-    by_segment: HashMap<&'a str, Vec<usize>>,
+    pub(super) by_segment: HashMap<&'a str, Vec<usize>>,
 }
 
 impl<'a> Index<'a> {
@@ -373,10 +373,10 @@ struct Inter {
 }
 
 /// The road projected once.
-struct Road<'r> {
-    route: &'r Route,
-    plane: Plane,
-    xy: Vec<(f64, f64)>,
+pub(super) struct Road<'r> {
+    pub(super) route: &'r Route,
+    pub(super) plane: Plane,
+    pub(super) xy: Vec<(f64, f64)>,
 }
 
 impl Road<'_> {
@@ -386,7 +386,7 @@ impl Road<'_> {
     }
 
     /// `(distance m, mile, piece)` of the nearest point of the road.
-    fn project(&self, p: (f64, f64)) -> (f64, f64, usize) {
+    pub(super) fn project(&self, p: (f64, f64)) -> (f64, f64, usize) {
         let (d, i, t, _) = nearest_on(&self.xy, p);
         let mile = if self.xy.len() < 2 {
             0.0
@@ -498,7 +498,9 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
             );
             let fit = if !is_separation {
                 RoadFit::Unnamed
-            } else if road_matches_in(&road_at(mile), r_ref, r_name, canadian).matched() {
+            } else if road_matches_ways(&road_at(mile), &c.road.osm_ways, r_ref, r_name, canadian)
+                .matched()
+            {
                 RoadFit::Leg
             } else if r_ref.trim().is_empty() && super::roads::is_placeholder(r_name) {
                 RoadFit::Unnamed
@@ -561,12 +563,30 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                 Position::AtGrade => {
                     if !c.may_block {
                         let suspect = c.note.as_deref().filter(|n| n.contains("suspect"));
+                        let mine = road_matches_ways(
+                            &road_at(at_mi),
+                            &c.road.osm_ways,
+                            r_ref,
+                            r_name,
+                            canadian,
+                        );
                         out.rows.push(match suspect {
                             Some(n) => row("conflict", n.to_string(), at_mi),
+                            // The map's level crossing alone never blocks:
+                            // a second source must say at grade.
+                            None if mine.matched() => row(
+                                "left off",
+                                format!(
+                                    "the map's level crossing is on the leg's road ({}), and \
+                                     no federal or Transport Canada row says at grade here",
+                                    mine.describe()
+                                ),
+                                at_mi,
+                            ),
                             None => row(
                                 "left off",
-                                "the export names its road only by name, and no federal \
-                                 record names the leg's road here"
+                                "the map's level crossing is on another road, or names its \
+                                 road only by name"
                                     .into(),
                                 at_mi,
                             ),
@@ -584,12 +604,46 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         continue;
                     }
                     let here = road_at(at_mi);
-                    let m = road_matches_in(
-                        &here,
-                        c.road.reference.as_deref().unwrap_or_default(),
-                        c.road.name.as_deref().unwrap_or_default(),
-                        canadian,
-                    );
+                    let fed = road_matches_ways(&here, &c.road.osm_ways, r_ref, r_name, canadian);
+                    // The map's own level crossing for this row, where one
+                    // is linked: its ways settle the road, and a pair that
+                    // names different roads blocks nothing.
+                    let map = c.map.as_ref().filter(|m| m.names_road()).map(|m| {
+                        let mm = road_matches_ways(
+                            &here,
+                            &m.road.osm_ways,
+                            m.road.reference.as_deref().unwrap_or_default(),
+                            m.road.name.as_deref().unwrap_or_default(),
+                            canadian,
+                        );
+                        (m.id.as_str(), mm)
+                    });
+                    if let Some((map_id, mm)) = &map {
+                        if mm.matched() != fed.matched() {
+                            if !other_carriageway || near {
+                                out.rows.push(row(
+                                    "conflict",
+                                    format!(
+                                        "conflict: the federal row and the map's level crossing \
+                                         {map_id} disagree on the road (federal {}, map {}); \
+                                         nothing blocks here",
+                                        fed.describe(),
+                                        mm.describe()
+                                    ),
+                                    at_mi,
+                                ));
+                            }
+                            continue;
+                        }
+                    }
+                    let m = match &map {
+                        Some((map_id, mm)) if mm.matched() => RoadMatch::Pair(format!(
+                            "{}, and the map's level crossing {map_id} by {}",
+                            fed.describe(),
+                            mm.describe()
+                        )),
+                        _ => fed,
+                    };
                     if !m.matched() && other_carriageway {
                         left_far(&mut out);
                         continue;
@@ -701,7 +755,7 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
     }
 
     super::settle::resolve_same_place(&mut out);
-    out.beside = beside(index, &road, &seg_lines, &own);
+    out.beside = super::beside::beside(index, &road, &seg_lines, &own);
     out.crossings.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi));
     out.separations.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi));
     out.rows
@@ -746,218 +800,9 @@ fn derived_reason(seg: &Segment, it: &Inter) -> &'static str {
 }
 
 /// A line's identity across its short pieces: operator and line name.
-fn line_key(s: &Segment) -> String {
+pub(super) fn line_key(s: &Segment) -> String {
     match (&s.operator, &s.name) {
         (Some(o), Some(n)) if !n.is_empty() => format!("{o}|{n}"),
         _ => s.id.clone(),
     }
-}
-
-fn median(v: &mut [f64]) -> f64 {
-    if v.is_empty() {
-        return 0.0;
-    }
-    v.sort_by(f64::total_cmp);
-    v[v.len() / 2]
-}
-
-/// Stretches where a line with trains runs beside the road.
-fn beside(
-    index: &Index,
-    road: &Road,
-    seg_lines: &HashMap<usize, Vec<(f64, f64)>>,
-    own: &[(usize, f64)],
-) -> Vec<BesideOut> {
-    let export = index.export;
-    let total = road.route.total_mi();
-    let usable: Vec<usize> = seg_lines
-        .keys()
-        .copied()
-        .filter(|&i| {
-            let s = &export.segments[i];
-            s.traffic.carries_trains() && matches!(s.usage, Usage::Main | Usage::Branch)
-        })
-        .collect();
-    if usable.is_empty() {
-        return Vec::new();
-    }
-    // One sample: the nearest usable line, its distance and side.
-    struct Hit {
-        mile: f64,
-        seg: usize,
-        key: String,
-        off: f64,
-        left: bool,
-        /// Parallel tracks within [`TRACK_GROUP_M`] of the nearest.
-        tracks: u32,
-        foot: (f64, f64),
-    }
-    let steps = (total / SAMPLE_MI).floor() as usize;
-    let mut hits: Vec<Option<Hit>> = Vec::with_capacity(steps + 1);
-    let mut piece = 0usize;
-    for k in 0..=steps {
-        let mile = k as f64 * SAMPLE_MI;
-        let cum = &road.route.cum_mi;
-        while piece + 2 < cum.len() && cum[piece + 1] < mile {
-            piece += 1;
-        }
-        let (a, b) = (road.xy[piece], road.xy[piece + 1]);
-        let span = cum[piece + 1] - cum[piece];
-        let t = if span > 0.0 {
-            ((mile - cum[piece]) / span).clamp(0.0, 1.0)
-        } else {
-            0.0
-        };
-        let p = (a.0 + t * (b.0 - a.0), a.1 + t * (b.1 - a.1));
-        let mut best: Option<(f64, usize, (f64, f64))> = None;
-        let mut near: Vec<f64> = Vec::new();
-        let road_heading = heading(a, b);
-        for &si in &usable {
-            let line = &seg_lines[&si];
-            let (d, i, t, foot) = nearest_on(line, p);
-            if d > BESIDE_MAX_M || line.len() < 2 {
-                continue;
-            }
-            // Nearest at the line's very end means the track lies ahead or
-            // behind, not beside.
-            let at_end = (i == 0 && t <= 0.0) || (i + 2 == line.len() && t >= 1.0);
-            if at_end && d > TRACK_GROUP_M {
-                continue;
-            }
-            // Beside means running with the road, not across it.
-            let angle = crossing_angle(road_heading, heading(line[i], line[i + 1]));
-            if (PARALLEL_MAX_DEG..=180.0 - PARALLEL_MAX_DEG).contains(&angle) {
-                continue;
-            }
-            near.push(d);
-            if best.is_none_or(|(bd, _, _)| d < bd) {
-                best = Some((d, si, foot));
-            }
-        }
-        hits.push(best.map(|(off, seg, foot)| {
-            // Two pieces of one track meet at the same distance: count a
-            // track only where it is more than 2 m from the last.
-            let mut ds: Vec<f64> = near
-                .iter()
-                .copied()
-                .filter(|&d| d - off <= TRACK_GROUP_M)
-                .collect();
-            ds.sort_by(f64::total_cmp);
-            let mut tracks = 0u32;
-            let mut prev = f64::NEG_INFINITY;
-            for d in ds {
-                if d - prev > 2.0 {
-                    tracks += 1;
-                    prev = d;
-                }
-            }
-            let dir = (b.0 - a.0, b.1 - a.1);
-            let to = (foot.0 - p.0, foot.1 - p.1);
-            Hit {
-                mile,
-                seg,
-                key: line_key(&export.segments[seg]),
-                off,
-                left: dir.0 * to.1 - dir.1 * to.0 > 0.0,
-                tracks,
-                foot,
-            }
-        }));
-    }
-    // Runs of one line on one side; a two-sample gap is bridged. A sample
-    // on another track of the same corridor (within TRACK_GROUP_M of the
-    // last sample's distance) continues the run.
-    let mut out = Vec::new();
-    let mut k = 0;
-    while k < hits.len() {
-        let Some(h0) = &hits[k] else {
-            k += 1;
-            continue;
-        };
-        let left = h0.left;
-        let mut keys: Vec<&str> = vec![h0.key.as_str()];
-        let mut members: Vec<&Hit> = vec![h0];
-        let mut last = k;
-        let mut j = k + 1;
-        while j < hits.len() && j - last <= 3 {
-            if let Some(h) = &hits[j] {
-                let prev = members[members.len() - 1];
-                let same =
-                    keys.contains(&h.key.as_str()) || (h.off - prev.off).abs() <= TRACK_GROUP_M;
-                if same && h.left == left {
-                    if !keys.contains(&h.key.as_str()) {
-                        keys.push(h.key.as_str());
-                    }
-                    members.push(h);
-                    last = j;
-                }
-            }
-            j += 1;
-        }
-        k = last + 1;
-        let from_mi = members[0].mile;
-        let to_mi = members[members.len() - 1].mile;
-        if to_mi - from_mi < BESIDE_MIN_MI {
-            continue;
-        }
-        let mut offs: Vec<f64> = members.iter().map(|h| h.off).collect();
-        let offset_m = median(&mut offs);
-        let mut count: HashMap<usize, usize> = HashMap::new();
-        for h in &members {
-            *count.entry(h.seg).or_default() += 1;
-        }
-        let main_seg = count
-            .iter()
-            .max_by(|a, b| a.1.cmp(b.1).then(b.0.cmp(a.0)))
-            .map(|(s, _)| *s)
-            .unwrap_or(members[0].seg);
-        let seg = &export.segments[main_seg];
-        let mut line = line_facts(seg, None);
-        let mid = members[members.len() / 2].foot;
-        line.probe = road.plane.latlon(mid.0, mid.1);
-        let mut counted: Vec<f64> = members.iter().map(|h| f64::from(h.tracks)).collect();
-        line.tracks = line.tracks.max(median(&mut counted) as u32);
-        // Public crossings at grade on this line, level with the stretch.
-        let mut sides: Vec<SideOut> = Vec::new();
-        let mut segs_in_run: Vec<usize> = count.keys().copied().collect();
-        segs_in_run.sort_unstable();
-        for &si in seg_lines.keys() {
-            if !keys.contains(&line_key(&export.segments[si]).as_str()) {
-                continue;
-            }
-            let Some(list) = index.by_segment.get(export.segments[si].id.as_str()) else {
-                continue;
-            };
-            for &ci in list {
-                let c = &export.crossings[ci];
-                if c.position != Position::AtGrade || c.access != Access::Public {
-                    continue;
-                }
-                if own.iter().any(|(o, _)| *o == ci) {
-                    continue;
-                }
-                let (off_m, mile, _) = road.project(road.plane.xy(c.lat, c.lon));
-                if off_m > SIDE_CROSSING_MAX_M || mile < from_mi || mile > to_mi {
-                    continue;
-                }
-                sides.push(SideOut {
-                    at_mi: (mile * 100.0).round() / 100.0,
-                    id: c.id.clone(),
-                    warning: warning_of(c),
-                    horn: horn_of(c),
-                });
-            }
-        }
-        sides.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi).then(a.id.cmp(&b.id)));
-        sides.dedup_by(|a, b| a.id == b.id);
-        out.push(BesideOut {
-            from_mi: (from_mi * 100.0).round() / 100.0,
-            to_mi: (to_mi * 100.0).round() / 100.0,
-            left,
-            offset_ft: (offset_m / 0.3048).round(),
-            line,
-            side_crossings: sides,
-        });
-    }
-    out
 }

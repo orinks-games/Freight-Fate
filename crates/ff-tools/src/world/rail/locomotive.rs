@@ -32,7 +32,7 @@
 //!
 //! Unknown fields are ignored: a minor version may add them.
 
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::io::Read;
 use std::path::Path;
 
@@ -40,10 +40,11 @@ use serde::Deserialize;
 use sha2::{Digest, Sha256};
 
 use super::export::{
-    Access, Confidence, Crossing, CrossingIds, Export, Position, RecordSource, Refused, Road,
-    Segment, SpeedPair, Structure, Traffic, Usage,
+    Access, Confidence, Crossing, CrossingIds, Export, MapSide, Position, RecordSource, Refused,
+    Road, Segment, SpeedPair, Structure, Traffic, Usage,
 };
-use super::geom::{crossing_angle, dist, heading, nearest_on, Plane};
+use super::geom::{dist, nearest_on, Plane};
+use super::loco_v13;
 use crate::util::Result;
 use crate::world::layers::Grid;
 
@@ -64,17 +65,17 @@ const NOT_FOR_TRUCKS: &[&str] = &[
 ];
 /// A federal crossing record this close to a Locomotive crossing is the
 /// same crossing, and replaces it.
-const SAME_CROSSING_M: f64 = 30.0;
+pub(super) const SAME_CROSSING_M: f64 = 30.0;
 /// The export's own group distance: crossings of one road within 20 m.
 const SAME_GROUP_M: f64 = 20.0;
 /// How far a federal record may lie from Locomotive's track and still be
 /// linked to it: the same tolerance as the matching rule.
-const LINK_M: f64 = 60.0;
+pub(super) const LINK_M: f64 = 60.0;
 /// A federal line within this of a Locomotive track, heading the same way,
 /// is the same line. Track centres of one corridor lie 4 to 5 m apart and
 /// the federal lines are drawn to within about 10 m.
-const SAME_LINE_M: f64 = 20.0;
-const SAME_LINE_DEG: f64 = 20.0;
+pub(super) const SAME_LINE_M: f64 = 20.0;
+pub(super) const SAME_LINE_DEG: f64 = 20.0;
 /// A "level" record this close inside a bridge or tunnel part counts as on
 /// it: the export simplifies track to about 3 m.
 const ON_STRUCTURE_M: f64 = 5.0;
@@ -169,12 +170,18 @@ struct LocoRoad {
     class: String,
     #[serde(default)]
     name: Option<String>,
-    /// Asked of Locomotive; not in 1.0.0.
-    #[serde(default, rename = "ref")]
-    reference: Option<String>,
-    /// Asked of Locomotive; not in 1.0.0.
-    #[serde(default)]
+    /// 1.3.0: the route numbers in the ways' `ref` tags, a list.
+    #[serde(default, rename = "ref", deserialize_with = "loco_v13::str_or_list")]
+    reference: Vec<String>,
+    /// 1.3.0: the route relations over the road.
+    #[serde(default, deserialize_with = "loco_v13::null_list")]
+    routes: Vec<loco_v13::RouteRel>,
+    /// 1.3.0: the OpenStreetMap ways of `segment_id` at the crossing.
+    #[serde(default, deserialize_with = "loco_v13::null_list")]
     osm_way_ids: Vec<i64>,
+    /// 1.3.0: the ways of the other roads at the point.
+    #[serde(default, deserialize_with = "loco_v13::null_list")]
+    other_osm_way_ids: Vec<i64>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -192,6 +199,16 @@ struct LocoCrossing {
     /// mistake.
     #[serde(default)]
     suspect: bool,
+    #[serde(default)]
+    group: Option<String>,
+    /// 1.3.0, level crossings: the OpenStreetMap node, its warning-device
+    /// tags and its crossing numbers.
+    #[serde(default)]
+    osm_node_id: Option<i64>,
+    #[serde(default)]
+    warning_tags: Option<BTreeMap<String, serde_json::Value>>,
+    #[serde(default)]
+    number_tags: Option<BTreeMap<String, serde_json::Value>>,
 }
 
 /// What the reader did, for the report.
@@ -233,6 +250,18 @@ pub struct Report {
     /// `unknown` lines given trains because a federal record on them counts
     /// trains.
     pub raised_by_federal: usize,
+    /// 1.3.0: level crossings with a DOT number, with a warning the tags
+    /// settle, and with an OpenStreetMap node.
+    pub dot_numbers: usize,
+    pub warning_tagged: usize,
+    pub osm_nodes: usize,
+    /// Federal rows linked to a map level crossing, by DOT number and by
+    /// place.
+    pub linked_by_number: usize,
+    pub linked_by_place: usize,
+    /// `(federal id, map id, federal warning, map warning)` where both are
+    /// known and differ: the federal one is kept.
+    pub warning_disagrees: Vec<(String, String, String, String)>,
     pub credit: String,
     pub source: String,
 }
@@ -471,12 +500,10 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
                 verified: verified.clone(),
                 confidence: Confidence::Read,
                 licence: licence.clone(),
-                // A mapper's tag is assumed; only a cited document is read.
-                traffic_kind: if s.activity.basis == "evidence" {
-                    Confidence::Read
-                } else {
-                    Confidence::Assumed
-                },
+                // A mapper's tag is assumed. Evidence is assumed too for now
+                // (director, 2026-12-30): Locomotive's own recheck found
+                // operator-wide evidence marking unused track as verified.
+                traffic_kind: Confidence::Assumed,
                 traffic_confidence: (s.activity.basis == "evidence")
                     .then(|| s.activity.confidence.clone())
                     .flatten(),
@@ -493,20 +520,35 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
         }
     }
     report.segments = out.segments.len();
+    let mut read: Vec<(String, Vec<LocoCrossing>)> = Vec::new();
     for tile in manifest.tiles.iter().filter(|t| t.kind == "crossings") {
         let text = read_tile(dir, tile)?;
+        let mut list = Vec::new();
         for (n, line) in text
             .lines()
             .enumerate()
             .filter(|(_, l)| !l.trim().is_empty())
         {
-            let c: LocoCrossing = match serde_json::from_str(line) {
-                Ok(c) => c,
-                Err(e) => {
-                    refuse(&mut out, &tile.tile, n, String::new(), format!("{e}"));
-                    continue;
-                }
-            };
+            match serde_json::from_str::<LocoCrossing>(line) {
+                Ok(c) => list.push(c),
+                Err(e) => refuse(&mut out, &tile.tile, n, String::new(), format!("{e}")),
+            }
+        }
+        read.push((tile.tile.clone(), list));
+    }
+    // Warning tags are read over the whole group.
+    let group_tags = loco_v13::merge_group_tags(read.iter().flat_map(|(_, l)| l).map(|c| {
+        (
+            c.group.clone().unwrap_or_else(|| c.id.clone()),
+            loco_v13::tag_map(&c.warning_tags),
+        )
+    }));
+    for (tile_name, list) in read {
+        struct Named {
+            tile: String,
+        }
+        let tile = Named { tile: tile_name };
+        for c in list {
             *report.kinds.entry(c.kind.clone()).or_default() += 1;
             // What the record itself says about which is on top.
             let said: Option<(Position, Confidence, Option<String>)> = match c.kind.as_str() {
@@ -576,12 +618,16 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
             };
             // A route number or way would name the road, but a second
             // source must still say at grade.
-            let names_road = c
-                .road
-                .reference
-                .as_deref()
-                .is_some_and(|r| !r.trim().is_empty())
-                || !c.road.osm_way_ids.is_empty();
+            let group = c.group.clone().unwrap_or_else(|| c.id.clone());
+            let warning = group_tags.get(&group).and_then(loco_v13::warning_level);
+            let dot = loco_v13::dot_of(&loco_v13::tag_map(&c.number_tags));
+            report.dot_numbers += usize::from(dot.is_some());
+            report.warning_tagged += usize::from(warning.is_some());
+            report.osm_nodes += usize::from(c.osm_node_id.is_some());
+            let road_ref = loco_v13::ref_text(&c.road.reference, &c.road.routes);
+            let mut osm_ways = c.road.osm_way_ids.clone();
+            osm_ways.extend(c.road.other_osm_way_ids.iter().copied());
+            let names_road = road_ref.is_some() || !osm_ways.is_empty();
             report.may_block += usize::from(names_road);
             let structure = if said.is_none() {
                 on_structure(&out.segments[si], c.lat, c.lon)
@@ -638,22 +684,39 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
                 purpose: None,
                 road: Road {
                     name: c.road.name.clone(),
-                    reference: c.road.reference.clone(),
+                    reference: road_ref,
                     class: Some(c.road.class.clone()),
                     osm_way: c.road.osm_way_ids.first().copied(),
+                    osm_ways,
                 },
                 warning: Vec::new(),
                 horn: None,
                 trains_per_day: None,
                 max_speed_kmh: c.rail.maxspeed_kmh,
                 main_tracks: None,
-                ids: CrossingIds::default(),
+                ids: CrossingIds {
+                    fra: dot.clone(),
+                    tc: None,
+                    osm_node: c.osm_node_id,
+                },
                 source: source(&c.id),
                 verified: verified.clone(),
                 confidence,
                 licence: licence.clone(),
                 may_block: false,
                 note,
+                map: None,
+            });
+            // Its own map facts, for linking a federal row to it.
+            let me = out.crossings.len() - 1;
+            let road = out.crossings[me].road.clone();
+            out.crossings[me].map = Some(MapSide {
+                id: c.id.clone(),
+                road,
+                warning,
+                osm_node: c.osm_node_id,
+                at: (c.lat, c.lon),
+                by_number: false,
             });
         }
     }
@@ -691,203 +754,4 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
     out.crossings.sort_by(|a, b| a.id.cmp(&b.id));
     out.derive_separations = true;
     Ok((out, report))
-}
-
-/// Bring in what the federal layers know, from a `rail-road-export/1`
-/// folder built from them (`rail-export-sample`):
-///
-/// - Its lines: where a federal line runs with a Locomotive track, the
-///   federal traffic, usage and train counts win, and each disagreement of
-///   traffic is listed.
-/// - Its crossings: each is linked to the nearest Locomotive track within
-///   60 m and replaces any Locomotive crossing at the same place. Only these
-///   may block a road.
-pub fn add_federal(into: &mut Export, federal: &Export, report: &mut Report) {
-    let fed_grid = grid_of(&federal.segments);
-    for seg in into.segments.iter_mut() {
-        let Some(fi) = same_line(seg, federal, &fed_grid) else {
-            continue;
-        };
-        let f = &federal.segments[fi];
-        report.federal_lines += 1;
-        // A federal line is a corridor's centre; a track the map calls out
-        // of use beside it is an old track of that corridor, not the line.
-        let keep_ours = seg.traffic == Traffic::OutOfUse;
-        if f.traffic != seg.traffic {
-            report.traffic_disagrees.push((
-                seg.id.clone(),
-                seg.traffic.name().to_string(),
-                f.traffic.name().to_string(),
-                f.id.clone(),
-                if keep_ours {
-                    "kept: the track is out of use"
-                } else {
-                    "federal"
-                },
-            ));
-        }
-        if keep_ours {
-            continue;
-        }
-        seg.traffic = f.traffic;
-        seg.traffic_kind = f.traffic_kind;
-        seg.usage = f.usage;
-        seg.tracks = seg.tracks.max(f.tracks);
-        if f.trains_per_day.is_some() {
-            seg.trains_per_day = f.trains_per_day.clone();
-        }
-        if seg.operator.is_none() {
-            seg.operator = f.operator.clone();
-        }
-    }
-
-    let grid = grid_of(&into.segments);
-    let links: Vec<Option<(f64, usize)>> = federal
-        .crossings
-        .iter()
-        .map(|c| nearest(&into.segments, &grid, c.lat, c.lon))
-        .collect();
-    let mut added: Vec<Crossing> = Vec::new();
-    for (c, link) in federal.crossings.iter().zip(links) {
-        let Some((_, si)) = link.filter(|(d, _)| *d <= LINK_M) else {
-            report.federal_unlinked += 1;
-            continue;
-        };
-        report.federal_linked += 1;
-        let mut c = c.clone();
-        c.segment = into.segments[si].id.clone();
-        let fed_trains = c
-            .trains_per_day
-            .as_ref()
-            .is_some_and(|t| t.day.unwrap_or(0.0) + t.night.unwrap_or(0.0) > 0.0);
-        let seg = &mut into.segments[si];
-        if c.position == Position::AtGrade && fed_trains && seg.traffic == Traffic::Uncertain {
-            seg.traffic = Traffic::Freight;
-            seg.traffic_kind = Confidence::Derived;
-            report.raised_by_federal += 1;
-        }
-        if let Some(t) = c.main_tracks.filter(|&t| t > 0) {
-            seg.tracks = seg.tracks.max(t);
-        }
-        added.push(c);
-    }
-    // What the inventory says at each "level" record found on a structure.
-    for (_, _, lat, lon) in &report.level_on_structure {
-        let plane = Plane::around(&[(*lat, *lon)]);
-        let here = plane.xy(*lat, *lon);
-        let word = federal
-            .crossings
-            .iter()
-            .map(|f| (dist(here, plane.xy(f.lat, f.lon)), f.position.name()))
-            .filter(|(d, _)| *d <= LINK_M)
-            .min_by(|a, b| a.0.total_cmp(&b.0))
-            .map_or("no federal record", |(_, w)| w);
-        *report
-            .level_on_structure_federal
-            .entry(word.to_string())
-            .or_default() += 1;
-    }
-    let before = into.crossings.len();
-    // A federal record replaces a Locomotive level record at its place;
-    // a Locomotive separation record stays, to be judged against it.
-    into.crossings.retain(|lc| {
-        if lc.position != Position::AtGrade {
-            return true;
-        }
-        let plane = Plane::around(&[(lc.lat, lc.lon)]);
-        let here = plane.xy(lc.lat, lc.lon);
-        !added
-            .iter()
-            .any(|fc| dist(here, plane.xy(fc.lat, fc.lon)) <= SAME_CROSSING_M)
-    });
-    report.federal_replaced = before - into.crossings.len();
-    into.crossings.extend(added);
-    into.crossings.sort_by(|a, b| a.id.cmp(&b.id));
-}
-
-fn grid_of(segments: &[Segment]) -> Grid {
-    let mut grid = Grid::new(0.01);
-    for (i, s) in segments.iter().enumerate() {
-        let pts: Vec<(f64, f64)> = s.line.iter().map(|p| (p[0], p[1])).collect();
-        grid.insert_line(&pts, i as u32);
-    }
-    grid
-}
-
-/// The segment a point belongs to: `(metres, index)`. A track trains run
-/// on within [`LINK_M`] wins over a nearer one out of use, so a federal
-/// record on a main line is not linked to an old track beside it; with no
-/// running track in reach, the nearest track of any kind.
-fn nearest(segments: &[Segment], grid: &Grid, lat: f64, lon: f64) -> Option<(f64, usize)> {
-    let plane = Plane::around(&[(lat, lon)]);
-    let p = plane.xy(lat, lon);
-    let all: Vec<(f64, usize)> = grid
-        .along(&[(lat, lon), (lat, lon)], 1)
-        .into_iter()
-        .map(|i| {
-            let xy: Vec<(f64, f64)> = segments[i as usize]
-                .line
-                .iter()
-                .map(|q| plane.xy(q[0], q[1]))
-                .collect();
-            (nearest_on(&xy, p).0, i as usize)
-        })
-        .collect();
-    let by = |a: &&(f64, usize), b: &&(f64, usize)| a.0.total_cmp(&b.0);
-    all.iter()
-        .filter(|(d, i)| *d <= LINK_M && segments[*i].traffic.carries_trains())
-        .min_by(by)
-        .or_else(|| all.iter().min_by(by))
-        .copied()
-}
-
-/// The federal line that runs with a track: the one nearest most of the
-/// track's points, within [`SAME_LINE_M`] and [`SAME_LINE_DEG`].
-fn same_line(seg: &Segment, federal: &Export, grid: &Grid) -> Option<usize> {
-    let pts: Vec<(f64, f64)> = seg.line.iter().map(|p| (p[0], p[1])).collect();
-    let plane = Plane::around(&pts);
-    let xy: Vec<(f64, f64)> = pts.iter().map(|p| plane.xy(p.0, p.1)).collect();
-    let cands = grid.along(&pts, 0);
-    if cands.is_empty() {
-        return None;
-    }
-    let lines: Vec<(usize, Vec<(f64, f64)>)> = cands
-        .iter()
-        .map(|&i| {
-            let f = &federal.segments[i as usize];
-            (
-                i as usize,
-                f.line.iter().map(|q| plane.xy(q[0], q[1])).collect(),
-            )
-        })
-        .collect();
-    let mut votes: HashMap<usize, usize> = HashMap::new();
-    let mut asked = 0usize;
-    for k in 0..xy.len().saturating_sub(1) {
-        let (a, b) = (xy[k], xy[k + 1]);
-        if dist(a, b) < 1.0 {
-            continue;
-        }
-        asked += 1;
-        let mid = ((a.0 + b.0) / 2.0, (a.1 + b.1) / 2.0);
-        let ours = heading(a, b);
-        let best = lines
-            .iter()
-            .filter(|(_, l)| l.len() >= 2)
-            .filter_map(|(i, l)| {
-                let (d, j, _, _) = nearest_on(l, mid);
-                let angle = crossing_angle(ours, heading(l[j], l[j + 1]));
-                (d <= SAME_LINE_M && !(SAME_LINE_DEG..=180.0 - SAME_LINE_DEG).contains(&angle))
-                    .then_some((d, *i))
-            })
-            .min_by(|a, b| a.0.total_cmp(&b.0));
-        if let Some((_, i)) = best {
-            *votes.entry(i).or_default() += 1;
-        }
-    }
-    votes
-        .into_iter()
-        .filter(|(_, n)| 2 * n > asked)
-        .max_by(|a, b| a.1.cmp(&b.1).then(b.0.cmp(&a.0)))
-        .map(|(i, _)| i)
 }

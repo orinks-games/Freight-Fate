@@ -296,6 +296,8 @@ pub fn is_placeholder(text: &str) -> bool {
 pub struct RoadAt {
     pub refs: BTreeSet<RouteRef>,
     pub names: BTreeSet<String>,
+    /// The OpenStreetMap ways the leg follows here.
+    pub ways: BTreeSet<i64>,
 }
 
 impl RoadAt {
@@ -323,12 +325,16 @@ impl RoadAt {
 /// How a crossing record's road matched the leg's road.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum RoadMatch {
+    /// One of the leg's own OpenStreetMap ways.
+    Way(i64),
     /// A ref of the same class and number.
     Ref(String),
     /// A bare number ("Hwy 30") equal to one of the road's.
     Bare(String),
     /// The same street name.
     Name(String),
+    /// A federal row and the map's level crossing that both say so.
+    Pair(String),
     No,
 }
 
@@ -339,9 +345,11 @@ impl RoadMatch {
 
     pub fn describe(&self) -> String {
         match self {
+            RoadMatch::Way(w) => format!("way {w}"),
             RoadMatch::Ref(r) => format!("ref {r}"),
             RoadMatch::Bare(r) => format!("bare number {r}"),
             RoadMatch::Name(n) => format!("name {n}"),
+            RoadMatch::Pair(p) => p.clone(),
             RoadMatch::No => "no".into(),
         }
     }
@@ -351,6 +359,21 @@ impl RoadMatch {
 #[cfg(test)]
 pub fn road_matches(road: &RoadAt, record_ref: &str, record_name: &str) -> RoadMatch {
     road_matches_in(road, record_ref, record_name, false)
+}
+
+/// A record's road with its OpenStreetMap ways: on the leg's road when a
+/// way is one the leg follows here, tried first, or by [`road_matches_in`].
+pub fn road_matches_ways(
+    road: &RoadAt,
+    ways: &[i64],
+    record_ref: &str,
+    record_name: &str,
+    canadian: bool,
+) -> RoadMatch {
+    if let Some(w) = ways.iter().find(|w| road.ways.contains(w)) {
+        return RoadMatch::Way(*w);
+    }
+    road_matches_in(road, record_ref, record_name, canadian)
 }
 
 /// [`road_matches`], with a Canadian record's refs read by
