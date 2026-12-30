@@ -20037,6 +20037,14 @@ msgstr ""
 msgid "clearing"
 msgstr ""
 
+#: crates/ff-core/src/sim/trains/signal.rs
+msgid "told to stop"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/signal.rs
+msgid "caught on the rails"
+msgstr ""
+
 #: crates/ff-core/src/sim/trains/sim.rs
 msgid "no train"
 msgstr ""
@@ -49727,11 +49735,11 @@ msgstr ""
 msgid "{kind} {id} at mile {at_mi}"
 msgstr ""
 
-#. placeholders: {approach}, {as_deref}, {crossing_signal}, {join}, {next}, {sources}, {last_draw}
+#. placeholders: {approach}, {as_deref}, {crossing_signal}, {activation}, {join}, {next}, {sources}, {last_draw}
 #: crates/freight-fate/src/states/driving_trains.rs
 msgid ""
-"{approach} (crossing {as_deref} {crossing_signal}, trains [{join}], next "
-"{next}, sources {sources}, last draw {last_draw})"
+"{approach} (crossing {as_deref} {crossing_signal}, {activation}, trains "
+"[{join}], next {next}, sources {sources}, last draw {last_draw})"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_turns.rs

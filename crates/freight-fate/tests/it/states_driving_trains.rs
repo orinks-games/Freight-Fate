@@ -169,3 +169,34 @@ fn quiet_and_urgent_only_call_it_when_no_sound_can() {
         );
     }
 }
+
+/// Held and stopped at a crossing, the Tab status opens with the wait.
+#[test]
+fn the_status_screen_leads_with_the_wait_at_a_crossing() {
+    let (mut rig, _at) = crossing_rig("standard", 0.65);
+    // Brake by hand from the call on, so the truck stops short of the line.
+    rig.step(
+        (120.0 / RIG_DT) as usize,
+        RIG_DT,
+        Some(&|rig: &Rig| rig.drive.trip.rail_holding()),
+    );
+    rig.hold(freight_fate::states::base::Key::Down);
+    rig.step(
+        (60.0 / RIG_DT) as usize,
+        RIG_DT,
+        Some(&|rig: &Rig| rig.drive.trip.truck.speed_mph() < 0.5),
+    );
+    assert!(
+        rig.drive.trip.rail_holding(),
+        "the crossing let the truck go before it stopped"
+    );
+    let lines = {
+        let Rig { app, drive, .. } = &mut rig;
+        drive.status_lines(&mut app.ctx)
+    };
+    assert_eq!(
+        lines.first().map(String::as_str),
+        Some("Waiting at a railroad crossing."),
+        "{lines:?}"
+    );
+}

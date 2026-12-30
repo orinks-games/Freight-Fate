@@ -78,6 +78,56 @@ impl CrossingSignal {
     }
 }
 
+/// How the truck learned of the crossing's current activation (design rule,
+/// 2026-12-30). A truck told "Train at the crossing." has had its warning:
+/// one that drives on meets the train. A truck caught on the rails when the
+/// signal came on is told to clear it, and no train reaches it sooner than
+/// twenty real seconds after the signal came on.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Activation {
+    /// The signal is off, or on with the truck nowhere near.
+    #[default]
+    Idle,
+    /// The truck was told to stop for this activation.
+    Told,
+    /// The signal came on with the truck already on the rails.
+    Caught,
+}
+
+/// What happened between the truck and the crossing's signal.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ActivationEvent {
+    /// The signal went idle: the activation is over.
+    SignalOff,
+    /// "Train at the crossing." was sent.
+    StopCalled,
+    /// The signal is on and the truck is on the rails without having been
+    /// told to stop.
+    OnTheRails,
+}
+
+impl Activation {
+    pub fn next(self, event: ActivationEvent) -> Self {
+        use Activation::*;
+        use ActivationEvent::*;
+        match (self, event) {
+            (_, SignalOff) => Idle,
+            (Idle, StopCalled) => Told,
+            (Idle, OnTheRails) => Caught,
+            _ => self,
+        }
+    }
+
+    /// The name the agent server reports.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Idle => "idle",
+            Self::Told => "told to stop",
+            Self::Caught => "caught on the rails",
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::CrossingSignal::*;
@@ -104,6 +154,26 @@ mod tests {
             (Warning, Placed, Idle),
             (Occupied, Placed, Idle),
             (Clearing, Placed, Idle),
+        ];
+        for (from, event, to) in table {
+            assert_eq!(from.next(event), to, "{from:?} + {event:?}");
+        }
+    }
+
+    #[test]
+    fn activation_transition_table() {
+        use super::Activation::{Caught, Idle as Off, Told};
+        use super::ActivationEvent::*;
+        let table = [
+            (Off, StopCalled, Told),
+            (Off, OnTheRails, Caught),
+            (Off, SignalOff, Off),
+            (Told, OnTheRails, Told),
+            (Told, StopCalled, Told),
+            (Told, SignalOff, Off),
+            (Caught, StopCalled, Caught),
+            (Caught, OnTheRails, Caught),
+            (Caught, SignalOff, Off),
         ];
         for (from, event, to) in table {
             assert_eq!(from.next(event), to, "{from:?} + {event:?}");

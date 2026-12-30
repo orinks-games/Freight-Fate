@@ -666,3 +666,128 @@ fn a_truck_on_the_rails_is_told_to_clear_and_warned_twenty_seconds() {
         assert_eq!(hits, 1);
     }
 }
+
+/// A driver who ignores "Train at the crossing." and holds 55 mph through a
+/// gated crossing a mile up: the call was the warning, so a train on the
+/// crossing as the truck crosses hits it, and the cab is never told to clear
+/// a crossing it ran (reviewer's run, 2026-12-30).
+#[test]
+fn a_truck_that_runs_the_call_meets_the_train() {
+    let (mut called, mut ran, mut hit, mut cleared) = (0, 0, 0, 0);
+    for seed in 0..2_000 {
+        let mut d = Drive::new(gated(1.0), seed, 55.0);
+        d.drive_through = true;
+        d.run_to(1.0 + 200.0 / FT, 200.0);
+        let has = |want: fn(&RailEvent) -> bool| d.first(want).is_some();
+        let told = has(|e| matches!(e, RailEvent::MustStop { .. }));
+        called += usize::from(told);
+        ran += usize::from(has(|e| matches!(e, RailEvent::RanSignal { .. })));
+        cleared += usize::from(has(|e| matches!(e, RailEvent::ClearTheCrossing { .. })));
+        if has(|e| matches!(e, RailEvent::Collision { .. })) {
+            assert!(told, "seed {seed}: hit with no call");
+            hit += 1;
+        }
+    }
+    eprintln!("2,000 seeds: {called} called, {ran} ran, {hit} hit, {cleared} told to clear");
+    assert!(called > 0, "no seed drew a train");
+    assert_eq!(ran, called, "every called truck ran the signal");
+    assert_eq!(
+        cleared, 0,
+        "a truck that ran the signal is never told to clear it"
+    );
+    assert!(hit > 0, "a truck that ran the call never met the train");
+}
+
+/// The train already on the crossing, the truck 300 ft short at 40 mph and
+/// never braking: the call, the run, the hit, and no "clear the crossing".
+#[test]
+fn a_truck_driven_into_a_train_on_the_crossing_is_hit() {
+    let mut d = Drive::new(gated(1.0), 1, 40.0);
+    d.drive_through = true;
+    d.pos_mi = 1.0 - 300.0 / FT;
+    d.sim.place(d.pos_mi, 40.0);
+    let plan = schedule::Plan {
+        consist: ff_core::sim::trains::train::Consist::Unit,
+        speed_mph: 50.0,
+        length_ft: 6_000.0,
+        arrive_s: 0.0,
+        clear_s: 0.0,
+        wait_s: 0.0,
+    };
+    d.sim.place_crossing_train(0, plan, false, 1.0);
+    d.run_to(1.0 + 200.0 / FT, 60.0);
+    let order: Vec<&str> = d
+        .log
+        .iter()
+        .filter_map(|(_, e)| match e {
+            RailEvent::MustStop { .. } => Some("call"),
+            RailEvent::RanSignal { .. } => Some("ran"),
+            RailEvent::ClearTheCrossing { .. } => Some("clear"),
+            RailEvent::Collision { .. } => Some("hit"),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(order, ["call", "ran", "hit"]);
+}
+
+/// The frame cost on a real route: US-30 Columbus to Grand Island, beside
+/// the Union Pacific main with its side crossings, at 60 mph under ten
+/// times compression, a train drawn on every stretch. Prints the mean and
+/// the worst tick with a train in hearing; the release figure is the one
+/// the budget (0.1 ms) is about.
+#[test]
+fn a_tick_on_us_30_beside_the_main_is_cheap() {
+    use ff_core::data::world::get_world;
+    use ff_core::sim::trip::{Trip, TripOptions};
+    use ff_core::sim::vehicle::TruckState;
+    use ff_core::sim::weather::WeatherSystem;
+
+    let route = get_world()
+        .supported_route("columbus_ne_us", "grand_island_ne_us", None)
+        .ok()
+        .flatten()
+        .expect("US-30 Columbus to Grand Island");
+    let trip = Trip::new(
+        route,
+        TruckState::default(),
+        WeatherSystem::new("heartland", Some(1), None, None, true),
+        TripOptions {
+            seed: Some(7),
+            ..Default::default()
+        },
+    );
+    let mut sim = trip.trains.sim.clone();
+    assert!(
+        !sim.rail.beside.is_empty(),
+        "the route carries its railways"
+    );
+    let (mut pos, mut total, mut worst, mut n) = (4.0, 0.0f64, 0.0f64, 0u32);
+    while pos < 40.0 {
+        sim.force_draw = true;
+        let input = RailInput {
+            real_dt: DT,
+            road_dt: DT * 10.0,
+            position_mi: pos,
+            speed_mph: 60.0,
+            hour: 12.0,
+            enforcement_near: false,
+            vehicle_ahead_mi: None,
+            truck_length_ft: 72.0,
+        };
+        let start = std::time::Instant::now();
+        sim.tick(&input);
+        let ms = start.elapsed().as_secs_f64() * 1000.0;
+        if !sim.scene.sources.is_empty() {
+            total += ms;
+            worst = worst.max(ms);
+            n += 1;
+        }
+        pos += 60.0 * 10.0 * DT / 3600.0;
+    }
+    assert!(n > 0, "no train was ever in hearing");
+    let mean = total / f64::from(n);
+    eprintln!(
+        "US-30 tick with a train in hearing: mean {mean:.4} ms, worst {worst:.4} ms, {n} ticks"
+    );
+    assert!(mean < 1.0, "{mean} ms a tick");
+}
