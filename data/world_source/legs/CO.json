@@ -79909,6 +79909,19 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 160.27,
+              "id": "fra:872120X",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 89.5,
+              "road": "public / i25 frontage road",
+              "line": "narn:372190 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=GWR",
+              "matched": "by the map: its level crossing, 2 m from the row and 5 m from the leg's line, is on /Northeast Frontage Road, the way the leg's archived line follows across the track for 205 m, which holds the level crossing (road_holds_node); road_text_disagrees: no text: the row's road is public / i25 frontage road, the leg is on I-25",
+              "conflict": "motorway_at_grade"
+            }
+          ],
           "separations": [
             "0.02 fra:253464D over 101.5 narn:351116 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=read op=UP",
             "1.36 fra:422009C under 129.8 narn:360643 out_of_use tracks=1 day=0 night=0 trains=assumed mph=10 speed=assumed conflict=osm_way_319498658_railway_abandoned op=BNSF",
@@ -90079,6 +90092,17 @@
         },
         "rail": {
           "crossings": [
+            {
+              "at_mi": 160.21,
+              "id": "fra:872120X",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 89.5,
+              "road": "public / i25 frontage road",
+              "line": "narn:372190 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=GWR",
+              "matched": "by the map: its level crossing, 2 m from the row and 5 m from the leg's line, is on /Northeast Frontage Road, the way the leg's archived line follows across the track for 205 m, which holds the level crossing (road_holds_node); road_text_disagrees: no text: the row's road is public / i25 frontage road, the leg is on I-25",
+              "conflict": "motorway_at_grade"
+            },
             {
               "at_mi": 176.24,
               "id": "fra:244861C",

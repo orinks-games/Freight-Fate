@@ -219,6 +219,10 @@ pub struct Segment {
     /// `rail-road-export/1`.
     #[serde(default)]
     pub heritage: Option<String>,
+    /// A federal row on this piece states Freight service
+    /// (`tourist::spread` sets it): its trains are not all tourist trains.
+    #[serde(skip)]
+    pub freight_stated: bool,
     /// The traffic word another source gave before the counts set it
     /// (`narn_shared`). Not part of `rail-road-export/1`.
     #[serde(default)]
@@ -317,6 +321,10 @@ pub struct Crossing {
     pub verified: String,
     pub confidence: Confidence,
     pub licence: String,
+    /// The federal inventory's newest revision states Freight among the
+    /// row's types of train service (`fra_passenger::freight_service`).
+    #[serde(default)]
+    pub freight_service: bool,
     /// Whether this record may block a road. A record that names its road
     /// only by name (Locomotive's export) may not: it marks the place as
     /// level and no more.

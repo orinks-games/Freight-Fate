@@ -22,7 +22,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 use super::export::{read_export, Export, ReadOptions};
-use super::matching::{match_leg, Index, LegRail};
+use super::matching::{match_leg_with, Index, LegRail};
 use super::roads::RoadAt;
 pub use super::totals::Totals;
 use super::way_tags::{
@@ -410,6 +410,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
         Some(_) => BTreeMap::new(),
         None => osm_state::load(&state_path).leg_follows,
     };
+    let mut leg_across: BTreeMap<String, super::across::Acrosses> = match &cut {
+        Some(_) => BTreeMap::new(),
+        None => osm_state::load(&state_path).leg_across,
+    };
     for leg in run.legs_mut()?.iter_mut() {
         let id = leg_id(leg);
         if !only.wants(&id) {
@@ -444,6 +448,17 @@ pub fn main(argv: &[String]) -> Result<i32> {
             // ways give at that mile.
             if std::env::var_os("RAIL_FOLLOW_CALIB").is_some() {
                 super::follow_calib::trace(&id, &route, c, near, &ways, &tags, &canada);
+            }
+            let places = super::across::read(&route, c, near);
+            if std::env::var_os("RAIL_ACROSS_TRACE").is_some() {
+                for p in &places {
+                    println!("ACROSS\t{id}\t{}", super::across::describe(p));
+                }
+            }
+            if places.is_empty() {
+                leg_across.remove(&id);
+            } else {
+                leg_across.insert(id.clone(), places);
             }
             let all = super::follow::follows(&route, c, near);
             if std::env::var_os("RAIL_FOLLOW_TRACE").is_some() {
@@ -500,7 +515,8 @@ pub fn main(argv: &[String]) -> Result<i32> {
             })
             .collect();
         motorways.insert(id.clone(), marked);
-        results.insert(id.clone(), match_leg(&index, &route, &at));
+        let across = leg_across.get(&id).map_or(&[][..], |p| &p[..]);
+        results.insert(id.clone(), match_leg_with(&index, &route, &at, across));
         routes.insert(id, route);
     }
     drop(near_index);
@@ -603,6 +619,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             }
         }
         readings.leg_follows = leg_follows.clone();
+        readings.leg_across = leg_across.clone();
         osm_state::save(&state_path, &readings)?;
         println!(
             "{n} places read for the track and {m} national inventory rows for level \
@@ -661,9 +678,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 }),
             }
         }
+        let across = leg_across.get(&id).map_or(&[][..], |p| &p[..]);
         super::weak::settle(
             &id,
             &mut result,
+            across,
             &|mi| {
                 leg_roads.get(&id).map(|(hw, ways, cps, canada, fl)| {
                     road_at(hw, ways, cps, &tags, canada, fl, mi)
@@ -745,6 +764,55 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 row.reason = "at grade on a road OpenStreetMap tags highway=motorway, and no \
                               way of the leg's road passes through the map's level crossing"
                     .into();
+            }
+        }
+        // The separation rule (director, 2026-12-30, the reviewer's batch 5
+        // findings): a crossing never blocks where the way the leg's line
+        // follows across the track is separated from it by the map, or
+        // where the line follows ways of both kinds. Kept, named, screened
+        // at load.
+        for c in result.crossings.iter_mut() {
+            if c.conflict.is_some() || !osm_state::carries_trains(&c.line) {
+                continue;
+            }
+            let picked = super::across::place_of(across, c.line.probe, c.at_mi);
+            if std::env::var_os("RAIL_ACROSS_TRACE").is_some() {
+                println!(
+                    "ACROSSPICK\t{id}\t{}\t{:.2}\t{}",
+                    c.id,
+                    c.at_mi,
+                    picked.map_or("none".into(), super::across::describe)
+                );
+            }
+            let Some(p) = picked else {
+                continue;
+            };
+            let Some(name) = p.across.conflict() else {
+                continue;
+            };
+            println!(
+                "  {id}: crossing {} at mile {:.2}: {name}: {}",
+                c.id,
+                c.at_mi,
+                super::across::describe(p)
+            );
+            c.conflict = Some(name.into());
+            if let Some(row) = result.rows.iter_mut().find(|r| r.id == c.id) {
+                let ways: Vec<String> = p
+                    .ways
+                    .iter()
+                    .map(|w| format!("{}/{} ({})", w.road[0], w.road[1], w.meets.name()))
+                    .collect();
+                row.verdict = "conflict";
+                row.reason = format!(
+                    "{name}: the leg's line crosses the track on [{}]{}",
+                    ways.join("; "),
+                    if p.across == super::across::Across::Both {
+                        ", ways both at grade and separated from it; nothing blocks"
+                    } else {
+                        ", separated from it by the map"
+                    }
+                );
             }
         }
         if let Some(route) = routes.get(&id) {

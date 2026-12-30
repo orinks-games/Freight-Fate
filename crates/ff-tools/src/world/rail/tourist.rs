@@ -16,6 +16,12 @@
 //! is quiet. A count read from the federal inventory or derived from it is
 //! evidence, where it states the passenger trains; an assumed count is not.
 //!
+//! A federal row at grade whose newest inventory revision states Freight
+//! among its types of train service, on a piece with no tourist mark, is
+//! freight evidence too (director, 2026-12-30, batch 5 review: the Arkansas
+//! and Missouri runs excursions and freight, and US 412 at Springdale,
+//! fra:667177L, counts 2 trains a night on a quiet piece).
+//!
 //! Evidence of freight counts only from a piece that carries no tourist
 //! mark (director, 2026-12-30, batch 3): Conway Scenic's one such piece,
 //! 3 trains against 2 passenger, is itself marked tourist and derived, so
@@ -42,9 +48,13 @@ fn reads_freight(s: &Segment) -> bool {
     }) && !marked(s)
 }
 
-/// Every train a passenger train, on a piece marked tourist.
+/// Every train a passenger train, on a piece marked tourist, and no
+/// federal row on the piece stating Freight service (director, 2026-12-30:
+/// the Arkansas and Missouri's piece through Springdale counts 2 passenger
+/// trains by its median, and its US 412 row states Freight).
 pub fn tourist_only(s: &Segment) -> bool {
-    marked(s)
+    !s.freight_stated
+        && marked(s)
         && s.trains_per_day.as_ref().is_some_and(|t| {
             let all = t.day.unwrap_or(0.0) + t.night.unwrap_or(0.0);
             t.passenger.is_some_and(|p| p > 0.0 && p >= all)
@@ -55,6 +65,15 @@ pub fn tourist_only(s: &Segment) -> bool {
 /// `tourist_passenger_only`. Returns `(operator, pieces marked)` for each
 /// railroad touched, and the railroads left alone.
 pub fn spread(export: &mut Export) -> (Vec<(String, usize)>, Vec<String>) {
+    let stating: std::collections::BTreeSet<String> = export
+        .crossings
+        .iter()
+        .filter(|c| c.freight_service)
+        .map(|c| c.segment.clone())
+        .collect();
+    for s in export.segments.iter_mut() {
+        s.freight_stated = stating.contains(&s.id);
+    }
     // (pieces reading freight, pieces marked tourist, any tourist-only)
     let mut pieces: BTreeMap<String, (usize, usize, bool)> = BTreeMap::new();
     for s in &export.segments {
@@ -66,16 +85,29 @@ pub fn spread(export: &mut Export) -> (Vec<(String, usize)>, Vec<String>) {
         e.1 += usize::from(marked(s));
         e.2 |= tourist_only(s);
     }
+    // Federal rows stating Freight, on unmarked pieces, by railroad.
+    let pieces_by_id: BTreeMap<&str, &Segment> =
+        export.segments.iter().map(|s| (s.id.as_str(), s)).collect();
+    let mut stated: BTreeMap<String, usize> = BTreeMap::new();
+    for c in export.crossings.iter().filter(|c| c.freight_service) {
+        if let Some(s) = pieces_by_id.get(c.segment.as_str()).filter(|s| !marked(s)) {
+            if let Some(op) = &s.operator {
+                *stated.entry(op.clone()).or_default() += 1;
+            }
+        }
+    }
     let mut touched = Vec::new();
     let mut left = Vec::new();
     for (op, (freight, tourist, any_only)) in &pieces {
         if !any_only {
             continue;
         }
-        if *freight > 0 {
+        let rows = stated.get(op).copied().unwrap_or(0);
+        if *freight > 0 || rows > 0 {
             left.push(format!(
                 "{op} ({freight} unmarked pieces read more trains than passenger \
-                 trains; {tourist} marked tourist)"
+                 trains; {rows} federal rows on unmarked pieces state Freight service; \
+                 {tourist} marked tourist)"
             ));
             continue;
         }

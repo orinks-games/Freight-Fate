@@ -285,7 +285,16 @@ came out with every leg unchanged.
   which runs Steamtown trips (8 trains against 4 passenger on a piece). A
   piece that states no passenger figure says nothing of the split: the
   Durango and Silverton's rows count 4 to 8 through trains and no
-  passenger figure.
+  passenger figure. A federal row at grade whose newest inventory
+  revision states Freight among its types of train service is freight
+  evidence too, on a piece with no tourist mark (director, 2026-12-30,
+  batch 5 review). On a piece of its own, such a row means the piece is
+  not tourist only, whatever its passenger figure. The Arkansas and
+  Missouri runs excursions and freight, and its US 412 row at Springdale
+  (fra:667177L, 2 trains a night) now blocks. Great Smoky Mountains,
+  Knoxville and Holston River and CTSR keep their trains the same way;
+  Conway Scenic and the Durango and Silverton state only Tourist/Other
+  and stay silent.
 - A federal row whose position lies on another state's line, more than
   50 km from every kept line of its own state, contradicts itself and is
   left out (`rows_off_their_state` in the manifest). In the 2026-10-09
@@ -347,6 +356,24 @@ came out with every leg unchanged.
   left out when names are compared, so Marion's separations on State
   Street still hold its N State Street rows as conflicts.
 
+- The way the leg's line follows across the track (director, 2026-12-30,
+  batch 5 review, `across.rs`). At every level crossing node within 30 m
+  of the line, the ways the line follows within 15 m, where it crosses
+  that node's track, are read from the cut. Each holds the node, holds
+  another level crossing node, or crosses the track with no node shared
+  (a bridge, a tunnel, a layer, or nothing said). A crossing never blocks
+  where every such way is separated from the track, or where the line
+  follows ways of both kinds; the record is kept as the conflict
+  `followed_way_separated` or `followed_way_both`. Where the line follows
+  the way through the row's own node, within 15 m of the line, that way
+  is the leg's road there, a frontage road or a ramp too, but never a
+  service way or a path. The map test's node bound from the line is 15 m.
+  At Westbank (fra:928816A) both legs ride the expressway bridge over the
+  track, and the level crossing is on LA 23 below it.
+- A route fault the layer leaves alone: New Orleans to Houston's line
+  runs on South Boulevard in Baton Rouge, under the I-10 bridge its way
+  list names, so fra:302924P blocks there by the rule above. The fix is
+  the leg's route, not the rail layer.
 - Values derived along a whole line (a line's train count from the
   median of its rows, its passenger count, its speed) take in every row
   on the line that a written region holds. Writing a new region can

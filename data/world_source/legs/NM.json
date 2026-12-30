@@ -44635,7 +44635,7 @@
               "angle_deg": 91.9,
               "road": "LOCAL / 10TH STREET",
               "line": "narn:434459 freight tracks=1 day=7 night=7 trains=read mph=70 speed=read op=UP",
-              "matched": "by the map: its level crossing, 9 m from the row and 17 m from the leg's line, is on /East 10th Street, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is LOCAL / 10TH STREET, the leg is on US-70"
+              "matched": "by the map: its level crossing, 9 m from the row and 0 m from the leg's line, is on /East 10th Street, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is LOCAL / 10TH STREET, the leg is on US-70"
             }
           ],
           "beside": [
@@ -67962,6 +67962,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.59,
+              "id": "fra:020390U",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 66.2,
+              "road": "US 85 / CALIFORNIA AVE",
+              "line": "narn:436953 freight tracks=1 day=3 night=3 trains=read mph=10 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 7 m from the row and 13 m from the leg's line, is on I 25 Business/California Street; road_text_disagrees: no text: the row's road is US 85 / CALIFORNIA AVE, the leg is on I-25, I-25 BUS, US-60"
+            }
+          ],
           "separations": [
             "0.59 fra:020388T under 66.2 narn:436953 freight tracks=1 day=3 night=3 trains=read mph=10 speed=read op=BNSF",
             "113.63 fra:019669F under 139.6 narn:436521 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=BNSF"

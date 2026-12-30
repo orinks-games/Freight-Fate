@@ -160,7 +160,18 @@ fn seg_xy(plane: &Plane, s: &Segment) -> Vec<(f64, f64)> {
 
 /// Match one leg's road against the export. `road_at` says which road the
 /// leg drives at a mile.
+#[cfg(test)]
 pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) -> LegRail {
+    match_leg_with(index, route, road_at, &[])
+}
+
+/// [`match_leg`], with the leg's level crossing places (`across.rs`).
+pub fn match_leg_with(
+    index: &Index,
+    route: &Route,
+    road_at: &dyn Fn(f64) -> RoadAt,
+    across: &[super::across::AcrossPlace],
+) -> LegRail {
     let mut out = LegRail::default();
     if route.points.len() < 2 {
         return out;
@@ -712,7 +723,7 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
         });
     }
 
-    super::settle::resolve_same_place(&mut out);
+    super::settle::resolve_same_place(&mut out, across);
     out.beside = super::beside::beside(index, &road, &seg_lines, &own);
     out.crossings.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi));
     out.separations.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi));

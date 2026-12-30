@@ -404,6 +404,12 @@ pub struct NearRoad {
     pub road: [String; 2],
     pub highway: String,
     pub pts: Vec<(f64, f64)>,
+    /// The way's node ids, so a reader can tell whether it holds a level
+    /// crossing node (`across.rs`).
+    pub nodes: Vec<i64>,
+    /// `bridge`, `tunnel` or `layer` where the way's tags lift it off or
+    /// sink it under the ground, else empty.
+    pub level: String,
 }
 
 /// Every road way in the cut's `roads-near.osm.pbf`: the ways within a
@@ -443,11 +449,23 @@ pub fn read_near_roads(dir: &Path) -> Result<Option<Vec<NearRoad>>> {
             .iter()
             .filter_map(|r| coords.get(r).copied())
             .collect();
+        let off = |v: String| !v.is_empty() && v != "no";
+        let level = if off(tag("bridge")) {
+            "bridge"
+        } else if off(tag("tunnel")) {
+            "tunnel"
+        } else if !matches!(tag("layer").as_str(), "" | "0") {
+            "layer"
+        } else {
+            ""
+        };
         if pts.len() >= 2 {
             out.push(NearRoad {
                 road: [tag("ref"), tag("name")],
                 highway,
                 pts,
+                nodes: w.refs.clone(),
+                level: level.to_string(),
             });
         }
     }

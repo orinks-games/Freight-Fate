@@ -255,7 +255,22 @@ pub fn names_same_road(a: &str, b: &str) -> bool {
     })
 }
 
-pub fn resolve_same_place(out: &mut LegRail) {
+/// The place where the leg's line follows, within
+/// [`super::follow::NODE_LINE_M`], the way through this row's own level
+/// crossing node (within [`super::weak::MAP_ROW_NODE_M`] of the row), and
+/// no way it follows there is separated from the track.
+pub fn node_way_place<'a>(
+    across: &'a [super::across::AcrossPlace],
+    c: &CrossingOut,
+) -> Option<&'a super::across::AcrossPlace> {
+    super::across::place_at(across, c.line.probe, super::weak::MAP_ROW_NODE_M).filter(|p| {
+        p.across == super::across::Across::AtGrade
+            && p.line_m <= super::follow::NODE_LINE_M
+            && p.node_way().is_some()
+    })
+}
+
+pub fn resolve_same_place(out: &mut LegRail, across: &[super::across::AcrossPlace]) {
     out.crossings
         .sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi).then(a.id.cmp(&b.id)));
     // A record on this carriageway is kept before one by the other, a text
@@ -282,12 +297,18 @@ pub fn resolve_same_place(out: &mut LegRail) {
             // 2026-12-30: Barnstable's Hyannis Road, fra:536713R, against
             // a farm road bridge 44 m off, fra:536709B).
             let row_road = road_of(&out.rows, &c.id);
+            // Where the leg's line follows the way through the row's own
+            // level crossing node, that way is the leg's road, and a
+            // separation of another way says nothing (director,
+            // 2026-12-30: the I-35 frontage at Austin, fra:765743N).
+            let on_node_way = node_way_place(across, &c).is_some();
             out.separations
                 .iter()
                 .filter(|s| s.kind != Confidence::Assumed && s.line.track == c.line.track)
                 .filter(|s| {
                     s.road != RoadFit::Other || names_same_road(road_of(&out.rows, &s.id), row_road)
                 })
+                .filter(|_| !on_node_way)
                 .find(|s| (s.at_mi - c.at_mi).abs() < SAME_PLACE_MI)
                 .map(|s| {
                     format!(

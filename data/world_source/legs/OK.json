@@ -1151,6 +1151,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 2.62,
+              "id": "fra:672008J",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 125.9,
+              "road": "Not Yet Reported by State / LATTA RD/32ND ST",
+              "line": "narn:437747 freight tracks=1 day=3 night=3 trains=read mph=55 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 3 m from the row and 1 m from the leg's line, is on CR E1560/, the way the leg's archived line follows across the track for 205 m, which holds the level crossing (road_holds_node); road_text_disagrees: no text: the row's road is Not Yet Reported by State / LATTA RD/32ND ST, the leg is on US-177"
+            }
+          ],
           "separations": [
             "57.6 fra:020714U over 107.6 narn:437541 shared tracks=1 day=11 night=11 trains=read mph=70 speed=read passenger=2 passenger_kind=read op=BNSF"
           ],
@@ -79365,6 +79377,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.86,
+              "id": "fra:413357G",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 33.8,
+              "road": "TBD / S LANSING AVE / E 2ND ST",
+              "line": "narn:437267 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=UP",
+              "matched": "by the map: its level crossing, 3 m from the row and 1 m from the leg's line, is on US Historic 66 1926-1932/East 2nd Street South, the road the leg's archived line follows here for 150 m (road_followed); road_text_disagrees: no text: the row's road is TBD / S LANSING AVE / E 2ND ST, the leg is on US-75"
+            }
+          ],
           "separations": [
             "0.86 fra:413294E over 33.8 narn:437267 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=UP",
             "1.1 fra:669497T over 74.7 narn:449748 freight tracks=1 day=5 night=4 trains=read mph=30 speed=read op=BNSF",
@@ -83838,7 +83862,7 @@
             "27.41 fra:435323Y under 66.7 narn:437790 freight tracks=1 day=12 night=11 trains=read mph=60 speed=read op=UP",
             "37.17 fra:414403J under 93.1 narn:436072 freight tracks=1 day=12 night=13 trains=read mph=60 speed=read op=UP",
             "84.85 fra:330377L under 66.2 narn:446581 freight tracks=1 day=9 night=8 trains=read mph=40 speed=read op=CPKC",
-            "115.89 fra:667202S over 150.2 narn:431686 out_of_use tracks=1 day=0 night=2 trains=read mph=25 speed=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=AM"
+            "115.89 fra:667202S over 150.2 narn:431686 freight tracks=1 day=0 night=2 trains=read mph=25 speed=read traffic_conflict=narn_shared op=AM"
           ],
           "beside": [
             "1.2 1.75 right 591 | narn:437267 freight tracks=1 day=1 night=1 trains=derived mph=10 speed=derived op=UP | 1.29 gates sounded; 1.4 gates sounded; 1.46 lights sounded; 1.51 gates sounded; 1.54 gates sounded; 1.63 passive sounded; 1.67 lights sounded",

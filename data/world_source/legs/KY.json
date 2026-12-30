@@ -18308,6 +18308,16 @@
               "road": "KY-15 / S KENTUCKY HIGHWAY 15",
               "line": "narn:477313 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CSXT",
               "matched": "ref ST-15"
+            },
+            {
+              "at_mi": 23.67,
+              "id": "fra:346248U",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 85.7,
+              "road": "KY-15 / HIGHWAY 15",
+              "line": "narn:478050 freight tracks=1 day=0 night=0 trains=read mph=25 speed=read op=CSXT",
+              "matched": "ref ST-15"
             }
           ],
           "separations": [
@@ -60235,6 +60245,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 6.14,
+              "id": "fra:227152C",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 86.5,
+              "road": "CR-1147 / INDUSTRIAL PARK RD",
+              "line": "narn:477903 freight tracks=2 day=1 night=1 trains=read mph=25 speed=read op=CSXT",
+              "matched": "by the map: its level crossing, 4 m from the row and 0 m from the leg's line, is on /, the way the leg's archived line follows across the track for 145 m, which holds the level crossing (road_holds_node); road_text_disagrees: no text: the row's road is CR-1147 / INDUSTRIAL PARK RD, the leg is on US-23"
+            }
+          ],
           "separations": [
             "5.32 fra:227151V under 36 narn:477903 freight tracks=2 day=4 night=7 trains=read mph=40 speed=read op=CSXT",
             "19.85 fra:227197J under 34.5 narn:477929 freight tracks=2 day=4 night=7 trains=read mph=40 speed=read op=CSXT",

@@ -342,14 +342,21 @@ pub fn main(argv: &[String]) -> Result<i32> {
         .map(|(_, a, _)| s(a, "CrossingID"))
         .filter(|x| !x.is_empty())
         .collect();
-    let (fra_pass, fra_release) = if us_ids.is_empty() {
-        (HashMap::new(), String::new())
+    let (fra_pass, fra_release, fra_freight) = if us_ids.is_empty() {
+        (HashMap::new(), String::new(), Default::default())
     } else {
         (
             fra_passenger::fetch(&us_ids, refresh)?,
             fra_passenger::release(refresh)?,
+            fra_passenger::freight_service(&us_ids, refresh)?,
         )
     };
+    println!(
+        "{NAME}: {} of {} kept US rows state Freight among their types of train service",
+        fra_freight.len(),
+        us_ids.len(),
+        NAME = fra_passenger::NAME
+    );
     println!(
         "{NAME}: {} of {} kept US rows state passenger trains per day (rows updated {fra_release})",
         fra_pass.len(),
@@ -779,6 +786,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "verified": generated,
             "warning": warning_of(&s(a, "WDCODE")),
         });
+        let mut rec = rec;
+        if fra_freight.contains(&s(a, "CrossingID")) {
+            rec["freight_service"] = json!(true);
+        }
         by_region.entry(region_of(&st)).or_default().push((id, rec));
     }
 

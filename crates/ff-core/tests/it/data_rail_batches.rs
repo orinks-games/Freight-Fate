@@ -365,7 +365,9 @@ fn freight_on_tourist_marked_track_keeps_blocking() {
 /// A bridge that names another road says nothing about a crossing at
 /// grade beside it: Hyannis Road in Barnstable (fra:536713R) blocks
 /// although a farm road passes under the track 44 m off. Tulsa's
-/// fra:413357G stays a conflict, since its separation names the leg's road.
+/// fra:413357G blocks since the batch 5 review: the leg's line follows
+/// East 2nd Street through the level crossing node itself and no separated
+/// way, so the separation naming the leg's road says nothing about it.
 #[test]
 fn a_bridge_on_another_road_leaves_the_crossing_standing() {
     for b in ["boston_ma_us", "newport_ri_us", "providence_ri_us"] {
@@ -377,7 +379,11 @@ fn a_bridge_on_another_road_leaves_the_crossing_standing() {
         );
     }
     let r = rail("tulsa_ok_us", "bartlesville_ok_us");
-    assert!(trains_at(r, "fra:413357G").is_none(), "{:?}", r.crossings);
+    assert!(
+        trains_at(r, "fra:413357G").unwrap_or(0.0) > 0.0,
+        "{:?}",
+        r.crossings
+    );
 }
 
 /// Stops sit at the crossing (director, 2026-12-30): at the map's level
@@ -526,4 +532,65 @@ fn batch_5_bnsf_beside_us287_north_of_stratford() {
         .find(|b| b.from_mi < 1.0 && b.to_mi > 24.0 && b.line.operator == "BNSF")
         .unwrap_or_else(|| panic!("{:?}", r.beside));
     assert!(b.line.trains_day + b.line.trains_night > 0.0);
+}
+
+/// Batch 5 review. Both legs into New Orleans ride the elevated Westbank
+/// Expressway over the New Orleans Gulf Coast track; the level crossing is
+/// on LA 23, the surface road under it, 16 and 24 m from the line.
+#[test]
+fn batch_5_westbank_expressway_rides_over_the_track() {
+    for (a, b) in [
+        ("houma_la_us", "new_orleans_la_us"),
+        ("venice_la_us", "new_orleans_la_us"),
+    ] {
+        let r = rail(a, b);
+        assert!(
+            !r.crossings.iter().any(|c| c.id == "fra:928816A"),
+            "{a} to {b}"
+        );
+    }
+}
+
+/// Batch 5 review. Where the leg's line follows the way through the level
+/// crossing node itself, that way is the leg's road: a frontage road, a
+/// ramp or a town street.
+#[test]
+fn batch_5_crossings_on_the_way_through_the_node_block() {
+    for (a, b, id, mile) in [
+        ("austin_tx_us", "san_antonio_tx_us", "fra:765743N", 0.56),
+        ("corpus_christi_tx_us", "laredo_tx_us", "fra:793756P", 17.40),
+        (
+            "corpus_christi_tx_us",
+            "mcallen_tx_us",
+            "fra:793756P",
+            17.34,
+        ),
+        ("fort_smith_ar_us", "texarkana_ar_us", "fra:434553W", 7.74),
+        ("gulfport_ms_us", "hammond_la_us", "fra:300192X", 92.95),
+    ] {
+        let r = rail(a, b);
+        let c = r
+            .crossings
+            .iter()
+            .find(|c| c.id == id)
+            .unwrap_or_else(|| panic!("{a} to {b}: {id}"));
+        assert!((c.at_mi - mile).abs() < 0.2, "{c:?}");
+        assert!(c.line.trains_day + c.line.trains_night > 0.0, "{c:?}");
+    }
+}
+
+/// Batch 5 review. The Arkansas and Missouri runs excursions and freight;
+/// its US 412 row at Springdale states Freight service and counts 2 trains
+/// a night.
+#[test]
+fn batch_5_springdale_us_412_blocks() {
+    let r = rail("fayetteville_ar_us", "harrison_ar_us");
+    let c = r
+        .crossings
+        .iter()
+        .find(|c| c.id == "fra:667177L")
+        .expect("fra:667177L");
+    assert!((c.at_mi - 7.77).abs() < 0.2, "{c:?}");
+    assert_eq!(c.line.trains_day + c.line.trains_night, 2.0);
+    assert_eq!(c.line.operator, "AM");
 }

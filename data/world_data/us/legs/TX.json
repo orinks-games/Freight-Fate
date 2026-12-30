@@ -45745,6 +45745,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.56,
+              "id": "fra:765743N",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 89.3,
+              "road": "IH0035 / IH0035 Southbound frontage",
+              "line": "narn:424785 shared tracks=2 day=32 night=5 trains=read mph=10 speed=read passenger=35 passenger_kind=read op=AWRR",
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on /North Interstate 35; road_text_disagrees: no text: the row's road is IH0035 / IH0035 Southbound frontage, the leg is on I-35, US-290"
+            }
+          ],
           "separations": [
             "0.56 fra:765742G under 89.3 narn:424785 shared tracks=2 day=33 night=6 trains=read mph=15 speed=read passenger=37 passenger_kind=read op=AWRR",
             "29.38 fra:415679C under 58.4 narn:439838 freight tracks=1 day=4 night=3 trains=read mph=40 speed=read op=UP",
@@ -95087,6 +95099,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 17.4,
+              "id": "fra:793756P",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 93.7,
+              "road": "US0077 / US0077 NorthBound FRONTAGE",
+              "line": "narn:446217 freight tracks=1 day=2 night=2 trains=read mph=20 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on TX 44/South US Highway 77; road_text_disagrees: no text: the row's road is US0077 / US0077 NorthBound FRONTAGE, the leg is on US-77, ST-44"
+            },
+            {
               "at_mi": 44.67,
               "id": "fra:793819S",
               "warning": "gates",
@@ -97349,6 +97371,16 @@
         },
         "rail": {
           "crossings": [
+            {
+              "at_mi": 17.34,
+              "id": "fra:793756P",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 93.7,
+              "road": "US0077 / US0077 NorthBound FRONTAGE",
+              "line": "narn:446217 freight tracks=1 day=2 night=2 trains=read mph=20 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on TX 44/South US Highway 77; road_text_disagrees: no text: the row's road is US0077 / US0077 NorthBound FRONTAGE, the leg is on I-69 E, US-281, US-77, ST-44"
+            },
             {
               "at_mi": 44.51,
               "id": "fra:793819S",

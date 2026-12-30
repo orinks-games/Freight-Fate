@@ -54503,6 +54503,19 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 289.69,
+              "id": "fra:840837U",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 51.9,
+              "road": "city street / NORTH FRONTAGE RD",
+              "line": "narn:457004 freight tracks=1 day=2 night=2 trains=read mph=40 speed=read op=MNBR",
+              "matched": "by the map: its level crossing, 0 m from the row and 2 m from the leg's line, is on /North Frontage Road, the way the leg's archived line follows across the track for 130 m, which holds the level crossing (road_holds_node); road_text_disagrees: no text: the row's road is city street / NORTH FRONTAGE RD, the leg is on I-20, I-59",
+              "conflict": "motorway_at_grade"
+            }
+          ],
           "separations": [
             "1.43 fra:718050R under 92.1 narn:474414 freight tracks=2 day=12 night=8 trains=read mph=60 speed=read op=NS",
             "1.67 fra:718071J under 124.7 narn:454446 freight tracks=2 day=9 night=9 trains=read mph=30 speed=derived op=NS",
@@ -95388,6 +95401,16 @@
               "road": "US 280 / 3RD AVENUE",
               "line": "narn:454913 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=NS",
               "matched": "ref US-280"
+            },
+            {
+              "at_mi": 122.82,
+              "id": "fra:635981Y",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 32.4,
+              "road": "US 301 US 25 SR 73 / DUVAL STREET / 3 GA-73",
+              "line": "narn:476782 freight tracks=1 day=2 night=1 trains=read mph=25 speed=read op=GC",
+              "matched": "by the map: its level crossing, 14 m from the row and 0 m from the leg's line, is on /, the way the leg's archived line follows across the track for 60 m, which holds the level crossing (road_holds_node); road_text_disagrees: no text: the row's road is US 301 US 25 SR 73 / DUVAL STREET / 3 GA-73, the leg is on US-280, ST-129, ST-30"
             }
           ],
           "separations": [
