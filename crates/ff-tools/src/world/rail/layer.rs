@@ -664,8 +664,20 @@ pub fn main(argv: &[String]) -> Result<i32> {
             &mut readings,
             &chrono::Utc::now().format("%Y-%m-%d").to_string(),
         )?;
+        let mut tc: Vec<(f64, f64)> = results.values().flat_map(osm_state::tc_places).collect();
+        tc.sort_by_key(|p| osm_state::key(*p));
+        tc.dedup_by(|a, b| osm_state::key(*a) == osm_state::key(*b));
+        let m = osm_state::fetch_level_crossings(
+            &tc,
+            &mut readings,
+            &chrono::Utc::now().format("%Y-%m-%d").to_string(),
+        )?;
         osm_state::save(&state_path, &readings)?;
-        println!("{n} places read into {}", state_path.display());
+        println!(
+            "{n} places read for the track and {m} Transport Canada crossings for level \
+             crossings, into {}",
+            state_path.display()
+        );
     }
     println!(
         "{} OpenStreetMap track readings from {}",
@@ -677,6 +689,16 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let Some(mut result) = results.remove(&id) else {
             continue;
         };
+        for (rec, reason) in osm_state::screen_level_crossings(&mut result, &readings) {
+            if let Some(row) = result
+                .rows
+                .iter_mut()
+                .find(|r| r.id == rec && r.verdict == "crossing")
+            {
+                row.verdict = "left off";
+                row.reason = reason;
+            }
+        }
         for (rec, reason) in osm_state::apply(&mut result, &readings) {
             match result.rows.iter_mut().find(|r| r.id == rec) {
                 Some(row) => {

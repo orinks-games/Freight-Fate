@@ -573,10 +573,10 @@ mod tests {
     }
 
     #[test]
-    fn the_nebraska_and_kansas_sample_reads_whole() {
+    fn the_committed_sample_reads_whole() {
         let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/rail_export");
         let e = read_export(&dir, ReadOptions::default()).unwrap();
-        assert_eq!(e.regions, vec!["US-KS".to_string(), "US-NE".to_string()]);
+        assert_eq!(e.regions, vec!["CA-SK", "US-KS", "US-NE"]);
         assert!(
             e.refused.is_empty(),
             "{:?}",

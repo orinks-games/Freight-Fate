@@ -438,7 +438,7 @@ fn a_federal_crossing_beside_a_read_separation_blocks_nothing_but_separated_unkn
 }
 
 #[test]
-fn where_the_federal_inventory_and_the_export_disagree_on_which_is_on_top_the_inventory_wins() {
+fn where_the_federal_inventory_and_the_export_disagree_with_no_third_reading_it_is_assumed() {
     let dir = sample_1_1();
     let (mut export, mut report) = read_locomotive(dir.path()).unwrap();
     let mut fed = Export::default();
@@ -457,6 +457,8 @@ fn where_the_federal_inventory_and_the_export_disagree_on_which_is_on_top_the_in
         .map(|s| (s.id.as_str(), s.rail_over))
         .collect();
     assert_eq!(here, vec![("fra:rr", true)]);
+    let kept = out.separations.iter().find(|s| s.id == "fra:rr").unwrap();
+    assert_eq!(kept.kind, Confidence::Assumed);
     let row = out.rows.iter().find(|r| r.id == "ovx:rd").unwrap();
     assert_eq!(row.verdict, "conflict", "{row:?}");
 }

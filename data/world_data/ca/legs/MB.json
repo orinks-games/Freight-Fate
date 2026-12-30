@@ -4305,7 +4305,21 @@
             "province": "Saskatchewan",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            "78.2 98.5 left 519 | narn:701716 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 80.46 passive unknown; 81.08 passive unknown; 81.54 lights unknown; 82.77 passive unknown; 84.02 passive unknown; 85.3 passive unknown; 86.49 passive unknown; 87.65 passive unknown; 88.95 gates unknown; 89.6 gates unknown; 89.8 gates unknown; 89.98 lights unknown; 90.51 gates unknown; 91.55 gates unknown; 93.12 passive unknown; 94.48 passive unknown; 95.21 passive unknown; 97 passive unknown; 97.94 gates unknown",
+            "100.05 118.5 left 533 | narn:701706 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 101.36 passive unknown; 102.08 passive unknown; 105.24 passive unknown; 105.59 gates unknown; 105.85 gates unknown; 106.54 passive unknown; 108.69 passive unknown; 109.79 passive unknown; 110.96 passive unknown; 112.08 passive unknown; 113.14 passive unknown; 114.28 passive unknown; 115.28 passive unknown; 117.38 passive unknown; 118.41 passive unknown",
+            "119.8 135.1 left 372 | narn:706569 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 120.05 gates unknown; 120.74 gates unknown; 121.8 passive unknown; 122.91 passive unknown; 124.01 passive unknown; 125.04 passive unknown; 126.56 passive unknown; 127.12 passive unknown; 128.23 passive unknown; 129.25 passive unknown; 130.26 passive unknown; 131.28 passive unknown; 132.29 passive unknown; 133.25 gates unknown",
+            "135.95 149.45 right 192 | narn:705133 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 137.55 passive unknown; 138.56 passive unknown; 139.59 passive unknown; 140.62 passive unknown; 141.64 passive unknown; 142.68 passive unknown; 143.7 passive unknown; 145.76 passive unknown; 147.8 passive unknown; 148.81 passive unknown",
+            "150.8 152.3 right 2135 | narn:706009 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 151.96 passive unknown",
+            "166.55 186.6 right 207 | narn:705961 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 166.66 passive unknown; 167.78 passive unknown; 168.89 passive unknown; 170.02 passive unknown; 171.13 passive unknown; 173.36 passive unknown; 174.49 lights unknown; 175.62 passive unknown; 176.73 passive unknown; 178.35 passive unknown; 179.06 passive unknown; 179.75 passive unknown; 180.22 passive unknown; 181.25 passive unknown; 182.27 passive unknown; 183.29 passive unknown; 184.29 gates unknown; 185.3 lights unknown; 186.27 passive unknown",
+            "194.95 210.9 right 221 | narn:705791 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 195.4 passive unknown; 196.4 passive unknown; 197.44 passive unknown; 198.43 passive unknown; 199.38 passive unknown; 201.46 passive unknown; 202.54 lights unknown; 203.55 passive unknown; 204.56 passive unknown; 205.61 passive unknown; 206.63 passive unknown; 207.66 passive unknown; 208.69 gates unknown; 209.72 passive unknown",
+            "227.2 227.85 right 2177 | narn:705258 freight tracks=2 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC"
+          ],
+          "export": "CA-SK,US-KS,US-NE",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
       "rerouted": true,
@@ -11302,7 +11316,28 @@
             "province": "Saskatchewan",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 201.1,
+              "id": "tc:8982",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 73.3,
+              "road": "Hwy 16 / Hwy 16",
+              "line": "narn:706567 freight tracks=1 day=1 night=1 trains=assumed mph=10 speed=read op=CPKC",
+              "matched": "bare number HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "175.75 201.2 right 156 | narn:712231 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CPKC | 176.9 passive unknown; 179.17 lights unknown; 180.33 passive unknown; 181.5 passive unknown; 182.64 passive unknown; 183.43 passive unknown; 183.84 passive unknown; 184.47 passive unknown; 184.98 lights unknown; 185.34 lights unknown; 185.53 lights unknown; 186.14 passive unknown; 187.2 passive unknown; 188.15 passive unknown; 189.42 passive unknown; 190.53 passive unknown; 192.94 passive unknown; 193.88 passive unknown; 194.25 passive unknown; 194.65 lights unknown; 195.02 passive unknown; 196.08 passive unknown; 197.11 passive unknown; 200.81 passive unknown",
+            "201.25 202.15 right 1769 | narn:706924 freight tracks=1 day=2 night=2 trains=assumed mph=40 speed=derived op=CPKC",
+            "202.55 226.95 right 140 | narn:706914 freight tracks=1 day=2 night=2 trains=assumed mph=40 speed=derived op=CPKC | 202.89 passive unknown; 203.79 passive unknown; 206.15 passive unknown; 207.79 passive unknown; 209.12 passive unknown; 210.27 passive unknown; 210.59 lights unknown; 210.96 passive unknown; 211.6 lights unknown; 212.47 passive unknown; 213.74 passive unknown; 215.05 passive unknown; 216.44 passive unknown; 219.17 passive unknown; 219.44 passive unknown; 220.65 passive unknown; 220.92 passive unknown; 222.06 passive unknown; 222.4 passive unknown; 223.41 passive unknown; 224.07 passive unknown; 224.66 passive unknown; 225.54 passive unknown; 226.33 passive unknown; 226.87 passive unknown"
+          ],
+          "export": "CA-SK,US-KS,US-NE",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
       "rerouted": true,

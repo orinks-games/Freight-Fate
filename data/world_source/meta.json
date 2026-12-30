@@ -368,14 +368,14 @@
   },
   "rail_layer_bake": {
     "schema": "rail-road-export/1",
-    "regions": "US-KS,US-NE",
-    "crossings": 70,
-    "separations": 204,
-    "beside": 238,
-    "beside_mi": 1101.8,
-    "unexplained": 53,
-    "conflicts": "2 crossings, 4 separations, 1 beside kept with no trains: OpenStreetMap (data/rail_export/osm-railway.json) calls the track out of use",
-    "assumed_share": 0.002,
+    "regions": "CA-SK,US-KS,US-NE",
+    "crossings": 91,
+    "separations": 213,
+    "beside": 432,
+    "beside_mi": 2919.1,
+    "unexplained": 104,
+    "conflicts": "2 crossings, 4 separations, 3 beside kept with no trains: OpenStreetMap (data/rail_export/osm-railway.json) calls the track out of use",
+    "assumed_share": 0.092,
     "source": "cargo tools rail-layer over the rail export named in `export`. READ from each record: position (at grade, track over, track under), road, warning devices, horn rule, and the crossing's train counts and timetable speed where it states them. DERIVED: at_mi and angle_deg, where the record's track crosses the leg's archived road (within 60 m of the record's point); a stretch beside the road, where a main or branch line runs within 800 m of the road and within 30 degrees of its heading for 0.5 mi or more (offset is the median). Each line's trains_kind and speed_kind say read, derived or assumed; traffic_kind, where present, says how the traffic word is known (a map tag is assumed). A crossing at grade is attached only where the record's road is the leg's road at that mile; `matched` says how. From an export with no over or under records (ff-rail-export), a place where the lines cross with no level crossing is a separation: `d:` where the track's bridge or tunnel says which is on top (derived), `a:` where neither does and the road is assumed to bridge the track.",
     "rule": "docs/train-activity-design.md, Matching a railway to a road: a crossing at grade only where the record says at grade and public, names the leg's road, and its track crosses the leg's line within 60 m."
   }

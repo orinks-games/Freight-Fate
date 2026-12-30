@@ -18,5 +18,9 @@ pub mod matching;
 pub mod osm_state;
 pub mod roads;
 pub mod sample;
+pub mod settle;
+#[cfg(test)]
+mod settle_tests;
+pub mod tc;
 #[cfg(test)]
 mod tests;
