@@ -37,5 +37,6 @@ pub mod tc;
 #[cfg(test)]
 mod tests;
 pub mod totals;
+pub mod tourist;
 pub mod way_tags;
 pub mod weak;

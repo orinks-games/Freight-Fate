@@ -252,6 +252,28 @@ impl Cut {
         })
     }
 
+    /// The railway ways through a node, each cut to its points within
+    /// `reach_m` of the node (and one beyond each end of that run).
+    /// With each, the screen its own tags call for, or an empty string: the
+    /// track is disused or abandoned, or tagged tourism or preserved.
+    pub fn rail_lines_through(&self, node: i64, reach_m: f64) -> Vec<(Vec<[f64; 2]>, String)> {
+        let Some(at) = self.node(node) else {
+            return Vec::new();
+        };
+        self.node_ways
+            .get(&node)
+            .into_iter()
+            .flatten()
+            .map(|&i| &self.ways[i as usize])
+            .filter(|w| w.tags.iter().any(|(k, _)| k == "railway"))
+            .map(|w| {
+                let pts: Vec<(f64, f64)> = w.refs.iter().filter_map(|r| self.node(*r)).collect();
+                (near_run(&pts, at, reach_m), track_screen(&w.tags))
+            })
+            .filter(|l| l.0.len() >= 2)
+            .collect()
+    }
+
     /// The `railway=level_crossing` nodes within `reach_m` of a place.
     pub fn level_crossings_near(&self, lat: f64, lon: f64, reach_m: f64) -> Vec<i64> {
         let dlat = reach_m / 111_000.0 * 1.2;
@@ -334,36 +356,78 @@ impl Cut {
     }
 }
 
-/// Node id to the `[ref, name]` of every road way through it, from the
-/// cut's `crossroads.osm.pbf`: the `highway` ways holding a level crossing
-/// node (`osmium getparents` on the raw cut).
-pub fn read_node_roads(dir: &Path) -> Result<HashMap<i64, Vec<[String; 2]>>> {
-    let pairs = each_block(&dir.join("crossroads.osm.pbf"), |block| {
-        let mut out = Vec::new();
-        for group in block.groups() {
-            for w in group.ways() {
-                let mut road = [String::new(), String::new()];
-                let mut highway = false;
-                for (k, v) in w.tags() {
-                    match k {
-                        "highway" => highway = true,
-                        "ref" => road[0] = v.to_string(),
-                        "name" => road[1] = v.to_string(),
-                        _ => {}
-                    }
-                }
-                if highway {
-                    out.extend(w.refs().map(|n| (n, road.clone())));
-                }
+/// A road way through a level crossing node: its `[ref, name]` and its
+/// points, where the cut holds them (`crossroads.osm.pbf` made with its
+/// nodes, `osmium getid -r`; an older cut without them gives none).
+pub type NodeRoad = ([String; 2], Vec<(f64, f64)>);
+
+pub fn read_node_road_lines(dir: &Path) -> Result<HashMap<i64, Vec<NodeRoad>>> {
+    let items = each_block(&dir.join("crossroads.osm.pbf"), items)?;
+    let mut coords: HashMap<i64, (f64, f64)> = HashMap::new();
+    let mut ways: Vec<CutWay> = Vec::new();
+    for it in items {
+        match it {
+            Item::Node(id, lat, lon, _) => {
+                coords.insert(id, (lat, lon));
             }
+            Item::Way(w) => ways.push(w),
         }
-        out
-    })?;
-    let mut map: HashMap<i64, Vec<[String; 2]>> = HashMap::new();
-    for (n, r) in pairs {
-        map.entry(n).or_default().push(r);
+    }
+    let mut map: HashMap<i64, Vec<NodeRoad>> = HashMap::new();
+    for w in ways {
+        if !w.tags.iter().any(|(k, _)| k == "highway") {
+            continue;
+        }
+        let tag = |key: &str| {
+            w.tags
+                .iter()
+                .find(|(k, _)| k == key)
+                .map_or(String::new(), |(_, v)| v.clone())
+        };
+        let road = [tag("ref"), tag("name")];
+        let pts: Vec<(f64, f64)> = w
+            .refs
+            .iter()
+            .filter_map(|r| coords.get(r).copied())
+            .collect();
+        for r in &w.refs {
+            map.entry(*r).or_default().push((road.clone(), pts.clone()));
+        }
     }
     Ok(map)
+}
+
+/// Why a railway way's own tags say it runs no trains, or "".
+pub fn track_screen(tags: &[(String, String)]) -> String {
+    let get = |key: &str| tags.iter().find(|(k, _)| k == key).map(|(_, v)| v.as_str());
+    match (
+        get("railway"),
+        get("usage"),
+        get("railway:preserved"),
+        get("tourism"),
+    ) {
+        (Some(r @ ("disused" | "abandoned" | "razed")), ..) => format!("osm_railway_{r}"),
+        (_, Some("tourism"), ..) => "osm_usage_tourism".into(),
+        (_, _, Some("yes"), _) => "osm_railway_preserved".into(),
+        (.., Some(_)) => "osm_tourism".into(),
+        _ => String::new(),
+    }
+}
+
+/// The points of a line within `reach_m` of `at`, with one point beyond
+/// each end of that run, as `[lat, lon]` rounded like the cut.
+pub fn near_run(pts: &[(f64, f64)], at: (f64, f64), reach_m: f64) -> Vec<[f64; 2]> {
+    let m = |p: &(f64, f64)| {
+        let dy = (p.0 - at.0) * 111_320.0;
+        let dx = (p.1 - at.1) * 111_320.0 * at.0.to_radians().cos();
+        (dx * dx + dy * dy).sqrt()
+    };
+    let near: Vec<usize> = (0..pts.len()).filter(|&i| m(&pts[i]) <= reach_m).collect();
+    let (Some(&a), Some(&b)) = (near.first(), near.last()) else {
+        return Vec::new();
+    };
+    let (a, b) = (a.saturating_sub(1), (b + 1).min(pts.len() - 1));
+    pts[a..=b].iter().map(|p| [p.0, p.1]).collect()
 }
 
 /// The `ref`, `name`, `oneway` and `highway` tags of every way in the cut's

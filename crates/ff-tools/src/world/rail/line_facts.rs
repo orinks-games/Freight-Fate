@@ -77,14 +77,7 @@ pub fn line_facts(seg: &Segment, at: Option<&Crossing>) -> LineOut {
     };
     // A heritage or tourist line runs no simulated trains; the record stays,
     // its line out of use with the source named, like a disused one.
-    // So is a line a source marks tourist whose every train is a
-    // passenger train (director, 2026-12-30: the Durango and Silverton,
-    // which OpenStreetMap tags no tourism or heritage).
-    let tourist_only = seg.passenger.iter().any(|p| p == "tourist")
-        && seg.trains_per_day.as_ref().is_some_and(|t| {
-            let all = t.day.unwrap_or(0.0) + t.night.unwrap_or(0.0);
-            t.passenger.is_some_and(|p| p > 0.0 && p >= all)
-        });
+    let tourist_only = super::tourist::tourist_only(seg);
     let (traffic, conflict) = match &seg.heritage {
         Some(h) => ("out_of_use", Some(h.clone())),
         None if tourist_only => ("out_of_use", Some("tourist_passenger_only".to_string())),

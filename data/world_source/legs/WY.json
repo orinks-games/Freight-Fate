@@ -16261,7 +16261,7 @@
               "angle_deg": 82.3,
               "road": "L / BRYAN STOCK TRAIL",
               "line": "narn:309497 freight tracks=1 day=2 night=1 trains=read mph=49 speed=read op=BNSF",
-              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on I 25 Business;US 20;US 26;US 87/North Beverly Street; road_text_disagrees: no text: the row's road is L / BRYAN STOCK TRAIL (name BRYAN STOCK TRAIL reaches this mile only across a gap in the leg's way list), the leg is on I-25"
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on I 25 Business;US 20;US 26;US 87/North Beverly Street, a variant of the leg's route (its node 0 m from the leg's line; the two part by up to 139 m within 200 m); road_text_disagrees: no text: the row's road is L / BRYAN STOCK TRAIL (name BRYAN STOCK TRAIL reaches this mile only across a gap in the leg's way list), the leg is on I-25"
             }
           ],
           "separations": [
@@ -47734,6 +47734,16 @@
               "road": "US-26 / Webster Street",
               "line": "narn:365187 freight tracks=1 day=14 night=14 trains=read mph=50 speed=read op=BNSF",
               "matched": "ref US-26"
+            },
+            {
+              "at_mi": 87.37,
+              "id": "fra:089157E",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 133.3,
+              "road": "5703 / AVE I",
+              "line": "narn:351118 freight tracks=1 day=9 night=9 trains=read mph=50 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 4 m from the row and 8 m from the leg's line, is on /Avenue I, the name the leg carries here only across a gap in its way list (name_by_slack); road_text_disagrees: no text: the row's road is 5703 / AVE I (name AVE I reaches this mile only across a gap in the leg's way list), the leg is on US-85"
             }
           ],
           "separations": [

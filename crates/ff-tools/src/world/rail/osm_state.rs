@@ -105,7 +105,22 @@ pub struct Readings {
 pub struct NodeWays {
     pub at: [f64; 2],
     pub roads: Vec<[String; 2]>,
+    /// Each road way's points within 300 m of the node, in the order of
+    /// `roads`; empty where the cut holds no road points.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub road_lines: Vec<Vec<[f64; 2]>>,
+    /// The railway ways through the node, within 300 m of it: the map's
+    /// own track, which the leg's line must cross.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub tracks: Vec<Vec<[f64; 2]>>,
+    /// What each track's own tags say, in the order of `tracks`: empty, or
+    /// the screen (`osm_railway_disused`, `osm_usage_tourism`, ...).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub track_screens: Vec<String>,
 }
+
+/// How far either side of a node its ways are kept.
+pub const NODE_WAY_REACH_M: f64 = 300.0;
 
 /// The director's reach (2026-12-30): a record blocks the other
 /// carriageway only through a level crossing node this close to it.

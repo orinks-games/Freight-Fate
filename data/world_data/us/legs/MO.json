@@ -28765,7 +28765,7 @@
               "angle_deg": 76.8,
               "road": "BUS 44 / MAIN",
               "line": "narn:364736 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=MNA",
-              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on I 44 Business;MO 43/South Main Street; road_text_disagrees: no text: the row's road is BUS 44 / MAIN, the leg is on I-44"
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on I 44 Business;MO 43/South Main Street, a variant of the leg's route (its node 0 m from the leg's line; the two part by up to 150 m within 200 m); road_text_disagrees: no text: the row's road is BUS 44 / MAIN, the leg is on I-44"
             },
             {
               "at_mi": 73.91,
@@ -31554,7 +31554,7 @@
               "angle_deg": 76.9,
               "road": "BUS 44 / MAIN",
               "line": "narn:364736 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=MNA",
-              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on I 44 Business;MO 43/South Main Street; road_text_disagrees: no text: the row's road is BUS 44 / MAIN, the leg is on I-44"
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on I 44 Business;MO 43/South Main Street, a variant of the leg's route (its node 0 m from the leg's line; the two part by up to 150 m within 200 m); road_text_disagrees: no text: the row's road is BUS 44 / MAIN, the leg is on I-44"
             }
           ],
           "separations": [
@@ -53649,6 +53649,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 164.91,
+              "id": "fra:445068U",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 154.5,
+              "road": "city street / W COLLEGE ST",
+              "line": "narn:348147 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=MNA",
+              "matched": "by the map: its level crossing, 3 m from the row and 1 m from the leg's line, is on /West College Street, the name the leg carries here only across a gap in its way list (name_by_slack); road_text_disagrees: no text: the row's road is city street / W COLLEGE ST (name W COLLEGE ST reaches this mile only across a gap in the leg's way list), the leg is on ST-13"
+            }
+          ],
           "separations": [
             "9.11 fra:428365T under 67.5 narn:358897 freight tracks=1 day=13 night=13 trains=read mph=40 speed=read op=UP",
             "14.17 fra:329801G over 52.6 narn:346942 freight tracks=1 day=9 night=9 trains=read mph=59 speed=read op=CPKC",

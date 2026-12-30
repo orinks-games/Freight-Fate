@@ -20,7 +20,8 @@ use super::geom::{dist, Plane};
 use super::matching::{CrossingOut, LegRail};
 use super::osm_state::{carries_trains, NodeWays, ON_CARRIAGEWAY_M};
 use super::roads::{
-    is_frontage, parse_refs, parse_refs_ca, way_matches_in, RoadAt, RoadMatch, RouteRef,
+    is_frontage, parse_refs, parse_refs_ca, road_matches_in, way_matches_in, RoadAt, RoadMatch,
+    RouteRef,
 };
 
 /// The reviewer's reach (2026-12-30): a row this close to a level
@@ -35,6 +36,9 @@ pub struct Weak {
     pub parent: Option<RouteRef>,
     pub row_ref: String,
     pub row_name: String,
+    /// The federal track does not reach the leg's line: the crossing stands
+    /// where the map's node is.
+    pub placed_by_node: bool,
 }
 
 /// The leg's route that a row's kind or lettered variant belongs to.
@@ -79,83 +83,251 @@ fn line_off(plane: &Plane, line: &[(f64, f64)], p: (f64, f64)) -> f64 {
     super::geom::nearest_on(&xy, p).0
 }
 
+/// The guard on a variant (director, 2026-12-30): where the node's way
+/// carries only a variant of the leg's route, the leg's line must run
+/// through the crossing on that way. CALIBRATED on the batch 1 review
+/// (every crossing a variant attached, all confirmed real by the
+/// reviewer, against the two I-25 frontage rows that must stay off). The
+/// largest distance between the leg's line and the way over 200 m each
+/// side does not separate them: real variants reach 106 to 199 m where the
+/// leg turns off the business route near the crossing, the frontage roads
+/// 17 and 25 m. The node's own distance from the leg's line does: real
+/// variants 0.0 to 12.8 m, the frontage nodes 16.8 and 24.2 m. So a
+/// variant counts only with its node within this of the leg's line. The
+/// gap is narrow and the sample small; each batch report lists every
+/// variant with both figures.
+pub const VARIANT_NODE_M: f64 = 15.0;
+/// The span the follow distance is reported over.
+pub const FOLLOW_SPAN_M: f64 = 200.0;
+
 /// What the map's test found for one row.
 #[derive(Debug, Clone, PartialEq)]
 pub enum MapTest {
-    /// The node, the row's distance to it, the leg line's, and the way.
     Yes {
         row_m: f64,
         line_m: f64,
         way: String,
+        /// `road` (the leg's ref or name), `variant` or `name_by_slack`.
+        kind: &'static str,
+        /// The leg's mile at the node.
+        mile: f64,
+        /// For a variant, the follow distance; otherwise 0.
+        follow_m: f64,
     },
     No(String),
 }
 
-/// The map's test for one crossing: a node within [`MAP_ROW_NODE_M`] of
-/// the row, within [`ON_CARRIAGEWAY_M`] of the leg's line, on a way that
-/// carries the leg's road (its own ways' refs or names, not the slack's).
+fn xy_line(plane: &Plane, l: &[[f64; 2]]) -> Vec<(f64, f64)> {
+    l.iter().map(|q| plane.xy(q[0], q[1])).collect()
+}
+
+/// The largest distance between the leg's line and a way, both cut to
+/// [`FOLLOW_SPAN_M`] of the node, each measured against the other.
+pub fn follow_m(leg: &[(f64, f64)], way: &[(f64, f64)], node: (f64, f64)) -> f64 {
+    if leg.len() < 2 || way.len() < 2 {
+        return f64::INFINITY;
+    }
+    let span = std::env::var("RAIL_FOLLOW_SPAN_M")
+        .ok()
+        .and_then(|v| v.parse::<f64>().ok())
+        .unwrap_or(FOLLOW_SPAN_M);
+    // Points every 5 m, so a long straight piece is measured along its
+    // length and not only at its ends.
+    let dense = |l: &[(f64, f64)]| -> Vec<(f64, f64)> {
+        let mut out = Vec::new();
+        for w in l.windows(2) {
+            let d = dist(w[0], w[1]);
+            let k = (d / 5.0).ceil().max(1.0) as usize;
+            for j in 0..k {
+                let t = j as f64 / k as f64;
+                out.push((
+                    w[0].0 + t * (w[1].0 - w[0].0),
+                    w[0].1 + t * (w[1].1 - w[0].1),
+                ));
+            }
+        }
+        if let Some(p) = l.last() {
+            out.push(*p);
+        }
+        out
+    };
+    let near = |l: &[(f64, f64)]| -> Vec<(f64, f64)> {
+        dense(l)
+            .into_iter()
+            .filter(|p| dist(*p, node) <= span)
+            .collect()
+    };
+    let a = near(leg);
+    let b = near(way);
+    let one = |pts: &[(f64, f64)], other: &[(f64, f64)]| {
+        pts.iter()
+            .map(|p| super::geom::nearest_on(other, *p).0)
+            .fold(0.0_f64, f64::max)
+    };
+    one(&a, way).max(one(&b, leg))
+}
+
+/// The map's test for one crossing (module docs).
 pub fn map_test(c: &CrossingOut, leg: &RoadAt, nodes: &[NodeWays]) -> MapTest {
+    use super::osm_state::{node_fit_m, NODE_FIT_TOL_M};
     let canadian = c.id.starts_with("tc:");
     let row = c.line.probe;
     let plane = Plane::around(&[row]);
     let mut own = leg.clone();
     own.names.retain(|n| !leg.slack_names.contains(n));
+    let line: Vec<(f64, f64)> = c.near_road.iter().map(|q| plane.xy(q.0, q.1)).collect();
     let mut why = "no level crossing node within 15 m of the row".to_string();
-    let mut best: Option<(f64, f64, String)> = None;
+    let mut best: Option<MapTest> = None;
     for n in nodes {
         let at = (n.at[0], n.at[1]);
+        let node = plane.xy(at.0, at.1);
         let row_m = metres(&plane, row, at);
         if row_m > MAP_ROW_NODE_M {
             continue;
         }
         let line_m = line_off(&plane, &c.near_road, at);
         if line_m > ON_CARRIAGEWAY_M {
-            why = format!("the map's level crossing {row_m:.0} m from the row lies {line_m:.0} m off the leg's line");
+            why = format!(
+                "the map's level crossing {row_m:.0} m from the row lies {line_m:.0} m off the \
+                 leg's line"
+            );
             continue;
         }
-        let way = n
-            .roads
-            .iter()
-            .filter(|r| !is_frontage(&r[0]) && !is_frontage(&r[1]))
-            .find(|r| {
-                way_matches_in(&own, &r[0], &r[1], canadian).matched()
-                    // The leg's line runs through the node on a variant of
-                    // its own route ("I 25 Business" on an I-25 leg): the
-                    // leg drives the variant, its way list just says the
-                    // parent.
-                    || parse_refs(&r[0])
-                        .iter()
-                        .filter(|q| !q.modifier.is_empty())
-                        .any(|q| {
-                            own.refs.contains(&RouteRef {
-                                modifier: String::new(),
-                                ..q.clone()
-                            })
-                        })
-            });
-        match way {
-            Some(r) => {
-                if best.as_ref().is_none_or(|b| row_m < b.0) {
-                    best = Some((row_m, line_m, format!("{}/{}", r[0], r[1])));
+        // The leg's line must cross the map's own track through the node,
+        // where the node explains the crossing by the offset and the angle.
+        let mut crossed: Option<(f64, usize)> = None;
+        for (ti, t) in n.tracks.iter().enumerate() {
+            let t = xy_line(&plane, t);
+            for j in 1..t.len() {
+                for i in 1..line.len() {
+                    if let Some((u, _)) =
+                        super::geom::seg_intersect(line[i - 1], line[i], t[j - 1], t[j])
+                    {
+                        let xy = (
+                            line[i - 1].0 + u * (line[i].0 - line[i - 1].0),
+                            line[i - 1].1 + u * (line[i].1 - line[i - 1].1),
+                        );
+                        let angle = super::geom::crossing_angle(
+                            super::geom::heading(line[i - 1], line[i]),
+                            super::geom::heading(t[j - 1], t[j]),
+                        );
+                        let fit = node_fit_m(line_m, dist(xy, node), angle).abs();
+                        if fit <= NODE_FIT_TOL_M && crossed.is_none_or(|c| fit < c.0) {
+                            crossed = Some((fit, ti));
+                        }
+                    }
                 }
             }
-            None => {
-                let names: Vec<String> = n
-                    .roads
+        }
+        let Some((_, ti)) = crossed else {
+            why = format!(
+                "the leg's line does not cross the map's track through its level crossing \
+                 {row_m:.0} m from the row"
+            );
+            continue;
+        };
+        if let Some(screen) = n.track_screens.get(ti).filter(|s| !s.is_empty()) {
+            why = format!("the map's track through its level crossing is {screen}");
+            continue;
+        }
+        let mut found: Option<(usize, &'static str, f64)> = None;
+        for (ri, r) in n.roads.iter().enumerate() {
+            if is_frontage(&r[0]) || is_frontage(&r[1]) {
+                // Measured for comparison with the variant guard only.
+                if std::env::var_os("RAIL_NODE_TRACE").is_some() {
+                    let way = n
+                        .road_lines
+                        .get(ri)
+                        .map_or(Vec::new(), |l| xy_line(&plane, l));
+                    println!(
+                        "FRONTAGEFOLLOW\t{}\t{:.1}\t{}/{}\tline_m={line_m:.1}",
+                        c.id,
+                        follow_m(&line, &way, node),
+                        r[0],
+                        r[1]
+                    );
+                }
+                continue;
+            }
+            if way_matches_in(&own, &r[0], &r[1], canadian).matched() {
+                found = Some((ri, "road", 0.0));
+                break;
+            }
+            let variant = !own.motorway
+                && parse_refs(&r[0])
                     .iter()
-                    .map(|r| format!("{}/{}", r[0], r[1]))
-                    .collect();
-                why = format!(
-                    "the map's level crossing {row_m:.0} m from the row is on [{}], not the leg's road",
-                    names.join("; ")
+                    .filter(|q| !q.modifier.is_empty())
+                    .any(|q| {
+                        own.refs.contains(&RouteRef {
+                            modifier: String::new(),
+                            ..q.clone()
+                        })
+                    });
+            if variant {
+                let way = n
+                    .road_lines
+                    .get(ri)
+                    .map_or(Vec::new(), |l| xy_line(&plane, l));
+                let f = follow_m(&line, &way, node);
+                println!(
+                    "VARIANTFOLLOW\t{}\t{:.1}\t{}/{}\tline_m={line_m:.1}",
+                    c.id, f, r[0], r[1]
                 );
+                if line_m <= VARIANT_NODE_M && found.is_none() {
+                    found = Some((ri, "variant", f));
+                }
+                continue;
+            }
+            let mut way = RoadAt::default();
+            way.add_name(&r[1]);
+            way.add_ref_text(&r[0]);
+            let slack = way.names.iter().any(|w| leg.slack_names.contains(w))
+                && road_matches_in(
+                    &way,
+                    c.weak.as_ref().map_or("", |w| w.row_ref.as_str()),
+                    c.weak.as_ref().map_or("", |w| w.row_name.as_str()),
+                    canadian,
+                )
+                .matched();
+            if slack && found.is_none() {
+                found = Some((ri, "name_by_slack", 0.0));
             }
         }
+        let Some((ri, kind, follow)) = found else {
+            let names: Vec<String> = n
+                .roads
+                .iter()
+                .map(|r| format!("{}/{}", r[0], r[1]))
+                .collect();
+            why = format!(
+                "the map's level crossing {row_m:.0} m from the row is on [{}], not the leg's road",
+                names.join("; ")
+            );
+            continue;
+        };
+        let (_, i, t, _) = super::geom::nearest_on(&line, node);
+        let mi = &c.near_road_mi;
+        let mile = match (mi.get(i), mi.get(i + 1)) {
+            (Some(a), Some(b)) => a + t * (b - a),
+            _ => c.at_mi,
+        };
+        let r = &n.roads[ri];
+        let better = match &best {
+            Some(MapTest::Yes { row_m: b, .. }) => row_m < *b,
+            _ => true,
+        };
+        if better {
+            best = Some(MapTest::Yes {
+                row_m,
+                line_m,
+                way: format!("{}/{}", r[0], r[1]),
+                kind,
+                mile,
+                follow_m: follow,
+            });
+        }
     }
-    match best {
-        Some((row_m, line_m, way)) => MapTest::Yes { row_m, line_m, way },
-        None => MapTest::No(why),
-    }
+    best.unwrap_or(MapTest::No(why))
 }
 
 /// Settle every crossing kept for the map's test on one leg, and print the
@@ -188,18 +360,42 @@ pub fn settle(
             .iter_mut()
             .find(|r| r.id == c.id && r.verdict == "crossing");
         match test {
-            Some(MapTest::Yes { row_m, line_m, way }) if carries_trains(&c.line) => {
-                println!("ROWNODE\tmap\t{leg}\t{}\t{row_m:.1}\t{line_m:.1}", c.id);
+            Some(MapTest::Yes {
+                row_m,
+                line_m,
+                way,
+                kind,
+                mile,
+                follow_m,
+            }) if carries_trains(&c.line) => {
+                println!(
+                    "ROWNODE\tmap\t{leg}\t{}\t{row_m:.1}\t{line_m:.1}\t{kind}\t{follow_m:.1}",
+                    c.id
+                );
+                let how = match kind {
+                    "variant" => format!(
+                        ", a variant of the leg's route (its node {line_m:.0} m from the leg's \
+                         line; the two part by up to {follow_m:.0} m within 200 m)"
+                    ),
+                    "name_by_slack" => {
+                        ", the name the leg carries here only across a gap in its way list \
+                         (name_by_slack)"
+                            .to_string()
+                    }
+                    _ => String::new(),
+                };
+                if w.placed_by_node {
+                    c.at_mi = (mile * 100.0).round() / 100.0;
+                }
                 let note = format!(
                     "by the map: its level crossing, {row_m:.0} m from the row and {line_m:.0} m \
-                     from the leg's line, is on {way}; road_text_disagrees: {}",
+                     from the leg's line, is on {way}{how}; road_text_disagrees: {}",
                     c.matched
                 );
                 c.matched = note.clone();
                 if let Some(row) = row {
                     row.reason = note;
                 }
-                let _ = &w;
             }
             other => {
                 let why = match other {
@@ -239,6 +435,41 @@ mod tests {
         assert_eq!(
             variant_of(&at, "US Route 14B", "US 14B", false).map(|p| p.to_string()),
             Some("US-14".into())
+        );
+    }
+
+    /// The follow distance the reports give: small for a road the leg
+    /// drives along, large for one beside it or across it.
+    #[test]
+    fn the_follow_distance_tells_a_road_the_leg_drives_from_one_beside_it() {
+        let leg: Vec<(f64, f64)> = (0..=8).map(|i| (-200.0 + 50.0 * i as f64, 0.0)).collect();
+        let on: Vec<(f64, f64)> = (0..=8).map(|i| (-200.0 + 50.0 * i as f64, 3.0)).collect();
+        let beside: Vec<(f64, f64)> = (0..=8).map(|i| (-200.0 + 50.0 * i as f64, 60.0)).collect();
+        let away: Vec<(f64, f64)> = (0..=8).map(|i| (0.0, -200.0 + 50.0 * i as f64)).collect();
+        assert!(follow_m(&leg, &on, (0.0, 0.0)) <= 3.5);
+        assert!(follow_m(&leg, &beside, (0.0, 60.0)) >= 59.0);
+        assert!(follow_m(&leg, &away, (0.0, 0.0)) > 100.0);
+    }
+
+    #[test]
+    fn a_tracks_own_tags_screen_it() {
+        let t = |pairs: &[(&str, &str)]| {
+            super::super::osm_cut::track_screen(
+                &pairs
+                    .iter()
+                    .map(|(k, v)| (k.to_string(), v.to_string()))
+                    .collect::<Vec<_>>(),
+            )
+        };
+        assert_eq!(t(&[("railway", "rail")]), "");
+        assert_eq!(t(&[("railway", "disused")]), "osm_railway_disused");
+        assert_eq!(
+            t(&[("railway", "narrow_gauge"), ("usage", "tourism")]),
+            "osm_usage_tourism"
+        );
+        assert_eq!(
+            t(&[("railway", "rail"), ("railway:preserved", "yes")]),
+            "osm_railway_preserved"
         );
     }
 

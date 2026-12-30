@@ -227,9 +227,27 @@ came out with every leg unchanged.
   from their node; rows placed by text, median 3.4 m, 90 in 100 within
   16 m. The road ways through every node are kept per row in
   `osm-railway.json` (`level_node_ways`).
+- The map's test uses only the map: the leg's line must cross the map's
+  own railway way through the node, where the node explains the crossing
+  by the offset and the angle (as node placement does), and that way's
+  own tags must not call it disused, abandoned, tourism or preserved. A
+  row whose federal track never reaches the leg's line is placed at the
+  node. A way carrying a business or other variant of the leg's route
+  counts only where the leg's line runs through the crossing on it: its
+  node within 15 m of the leg's line (`VARIANT_NODE_M`, calibrated: real
+  variants 0.0 to 12.8 m, the two I-25 frontage nodes 16.8 and 24.2 m;
+  the largest distance over 200 m each side did not separate them, since
+  the leg often turns off the business route near the crossing), and
+  never on a leg way tagged motorway. A way that
+  carries the name the leg has here only through the slack, where the
+  row names it too, counts as `name_by_slack`.
 - A line a source marks tourist whose every train is a passenger train is
   a tourist railway: no trains, conflict `tourist_passenger_only` (the
   Durango and Silverton, which OpenStreetMap tags no tourism or heritage).
+  The verdict spreads along the railroad, the segment's `operator`: every
+  piece of it carrying the tourist mark runs no trains. A railroad with
+  fewer than half its pieces marked tourist is not a tourist railroad
+  (BNSF lends two pieces near Duluth to the North Shore Scenic).
 - A frontage or service road ("E I25 FRNTGE RD", "East Service Rd")
   matches the leg only by its own name, never by the freeway's number.
   Batch 1 found two I-25 frontage crossings in Colorado blocking the

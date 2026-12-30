@@ -90601,6 +90601,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 37.63,
+              "id": "fra:591910B",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 77.5,
+              "road": "SR 3009 / PAXTON STREET",
+              "line": "narn:398153 freight tracks=1 day=0 night=2 trains=read mph=10 speed=read op=NS",
+              "matched": "by the map: its level crossing, 5 m from the row and 0 m from the leg's line, is on /Paxton Street, the name the leg carries here only across a gap in its way list (name_by_slack); road_text_disagrees: no text: the row's road is SR 3009 / PAXTON STREET (name PAXTON ST reaches this mile only across a gap in the leg's way list), the leg is on ST-283"
+            }
+          ],
           "separations": [
             "1.04 fra:518171L under 80.8 narn:396346 passenger_only tracks=2 day=14 night=14 trains=read mph=10 speed=derived passenger=28 passenger_kind=read split=assumed traffic_conflict=narn_shared op=AMTK",
             "4.67 fra:518163U under 35.4 narn:415186 passenger_only tracks=1 day=14 night=14 trains=read mph=10 speed=derived passenger=28 passenger_kind=read split=assumed traffic_conflict=narn_freight op=NS",

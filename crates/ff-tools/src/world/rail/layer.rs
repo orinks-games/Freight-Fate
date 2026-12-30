@@ -455,6 +455,13 @@ pub fn main(argv: &[String]) -> Result<i32> {
         }
         merge_export(&mut export, e);
     }
+    let (touched, left) = super::tourist::spread(&mut export);
+    for (op, n) in &touched {
+        println!("  tourist railroad {op}: {n} pieces run no trains");
+    }
+    for op in &left {
+        println!("  not a tourist railroad, nothing spread: {op}");
+    }
     let regions = export.regions.join(",");
     let index = Index::new(&export);
     let only = Only::parse(&args);
@@ -465,7 +472,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         Some(dir) => Some((
             osm_cut::Cut::load(&dir)?,
             osm_cut::read_way_tags(&dir)?,
-            osm_cut::read_node_roads(&dir)?,
+            osm_cut::read_node_road_lines(&dir)?,
         )),
         None => None,
     };
@@ -654,21 +661,38 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 let near = c.level_crossings_near(lat, lon, osm_state::LEVEL_CROSSING_M);
                 let mut roads: Vec<[String; 2]> = near
                     .iter()
-                    .flat_map(|n| node_roads.get(n).into_iter().flatten().cloned())
+                    .flat_map(|n| node_roads.get(n).into_iter().flatten().map(|r| r.0.clone()))
                     .collect();
                 roads.sort();
                 roads.dedup();
                 readings.level_node_roads.insert(k.clone(), roads);
+                let reach = osm_state::NODE_WAY_REACH_M;
                 let mut ways: Vec<osm_state::NodeWays> = near
                     .iter()
                     .filter_map(|n| {
                         let (la, lo) = c.node(*n)?;
-                        let mut roads = node_roads.get(n).cloned().unwrap_or_default();
-                        roads.sort();
-                        roads.dedup();
+                        let tracks = c.rail_lines_through(*n, reach);
+                        let mut through = node_roads.get(n).cloned().unwrap_or_default();
+                        through.sort_by(|a, b| a.0.cmp(&b.0));
+                        through.dedup_by(|a, b| a.0 == b.0);
+                        let road_lines: Vec<Vec<[f64; 2]>> = through
+                            .iter()
+                            .map(|r| osm_cut::near_run(&r.1, (la, lo), reach))
+                            .collect();
                         Some(osm_state::NodeWays {
                             at: [la, lo],
-                            roads,
+                            roads: through.into_iter().map(|r| r.0).collect(),
+                            road_lines: if road_lines.iter().all(Vec::is_empty) {
+                                Vec::new()
+                            } else {
+                                road_lines
+                            },
+                            tracks: tracks.iter().map(|t| t.0.clone()).collect(),
+                            track_screens: if tracks.iter().all(|t| t.1.is_empty()) {
+                                Vec::new()
+                            } else {
+                                tracks.iter().map(|t| t.1.clone()).collect()
+                            },
                         })
                     })
                     .collect();

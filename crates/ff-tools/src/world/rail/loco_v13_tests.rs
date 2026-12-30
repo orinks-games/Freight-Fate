@@ -223,7 +223,13 @@ fn a_leg_ending_short_of_the_track_gets_nothing_from_a_node_beside_it() {
     let line = crate::world::osm::geo::LegLine::new(pts);
     let miles = line.length_m() / M_PER_MI;
     let out = drawn_off(&Route::new(&line, miles));
-    assert!(out.crossings.is_empty(), "{:#?}", out.crossings);
+    // Only a row left for the map's test (`weak.rs`), which places nothing
+    // unless the leg's line crosses the map's own track through the node.
+    assert!(
+        out.crossings.iter().all(|c| c.weak.is_some()),
+        "{:#?}",
+        out.crossings
+    );
 }
 
 /// Locomotive calls the track heritage and the federal line under it
