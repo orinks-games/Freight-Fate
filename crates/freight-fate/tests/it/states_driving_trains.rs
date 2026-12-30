@@ -1,0 +1,171 @@
+//! Trains on a resumed drive: a save never holds a train, and a drive
+//! resumed beside a railway or just short of a crossing starts with every
+//! crossing idle and no stop it could not make.
+
+use serde_json::{json, Value};
+
+use ff_core::models::profile::Profile;
+use freight_fate::app::testing::TestApp;
+use freight_fate::states::driving::DrivingState;
+use freight_fate::states::main_menu::enter_world;
+
+const DT: f64 = 1.0 / 30.0;
+
+fn active_trip(route_cities: &[&str], position_mi: f64) -> Value {
+    json!({
+        "job": {
+            "cargo": "general",
+            "weight_tons": 14.0,
+            "origin": route_cities[0],
+            "origin_location": "freight market",
+            "destination": route_cities[route_cities.len() - 1],
+            "distance_mi": 200.0,
+            "pay": 900.0,
+            "deadline_game_h": 31.0,
+            "market_mult": 1.0,
+        },
+        "route_cities": route_cities,
+        "trip_seed": 1234,
+        "position_mi": position_mi,
+        "game_minutes": 60.0,
+        "start_damage": 0.0,
+    })
+}
+
+/// Resume a saved trip at `position_mi`, then drive `seconds` at 55 mph,
+/// returning whether a crossing ever held the truck.
+fn resume_and_drive(route_cities: &[&str], position_mi: f64, seconds: f64) -> (bool, TestApp) {
+    let mut app = TestApp::new();
+    let mut p = Profile::named("Rail Resume");
+    p.active_trip = Some(active_trip(route_cities, position_mi));
+    app.ctx.profile = Some(p);
+    enter_world(&mut app.ctx, false);
+    let state = app.state().expect("a state");
+    let mut held = false;
+    {
+        let mut state = state.borrow_mut();
+        let drive = state
+            .as_any_mut()
+            .downcast_mut::<DrivingState>()
+            .expect("the save resumes at the wheel");
+        assert!(drive.resumed);
+        assert!(
+            !drive.trip.trains.sim.rail.is_empty(),
+            "the route's railways are on the resumed trip"
+        );
+        assert!(drive.trip.trains.sim.trains.is_empty(), "no train is saved");
+        assert!(drive
+            .trip
+            .trains
+            .sim
+            .crossings
+            .iter()
+            .all(|c| c.signal == ff_core::sim::trains::signal::CrossingSignal::Idle));
+        drive.trip.truck.start_engine();
+        drive.trip.truck.set_air_ready(false);
+        drive.trip.truck.parking_brake = false;
+        drive.trip.truck.transmission.automatic = true;
+        drive.trip.truck.velocity_mps = 55.0 / 2.236_936;
+        drive.trip.truck.transmission.gear = 10;
+        for _ in 0..(seconds / DT) as usize {
+            drive.trip.truck.throttle = 0.5;
+            drive.update_frame(&mut app.ctx, DT);
+            held |= drive.trip.rail_holding();
+        }
+    }
+    app.ctx.run_deferred();
+    (held, app)
+}
+
+#[test]
+fn a_drive_resumed_beside_the_railway_starts_idle() {
+    // US-30 beside the Union Pacific main, miles 4.35 to 39.7: it never
+    // blocks, and the resume holds no train.
+    let (held, _app) = resume_and_drive(&["columbus_ne_us", "grand_island_ne_us"], 20.0, 20.0);
+    assert!(!held, "a stretch beside the road stopped the truck");
+}
+
+#[test]
+fn a_drive_resumed_just_short_of_a_crossing_is_not_stopped_there() {
+    // US-77, crossing fra:813785H at mile 73.1: resumed 300 feet short, too
+    // close to stop from 55, so no train may be drawn to stop it.
+    let at = 73.11 - 300.0 / 5_280.0;
+    let (held, _app) = resume_and_drive(&["lincoln_ne_us", "junction_city_ks_us"], at, 10.0);
+    assert!(
+        !held,
+        "the crossing held a truck that could not stop for it"
+    );
+}
+
+#[test]
+fn a_saved_drive_holds_no_train() {
+    let mut app = TestApp::new();
+    let mut p = Profile::named("Rail Save");
+    p.active_trip = Some(active_trip(&["lincoln_ne_us", "junction_city_ks_us"], 72.0));
+    app.ctx.profile = Some(p);
+    enter_world(&mut app.ctx, false);
+    let state = app.state().expect("a state");
+    let mut state = state.borrow_mut();
+    let drive = state
+        .as_any_mut()
+        .downcast_mut::<DrivingState>()
+        .expect("the save resumes at the wheel");
+    drive.trip.trains.sim.force_draw = true;
+    let snapshot = drive.snapshot(&app.ctx);
+    let keys: Vec<&String> = snapshot
+        .as_object()
+        .expect("a snapshot is an object")
+        .keys()
+        .filter(|k| k.starts_with("train") || k.starts_with("rail") || k.contains("crossing"))
+        .collect();
+    assert!(
+        keys.is_empty(),
+        "the snapshot carries railway state: {keys:?}"
+    );
+}
+
+// -- the call at each speech level ------------------------------------------------
+
+use ff_core::sim::trains::route::Warning;
+use ff_core::sim::trains::staged::staged_rail;
+use freight_fate::playtest::breaker::{Rig, RigOptions, DT as RIG_DT};
+
+/// A rig on its default road with a gated crossing a mile up, a train due,
+/// the truck at 45, at speech level `speech` and Trains volume `volume`.
+fn crossing_rig(speech: &str, volume: f64) -> (Rig, f64) {
+    let mut rig = Rig::new(RigOptions::default());
+    rig.app.ctx.settings.driving_speech = speech.to_string();
+    rig.app.ctx.settings.trains_volume = volume;
+    let at = rig.drive.trip.position_mi + 1.0;
+    let rail = staged_rail("rail_crossing", at, Warning::Gates).expect("a staged crossing");
+    rig.drive.trip.set_route_rail(rail);
+    rig.drive.trip.trains.sim.force_draw = true;
+    rig.prepare(45.0, None);
+    (rig, at)
+}
+
+fn calls_heard(speech: &str, volume: f64) -> usize {
+    let (mut rig, at) = crossing_rig(speech, volume);
+    rig.step(
+        (120.0 / RIG_DT) as usize,
+        RIG_DT,
+        Some(&move |rig: &Rig| rig.drive.trip.position_mi > at + 0.05),
+    );
+    rig.said("Train at the crossing.")
+}
+
+#[test]
+fn standard_speech_calls_the_crossing_once() {
+    assert_eq!(calls_heard("standard", 0.65), 1);
+}
+
+#[test]
+fn quiet_and_urgent_only_call_it_when_no_sound_can() {
+    for speech in ["quiet", "urgent_only"] {
+        assert_eq!(
+            calls_heard(speech, 0.0),
+            1,
+            "{speech} with Trains volume at zero"
+        );
+    }
+}

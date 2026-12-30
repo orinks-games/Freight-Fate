@@ -25,35 +25,6 @@ use super::schedule::{self, Plan};
 use super::signal::{CrossingSignal, SignalEvent};
 use super::train::{self, Consist, Track, Train, TrainPhase, FPS_PER_MPH, FT_PER_MI, HEARING_FT};
 
-/// The "Trains" setting.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize)]
-pub enum TrainsMode {
-    /// Trains run, and one can stop the truck at a crossing.
-    #[default]
-    On,
-    /// Trains are heard and never stop the truck.
-    SoundsOnly,
-    Off,
-}
-
-impl TrainsMode {
-    pub fn key(self) -> &'static str {
-        match self {
-            Self::On => "on",
-            Self::SoundsOnly => "sounds_only",
-            Self::Off => "off",
-        }
-    }
-
-    pub fn from_key(key: &str) -> Self {
-        match key {
-            "sounds_only" => Self::SoundsOnly,
-            "off" => Self::Off,
-            _ => Self::On,
-        }
-    }
-}
-
 /// What the trip tells the simulation each frame.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct RailInput {
@@ -68,7 +39,6 @@ pub struct RailInput {
     pub speed_mph: f64,
     /// Local hour, for the day or night count and the seed.
     pub hour: f64,
-    pub mode: TrainsMode,
     /// A customs booth, scale or inspection is within two real minutes.
     pub enforcement_near: bool,
     /// The nearest vehicle ahead in the truck's direction, route miles.
@@ -113,6 +83,9 @@ pub enum RailEvent {
     RanSignal { crossing: usize },
     /// The truck was on the crossing with the train: the collision.
     Collision { crossing: usize },
+    /// The signal came on with the truck already on the crossing: "Train
+    /// coming. Clear the crossing."
+    ClearTheCrossing { crossing: usize },
     /// A train's phase moved.
     TrainPhase { train: u32, phase: &'static str },
 }
@@ -134,7 +107,17 @@ pub struct CrossingState {
     pub owner: u32,
     /// The truck met this crossing's train: reported once.
     pub collided: bool,
+    /// Real seconds since the signal last came on; zero while idle.
+    pub active_s: f64,
+    /// "Train coming. Clear the crossing." was owed and sent for this
+    /// activation.
+    pub told_clear: bool,
 }
+
+/// No train reaches a truck on the crossing sooner than this many real
+/// seconds after its signal came on (design rule, 2026-12-30: a hit with no
+/// warning must be impossible).
+pub const MIN_WARNING_BEFORE_HIT_S: f64 = 20.0;
 
 /// Where the truck's axles sit behind the front bumper, feet (assumed: a
 /// day cab and a 53-foot trailer).
@@ -213,11 +196,13 @@ impl RailSim {
                 ..Default::default()
             };
         }
+        // A stretch or a bridge still ahead draws on the next frame: neither
+        // can stop the truck, so a start inside its reach is fair.
         for (i, b) in self.rail.beside.iter().enumerate() {
-            self.beside_drawn[i] = position_mi > b.from_mi;
+            self.beside_drawn[i] = position_mi > b.to_mi - 0.5;
         }
         for (i, s) in self.rail.separations.iter().enumerate() {
-            self.separation_drawn[i] = position_mi > s.at_mi - 1.0;
+            self.separation_drawn[i] = position_mi > s.at_mi;
         }
         self.trains.clear();
         self.real_clock.clear();
@@ -335,7 +320,7 @@ impl RailSim {
         self.scene.crossings.clear();
         self.clock_s += input.real_dt;
         self.road_scale = input.road_scale();
-        if input.mode == TrainsMode::Off || self.rail.is_empty() {
+        if self.rail.is_empty() {
             if !self.trains.is_empty() || self.approach != TruckAtCrossing::Clear {
                 self.place(input.position_mi, input.speed_mph);
             }
@@ -387,12 +372,7 @@ impl RailSim {
                 .vehicle_ahead_mi
                 .is_none_or(|v| v > record.at_mi || v < input.position_mi);
             let line = record.line.clone();
-            if input.mode == TrainsMode::On
-                && room
-                && spaced
-                && lane_clear
-                && !input.enforcement_near
-            {
+            if room && spaced && lane_clear && !input.enforcement_near {
                 let plan = schedule::plan(&line, consist, ahead_ft, input.speed_mph, wait, share);
                 self.place_crossing_train(i, plan, true, toward);
                 self.last_stop_s = Some(self.clock_s);
@@ -403,9 +383,7 @@ impl RailSim {
                     self.set_signal(i, SignalEvent::TrainDue);
                 }
             } else {
-                self.last_draw = if input.mode != TrainsMode::On {
-                    "train behind: sounds only"
-                } else if !room {
+                self.last_draw = if !room {
                     "train behind: no room to stop"
                 } else if !spaced {
                     "train behind: a stop within ten minutes"
@@ -534,9 +512,10 @@ impl RailSim {
             let row = train::row(consist);
             let cars = row.min_cars + (f64::from(row.max_cars - row.min_cars) * share) as u32;
             let length = f64::from(cars) * row.car_ft + f64::from(row.locos) * train::LOCO_FT;
+            // The offset is road seconds, the clock this train runs on.
             let t = (s.at_mi - input.position_mi) * FT_PER_MI
                 / (input.road_mph().max(30.0) * FPS_PER_MPH)
-                + offset;
+                + offset / input.road_scale();
             let track = Track {
                 at_mi: s.at_mi,
                 right_ft: 0.0,
@@ -605,6 +584,12 @@ impl RailSim {
     fn run_signals(&mut self, input: &RailInput) {
         for i in 0..self.crossings.len() {
             self.crossings[i].in_state_s += input.real_dt;
+            if self.crossings[i].signal.active() {
+                self.crossings[i].active_s += input.real_dt;
+            } else {
+                self.crossings[i].active_s = 0.0;
+                self.crossings[i].told_clear = false;
+            }
             let train = self.crossings[i]
                 .train
                 .and_then(|id| self.trains.iter().find(|t| t.id == id));
@@ -671,7 +656,7 @@ impl RailSim {
         // A signal that comes on with the cab already over the crossing asks
         // the truck to clear it, not to stop: no call, and no citation for
         // running it.
-        let blocks = input.mode == TrainsMode::On && (ahead_ft > 0.0 || self.approach.holding());
+        let blocks = ahead_ft > 0.0 || self.approach.holding();
         if signal.active() && blocks {
             self.step_approach(ApproachEvent::SignalActive, Some(i));
         } else {
@@ -684,11 +669,38 @@ impl RailSim {
         if on_crossing && signal.active() && blocks {
             self.step_approach(ApproachEvent::Entered, Some(i));
         }
+        if on_crossing && signal.active() && !self.approach.holding() {
+            // The signal came on over the truck. Its train runs on the real
+            // clock from here, so the warning is real seconds, and the cab
+            // is told to clear the crossing once.
+            if let Some(id) = self.crossings[i].train {
+                if !self.real_clock.contains(&id) {
+                    self.real_clock.push(id);
+                }
+                // A train due sooner than the warning allows arrives at the
+                // end of it instead.
+                let need_s = MIN_WARNING_BEFORE_HIT_S - self.crossings[i].active_s;
+                if let Some(t) = self.trains.iter_mut().find(|t| t.id == id) {
+                    let fps = t.speed_mph.max(1.0) * FPS_PER_MPH;
+                    let to_go_s = -t.head_s * t.dir / fps;
+                    if !t.covers(0.0) && to_go_s >= 0.0 && to_go_s < need_s {
+                        t.head_s = -t.dir * need_s * fps;
+                    }
+                }
+            }
+            if !self.crossings[i].told_clear {
+                self.crossings[i].told_clear = true;
+                self.events
+                    .push(RailEvent::ClearTheCrossing { crossing: i });
+            }
+        }
         let train_on = self.crossings[i]
             .train
             .and_then(|id| self.trains.iter().find(|t| t.id == id))
             .is_some_and(|t| t.covers(0.0));
-        if on_crossing && train_on && !self.crossings[i].collided {
+        // No train reaches a truck that has not had its warning.
+        let warned = self.crossings[i].active_s >= MIN_WARNING_BEFORE_HIT_S;
+        if warned && on_crossing && train_on && !self.crossings[i].collided {
             self.crossings[i].collided = true;
             self.events.push(RailEvent::Collision { crossing: i });
         }

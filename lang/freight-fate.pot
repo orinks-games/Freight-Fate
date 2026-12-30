@@ -11719,7 +11719,7 @@ msgstr ""
 msgid "{co_driver_name}, your old trainer, along for one load."
 msgstr ""
 
-#: crates/ff-core/src/models/country_words.rs crates/ff-core/src/radio/state.rs crates/ff-core/src/settings.rs crates/ff-core/src/sim/trains/sim.rs
+#: crates/ff-core/src/models/country_words.rs crates/ff-core/src/radio/state.rs crates/ff-core/src/settings.rs crates/freight-fate/src/states/driving/lifecycle.rs
 msgid "on"
 msgstr ""
 
@@ -20043,10 +20043,6 @@ msgstr ""
 
 #: crates/ff-core/src/sim/trains/sim.rs
 msgid "train stops the truck"
-msgstr ""
-
-#: crates/ff-core/src/sim/trains/sim.rs
-msgid "train behind: sounds only"
 msgstr ""
 
 #: crates/ff-core/src/sim/trains/sim.rs
@@ -49688,7 +49684,15 @@ msgid "railroad"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_trains.rs
+msgid "Crossing bell"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_trains.rs
 msgid "Train at the crossing."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_trains.rs
+msgid "Train coming. Clear the crossing."
 msgstr ""
 
 #. placeholders: {rail_word}
@@ -49723,11 +49727,11 @@ msgstr ""
 msgid "{kind} {id} at mile {at_mi}"
 msgstr ""
 
-#. placeholders: {approach}, {key}, {as_deref}, {crossing_signal}, {join}, {next}, {sources}, {last_draw}
+#. placeholders: {approach}, {as_deref}, {crossing_signal}, {join}, {next}, {sources}, {last_draw}
 #: crates/freight-fate/src/states/driving_trains.rs
 msgid ""
-"{approach} (setting {key}, crossing {as_deref} {crossing_signal}, trains "
-"[{join}], next {next}, sources {sources}, last draw {last_draw})"
+"{approach} (crossing {as_deref} {crossing_signal}, trains [{join}], next "
+"{next}, sources {sources}, last draw {last_draw})"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_turns.rs
@@ -53579,6 +53583,14 @@ msgstr ""
 msgid "Hours of service planning hints: {else}"
 msgstr ""
 
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "Off"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items.rs
+msgid "On"
+msgstr ""
+
 #. placeholders: {control_rest}
 #: crates/freight-fate/src/states/main_menu/settings_items.rs
 msgid ""
@@ -53850,17 +53862,6 @@ msgstr ""
 msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr ""
 
-#. placeholders: {trains_label}
-#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
-msgid "Trains: {trains_label}"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
-msgid ""
-"On: trains run on the tracks near your road, and one can stop you at a "
-"railroad crossing. Sounds only: you hear trains and they never stop you."
-msgstr ""
-
 #. placeholders: {pct}
 #: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Trains volume: {pct} percent"
@@ -54010,18 +54011,6 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Menu movement, selection, warning, and cash sounds."
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs crates/freight-fate/src/states/main_menu/settings_items.rs
-msgid "On"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
-msgid "Sounds only"
-msgstr ""
-
-#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs crates/freight-fate/src/states/main_menu/settings_items.rs
-msgid "Off"
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_items/controls.rs

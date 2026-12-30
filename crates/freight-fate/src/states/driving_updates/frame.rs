@@ -790,7 +790,6 @@ impl DrivingState {
         let trip_already_finished = self.trip.finished;
         self.trip.windshield_clarity = self.cab.windshield_clarity();
         self.update_traffic_clock(ctx, dt);
-        self.trip.set_trains_mode(ctx.settings.trains_mode());
         let mut events = self.trip.update(dt);
         // The trains' call, green light, citation and collision.
         self.update_trains(ctx);

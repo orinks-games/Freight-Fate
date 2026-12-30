@@ -17820,9 +17820,6 @@ msgstr ""
 msgid "train stops the truck"
 msgstr ""
 
-msgid "train behind: sounds only"
-msgstr ""
-
 msgid "train behind: no room to stop"
 msgstr ""
 
@@ -44937,7 +44934,13 @@ msgstr ""
 msgid "railroad"
 msgstr ""
 
+msgid "Crossing bell"
+msgstr ""
+
 msgid "Train at the crossing."
+msgstr ""
+
+msgid "Train coming. Clear the crossing."
 msgstr ""
 
 #. placeholders: {rail_word}
@@ -44966,10 +44969,10 @@ msgstr ""
 msgid "{kind} {id} at mile {at_mi}"
 msgstr ""
 
-#. placeholders: {approach}, {key}, {as_deref}, {crossing_signal}, {join}, {next}, {sources}, {last_draw}
+#. placeholders: {approach}, {as_deref}, {crossing_signal}, {join}, {next}, {sources}, {last_draw}
 msgid ""
-"{approach} (setting {key}, crossing {as_deref} {crossing_signal}, trains "
-"[{join}], next {next}, sources {sources}, last draw {last_draw})"
+"{approach} (crossing {as_deref} {crossing_signal}, trains [{join}], next "
+"{next}, sources {sources}, last draw {last_draw})"
 msgstr ""
 
 msgid "advice"
@@ -48612,6 +48615,12 @@ msgstr ""
 msgid "Hours of service planning hints: {else}"
 msgstr "Подсказки по планированию режима труда и отдыха: {else}"
 
+msgid "Off"
+msgstr "Выключено"
+
+msgid "On"
+msgstr "Включено"
+
 #. placeholders: {control_rest}
 msgid ""
 "Early advice to stop for a break or sleep while you still have time, plus "
@@ -48902,15 +48911,6 @@ msgstr "Громкость звуков снаружи: {pct} {pct:процен�
 msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr "Птицы днём, насекомые ночью и реки, мимо которых вы проезжаете."
 
-#. placeholders: {trains_label}
-msgid "Trains: {trains_label}"
-msgstr ""
-
-msgid ""
-"On: trains run on the tracks near your road, and one can stop you at a "
-"railroad crossing. Sounds only: you hear trains and they never stop you."
-msgstr ""
-
 #. placeholders: {pct}
 msgid "Trains volume: {pct} percent"
 msgstr ""
@@ -49052,15 +49052,6 @@ msgstr ""
 
 msgid "Menu movement, selection, warning, and cash sounds."
 msgstr "Звуки перемещения по меню, выбора, предупреждений и денег."
-
-msgid "On"
-msgstr "Включено"
-
-msgid "Sounds only"
-msgstr ""
-
-msgid "Off"
-msgstr "Выключено"
 
 msgid "Controller: disabled"
 msgstr "Геймпад: выключен"
