@@ -263,6 +263,7 @@ jobs:
     # pacer, ducking, collision-flush, Ctrl silence-key and agent-server
     # tests. Uses mold + -fno-lto + sccache and excludes slow-tests.
     name: audio and accessibility (Linux)
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
