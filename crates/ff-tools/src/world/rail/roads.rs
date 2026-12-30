@@ -22,6 +22,10 @@ pub enum RouteClass {
     State,
     /// A number with no class ("Hwy 30").
     Bare,
+    /// A county road ("CR 470", "County Road 5"). Found in batch 4
+    /// (2026-12-30): with no county class, the Wildwood row on CR 470
+    /// (fra:625284K) could not match the county road the leg follows.
+    County,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -40,6 +44,7 @@ impl std::fmt::Display for RouteRef {
             RouteClass::Us => "US",
             RouteClass::State => "ST",
             RouteClass::Bare => "HWY",
+            RouteClass::County => "CR",
         };
         write!(f, "{class}-{}", self.number)?;
         if !self.modifier.is_empty() {
@@ -67,6 +72,7 @@ fn class_of(word: &str) -> Option<RouteClass> {
         | "NJ" | "NM" | "NY" | "NC" | "ND" | "OH" | "OR" | "PA" | "RI" | "SC" | "TN" | "UT"
         | "VT" | "VA" | "WA" | "WV" | "WI" | "MNTH" | "TH" => RouteClass::State,
         "HWY" | "HIGHWAY" | "HY" | "HGWY" | "ROUTE" | "RT" => RouteClass::Bare,
+        "CR" | "CNTY" | "COUNTY" => RouteClass::County,
         _ => return None,
     })
 }
@@ -76,7 +82,7 @@ fn class_of(word: &str) -> Option<RouteClass> {
 fn is_filler(word: &str) -> bool {
     matches!(
         word,
-        "HWY" | "HIGHWAY" | "HY" | "ROUTE" | "RT" | "RTE" | "NO" | "#"
+        "HWY" | "HIGHWAY" | "HY" | "ROUTE" | "RT" | "RTE" | "NO" | "#" | "RD" | "ROAD"
     )
 }
 
@@ -613,6 +619,28 @@ fn way_matches_raw(road: &RoadAt, way_ref: &str, way_name: &str, canadian: bool)
 
 #[cfg(test)]
 mod tests {
+    /// A county road is its own class, however the row writes it, and a
+    /// county road matches the same county road the leg follows (Wildwood,
+    /// fra:625284K on CR 470). "CO" stays Colorado's state prefix.
+    #[test]
+    fn a_county_road_matches_by_its_number() {
+        use super::*;
+        let county = |n: &str| RouteRef {
+            class: RouteClass::County,
+            number: n.into(),
+            modifier: String::new(),
+        };
+        for text in ["CR 470", "CR-470", "CR470", "County Road 470", "CNTY 470"] {
+            assert!(parse_refs(text).contains(&county("470")), "{text}");
+        }
+        assert!(!parse_refs("CO 470").contains(&county("470")));
+        let mut road = RoadAt::default();
+        road.add_ref_text("CR 470");
+        assert!(road_matches(&road, "CR470", "CR-470").matched());
+        assert!(!road_matches(&road, "CR471", "").matched());
+        assert_eq!(county("470").to_string(), "CR-470");
+    }
+
     #[test]
     fn a_frontage_road_never_matches_its_freeway_by_ref() {
         use super::*;

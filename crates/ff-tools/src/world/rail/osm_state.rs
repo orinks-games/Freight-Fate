@@ -569,8 +569,10 @@ pub fn confirm_other_carriageways(results: &mut BTreeMap<String, LegRail>, readi
             // crossing stays where this carriageway meets the track.
             // Only where the map shows the road divided here (director,
             // 2026-12-30): two one-way ways of one road.
-            let carriageway =
-                c.divided && blocking.contains(&c.id) && matches!(reading, Some(Some(_)));
+            let carriageway = !c.drawn_off
+                && c.divided
+                && blocking.contains(&c.id)
+                && matches!(reading, Some(Some(_)));
             if !carriageway {
                 // The track drawn off, not the road: the map's node at the
                 // record places the crossing.
@@ -592,7 +594,12 @@ pub fn confirm_other_carriageways(results: &mut BTreeMap<String, LegRail>, readi
                     return true;
                 }
             }
-            let why = if !blocking.contains(&c.id) {
+            let why = if c.drawn_off {
+                format!(
+                    "the federal track is drawn off, and the leg's line does not cross the map's \
+                     track through a level crossing within {NODE_AT_RECORD_M:.0} m of the record"
+                )
+            } else if !blocking.contains(&c.id) {
                 "by the other carriageway, and it blocks neither".to_string()
             } else if !c.divided {
                 "by the other carriageway, but the map shows no divided road here, and the leg's \

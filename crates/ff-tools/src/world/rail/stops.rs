@@ -14,9 +14,14 @@
 //!   Kalamazoo Avenue, not the one on East Water Street, which is nearer
 //!   the record);
 //! * the stop is the place on the leg's line nearest that node, looked for
-//!   only within [`PASS_MI`] of the first place, so a line that passes the
-//!   same crossing twice keeps the pass it had (Presque Isle, fra:051068D
-//!   on Madawaska to Bangor, passed at miles 58.97 and 59.48).
+//!   only within [`PASS_MI`] of one pass of the line.
+//!
+//! A line that passes the same crossing twice attaches the record to the
+//! first pass the truck meets (director, 2026-12-30): Topeka to Lawrence,
+//! fra:813842U, first placed at mile 23.31, moves to its first pass near
+//! mile 19.0. Presque Isle (fra:051068D on Madawaska to Bangor, passed at
+//! miles 58.97 and 59.48) already sat on its first pass. A second pass is
+//! often a fault in the route itself, so the reports list every one.
 //!
 //! With no node, the stop stays where the line crosses the track. A record
 //! by the other carriageway keeps the place its own rule gave it. Then the
@@ -176,15 +181,20 @@ pub fn place(
         }
         let own = own_node(route, c.at_mi, &nodes(c.line.probe));
         let target = own.unwrap_or(c.line.probe);
-        let Some((mi, off_m)) = project_near(route, target, c.at_mi) else {
+        // A record by the other carriageway lies 60 to 150 m off by the
+        // rule that placed it (`CARRIAGEWAY_LEVEL_M`): it keeps its place.
+        if own.is_none() && c.other_carriageway {
+            continue;
+        }
+        // The first pass the truck meets.
+        let first = other_passes(route, target, c.at_mi)
+            .into_iter()
+            .fold(c.at_mi, f64::min);
+        let looped = first < c.at_mi;
+        let Some((mi, off_m)) = project_near(route, target, first) else {
             continue;
         };
-        if own.is_none() {
-            // A record by the other carriageway lies 60 to 150 m off by
-            // the rule that placed it (`CARRIAGEWAY_LEVEL_M`).
-            if c.other_carriageway {
-                continue;
-            }
+        if own.is_none() && !looped {
             let along = (mi - c.at_mi).abs() * M_PER_MI;
             if along > STOP_M {
                 far.push((c.id.clone(), along));
@@ -308,12 +318,9 @@ mod tests {
         assert_eq!(other_passes(&r, node, 0.5), vec![1.51]);
     }
 
-    #[test]
-    fn a_stop_far_from_its_record_is_named() {
-        let r = line();
-        let deg_mi = 1.0 / (69.172 * 40f64.to_radians().cos());
+    /// A crossing with no node, its record at `probe`, placed at `at_mi`.
+    fn crossing(at_mi: f64, probe: (f64, f64)) -> CrossingOut {
         use super::super::export::Confidence::Read;
-        // No node; the record lies at mile 0.6, 161 m on.
         let line = super::super::matching::LineOut {
             segment: "narn:1".into(),
             traffic: "freight",
@@ -330,12 +337,12 @@ mod tests {
             speed_mph: 20.0,
             speed_kind: Read,
             operator: String::new(),
-            probe: (40.0, -100.0 + 0.6 * deg_mi),
+            probe,
             conflict: None,
             track: String::new(),
         };
-        let mut c = CrossingOut {
-            at_mi: 0.5,
+        CrossingOut {
+            at_mi,
             id: "fra:000001A".into(),
             warning: "gates",
             horn: "sounded",
@@ -344,16 +351,42 @@ mod tests {
             road: String::new(),
             matched: String::new(),
             other_carriageway: false,
+            drawn_off: false,
             divided: false,
             conflict: None,
             weak: None,
             cross_at: (0.0, 0.0),
             near_road: Vec::new(),
             near_road_mi: Vec::new(),
-        };
+        }
+    }
+
+    #[test]
+    fn a_stop_far_from_its_record_is_named() {
+        let r = line();
+        let deg_mi = 1.0 / (69.172 * 40f64.to_radians().cos());
+        // No node; the record lies at mile 0.6, 161 m on.
+        let mut c = crossing(0.5, (40.0, -100.0 + 0.6 * deg_mi));
         let (moved, far) = place(&r, std::slice::from_mut(&mut c), &|_| Vec::new());
         assert!(moved.is_empty());
         assert_eq!(far.len(), 1, "{far:?}");
         assert_eq!(c.conflict.as_deref(), Some("stop_far_from_record"));
+    }
+
+    #[test]
+    fn a_looping_line_attaches_to_the_first_pass() {
+        let r = line();
+        let deg_mi = 1.0 / (69.172 * 40f64.to_radians().cos());
+        // The record 1 m south of mile 0.5, first placed on the return
+        // pass near mile 1.51: it moves to the pass the truck meets first.
+        let mut c = crossing(1.51, (40.0 - 1.0 / 111_320.0, -100.0 + 0.5 * deg_mi));
+        let (moved, far) = place(&r, std::slice::from_mut(&mut c), &|_| Vec::new());
+        assert!(far.is_empty(), "{far:?}");
+        assert_eq!(moved.len(), 1, "{moved:?}");
+        assert!((c.at_mi - 0.5).abs() < 0.005, "{}", c.at_mi);
+        // Already on its first pass: it stays.
+        let mut c = crossing(0.5, (40.0 - 1.0 / 111_320.0, -100.0 + 0.5 * deg_mi));
+        let (moved, _) = place(&r, std::slice::from_mut(&mut c), &|_| Vec::new());
+        assert!(moved.is_empty(), "{moved:?}");
     }
 }

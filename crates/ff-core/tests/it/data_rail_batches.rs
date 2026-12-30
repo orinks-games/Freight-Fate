@@ -392,6 +392,8 @@ fn stops_sit_at_the_crossing_node() {
         ("vincennes_in_us", "evansville_in_us", "fra:539796S", 48.12),
         ("madawaska_me_us", "bangor_me_us", "fra:051068D", 58.97),
         ("jackson_mi_us", "kalamazoo_mi_us", "fra:544052V", 65.14),
+        // The first pass the truck meets, not the return pass at 23.31.
+        ("topeka_ks_us", "lawrence_ks_us", "fra:813842U", 18.97),
     ] {
         let r = rail(a, b);
         let at: Vec<f64> = r
@@ -445,4 +447,41 @@ fn batch_4_norfolk_southern_beside_the_road_out_of_americus() {
         .find(|b| b.from_mi < 6.5 && b.to_mi > 10.0 && b.line.operator == "NS")
         .unwrap_or_else(|| panic!("{:?}", r.beside));
     assert!(b.line.trains_day + b.line.trains_night > 0.0);
+}
+
+/// Batch 4 review. County Road 470 crosses CSX's Wildwood line at grade
+/// with gates: a county road is a road class of its own, so the row's
+/// CR470 matches the CR 470 the leg follows.
+#[test]
+fn batch_4_wildwood_county_road_470_crossing_blocks() {
+    let r = rail("lakeland_fl_us", "ocala_fl_us");
+    let c = r
+        .crossings
+        .iter()
+        .find(|c| c.id == "fra:625284K")
+        .expect("fra:625284K");
+    assert!((c.at_mi - 55.55).abs() < 0.05, "{c:?}");
+    assert_eq!(c.line.trains_day + c.line.trains_night, 6.0);
+    assert_eq!(c.line.operator, "CSXT");
+}
+
+/// Batch 4 review. Broad Street in New Bern blocks from Greenville too:
+/// the federal track is drawn 149 m off there, so the map's track through
+/// the record's own level crossing node places it, as on the legs from
+/// Fayetteville and Morehead City.
+#[test]
+fn batch_4_new_bern_broad_street_blocks_on_every_leg() {
+    for (a, mi) in [
+        ("greenville_nc_us", 57.83),
+        ("fayetteville_nc_us", 133.84),
+        ("morehead_city_nc_us", 40.84),
+    ] {
+        let r = rail(a, "new_bern_nc_us");
+        let c = r
+            .crossings
+            .iter()
+            .find(|c| c.id == "fra:722701H")
+            .unwrap_or_else(|| panic!("fra:722701H from {a}"));
+        assert!((c.at_mi - mi).abs() < 0.05, "{a}: {c:?}");
+    }
 }
