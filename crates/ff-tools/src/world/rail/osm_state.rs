@@ -15,14 +15,14 @@
 //! come from the OpenStreetMap API (`/api/0.6/map.json`, about 70 m square
 //! around the place), ODbL.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 
 use super::geom::{dist, nearest_on, Plane};
-use super::matching::{LegRail, LineOut};
+use super::matching::{CrossingOut, LegRail, LineOut};
 use crate::http;
 use crate::util::{self, Result};
 
@@ -66,7 +66,27 @@ pub struct Readings {
     /// lies within [`LEVEL_CROSSING_M`].
     #[serde(default)]
     pub level_crossings: BTreeMap<String, Option<f64>>,
+    /// `"<lat>,<lon>"` of a record by the other carriageway of a divided
+    /// road to every `railway=level_crossing` node within
+    /// [`CARRIAGEWAY_RECORD_M`] of it, `[lat, lon]`.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub level_nodes: BTreeMap<String, Vec<[f64; 2]>>,
 }
+
+/// The director's reach (2026-12-30): a record blocks the other
+/// carriageway only through a level crossing node this close to it.
+pub const CARRIAGEWAY_RECORD_M: f64 = 150.0;
+/// A level crossing node this close to a carriageway's line is on that
+/// carriageway. CALIBRATED on the four divided-highway records the rule
+/// reaches in NE, KS and SK (tc:1322, tc:17694, tc:47561, tc:12603): nodes
+/// on the leg's own carriageway lie 2.0, 6.4, 15.4 and 21.0 m from the
+/// leg's line (the archived line is simplified), nodes on the other
+/// carriageway 46.8, 61.3 and 81.9 m. 30 m falls in that gap.
+pub const ON_CARRIAGEWAY_M: f64 = 30.0;
+/// And this close to where the carriageway crosses the record's track, so
+/// it is that track's crossing: the crossing tolerance, since the federal
+/// line is drawn 30 to 46 m off the real track at those three places.
+pub const SAME_TRACK_CROSSING_M: f64 = 60.0;
 
 /// A Canadian crossing blocks only where OpenStreetMap has a level crossing
 /// this close to the inventory's row (director's rule, 2026-12-30).
@@ -196,6 +216,82 @@ pub fn fetch_level_crossings(
     Ok(asked)
 }
 
+/// Ask OpenStreetMap for the level crossing nodes within
+/// [`CARRIAGEWAY_RECORD_M`] of each place not yet read.
+pub fn fetch_level_nodes(places: &[(f64, f64)], into: &mut Readings, today: &str) -> Result<usize> {
+    let agent = http::agent(Some(Duration::from_secs(60)));
+    let half = CARRIAGEWAY_RECORD_M / 111_000.0 * 1.1;
+    let mut asked = 0;
+    for &p in places {
+        let k = key(p);
+        if into.level_nodes.contains_key(&k) {
+            continue;
+        }
+        let dlon = half / p.0.to_radians().cos().max(0.05);
+        let url = format!(
+            "https://api.openstreetmap.org/api/0.6/map.json?bbox={:.6},{:.6},{:.6},{:.6}",
+            p.1 - dlon,
+            p.0 - half,
+            p.1 + dlon,
+            p.0 + half
+        );
+        let r = http::request(
+            &agent,
+            "GET",
+            &url,
+            &[("User-Agent", "ff-tools rail-layer")],
+            None,
+        )?;
+        if r.status != 200 {
+            return Err(format!(
+                "the OpenStreetMap API answered {} for {url}",
+                r.status
+            ));
+        }
+        let v: serde_json::Value = serde_json::from_slice(&r.body).map_err(|e| e.to_string())?;
+        into.level_nodes.insert(k, read_level_nodes(&v, p));
+        asked += 1;
+        std::thread::sleep(Duration::from_millis(300));
+    }
+    if asked > 0 {
+        into.read = today.to_string();
+    }
+    Ok(asked)
+}
+
+fn read_level_nodes(v: &serde_json::Value, p: (f64, f64)) -> Vec<[f64; 2]> {
+    let plane = Plane::around(&[p]);
+    let here = plane.xy(p.0, p.1);
+    let mut out: Vec<[f64; 2]> = v
+        .get("elements")
+        .and_then(|e| e.as_array())
+        .into_iter()
+        .flatten()
+        .filter(|e| e["type"] == "node" && e["tags"]["railway"] == "level_crossing")
+        .filter_map(|e| Some([e["lat"].as_f64()?, e["lon"].as_f64()?]))
+        .filter(|q| dist(plane.xy(q[0], q[1]), here) <= CARRIAGEWAY_RECORD_M)
+        .collect();
+    out.sort_by(|a, b| a[0].total_cmp(&b[0]).then(a[1].total_cmp(&b[1])));
+    out
+}
+
+/// The level crossing node on this carriageway, at its crossing of the
+/// record's track: `(metres from the carriageway, metres from that
+/// crossing)` of the nearest such node.
+fn node_on_carriageway(nodes: &[[f64; 2]], c: &CrossingOut) -> Option<(f64, f64)> {
+    let plane = Plane::around(&c.near_road);
+    let line: Vec<(f64, f64)> = c.near_road.iter().map(|q| plane.xy(q.0, q.1)).collect();
+    let at = plane.xy(c.cross_at.0, c.cross_at.1);
+    nodes
+        .iter()
+        .map(|q| {
+            let xy = plane.xy(q[0], q[1]);
+            (nearest_on(&line, xy).0, dist(xy, at))
+        })
+        .filter(|(on, near)| *on <= ON_CARRIAGEWAY_M && *near <= SAME_TRACK_CROSSING_M)
+        .min_by(|a, b| a.1.total_cmp(&b.1))
+}
+
 /// Metres to the nearest `railway=level_crossing` node within
 /// [`LEVEL_CROSSING_M`].
 fn read_level_crossing(v: &serde_json::Value, p: (f64, f64)) -> Option<f64> {
@@ -218,6 +314,75 @@ pub fn tc_places(r: &LegRail) -> Vec<(f64, f64)> {
         .filter(|c| c.id.starts_with("tc:"))
         .map(|c| c.line.probe)
         .collect()
+}
+
+/// Where a record by the other carriageway would block this one: the
+/// record, around which the level crossing nodes are read.
+pub fn carriageway_places(r: &LegRail) -> Vec<(f64, f64)> {
+    r.crossings
+        .iter()
+        .filter(|c| c.other_carriageway)
+        .map(|c| c.line.probe)
+        .collect()
+}
+
+/// Keep a record by the other carriageway of a divided road only where it
+/// blocks that carriageway (a kept crossing on another leg) and
+/// OpenStreetMap has a level crossing node on this one, at its crossing of
+/// the record's track, within [`CARRIAGEWAY_RECORD_M`] of the record
+/// (director's rule, 2026-12-30). Two sources still: the record and the
+/// map.
+pub fn confirm_other_carriageways(results: &mut BTreeMap<String, LegRail>, readings: &Readings) {
+    let blocking: BTreeSet<String> = results
+        .values()
+        .flat_map(|r| r.crossings.iter())
+        .filter(|c| !c.other_carriageway)
+        .map(|c| c.id.clone())
+        .collect();
+    for r in results.values_mut() {
+        let mut notes: Vec<(String, String)> = Vec::new();
+        r.crossings.retain_mut(|c| {
+            if !c.other_carriageway {
+                return true;
+            }
+            let reading = readings
+                .level_nodes
+                .get(&key(c.line.probe))
+                .map(|n| node_on_carriageway(n, c));
+            let why = if !blocking.contains(&c.id) {
+                "by the other carriageway, and it blocks neither".to_string()
+            } else {
+                match reading {
+                    None => "OpenStreetMap not read here yet (pass --fetch-osm-railway)".into(),
+                    Some(Some((on, near))) => {
+                        c.matched = format!(
+                            "{}; it blocks the other carriageway, and OpenStreetMap has a level \
+                             crossing on this one, {on:.0} m from its line and {near:.0} m from \
+                             where it meets the record's track (read)",
+                            c.matched
+                        );
+                        return true;
+                    }
+                    Some(None) => format!(
+                        "by the other carriageway; OpenStreetMap has no level crossing on this \
+                         one within {CARRIAGEWAY_RECORD_M:.0} m of the record"
+                    ),
+                }
+            };
+            notes.push((c.id.clone(), why));
+            false
+        });
+        for (id, why) in notes {
+            if let Some(row) = r
+                .rows
+                .iter_mut()
+                .find(|row| row.id == id && row.verdict == "crossing")
+            {
+                row.verdict = "left off";
+                row.reason = why;
+            }
+        }
+    }
 }
 
 /// Take off every Transport Canada crossing that OpenStreetMap does not

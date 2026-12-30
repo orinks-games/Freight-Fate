@@ -163,12 +163,81 @@ pub fn parse_refs(text: &str) -> BTreeSet<RouteRef> {
     out
 }
 
+/// The same refs, read the way a Transport Canada row writes them: a
+/// number after `&` or `/` keeps the class before it ("Hwy 6 & 16" is
+/// highways 6 and 16). Only for Canadian records: a United States record's
+/// lone number stays a county code.
+pub fn parse_refs_ca(text: &str) -> BTreeSet<RouteRef> {
+    let mut out = parse_refs(text);
+    let w = words(text);
+    let mut last: Option<RouteClass> = None;
+    for (i, word) in w.iter().enumerate() {
+        if let Some(c) = class_of(word) {
+            last = Some(c);
+        } else if word.chars().all(|c| c.is_ascii_digit()) {
+            let after_list = i > 0 && w[i - 1] == "/";
+            let number = word.trim_start_matches('0');
+            if let (true, Some(class), false) = (after_list, last, number.is_empty()) {
+                out.insert(RouteRef {
+                    class,
+                    number: number.to_string(),
+                    modifier: String::new(),
+                });
+            }
+        } else if word != "/" && !is_filler(word) {
+            last = None;
+        }
+    }
+    out
+}
+
+/// A Canadian way's `ref` tag: OpenStreetMap writes provincial highways as
+/// bare numbers ("6;39", "16;20"), so each bare number is a highway number
+/// here. Never used on a United States way.
+pub fn parse_way_ref_ca(text: &str) -> BTreeSet<RouteRef> {
+    let mut out = parse_refs(text);
+    for part in text.split(';') {
+        let t = part.trim();
+        let number = t.trim_start_matches('0');
+        if !t.is_empty() && t.chars().all(|c| c.is_ascii_digit()) && !number.is_empty() {
+            out.insert(RouteRef {
+                class: RouteClass::Bare,
+                number: number.to_string(),
+                modifier: String::new(),
+            });
+        }
+    }
+    out
+}
+
+/// Words that say which carriageway, not which road: "EB", "W/B",
+/// "Eastbound", "Lanes".
+fn is_carriageway_word(w: &str) -> bool {
+    matches!(
+        w,
+        "EB" | "WB"
+            | "NB"
+            | "SB"
+            | "EASTBOUND"
+            | "WESTBOUND"
+            | "NORTHBOUND"
+            | "SOUTHBOUND"
+            | "LANES"
+    )
+}
+
 /// A street name folded for comparison: upper case, no punctuation, the
-/// common suffixes and directions abbreviated.
+/// common suffixes and directions abbreviated, and the words that only say
+/// which carriageway left out ("Eb. Ring Rd" and "Ring Road E/B Lanes" are
+/// both RING RD).
 pub fn fold_name(text: &str) -> String {
-    let w: Vec<String> = text
+    let mut t = text.to_ascii_uppercase();
+    for d in ["E/B", "W/B", "N/B", "S/B"] {
+        t = t.replace(d, &d.replace('/', ""));
+    }
+    let w: Vec<String> = t
         .split(|c: char| !c.is_ascii_alphanumeric())
-        .filter(|s| !s.is_empty())
+        .filter(|s| !s.is_empty() && !is_carriageway_word(s))
         .map(|s| {
             let up = s.to_ascii_uppercase();
             match up.as_str() {
@@ -234,9 +303,17 @@ impl RoadAt {
         self.refs.extend(parse_refs(text));
     }
 
+    /// A Canadian way's `ref` tag (see [`parse_way_ref_ca`]).
+    pub fn add_way_ref_ca(&mut self, text: &str) {
+        self.refs.extend(parse_way_ref_ca(text));
+    }
+
+    /// A name, or several written "A / B" ("Hwy 16 / Yellowhead Highway").
     pub fn add_name(&mut self, text: &str) {
-        if !is_placeholder(text) {
-            self.names.insert(fold_name(text));
+        for part in std::iter::once(text).chain(text.split(" / ")) {
+            if !is_placeholder(part) {
+                self.names.insert(fold_name(part));
+            }
         }
         // A name that is itself a route ("US Highway 77") is a ref too.
         self.refs.extend(parse_refs(text));
@@ -271,9 +348,22 @@ impl RoadMatch {
 }
 
 /// Whether a record's road (its ref and name text) is the road at a place.
+#[cfg(test)]
 pub fn road_matches(road: &RoadAt, record_ref: &str, record_name: &str) -> RoadMatch {
-    let mut theirs = parse_refs(record_ref);
-    theirs.extend(parse_refs(record_name));
+    road_matches_in(road, record_ref, record_name, false)
+}
+
+/// [`road_matches`], with a Canadian record's refs read by
+/// [`parse_refs_ca`] when `canadian`.
+pub fn road_matches_in(
+    road: &RoadAt,
+    record_ref: &str,
+    record_name: &str,
+    canadian: bool,
+) -> RoadMatch {
+    let parse = if canadian { parse_refs_ca } else { parse_refs };
+    let mut theirs = parse(record_ref);
+    theirs.extend(parse(record_name));
     for r in &theirs {
         if r.class == RouteClass::Bare {
             continue;
@@ -358,5 +448,59 @@ mod tests {
         );
         // A business route is a different road.
         assert!(!road_matches(&road, "US 30 BUS", "").matched());
+    }
+
+    /// The Saskatchewan records the review found left off, each with the
+    /// OpenStreetMap tags of the way the leg drives there.
+    #[test]
+    fn canadian_bare_refs_and_carriageway_words_find_the_legs_own_road() {
+        let ca_way = |reference: &str, name: &str, leg: &str| {
+            let mut road = RoadAt::default();
+            road.add_ref_text(leg);
+            road.add_name(leg);
+            road.add_way_ref_ca(reference);
+            road.add_name(name);
+            road
+        };
+        // tc:26883, Weyburn to Regina mile 43.95: the way is ref "6;39".
+        let road = ca_way("6;39", "CanAm Highway", "Hwy 39");
+        assert!(road_matches_in(&road, "Hwy 6", "Hwy 6", true).matched());
+        // tc:28683, Saskatoon to Yorkton mile 103: ref "16;20", and the
+        // row names two highways.
+        let road = ca_way(
+            "16;20",
+            "Trans Canada Highway: Yellowhead Route",
+            "Hwy 16 / Yellowhead Highway",
+        );
+        assert_eq!(
+            parse_refs_ca("Hwy 6 & 16")
+                .iter()
+                .map(|r| r.to_string())
+                .collect::<Vec<_>>(),
+            vec!["HWY-16", "HWY-6"]
+        );
+        assert!(road_matches_in(&road, "Hwy 6 & 16", "Hwy 6 & 16", true).matched());
+        // tc:45060, Saskatoon to Yorkton mile 15.73: the leg is named
+        // "Hwy 16 / Yellowhead Highway".
+        let road = ca_way(
+            "16",
+            "Trans Canada Highway: Yellowhead Route",
+            "Hwy 16 / Yellowhead Highway",
+        );
+        assert!(road_matches_in(&road, "", "Yellowhead Hwy", true).matched());
+        // tc:34404, tc:34405, tc:34406 on Regina's Ring Road.
+        let road = ca_way("", "Ring Road", "Hwy 11");
+        for name in ["Eb. Ring Rd", "Ring Road E/B Lanes", "Wb. Ring Rd"] {
+            assert!(road_matches_in(&road, "", name, true).matched(), "{name}");
+        }
+    }
+
+    #[test]
+    fn a_united_states_lone_number_is_still_not_a_route() {
+        assert!(refs("6051").is_empty());
+        assert_eq!(refs("Hwy 6 & 16"), vec!["HWY-6"]);
+        let mut road = RoadAt::default();
+        road.add_ref_text("US 30;NE 92");
+        assert!(!road_matches(&road, "", "Road 92").matched());
     }
 }

@@ -24,3 +24,4 @@ mod settle_tests;
 pub mod tc;
 #[cfg(test)]
 mod tests;
+pub mod way_tags;
