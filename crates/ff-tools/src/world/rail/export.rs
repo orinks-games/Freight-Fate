@@ -241,6 +241,10 @@ pub struct Road {
     pub class: Option<String>,
     #[serde(default)]
     pub osm_way: Option<i64>,
+    /// Every OpenStreetMap way of the road at the crossing (Locomotive's
+    /// `osm_way_ids` and `other_osm_way_ids`, 1.3.0).
+    #[serde(default)]
+    pub osm_ways: Vec<i64>,
 }
 
 impl Road {
@@ -299,6 +303,37 @@ pub struct Crossing {
     /// found on a bridge or in a tunnel of its own track.
     #[serde(default)]
     pub note: Option<String>,
+    /// The map's level crossing linked to this federal row (Locomotive's
+    /// export 1.3.0): its road and what its tags say. Not stored.
+    #[serde(skip)]
+    pub map: Option<MapSide>,
+}
+
+/// A Locomotive level crossing as the second source of a federal row.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct MapSide {
+    pub id: String,
+    pub road: Road,
+    /// `gates`, `lights` or `passive` from its group's warning tags, or
+    /// none where the tags leave it open.
+    pub warning: Option<&'static str>,
+    pub osm_node: Option<i64>,
+    /// Where it stands, `(lat, lon)`: within 1 m of its node.
+    pub at: (f64, f64),
+    /// Linked by the DOT number in its tags, not by place.
+    pub by_number: bool,
+}
+
+impl MapSide {
+    /// Whether the map says which road this is: ways or a route number.
+    pub fn names_road(&self) -> bool {
+        !self.road.osm_ways.is_empty()
+            || self
+                .road
+                .reference
+                .as_deref()
+                .is_some_and(|r| !r.trim().is_empty())
+    }
 }
 
 fn yes() -> bool {

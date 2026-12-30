@@ -10,13 +10,19 @@ use serde_json::json;
 use sha2::{Digest, Sha256};
 
 use super::export::{read_region, Confidence, Export, Position, Traffic};
-use super::locomotive::{add_federal, read_locomotive, Report};
+use super::federal_link::add_federal;
+use super::locomotive::{read_locomotive, Report};
 use super::matching::{match_leg, Index};
 use super::roads::RoadAt;
 use crate::world::layers::Route;
 use crate::world::osm::geo::{LegLine, M_PER_MI};
 
-fn track(id: &str, line: Vec<[f64; 2]>, traffic: &str, usage: &str) -> serde_json::Value {
+pub(super) fn track(
+    id: &str,
+    line: Vec<[f64; 2]>,
+    traffic: &str,
+    usage: &str,
+) -> serde_json::Value {
     json!({
         "id": format!("ovs:{id}"),
         "segment_id": id,
@@ -43,11 +49,11 @@ fn track(id: &str, line: Vec<[f64; 2]>, traffic: &str, usage: &str) -> serde_jso
 }
 
 /// A track crossing the road from south to north at `lon`.
-fn across(id: &str, lon: f64, traffic: &str) -> serde_json::Value {
+pub(super) fn across(id: &str, lon: f64, traffic: &str) -> serde_json::Value {
     track(id, vec![[0.49, lon], [0.51, lon]], traffic, "main")
 }
 
-fn level(id: &str, lon: f64, seg: &str, class: &str) -> serde_json::Value {
+pub(super) fn level(id: &str, lon: f64, seg: &str, class: &str) -> serde_json::Value {
     json!({
         "id": format!("ovc:{id}"), "group": format!("ovc:{id}"), "kind": "level",
         "lat": 0.5, "lon": lon, "country": "ZZ",
@@ -70,7 +76,7 @@ fn gz(lines: &[serde_json::Value]) -> Vec<u8> {
     e.finish().unwrap()
 }
 
-fn write_export(
+pub(super) fn write_export(
     dir: &Path,
     version: &str,
     segments: &[serde_json::Value],
@@ -142,7 +148,7 @@ fn sample() -> (
     (dir, segments, crossings)
 }
 
-fn road() -> Route {
+pub(super) fn road() -> Route {
     let pts: Vec<(f64, f64)> = (0..=100).map(|i| (0.5, 0.50 + i as f64 * 0.001)).collect();
     let line = LegLine::new(pts);
     let miles = line.length_m() / M_PER_MI;
@@ -366,7 +372,9 @@ fn version_1_1_separation_kinds_are_read_and_never_block() {
         Traffic::OutOfUse,
         "rail.state disused"
     );
-    assert_eq!(seg("ovs:ev").traffic_kind, Confidence::Read);
+    // Evidence is assumed for now (director, 2026-12-30), its confidence
+    // still kept.
+    assert_eq!(seg("ovs:ev").traffic_kind, Confidence::Assumed);
     assert_eq!(seg("ovs:ev").traffic_confidence.as_deref(), Some("high"));
     assert_eq!(seg("ovs:ro").traffic_kind, Confidence::Assumed, "tagged");
 

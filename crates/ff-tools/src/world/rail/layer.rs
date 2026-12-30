@@ -138,6 +138,7 @@ pub fn road_at(
     }
     for &(a, b, w) in ways {
         if a - 0.2 <= mile && mile <= b + 0.2 {
+            road.ways.insert(w);
             if let Some(t) = tags.get(&w) {
                 let mid = (a + b) / 2.0;
                 if canada.iter().any(|&(f, t)| f <= mid && mid <= t) {
@@ -478,7 +479,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             let (mut e, mut report) = super::locomotive::read_locomotive(dir)?;
             if let Some(fed) = args.value("federal") {
                 let f = read_export(Path::new(fed), options)?;
-                super::locomotive::add_federal(&mut e, &f, &mut report);
+                super::federal_link::add_federal(&mut e, &f, &mut report);
             }
             print_locomotive(dir, &report);
             if let Some(path) = args.value("table") {
@@ -606,6 +607,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         .path("osm-railway")
         .unwrap_or_else(osm_state::default_path);
     let mut readings = osm_state::load(&state_path);
+    let mapped = osm_state::from_export(&results, &export);
     if args.flag("fetch-osm-railway") {
         let mut places: Vec<(f64, f64)> = results.values().flat_map(osm_state::places).collect();
         places.sort_by_key(|p| osm_state::key(*p));
@@ -619,7 +621,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
             &mut readings,
             &chrono::Utc::now().format("%Y-%m-%d").to_string(),
         )?;
-        let mut tc: Vec<(f64, f64)> = results.values().flat_map(osm_state::tc_places).collect();
+        let mut tc: Vec<(f64, f64)> = results
+            .values()
+            .flat_map(osm_state::tc_places)
+            .filter(|p| !mapped.level_crossings.contains_key(&osm_state::key(*p)))
+            .collect();
         tc.sort_by_key(|p| osm_state::key(*p));
         tc.dedup_by(|a, b| osm_state::key(*a) == osm_state::key(*b));
         let m = osm_state::fetch_level_crossings(
@@ -630,6 +636,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let mut far: Vec<(f64, f64)> = results
             .values()
             .flat_map(osm_state::carriageway_places)
+            .filter(|p| !mapped.level_nodes.contains_key(&osm_state::key(*p)))
             .collect();
         far.sort_by_key(|p| osm_state::key(*p));
         far.dedup_by(|a, b| osm_state::key(*a) == osm_state::key(*b));
@@ -651,6 +658,17 @@ pub fn main(argv: &[String]) -> Result<i32> {
         readings.points.len(),
         state_path.display()
     );
+    // The export's own node and track readings, in memory only: the kept
+    // file holds what we read ourselves.
+    println!(
+        "OpenStreetMap readings the export spares: {} track places, {} level crossings at \
+         Transport Canada rows, {} records by the other carriageway",
+        mapped.track_places,
+        mapped.level_crossings.len(),
+        mapped.level_nodes.len()
+    );
+    readings.level_crossings.extend(mapped.level_crossings);
+    readings.level_nodes.extend(mapped.level_nodes);
     for result in results.values_mut() {
         for (rec, reason) in osm_state::screen_level_crossings(result, &readings) {
             if let Some(row) = result
@@ -795,6 +813,17 @@ pub fn main(argv: &[String]) -> Result<i32> {
 fn print_locomotive(dir: &Path, r: &super::locomotive::Report) {
     let mut traffic: Vec<_> = r.traffic.iter().collect();
     traffic.sort();
+    println!(
+        "  1.3.0: {} level crossings with a DOT number, {} with a warning the tags settle, {} \
+         with an OpenStreetMap node; federal rows paired with the map's level crossing: {} by \
+         DOT number, {} by place; warning disagrees at {} (federal kept)",
+        r.dot_numbers,
+        r.warning_tagged,
+        r.osm_nodes,
+        r.linked_by_number,
+        r.linked_by_place,
+        r.warning_disagrees.len()
+    );
     let mut left: Vec<_> = r.left_out.iter().collect();
     left.sort();
     println!(
@@ -865,6 +894,9 @@ fn locomotive_tables(r: &super::locomotive::Report) -> String {
             "level on {}\t{id}\t{lat:.6},{lon:.6}\t\t\t\n",
             if *over { "bridge" } else { "tunnel" }
         ));
+    }
+    for (fid, mid, fed, map) in &r.warning_disagrees {
+        t.push_str(&format!("warning\t{fid}\t{map}\t{fed}\t{mid}\tfederal\n"));
     }
     t
 }
