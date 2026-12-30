@@ -10,7 +10,7 @@ use super::trains::route::RouteRail;
 use super::trains::scene::{Event, SoundScene};
 use super::trains::schedule;
 use super::trains::signal::CrossingSignal;
-use super::trains::sim::{RailEvent, RailInput, RailSim, RailStatus, TrainsMode};
+use super::trains::sim::{RailEvent, RailInput, RailSim, RailStatus};
 use super::trains::train::Consist;
 use super::trip::Trip;
 
@@ -23,7 +23,6 @@ pub use super::trains::schedule::ENFORCEMENT_CLEAR_S;
 #[derive(Debug, Clone)]
 pub struct TripTrains {
     pub sim: RailSim,
-    pub mode: TrainsMode,
     /// Events since the game last took them.
     pub events: Vec<RailEvent>,
     /// Real seconds since a booth, a scale stop or a police stop was last
@@ -35,7 +34,6 @@ impl Default for TripTrains {
     fn default() -> Self {
         TripTrains {
             sim: RailSim::default(),
-            mode: TrainsMode::default(),
             events: Vec::new(),
             // No booth or stop behind a trip that has only begun. At zero,
             // every trip's first two minutes read as just past one.
@@ -80,21 +78,14 @@ impl Trip {
             .place(self.position_mi, self.truck.speed_mph());
     }
 
-    pub fn set_trains_mode(&mut self, mode: TrainsMode) {
-        self.trains.mode = mode;
-    }
-
     /// The truck must hold short of a crossing: the assists stop for it as
     /// for a red light, and the clock runs real.
     pub fn rail_holding(&self) -> bool {
-        self.trains.mode == TrainsMode::On && self.trains.sim.holding()
+        self.trains.sim.holding()
     }
 
     /// The route mile to stop at while a crossing holds the truck.
     pub fn rail_stop_at_mi(&self) -> Option<f64> {
-        if self.trains.mode != TrainsMode::On {
-            return None;
-        }
         self.trains.sim.stop_at_mi()
     }
 
@@ -228,7 +219,6 @@ impl Trip {
             position_mi: self.position_mi,
             speed_mph: self.truck.speed_mph(),
             hour: self.local_hour(),
-            mode: self.trains.mode,
             enforcement_near: self.enforcement_near(),
             vehicle_ahead_mi,
             truck_length_ft: self.truck.rig_length_ft,

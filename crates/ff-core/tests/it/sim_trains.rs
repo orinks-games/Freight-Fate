@@ -9,7 +9,7 @@ use ff_core::sim::trains::route::{
 use ff_core::sim::trains::scene::SourceKind;
 use ff_core::sim::trains::schedule;
 use ff_core::sim::trains::signal::CrossingSignal;
-use ff_core::sim::trains::sim::{RailEvent, RailInput, RailSim, TrainsMode};
+use ff_core::sim::trains::sim::{RailEvent, RailInput, RailSim};
 
 const FT: f64 = 5_280.0;
 const FPS: f64 = 5_280.0 / 3_600.0;
@@ -54,7 +54,6 @@ struct Drive {
     mph: f64,
     cruise_mph: f64,
     t: f64,
-    mode: TrainsMode,
     enforcement_near: bool,
     vehicle_ahead_mi: Option<f64>,
     hour: f64,
@@ -62,6 +61,8 @@ struct Drive {
     signal_log: Vec<(f64, CrossingSignal)>,
     stopped_at_mi: Option<f64>,
     drive_through: bool,
+    /// Road seconds per real second: the time compression.
+    scale: f64,
 }
 
 impl Drive {
@@ -72,7 +73,6 @@ impl Drive {
             mph: cruise_mph,
             cruise_mph,
             t: 0.0,
-            mode: TrainsMode::On,
             enforcement_near: false,
             vehicle_ahead_mi: None,
             hour: 12.0,
@@ -80,6 +80,7 @@ impl Drive {
             signal_log: Vec::new(),
             stopped_at_mi: None,
             drive_through: false,
+            scale: 1.0,
         }
     }
 
@@ -103,18 +104,17 @@ impl Drive {
             _ => 0.0,
         };
         let v_next = (v + accel * DT).max(0.0);
-        self.pos_mi += (v + v_next) / 2.0 * DT / FT;
+        self.pos_mi += (v + v_next) / 2.0 * DT * self.scale / FT;
         self.mph = v_next / FPS;
         if self.mph < 0.5 && self.sim.holding() && self.stopped_at_mi.is_none() {
             self.stopped_at_mi = Some(self.pos_mi);
         }
         let input = RailInput {
             real_dt: DT,
-            road_dt: DT,
+            road_dt: DT * self.scale,
             position_mi: self.pos_mi,
             speed_mph: self.mph,
             hour: self.hour,
-            mode: self.mode,
             enforcement_near: self.enforcement_near,
             vehicle_ahead_mi: self.vehicle_ahead_mi,
             truck_length_ft: 72.0,
@@ -297,19 +297,6 @@ fn no_stop_near_a_booth_a_scale_or_with_a_vehicle_in_between() {
         d.run_to(2.0, 400.0);
         assert!(d
             .first(|e| matches!(e, RailEvent::MustStop { .. }))
-            .is_none());
-
-        let mut d = Drive::new(rail.clone(), seed, 55.0);
-        d.mode = TrainsMode::SoundsOnly;
-        d.run_to(2.0, 400.0);
-        assert!(d
-            .first(|e| matches!(e, RailEvent::MustStop { .. }))
-            .is_none());
-        assert!(d
-            .first(|e| matches!(e, RailEvent::RanSignal { .. }))
-            .is_none());
-        assert!(d
-            .first(|e| matches!(e, RailEvent::Collision { .. }))
             .is_none());
     }
 }
@@ -494,20 +481,6 @@ fn placing_the_truck_idles_every_crossing() {
 }
 
 #[test]
-fn trains_off_is_silent() {
-    let rail = gated(1.5);
-    for seed in 0..50 {
-        let mut d = Drive::new(rail.clone(), seed, 55.0);
-        d.mode = TrainsMode::Off;
-        while d.pos_mi < 2.0 {
-            d.step();
-            assert!(d.sim.scene.is_empty());
-        }
-        assert!(d.log.is_empty());
-    }
-}
-
-#[test]
 fn a_tick_with_a_train_in_hearing_is_cheap() {
     let rail = gated(1.5);
     let seed = seeds_that_stop(&rail, 55.0, 200)[0];
@@ -585,4 +558,111 @@ fn a_signal_that_comes_on_over_the_truck_is_not_run() {
         "{:?}",
         drive.log
     );
+}
+
+/// A truck staged or resumed inside a bridge's reach still meets its draw:
+/// a bridge never stops the truck, so the draw is fair that close.
+#[test]
+fn a_start_near_a_bridge_still_draws_it() {
+    let rail = RouteRail {
+        separations: vec![RouteSeparation {
+            at_mi: 0.3,
+            id: "test:over".into(),
+            rail_over: true,
+            line: busy_line(),
+            angle_deg: 90.0,
+        }],
+        ..Default::default()
+    };
+    let mut d = Drive::new(rail, 1, 35.0);
+    d.sim.place(0.0, 35.0);
+    d.sim.force_draw = true;
+    d.step();
+    assert!(!d.sim.trains.is_empty(), "the bridge drew no train");
+}
+
+/// Under time compression a train at a bridge meets the truck there, as it
+/// does on the real clock: the draw's offset is road time.
+#[test]
+fn a_bridge_train_meets_the_truck_under_compression() {
+    for seed in 0..20 {
+        let rail = RouteRail {
+            separations: vec![RouteSeparation {
+                at_mi: 2.0,
+                id: "test:under".into(),
+                rail_over: false,
+                line: busy_line(),
+                angle_deg: 90.0,
+            }],
+            ..Default::default()
+        };
+        let mut d = Drive::new(rail, seed, 55.0);
+        d.scale = 10.0;
+        d.sim.force_draw = true;
+        d.run_to(2.0, 100.0);
+        let gap = d
+            .sim
+            .trains
+            .iter()
+            .map(|t| t.distance_ft(d.pos_mi))
+            .fold(f64::INFINITY, f64::min);
+        assert!(gap < 2_000.0, "seed {seed}: the train is {gap:.0} ft off");
+    }
+}
+
+/// A truck parked with its trailer over the rails, and a train put on the
+/// crossing on the road clock, as a train drawn "behind" is.
+fn on_the_rails(scale: f64) -> Drive {
+    let mut d = Drive::new(gated(1.0), 1, 0.0);
+    d.scale = scale;
+    d.mph = 0.0;
+    d.pos_mi = 1.0 + 20.0 / FT;
+    d.sim.place(d.pos_mi, 0.0);
+    let plan = schedule::Plan {
+        consist: ff_core::sim::trains::train::Consist::Unit,
+        speed_mph: 50.0,
+        length_ft: 4_000.0,
+        arrive_s: 8.0,
+        clear_s: 0.0,
+        wait_s: 0.0,
+    };
+    d.sim.place_crossing_train(0, plan, false, 1.0);
+    for _ in 0..(180.0 / DT) as usize {
+        d.step();
+    }
+    d
+}
+
+#[test]
+fn a_truck_on_the_rails_is_told_to_clear_and_warned_twenty_seconds() {
+    for scale in [1.0, 10.0] {
+        let d = on_the_rails(scale);
+        let on = d
+            .signal_log
+            .iter()
+            .find(|(_, s)| *s != CrossingSignal::Idle)
+            .map(|(t, _)| *t)
+            .expect("the signal came on");
+        let told = d
+            .first(|e| matches!(e, RailEvent::ClearTheCrossing { .. }))
+            .expect("the cab was told to clear the crossing");
+        let hit = d
+            .first(|e| matches!(e, RailEvent::Collision { .. }))
+            .expect("a truck left on the rails is hit");
+        assert!(
+            told <= on + 0.1,
+            "scale {scale}: told at {told}, signal at {on}"
+        );
+        assert!(
+            hit - on >= 20.0 - 1e-6,
+            "scale {scale}: hit {:.1} s after the signal came on",
+            hit - on
+        );
+        let hits = d
+            .log
+            .iter()
+            .filter(|(_, e)| matches!(e, RailEvent::Collision { .. }))
+            .count();
+        assert_eq!(hits, 1);
+    }
 }

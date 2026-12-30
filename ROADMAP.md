@@ -5228,10 +5228,18 @@ Each release after 2.0 carries one feature.
   Train sound is Codex Cloud's work (owner, 2026-12-29), built against
   [docs/train-sound-handoff.md](docs/train-sound-handoff.md).
   The work is on its own branch and merges only on the owner's word.
-  - [ ] (Release gate for trains) In quiet and urgent-only speech the
-        driver gets no warning of an active crossing until the crossing
-        bell and the train horn play. No stand-in line is spoken. The
-        feature cannot merge before those sounds play.
+  - [x] (Release gate for trains, 2026-12-30) The warning is never
+        silent. "Train at the crossing." is spoken in Standard speech, and
+        at every speech level when the crossing's own sounds cannot carry
+        it: no train sounds in the build, Trains volume or the master
+        volume at zero, no sound device, or a crossing with neither a bell
+        nor a sounded horn. A truck already on the crossing when its signal
+        comes on hears "Train coming. Clear the crossing." under the same
+        rule, and no train reaches it sooner than 20 seconds after the
+        signal came on.
+  - [x] (2026-12-30) There is no Trains setting (owner, 2026-12-29): a
+        truck waits at an occupied crossing, and track over or under the
+        road is heard only. Trains volume stays.
   - [ ] (Found along the way, 2026-12-30) Traffic is not held at a
         crossing. A train stops the truck only when no vehicle is between
         the truck and the crossing. Otherwise the train passes after the

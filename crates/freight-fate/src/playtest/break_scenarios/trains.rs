@@ -9,7 +9,6 @@ use ff_core::sim::trains::route::Warning;
 use ff_core::sim::trains::scene::MAX_SOURCES;
 use ff_core::sim::trains::schedule::Plan;
 use ff_core::sim::trains::signal::CrossingSignal;
-use ff_core::sim::trains::sim::TrainsMode;
 use ff_core::sim::trains::staged::staged_rail;
 use ff_core::sim::trains::train::Consist;
 
@@ -18,11 +17,11 @@ use crate::states::base::Key;
 
 const CALL: &str = "Train at the crossing.";
 const HIT: &str = "The train hit the truck.";
+const CLEAR: &str = "Train coming. Clear the crossing.";
 
-/// A rig with a gated crossing `ahead_mi` up the road and Trains on.
+/// A rig with a gated crossing `ahead_mi` up the road.
 fn crossing_rig(ahead_mi: f64) -> (Rig, f64) {
     let mut rig = Rig::new(RigOptions::default());
-    rig.app.ctx.settings.trains = TrainsMode::On.key().to_string();
     let at = rig.drive.trip.position_mi + ahead_mi;
     let rail = staged_rail("rail_crossing", at, Warning::Gates).expect("a staged crossing");
     rig.drive.trip.set_route_rail(rail);
@@ -86,7 +85,8 @@ pub fn floor_it_at_a_closing_gate() -> Outcome {
 }
 
 /// Stop with the trailer on the tracks and put a train on the crossing.
-/// The hit is spoken once, damages the truck once, and the drive goes on.
+/// The cab is told to clear it, no hit comes sooner than twenty seconds
+/// after the signal, and the hit is spoken once and damages the truck once.
 pub fn stop_on_the_tracks() -> Outcome {
     let name = "stop_on_the_tracks";
     let (mut rig, at) = crossing_rig(1.0);
@@ -115,7 +115,18 @@ pub fn stop_on_the_tracks() -> Outcome {
         .trains
         .sim
         .force_signal(0, CrossingSignal::Warning);
-    rig.step((15.0 / DT) as usize, DT, None);
+    // The train is due in six seconds; the warning holds it to twenty.
+    rig.step((19.0 / DT) as usize, DT, None);
+    if rig.said(HIT) > 0 {
+        findings.push("the train hit sooner than twenty seconds after its signal".to_string());
+    }
+    rig.step((11.0 / DT) as usize, DT, None);
+    if rig.said(CLEAR) != 1 {
+        findings.push(format!(
+            "\"{CLEAR}\" was spoken {} times, not once",
+            rig.said(CLEAR)
+        ));
+    }
     let hits = rig.said(HIT);
     if hits != 1 {
         findings.push(format!("the hit was spoken {hits} times, not once"));
@@ -138,6 +149,6 @@ pub fn stop_on_the_tracks() -> Outcome {
         name,
         &rig,
         findings,
-        "one hit, spoken once, damage taken once",
+        "told to clear, then one hit after the warning, spoken once",
     )
 }

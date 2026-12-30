@@ -513,15 +513,6 @@ impl SettingsCategoryState {
     }
 
     /// Cycle the three engine recording modes, live.
-    /// "Trains": On, Sounds only, Off.
-    pub(super) fn cycle_trains(&mut self, ctx: &mut GameContext, d: i64) {
-        let modes = ["on", "sounds_only", "off"];
-        let i = cycle_index(&modes, ctx.settings.trains.trim(), d, 0);
-        ctx.settings.trains = modes[i].to_string();
-        save_settings(&ctx.settings);
-        self.announce(ctx);
-    }
-
     pub(super) fn toggle_engine_voice(&mut self, ctx: &mut GameContext, direction: i64) {
         let s = &mut ctx.settings;
         s.engine_voice = s.engine_voice_mode().next(direction).as_str().to_string();

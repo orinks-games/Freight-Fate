@@ -18082,9 +18082,6 @@ msgstr ""
 msgid "train stops the truck"
 msgstr ""
 
-msgid "train behind: sounds only"
-msgstr ""
-
 msgid "train behind: no room to stop"
 msgstr ""
 
@@ -44479,7 +44476,13 @@ msgstr ""
 msgid "railroad"
 msgstr ""
 
+msgid "Crossing bell"
+msgstr ""
+
 msgid "Train at the crossing."
+msgstr ""
+
+msgid "Train coming. Clear the crossing."
 msgstr ""
 
 #. placeholders: {rail_word}
@@ -44508,10 +44511,10 @@ msgstr ""
 msgid "{kind} {id} at mile {at_mi}"
 msgstr ""
 
-#. placeholders: {approach}, {key}, {as_deref}, {crossing_signal}, {join}, {next}, {sources}, {last_draw}
+#. placeholders: {approach}, {as_deref}, {crossing_signal}, {join}, {next}, {sources}, {last_draw}
 msgid ""
-"{approach} (setting {key}, crossing {as_deref} {crossing_signal}, trains "
-"[{join}], next {next}, sources {sources}, last draw {last_draw})"
+"{approach} (crossing {as_deref} {crossing_signal}, trains [{join}], next "
+"{next}, sources {sources}, last draw {last_draw})"
 msgstr ""
 
 msgid "advice"
@@ -48100,6 +48103,12 @@ msgstr ""
 msgid "Hours of service planning hints: {else}"
 msgstr "Gợi ý lập kế hoạch giờ lái quy định: {else}"
 
+msgid "Off"
+msgstr "Tắt"
+
+msgid "On"
+msgstr "Bật"
+
 #. placeholders: {control_rest}
 msgid ""
 "Early advice to stop for a break or sleep while you still have time, plus "
@@ -48396,15 +48405,6 @@ msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr ""
 "Chim hót ban ngày, côn trùng kêu ban đêm, và những dòng sông bạn đi qua."
 
-#. placeholders: {trains_label}
-msgid "Trains: {trains_label}"
-msgstr ""
-
-msgid ""
-"On: trains run on the tracks near your road, and one can stop you at a "
-"railroad crossing. Sounds only: you hear trains and they never stop you."
-msgstr ""
-
 #. placeholders: {pct}
 msgid "Trains volume: {pct} percent"
 msgstr ""
@@ -48545,15 +48545,6 @@ msgstr "Âm lượng hiệu ứng menu và giao diện: {pct} phần trăm"
 msgid "Menu movement, selection, warning, and cash sounds."
 msgstr ""
 "Âm thanh di chuyển menu, chọn mục, cảnh báo và tiếng tiền thanh toán."
-
-msgid "On"
-msgstr "Bật"
-
-msgid "Sounds only"
-msgstr ""
-
-msgid "Off"
-msgstr "Tắt"
 
 msgid "Controller: disabled"
 msgstr "Tay cầm: đã tắt"
