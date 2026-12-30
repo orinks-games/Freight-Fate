@@ -196,7 +196,7 @@ fn a_silent_separated_row_and_the_assumed_table() {
         "a 0 at grade is a reading"
     );
     assert!(!silent_count("RR Under", 3.0, 4.0));
-    // Passenger trains only where the rail layer marks passenger service.
+    // The passenger class sets through trains only.
     assert_eq!(
         assumed_counts("main", &["intercity", "commuter"]).0,
         "passenger"
@@ -209,6 +209,8 @@ fn a_silent_separated_row_and_the_assumed_table() {
             "{}: every figure has a source",
             row.0
         );
-        assert_eq!(row.3.is_some(), row.0 == "passenger");
+        // No class assumes passenger trains: they run only where FRA
+        // reads them.
+        assert_eq!(row.3, None, "{}", row.0);
     }
 }

@@ -279,16 +279,23 @@ pub fn line_facts(seg: &Segment, at: Option<&Crossing>) -> LineOut {
     let own = at
         .and_then(|c| c.trains_per_day.as_ref())
         .is_some_and(|t| t.day.is_some() || t.night.is_some());
-    let (mut day, mut night, trains_kind, passenger) = match counts {
-        Some(t) => (
-            t.day.unwrap_or(0.0),
-            t.night.unwrap_or(0.0),
-            t.kind,
-            t.passenger,
-        ),
-        None => (dd, dn, Confidence::Assumed, None),
+    let (mut day, mut night, trains_kind) = match counts {
+        Some(t) => (t.day.unwrap_or(0.0), t.night.unwrap_or(0.0), t.kind),
+        None => (dd, dn, Confidence::Assumed),
     };
-    let passenger_kind = counts.and_then(|t| t.passenger_kind).unwrap_or(trains_kind);
+    // Passenger trains are kept apart from through trains: the row's own
+    // figure where it states one, else the line's.
+    let pass = at
+        .and_then(|c| c.trains_per_day.as_ref())
+        .filter(|t| t.passenger.is_some())
+        .or(seg
+            .trains_per_day
+            .as_ref()
+            .filter(|t| t.passenger.is_some()));
+    let passenger = pass.and_then(|t| t.passenger);
+    let passenger_kind = pass
+        .and_then(|t| t.passenger_kind)
+        .unwrap_or(Confidence::Read);
     // An assumed count never makes a crossing at grade block: it blocks on
     // its own row's count, or one derived from counted rows on its line
     // (director's ruling, 2026-12-30). Transport Canada's counts are
