@@ -161,3 +161,70 @@ fn evidence_traffic_is_assumed_for_now() {
     let (e, _) = read_locomotive(dir.path()).unwrap();
     assert_eq!(e.segments[0].traffic_kind, Confidence::Assumed);
 }
+
+/// The map's track stops 22 m short of the leg's line, so it meets the leg
+/// nowhere; the federal row names the road and pairs with the map's level
+/// crossing, whose OpenStreetMap node lies on the leg. The node places the
+/// crossing (reviewer's finding at fra:140760B, Lancaster Pike, DE 41).
+#[test]
+fn a_federal_row_whose_track_is_drawn_off_is_placed_at_the_maps_node() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut c = level_13("n", 0.51, &[77], "Main Street", json!(null), json!(null));
+    c["rail"]["segment_ids"] = json!(["short"]);
+    write_export(
+        dir.path(),
+        "1.3.0",
+        &[super::locomotive_tests::track(
+            "short",
+            vec![[0.51, 0.51], [0.5002, 0.51]],
+            "freight",
+            "main",
+        )],
+        &[c],
+    );
+    let (mut e, mut report) = read_locomotive(dir.path()).unwrap();
+    let fed = federal_at(0.50005, 0.51, "fra:000002B", "SYNTHETIC HIGHWAY 1");
+    add_federal(&mut e, &fed, &mut report);
+    let out = match_leg(&Index::new(&e), &road(), &on_way_77);
+    assert_eq!(out.crossings.len(), 1, "{:#?}", out.rows);
+    let x = &out.crossings[0];
+    assert_eq!(x.id, "fra:000002B");
+    assert!(
+        x.matched.contains("OpenStreetMap node 5000"),
+        "{}",
+        x.matched
+    );
+    let mile = (0.51 - 0.50) * 111_319.5 / crate::world::osm::geo::M_PER_MI;
+    assert!((x.at_mi - mile).abs() < 0.02, "{} {mile}", x.at_mi);
+    assert!(x.line.day + x.line.night > 0.0);
+}
+
+/// Locomotive calls the track heritage and the federal line under it
+/// freight: the federal row still lies on the leg's road, but no simulated
+/// train runs on a heritage line, so it is kept with the source named and
+/// carries no trains.
+#[test]
+fn a_crossing_on_a_heritage_line_is_kept_with_no_trains() {
+    let dir = tempfile::tempdir().unwrap();
+    let c = level_13("h", 0.51, &[77], "Main Street", json!(null), json!(null));
+    write_export(dir.path(), "1.3.0", &[across("x", 0.51, "heritage")], &[c]);
+    let (mut e, mut report) = read_locomotive(dir.path()).unwrap();
+    let mut fed = federal_at(0.50002, 0.51, "fra:000003C", "SYNTHETIC HIGHWAY 1");
+    let line = json!({"t":"segment","id":"narn:9","region":"US-ZZ",
+        "line":[[0.49,0.51001],[0.51,0.51001]],"traffic":"freight","usage":"branch","tracks":1,
+        "source":{"key":"narn","id":"9"},"verified":"2026-10-19","confidence":"read",
+        "licence":"public-domain"});
+    read_region("US-ZZ", &line.to_string(), &mut fed);
+    add_federal(&mut e, &fed, &mut report);
+    let x = &e.segments[e.segment_index["ovs:x"]];
+    assert_eq!(x.heritage.as_deref(), Some("locomotive_traffic_heritage"));
+    let out = match_leg(&Index::new(&e), &road(), &on_way_77);
+    assert_eq!(out.crossings.len(), 1, "{:#?}", out.rows);
+    let l = &out.crossings[0].line;
+    assert_eq!(l.traffic, "out_of_use");
+    assert_eq!(l.conflict.as_deref(), Some("locomotive_traffic_heritage"));
+    assert_eq!(
+        e.segments[e.segment_index["ovs:x"]].traffic_kind,
+        Confidence::Read
+    );
+}

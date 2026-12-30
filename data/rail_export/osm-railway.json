@@ -1,7 +1,8 @@
 {
-  "source": "OpenStreetMap API /api/0.6/map.json, the railway tag of the nearest track way within 25 m of each place; a running track within 25 m wins over a stopped one",
+  "source": "OpenStreetMap API /api/0.6/map.json, the railway tag of the nearest track way within 25 m of each place, and whether that way is tagged usage=tourism or railway:preserved=yes; a running track within 25 m wins over a stopped one",
   "licence": "ODbL-1.0, © OpenStreetMap contributors",
   "read": "2026-12-30",
+  "tags": 2,
   "points": {
     "37.00040,-100.99324": null,
     "37.02404,-94.74393": {
@@ -880,6 +881,11 @@
       "railway": "rail",
       "m": 1.1
     },
+    "39.12388,-100.81203": {
+      "way": 324616351,
+      "railway": "rail",
+      "m": 0.3
+    },
     "39.12454,-100.85960": {
       "way": 1264641265,
       "railway": "rail",
@@ -944,6 +950,11 @@
       "way": 12980056,
       "railway": "rail",
       "m": 0.1
+    },
+    "39.57365,-97.65750": {
+      "way": 228137305,
+      "railway": "rail",
+      "m": 1.6
     },
     "39.57430,-97.65753": {
       "way": 263890472,
@@ -2736,6 +2747,11 @@
       "way": 362501816,
       "railway": "rail",
       "m": 10.7
+    },
+    "41.22712,-95.95396": {
+      "way": 14078347,
+      "railway": "rail",
+      "m": 0.2
     },
     "41.22894,-77.11588": null,
     "41.22899,-77.11496": null,

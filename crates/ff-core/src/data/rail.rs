@@ -22,6 +22,9 @@
 //! "offset_ft", "line", "side_crossings"}`, reads too. A line may also carry
 //! `traffic_kind=<kind>`, how its traffic word is known; it is checked but
 //! not kept, since the simulation's line facts have no place for it yet.
+//! It may carry `passenger=<trains>`, how many of the day's trains carry
+//! passengers, where the federal rail layer marks passenger service; that
+//! is kept beside the line facts, in [`LegRail::passenger`].
 //! A line a second source calls out of use is written with traffic
 //! `out_of_use` and `conflict=<reading>`, and is screened here like any line
 //! with no trains. Angles are measured from the leg's
@@ -51,6 +54,16 @@ pub struct LegRail {
     pub rail: RouteRail,
     /// Records the load screens dropped.
     pub screened: usize,
+    /// Passenger trains a day by line segment, where a line string says.
+    pub passenger: std::collections::BTreeMap<String, f64>,
+}
+
+/// The `passenger=` count of a line string.
+pub fn passenger_of(line: &str) -> Option<f64> {
+    line.split_whitespace()
+        .find_map(|w| w.strip_prefix("passenger="))
+        .and_then(|v| v.parse::<f64>().ok())
+        .filter(|v| v.is_finite() && *v >= 0.0)
 }
 
 pub fn traffic_name(t: Traffic) -> &'static str {
@@ -161,6 +174,16 @@ pub fn parse_line(text: &str) -> Result<Option<LineFacts>, String> {
             "conflict" => {}
             // How sure a cited source is about the traffic; not kept yet.
             "traffic_confidence" => {}
+            // Passenger trains of the day's total: checked here, and kept
+            // in `LegRail::passenger`, since the simulation's line facts
+            // have no place for it yet.
+            "passenger" => {
+                num(k, v)?;
+            }
+            // How the passenger figure is known: read, derived or assumed.
+            "passenger_kind" => {
+                kind_from(v).ok_or(format!("passenger_kind={v}"))?;
+            }
             _ => return Err(format!("unknown key {k:?}")),
         }
     }
@@ -240,6 +263,9 @@ pub fn parse_rail(
             out.screened += 1;
             continue;
         };
+        if let Some(p) = passenger_of(s(&c, "line")) {
+            out.passenger.insert(line.segment.clone(), p);
+        }
         let at_mi =
             f(&c, "at_mi").ok_or_else(|| err(format!("crossing {} has no at_mi", s(&c, "id"))))?;
         let carries = line.trains_day + line.trains_night > 0.0;
@@ -278,10 +304,14 @@ pub fn parse_rail(
         let (Ok(at_mi), Ok(angle_deg)) = (at.parse::<f64>(), angle.parse::<f64>()) else {
             return Err(err(format!("separation {text:?}")));
         };
+        let passenger = passenger_of(line);
         let Some(line) = parse_line(line).map_err(|e| err(format!("{id}: {e}")))? else {
             out.screened += 1;
             continue;
         };
+        if let Some(p) = passenger {
+            out.passenger.insert(line.segment.clone(), p);
+        }
         if !on_leg(at_mi) {
             out.screened += 1;
             continue;
@@ -303,6 +333,9 @@ pub fn parse_rail(
             out.screened += 1;
             continue;
         };
+        if let Some(p) = passenger_of(s(&b, "line")) {
+            out.passenger.insert(line.segment.clone(), p);
+        }
         let (Some(from_mi), Some(to_mi), Some(offset_ft)) =
             (f(&b, "from_mi"), f(&b, "to_mi"), f(&b, "offset_ft"))
         else {

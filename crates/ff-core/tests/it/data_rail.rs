@@ -421,7 +421,8 @@ fn i76_crosses_over_the_harrisburg_line() {
 
 /// The Northeast Corridor runs beside I-95 through Bucks County, on the
 /// left of a Philadelphia-bound truck. It crosses no road at grade there,
-/// so nothing along the stretch can stop the truck.
+/// so nothing along the stretch can stop the truck; trains run on it, some
+/// of them passenger trains.
 #[test]
 fn the_northeast_corridor_beside_i95_never_blocks() {
     let w = world();
@@ -432,10 +433,60 @@ fn the_northeast_corridor_beside_i95_never_blocks() {
         .find(|b| b.left && b.from_mi < 18.0 && b.to_mi > 21.0 && b.line.speed_mph >= 100.0)
         .expect("the Northeast Corridor beside I-95 from about mile 17 to 22");
     assert!(stretch.offset_ft < 400.0, "{}", stretch.offset_ft);
+    // Most of its federal rows give no through trains (FRA counts its
+    // passenger trains apart), so those rows do not speak for the line:
+    // its count comes from the rows that count trains, and its passenger
+    // share is assumed, labelled.
+    assert!(
+        stretch.line.trains_day + stretch.line.trains_night > 0.0,
+        "{:?}",
+        stretch.line
+    );
+    let passenger = leg(w, "trenton_nj_us", "philadelphia_pa_us")
+        .rail()
+        .passenger
+        .get(&stretch.line.segment)
+        .copied();
+    assert!(passenger.is_some_and(|p| p > 0.0), "{passenger:?}");
     let blocking: Vec<_> = r
         .crossings
         .iter()
         .filter(|c| (stretch.from_mi..stretch.to_mi).contains(&c.at_mi))
         .collect();
     assert!(blocking.is_empty(), "{blocking:?}");
+}
+
+/// US-40 (Harding Highway) crosses a line at grade at FRA row 586526U,
+/// whose own count is 0 by day and 0 by night: it never stops the truck,
+/// whatever the line's count.
+#[test]
+fn a_crossing_whose_own_row_counts_no_trains_never_blocks() {
+    let w = world();
+    for (a, b) in [
+        ("toms_river_nj_us", "vineland_nj_us"),
+        ("vineland_nj_us", "atlantic_city_nj_us"),
+    ] {
+        let r = rail(leg(w, a, b));
+        assert!(
+            r.crossings.iter().all(|c| c.id != "fra:586526U"),
+            "{a} to {b}"
+        );
+    }
+}
+
+/// The Wilmington and Western is a heritage railroad. Locomotive's map
+/// calls it heritage and OpenStreetMap tags it usage=tourism, so no
+/// simulated train runs on it: neither its crossing of DE 41 nor of DE 48
+/// on Lancaster Pike stops the truck, though the federal rows count two
+/// trains a day.
+#[test]
+fn the_wilmington_and_western_heritage_line_never_blocks() {
+    let w = world();
+    let r = rail(leg(w, "lancaster_pa_us", "wilmington_de_us"));
+    let on_it: Vec<_> = r
+        .crossings
+        .iter()
+        .filter(|c| c.id == "fra:140760B" || c.id == "fra:140742D")
+        .collect();
+    assert!(on_it.is_empty(), "{on_it:?}");
 }

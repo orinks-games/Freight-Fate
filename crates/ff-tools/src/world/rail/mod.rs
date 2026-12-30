@@ -13,6 +13,7 @@ pub mod export;
 pub mod federal_link;
 pub mod geom;
 pub mod layer;
+pub mod loco_copy;
 pub mod loco_v13;
 #[cfg(test)]
 mod loco_v13_tests;
@@ -29,4 +30,5 @@ mod settle_tests;
 pub mod tc;
 #[cfg(test)]
 mod tests;
+pub mod totals;
 pub mod way_tags;

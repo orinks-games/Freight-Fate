@@ -25,6 +25,7 @@ use super::export::{read_export, Confidence, Export, ReadOptions};
 use super::matching::{match_leg, BesideOut, CrossingOut, Index, LegRail, LineOut, SeparationOut};
 use super::osm_state;
 use super::roads::RoadAt;
+pub use super::totals::Totals;
 use super::way_tags::{
     default_way_tags, fetch_way_tags, load_way_tags, save_way_tags, way_tags_read, WayTags,
 };
@@ -33,10 +34,11 @@ use crate::pyjson::{Object, Value};
 use crate::util::Result;
 use crate::world::layers::{corridor_mut, highway, leg_id, leg_miles, round, Only, Route, Run};
 
-const USAGE: &str = "usage: rail-layer --export DIR [--export DIR ...] [--federal DIR] \
+const USAGE: &str = "usage: rail-layer [--export DIR ...] [--federal DIR] [--check] \
                      [--only from:to;from:to] [--table FILE] [--way-tags FILE] [--fetch-way-tags] \
                      [--osm-railway FILE] [--fetch-osm-railway] [--synthetic] [--write]\n\
-                     An --export folder is rail-road-export/1 or Locomotive's ff-rail-export 1.x. \
+                     With no --export, the committed layout: data/rail_export/locomotive \
+                     with data/rail_export as --federal. An --export folder is rail-road-export/1 or Locomotive's ff-rail-export 1.x. \
                      --federal names a rail-road-export/1 folder built from the federal layers: \
                      its lines' traffic wins over the ff-rail-export's tags, and its crossings are \
                      linked onto the ff-rail-export's track.";
@@ -167,6 +169,13 @@ pub fn line_text(l: &LineOut) -> String {
         num(l.speed_mph),
         l.speed_kind.name()
     );
+    if let Some(p) = l.passenger {
+        t.push_str(&format!(
+            " passenger={} passenger_kind={}",
+            num(p),
+            l.passenger_kind.name()
+        ));
+    }
     if l.traffic_kind != Confidence::Read {
         t.push_str(&format!(" traffic_kind={}", l.traffic_kind.name()));
     }
@@ -280,7 +289,12 @@ pub const RAIL_SOURCE: &str = "cargo tools rail-layer over the rail export named
      leg's road at that mile; `matched` says how. From an export with no over or under \
      records (ff-rail-export), a place where the lines cross with no level crossing is a \
      separation, `d:`, only where the track's bridge or tunnel says which is on top \
-     (derived); with neither, nothing is attached.";
+     (derived); with neither, nothing is attached. A grade-separated federal row reporting 0 \
+     and 0 through trains is no count; a line no counted row speaks for takes ASSUMED counts \
+     by its class (the export manifest's `assumed_counts` table, each figure with its source), \
+     with `passenger=` where the federal layer marks passenger service, and an assumed count \
+     never makes a crossing at grade block. A line any source calls heritage or tourist runs \
+     no trains (`conflict=` names the source).";
 
 /// What each leg's layer carries in place of the whole note, which goes in
 /// the world meta once.
@@ -317,132 +331,6 @@ pub fn table_rows(leg: &str, r: &LegRail) -> String {
     s
 }
 
-/// Totals over a run.
-#[derive(Debug, Clone, Default)]
-pub struct Totals {
-    pub legs: usize,
-    pub legs_with_rail: usize,
-    pub crossings: usize,
-    pub separations: usize,
-    pub beside: usize,
-    pub beside_mi: f64,
-    pub side_crossings: usize,
-    pub left_off: BTreeMap<String, usize>,
-    pub unexplained: usize,
-    pub assumed: usize,
-    pub values: usize,
-    /// Records kept whose line a second source says carries no trains:
-    /// `(crossings, separations, beside)`.
-    pub conflicts: (usize, usize, usize),
-}
-
-impl Totals {
-    pub fn add(&mut self, r: &LegRail) {
-        self.legs += 1;
-        self.legs_with_rail += usize::from(!r.is_empty());
-        self.crossings += r.crossings.len();
-        self.separations += r.separations.len();
-        self.beside += r.beside.len();
-        self.beside_mi += r.beside.iter().map(|b| b.to_mi - b.from_mi).sum::<f64>();
-        self.side_crossings += r
-            .beside
-            .iter()
-            .map(|b| b.side_crossings.len())
-            .sum::<usize>();
-        for row in r
-            .rows
-            .iter()
-            .filter(|r| r.verdict == "left off" || r.verdict == "conflict")
-        {
-            let key = if row.reason.starts_with("on another road") {
-                "on another road".to_string()
-            } else if row.reason.starts_with("same place") {
-                "same place as another record".to_string()
-            } else if row.reason.contains("no third reading") {
-                "conflict: two sources disagree on which is on top and no third settles it; \
-                 kept as assumed"
-                    .to_string()
-            } else if row.reason.contains("on which is on top") {
-                "conflict: outvoted on which is on top by the other sources here".to_string()
-            } else if row.reason.starts_with("names another road") {
-                "names another road; a record here names the leg's road".to_string()
-            } else if row
-                .reason
-                .starts_with("OpenStreetMap has no level crossing")
-            {
-                "Transport Canada row with no OpenStreetMap level crossing within 60 m".to_string()
-            } else if row.reason.starts_with("conflict: disagrees") {
-                "conflict: at grade, where a record says separated; nothing blocks".to_string()
-            } else if row.reason.starts_with("OpenStreetMap calls") {
-                "conflict: OpenStreetMap calls the track out of use; kept with no trains"
-                    .to_string()
-            } else if row.reason.starts_with("conflict: the export says level") {
-                "conflict: \"level\" on its own track's bridge or tunnel; a separation".to_string()
-            } else {
-                row.reason.clone()
-            };
-            *self.left_off.entry(key).or_default() += 1;
-        }
-        self.unexplained += r.unexplained.len();
-        let c = |l: &super::matching::LineOut| usize::from(l.conflict.is_some());
-        self.conflicts.0 += r.crossings.iter().map(|x| c(&x.line)).sum::<usize>();
-        self.conflicts.1 += r.separations.iter().map(|x| c(&x.line)).sum::<usize>();
-        self.conflicts.2 += r.beside.iter().map(|x| c(&x.line)).sum::<usize>();
-        let (a, n) = r.assumed_values();
-        self.assumed += a;
-        self.values += n;
-    }
-
-    pub fn assumed_share(&self) -> f64 {
-        if self.values == 0 {
-            0.0
-        } else {
-            self.assumed as f64 / self.values as f64
-        }
-    }
-
-    pub fn print(&self) {
-        println!(
-            "{} legs read; {} take railway records: {} crossings at grade, {} separations, \
-             {} stretches beside the road ({:.1} mi, {} side crossings).",
-            self.legs,
-            self.legs_with_rail,
-            self.crossings,
-            self.separations,
-            self.beside,
-            self.beside_mi,
-            self.side_crossings
-        );
-        if self.conflicts != (0, 0, 0) {
-            println!(
-                "Kept with no trains, a second source calling the track out of use: {} crossings, \
-                 {} separations, {} stretches beside the road.",
-                self.conflicts.0, self.conflicts.1, self.conflicts.2
-            );
-        }
-        println!("Records near the road left off:");
-        for (why, n) in &self.left_off {
-            println!("  {n:>5}  {why}");
-        }
-        println!(
-            "{} places where the lines cross and no record says how.",
-            self.unexplained
-        );
-        let share = self.assumed_share();
-        println!(
-            "Assumed values: {} of {} ({:.0}%){}",
-            self.assumed,
-            self.values,
-            share * 100.0,
-            if share > 0.5 {
-                "  -- MOSTLY ASSUMED"
-            } else {
-                ""
-            }
-        );
-    }
-}
-
 pub fn main(argv: &[String]) -> Result<i32> {
     let args = Args::parse(
         argv,
@@ -465,10 +353,19 @@ pub fn main(argv: &[String]) -> Result<i32> {
         },
     )
     .map_err(|e| format!("{e}\n{USAGE}"))?;
-    let dirs: Vec<PathBuf> = args.all("export").iter().map(PathBuf::from).collect();
+    let mut dirs: Vec<PathBuf> = args.all("export").iter().map(PathBuf::from).collect();
+    // With no --export, the committed layout: Locomotive's trimmed squares
+    // with the federal layers beside them.
+    let committed = super::loco_copy::default_copy();
+    let federal_default = committed.parent().map(Path::to_path_buf);
     if dirs.is_empty() {
-        return Err(format!("--export is required\n{USAGE}"));
+        dirs.push(committed);
     }
+    let federal: Option<PathBuf> = args.value("federal").map(PathBuf::from).or_else(|| {
+        (args.all("export").is_empty())
+            .then(|| federal_default.clone())
+            .flatten()
+    });
     let options = ReadOptions {
         allow_synthetic: args.flag("synthetic"),
     };
@@ -477,8 +374,8 @@ pub fn main(argv: &[String]) -> Result<i32> {
     for dir in &dirs {
         let e = if super::locomotive::is_locomotive(dir) {
             let (mut e, mut report) = super::locomotive::read_locomotive(dir)?;
-            if let Some(fed) = args.value("federal") {
-                let f = read_export(Path::new(fed), options)?;
+            if let Some(fed) = &federal {
+                let f = read_export(fed, options)?;
                 super::federal_link::add_federal(&mut e, &f, &mut report);
             }
             print_locomotive(dir, &report);
@@ -768,13 +665,26 @@ pub fn main(argv: &[String]) -> Result<i32> {
         "conflicts",
         Value::from(format!(
             "{} crossings, {} separations, {} beside kept with no trains: OpenStreetMap \
-             (data/rail_export/osm-railway.json) calls the track out of use",
+             (data/rail_export/osm-railway.json) calls the track out of use, or a source calls \
+             it a heritage or tourist line",
             totals.conflicts.0, totals.conflicts.1, totals.conflicts.2
         )),
     );
     meta.insert(
         "assumed_share",
         Value::from(round(totals.assumed_share(), 3)),
+    );
+    meta.insert(
+        "assumed_lines",
+        Value::from(format!(
+            "{} of {} lines written",
+            totals.assumed_lines.len(),
+            totals.lines.len()
+        )),
+    );
+    meta.insert(
+        "assumed_line_share",
+        Value::from(round(totals.assumed_line_share(), 3)),
     );
     meta.insert("source", Value::from(RAIL_SOURCE));
     if !credits.is_empty() {
@@ -943,14 +853,7 @@ mod check_tests {
     /// network and no cache: what `rail-layer --check` proves.
     #[test]
     fn the_stored_railways_are_what_the_committed_export_writes() {
-        let dir = crate::util::repo_root().join("data").join("rail_export");
-        let argv = [
-            "--export".to_string(),
-            dir.join("locomotive").display().to_string(),
-            "--federal".to_string(),
-            dir.display().to_string(),
-            "--check".to_string(),
-        ];
+        let argv = ["--check".to_string()];
         assert_eq!(
             super::main(&argv).unwrap(),
             0,

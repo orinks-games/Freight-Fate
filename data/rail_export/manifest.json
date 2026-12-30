@@ -1,4 +1,48 @@
 {
+  "assumed_counts": {
+    "lines": 2647,
+    "of": 10914,
+    "rule": "A grade-separated row reporting 0 and 0 through trains is no count. A row at grade reporting 0 and 0 on a line NARN marks for intercity or commuter service keeps its own 0 but does not speak for its line (FRA counts passenger trains apart from through trains). A US line with no counted row on it or its subdivision takes ASSUMED counts by its class, each with its source.",
+    "silent_passenger_rows": 16,
+    "silent_rows": 686,
+    "table": [
+      {
+        "class": "main",
+        "day": 9.0,
+        "night": 9.0,
+        "passenger": null,
+        "source": "the median FRA inventory count at 599 at-grade rows on NARN main lines (NTAD Railroad Grade Crossings 2026-10-09; NE, KS, NJ, PA, DE)"
+      },
+      {
+        "class": "passenger",
+        "day": 3.0,
+        "night": 3.0,
+        "passenger": 2.0,
+        "source": "the median FRA inventory count at 334 at-grade rows on lines NARN marks with intercity or commuter service (NTAD Railroad Grade Crossings 2026-10-09; NE, KS, NJ, PA, DE); passenger trains: the median of FRA's number of passenger trains per day at the same rows (FRA Crossing Inventory, data.transportation.gov vhwz-raag, newest revision of each row, read 2026-12-30)"
+      },
+      {
+        "class": "branch",
+        "day": 1.0,
+        "night": 0.0,
+        "passenger": null,
+        "source": "the median FRA inventory count at 1,644 at-grade rows on NARN branch lines (NTAD Railroad Grade Crossings 2026-10-09; NE, KS, NJ, PA, DE)"
+      },
+      {
+        "class": "industrial",
+        "day": 0.0,
+        "night": 0.0,
+        "passenger": null,
+        "source": "the median FRA inventory count at 928 at-grade rows on NARN industrial lines (NTAD Railroad Grade Crossings 2026-10-09; NE, KS, NJ, PA, DE)"
+      },
+      {
+        "class": "yard",
+        "day": 0.0,
+        "night": 0.0,
+        "passenger": null,
+        "source": "the median FRA inventory count at 75 at-grade rows on NARN yard tracks (NTAD Railroad Grade Crossings 2026-10-09; NE, KS, NJ, PA, DE)"
+      }
+    ]
+  },
   "attribution": "Rail lines and grade crossings: U.S. DOT, Bureau of Transportation Statistics, National Transportation Atlas Database (public domain). Contains information licensed under the Open Government Licence - Canada (Transport Canada, Grade Crossings Inventory).",
   "generated": "2026-12-30",
   "kept_readings": [
@@ -35,7 +79,7 @@
       "id": "US-DE",
       "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
       "segments": 225,
-      "sha256": "c511b7f9e2883b6e85b3a80c6b6f6779ab73a97ac07b058d3441f15c1b366de0",
+      "sha256": "4059fd1dbc458d48bc2b2857b60d4d8ce7b09b220c45d159ccd103d535aa2594",
       "status": "partial",
       "verified": "2026-12-30"
     },
@@ -45,7 +89,7 @@
       "id": "US-KS",
       "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
       "segments": 2040,
-      "sha256": "7f6b25929007d8a0340e7b67742587733c8f78522c13b03d94354a4abed823ee",
+      "sha256": "ef60ce7ceba3390fdf255322764f6b4c777ae3e3484eafc34cbf640884dad084",
       "status": "partial",
       "verified": "2026-12-30"
     },
@@ -55,7 +99,7 @@
       "id": "US-NE",
       "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
       "segments": 1109,
-      "sha256": "4eaf741855697b3fac647e5ac619cd4e66b7aa6987217aef353fcef603020c09",
+      "sha256": "aa032e40f45d8274803df4b1ce2157ab85cf911d7f0f24f1f7d7a2571e314591",
       "status": "partial",
       "verified": "2026-12-30"
     },
@@ -65,7 +109,7 @@
       "id": "US-NJ",
       "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
       "segments": 2025,
-      "sha256": "8743e5280b60c7289eac391667a3e52e46309f419937de716907966694e7f9e7",
+      "sha256": "4006898c37af8e13922d63ddbd9db4585d79be25c11abac1db63c8bc3b29903b",
       "status": "partial",
       "verified": "2026-12-30"
     },
@@ -75,7 +119,7 @@
       "id": "US-PA",
       "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
       "segments": 3244,
-      "sha256": "3be99ef3982a8c33f461d24546af8e3bd82da77855c282604fd930f6591c2b00",
+      "sha256": "470cb9548b6553807b03b00488f6d2e4b5bb72a390677ec190bd2911bdb13e80",
       "status": "partial",
       "verified": "2026-12-30"
     }
@@ -110,7 +154,7 @@
       "after_cut": 43311,
       "before_cut": 48438
     },
-    "checked_by": "cargo tools rail-layer --export data/rail_export --check (the legs it would write are byte-identical to the stored ones)",
+    "checked_by": "cargo tools rail-layer --check (with no --export it reads the committed layout, locomotive/ with this folder as --federal; the legs it would write are byte-identical to the stored ones)",
     "command": "cargo tools rail-export-sample --states NE,KS,SK,NJ,PA,DE --tc-inventory <the inventory CSV, from its url> --clip-m 1000",
     "rows_kept": {
       "crossings": 6104,

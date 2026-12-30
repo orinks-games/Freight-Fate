@@ -143,6 +143,13 @@ pub struct TrainsPerDay {
     pub night: Option<f64>,
     #[serde(default)]
     pub switching: Option<f64>,
+    /// Of the day's trains, how many carry passengers. Only on a line the
+    /// federal rail layer marks with passenger service.
+    #[serde(default)]
+    pub passenger: Option<f64>,
+    /// How the passenger figure is known, where it differs from `kind`.
+    #[serde(default)]
+    pub passenger_kind: Option<Confidence>,
     pub kind: Confidence,
     #[serde(default)]
     pub source: String,
@@ -200,6 +207,12 @@ pub struct Segment {
     /// How sure a cited source is (`high`, `medium`), where one is.
     #[serde(default)]
     pub traffic_confidence: Option<String>,
+    /// A source calls this a heritage or tourist line, named as the
+    /// conflict it writes (`locomotive_traffic_heritage`): no simulated
+    /// trains run on it, whatever traffic another source gives (director's
+    /// rule, 2026-12-30). Not part of `rail-road-export/1`.
+    #[serde(default)]
+    pub heritage: Option<String>,
 }
 
 fn read() -> Confidence {

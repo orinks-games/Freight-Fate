@@ -511,6 +511,8 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
                 traffic_confidence: (s.activity.basis == "evidence")
                     .then(|| s.activity.confidence.clone())
                     .flatten(),
+                heritage: (s.activity.traffic == "heritage")
+                    .then(|| "locomotive_traffic_heritage".to_string()),
             };
             by_overture
                 .entry(s.segment_id)

@@ -128,6 +128,31 @@ About a quarter of the sample's crossings are on lines whose traffic is
 `unknown`, and another quarter are out of use. A third of its segments are
 `unknown`.
 
+### Train counts and heritage lines
+
+These rules were set by the director on 2026-12-30.
+
+- A grade-separated federal row reporting 0 through trains by day and by
+  night is no count. It is stored with no trains per day.
+- A row at grade reporting 0 and 0 on a line the federal rail layer marks
+  for intercity or commuter service keeps its own 0. It does not set the
+  line's count, because FRA counts passenger trains apart: the Northeast
+  Corridor's 531574F reads 0 through trains and 173 passenger trains a day.
+- A line with no counted row on it or its subdivision takes assumed counts
+  from a table by its class (main, passenger, branch, industrial, yard).
+  The table and each figure's source are in the export manifest's
+  `assumed_counts`. A passenger share is given only where the rail layer
+  marks intercity or commuter service, and it is stored as
+  `passenger_kind=assumed`.
+- An assumed count never makes a crossing at grade block. A crossing blocks
+  only on its own row's count, or a count derived from counted rows on its
+  line.
+- A line that any source calls tourism, heritage or preserved runs no
+  trains. Its records stay, out of use, with the source named in
+  `conflict`. The mark spreads to every track of the same federal line.
+- The layer's meta keeps the share of lines with assumed counts
+  (`assumed_line_share`).
+
 ### Size
 
 The layer holds only what touches a leg. The budget is 6 MB in

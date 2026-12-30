@@ -50,6 +50,11 @@ pub struct Reading {
     pub railway: String,
     /// Metres from the place asked about.
     pub m: f64,
+    /// The way's tag that makes it a heritage or tourist line,
+    /// `usage_tourism` or `railway_preserved`: no simulated trains run on it
+    /// (director's rule, 2026-12-30).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub heritage: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -58,6 +63,11 @@ pub struct Readings {
     pub licence: String,
     /// The day the newest reading was taken.
     pub read: String,
+    /// What each track reading looked at: 1, the `railway` tag; 2, also
+    /// `usage=tourism` and `railway:preserved=yes`. A fetch re-reads every
+    /// place read at a lower level.
+    #[serde(default)]
+    pub tags: u32,
     /// `"<lat>,<lon>"` to the track's reading, or `null` where no railway
     /// way lies within 25 m.
     pub points: BTreeMap<String, Option<Reading>>,
@@ -118,14 +128,28 @@ pub fn save(path: &Path, r: &Readings) -> Result<()> {
     std::fs::write(path, text + "\n").map_err(|e| format!("{}: {e}", path.display()))
 }
 
-/// Ask OpenStreetMap about every place not yet read. Returns how many were
-/// asked.
+/// A heritage reading as OpenStreetMap writes the tag.
+pub fn heritage_tag(h: &str) -> &'static str {
+    match h {
+        "usage_tourism" => "usage=tourism",
+        "railway_preserved" => "railway:preserved=yes",
+        _ => "a heritage tag",
+    }
+}
+
+/// The tags a track reading looks at now (see [`Readings::tags`]).
+pub const TAGS_READ: u32 = 2;
+
+/// Ask OpenStreetMap about every place not yet read, or read before the
+/// readings looked at [`TAGS_READ`]. Returns how many were asked.
 pub fn fetch(places: &[(f64, f64)], into: &mut Readings, today: &str) -> Result<usize> {
     let agent = http::agent(Some(Duration::from_secs(60)));
     let mut asked = 0;
+    let again = into.tags < TAGS_READ;
+    let mut seen: BTreeSet<String> = BTreeSet::new();
     for &p in places {
         let k = key(p);
-        if into.points.contains_key(&k) {
+        if !seen.insert(k.clone()) || (!again && into.points.contains_key(&k)) {
             continue;
         }
         let dlon = HALF_DEG / p.0.to_radians().cos().max(0.05);
@@ -160,10 +184,12 @@ pub fn fetch(places: &[(f64, f64)], into: &mut Readings, today: &str) -> Result<
     if asked > 0 {
         into.read = today.to_string();
     }
+    into.tags = TAGS_READ;
     into.source = "OpenStreetMap API /api/0.6/map.json, the railway tag of the nearest track \
-                   way within 25 m of each place; a running track within 25 m wins over a \
-                   stopped one"
-        .into();
+                   way within 25 m of each place, and whether that way is tagged usage=tourism \
+                   or railway:preserved=yes; a running track within 25 m wins over a stopped \
+                   one"
+    .into();
     into.licence = "ODbL-1.0, © OpenStreetMap contributors".into();
     Ok(asked)
 }
@@ -515,10 +541,18 @@ fn read_place(v: &serde_json::Value, p: (f64, f64)) -> Option<Reading> {
         if m > SAME_TRACK_M {
             continue;
         }
+        let heritage = if w["tags"]["usage"] == "tourism" {
+            Some("usage_tourism".to_string())
+        } else if w["tags"]["railway:preserved"] == "yes" {
+            Some("railway_preserved".to_string())
+        } else {
+            None
+        };
         let reading = Reading {
             way: w["id"].as_i64().unwrap_or_default(),
             railway: tag.to_string(),
             m: (m * 10.0).round() / 10.0,
+            heritage,
         };
         // A running track within reach wins: a disused spur beside a main
         // line says nothing about the main line.
@@ -639,6 +673,20 @@ pub fn apply(r: &mut LegRail, readings: &Readings) -> Vec<(String, String)> {
         let Some(Some(reading)) = readings.points.get(&key(line.probe)) else {
             return;
         };
+        if let Some(h) = &reading.heritage {
+            line.traffic = "out_of_use";
+            line.conflict = Some(format!("osm_way_{}_{h}", reading.way));
+            changed.push((
+                id.to_string(),
+                format!(
+                    "OpenStreetMap tags the track {} (way {}): a heritage or tourist line, so \
+                     no simulated trains run",
+                    heritage_tag(h),
+                    reading.way
+                ),
+            ));
+            return;
+        }
         if RUNNING.contains(&reading.railway.as_str()) {
             return;
         }
@@ -695,6 +743,48 @@ mod tests {
         let m = read_level_crossing(&v, (0.5, 0.5)).unwrap();
         assert!((m - 33.4).abs() < 0.5, "{m}");
         assert!(read_level_crossing(&v, (0.4990, 0.5)).is_none());
+    }
+
+    #[test]
+    fn a_track_tagged_for_tourism_is_a_heritage_line_and_runs_no_trains() {
+        let mut v = answer();
+        v["elements"][5]["tags"]["usage"] = json!("tourism");
+        let r = read_place(&v, (0.5, 0.50015)).unwrap();
+        assert_eq!((r.way, r.heritage.as_deref()), (11, Some("usage_tourism")));
+        let mut readings = Readings::default();
+        readings.points.insert(key((0.5, 0.50015)), Some(r));
+        let mut line = LineOut {
+            segment: "narn:1".into(),
+            traffic: "freight",
+            traffic_kind: super::super::export::Confidence::Read,
+            traffic_confidence: None,
+            tracks: 1,
+            day: 2.0,
+            night: 0.0,
+            trains_kind: super::super::export::Confidence::Read,
+            passenger: None,
+            passenger_kind: super::super::export::Confidence::Read,
+            speed_mph: 20.0,
+            speed_kind: super::super::export::Confidence::Read,
+            operator: String::new(),
+            probe: (0.5, 0.50015),
+            conflict: None,
+            track: String::new(),
+        };
+        let mut leg = LegRail::default();
+        leg.beside.push(super::super::matching::BesideOut {
+            from_mi: 0.0,
+            to_mi: 1.0,
+            left: true,
+            offset_ft: 100.0,
+            line: line.clone(),
+            side_crossings: Vec::new(),
+        });
+        let changed = apply(&mut leg, &readings);
+        assert_eq!(changed.len(), 1);
+        line = leg.beside[0].line.clone();
+        assert_eq!(line.traffic, "out_of_use");
+        assert_eq!(line.conflict.as_deref(), Some("osm_way_11_usage_tourism"));
     }
 
     #[test]

@@ -54,6 +54,8 @@ pub struct BakedRail {
     pub separations: Vec<BakedRailSeparation>,
     pub beside: Vec<BakedRailBeside>,
     pub screened: u32,
+    /// Passenger trains a day by line segment (`LegRail::passenger`).
+    pub passenger: Vec<(String, f64)>,
 }
 
 /// A line the bake wrote always reads back; anything else reads as the
@@ -112,6 +114,7 @@ impl From<&LegRail> for BakedRail {
                 })
                 .collect(),
             screened: u32::try_from(r.screened).unwrap_or(u32::MAX),
+            passenger: r.passenger.iter().map(|(k, v)| (k.clone(), *v)).collect(),
         }
     }
 }
@@ -165,6 +168,7 @@ impl From<BakedRail> for LegRail {
                     .collect(),
             },
             screened: b.screened as usize,
+            passenger: b.passenger.into_iter().collect(),
         }
     }
 }
