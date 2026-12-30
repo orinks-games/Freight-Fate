@@ -176,6 +176,9 @@ fn fetch_all(client: &Client, layer: &str, where_: &str) -> Result<Vec<J>> {
     Ok(out)
 }
 
+/// Day counts, night counts and timetable speeds gathered for one line.
+type Readings = (Vec<f64>, Vec<f64>, Vec<f64>);
+
 struct Arc {
     attrs: J,
     pts: Vec<(f64, f64)>,
@@ -343,7 +346,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     println!("{} arcs and {} crossings lie near a leg; {unlinked} crossings near a leg have no arc within {LINK_M} m and are left out", arcs.len(), crossings.len());
 
     // Counts and speeds per arc, then per subdivision.
-    let mut per_arc: HashMap<usize, (Vec<f64>, Vec<f64>, Vec<f64>)> = HashMap::new();
+    let mut per_arc: HashMap<usize, Readings> = HashMap::new();
     for (ai, a, _) in &crossings {
         let e = per_arc.entry(*ai).or_default();
         if let (Some(d), Some(n)) = (
@@ -366,7 +369,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         Some(w[w.len() / 2])
     };
     let subdiv_key = |a: &J| format!("{}|{}", s(a, "RROWNER1"), s(a, "SUBDIV"));
-    let mut per_sub: HashMap<String, (Vec<f64>, Vec<f64>, Vec<f64>)> = HashMap::new();
+    let mut per_sub: HashMap<String, Readings> = HashMap::new();
     for (ai, (d, n, v)) in &per_arc {
         let e = per_sub.entry(subdiv_key(&arcs[*ai].attrs)).or_default();
         e.0.extend(d);

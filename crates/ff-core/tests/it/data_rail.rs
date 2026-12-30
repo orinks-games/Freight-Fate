@@ -42,7 +42,7 @@ fn crossing_near<'a>(
 #[test]
 fn pair_1_us77_marysville_crossing_can_stop_the_truck() {
     let w = world();
-    let r = rail(leg(&w, "lincoln_ne_us", "junction_city_ks_us"));
+    let r = rail(leg(w, "lincoln_ne_us", "junction_city_ks_us"));
     let c = crossing_near(r, "fra:813785H", 73.2);
     assert_eq!(c.warning, Warning::Gates);
     assert_eq!(c.line.trains_day + c.line.trains_night, 35.0);
@@ -54,7 +54,7 @@ fn pair_1_us77_marysville_crossing_can_stop_the_truck() {
 fn pair_2_us183_fast_train_in_a_small_town() {
     let w = world();
     let c = crossing_near(
-        rail(leg(&w, "kearney_ne_us", "hays_ks_us")),
+        rail(leg(w, "kearney_ne_us", "hays_ks_us")),
         "fra:076565C",
         35.7,
     );
@@ -67,7 +67,7 @@ fn pair_2_us183_fast_train_in_a_small_town() {
 fn pair_3_us275_slow_train_on_a_busy_street() {
     let w = world();
     let c = crossing_near(
-        rail(leg(&w, "norfolk_ne_us", "omaha_ne_us")),
+        rail(leg(w, "norfolk_ne_us", "omaha_ne_us")),
         "fra:188950R",
         0.7,
     );
@@ -79,7 +79,7 @@ fn pair_3_us275_slow_train_on_a_busy_street() {
 fn pair_4_us20_rare_train_lights_and_bell() {
     let w = world();
     let c = crossing_near(
-        rail(leg(&w, "norfolk_ne_us", "sioux_city_ia_us")),
+        rail(leg(w, "norfolk_ne_us", "sioux_city_ia_us")),
         "fra:074597B",
         41.9,
     );
@@ -90,7 +90,7 @@ fn pair_4_us20_rare_train_lights_and_bell() {
 #[test]
 fn pair_5_us30_trains_run_beside_and_never_block() {
     let w = world();
-    let r = rail(leg(&w, "columbus_ne_us", "grand_island_ne_us"));
+    let r = rail(leg(w, "columbus_ne_us", "grand_island_ne_us"));
     let blocking: Vec<_> = r
         .crossings
         .iter()
@@ -126,7 +126,7 @@ fn pair_5_us30_trains_run_beside_and_never_block() {
 #[test]
 fn pair_6_us30_columbus_road_bridge_over_the_track() {
     let w = world();
-    let r = rail(leg(&w, "columbus_ne_us", "grand_island_ne_us"));
+    let r = rail(leg(w, "columbus_ne_us", "grand_island_ne_us"));
     let s = r
         .separations
         .iter()
@@ -139,7 +139,7 @@ fn pair_6_us30_columbus_road_bridge_over_the_track() {
 #[test]
 fn pair_7_us385_track_on_a_bridge_over_the_road() {
     let w = world();
-    let r = rail(leg(&w, "scottsbluff_ne_us", "sidney_ne_us"));
+    let r = rail(leg(w, "scottsbluff_ne_us", "sidney_ne_us"));
     let s = r
         .separations
         .iter()
@@ -151,7 +151,7 @@ fn pair_7_us385_track_on_a_bridge_over_the_road() {
 #[test]
 fn pair_8_us81_side_streets_do_not_block() {
     let w = world();
-    let r = rail(leg(&w, "norfolk_ne_us", "grand_island_ne_us"));
+    let r = rail(leg(w, "norfolk_ne_us", "grand_island_ne_us"));
     let near: Vec<_> = r
         .crossings
         .iter()
@@ -163,7 +163,7 @@ fn pair_8_us81_side_streets_do_not_block() {
 #[test]
 fn pair_9_us385_county_roads_three_metres_away_do_not_block() {
     let w = world();
-    let r = rail(leg(&w, "scottsbluff_ne_us", "sidney_ne_us"));
+    let r = rail(leg(w, "scottsbluff_ne_us", "sidney_ne_us"));
     let near: Vec<_> = r
         .crossings
         .iter()
