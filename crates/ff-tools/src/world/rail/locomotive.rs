@@ -65,6 +65,8 @@ const NOT_FOR_TRUCKS: &[&str] = &[
 /// A federal crossing record this close to a Locomotive crossing is the
 /// same crossing, and replaces it.
 const SAME_CROSSING_M: f64 = 30.0;
+/// The export's own group distance: crossings of one road within 20 m.
+const SAME_GROUP_M: f64 = 20.0;
 /// How far a federal record may lie from Locomotive's track and still be
 /// linked to it: the same tolerance as the matching rule.
 const LINK_M: f64 = 60.0;
@@ -130,6 +132,10 @@ struct Track {
     track_count: Option<u32>,
     #[serde(default)]
     along_track: bool,
+    /// 1.1: `in_use`, `disused`, `abandoned`, `razed`, `construction`,
+    /// `proposed`. Anything but `in_use` carries no trains.
+    #[serde(default)]
+    state: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -137,6 +143,9 @@ struct Activity {
     traffic: String,
     #[serde(default)]
     basis: String,
+    /// `high` or `medium` with evidence, `low` when tagged.
+    #[serde(default)]
+    confidence: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -172,6 +181,9 @@ struct LocoRoad {
 struct LocoCrossing {
     id: String,
     kind: String,
+    /// 1.1, with `kind` `tunnel`: `rail`, `road` or `both`.
+    #[serde(default)]
+    in_tunnel: Option<String>,
     lat: f64,
     lon: f64,
     road: LocoRoad,
@@ -190,6 +202,11 @@ pub struct Report {
     /// Crossings that may block a road (the road carries a route number or
     /// an OpenStreetMap way).
     pub may_block: usize,
+    /// Crossing records by `kind`.
+    pub kinds: HashMap<String, usize>,
+    /// "level" records within 20 m of a separation record (or in its
+    /// group): `(level id, separation id)`. Neither blocks.
+    pub level_vs_separation: Vec<(String, String)>,
     /// "level" records found on a bridge or in a tunnel of their own track,
     /// made separations: `(id, rail_over)`.
     pub level_on_structure: Vec<(String, bool, f64, f64)>,
@@ -242,8 +259,8 @@ fn read_tile(dir: &Path, tile: &Tile) -> Result<String> {
     Ok(text)
 }
 
-fn traffic_of(activity: &str, track: &str) -> Traffic {
-    if track == "out_of_use" {
+fn traffic_of(activity: &str, track: &str, state: Option<&str>) -> Traffic {
+    if track == "out_of_use" || state.is_some_and(|s| s != "in_use") {
         return Traffic::OutOfUse;
     }
     match activity {
@@ -403,7 +420,7 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
                 region: tile.tile.clone(),
                 country: s.country.clone().unwrap_or_default(),
                 line,
-                traffic: traffic_of(&s.activity.traffic, &s.rail.track),
+                traffic: traffic_of(&s.activity.traffic, &s.rail.track, s.rail.state.as_deref()),
                 usage: usage_of(&s.rail),
                 tracks: 1,
                 operator: s.rail.operator.clone(),
@@ -427,6 +444,9 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
                 } else {
                     Confidence::Assumed
                 },
+                traffic_confidence: (s.activity.basis == "evidence")
+                    .then(|| s.activity.confidence.clone())
+                    .flatten(),
             };
             by_overture
                 .entry(s.segment_id)
@@ -454,11 +474,42 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
                     continue;
                 }
             };
-            let skip = if c.kind != "level" {
-                Some(format!("kind {}", c.kind))
-            } else if NOT_FOR_TRUCKS.contains(&c.road.class.as_str()) {
+            *report.kinds.entry(c.kind.clone()).or_default() += 1;
+            // What the record itself says about which is on top.
+            let said: Option<(Position, Confidence, Option<String>)> = match c.kind.as_str() {
+                "level" => None,
+                "rail_over" => Some((Position::RailOver, Confidence::Read, None)),
+                "road_over" => Some((Position::RailUnder, Confidence::Read, None)),
+                "tunnel" => Some(match c.in_tunnel.as_deref() {
+                    // The track in a tunnel runs under the road; a road in
+                    // a tunnel (an underpass) runs under the track.
+                    Some("rail") => (Position::RailUnder, Confidence::Read, None),
+                    Some("road") => (Position::RailOver, Confidence::Read, None),
+                    _ => (
+                        Position::RailUnder,
+                        Confidence::Assumed,
+                        Some("both in tunnels: which is on top assumed".to_string()),
+                    ),
+                }),
+                // Not proof that road and track are apart (the export's own
+                // words): a separation with which-on-top assumed, which
+                // never blocks and never overrules a level record.
+                "separated_unknown" => Some((
+                    Position::RailUnder,
+                    Confidence::Assumed,
+                    Some("separated_unknown: which is on top assumed".to_string()),
+                )),
+                _ => {
+                    *report
+                        .left_out
+                        .entry(format!("kind {}", c.kind))
+                        .or_default() += 1;
+                    continue;
+                }
+            };
+            let skip = if NOT_FOR_TRUCKS.contains(&c.road.class.as_str()) {
                 Some(format!("road class {}", c.road.class))
-            } else if c.rail.along_track {
+            } else if said.is_none() && c.rail.along_track {
                 Some("road runs along the track".to_string())
             } else {
                 None
@@ -499,8 +550,14 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
                 .is_some_and(|r| !r.trim().is_empty())
                 || !c.road.osm_way_ids.is_empty();
             report.may_block += usize::from(names_road);
-            let (position, confidence, note) = match on_structure(&out.segments[si], c.lat, c.lon) {
-                Some(over) => {
+            let structure = if said.is_none() {
+                on_structure(&out.segments[si], c.lat, c.lon)
+            } else {
+                None
+            };
+            let (position, confidence, note) = match (said, structure) {
+                (Some(said), _) => said,
+                (None, Some(over)) => {
                     report
                         .level_on_structure
                         .push((c.id.clone(), over, c.lat, c.lon));
@@ -517,7 +574,7 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
                         )),
                     )
                 }
-                None => (Position::AtGrade, Confidence::Read, None),
+                (None, None) => (Position::AtGrade, Confidence::Read, None),
             };
             if let Some(t) = c.rail.track_count.filter(|&t| t > 1) {
                 let s = &mut out.segments[si];
@@ -555,6 +612,36 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
         }
     }
     report.crossings = out.crossings.len();
+    // A level record and a separation record at one place: the export
+    // contradicts itself, so neither blocks (no Locomotive record does) and
+    // the place is listed. `separated_unknown` proves nothing either way.
+    let seps: Vec<&Crossing> = out
+        .crossings
+        .iter()
+        .filter(|c| c.position != Position::AtGrade && c.confidence == Confidence::Read)
+        .collect();
+    let mut grid = Grid::new(0.001);
+    for (i, c) in seps.iter().enumerate() {
+        grid.insert_point(c.lat, c.lon, i as u32);
+    }
+    for c in out
+        .crossings
+        .iter()
+        .filter(|c| c.position == Position::AtGrade)
+    {
+        let plane = Plane::around(&[(c.lat, c.lon)]);
+        let here = plane.xy(c.lat, c.lon);
+        let hit = grid
+            .along(&[(c.lat, c.lon), (c.lat, c.lon)], 1)
+            .into_iter()
+            .map(|i| seps[i as usize])
+            .find(|s| dist(here, plane.xy(s.lat, s.lon)) <= SAME_GROUP_M);
+        if let Some(s) = hit {
+            report
+                .level_vs_separation
+                .push((c.id.clone(), s.id.clone()));
+        }
+    }
     out.crossings.sort_by(|a, b| a.id.cmp(&b.id));
     out.derive_separations = true;
     Ok((out, report))
@@ -655,7 +742,12 @@ pub fn add_federal(into: &mut Export, federal: &Export, report: &mut Report) {
             .or_default() += 1;
     }
     let before = into.crossings.len();
+    // A federal record replaces a Locomotive level record at its place;
+    // a Locomotive separation record stays, to be judged against it.
     into.crossings.retain(|lc| {
+        if lc.position != Position::AtGrade {
+            return true;
+        }
         let plane = Plane::around(&[(lc.lat, lc.lon)]);
         let here = plane.xy(lc.lat, lc.lon);
         !added
@@ -676,11 +768,15 @@ fn grid_of(segments: &[Segment]) -> Grid {
     grid
 }
 
-/// The nearest segment to a point: `(metres, index)`.
+/// The segment a point belongs to: `(metres, index)`. A track trains run
+/// on within [`LINK_M`] wins over a nearer one out of use, so a federal
+/// record on a main line is not linked to an old track beside it; with no
+/// running track in reach, the nearest track of any kind.
 fn nearest(segments: &[Segment], grid: &Grid, lat: f64, lon: f64) -> Option<(f64, usize)> {
     let plane = Plane::around(&[(lat, lon)]);
     let p = plane.xy(lat, lon);
-    grid.along(&[(lat, lon), (lat, lon)], 1)
+    let all: Vec<(f64, usize)> = grid
+        .along(&[(lat, lon), (lat, lon)], 1)
         .into_iter()
         .map(|i| {
             let xy: Vec<(f64, f64)> = segments[i as usize]
@@ -690,7 +786,13 @@ fn nearest(segments: &[Segment], grid: &Grid, lat: f64, lon: f64) -> Option<(f64
                 .collect();
             (nearest_on(&xy, p).0, i as usize)
         })
-        .min_by(|a, b| a.0.total_cmp(&b.0))
+        .collect();
+    let by = |a: &&(f64, usize), b: &&(f64, usize)| a.0.total_cmp(&b.0);
+    all.iter()
+        .filter(|(d, i)| *d <= LINK_M && segments[*i].traffic.carries_trains())
+        .min_by(by)
+        .or_else(|| all.iter().min_by(by))
+        .copied()
 }
 
 /// The federal line that runs with a track: the one nearest most of the

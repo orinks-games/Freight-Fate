@@ -159,6 +159,8 @@ pub fn parse_line(text: &str) -> Result<Option<LineFacts>, String> {
             // A second source that says no trains run; such a line's
             // traffic is `out_of_use`, so it never reaches this loop.
             "conflict" => {}
+            // How sure a cited source is about the traffic; not kept yet.
+            "traffic_confidence" => {}
             _ => return Err(format!("unknown key {k:?}")),
         }
     }

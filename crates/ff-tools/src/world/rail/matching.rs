@@ -72,6 +72,7 @@ pub struct LineOut {
     pub segment: String,
     pub traffic: &'static str,
     pub traffic_kind: Confidence,
+    pub traffic_confidence: Option<String>,
     pub tracks: u32,
     pub day: f64,
     pub night: f64,
@@ -254,6 +255,7 @@ pub fn line_facts(seg: &Segment, at: Option<&Crossing>) -> LineOut {
         segment: seg.id.clone(),
         traffic: seg.traffic.name(),
         traffic_kind: seg.traffic_kind,
+        traffic_confidence: seg.traffic_confidence.clone(),
         tracks: at
             .and_then(|c| c.main_tracks)
             .filter(|&t| t > 0)
@@ -616,12 +618,16 @@ fn resolve_same_place(out: &mut LegRail) {
         {
             Some(format!("same place as {}", k.id))
         } else {
+            // A separation whose which-on-top is assumed proves nothing
+            // about a crossing at the same place.
             out.separations
                 .iter()
+                .filter(|s| s.kind != Confidence::Assumed)
                 .find(|s| (s.at_mi - c.at_mi).abs() < SAME_PLACE_MI)
                 .map(|s| {
                     format!(
-                        "disagrees with {}, which says the road and track are separated",
+                        "conflict: disagrees with {}, which says the road and track are \
+                         separated; nothing blocks here",
                         s.id
                     )
                 })
@@ -629,7 +635,11 @@ fn resolve_same_place(out: &mut LegRail) {
         match reason {
             Some(r) => {
                 if let Some(row) = out.rows.iter_mut().find(|row| row.id == c.id) {
-                    row.verdict = "left off";
+                    row.verdict = if r.starts_with("conflict") {
+                        "conflict"
+                    } else {
+                        "left off"
+                    };
                     row.reason = r;
                 }
             }
@@ -639,20 +649,41 @@ fn resolve_same_place(out: &mut LegRail) {
     out.crossings = kept;
     out.separations
         .sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi).then(a.id.cmp(&b.id)));
+    // The federal inventory's record goes first: where two records at one
+    // place disagree on which is on top, the survey wins and the other is
+    // listed as a conflict.
+    let mut all = std::mem::take(&mut out.separations);
+    all.sort_by_key(|s| !s.id.starts_with("fra:"));
     let mut seps: Vec<SeparationOut> = Vec::new();
-    for s in std::mem::take(&mut out.separations) {
-        if seps
+    for s in all {
+        let here = seps
             .iter()
-            .any(|k| (k.at_mi - s.at_mi).abs() < SAME_PLACE_MI && k.rail_over == s.rail_over)
-        {
+            .find(|k| (k.at_mi - s.at_mi).abs() < SAME_PLACE_MI && k.kind != Confidence::Assumed);
+        let verdict = match here {
+            Some(k) if k.rail_over == s.rail_over => {
+                Some(("left off", "same place as another separation".to_string()))
+            }
+            Some(k) if s.kind != Confidence::Assumed => Some((
+                "conflict",
+                format!(
+                    "conflict: disagrees with {} on which is on top; {} kept",
+                    k.id, k.id
+                ),
+            )),
+            // An assumed which-on-top gives way to a record.
+            Some(_) => Some(("left off", "same place as another separation".to_string())),
+            None => None,
+        };
+        if let Some((verdict, reason)) = verdict {
             if let Some(row) = out.rows.iter_mut().find(|row| row.id == s.id) {
-                row.verdict = "left off";
-                row.reason = "same place as another separation".into();
+                row.verdict = verdict;
+                row.reason = reason;
             }
             continue;
         }
         seps.push(s);
     }
+    seps.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi).then(a.id.cmp(&b.id)));
     out.separations = seps;
 }
 

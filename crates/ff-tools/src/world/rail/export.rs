@@ -197,6 +197,9 @@ pub struct Segment {
     /// export); the federal layer is read.
     #[serde(default = "read")]
     pub traffic_kind: Confidence,
+    /// How sure a cited source is (`high`, `medium`), where one is.
+    #[serde(default)]
+    pub traffic_confidence: Option<String>,
 }
 
 fn read() -> Confidence {
