@@ -277,7 +277,7 @@ impl Cut {
         out
     }
 
-    fn node(&self, id: i64) -> Option<(f64, f64)> {
+    pub fn node(&self, id: i64) -> Option<(f64, f64)> {
         self.nodes
             .binary_search_by_key(&id, |n| n.0)
             .ok()

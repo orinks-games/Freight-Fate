@@ -23436,6 +23436,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 39.57,
+              "id": "fra:051831A",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 88.1,
+              "road": "PA 285 / SR 0285",
+              "line": "narn:395956 freight tracks=1 day=3 night=3 trains=read mph=35 speed=read op=CN",
+              "matched": "ref ST-285"
+            }
+          ],
           "separations": [
             "51.92 fra:262780A under 149.9 narn:395911 freight tracks=1 day=1 night=0 trains=assumed mph=15 speed=read op=WNYP"
           ],

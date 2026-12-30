@@ -12640,6 +12640,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.15,
+              "id": "fra:307841T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 89.0,
+              "road": "ST / COLD-STRM NE  I-",
+              "line": "narn:361454 freight tracks=1 day=2 night=1 trains=read mph=25 speed=read op=CN",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /29th Street Northeast; road_text_disagrees: no text: the row's road is ST / COLD-STRM NE  I-, the leg is on I-80"
+            }
+          ],
           "separations": [
             "3.25 fra:200120T under 100.7 narn:347133 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=UP",
             "4.46 fra:376721P under 90.3 narn:370836 freight tracks=1 day=2 night=4 trains=read mph=10 speed=read op=CIC",
@@ -18510,6 +18522,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.15,
+              "id": "fra:307841T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 89.0,
+              "road": "ST / COLD-STRM NE  I-",
+              "line": "narn:361454 freight tracks=1 day=2 night=1 trains=read mph=25 speed=read op=CN",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /29th Street Northeast; road_text_disagrees: no text: the row's road is ST / COLD-STRM NE  I-, the leg is on I-380"
+            }
+          ],
           "separations": [
             "3.25 fra:200120T under 100.8 narn:347133 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=UP",
             "4.47 fra:376721P under 90.2 narn:370836 freight tracks=1 day=2 night=4 trains=read mph=10 speed=read op=CIC",
@@ -20329,7 +20353,7 @@
             "69.41 fra:306953N under 57 narn:351135 freight tracks=1 day=3 night=4 trains=read mph=25 speed=read op=CN"
           ],
           "beside": [
-            "0 0.65 right 43 | narn:370376 freight tracks=1 day=5 night=3 trains=derived mph=25 speed=derived op=IAIS | 0.26 lights sounded; 0.26 lights sounded; 0.27 gates sounded; 0.27 lights sounded; 0.27 lights sounded; 0.27 lights sounded",
+            "0 0.65 right 43 | narn:370376 freight tracks=1 day=5 night=3 trains=derived mph=25 speed=derived op=IAIS | 0.26 lights sounded; 0.26 lights sounded; 0.27 lights sounded; 0.27 lights sounded; 0.27 lights sounded",
             "4.9 5.7 right 1861 | narn:355200 freight tracks=1 day=0 night=0 trains=derived mph=1 speed=derived op=CPKC",
             "6.75 8.45 left 1315 | narn:536764 freight tracks=1 day=0 night=0 trains=derived mph=1 speed=derived op=CPKC | 6.89 passive sounded; 7.7 passive sounded",
             "70.9 71.75 right 69 | narn:347868 freight tracks=1 day=3 night=4 trains=derived mph=25 speed=derived op=CN"
@@ -57815,7 +57839,7 @@
             "53.75 57.25 right 1449 | narn:355650 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=UP | 54.84 passive sounded; 55.85 passive sounded",
             "65.95 66.8 left 132 | narn:347469 freight tracks=1 day=0 night=0 trains=derived mph=40 speed=derived op=UP | 66.39 passive sounded",
             "67 68.65 right 855 | narn:354647 freight tracks=1 day=0 night=0 trains=derived mph=40 speed=derived op=UP | 68.33 passive sounded",
-            "68.7 70.35 left 91 | narn:355418 freight tracks=1 day=0 night=0 trains=derived mph=40 speed=derived op=UP | 69.33 passive sounded; 70.32 passive sounded",
+            "68.7 70.35 left 91 | narn:355418 freight tracks=1 day=0 night=0 trains=derived mph=40 speed=derived op=UP | 69.33 passive sounded",
             "70.4 72.3 right 1275 | narn:371142 freight tracks=1 day=0 night=0 trains=derived mph=40 speed=derived op=UP | 71.81 passive sounded; 72.07 lights sounded",
             "89.7 90.35 left 912 | narn:516254 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived op=UP | 89.82 gates sounded; 89.92 passive sounded; 89.99 passive sounded; 90.25 gates sounded",
             "127.25 129.15 left 1848 | narn:508908 freight tracks=1 day=3 night=2 trains=derived mph=40 speed=derived op=UP | 128.51 gates sounded",
@@ -61976,18 +62000,6 @@
           }
         ],
         "rail": {
-          "crossings": [
-            {
-              "at_mi": 116.74,
-              "id": "fra:064031B",
-              "warning": "gates",
-              "horn": "sounded",
-              "angle_deg": 89.4,
-              "road": "Not Yet Reported by State / 6TH STREET",
-              "line": "narn:361741 freight tracks=1 day=0 night=0 trains=read mph=20 speed=read op=BNSF",
-              "matched": "name 6TH ST"
-            }
-          ],
           "separations": [
             "1.24 fra:307381T under 91.1 narn:361447 freight tracks=1 day=2 night=2 trains=read mph=25 speed=read op=CN",
             "7.87 fra:924256G over 100.1 narn:353117 freight tracks=1 day=2 night=2 trains=derived mph=30 speed=read op=UP",
@@ -63818,6 +63830,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 4.08,
+              "id": "fra:307366R",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 102.3,
+              "road": "P 59 / QUAIL AVE",
+              "line": "narn:363774 freight tracks=1 day=2 night=2 trains=read mph=50 speed=read op=CN",
+              "matched": "by the map: its level crossing, 2 m from the row and 4 m from the leg's line, is on US 20 Business/Quail Avenue; road_text_disagrees: no text: the row's road is P 59 / QUAIL AVE, the leg is on US-20"
+            }
+          ],
           "separations": [
             "22.8 fra:196634N over 71.9 narn:368970 freight tracks=1 day=1 night=0 trains=read mph=40 speed=read op=UP",
             "45.39 fra:975180T under 129.6 narn:362032 freight tracks=1 day=6 night=5 trains=read mph=50 speed=derived op=UP",

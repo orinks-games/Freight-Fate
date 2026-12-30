@@ -534,8 +534,12 @@ fn version_1_2_new_traffic_words_carry_no_trains_and_suspect_level_records_never
         fed.crossings[0].road.name = Some(road_name.to_string());
         add_federal(&mut export, &fed, &mut report);
         let out = match_leg(&Index::new(&export), &road(), &highway_one);
+        // A row the text does not place is only kept for the map's test,
+        // which `rail-layer` settles after its reading (`weak.rs`).
         assert_eq!(
-            out.crossings.iter().any(|c| c.id == "fra:sp"),
+            out.crossings
+                .iter()
+                .any(|c| c.id == "fra:sp" && c.weak.is_none()),
             blocks,
             "{road_name}: {:#?}",
             out.rows
