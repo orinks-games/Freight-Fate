@@ -379,3 +379,28 @@ fn a_bridge_on_another_road_leaves_the_crossing_standing() {
     let r = rail("tulsa_ok_us", "bartlesville_ok_us");
     assert!(trains_at(r, "fra:413357G").is_none(), "{:?}", r.crossings);
 }
+
+/// Stops sit at the crossing (director, 2026-12-30): at the map's level
+/// crossing node on the same pass of the line. Vincennes to Evansville's
+/// US 41 crossing (fra:539796S) moves to its node at mile 48.12; Presque
+/// Isle (fra:051068D), which the Madawaska to Bangor line passes twice,
+/// keeps one stop on its first pass; Kalamazoo (fra:544052V) stays at the
+/// East Kalamazoo Avenue node.
+#[test]
+fn stops_sit_at_the_crossing_node() {
+    for (a, b, id, mi) in [
+        ("vincennes_in_us", "evansville_in_us", "fra:539796S", 48.12),
+        ("madawaska_me_us", "bangor_me_us", "fra:051068D", 58.97),
+        ("jackson_mi_us", "kalamazoo_mi_us", "fra:544052V", 65.14),
+    ] {
+        let r = rail(a, b);
+        let at: Vec<f64> = r
+            .crossings
+            .iter()
+            .filter(|c| c.id == id)
+            .map(|c| c.at_mi)
+            .collect();
+        assert_eq!(at.len(), 1, "{a} {b} {id}: {at:?}");
+        assert!((at[0] - mi).abs() < 0.006, "{a} {b} {id}: {at:?}");
+    }
+}

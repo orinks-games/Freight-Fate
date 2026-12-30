@@ -310,6 +310,18 @@ came out with every leg unchanged.
   one with no trains, a road before a bike path, then the row nearer the
   leg's line, on the road the line drives (director, 2026-12-30:
   Mansfield keeps fra:502661F, Madison fra:391714S, Kenosha fra:176844Y).
+- Stops sit at the crossing (director, 2026-12-30, `stops.rs`). A federal
+  or Transport Canada row is first placed where the leg's line crosses the
+  record's track, which the federal layer can draw tens of metres off. The
+  record's own node is the level crossing node within 60 m of the record
+  and 30 m of the leg's line nearest that first place, and the stop moves
+  to the place on the line nearest it, looked for only within 0.15 mile,
+  so a line that passes one crossing twice keeps its pass (Presque Isle,
+  fra:051068D). With no such node the stop stays, and a record by the
+  other carriageway keeps the place its own rule gave it. No stop may lie
+  more than 60 m along the line from its node, or from its record when it
+  has none; one that does is kept as the conflict `stop_far_from_record`
+  and never blocks. The move changed no verdict when it was made.
 - A separation record of the same track at the same place makes a
   conflict with a row at grade only when it names the row's road or the
   leg's road, or names no road. One that names another road says nothing
