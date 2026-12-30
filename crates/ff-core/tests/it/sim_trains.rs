@@ -791,3 +791,99 @@ fn a_tick_on_us_30_beside_the_main_is_cheap() {
     );
     assert!(mean < 1.0, "{mean} ms a tick");
 }
+
+/// The consists drawn beside each stretch of a real route, one forced draw
+/// per seed: (stretch's passenger figure, passenger trains, trains).
+fn drawn_beside(origin: &str, destination: &str, seeds: i64) -> Vec<(Option<f64>, usize, usize)> {
+    use ff_core::data::world::get_world;
+    use ff_core::sim::trains::train::Consist;
+    use ff_core::sim::trip::{Trip, TripOptions};
+    use ff_core::sim::vehicle::TruckState;
+    use ff_core::sim::weather::WeatherSystem;
+
+    let route = get_world()
+        .supported_route(origin, destination, None)
+        .ok()
+        .flatten()
+        .unwrap_or_else(|| panic!("{origin} to {destination}"));
+    let trip = Trip::new(
+        route,
+        TruckState::default(),
+        WeatherSystem::new("heartland", Some(1), None, None, true),
+        TripOptions::default(),
+    );
+    let beside = trip.trains.sim.rail.beside.clone();
+    assert!(
+        !beside.is_empty(),
+        "{origin} to {destination} runs beside no railway"
+    );
+    beside
+        .iter()
+        .map(|b| {
+            let (mut passenger, mut trains) = (0, 0);
+            for seed in 0..seeds {
+                let rail = RouteRail {
+                    beside: vec![b.clone()],
+                    ..Default::default()
+                };
+                let mut sim = RailSim::new(rail, seed);
+                sim.force_draw = true;
+                let input = RailInput {
+                    real_dt: DT,
+                    road_dt: DT,
+                    position_mi: b.from_mi + 0.01,
+                    speed_mph: 55.0,
+                    hour: 12.0,
+                    enforcement_near: false,
+                    vehicle_ahead_mi: None,
+                    truck_length_ft: 72.0,
+                };
+                sim.tick(&input);
+                trains += sim.trains.len();
+                passenger += sim
+                    .trains
+                    .iter()
+                    .filter(|t| t.consist == Consist::Passenger)
+                    .count();
+            }
+            (b.line.passenger_per_day, passenger, trains)
+        })
+        .collect()
+}
+
+/// I-95 from Newark beside the Northeast Corridor, where FRA's inventory
+/// reads 173 passenger trains a day and more: nearly every train there is a
+/// passenger train. A stretch of the same road with no figure, and the
+/// Nebraska branch lines and main beside US-30, never draw one.
+#[test]
+fn passenger_trains_run_where_the_inventory_counts_them() {
+    let corridor = drawn_beside("newark_nj_us", "philadelphia_pa_us", 100);
+    let counted: Vec<_> = corridor
+        .iter()
+        .filter(|(p, _, _)| p.is_some_and(|p| p >= 100.0))
+        .collect();
+    assert!(
+        !counted.is_empty(),
+        "no Corridor stretch carries its count: {corridor:?}"
+    );
+    for (p, passenger, trains) in &counted {
+        assert!(*trains > 0, "no train drawn beside the Corridor");
+        assert!(
+            *passenger * 100 >= *trains * 95,
+            "{passenger} of {trains} passenger beside a line reading {p:?}"
+        );
+    }
+    for (p, passenger, _) in corridor.iter().filter(|(p, _, _)| p.is_none()) {
+        assert_eq!(
+            *passenger, 0,
+            "a stretch with no figure ({p:?}) drew a passenger train"
+        );
+    }
+    for (p, passenger, trains) in drawn_beside("columbus_ne_us", "grand_island_ne_us", 100) {
+        assert!(trains > 0);
+        assert_eq!(
+            passenger, 0,
+            "Nebraska drew a passenger train (figure {p:?})"
+        );
+    }
+}

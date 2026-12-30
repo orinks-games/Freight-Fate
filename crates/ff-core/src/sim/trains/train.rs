@@ -8,7 +8,7 @@
 //! from it.
 
 use super::horn::Horn;
-use super::route::Traffic;
+use super::route::{LineFacts, Traffic};
 use super::scene::{
     self, Cover, Event, EventKind, HornModel, Place, Service, Source, SourceKind, TrainFacts,
 };
@@ -159,24 +159,52 @@ pub fn row(consist: Consist) -> &'static ConsistRow {
         .unwrap_or(&CONSISTS[2])
 }
 
-/// The consists a line may carry. Freight unless the record confirms
-/// passenger service.
-pub fn consists_for(traffic: Traffic) -> &'static [Consist] {
+/// The freight consists a line may carry.
+pub fn freight_consists(traffic: Traffic) -> &'static [Consist] {
     match traffic {
+        Traffic::Shared | Traffic::PassengerOnly => {
+            &[Consist::Intermodal, Consist::Unit, Consist::Mixed]
+        }
         Traffic::Freight => &[
             Consist::Intermodal,
             Consist::Unit,
             Consist::Mixed,
             Consist::Local,
         ],
-        Traffic::Shared => &[
-            Consist::Intermodal,
-            Consist::Unit,
-            Consist::Mixed,
-            Consist::Passenger,
-        ],
-        Traffic::PassengerOnly => &[Consist::Passenger],
     }
+}
+
+/// The chance a train drawn on `line` is a passenger train. A passenger-only
+/// line draws nothing else. Otherwise the read figure over the day's total,
+/// capped at one; a line with no figure never draws one (owner rule:
+/// passenger trains only where service is confirmed, and the read count is
+/// the confirmation).
+pub fn passenger_share(line: &LineFacts) -> f64 {
+    if line.traffic == Traffic::PassengerOnly {
+        return 1.0;
+    }
+    let Some(p) = line.passenger_per_day.filter(|p| *p > 0.0) else {
+        return 0.0;
+    };
+    let total = line.trains_day + line.trains_night;
+    if total <= 0.0 {
+        1.0
+    } else {
+        (p / total).min(1.0)
+    }
+}
+
+/// The consist of a train drawn on `line`, from one uniform draw `u` in
+/// `[0, 1)`: a passenger train below the line's share, otherwise one of its
+/// freight consists, evenly.
+pub fn consist_for(line: &LineFacts, u: f64) -> Consist {
+    let share = passenger_share(line);
+    if u < share {
+        return Consist::Passenger;
+    }
+    let kinds = freight_consists(line.traffic);
+    let rest = ((u - share) / (1.0 - share)).clamp(0.0, 1.0);
+    kinds[((rest * kinds.len() as f64) as usize).min(kinds.len() - 1)]
 }
 
 /// The straight line a train runs on, in the road's frame.
@@ -510,7 +538,63 @@ mod tests {
 
     #[test]
     fn passenger_runs_only_where_the_record_says_so() {
-        assert!(!consists_for(Traffic::Freight).contains(&Consist::Passenger));
-        assert_eq!(consists_for(Traffic::PassengerOnly), &[Consist::Passenger]);
+        for t in [Traffic::Freight, Traffic::Shared, Traffic::PassengerOnly] {
+            assert!(!freight_consists(t).contains(&Consist::Passenger));
+        }
+    }
+
+    fn line(traffic: Traffic, day: f64, night: f64, p: Option<f64>) -> LineFacts {
+        LineFacts {
+            traffic,
+            trains_day: day,
+            trains_night: night,
+            passenger_per_day: p,
+            ..Default::default()
+        }
+    }
+
+    #[test]
+    fn the_passenger_share_table() {
+        use Traffic::*;
+        let table = [
+            // No figure: never a passenger train, whatever the traffic word.
+            (line(Shared, 30.0, 10.0, None), 0.0),
+            (line(Freight, 30.0, 10.0, None), 0.0),
+            // A figure below the day's total: its share.
+            (line(Shared, 30.0, 10.0, Some(10.0)), 0.25),
+            (line(Freight, 3.0, 1.0, Some(1.0)), 0.25),
+            // Equal to the total, above it, or a total of none: all of them.
+            (line(Shared, 30.0, 10.0, Some(40.0)), 1.0),
+            (line(Shared, 30.0, 10.0, Some(173.0)), 1.0),
+            (line(Shared, 0.0, 0.0, Some(2.0)), 1.0),
+            // A figure of nought is no confirmation.
+            (line(Shared, 30.0, 10.0, Some(0.0)), 0.0),
+            // A passenger-only line: only passenger trains.
+            (line(PassengerOnly, 30.0, 10.0, None), 1.0),
+        ];
+        for (l, share) in table {
+            assert!(
+                (passenger_share(&l) - share).abs() < 1e-12,
+                "{:?} {:?}: {} not {share}",
+                l.traffic,
+                l.passenger_per_day,
+                passenger_share(&l)
+            );
+        }
+    }
+
+    #[test]
+    fn the_draw_follows_the_share() {
+        let shared = line(Traffic::Shared, 30.0, 10.0, Some(10.0));
+        assert_eq!(consist_for(&shared, 0.0), Consist::Passenger);
+        assert_eq!(consist_for(&shared, 0.249), Consist::Passenger);
+        assert_ne!(consist_for(&shared, 0.25), Consist::Passenger);
+        assert_eq!(consist_for(&shared, 0.999_999), Consist::Mixed);
+        let none = line(Traffic::Shared, 30.0, 10.0, None);
+        assert!((0..1000).all(|i| consist_for(&none, f64::from(i) / 1000.0) != Consist::Passenger));
+        let freight = line(Traffic::Freight, 3.0, 1.0, None);
+        assert_eq!(consist_for(&freight, 0.999_999), Consist::Local);
+        let only = line(Traffic::PassengerOnly, 0.0, 0.0, None);
+        assert_eq!(consist_for(&only, 0.999_999), Consist::Passenger);
     }
 }

@@ -355,8 +355,7 @@ impl RailSim {
             let roll = rng.random();
             let wait =
                 schedule::STOP_MIN_S + rng.random() * (schedule::STOP_MAX_S - schedule::STOP_MIN_S);
-            let kinds = train::consists_for(record.line.traffic);
-            let consist = kinds[rng.choice_index(kinds.len())];
+            let consist = train::consist_for(&record.line, rng.random());
             let share = rng.random();
             let toward = if rng.random() < 0.5 { 1.0 } else { -1.0 };
             let forced = std::mem::take(&mut self.force_draw);
@@ -428,8 +427,7 @@ impl RailSim {
             // ones are overtaken or overtake.
             let chance = (schedule::trains_per_hour(&b.line, input.hour) * hours).min(0.85);
             let roll = rng.random();
-            let kinds = train::consists_for(b.line.traffic);
-            let consist = kinds[rng.choice_index(kinds.len())];
+            let consist = train::consist_for(&b.line, rng.random());
             let share = rng.random();
             let toward = if rng.random() < 0.5 { 1.0 } else { -1.0 };
             let meet = rng.random();
@@ -499,8 +497,7 @@ impl RailSim {
             // truck's pass (derived).
             let chance = (schedule::trains_per_hour(&s.line, input.hour) * 3.0 / 60.0).min(0.5);
             let roll = rng.random();
-            let kinds = train::consists_for(s.line.traffic);
-            let consist = kinds[rng.choice_index(kinds.len())];
+            let consist = train::consist_for(&s.line, rng.random());
             let share = rng.random();
             let toward = if rng.random() < 0.5 { 1.0 } else { -1.0 };
             let offset = rng.random() * 40.0 - 20.0;
