@@ -75,6 +75,12 @@ pub struct LineFacts {
     pub speed_kind: Kind,
     /// Reporting mark or company name; empty when the source has none.
     pub operator: String,
+    /// Passenger trains a day, read from FRA's crossing inventory. `None`
+    /// when no source gives a figure, and then the line draws no passenger
+    /// train whatever its traffic word says (owner rule: passenger trains
+    /// only where service is confirmed). Carried beside the line string,
+    /// from `LegRail::passenger`, never written into it.
+    pub passenger_per_day: Option<f64>,
 }
 
 /// A grade crossing on the trip's own road.

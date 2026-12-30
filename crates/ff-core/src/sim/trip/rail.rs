@@ -3,7 +3,9 @@
 
 use super::Trip;
 use crate::data::rail::for_direction;
-use crate::sim::trains::route::RouteRail;
+use std::collections::BTreeMap;
+
+use crate::sim::trains::route::{LineFacts, RouteRail};
 
 impl Trip {
     /// Every railway record on the route in route miles, each list in mile
@@ -22,7 +24,8 @@ impl Trip {
             .enumerate()
         {
             let forward = self.route.cities[i] == leg.a;
-            let r = for_direction(&leg.rail().rail, leg.miles, forward, *start);
+            let mut r = for_direction(&leg.rail().rail, leg.miles, forward, *start);
+            with_passenger(&mut r, &leg.rail().passenger);
             out.crossings.extend(r.crossings);
             out.separations.extend(r.separations);
             out.beside.extend(r.beside);
@@ -32,4 +35,16 @@ impl Trip {
         out.beside.sort_by(|a, b| a.from_mi.total_cmp(&b.from_mi));
         out
     }
+}
+
+/// Every record's passenger figure, from its leg's map keyed by line.
+fn with_passenger(rail: &mut RouteRail, passenger: &BTreeMap<String, f64>) {
+    let figure = |line: &mut LineFacts| {
+        line.passenger_per_day = passenger.get(&line.segment).copied();
+    };
+    rail.crossings.iter_mut().for_each(|c| figure(&mut c.line));
+    rail.separations
+        .iter_mut()
+        .for_each(|s| figure(&mut s.line));
+    rail.beside.iter_mut().for_each(|b| figure(&mut b.line));
 }
