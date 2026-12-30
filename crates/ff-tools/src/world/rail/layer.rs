@@ -23,12 +23,13 @@ use std::path::{Path, PathBuf};
 
 use super::export::{read_export, Confidence, Export, ReadOptions};
 use super::matching::{match_leg, BesideOut, CrossingOut, Index, LegRail, LineOut, SeparationOut};
-use super::osm_state;
 use super::roads::RoadAt;
 pub use super::totals::Totals;
 use super::way_tags::{
     default_way_tags, fetch_way_tags, load_way_tags, save_way_tags, way_tags_read, WayTags,
+    WAY_TAGS_SOURCE,
 };
+use super::{osm_cut, osm_state};
 use crate::cli::{Args, Spec};
 use crate::pyjson::{Object, Value};
 use crate::util::Result;
@@ -36,12 +37,14 @@ use crate::world::layers::{corridor_mut, highway, leg_id, leg_miles, round, Only
 
 const USAGE: &str = "usage: rail-layer [--export DIR ...] [--federal DIR] [--check] \
                      [--only from:to;from:to] [--table FILE] [--way-tags FILE] [--fetch-way-tags] \
-                     [--osm-railway FILE] [--fetch-osm-railway] [--synthetic] [--write]\n\
+                     [--osm-railway FILE] [--fetch-osm-railway] [--osm-cut DIR] [--synthetic] [--write]\n\
                      With no --export, the committed layout: data/rail_export/locomotive \
                      with data/rail_export as --federal. An --export folder is rail-road-export/1 or Locomotive's ff-rail-export 1.x. \
                      --federal names a rail-road-export/1 folder built from the federal layers: \
                      its lines' traffic wins over the ff-rail-export's tags, and its crossings are \
-                     linked onto the ff-rail-export's track.";
+                     linked onto the ff-rail-export's track. \
+                     --osm-cut names a railway cut of the planet file (osm_cut.rs): every \
+                     OpenStreetMap reading and way tag is taken again from it, not the API.";
 
 /// The world meta key the run's totals go under.
 pub const META_KEY: &str = "rail_layer_bake";
@@ -143,6 +146,8 @@ pub fn road_at(
         if a - 0.2 <= mile && mile <= b + 0.2 {
             road.ways.insert(w);
             all_oneway &= tags.get(&w).is_some_and(|t| t.oneway);
+            road.motorway |=
+                a <= mile && mile <= b && tags.get(&w).is_some_and(|t| t.highway == "motorway");
             if let Some(t) = tags.get(&w) {
                 let mid = (a + b) / 2.0;
                 if canada.iter().any(|&(f, t)| f <= mid && mid <= t) {
@@ -214,6 +219,9 @@ fn crossing_value(c: &CrossingOut) -> Value {
     o.insert("road", Value::from(c.road.as_str()));
     o.insert("line", line_value(&c.line));
     o.insert("matched", Value::from(c.matched.as_str()));
+    if let Some(why) = &c.conflict {
+        o.insert("conflict", Value::from(why.as_str()));
+    }
     Value::Object(o)
 }
 
@@ -351,6 +359,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 "way-tags",
                 "federal",
                 "osm-railway",
+                "osm-cut",
             ],
             flags: &[
                 "write",
@@ -424,6 +433,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut run = Run::load()?;
     let tags_path = args.path("way-tags").unwrap_or_else(default_way_tags);
     let mut tags = load_way_tags(&tags_path);
+    let cut = match args.path("osm-cut") {
+        Some(dir) => Some((osm_cut::Cut::load(&dir)?, osm_cut::read_way_tags(&dir)?)),
+        None => None,
+    };
     let bbox = export_bounds(&export);
     let touches = |id: &str| -> bool {
         run.archive.get(id).is_some_and(|line| {
@@ -438,7 +451,31 @@ pub fn main(argv: &[String]) -> Result<i32> {
         .cloned()
         .collect();
     println!("{} legs pass through the export's area", touching.len());
-    if args.flag("fetch-way-tags") {
+    if let Some((c, cut_tags)) = &cut {
+        let mut want: BTreeSet<i64> = BTreeSet::new();
+        for leg in run.legs_mut()?.iter() {
+            if touching.contains(&leg_id(leg)) {
+                want.extend(leg_ways(leg).iter().map(|w| w.2));
+            }
+        }
+        let gone = want.iter().filter(|w| !cut_tags.contains_key(w)).count();
+        println!(
+            "way tags from the {} cut: {} of the legs' {} ways; {gone} are not in the planet",
+            c.date,
+            want.len() - gone,
+            want.len()
+        );
+        tags = cut_tags.clone();
+        if args.flag("write") {
+            let source = format!(
+                "OpenStreetMap planet file of {}, the legs' ways cut by id (osmium getid): the \
+                 ref, name, oneway and highway tags of each way a leg's lane segments name, for \
+                 the legs that pass through the export's area",
+                c.date
+            );
+            save_way_tags(&default_way_tags(), &tags, &want, &c.date, &source)?;
+        }
+    } else if args.flag("fetch-way-tags") {
         let mut want: BTreeSet<i64> = BTreeSet::new();
         for leg in run.legs_mut()?.iter() {
             let id = leg_id(leg);
@@ -449,7 +486,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let missing: Vec<i64> = want
             .iter()
             .copied()
-            .filter(|w| tags.get(w).is_none_or(|t| !t.oneway_read))
+            .filter(|w| {
+                tags.get(w)
+                    .is_none_or(|t| !t.oneway_read || t.highway.is_empty())
+            })
             .collect();
         println!("fetching the tags of {} OpenStreetMap ways", missing.len());
         let n = fetch_way_tags(&missing, &mut tags)?;
@@ -462,7 +502,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         } else {
             way_tags_read(&kept).unwrap_or(today)
         };
-        save_way_tags(&kept, &tags, &want, &read)?;
+        save_way_tags(&kept, &tags, &want, &read, WAY_TAGS_SOURCE)?;
         println!(
             "{n} ways fetched; {} kept in {}",
             want.len(),
@@ -475,6 +515,8 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut totals = Totals::default();
     let mut no_archive = 0;
     let mut results: BTreeMap<String, LegRail> = BTreeMap::new();
+    // Where each leg follows a motorway, as `(start_mi, end_mi)`.
+    let mut motorways: BTreeMap<String, Vec<(f64, f64)>> = BTreeMap::new();
     for leg in run.legs_mut()?.iter_mut() {
         let id = leg_id(leg);
         if !only.wants(&id) {
@@ -505,6 +547,12 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let cps = leg_checkpoint_roads(leg);
         let canada = canada_spans(leg);
         let at = |m: f64| road_at(&hw, &ways, &cps, &tags, &canada, m);
+        let motorway: Vec<(f64, f64)> = ways
+            .iter()
+            .filter(|w| tags.get(&w.2).is_some_and(|t| t.highway == "motorway"))
+            .map(|w| (w.0, w.1))
+            .collect();
+        motorways.insert(id.clone(), motorway);
         results.insert(id, match_leg(&index, &route, &at));
     }
     // The second source for whether trains run: OpenStreetMap's railway
@@ -512,9 +560,18 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let state_path = args
         .path("osm-railway")
         .unwrap_or_else(osm_state::default_path);
-    let mut readings = osm_state::load(&state_path);
+    let mut readings = match &cut {
+        // Every reading taken again from the one planet file.
+        Some(_) => osm_state::Readings::default(),
+        None => osm_state::load(&state_path),
+    };
     let mapped = osm_state::from_export(&results, &export);
-    if args.flag("fetch-osm-railway") {
+    let ask = match &cut {
+        Some((c, _)) => osm_state::Ask::Cut(c),
+        None => osm_state::Ask::api(),
+    };
+    if args.flag("fetch-osm-railway") || cut.is_some() {
+        let today = ask.day(&chrono::Utc::now().format("%Y-%m-%d").to_string());
         let mut places: Vec<(f64, f64)> = results.values().flat_map(osm_state::places).collect();
         places.sort_by_key(|p| osm_state::key(*p));
         places.dedup_by(|a, b| osm_state::key(*a) == osm_state::key(*b));
@@ -522,11 +579,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "asking OpenStreetMap about the track at {} places",
             places.len()
         );
-        let n = osm_state::fetch(
-            &places,
-            &mut readings,
-            &chrono::Utc::now().format("%Y-%m-%d").to_string(),
-        )?;
+        let n = osm_state::fetch(&ask, &places, &mut readings, &today)?;
         let mut tc: Vec<(f64, f64)> = results
             .values()
             .flat_map(osm_state::tc_places)
@@ -534,11 +587,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .collect();
         tc.sort_by_key(|p| osm_state::key(*p));
         tc.dedup_by(|a, b| osm_state::key(*a) == osm_state::key(*b));
-        let m = osm_state::fetch_level_crossings(
-            &tc,
-            &mut readings,
-            &chrono::Utc::now().format("%Y-%m-%d").to_string(),
-        )?;
+        let m = osm_state::fetch_level_crossings(&ask, &tc, &mut readings, &today)?;
         let mut far: Vec<(f64, f64)> = results
             .values()
             .flat_map(osm_state::carriageway_places)
@@ -546,15 +595,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .collect();
         far.sort_by_key(|p| osm_state::key(*p));
         far.dedup_by(|a, b| osm_state::key(*a) == osm_state::key(*b));
-        let f = osm_state::fetch_level_nodes(
-            &far,
-            &mut readings,
-            &chrono::Utc::now().format("%Y-%m-%d").to_string(),
-        )?;
+        let f = osm_state::fetch_level_nodes(&ask, &far, &mut readings, &today)?;
         println!("{f} records by the other carriageway read for level crossing nodes");
         osm_state::save(&state_path, &readings)?;
         println!(
-            "{n} places read for the track and {m} Transport Canada crossings for level \
+            "{n} places read for the track and {m} national inventory rows for level \
              crossings, into {}",
             state_path.display()
         );
@@ -608,6 +653,23 @@ pub fn main(argv: &[String]) -> Result<i32> {
                     verdict: "conflict",
                     reason,
                 }),
+            }
+        }
+        // No road crosses a railway at grade on a motorway (brief 04). The
+        // first run found three such records, each with a level crossing
+        // node on the map within 15 m and each blocking now; whether the
+        // motorway tag or the crossing wins is the director's call, so they
+        // are listed and not yet named (`CrossingOut::conflict`).
+        for c in &result.crossings {
+            let on = motorways
+                .get(&id)
+                .is_some_and(|m| m.iter().any(|&(a, b)| a <= c.at_mi && c.at_mi <= b));
+            if on {
+                println!(
+                    "  {id}: crossing {} at mile {:.2} lies on a road OpenStreetMap tags \
+                     highway=motorway",
+                    c.id, c.at_mi
+                );
             }
         }
         table.push_str(&table_rows(&id, &result));

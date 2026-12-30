@@ -27,7 +27,10 @@
 //! is kept beside the line facts, in [`LegRail::passenger`].
 //! A line a second source calls out of use is written with traffic
 //! `out_of_use` and `conflict=<reading>`, and is screened here like any line
-//! with no trains. Angles are measured from the leg's
+//! with no trains. A crossing object may carry `"conflict": "<reason>"`,
+//! a record the layer keeps but that must never block (`motorway_at_grade`:
+//! the map says the road there is a motorway, which has no crossing at
+//! grade); it is screened here too. Angles are measured from the leg's
 //! heading in its own direction, clockwise to the track, 0 to 180. `side`
 //! is the track's side heading from the leg's `from` city.
 //!
@@ -266,6 +269,12 @@ pub fn parse_rail(
         parse_line(s(v, "line")).map_err(|e| err(format!("{}: {e}", s(v, "id"))))
     };
     for c in list("crossings") {
+        // A crossing the layer keeps but names as a conflict, such as one
+        // at grade on a motorway, never blocks.
+        if c.get("conflict").is_some_and(Value::is_string) {
+            out.screened += 1;
+            continue;
+        }
         let Some(line) = line_of(&c)? else {
             out.screened += 1;
             continue;
@@ -506,6 +515,17 @@ mod tests {
         assert_eq!(b.side_crossings.len(), 2);
         assert_eq!(b.side_crossings[1].horn, Horn::QuietZone);
         assert_eq!(b.line.speed_kind, Kind::Derived);
+    }
+
+    /// A record at grade on a motorway is kept in the layer, named, and
+    /// never blocks.
+    #[test]
+    fn a_crossing_named_as_a_conflict_never_blocks() {
+        let mut v = raw();
+        v["crossings"][0]["conflict"] = json!("motorway_at_grade");
+        let r = parse_rail(Some(&v), 100.0, "a", "b").unwrap();
+        assert!(r.rail.crossings.is_empty());
+        assert_eq!(r.screened, 3);
     }
 
     #[test]

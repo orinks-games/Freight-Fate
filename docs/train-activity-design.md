@@ -134,10 +134,19 @@ These rules were set by the director on 2026-12-30.
 
 - A grade-separated federal row reporting 0 through trains by day and by
   night is no count. It is stored with no trains per day.
-- A row at grade reporting 0 and 0 on a line the federal rail layer marks
-  for intercity or commuter service keeps its own 0. It does not set the
-  line's count, because FRA counts passenger trains apart: the Northeast
-  Corridor's 531574F reads 0 through trains and 173 passenger trains a day.
+- FRA counts passenger trains inside its through count. Its guide to the
+  inventory form (Part II, Item 1.A) says "passenger and commuter rail
+  train movements are considered to be thru train movements". So a line's
+  total is its through count, and passenger trains count toward blocking
+  once, never twice.
+- A row whose passenger figure is above its through count contradicts
+  itself. The passenger figure becomes its total, and the manifest lists
+  it in `passenger_counts.rows_above_through`. The Northeast Corridor's
+  531574F reads 0 through trains and 173 passenger trains a day. Its day
+  and night split is assumed (an even split) and stored as `split=assumed`.
+- A row at grade with no count of its own and only an assumed line count
+  keeps 0, as before. The passenger rule does not raise it: a crossing's
+  own row decides its own verdict.
 - A line with no counted row on it or its subdivision takes assumed counts
   from a table by its class (main, passenger, branch, industrial, yard).
   The table and each figure's source are in the export manifest's
@@ -149,6 +158,11 @@ These rules were set by the director on 2026-12-30.
   from its subdivision, and absent otherwise. A line with no figure runs no
   passenger trains. A figure on a line NARN marks with no passenger service
   is kept and listed in the manifest's `passenger_counts.screen`.
+- The traffic word follows FRA's read or derived counts: no passenger
+  figure is `freight`, a figure below the total is `shared`, and a figure
+  equal to the total is `passenger_only`. Where NARN or Locomotive gave
+  another word, the line keeps it in `traffic_conflict` (`narn_freight`,
+  for example). The read count wins.
 - An assumed count never makes a crossing at grade block. A crossing blocks
   only on its own row's count, or a count derived from counted rows on its
   line.
@@ -157,6 +171,29 @@ These rules were set by the director on 2026-12-30.
   `conflict`. The mark spreads to every track of the same federal line.
 - The layer's meta keeps the share of lines with assumed counts
   (`assumed_line_share`).
+
+### OpenStreetMap readings
+
+Every OpenStreetMap reading the layer keeps comes from one railway cut of
+the planet file, not the live API (brief 04). The cut, its commands and
+its checksums are in the project's `train-activity/osm-cut` folder.
+`cargo tools rail-layer --osm-cut DIR` takes every reading again from it:
+the track at each record, the level crossing nodes, and the `ref`, `name`,
+`oneway` and `highway` tags of the legs' ways. The readings carry the
+planet's date. Rebuilt from the cut of 2026-12-21, the six written regions
+came out with every leg unchanged.
+
+- A national inventory's row at grade blocks only where OpenStreetMap has
+  a level crossing node within 60 m of it: Transport Canada's rows and,
+  since brief 04, the FRA's. A federal row on track a source calls out of
+  use is left as it is, since it cannot block. Rows without a node are
+  listed in `data/rail_export/unconfirmed-crossings.md`.
+- A crossing object may carry `conflict`, a record kept but never
+  blocking, screened at load. The first such reason is to be
+  `motorway_at_grade`: a crossing on a way OpenStreetMap tags
+  `highway=motorway`. The run lists these places. It does not yet name
+  them, because the three it found each have a level crossing node on the
+  map within 15 m; the director decides which source wins.
 
 ### Size
 

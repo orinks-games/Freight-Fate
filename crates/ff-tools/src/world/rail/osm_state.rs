@@ -17,13 +17,12 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
-use std::time::Duration;
 
 use serde::{Deserialize, Serialize};
 
 use super::geom::{dist, nearest_on, Plane};
 use super::matching::{CrossingOut, LegRail, LineOut};
-use crate::http;
+pub use super::osm_cut::Ask;
 use crate::util::{self, Result};
 
 /// `railway` values of track that trains run on.
@@ -147,8 +146,7 @@ pub const TAGS_READ: u32 = 2;
 
 /// Ask OpenStreetMap about every place not yet read, or read before the
 /// readings looked at [`TAGS_READ`]. Returns how many were asked.
-pub fn fetch(places: &[(f64, f64)], into: &mut Readings, today: &str) -> Result<usize> {
-    let agent = http::agent(Some(Duration::from_secs(60)));
+pub fn fetch(ask: &Ask, places: &[(f64, f64)], into: &mut Readings, today: &str) -> Result<usize> {
     let mut asked = 0;
     let again = into.tags < TAGS_READ;
     let mut seen: BTreeSet<String> = BTreeSet::new();
@@ -158,43 +156,25 @@ pub fn fetch(places: &[(f64, f64)], into: &mut Readings, today: &str) -> Result<
             continue;
         }
         let dlon = HALF_DEG / p.0.to_radians().cos().max(0.05);
-        let url = format!(
-            "https://api.openstreetmap.org/api/0.6/map.json?bbox={:.6},{:.6},{:.6},{:.6}",
-            p.1 - dlon,
-            p.0 - HALF_DEG,
-            p.1 + dlon,
-            p.0 + HALF_DEG
-        );
-        let r = http::request(
-            &agent,
-            "GET",
-            &url,
-            &[("User-Agent", "ff-tools rail-layer")],
-            None,
-        )?;
-        if r.status != 200 {
-            return Err(format!(
-                "the OpenStreetMap API answered {} for {url}",
-                r.status
-            ));
-        }
-        let v: serde_json::Value = serde_json::from_slice(&r.body).map_err(|e| e.to_string())?;
+        let v = ask.answer(p.0 - HALF_DEG, p.1 - dlon, p.0 + HALF_DEG, p.1 + dlon)?;
         into.points.insert(k, read_place(&v, p));
         asked += 1;
         if asked % 50 == 0 {
             println!("  {asked} places asked");
         }
-        std::thread::sleep(Duration::from_millis(300));
+        ask.pause();
     }
     if asked > 0 {
         into.read = today.to_string();
     }
     into.tags = TAGS_READ;
-    into.source = "OpenStreetMap API /api/0.6/map.json, the railway tag of the nearest track \
+    into.source = format!(
+        "{}, the railway tag of the nearest track \
                    way within 25 m of each place, and whether that way is tagged usage=tourism \
                    or railway:preserved=yes; a running track within 25 m wins over a stopped \
-                   one"
-    .into();
+                   one",
+        ask.name()
+    );
     into.licence = "ODbL-1.0, © OpenStreetMap contributors".into();
     Ok(asked)
 }
@@ -202,11 +182,11 @@ pub fn fetch(places: &[(f64, f64)], into: &mut Readings, today: &str) -> Result<
 /// Ask OpenStreetMap for the level crossings near every Transport Canada
 /// crossing not yet read. Returns how many were asked.
 pub fn fetch_level_crossings(
+    ask: &Ask,
     places: &[(f64, f64)],
     into: &mut Readings,
     today: &str,
 ) -> Result<usize> {
-    let agent = http::agent(Some(Duration::from_secs(60)));
     let mut asked = 0;
     for &p in places {
         let k = key(p);
@@ -214,32 +194,17 @@ pub fn fetch_level_crossings(
             continue;
         }
         let dlon = LEVEL_HALF_DEG / p.0.to_radians().cos().max(0.05);
-        let url = format!(
-            "https://api.openstreetmap.org/api/0.6/map.json?bbox={:.6},{:.6},{:.6},{:.6}",
-            p.1 - dlon,
+        let v = ask.answer(
             p.0 - LEVEL_HALF_DEG,
+            p.1 - dlon,
+            p.0 + LEVEL_HALF_DEG,
             p.1 + dlon,
-            p.0 + LEVEL_HALF_DEG
-        );
-        let r = http::request(
-            &agent,
-            "GET",
-            &url,
-            &[("User-Agent", "ff-tools rail-layer")],
-            None,
         )?;
-        if r.status != 200 {
-            return Err(format!(
-                "the OpenStreetMap API answered {} for {url}",
-                r.status
-            ));
-        }
-        let v: serde_json::Value = serde_json::from_slice(&r.body).map_err(|e| e.to_string())?;
         into.level_crossings
             .insert(k.clone(), read_level_crossing(&v, p));
         into.points.entry(k).or_insert_with(|| read_place(&v, p));
         asked += 1;
-        std::thread::sleep(Duration::from_millis(300));
+        ask.pause();
     }
     if asked > 0 {
         into.read = today.to_string();
@@ -249,8 +214,12 @@ pub fn fetch_level_crossings(
 
 /// Ask OpenStreetMap for the level crossing nodes within
 /// [`CARRIAGEWAY_RECORD_M`] of each place not yet read.
-pub fn fetch_level_nodes(places: &[(f64, f64)], into: &mut Readings, today: &str) -> Result<usize> {
-    let agent = http::agent(Some(Duration::from_secs(60)));
+pub fn fetch_level_nodes(
+    ask: &Ask,
+    places: &[(f64, f64)],
+    into: &mut Readings,
+    today: &str,
+) -> Result<usize> {
     let half = CARRIAGEWAY_RECORD_M / 111_000.0 * 1.1;
     let mut asked = 0;
     for &p in places {
@@ -259,31 +228,11 @@ pub fn fetch_level_nodes(places: &[(f64, f64)], into: &mut Readings, today: &str
             continue;
         }
         let dlon = half / p.0.to_radians().cos().max(0.05);
-        let url = format!(
-            "https://api.openstreetmap.org/api/0.6/map.json?bbox={:.6},{:.6},{:.6},{:.6}",
-            p.1 - dlon,
-            p.0 - half,
-            p.1 + dlon,
-            p.0 + half
-        );
-        let r = http::request(
-            &agent,
-            "GET",
-            &url,
-            &[("User-Agent", "ff-tools rail-layer")],
-            None,
-        )?;
-        if r.status != 200 {
-            return Err(format!(
-                "the OpenStreetMap API answered {} for {url}",
-                r.status
-            ));
-        }
-        let v: serde_json::Value = serde_json::from_slice(&r.body).map_err(|e| e.to_string())?;
+        let v = ask.answer(p.0 - half, p.1 - dlon, p.0 + half, p.1 + dlon)?;
         into.level_tracks.insert(k.clone(), read_level_tracks(&v));
         into.level_nodes.insert(k, read_level_nodes(&v, p));
         asked += 1;
-        std::thread::sleep(Duration::from_millis(300));
+        ask.pause();
     }
     if asked > 0 {
         into.read = today.to_string();
@@ -374,11 +323,26 @@ pub fn crossing_reach(on_m: f64) -> f64 {
 /// [`NODE_AT_RECORD_M`] of the record, with the federal track's meeting
 /// point within [`CARRIAGEWAY_RECORD_M`] of it. Returns `(leg mile nearest
 /// the node, metres from the line, metres from the record)`.
+/// Where a map node places a federal row, and the three numbers the
+/// reviewer judges it by.
+struct NodePlace {
+    /// The leg's mile at the crossing of the map's track.
+    mile: f64,
+    /// Metres from the node to the leg's line.
+    on: f64,
+    /// Metres from the node to the record.
+    from_rec: f64,
+    /// Metres from the node to where the leg's line crosses the track.
+    to_hit: f64,
+    /// Degrees between the leg's line and the track there.
+    angle: f64,
+}
+
 fn node_at_record(
     nodes: &[[f64; 2]],
     tracks: &[Vec<[f64; 2]>],
     c: &CrossingOut,
-) -> Option<(f64, f64, f64)> {
+) -> Option<NodePlace> {
     let plane = Plane::around(&c.near_road);
     let line: Vec<(f64, f64)> = c.near_road.iter().map(|q| plane.xy(q.0, q.1)).collect();
     if line.len() < 2 {
@@ -389,7 +353,7 @@ fn node_at_record(
     let mi = &c.near_road_mi;
     // Where the leg's own line crosses the map's track (director,
     // 2026-12-30: nearness is never enough).
-    let mut crossings: Vec<((f64, f64), f64)> = Vec::new();
+    let mut crossings: Vec<((f64, f64), f64, f64)> = Vec::new();
     for track in tracks {
         let t: Vec<(f64, f64)> = track.iter().map(|q| plane.xy(q[0], q[1])).collect();
         for j in 1..t.len() {
@@ -401,7 +365,11 @@ fn node_at_record(
                         line[i - 1].0 + u * (line[i].0 - line[i - 1].0),
                         line[i - 1].1 + u * (line[i].1 - line[i - 1].1),
                     );
-                    crossings.push((xy, mi[i - 1] + u * (mi[i] - mi[i - 1])));
+                    let angle = super::geom::crossing_angle(
+                        super::geom::heading(line[i - 1], line[i]),
+                        super::geom::heading(t[j - 1], t[j]),
+                    );
+                    crossings.push((xy, mi[i - 1] + u * (mi[i] - mi[i - 1]), angle));
                 }
             }
         }
@@ -418,14 +386,20 @@ fn node_at_record(
             if !ok {
                 return None;
             }
-            let (_, mile) = crossings
+            let (to_hit, mile, angle) = crossings
                 .iter()
-                .map(|(p, m)| (dist(*p, xy), *m))
-                .filter(|(d, _)| *d <= crossing_reach(on))
+                .map(|(p, m, a)| (dist(*p, xy), *m, *a))
+                .filter(|(d, _, _)| *d <= crossing_reach(on))
                 .min_by(|a, b| a.0.total_cmp(&b.0))?;
-            Some((mile, on, from_rec))
+            Some(NodePlace {
+                mile,
+                on,
+                from_rec,
+                to_hit,
+                angle,
+            })
         })
-        .min_by(|a, b| a.2.total_cmp(&b.2))
+        .min_by(|a, b| a.from_rec.total_cmp(&b.from_rec))
 }
 
 /// The level crossing node on this carriageway, at its crossing of the
@@ -461,10 +435,17 @@ fn read_level_crossing(v: &serde_json::Value, p: (f64, f64)) -> Option<f64> {
 }
 
 /// The Transport Canada crossings a leg would block at.
+/// A national inventory's row at grade blocks only where OpenStreetMap has
+/// a level crossing within [`LEVEL_CROSSING_M`] of it: Transport Canada's
+/// rows since 2026-12-30, the FRA's since brief 04 (director, 2026-12-30).
+pub fn needs_level_node(id: &str) -> bool {
+    id.starts_with("tc:") || id.starts_with("fra:")
+}
+
 pub fn tc_places(r: &LegRail) -> Vec<(f64, f64)> {
     r.crossings
         .iter()
-        .filter(|c| c.id.starts_with("tc:"))
+        .filter(|c| needs_level_node(&c.id))
         .map(|c| c.line.probe)
         .collect()
 }
@@ -513,13 +494,15 @@ pub fn confirm_other_carriageways(results: &mut BTreeMap<String, LegRail>, readi
                     .level_tracks
                     .get(&key(c.line.probe))
                     .map_or(&[][..], |t| &t[..]);
-                if let Some((mi, on, from_rec)) = nodes.and_then(|n| node_at_record(n, tracks, c)) {
-                    c.at_mi = (mi * 100.0).round() / 100.0;
+                if let Some(p) = nodes.and_then(|n| node_at_record(n, tracks, c)) {
+                    c.at_mi = (p.mile * 100.0).round() / 100.0;
                     let derived = format!(
-                    "position derived from the OpenStreetMap level crossing {from_rec:.0} m from \
-                     the record and {on:.0} m from the leg's line, where the leg's line crosses \
-                     the map's track, since the federal track is drawn off here"
-                );
+                        "position derived from the OpenStreetMap level crossing {:.0} m from \
+                         the record and {:.0} m from the leg's line: the leg's line crosses the \
+                         map's track {:.0} m from the node, at {:.0} degrees, since the federal \
+                         track is drawn off here",
+                        p.from_rec, p.on, p.to_hit, p.angle
+                    );
                     c.matched = format!("{}; {derived}", c.matched);
                     notes.push((c.id.clone(), format!("{derived}|{:.2}", c.at_mi)));
                     return true;
@@ -581,7 +564,13 @@ pub fn confirm_other_carriageways(results: &mut BTreeMap<String, LegRail>, readi
 pub fn screen_level_crossings(r: &mut LegRail, readings: &Readings) -> Vec<(String, String)> {
     let mut out = Vec::new();
     r.crossings.retain(|c| {
-        if !c.id.starts_with("tc:") {
+        if !needs_level_node(&c.id) {
+            return true;
+        }
+        // A federal row on track that blocks no road anyway (no trains, or
+        // a reading that stops them in `apply`) stays as it is, a kept
+        // conflict: the rule decides blocking, and it cannot block.
+        if c.id.starts_with("fra:") && !would_carry(&c.line, readings) {
             return true;
         }
         match readings.level_crossings.get(&key(c.line.probe)) {
@@ -764,6 +753,15 @@ fn lines(r: &LegRail) -> impl Iterator<Item = &LineOut> {
 
 fn carries(l: &LineOut) -> bool {
     matches!(l.traffic, "freight" | "shared" | "passenger_only")
+}
+
+/// Whether a line still carries trains once [`apply`] has read its track.
+fn would_carry(l: &LineOut, readings: &Readings) -> bool {
+    carries(l)
+        && match readings.points.get(&key(l.probe)) {
+            Some(Some(r)) => r.heritage.is_none() && RUNNING.contains(&r.railway.as_str()),
+            _ => true,
+        }
 }
 
 /// Mark every line a reading calls stopped. Returns `(record id, reason)`

@@ -301,6 +301,9 @@ pub struct RoadAt {
     /// Every way the leg follows here is one-way: one carriageway of a
     /// divided road (or a one-way street).
     pub oneway: bool,
+    /// A way the leg follows at this very mile is `highway=motorway`: no
+    /// road there crosses a railway at grade.
+    pub motorway: bool,
 }
 
 impl RoadAt {

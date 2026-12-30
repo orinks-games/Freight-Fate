@@ -20,6 +20,9 @@ pub struct WayTags {
     /// Whether `oneway` was read: kept files from before 2026-12-30 hold
     /// only `ref` and `name`.
     pub oneway_read: bool,
+    /// The `highway` tag: `motorway` marks a road with no crossing at
+    /// grade (brief 04). Empty in kept files from before 2026-12-30.
+    pub highway: String,
 }
 
 /// Whether a way's `oneway` tag makes it one-way.
@@ -67,8 +70,8 @@ fn write_kept(path: &Path, text: &str) -> Result<()> {
     }
 }
 
-const WAY_TAGS_SOURCE: &str =
-    "OpenStreetMap API /api/0.6/ways.json: the ref, name and oneway tags of \
+pub const WAY_TAGS_SOURCE: &str =
+    "OpenStreetMap API /api/0.6/ways.json: the ref, name, oneway and highway tags of \
     each way a leg's lane segments name, for the legs that pass through the export's area";
 const WAY_TAGS_LICENCE: &str = "ODbL-1.0, © OpenStreetMap contributors";
 
@@ -99,6 +102,7 @@ pub fn load_way_tags(path: &Path) -> BTreeMap<i64, WayTags> {
                         name: s("name"),
                         oneway: t.get("oneway").and_then(|x| x.as_bool()).unwrap_or(false),
                         oneway_read: t.get("oneway").is_some(),
+                        highway: s("highway"),
                     },
                 );
             }
@@ -119,14 +123,15 @@ pub fn save_way_tags(
     tags: &BTreeMap<i64, WayTags>,
     keep: &BTreeSet<i64>,
     read: &str,
+    source: &str,
 ) -> Result<()> {
     let mut lines = Vec::new();
     for (id, t) in tags.iter().filter(|(id, _)| keep.contains(id)) {
-        let v = serde_json::json!({"ref": t.reference, "name": t.name, "oneway": t.oneway});
+        let v = serde_json::json!({"ref": t.reference, "name": t.name, "oneway": t.oneway,
+                                   "highway": t.highway});
         lines.push(format!("    \"{id}\": {v}"));
     }
-    let head =
-        serde_json::json!({"source": WAY_TAGS_SOURCE, "licence": WAY_TAGS_LICENCE, "read": read});
+    let head = serde_json::json!({"source": source, "licence": WAY_TAGS_LICENCE, "read": read});
     let head = head.to_string();
     let text = format!(
         "{},\n  \"ways\": {{\n{}\n  }}\n}}\n",
@@ -201,6 +206,7 @@ pub fn fetch_way_tags(ids: &[i64], into: &mut BTreeMap<i64, WayTags>) -> Result<
                         name: tag("name"),
                         oneway: is_oneway(&tag("oneway")),
                         oneway_read: true,
+                        highway: tag("highway"),
                     },
                 );
                 fetched += 1;
