@@ -31,7 +31,8 @@ fn crossing_rig(ahead_mi: f64) -> (Rig, f64) {
 /// Hold the floor from 30 mph into a crossing whose train was drawn as the
 /// truck came within reach. Whatever the truck does, the hold must end once
 /// the truck is across, the clock must come back, and the call is said at
-/// most once.
+/// most once. A truck told to stop is never told to clear the crossing it
+/// ran.
 pub fn floor_it_at_a_closing_gate() -> Outcome {
     let name = "floor_it_at_a_closing_gate";
     let (mut rig, at) = crossing_rig(1.0);
@@ -75,6 +76,9 @@ pub fn floor_it_at_a_closing_gate() -> Outcome {
     }
     if rig.said(HIT) > 1 {
         findings.push("one collision was announced more than once".to_string());
+    }
+    if rig.said(CALL) > 0 && rig.said(CLEAR) > 0 {
+        findings.push("a truck that ran the call was told to clear the crossing".to_string());
     }
     outcome(
         name,

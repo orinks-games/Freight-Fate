@@ -22,7 +22,7 @@ use super::scene::{
 };
 use super::scene::{Source, SourceKind};
 use super::schedule::{self, Plan};
-use super::signal::{CrossingSignal, SignalEvent};
+use super::signal::{Activation, ActivationEvent, CrossingSignal, SignalEvent};
 use super::train::{self, Consist, Track, Train, TrainPhase, FPS_PER_MPH, FT_PER_MI, HEARING_FT};
 
 /// What the trip tells the simulation each frame.
@@ -109,9 +109,9 @@ pub struct CrossingState {
     pub collided: bool,
     /// Real seconds since the signal last came on; zero while idle.
     pub active_s: f64,
-    /// "Train coming. Clear the crossing." was owed and sent for this
-    /// activation.
-    pub told_clear: bool,
+    /// Whether the truck was told to stop for this activation or caught on
+    /// the rails by it.
+    pub activation: Activation,
 }
 
 /// No train reaches a truck on the crossing sooner than this many real
@@ -588,7 +588,9 @@ impl RailSim {
                 self.crossings[i].active_s += input.real_dt;
             } else {
                 self.crossings[i].active_s = 0.0;
-                self.crossings[i].told_clear = false;
+                self.crossings[i].activation = self.crossings[i]
+                    .activation
+                    .next(ActivationEvent::SignalOff);
             }
             let train = self.crossings[i]
                 .train
@@ -669,10 +671,17 @@ impl RailSim {
         if on_crossing && signal.active() && blocks {
             self.step_approach(ApproachEvent::Entered, Some(i));
         }
-        if on_crossing && signal.active() && !self.approach.holding() {
+        let told = self.crossings[i].activation == Activation::Told;
+        if on_crossing && signal.active() && !self.approach.holding() && !told {
             // The signal came on over the truck. Its train runs on the real
             // clock from here, so the warning is real seconds, and the cab
             // is told to clear the crossing once.
+            let was = self.crossings[i].activation;
+            self.crossings[i].activation = was.next(ActivationEvent::OnTheRails);
+            if was == Activation::Idle {
+                self.events
+                    .push(RailEvent::ClearTheCrossing { crossing: i });
+            }
             if let Some(id) = self.crossings[i].train {
                 if !self.real_clock.contains(&id) {
                     self.real_clock.push(id);
@@ -688,18 +697,19 @@ impl RailSim {
                     }
                 }
             }
-            if !self.crossings[i].told_clear {
-                self.crossings[i].told_clear = true;
-                self.events
-                    .push(RailEvent::ClearTheCrossing { crossing: i });
-            }
         }
         let train_on = self.crossings[i]
             .train
             .and_then(|id| self.trains.iter().find(|t| t.id == id))
             .is_some_and(|t| t.covers(0.0));
-        // No train reaches a truck that has not had its warning.
-        let warned = self.crossings[i].active_s >= MIN_WARNING_BEFORE_HIT_S;
+        // No train reaches a truck that has not had its warning: the call to
+        // stop, or twenty seconds of the signal over a truck caught on the
+        // rails.
+        let warned = match self.crossings[i].activation {
+            Activation::Told => true,
+            Activation::Caught => self.crossings[i].active_s >= MIN_WARNING_BEFORE_HIT_S,
+            Activation::Idle => false,
+        };
         if warned && on_crossing && train_on && !self.crossings[i].collided {
             self.crossings[i].collided = true;
             self.events.push(RailEvent::Collision { crossing: i });
@@ -717,7 +727,11 @@ impl RailSim {
         }
         if let Some(c) = crossing {
             match next {
-                TruckAtCrossing::MustStop => self.events.push(RailEvent::MustStop { crossing: c }),
+                TruckAtCrossing::MustStop => {
+                    self.events.push(RailEvent::MustStop { crossing: c });
+                    let state = &mut self.crossings[c];
+                    state.activation = state.activation.next(ActivationEvent::StopCalled);
+                }
                 TruckAtCrossing::Stopped => self.events.push(RailEvent::Halted { crossing: c }),
                 TruckAtCrossing::Released => self.events.push(RailEvent::Released { crossing: c }),
                 TruckAtCrossing::Ran => self.events.push(RailEvent::RanSignal { crossing: c }),
@@ -859,7 +873,12 @@ impl RailSim {
             .and_then(|i| self.crossings.get(i))
             .map(|c| c.signal.name())
             .unwrap_or("idle");
+        let activation = self
+            .approach_crossing
+            .and_then(|i| self.crossings.get(i))
+            .map_or("idle", |c| c.activation.name());
         RailStatus {
+            activation,
             approach: self.approach.name(),
             crossing_signal: signal,
             crossing_id: self
@@ -954,6 +973,9 @@ pub struct TrainStatus {
 /// What the agent server's `status` reports.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct RailStatus {
+    /// Whether the truck was told to stop for the crossing's activation or
+    /// caught on the rails by it.
+    pub activation: &'static str,
     pub approach: &'static str,
     pub crossing_signal: &'static str,
     pub crossing_id: Option<String>,
