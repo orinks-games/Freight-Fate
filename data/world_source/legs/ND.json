@@ -14349,6 +14349,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.27,
+              "id": "fra:070809N",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 87.9,
+              "road": "MC URBAN / BROADWAY NORTH ST",
+              "line": "narn:301389 freight tracks=2 day=10 night=9 trains=read mph=35 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 2 m from the row and 1 m from the leg's line, is on /Broadway, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is MC URBAN / BROADWAY NORTH ST, the leg is on I-94, I-94 BUS, US-10"
+            }
+          ],
           "separations": [
             "5.35 fra:080727J over 53.3 narn:512812 freight tracks=1 day=1 night=1 trains=derived mph=20 speed=read op=OTVR",
             "24.63 fra:071272G under 54.5 narn:510968 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read op=OTVR",
@@ -16675,6 +16687,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.17,
+              "id": "fra:070810H",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 90.9,
+              "road": "LOCAL URBAN / 8TH ST N",
+              "line": "narn:301389 freight tracks=2 day=10 night=9 trains=read mph=35 speed=read op=BNSF",
+              "matched": "name 8TH ST N, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 1.43,
               "id": "fra:070868R",
               "warning": "lights",
@@ -18561,6 +18583,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.27,
+              "id": "fra:070809N",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 86.9,
+              "road": "MC URBAN / BROADWAY NORTH ST",
+              "line": "narn:301389 freight tracks=2 day=10 night=9 trains=read mph=35 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /Broadway, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is MC URBAN / BROADWAY NORTH ST, the leg is on I-94, I-94 BUS, US-10"
+            },
+            {
               "at_mi": 80.51,
               "id": "fra:691749W",
               "warning": "gates",
@@ -18568,7 +18600,7 @@
               "angle_deg": 95.6,
               "road": "MN55 / MN-55",
               "line": "narn:516633 freight tracks=2 day=6 night=6 trains=read mph=60 speed=read op=CPKC",
-              "matched": "by the map: its level crossing, 3 m from the row and 0 m from the leg's line, is on US 59;MN 55/2nd Street; road_text_disagrees: no text: the row's road is MN55 / MN-55, the leg is on I-94, US-59"
+              "matched": "ref ST-55, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -21197,6 +21229,26 @@
               "road": "US 2 / GATEWAY DRIVE",
               "line": "narn:303225 freight tracks=1 day=1 night=1 trains=read mph=25 speed=read op=BNSF",
               "matched": "ref US-2"
+            },
+            {
+              "at_mi": 80.34,
+              "id": "fra:070868R",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 145.6,
+              "road": "US 52 / MAIN AVE",
+              "line": "narn:304338 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=BNSF",
+              "matched": "name MAIN AVE, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 81.74,
+              "id": "fra:070809N",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 88.2,
+              "road": "MC URBAN / BROADWAY NORTH ST",
+              "line": "narn:301389 freight tracks=2 day=10 night=9 trains=read mph=35 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 2 m from the row and 1 m from the leg's line, is on /Broadway, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is MC URBAN / BROADWAY NORTH ST, the leg is on I-29, I-94 BUS, US-10"
             }
           ],
           "separations": [
@@ -25590,6 +25642,38 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.1,
+              "id": "fra:071257E",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 91.2,
+              "road": "city street / US52 bl/1ST AVE N",
+              "line": "narn:303339 freight tracks=2 day=2 night=2 trains=read mph=35 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 5 m from the row and 8 m from the leg's line, is on US 52;US 281/1st Avenue North, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is city street / US52 bl/1ST AVE N (the row names a variant of US-52), the leg is on I-94, US-281, US-52"
+            },
+            {
+              "at_mi": 92.34,
+              "id": "fra:070868R",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 145.9,
+              "road": "US 52 / MAIN AVE",
+              "line": "narn:304338 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=BNSF",
+              "matched": "name MAIN AVE, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 93.74,
+              "id": "fra:070809N",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 88.1,
+              "road": "MC URBAN / BROADWAY NORTH ST",
+              "line": "narn:301389 freight tracks=2 day=10 night=9 trains=read mph=35 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 2 m from the row and 1 m from the leg's line, is on /Broadway, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is MC URBAN / BROADWAY NORTH ST, the leg is on I-94, I-94 BUS, US-10"
+            }
+          ],
           "separations": [
             "2.96 fra:966535T under 82.7 narn:304412 freight tracks=1 day=0 night=0 trains=assumed mph=10 speed=read op=BNSF",
             "3.14 fra:103725N over 55.2 narn:303345 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=RRVW",
@@ -27604,6 +27688,26 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 23.32,
+              "id": "fra:698956P",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 133.8,
+              "road": "local rural / 226TH ST NW",
+              "line": "narn:302859 freight tracks=1 day=6 night=6 trains=read mph=60 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 3 m from the row and 0 m from the leg's line, is on /226th Street Northwest, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is local rural / 226TH ST NW, the leg is on US-52, HWY-13, HWY-39"
+            },
+            {
+              "at_mi": 23.84,
+              "id": "fra:698957W",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 43.6,
+              "road": "local rural / 170TH AVE NW",
+              "line": "narn:302859 freight tracks=1 day=6 night=6 trains=read mph=60 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on /170th Avenue Northwest, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is local rural / 170TH AVE NW, the leg is on US-52, HWY-39"
+            },
+            {
               "at_mi": 54.89,
               "id": "fra:697835N",
               "warning": "gates",
@@ -28854,6 +28958,16 @@
               "road": "major coll rural / ND 1804",
               "line": "narn:323317 shared tracks=1 day=12 night=11 trains=read mph=79 speed=read passenger=2 passenger_kind=read op=BNSF",
               "matched": "ref ST-1804"
+            },
+            {
+              "at_mi": 33.24,
+              "id": "fra:060695B",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 94.7,
+              "road": "ND-200 / STATE HWY",
+              "line": "narn:302264 freight tracks=1 day=1 night=1 trains=read mph=25 speed=read op=BNSF",
+              "matched": "ref ST-200, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "beside": [

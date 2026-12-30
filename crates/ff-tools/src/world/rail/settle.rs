@@ -183,19 +183,44 @@ pub fn settle_place(group: Vec<SeparationOut>) -> (Vec<SeparationOut>, Vec<Note>
 /// disagree, the crossing is dropped and listed as a conflict, since a
 /// train on a bridge cannot block the road; a separation of another track
 /// leaves the crossing standing.
+/// Which of two records at one place is kept: lowest first.
+pub fn place_rank(c: &CrossingOut) -> (bool, bool, bool, bool) {
+    (
+        c.other_carriageway,
+        c.weak.is_some(),
+        c.line.day + c.line.night <= 0.0,
+        is_path(&c.road),
+    )
+}
+
+/// A record's road is a path for bikes or people on foot ("BKWY / LAKE
+/// MONONA BIKEWAY").
+pub fn is_path(road: &str) -> bool {
+    road.to_uppercase()
+        .split(|ch: char| !ch.is_ascii_alphanumeric())
+        .any(|w| {
+            matches!(
+                w,
+                "BKWY" | "BIKEWAY" | "BIKE" | "PATH" | "PED" | "PEDESTRIAN" | "GREENWAY"
+            )
+        })
+}
+
 pub fn resolve_same_place(out: &mut LegRail) {
     out.crossings
         .sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi).then(a.id.cmp(&b.id)));
-    // A record on this carriageway is kept before one by the other, and a
-    // text match before a row left for the map's test (`weak.rs`).
-    out.crossings
-        .sort_by_key(|c| (c.other_carriageway, c.weak.is_some()));
+    // A record on this carriageway is kept before one by the other, a text
+    // match before a row left for the map's test (`weak.rs`), and a counted
+    // row on a road before one with no trains or on a path (director,
+    // 2026-12-30: Mansfield, Madison).
+    out.crossings.sort_by_key(place_rank);
     let mut kept: Vec<CrossingOut> = Vec::new();
     for c in std::mem::take(&mut out.crossings) {
-        let reason = if let Some(k) = kept
-            .iter()
-            .find(|k| (k.at_mi - c.at_mi).abs() < SAME_PLACE_MI)
-        {
+        // Two rows left for the map's test are both kept: the test decides,
+        // and `weak::settle` settles the place among those that pass.
+        let reason = if let Some(k) = kept.iter().find(|k| {
+            (k.at_mi - c.at_mi).abs() < SAME_PLACE_MI && !(k.weak.is_some() && c.weak.is_some())
+        }) {
             Some(format!("same place as {}", k.id))
         } else {
             // A separation whose which-on-top is assumed proves nothing

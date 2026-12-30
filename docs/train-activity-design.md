@@ -264,6 +264,24 @@ came out with every leg unchanged.
   matches the leg only by its own name, never by the freeway's number.
   Batch 1 found two I-25 frontage crossings in Colorado blocking the
   freeway that way.
+- A leg's way list comes from its lane segments, and a way with no
+  `lanes` tag leaves a gap, often the short piece at a crossing (the
+  reviewer's batch 2 misses: Marion, Fond du Lac, Muncie, Rockford). The
+  archive holds the leg's line as points only, so the road there is
+  derived from the line and the map (`follow.rs`): at each level crossing
+  node within 30 m of the leg's line, the line is sampled every 5 m for
+  100 m each side, and a sample follows a road way within 15 m of it that
+  runs within 30 degrees of its heading. A road followed for 40 m or more
+  is the leg's road within 0.05 mile of the node. Service, path and
+  frontage ways never count, and a road that only crosses the leg counts
+  for nothing. A match that holds only by such a road says
+  `road_followed`. The follows are kept in `osm-railway.json.gz`
+  (`leg_follows`) where they add a ref or name the leg's own ways do not
+  give, so `--check` runs offline.
+- Two records at one place: a record on this carriageway before one by
+  the other, a text match before a map test, then a counted row before
+  one with no trains, and a road before a bike path (director,
+  2026-12-30: Mansfield keeps fra:502661F, Madison fra:391714S).
 
 ### Size
 

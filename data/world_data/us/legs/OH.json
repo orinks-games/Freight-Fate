@@ -7911,7 +7911,7 @@
               "angle_deg": 137.1,
               "road": "SR224-1 / MAIN ST",
               "line": "narn:393196 freight tracks=1 day=2 night=2 trains=read mph=60 speed=read op=CSXT",
-              "matched": "by the map: its level crossing, 0 m from the row and 11 m from the leg's line, is on US 224/Main Street; road_text_disagrees: no text: the row's road is SR224-1 / MAIN ST, the leg is on US-224"
+              "matched": "name MAIN ST, the road the leg's archived line follows here (road_followed)"
             },
             {
               "at_mi": 58.08,
@@ -10236,13 +10236,13 @@
         "rail": {
           "crossings": [
             {
-              "at_mi": 61.81,
-              "id": "fra:152164K",
+              "at_mi": 61.84,
+              "id": "fra:502661F",
               "warning": "gates",
               "horn": "sounded",
-              "angle_deg": 155.5,
-              "road": "SR 13 / MAIN ST",
-              "line": "narn:400627 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=ASRY",
+              "angle_deg": 151.8,
+              "road": "SR13-1664 / N MAIN ST",
+              "line": "narn:422430 freight tracks=2 day=1 night=2 trains=read mph=40 speed=read op=NS",
               "matched": "ref ST-13"
             },
             {
@@ -69409,6 +69409,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 54.59,
+              "id": "fra:474109A",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 111.0,
+              "road": "city street / LEE ST",
+              "line": "narn:408393 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=OHCR",
+              "matched": "name LEE ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "3.27 fra:481450X under 78.4 narn:399442 freight tracks=2 day=12 night=12 trains=read mph=40 speed=read op=NS",
             "53.77 fra:151756S under 37.1 narn:408394 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=CUOH",
@@ -76990,6 +77002,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 1.42,
+              "id": "fra:476830U",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 130.0,
+              "road": "LS / LIMA AVENUE",
+              "line": "narn:401078 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=NS",
+              "matched": "name LIMA AVE, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 32.59,
               "id": "fra:258603N",
               "warning": "gates",
@@ -76998,6 +77020,16 @@
               "road": "SR81 / FINDLAY STREET",
               "line": "narn:401717 freight tracks=1 day=3 night=1 trains=read mph=25 speed=read op=IORY",
               "matched": "ref ST-81"
+            },
+            {
+              "at_mi": 33.55,
+              "id": "fra:532707Y",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 85.8,
+              "road": "SR-81 / NORTH JACKSON STREET",
+              "line": "narn:420982 freight tracks=1 day=5 night=5 trains=read mph=40 speed=read op=CFE",
+              "matched": "ref ST-81, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -80093,7 +80125,7 @@
               "angle_deg": 50.5,
               "road": "SR117-1761 / BELLEFONTAINE AVE",
               "line": "narn:401716 freight tracks=1 day=3 night=1 trains=read mph=25 speed=read op=IORY",
-              "matched": "by the map: its level crossing, 4 m from the row and 0 m from the leg's line, is on SR 117;SR 309/Bellefontaine Avenue; road_text_disagrees: no text: the row's road is SR117-1761 / BELLEFONTAINE AVE, the leg is on ST-309"
+              "matched": "ref ST-117, the road the leg's archived line follows here (road_followed)"
             },
             {
               "at_mi": 53.56,
@@ -81448,6 +81480,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 1.24,
+              "id": "fra:258611F",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 50.6,
+              "road": "SR117-1761 / BELLEFONTAINE AVE",
+              "line": "narn:401716 freight tracks=1 day=3 night=1 trains=read mph=25 speed=read op=IORY",
+              "matched": "ref ST-117, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 37.85,
               "id": "fra:477014C",
               "warning": "gates",
@@ -81456,6 +81498,16 @@
               "road": "OH 29 / E MARKET ST",
               "line": "narn:399939 freight tracks=1 day=2 night=0 trains=read mph=25 speed=read op=RJCW",
               "matched": "ref ST-29"
+            },
+            {
+              "at_mi": 94.0,
+              "id": "fra:879204S",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 106.2,
+              "road": "LS / MCGALLIARD ROAD",
+              "line": "narn:491042 freight tracks=1 day=13 night=10 trains=read mph=60 speed=read op=NS",
+              "matched": "by the map: its level crossing, 5 m from the row and 0 m from the leg's line, is on /East McGalliard Road, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is LS / MCGALLIARD ROAD, the leg is on ST-67"
             }
           ],
           "separations": [
@@ -85114,7 +85166,7 @@
               "angle_deg": 35.6,
               "road": "SR61-0 / PORTLAND WAY S",
               "line": "narn:400772 freight tracks=2 day=2 night=1 trains=read mph=60 speed=read op=CSXT",
-              "matched": "by the map: its level crossing, 9 m from the row and 0 m from the leg's line, is on SR 61;SR 309/; road_text_disagrees: no text: the row's road is SR61-0 / PORTLAND WAY S, the leg is on ST-309"
+              "matched": "ref ST-61, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -86952,7 +87004,7 @@
               "angle_deg": 89.4,
               "road": "SR 250 / BENEDICT AVE",
               "line": "narn:422402 freight tracks=1 day=3 night=4 trains=read mph=40 speed=read op=WE",
-              "matched": "by the map: its level crossing, 8 m from the row and 0 m from the leg's line, is on US 250;SR 13/Benedict Avenue; road_text_disagrees: no text: the row's road is SR 250 / BENEDICT AVE, the leg is on ST-13"
+              "matched": "name BENEDICT AVE, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -90676,6 +90728,28 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 2.08,
+              "id": "fra:481541D",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 39.0,
+              "road": "SR4-1371 / MAIN ST",
+              "line": "narn:400008 freight tracks=2 day=14 night=13 trains=read mph=60 speed=read op=NS",
+              "matched": "ref ST-4, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 50.55,
+              "id": "fra:476830U",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 130.0,
+              "road": "LS / LIMA AVENUE",
+              "line": "narn:401078 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=NS",
+              "matched": "name LIMA AVE, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "0.2 fra:513586C under 90.4 narn:520374 freight tracks=1 day=11 night=12 trains=read mph=30 speed=read op=CSXT",
             "0.23 fra:262077K under 89.9 narn:400509 freight tracks=1 day=11 night=12 trains=read mph=30 speed=read op=CSXT",
@@ -93973,7 +94047,7 @@
               "angle_deg": 89.5,
               "road": "SR 250 / BENEDICT AVE",
               "line": "narn:422402 freight tracks=1 day=3 night=4 trains=read mph=40 speed=read op=WE",
-              "matched": "by the map: its level crossing, 8 m from the row and 0 m from the leg's line, is on US 250;SR 13/Benedict Avenue; road_text_disagrees: no text: the row's road is SR 250 / BENEDICT AVE, the leg is on US-250, ST-13"
+              "matched": "name BENEDICT AVE, the road the leg's archived line follows here (road_followed)"
             },
             {
               "at_mi": 31.8,
@@ -93996,13 +94070,13 @@
               "matched": "ref ST-13"
             },
             {
-              "at_mi": 51.81,
-              "id": "fra:152164K",
+              "at_mi": 51.84,
+              "id": "fra:502661F",
               "warning": "gates",
               "horn": "sounded",
-              "angle_deg": 155.2,
-              "road": "SR 13 / MAIN ST",
-              "line": "narn:400627 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=ASRY",
+              "angle_deg": 151.6,
+              "road": "SR13-1664 / N MAIN ST",
+              "line": "narn:422430 freight tracks=2 day=1 night=2 trains=read mph=40 speed=read op=NS",
               "matched": "ref ST-13"
             },
             {
@@ -94779,7 +94853,7 @@
               "angle_deg": 129.0,
               "road": "SR 4 SR 19 SR 100 / NORTH SANDUSKY AVENUE",
               "line": "narn:401806 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=CFE",
-              "matched": "ref ST-4"
+              "matched": "ref ST-100"
             },
             {
               "at_mi": 46.89,
@@ -94804,7 +94878,7 @@
           ],
           "separations": [
             "1.24 fra:524068M over 77.4 narn:401151 shared tracks=2 day=20 night=20 trains=read mph=79 speed=read passenger=2 passenger_kind=read op=NS",
-            "64.74 fra:262081A under 89.9 narn:400509 freight tracks=1 day=11 night=12 trains=read mph=30 speed=read op=CSXT"
+            "64.77 fra:513585V under 90.4 narn:520374 freight tracks=1 day=11 night=12 trains=read mph=30 speed=read op=CSXT"
           ],
           "beside": [
             "24.55 26.35 right 1056 | narn:403282 freight tracks=2 day=13 night=13 trains=derived mph=60 speed=derived op=NS | 25.43 gates sounded",

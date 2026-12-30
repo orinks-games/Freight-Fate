@@ -1732,6 +1732,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.89,
+              "id": "fra:394869U",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 90.0,
+              "road": "US Route 12 / US 12",
+              "line": "narn:306013 freight tracks=1 day=2 night=1 trains=read mph=10 speed=read op=BNSF",
+              "matched": "ref US-12, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 42.75,
               "id": "fra:189420E",
               "warning": "lights",
@@ -1739,7 +1749,7 @@
               "angle_deg": 98.8,
               "road": "US Route 212 / US 212",
               "line": "narn:300450 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=RCPE",
-              "matched": "by the map: its level crossing, 3 m from the row and 0 m from the leg's line, is on US 212;US 281/; road_text_disagrees: no text: the row's road is US Route 212 / US 212, the leg is on US-281"
+              "matched": "ref US-212, the road the leg's archived line follows here (road_followed)"
             },
             {
               "at_mi": 75.6,
@@ -1749,7 +1759,7 @@
               "angle_deg": 103.5,
               "road": "US Route 14 / US 14",
               "line": "narn:306493 freight tracks=1 day=3 night=1 trains=read mph=10 speed=read op=RCPE",
-              "matched": "by the map: its level crossing, 0 m from the row and 3 m from the leg's line, is on US 14;US 281/Commercial Avenue Northwest;Commercial Avenue Northeast; road_text_disagrees: no text: the row's road is US Route 14 / US 14, the leg is on US-281"
+              "matched": "ref US-14, the road the leg's archived line follows here (road_followed)"
             },
             {
               "at_mi": 78.78,
@@ -2712,6 +2722,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.89,
+              "id": "fra:394869U",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 90.0,
+              "road": "US Route 12 / US 12",
+              "line": "narn:306013 freight tracks=1 day=2 night=1 trains=read mph=10 speed=read op=BNSF",
+              "matched": "ref US-12, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "13.78 fra:393788R under 138.5 narn:305957 freight tracks=1 day=3 night=2 trains=read mph=40 speed=read op=BNSF",
             "41.97 fra:393821N under 25 narn:305452 freight tracks=1 day=3 night=3 trains=read mph=40 speed=read op=BNSF"
@@ -5762,6 +5784,26 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 69.87,
+              "id": "fra:197892W",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.6,
+              "road": "CSAH 5 / 8TH ST",
+              "line": "narn:515748 freight tracks=1 day=3 night=3 trains=read mph=25 speed=read op=CPKC",
+              "matched": "name 8TH ST, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 70.24,
+              "id": "fra:197893D",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 91.3,
+              "road": "CSAH105 / 6TH ST",
+              "line": "narn:517235 freight tracks=1 day=3 night=3 trains=read mph=25 speed=read op=CPKC",
+              "matched": "name 6TH ST, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 108.22,
               "id": "fra:193556Y",
               "warning": "lights",
@@ -8335,6 +8377,16 @@
               "road": "State Route 44 / SD 44",
               "line": "narn:306129 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=RCPE",
               "matched": "ref ST-44"
+            },
+            {
+              "at_mi": 59.28,
+              "id": "fra:190266F",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 90.2,
+              "road": "Local Street / 3rd Street",
+              "line": "narn:305813 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=RCPE",
+              "matched": "name 3RD ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "beside": [
@@ -14929,6 +14981,16 @@
               "road": "State Route 37 / SD 37",
               "line": "narn:318463 freight tracks=1 day=2 night=1 trains=read mph=25 speed=read op=RWRR",
               "matched": "ref ST-37"
+            },
+            {
+              "at_mi": 277.66,
+              "id": "fra:190270V",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 89.5,
+              "road": "Local Street / 7th Street",
+              "line": "narn:305874 freight tracks=1 day=5 night=6 trains=read mph=10 speed=read op=RCPE",
+              "matched": "name 7TH ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -18213,6 +18275,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.25,
+              "id": "fra:189848N",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.6,
+              "road": "Local Street / Highland Avenue",
+              "line": "narn:305987 freight tracks=1 day=3 night=1 trains=read mph=25 speed=read op=RCPE",
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on /South Highland Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is Local Street / Highland Avenue, the leg is on US-14"
+            },
+            {
               "at_mi": 1.0,
               "id": "fra:189846A",
               "warning": "lights",
@@ -20163,6 +20235,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.25,
+              "id": "fra:189848N",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.5,
+              "road": "Local Street / Highland Avenue",
+              "line": "narn:305987 freight tracks=1 day=3 night=1 trains=read mph=25 speed=read op=RCPE",
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on /South Highland Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is Local Street / Highland Avenue, the leg is on US-14"
+            },
+            {
               "at_mi": 1.95,
               "id": "fra:189856F",
               "warning": "lights",
@@ -20181,6 +20263,16 @@
               "road": "US Route 14 / US 14",
               "line": "narn:305847 freight tracks=1 day=3 night=1 trains=read mph=10 speed=read op=RCPE",
               "matched": "ref US-14"
+            },
+            {
+              "at_mi": 178.67,
+              "id": "fra:190270V",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 89.6,
+              "road": "Local Street / 7th Street",
+              "line": "narn:305874 freight tracks=1 day=5 night=6 trains=read mph=10 speed=read op=RCPE",
+              "matched": "name 7TH ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -35739,6 +35831,16 @@
               "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /East 8th Street; road_text_disagrees: no text: the row's road is Local Street / 8th Street E, the leg is on ST-60"
             },
             {
+              "at_mi": 1.28,
+              "id": "fra:097880B",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 38.4,
+              "road": "Local Street / Weber Street",
+              "line": "narn:306809 freight tracks=1 day=2 night=1 trains=read mph=10 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 5 m from the row and 1 m from the leg's line, is on /North Weber Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is Local Street / Weber Street, the leg is on ST-60"
+            },
+            {
               "at_mi": 2.72,
               "id": "fra:097878A",
               "warning": "gates",
@@ -45500,6 +45602,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.49,
+              "id": "fra:186657T",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 107.4,
+              "road": "State Route 115 / SD 115",
+              "line": "narn:306062 freight tracks=1 day=0 night=0 trains=read mph=12 speed=read op=EE",
+              "matched": "ref ST-115, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "16.58 fra:385890B under 105.5 narn:528171 freight tracks=1 day=1 night=0 trains=read mph=25 speed=read op=BNSF",
             "62.93 fra:382127S under 122.1 narn:305867 freight tracks=1 day=1 night=0 trains=read mph=40 speed=read op=BNSF",
@@ -47142,6 +47256,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 47.66,
+              "id": "fra:190270V",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 89.6,
+              "road": "Local Street / 7th Street",
+              "line": "narn:305874 freight tracks=1 day=5 night=6 trains=read mph=10 speed=read op=RCPE",
+              "matched": "name 7TH ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "11.1 fra:199717M under 46 narn:304233 freight tracks=1 day=5 night=6 trains=read mph=25 speed=read op=RCPE",
             "18.53 fra:199699S under 134.2 narn:305810 freight tracks=1 day=5 night=6 trains=read mph=25 speed=read op=RCPE",

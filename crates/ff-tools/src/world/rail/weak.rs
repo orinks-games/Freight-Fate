@@ -249,9 +249,16 @@ pub fn map_test(c: &CrossingOut, leg: &RoadAt, nodes: &[NodeWays]) -> MapTest {
                 }
                 continue;
             }
-            if way_matches_in(&own, &r[0], &r[1], canadian).matched() {
-                found = Some((ri, "road", 0.0));
-                break;
+            match way_matches_in(&own, &r[0], &r[1], canadian) {
+                RoadMatch::No => {}
+                RoadMatch::Followed(_) => {
+                    found = Some((ri, "road_followed", 0.0));
+                    break;
+                }
+                _ => {
+                    found = Some((ri, "road", 0.0));
+                    break;
+                }
             }
             let variant = !own.motorway
                 && parse_refs(&r[0])
@@ -379,6 +386,10 @@ pub fn settle(
                         ", a variant of the leg's route, its node {line_m:.0} m from the leg's \
                          line"
                     ),
+                    "road_followed" => {
+                        ", the road the leg's archived line follows here (road_followed)"
+                            .to_string()
+                    }
                     "name_by_slack" => {
                         ", the name the leg carries here only across a gap in its way list \
                          (name_by_slack)"
@@ -419,6 +430,39 @@ pub fn settle(
     result
         .crossings
         .retain(|c| !(c.weak.is_some() && drop.contains(&c.id)));
+    // Rows the map's test kept at one place: the best by the same rank as
+    // `settle::resolve_same_place`, and none beside a text match.
+    let mut order: Vec<usize> = (0..result.crossings.len()).collect();
+    order.sort_by_key(|&i| super::settle::place_rank(&result.crossings[i]));
+    let mut kept: Vec<usize> = Vec::new();
+    let mut gone: Vec<(String, String)> = Vec::new();
+    for i in order {
+        let c = &result.crossings[i];
+        match kept.iter().map(|&k| &result.crossings[k]).find(|k| {
+            (k.at_mi - c.at_mi).abs() < super::matching::SAME_PLACE_MI
+                && (k.weak.is_some() || c.weak.is_some())
+        }) {
+            Some(k) => gone.push((c.id.clone(), k.id.clone())),
+            None => kept.push(i),
+        }
+    }
+    for (id, by) in &gone {
+        if let Some(row) = result
+            .rows
+            .iter_mut()
+            .find(|r| &r.id == id && r.verdict == "crossing")
+        {
+            row.verdict = "left off";
+            row.reason = format!("same place as {by}");
+        }
+    }
+    kept.sort_unstable();
+    let mut i = 0;
+    result.crossings.retain(|_| {
+        let keep = kept.binary_search(&i).is_ok();
+        i += 1;
+        keep
+    });
 }
 
 #[cfg(test)]

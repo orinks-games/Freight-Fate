@@ -374,9 +374,49 @@ pub struct RoadAt {
     /// a way that does not itself cover it: a gap in the leg's way list. A
     /// match by one of them is weak (see `weak.rs`).
     pub slack_names: BTreeSet<String>,
+    /// Refs and names that are here only because the leg's archived line
+    /// follows a map road way that carries them (`follow.rs`): a match by
+    /// one of them alone says so ([`RoadMatch::Followed`]).
+    pub followed_refs: BTreeSet<RouteRef>,
+    pub followed_names: BTreeSet<String>,
 }
 
 impl RoadAt {
+    /// Add a road the archived line follows here (`follow.rs`): its ref,
+    /// read the Canadian way when `canadian`, and its name. Whatever the
+    /// leg's own ways and checkpoints did not already give is marked.
+    pub fn add_followed(&mut self, way_ref: &str, name: &str, canadian: bool) {
+        let mut more = RoadAt::default();
+        if canadian {
+            more.add_way_ref_ca(way_ref);
+        }
+        more.add_ref_text(way_ref);
+        more.add_name(name);
+        for r in more.refs {
+            if self.refs.insert(r.clone()) {
+                self.followed_refs.insert(r);
+            }
+        }
+        for n in more.names {
+            // A name the leg reached only across a gap in its way list is
+            // the follow's too: a match by it says road_followed.
+            let was_slack = self.slack_names.remove(&n);
+            if self.names.insert(n.clone()) || was_slack {
+                self.followed_names.insert(n);
+            }
+        }
+    }
+
+    /// The road without what only the archived line's follow gave it.
+    fn without_followed(&self) -> RoadAt {
+        let mut r = self.clone();
+        r.refs.retain(|x| !self.followed_refs.contains(x));
+        r.names.retain(|x| !self.followed_names.contains(x));
+        r.followed_refs.clear();
+        r.followed_names.clear();
+        r
+    }
+
     pub fn add_ref_text(&mut self, text: &str) {
         self.refs.extend(parse_refs(text));
     }
@@ -411,6 +451,9 @@ pub enum RoadMatch {
     Name(String),
     /// A federal row and the map's level crossing that both say so.
     Pair(String),
+    /// A match only by a road the leg's archived line follows here
+    /// (`follow.rs`): the match it made, described.
+    Followed(String),
     No,
 }
 
@@ -426,6 +469,9 @@ impl RoadMatch {
             RoadMatch::Bare(r) => format!("bare number {r}"),
             RoadMatch::Name(n) => format!("name {n}"),
             RoadMatch::Pair(p) => p.clone(),
+            RoadMatch::Followed(m) => {
+                format!("{m}, the road the leg's archived line follows here (road_followed)")
+            }
             RoadMatch::No => "no".into(),
         }
     }
@@ -455,6 +501,29 @@ pub fn road_matches_ways(
 /// [`road_matches`], with a Canadian record's refs read by
 /// [`parse_refs_ca`] when `canadian`.
 pub fn road_matches_in(
+    road: &RoadAt,
+    record_ref: &str,
+    record_name: &str,
+    canadian: bool,
+) -> RoadMatch {
+    let m = road_matches_raw(road, record_ref, record_name, canadian);
+    mark_followed(road, m, |r| {
+        road_matches_raw(r, record_ref, record_name, canadian)
+    })
+}
+
+/// A match that holds only with the roads the archived line follows is
+/// [`RoadMatch::Followed`].
+fn mark_followed(road: &RoadAt, m: RoadMatch, again: impl Fn(&RoadAt) -> RoadMatch) -> RoadMatch {
+    let some = !road.followed_refs.is_empty() || !road.followed_names.is_empty();
+    if m.matched() && some && !again(&road.without_followed()).matched() {
+        RoadMatch::Followed(m.describe())
+    } else {
+        m
+    }
+}
+
+fn road_matches_raw(
     road: &RoadAt,
     record_ref: &str,
     record_name: &str,
@@ -499,6 +568,11 @@ pub fn road_matches_in(
 /// with [`parse_way_ref_ca`], and a bare number matches the leg's highway
 /// of that number; otherwise the way is compared as a record is.
 pub fn way_matches_in(road: &RoadAt, way_ref: &str, way_name: &str, canadian: bool) -> RoadMatch {
+    let m = way_matches_raw(road, way_ref, way_name, canadian);
+    mark_followed(road, m, |r| way_matches_raw(r, way_ref, way_name, canadian))
+}
+
+fn way_matches_raw(road: &RoadAt, way_ref: &str, way_name: &str, canadian: bool) -> RoadMatch {
     if canadian && !is_frontage(way_name) && !is_frontage(way_ref) {
         for r in parse_way_ref_ca(way_ref) {
             if road
@@ -510,7 +584,7 @@ pub fn way_matches_in(road: &RoadAt, way_ref: &str, way_name: &str, canadian: bo
             }
         }
     }
-    road_matches_in(road, way_ref, way_name, canadian)
+    road_matches_raw(road, way_ref, way_name, canadian)
 }
 
 #[cfg(test)]

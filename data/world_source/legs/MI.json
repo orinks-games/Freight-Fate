@@ -6050,7 +6050,7 @@
             "103.75 107.9 left 1314 | narn:497251 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived op=GLC | 103.97 gates sounded; 104.62 passive sounded; 106.17 passive sounded; 106.67 passive sounded; 107.17 passive sounded",
             "109.65 110.45 left 2359 | narn:497251 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived op=GLC",
             "123.4 124.5 right 1034 | narn:497775 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=GLC | 124.27 passive sounded",
-            "128.1 128.7 left 305 | narn:497257 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=GLC | 128.2 lights sounded; 128.67 passive sounded",
+            "128.1 128.7 left 305 | narn:497257 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=GLC | 128.2 lights sounded",
             "129.25 132.55 left 949 | narn:497257 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=GLC | 129.49 passive sounded; 129.78 lights sounded; 130.27 passive sounded; 131.42 lights sounded; 131.98 passive sounded; 132.38 passive sounded",
             "133.8 134.35 left 2357 | narn:497257 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=GLC | 133.95 passive sounded; 134.14 passive sounded; 134.26 passive sounded"
           ],
@@ -43280,7 +43280,7 @@
             "64.25 67.05 right 421 | narn:514373 freight tracks=1 day=2 night=2 trains=derived mph=40 speed=derived op=CN | 65.4 gates sounded; 66.66 passive sounded; 66.89 lights sounded",
             "86.55 88.05 right 1307 | narn:507481 freight tracks=1 day=2 night=2 trains=derived mph=40 speed=derived op=CN | 87 lights sounded",
             "88.1 90.1 left 1616 | narn:507481 freight tracks=1 day=2 night=2 trains=derived mph=40 speed=derived op=CN | 89 passive sounded",
-            "242.1 242.65 left 329 | narn:497257 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=GLC | 242.17 lights sounded; 242.64 passive sounded",
+            "242.1 242.65 left 329 | narn:497257 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=GLC | 242.17 lights sounded",
             "243.2 246.5 left 902 | narn:497257 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=GLC | 243.47 passive sounded; 243.76 lights sounded; 244.25 passive sounded; 245.4 lights sounded; 245.96 passive sounded; 246.36 passive sounded",
             "247.8 248.35 left 2353 | narn:497257 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=GLC | 247.95 passive sounded; 248.13 passive sounded; 248.25 passive sounded"
           ],
@@ -48826,6 +48826,16 @@
               "road": "SR-46 WB / SHERIDAN AVENUE",
               "line": "narn:489414 freight tracks=1 day=2 night=2 trains=read mph=25 speed=read op=HESR",
               "matched": "ref ST-46"
+            },
+            {
+              "at_mi": 36.85,
+              "id": "fra:283884P",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 89.2,
+              "road": "SR-46 WB / SHERIDAN AVENUE",
+              "line": "narn:498242 freight tracks=1 day=0 night=0 trains=read mph=10 speed=assumed op=HESR",
+              "matched": "ref ST-46, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -53898,6 +53908,16 @@
         ],
         "rail": {
           "crossings": [
+            {
+              "at_mi": 1.02,
+              "id": "fra:235025W",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 39.0,
+              "road": "CITY / WEALTHY ST",
+              "line": "narn:496864 shared tracks=2 day=2 night=1 trains=read mph=10 speed=read passenger=1 passenger_kind=read op=CSXT",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /Wealthy Street Southwest, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is CITY / WEALTHY ST, the leg is on I-196"
+            },
             {
               "at_mi": 163.37,
               "id": "fra:326955G",
@@ -69847,6 +69867,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.22,
+              "id": "fra:545284N",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 123.8,
+              "road": "M 106 N / COOPER STREET",
+              "line": "narn:502676 passenger_only tracks=2 day=4.5 night=4.5 trains=read mph=45 speed=read passenger=9 passenger_kind=read split=assumed traffic_conflict=narn_shared op=AMTK",
+              "matched": "ref ST-106, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "36.14 fra:000225E over 82.8 narn:497103 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=AA"
           ],
@@ -72564,6 +72596,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.22,
+              "id": "fra:545284N",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 122.5,
+              "road": "M 106 N / COOPER STREET",
+              "line": "narn:502676 passenger_only tracks=2 day=4.5 night=4.5 trains=read mph=45 speed=read passenger=9 passenger_kind=read split=assumed traffic_conflict=narn_shared op=AMTK",
+              "matched": "ref ST-106, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "2.63 fra:535956P over 84.8 narn:505458 freight tracks=1 day=0 night=2 trains=read mph=25 speed=read op=JAIL",
             "7.41 fra:953644J under 91.1 narn:497194 passenger_only tracks=1 day=4.5 night=4.5 trains=derived mph=79 speed=derived passenger=9 passenger_kind=read split=assumed traffic_conflict=narn_shared op=AMTK",
@@ -74599,6 +74643,26 @@
         },
         "rail": {
           "crossings": [
+            {
+              "at_mi": 0.21,
+              "id": "fra:545284N",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 123.8,
+              "road": "M 106 N / COOPER STREET",
+              "line": "narn:502676 passenger_only tracks=2 day=4.5 night=4.5 trains=read mph=45 speed=read passenger=9 passenger_kind=read split=assumed traffic_conflict=narn_shared op=AMTK",
+              "matched": "ref ST-106, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 65.09,
+              "id": "fra:536562D",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 98.7,
+              "road": "CITY / KALAMAZOO ST/I94B",
+              "line": "narn:500916 freight tracks=1 day=5 night=5 trains=read mph=10 speed=read op=GDLK",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /East Kalamazoo Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is CITY / KALAMAZOO ST/I94B (the row names a variant of I-94), the leg is on I-94"
+            },
             {
               "at_mi": 65.14,
               "id": "fra:544052V",
@@ -92447,6 +92511,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 75.08,
+              "id": "fra:536562D",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 98.7,
+              "road": "CITY / KALAMAZOO ST/I94B",
+              "line": "narn:500916 freight tracks=1 day=5 night=5 trains=read mph=10 speed=read op=GDLK",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /East Kalamazoo Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is CITY / KALAMAZOO ST/I94B (the row names a variant of I-94), the leg is on I-94"
+            },
+            {
               "at_mi": 75.13,
               "id": "fra:544052V",
               "warning": "gates",
@@ -100111,6 +100185,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 91.64,
+              "id": "fra:545463E",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 59.4,
+              "road": "CITY / NORTH WESTNEDGE AVENUE",
+              "line": "narn:507140 passenger_only tracks=1 day=4.5 night=4.5 trains=read mph=45 speed=read passenger=9 passenger_kind=read split=assumed traffic_conflict=narn_shared op=AMTK",
+              "matched": "name N WESTNEDGE AVE, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "37.85 fra:235071X under 46.9 narn:496841 freight tracks=1 day=0 night=2 trains=read mph=25 speed=read op=MQT",
             "39.13 fra:284848X under 107.1 narn:489520 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=read op=GR",
@@ -109512,6 +109598,16 @@
               "road": "SR-46 EB / SOUTH WARREN AVENUE",
               "line": "narn:498242 freight tracks=1 day=0 night=0 trains=read mph=10 speed=assumed op=HESR",
               "matched": "ref ST-46"
+            },
+            {
+              "at_mi": 2.24,
+              "id": "fra:283889Y",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 118.6,
+              "road": "SR-46 EB / SOUTH WARREN AVENUE",
+              "line": "narn:489414 freight tracks=1 day=2 night=2 trains=read mph=25 speed=read op=HESR",
+              "matched": "ref ST-46, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -114909,7 +115005,7 @@
           "beside": [
             "10.55 12.3 right 1367 | narn:514939 freight tracks=1 day=1 night=1 trains=derived mph=40 speed=derived op=CN | 11.11 lights sounded; 12.07 passive sounded",
             "14.25 20.9 right 1471 | narn:514939 freight tracks=1 day=1 night=1 trains=derived mph=40 speed=derived op=CN | 18.7 lights sounded; 19.03 gates sounded; 20.51 passive sounded; 20.8 passive sounded",
-            "153.05 153.65 left 322 | narn:497257 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=GLC | 153.16 lights sounded; 153.63 passive sounded",
+            "153.05 153.65 left 322 | narn:497257 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=GLC | 153.16 lights sounded",
             "154.2 157.5 left 907 | narn:497257 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=GLC | 154.46 passive sounded; 154.76 lights sounded; 155.24 passive sounded; 156.4 lights sounded; 156.96 passive sounded; 157.36 passive sounded",
             "158.8 159.35 left 2351 | narn:497257 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=GLC | 158.95 passive sounded; 159.13 passive sounded; 159.25 passive sounded"
           ],

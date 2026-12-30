@@ -7297,6 +7297,16 @@
               "road": "US10 / USTH 10",
               "line": "narn:513415 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=BNSF",
               "matched": "ref US-10; position derived from the OpenStreetMap level crossing 34 m from the record and 12 m from the leg's line: the leg's line crosses the map's track 23 m from the node, at 27 degrees, since the federal track is drawn off here"
+            },
+            {
+              "at_mi": 250.1,
+              "id": "fra:071415C",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 140.4,
+              "road": "MSAS115 / 1st Ave N",
+              "line": "narn:511061 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=BNSF",
+              "matched": "name 1ST AVE N, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -42937,6 +42947,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.26,
+              "id": "fra:876350M",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.0,
+              "road": "MSAS109 / W Bridge ST",
+              "line": "narn:510837 freight tracks=1 day=3 night=3 trains=read mph=40 speed=read op=UP",
+              "matched": "name W BRIDGE ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "1.48 fra:193389C under 78.4 narn:515725 freight tracks=1 day=1 night=2 trains=read mph=30 speed=read op=CPKC",
             "44.23 fra:854359M under 135.4 narn:536848 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CPKC",
@@ -53510,6 +53532,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 51.85,
+              "id": "fra:391060L",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 81.0,
+              "road": "MSAS116 / Hamilton St",
+              "line": "narn:508233 shared tracks=1 day=10 night=10 trains=read mph=30 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_freight op=CPKC",
+              "matched": "name HAMILTON ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "beside": [
             "52.25 52.95 left 2109 | narn:516451 shared tracks=1 day=10 night=10 trains=derived mph=30 speed=derived passenger=2 passenger_kind=read op=CPKC | 52.64 gates quiet_zone"
           ],
@@ -56846,6 +56880,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 170.74,
+              "id": "fra:070809N",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 87.9,
+              "road": "MC URBAN / BROADWAY NORTH ST",
+              "line": "narn:301389 freight tracks=2 day=10 night=9 trains=read mph=35 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 2 m from the row and 1 m from the leg's line, is on /Broadway, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is MC URBAN / BROADWAY NORTH ST, the leg is on I-94, I-94 BUS, US-10"
+            }
+          ],
           "separations": [
             "64.59 fra:695529P under 67.7 narn:510789 freight tracks=1 day=4 night=2 trains=read mph=49 speed=read op=CPKC",
             "114.12 fra:103256P over 147.6 narn:510926 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=OTVR",
@@ -62996,6 +63042,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 3.34,
+              "id": "fra:067711G",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 46.2,
+              "road": "CSAH5 / 30th ST SW",
+              "line": "narn:512473 freight tracks=1 day=5 night=4 trains=read mph=49 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 3 m from the row and 0 m from the leg's line, is on CR 5/30th Street Southwest, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is CSAH5 / 30th ST SW, the leg is on US-212"
+            },
+            {
               "at_mi": 56.22,
               "id": "fra:185285A",
               "warning": "gates",
@@ -63963,6 +64019,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.13,
+              "id": "fra:391060L",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 80.8,
+              "road": "MSAS116 / Hamilton St",
+              "line": "narn:508233 shared tracks=1 day=10 night=10 trains=read mph=30 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_freight op=CPKC",
+              "matched": "name HAMILTON ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "25.69 fra:376251J under 93.1 narn:507941 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=read op=CPKC"
           ],

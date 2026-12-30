@@ -11407,6 +11407,38 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.18,
+              "id": "fra:009105U",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 90.2,
+              "road": "LS / 2ND AVE",
+              "line": "narn:364839 shared tracks=2 day=2 night=2 trains=read mph=30 speed=read passenger=2 passenger_kind=derived op=BNSF",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /North 2nd Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is LS / 2ND AVE, the leg is on US-50"
+            },
+            {
+              "at_mi": 0.55,
+              "id": "fra:605448U",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 153.6,
+              "road": "LS / West Trail Street",
+              "line": "narn:367733 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=BNSF",
+              "matched": "name W TRAIL ST, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 1.05,
+              "id": "fra:009108P",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 93.5,
+              "road": "LS  FAS 254 / 14TH AVE",
+              "line": "narn:530992 shared tracks=2 day=2 night=2 trains=read mph=60 speed=read passenger=2 passenger_kind=derived op=BNSF",
+              "matched": "by the map: its level crossing, 5 m from the row and 1 m from the leg's line, is on /North 14th Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is LS  FAS 254 / 14TH AVE, the leg is on US-50"
+            }
+          ],
           "beside": [
             "1.1 25.65 left 222 | narn:367216 shared tracks=1 day=2 night=2 trains=derived mph=60 speed=derived passenger=2 passenger_kind=derived op=BNSF | 2.1 gates quiet_zone; 3.12 gates sounded; 9.48 gates sounded; 18.74 gates sounded; 18.91 gates sounded; 19.05 gates sounded; 19.28 gates sounded; 19.74 passive sounded; 20.74 passive sounded; 23.08 passive sounded; 25.1 gates sounded",
             "28.7 39.35 left 214 | narn:357494 shared tracks=1 day=2 night=2 trains=derived mph=79 speed=derived passenger=2 passenger_kind=derived op=BNSF | 32.15 gates sounded; 34.7 passive sounded; 36.74 passive sounded; 38.4 gates sounded",
@@ -13040,6 +13072,16 @@
               "road": "US-183 / US-183 Highway or Main Street",
               "line": "narn:358810 freight tracks=1 day=1 night=1 trains=read mph=45 speed=read op=KO",
               "matched": "ref US-183"
+            },
+            {
+              "at_mi": 104.36,
+              "id": "fra:814505G",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 89.5,
+              "road": "LS / Main Street",
+              "line": "narn:374023 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=UP",
+              "matched": "name MAIN ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "beside": [
@@ -20655,6 +20697,16 @@
               "road": "US-183 / US-183 Highway or Main Street",
               "line": "narn:358810 freight tracks=1 day=1 night=1 trains=read mph=45 speed=read op=KO",
               "matched": "ref US-183"
+            },
+            {
+              "at_mi": 60.36,
+              "id": "fra:814505G",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.4,
+              "road": "LS / Main Street",
+              "line": "narn:374023 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=UP",
+              "matched": "name MAIN ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "beside": [
@@ -27623,13 +27675,13 @@
               "matched": "name N SANTA FE AVE"
             },
             {
-              "at_mi": 48.27,
-              "id": "fra:814659S",
-              "warning": "passive",
+              "at_mi": 48.3,
+              "id": "fra:011354A",
+              "warning": "gates",
               "horn": "sounded",
-              "angle_deg": 93.3,
-              "road": "LS / N Santa Fe Avenue",
-              "line": "narn:355899 freight tracks=1 day=0 night=0 trains=read mph=10 speed=derived op=UP",
+              "angle_deg": 79.2,
+              "road": "LS  US-81 ALT / N Santa Fe Avenue",
+              "line": "narn:369265 freight tracks=1 day=2 night=0 trains=read mph=15 speed=read op=UP",
               "matched": "name N SANTA FE AVE"
             }
           ],
@@ -33095,6 +33147,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.41,
+              "id": "fra:595924X",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 57.9,
+              "road": "LS / South Kansas Avenue",
+              "line": "narn:362480 freight tracks=1 day=7 night=6 trains=read mph=70 speed=read op=UP",
+              "matched": "name S KANSAS AVE, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 61.54,
               "id": "fra:605801S",
               "warning": "gates",
@@ -33103,6 +33165,16 @@
               "road": "US 283 / N Oak Street or US-283 Highway",
               "line": "narn:359380 freight tracks=1 day=7 night=6 trains=read mph=70 speed=read op=UP",
               "matched": "ref US-283"
+            },
+            {
+              "at_mi": 82.82,
+              "id": "fra:009105U",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 90.1,
+              "road": "LS / 2ND AVE",
+              "line": "narn:364839 shared tracks=2 day=2 night=2 trains=read mph=30 speed=read passenger=2 passenger_kind=derived op=BNSF",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /North 2nd Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is LS / 2ND AVE, the leg is on US-54"
             }
           ],
           "beside": [
@@ -33817,7 +33889,7 @@
               "angle_deg": 88.8,
               "road": "US-63 LS / MAIN ST",
               "line": "narn:362756 shared tracks=1 day=3 night=2 trains=read mph=60 speed=read passenger=2 passenger_kind=derived traffic_conflict=narn_freight op=BNSF",
-              "matched": "by the map: its level crossing, 1 m from the row and 12 m from the leg's line, is on US 83 Business/South Main Street, a variant of the leg's route, its node 12 m from the leg's line; road_text_disagrees: no text: the row's road is US-63 LS / MAIN ST, the leg is on US-83"
+              "matched": "by the map: its level crossing, 1 m from the row and 12 m from the leg's line, is on US 83 Business/South Main Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is US-63 LS / MAIN ST, the leg is on US-83, US-83 BUS"
             }
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
@@ -34874,7 +34946,23 @@
             "name": "Gray County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.41,
+              "id": "fra:595924X",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 58.4,
+              "road": "LS / South Kansas Avenue",
+              "line": "narn:362480 freight tracks=1 day=7 night=6 trains=read mph=70 speed=read op=UP",
+              "matched": "name S KANSAS AVE, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "terrain": "flat",
@@ -35911,6 +35999,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.41,
+              "id": "fra:595924X",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 58.2,
+              "road": "LS / South Kansas Avenue",
+              "line": "narn:362480 freight tracks=1 day=7 night=6 trains=read mph=70 speed=read op=UP",
+              "matched": "name S KANSAS AVE, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "beside": [
             "1.25 3.2 right 186 | narn:353160 freight tracks=1 day=7 night=6 trains=derived mph=70 speed=derived op=UP | 1.29 gates sounded; 1.92 gates sounded; 3.02 gates sounded",
             "5.45 40.75 right 119 | narn:437190 freight tracks=1 day=7 night=6 trains=derived mph=70 speed=derived op=UP | 7.33 passive sounded; 8.31 gates sounded; 9.88 passive sounded; 10.66 gates sounded; 10.99 gates sounded; 11.21 gates sounded; 11.47 gates sounded; 12.5 gates sounded; 13.82 gates sounded; 14.59 gates sounded; 16.45 passive sounded; 17.75 gates sounded; 19.06 gates sounded; 20.37 gates sounded; 20.84 gates sounded; 21.27 gates sounded; 21.41 gates sounded; 21.68 gates sounded; 22.4 gates sounded; 23.53 passive sounded; 23.97 gates sounded; 24.85 gates sounded; 25.67 gates sounded; 27.14 gates sounded; 28.77 gates sounded; 36.44 gates sounded; 38.1 gates sounded; 38.43 passive sounded; 38.94 gates sounded; 39.82 gates sounded; 40.22 gates sounded",
@@ -45107,6 +45207,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 23.31,
+              "id": "fra:813842U",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 103.1,
+              "road": "LS  FAS 330 / South Lecompton Road",
+              "line": "narn:359447 freight tracks=2 day=21 night=21 trains=read mph=70 speed=read op=UP",
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on /Lecompton Road, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is LS  FAS 330 / South Lecompton Road, the leg is on US-24"
+            }
+          ],
           "separations": [
             "1.48 fra:973951M under 61.5 narn:372284 freight tracks=1 day=10 night=9 trains=read mph=70 speed=derived op=UP",
             "20.67 fra:005884B under 89 narn:358647 shared tracks=1 day=3 night=2 trains=read mph=70 speed=read passenger=2 passenger_kind=read op=BNSF",

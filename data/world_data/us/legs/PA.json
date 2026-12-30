@@ -14431,6 +14431,16 @@
               "road": "SR 0313 / Broad Street",
               "line": "ovs:6508a802-e7fe-45b5-a0b3-5c8be38ac039 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read traffic_kind=assumed",
               "matched": "ref ST-313, and the map's level crossing ovc:7f1087e7-3eae-41a3-b726-81586ecb724f by ref ST-313"
+            },
+            {
+              "at_mi": 34.99,
+              "id": "fra:855436N",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 36.0,
+              "road": "SR 0413 / Durham Road",
+              "line": "ovs:9289bc5b-78b2-4359-a9be-6b13457eec2e freight tracks=1 day=6 night=2 trains=read mph=20 speed=read",
+              "matched": "ref ST-413, the road the leg's archived line follows here (road_followed), and the map's level crossing ovc:f4e4c59c-338c-49ca-a33a-08f197e6e8fa by ref ST-413, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -42842,6 +42852,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.12,
+              "id": "fra:524137T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 76.2,
+              "road": "PA 5A / EAST 6TH STREET",
+              "line": "narn:384705 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CSXT",
+              "matched": "name E 6TH ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "1.79 fra:928668H under 147.2 narn:384705 shared tracks=1 day=26 night=26 trains=read mph=79 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_freight op=CSXT",
             "2.01 fra:471889S over 111.3 narn:384761 freight tracks=1 day=8 night=5 trains=read mph=40 speed=read op=NS",
@@ -51876,6 +51898,16 @@
               "road": "SR 0094 / Carlilse Street",
               "line": "narn:391009 freight tracks=1 day=2 night=1 trains=read mph=10 speed=read op=CSXT",
               "matched": "ref ST-94"
+            },
+            {
+              "at_mi": 20.66,
+              "id": "fra:871043W",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 161.1,
+              "road": "SR0030 / Chambersburg Road",
+              "line": "narn:390582 freight tracks=1 day=0 night=0 trains=read mph=25 speed=read op=CSXT",
+              "matched": "name CHAMBERSBURG RD, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -53636,6 +53668,16 @@
         ],
         "rail": {
           "crossings": [
+            {
+              "at_mi": 2.42,
+              "id": "fra:832104E",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 40.0,
+              "road": "SR 0116 / Hanover Road",
+              "line": "narn:389891 freight tracks=1 day=2 night=1 trains=read mph=25 speed=read op=CSXT",
+              "matched": "ref ST-116, the road the leg's archived line follows here (road_followed)"
+            },
             {
               "at_mi": 6.43,
               "id": "fra:872280L",
@@ -89061,6 +89103,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 24.48,
+              "id": "fra:517836B",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 88.3,
+              "road": "SR2003 / North Hills Road",
+              "line": "narn:391015 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read op=ESPN",
+              "matched": "name N HILLS RD, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "1.04 fra:518171L under 80.6 narn:396346 passenger_only tracks=2 day=14 night=14 trains=read mph=10 speed=derived passenger=28 passenger_kind=read split=assumed traffic_conflict=narn_shared op=AMTK",
             "3.53 fra:955746J under 91.6 narn:526563 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read op=NS",
@@ -90631,7 +90685,7 @@
               "angle_deg": 77.5,
               "road": "SR 3009 / PAXTON STREET",
               "line": "narn:398153 freight tracks=1 day=0 night=2 trains=read mph=10 speed=read op=NS",
-              "matched": "by the map: its level crossing, 5 m from the row and 0 m from the leg's line, is on /Paxton Street, the name the leg carries here only across a gap in its way list (name_by_slack); road_text_disagrees: no text: the row's road is SR 3009 / PAXTON STREET (name PAXTON ST reaches this mile only across a gap in the leg's way list), the leg is on ST-283"
+              "matched": "name PAXTON ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -131545,6 +131599,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 32.48,
+              "id": "fra:591927E",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 117.4,
+              "road": "SR 3005 / Beckville Road",
+              "line": "narn:396345 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=RBMN",
+              "matched": "name BECKVILLE RD, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 53.79,
               "id": "fra:591840N",
               "warning": "lights",
@@ -131553,6 +131617,26 @@
               "road": "SR 0054 / SR 0054",
               "line": "narn:397264 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=SVRR",
               "matched": "ref ST-54"
+            },
+            {
+              "at_mi": 71.63,
+              "id": "fra:534797G",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 103.0,
+              "road": "SR 54 / MILL STREET",
+              "line": "narn:420061 freight tracks=1 day=1 night=1 trains=read mph=40 speed=read op=NS",
+              "matched": "ref ST-54, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 72.29,
+              "id": "fra:264161A",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 100.3,
+              "road": "SR 0054 / Continental Blvd",
+              "line": "narn:395209 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=NSHR",
+              "matched": "ref ST-54, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [

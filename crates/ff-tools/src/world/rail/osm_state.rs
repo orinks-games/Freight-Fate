@@ -98,6 +98,12 @@ pub struct Readings {
     /// test). Read from a planet cut only.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub level_node_ways: BTreeMap<String, Vec<NodeWays>>,
+    /// Each leg to the roads its archived line follows at the level
+    /// crossings it passes, where they add a ref or name its own ways do
+    /// not give (`follow.rs`; director, 2026-12-30). DERIVED from the
+    /// leg's line and a planet cut's `roads-near.osm.pbf`.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub leg_follows: BTreeMap<String, super::follow::Follows>,
 }
 
 /// One level crossing node and the road ways through it.

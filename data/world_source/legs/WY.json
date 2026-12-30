@@ -12392,7 +12392,7 @@
               "angle_deg": 82.3,
               "road": "L / BRYAN STOCK TRAIL",
               "line": "narn:309497 freight tracks=1 day=2 night=1 trains=read mph=49 speed=read op=BNSF",
-              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on I 25 Business;US 20;US 26;US 87/North Beverly Street; road_text_disagrees: no text: the row's road is L / BRYAN STOCK TRAIL (name BRYAN STOCK TRAIL reaches this mile only across a gap in the leg's way list), the leg is on US-20"
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on I 25 Business;US 20;US 26;US 87/North Beverly Street; road_text_disagrees: no text: the row's road is L / BRYAN STOCK TRAIL (name BRYAN STOCK TRAIL reaches this mile only across a gap in the leg's way list), the leg is on I-25 BUS, US-20, US-26, US-87"
             }
           ],
           "separations": [
@@ -16261,7 +16261,7 @@
               "angle_deg": 82.3,
               "road": "L / BRYAN STOCK TRAIL",
               "line": "narn:309497 freight tracks=1 day=2 night=1 trains=read mph=49 speed=read op=BNSF",
-              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on I 25 Business;US 20;US 26;US 87/North Beverly Street, a variant of the leg's route, its node 0 m from the leg's line; road_text_disagrees: no text: the row's road is L / BRYAN STOCK TRAIL (name BRYAN STOCK TRAIL reaches this mile only across a gap in the leg's way list), the leg is on I-25"
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on I 25 Business;US 20;US 26;US 87/North Beverly Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is L / BRYAN STOCK TRAIL (name BRYAN STOCK TRAIL reaches this mile only across a gap in the leg's way list), the leg is on I-25, I-25 BUS, US-20, US-26, US-87"
             }
           ],
           "separations": [
@@ -42839,6 +42839,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 2.9,
+              "id": "fra:064970H",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 101.8,
+              "road": "LS / GARNER LAKE RD",
+              "line": "narn:309245 freight tracks=1 day=4 night=4 trains=read mph=60 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 0 m from the row and 0 m from the leg's line, is on /South Garner Lake Road, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is LS / GARNER LAKE RD, the leg is on I-90, US-14, ST-51"
+            }
+          ],
           "separations": [
             "9.65 fra:095137G under 87.7 narn:309550 freight tracks=1 day=3 night=2 trains=read mph=35 speed=read op=BNSF"
           ],
@@ -47743,7 +47755,17 @@
               "angle_deg": 133.3,
               "road": "5703 / AVE I",
               "line": "narn:351118 freight tracks=1 day=9 night=9 trains=read mph=50 speed=read op=BNSF",
-              "matched": "by the map: its level crossing, 4 m from the row and 8 m from the leg's line, is on /Avenue I, the name the leg carries here only across a gap in its way list (name_by_slack); road_text_disagrees: no text: the row's road is 5703 / AVE I (name AVE I reaches this mile only across a gap in the leg's way list), the leg is on US-85"
+              "matched": "name AVE I, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 87.7,
+              "id": "fra:089156X",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 43.7,
+              "road": "N29 / 20TH ST",
+              "line": "narn:351118 freight tracks=1 day=9 night=9 trains=read mph=50 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 10 m from the row and 0 m from the leg's line, is on /West 20th Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is N29 / 20TH ST, the leg is on US-85"
             }
           ],
           "separations": [

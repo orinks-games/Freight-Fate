@@ -306563,6 +306563,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 32.87,
+              "id": "fra:413756T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 97.6,
+              "road": "TBD / W CEDAR ST",
+              "line": "narn:449786 freight tracks=1 day=9 night=8 trains=read mph=60 speed=read op=UP",
+              "matched": "name W CEDAR ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "30.54 fra:671539C under 78.1 narn:437849 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived op=KRR"
           ],
