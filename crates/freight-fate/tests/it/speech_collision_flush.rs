@@ -104,3 +104,64 @@ fn a_line_after_a_collision_never_cuts_the_collision_line() {
         assert_eq!(order, [COLLISION, LOAD, LIMIT], "at {delay} s");
     }
 }
+
+#[test]
+fn a_held_turn_after_a_collision_beats_the_load_report_without_losing_it() {
+    for collision_s in [duration(COLLISION) + 0.1, 7.0] {
+        held_turn(collision_s);
+    }
+}
+
+fn held_turn(collision_s: f64) {
+    const TURN: &str = "Keep right for US-93 North.";
+    let mut app = TestApp::new();
+    app.ctx.settings.sapi_events = true;
+    let clock = app.fake_pacer_clock();
+    let report = |app: &mut TestApp, speaking| {
+        app.speech_mut().set_voice_speaking(Some(speaking));
+        app.ctx.update_event_voice_report();
+    };
+    app.ctx
+        .say_event_with(COLLISION, SayEvent::new().category(SpeechCategory::Safety));
+    report(&mut app, true);
+    app.ctx.say_event_with(
+        LOAD,
+        SayEvent::queued()
+            .priority(EventPriority::Important)
+            .key("cargo_condition")
+            .category(SpeechCategory::Money),
+    );
+    clock.advance(1.0);
+    app.ctx.say_event_with(
+        TURN,
+        SayEvent::queued()
+            .priority(EventPriority::Important)
+            .category(SpeechCategory::Navigation),
+    );
+    assert_eq!(app.ctx.held_event_count(), 2);
+    // Keep reporting while the voice speaks, including past the forced
+    // release threshold on the slower pass.
+    for _ in 0..((collision_s - 1.0) * 10.0).floor() as usize {
+        clock.advance(0.1);
+        report(&mut app, true);
+    }
+    assert_eq!(app.event_calls(), [(COLLISION.to_string(), true)]);
+    report(&mut app, false);
+    assert_eq!(
+        app.event_calls(),
+        [(COLLISION.to_string(), true), (TURN.to_string(), false)]
+    );
+    report(&mut app, true);
+    clock.advance(duration(TURN) + 0.1);
+    report(&mut app, false);
+    assert_eq!(
+        app.event_calls(),
+        [
+            (COLLISION.to_string(), true),
+            (TURN.to_string(), false),
+            (LOAD.to_string(), false)
+        ]
+    );
+    assert_eq!(app.ctx.held_event_count(), 0);
+    app.shutdown();
+}

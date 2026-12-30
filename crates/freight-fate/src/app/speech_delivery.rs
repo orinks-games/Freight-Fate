@@ -825,7 +825,7 @@ impl GameContext {
             group,
         };
         if self.should_hold_event(&line) {
-            self.hold_event(line);
+            self.hold_event(line, category);
             return;
         }
         self.deliver_event(line, Backlog::FlushIfStale);

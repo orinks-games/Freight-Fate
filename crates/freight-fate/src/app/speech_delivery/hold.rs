@@ -19,7 +19,7 @@ use ff_core::message_log::MessageCategory;
 
 use crate::speech::{Cut, EventPriority, Protect, Valid};
 
-use super::{Backlog, GameContext, TRANSCRIPT_TARGET};
+use super::{Backlog, GameContext, SpeechCategory, TRANSCRIPT_TARGET};
 
 /// How long an `Important` line may wait before its moment has passed.
 /// Longer than chatter's budget, so a road instruction outlasts a readout
@@ -92,6 +92,9 @@ pub(crate) struct EventLine {
 /// A line held for a quiet voice, and when it was raised.
 pub(crate) struct HeldEvent {
     line: EventLine,
+    // Preserve a displaced load report without giving it the six-second
+    // forced release that would put it back in front of a waiting turn.
+    yielded_to_navigation: bool,
     raised_at: f64,
     /// Seconds of that wait spent behind a player-asked readout, which do
     /// not count against the line's budget (up to `HELD_READOUT_MAX_S`).
@@ -110,7 +113,7 @@ impl GameContext {
     /// Queue a line for the quiet voice. A newer line about the same
     /// condition (the same key or group) replaces the older one, and the
     /// same words already waiting are not held twice.
-    pub(super) fn hold_event(&mut self, line: EventLine) {
+    pub(super) fn hold_event(&mut self, line: EventLine, category: Option<SpeechCategory>) {
         if self
             .held_events
             .iter()
@@ -128,11 +131,32 @@ impl GameContext {
         }
         log::info!(target: TRANSCRIPT_TARGET, "[hold] {}", line.text);
         let raised_at = self.event_pacer.now();
-        self.held_events.push_back(HeldEvent {
-            line,
-            raised_at,
-            readout_s: 0.0,
-        });
+        // While a collision is speaking, a long load report would
+        // outlast a turn's eight-second wait. Put an actionable direction
+        // before the report, keeping the displaced report for the driver.
+        // Advance notices and ordinary status lines keep their places.
+        let mut index = self.held_events.len();
+        if category == Some(SpeechCategory::Navigation) && line.priority == EventPriority::Important
+        {
+            if let Some((at, cargo)) = self
+                .held_events
+                .iter_mut()
+                .enumerate()
+                .find(|(_, held)| held.line.key.as_deref() == Some("cargo_condition"))
+            {
+                index = at;
+                cargo.yielded_to_navigation = true;
+            }
+        }
+        self.held_events.insert(
+            index,
+            HeldEvent {
+                line,
+                raised_at,
+                yielded_to_navigation: false,
+                readout_s: 0.0,
+            },
+        );
     }
 
     /// Per-frame: speak the next held line once the voice is quiet.
@@ -177,7 +201,7 @@ impl GameContext {
             let waited = now - held.raised_at - held.readout_s;
             let untrue = held.line.valid.as_ref().is_some_and(|valid| !valid());
             let stale = match held.line.priority {
-                _ if held.line.keep => false,
+                _ if held.line.keep || held.yielded_to_navigation => false,
                 EventPriority::Ambient => waited > ambient_budget,
                 EventPriority::Important => waited > HELD_IMPORTANT_MAX_S,
                 EventPriority::Critical => false,
@@ -354,18 +378,21 @@ impl GameContext {
         if group.is_some_and(|group| self.holds_group(group)) {
             return;
         }
-        self.hold_event(EventLine {
-            text,
-            priority,
-            interrupt: false,
-            protect: Protect::Yes,
-            valid: None,
-            key: None,
-            receipt: false,
-            review: false,
-            keep,
-            group,
-        });
+        self.hold_event(
+            EventLine {
+                text,
+                priority,
+                interrupt: false,
+                protect: Protect::Yes,
+                valid: None,
+                key: None,
+                receipt: false,
+                review: false,
+                keep,
+                group,
+            },
+            None,
+        );
     }
 
     /// Remember a kept line handed to the voice (see `hand_back_after_readout`).
