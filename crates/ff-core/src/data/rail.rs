@@ -157,6 +157,7 @@ pub fn parse_line(text: &str) -> Result<Option<LineFacts>, String> {
             .filter(|x| x.is_finite() && *x >= 0.0)
             .ok_or(format!("{k}={v} is not a count"))
     };
+    let mut passenger = None;
     for w in words {
         let (k, v) = w.split_once('=').ok_or(format!("{w:?} is not key=value"))?;
         match k {
@@ -180,9 +181,7 @@ pub fn parse_line(text: &str) -> Result<Option<LineFacts>, String> {
             // Passenger trains of the day's total: checked here, and kept
             // in `LegRail::passenger`, since the simulation's line facts
             // have no place for it yet.
-            "passenger" => {
-                num(k, v)?;
-            }
+            "passenger" => passenger = Some(num(k, v)?),
             // How the passenger figure is known: read, derived or assumed.
             "passenger_kind" => {
                 kind_from(v).ok_or(format!("passenger_kind={v}"))?;
@@ -196,6 +195,12 @@ pub fn parse_line(text: &str) -> Result<Option<LineFacts>, String> {
             "traffic_conflict" => {}
             _ => return Err(format!("unknown key {k:?}")),
         }
+    }
+    // FRA counts passenger trains inside the day's total, so a line saying
+    // more passenger trains than trains in all contradicts itself: it is
+    // screened, never trusted (director, 2026-12-30).
+    if passenger.is_some_and(|p| p > line.trains_day + line.trains_night) {
+        return Ok(None);
     }
     Ok(Some(line))
 }
@@ -563,5 +568,9 @@ mod tests {
         .unwrap();
         assert_eq!(parse_line(&line_text(&l)).unwrap().unwrap(), l);
         assert!(parse_line("narn:9 out_of_use tracks=1").unwrap().is_none());
+        // More passenger trains than trains in all: screened.
+        let over =
+            "narn:9 shared tracks=2 day=8 night=8 trains=read mph=79 speed=read passenger=173";
+        assert!(parse_line(over).unwrap().is_none());
     }
 }

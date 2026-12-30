@@ -260,3 +260,17 @@ fn passenger_trains_set_the_total_and_the_traffic_word() {
     assert_eq!(inside.split_kind, None);
     assert_eq!(inside.traffic, "shared");
 }
+
+/// A map node places a crossing only where the leg's offset from it and
+/// the crossing angle explain how far along the line meets the track:
+/// tc:12603 (15 m off, 14 degrees, 62 m) fits; fra:912964W (13.5 m off,
+/// 17 degrees, 160 m) does not.
+#[test]
+fn the_node_allowance_follows_the_crossing_angle() {
+    use super::osm_state::{node_fit_m, NODE_FIT_TOL_M};
+    assert!(node_fit_m(15.4, 61.7, 14.1).abs() <= NODE_FIT_TOL_M);
+    assert!(node_fit_m(0.6, 1.5, 95.0).abs() <= NODE_FIT_TOL_M);
+    assert!(node_fit_m(13.5, 160.3, 17.4).abs() > NODE_FIT_TOL_M);
+    // Square to the track, 60 m off the node: 60 + d would let it in.
+    assert!(node_fit_m(5.0, 60.0, 90.0).abs() > NODE_FIT_TOL_M);
+}
