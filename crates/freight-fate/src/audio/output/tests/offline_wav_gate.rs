@@ -98,6 +98,14 @@ fn assert_clean_stereo_wav(label: &str, frames: &[[f32; 2]]) {
 
 #[test]
 fn menu_earcon_and_music_render_clean_stereo_wav() {
+    let has_menu_theme = crate::audio::hearken_clips::FfClips::music("menu_theme").is_some();
+    if std::env::var_os("CI").is_some() {
+        assert!(
+            has_menu_theme,
+            "menu_theme missing in CI — fetch assets/music.pak before running offline_wav_gate"
+        );
+    }
+
     let output = OutputWidth::default();
     let (offline, backend) = Offline::open(output);
     let mut audio = AudioEngine::with_backend(Box::new(backend));
@@ -114,6 +122,25 @@ fn menu_earcon_and_music_render_clean_stereo_wav() {
     audio.shutdown();
 
     assert_clean_stereo_wav("menu_earcon_and_music", &frames);
+
+    // When music.pak is available, also verify menu_theme renders non-silent,
+    // non-clipping stereo audio on its own so an earcon cannot mask a broken
+    // music track.
+    if has_menu_theme {
+        let (music_offline, music_backend) = Offline::open(OutputWidth::default());
+        let mut music_audio = AudioEngine::with_backend(Box::new(music_backend));
+        music_audio.set_volumes(&VolumeUpdate::default().master(0.8).sfx(0.0).music(0.5));
+        music_audio.play_music("menu_theme");
+        let mut music_frames = Vec::with_capacity(RATE as usize);
+        for _ in 0..20 {
+            music_audio.update(0.05);
+            music_frames.extend(music_offline.render(RATE as usize / 20));
+        }
+        music_audio.stop_music();
+        music_audio.shutdown();
+
+        assert_clean_stereo_wav("menu_music_only", &music_frames);
+    }
 }
 
 #[test]

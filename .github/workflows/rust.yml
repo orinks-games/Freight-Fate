@@ -302,6 +302,10 @@ jobs:
         if: hashFiles('assets/sounds.pak') == ''
         run: cargo run -p ff-tools --no-default-features --locked -- fetch-sounds-pack
 
+      - name: Fetch verified music pack
+        if: hashFiles('assets/music.pak') == ''
+        run: cargo run -p ff-tools --no-default-features --locked -- fetch-music-pack
+
       - name: Offline WAV audio gate
         run: cargo test -p freight-fate --lib --locked audio::output::tests::offline_wav_gate
 

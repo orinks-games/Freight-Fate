@@ -183,6 +183,11 @@ const COMMANDS: &[(&str, &str, Command)] = &[
         "fetch and verify the pinned sound effects for source builds and tests",
         release::packs::fetch_effects,
     ),
+    (
+        "fetch-music-pack",
+        "fetch and verify the pinned music pack for source builds and tests",
+        release::packs::fetch_music,
+    ),
     #[cfg(feature = "world")]
     (
         "pack-sounds",
