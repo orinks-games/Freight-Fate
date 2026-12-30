@@ -2,11 +2,11 @@
 //! `rail_bridge` features, and the `rail` stage `start_at` can add to any
 //! other feature (a crossing a mile past a customs booth).
 //!
-//! No route carries real railway records until the map layer lands, so the
-//! railway is hand-made (`ff_core::sim::trains::staged`) and put on the
-//! staged trip. The finder only chooses where: a mile with no weigh station
-//! or customs booth within reach, so the fairness rule that keeps trains
-//! away from enforcement does not decide the drive.
+//! A route the map has railway records for offers those, in route order.
+//! Elsewhere, or when `rail` names a mile, the railway is hand-made
+//! (`ff_core::sim::trains::staged`) and put on the staged trip, at a mile
+//! with no weigh station or customs booth within reach, so the fairness rule
+//! that keeps trains away from enforcement does not decide the drive.
 
 use ff_core::sim::trains::route::Warning;
 use ff_core::sim::trains::staged::{
@@ -39,9 +39,70 @@ pub fn is_rail_feature(feature: &str) -> bool {
 /// (assumed: two real minutes at 60 mph and some).
 const CLEAR_OF_ENFORCEMENT_MI: f64 = 3.0;
 
-/// The first quiet mile on the route with room for the railway after it.
+/// The route's own railway records of the feature's kind, in route order,
+/// or, on a route the map has none for, the first quiet mile with room for a
+/// hand-made one.
 pub fn rail_hits(trip: &mut Trip, origin: &str, destination: &str, feature: &str) -> Vec<Hit> {
     let total = trip.total_miles();
+    let rail = &trip.trains.sim.rail;
+    let real: Vec<(f64, f64, String)> = match feature {
+        "rail_crossing" => rail
+            .crossings
+            .iter()
+            .map(|c| {
+                let warning = format!("{:?}", c.warning).to_lowercase();
+                (c.at_mi, 0.0, format!("{} ({warning})", c.id))
+            })
+            .collect(),
+        "rail_beside" => rail
+            .beside
+            .iter()
+            .map(|b| {
+                (
+                    b.from_mi,
+                    b.to_mi - b.from_mi,
+                    format!(
+                        "{} beside the road, {} side crossing(s)",
+                        b.line.segment,
+                        b.side_crossings.len()
+                    ),
+                )
+            })
+            .collect(),
+        "rail_bridge" => rail
+            .separations
+            .iter()
+            .map(|s| {
+                let how = if s.rail_over {
+                    "track over the road"
+                } else {
+                    "track under the road"
+                };
+                (s.at_mi, 0.0, format!("{} {how}", s.id))
+            })
+            .collect(),
+        _ => Vec::new(),
+    };
+    if !real.is_empty() {
+        return real
+            .into_iter()
+            .map(|(at, run, label)| {
+                let (limit, _) = trip.speed_limit_at((at - DEFAULT_LEAD_MI).max(0.0));
+                Hit {
+                    origin: origin.to_string(),
+                    destination: destination.to_string(),
+                    at_mi: at,
+                    total_mi: total,
+                    magnitude: 0.0,
+                    run_mi: run,
+                    limit_mph: limit,
+                    label,
+                    trip_seed: None,
+                    origin_location: None,
+                }
+            })
+            .collect();
+    }
     let after = match feature {
         "rail_beside" => BESIDE_MI + 1.0,
         "rail_bridge" => UNDER_AFTER_MI + 1.0,
@@ -83,8 +144,14 @@ pub fn rail_hits(trip: &mut Trip, origin: &str, destination: &str, feature: &str
     Vec::new()
 }
 
-/// Put the staged railway on the trip, the truck already at `start_mi`.
+/// Put the staged railway on the trip, the truck already at `start_mi`. A
+/// hit on the route's own record keeps the route's railways.
 pub fn stage(trip: &mut Trip, stage: &RailStage, hit: &Hit, start_mi: f64) {
+    if stage.ahead_mi.is_none() && !hit.label.starts_with("staged") {
+        trip.place_trains();
+        trip.trains.sim.force_draw = stage.train_due;
+        return;
+    }
     let at = stage.ahead_mi.map_or(hit.at_mi, |a| start_mi + a);
     let Some(rail) = staged_rail(&stage.feature, at, stage.warning) else {
         return;

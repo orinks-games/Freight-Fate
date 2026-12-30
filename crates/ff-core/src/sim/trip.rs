@@ -755,6 +755,9 @@ impl Trip {
                 }
             }
         }
+        // The railways along the route, every crossing idle.
+        let rail = trip.place_rail();
+        trip.set_route_rail(rail);
         trip
     }
 
