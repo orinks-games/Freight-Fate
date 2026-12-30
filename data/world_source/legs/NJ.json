@@ -24605,7 +24605,7 @@
               "angle_deg": 94.1,
               "road": "CR-606 / HAMILTON AVENUE",
               "line": "ovs:10da2c4f-3538-4248-950e-0fd4698ea30d:2 passenger_only tracks=2 day=69 night=18 trains=read mph=20 speed=read passenger=87 passenger_kind=read traffic_conflict=locomotive_freight traffic_kind=derived",
-              "matched": "name HAMILTON AVE, the road the leg's archived line follows here for 120 m (road_followed), and the map's level crossing ovc:cdf9624a-9b88-46b3-9ecb-2dc8bf7f49a9 by name HAMILTON AVE, the road the leg's archived line follows here for 120 m (road_followed)"
+              "matched": "ref CR-606, the road the leg's archived line follows here for 120 m (road_followed), and the map's level crossing ovc:cdf9624a-9b88-46b3-9ecb-2dc8bf7f49a9 by ref CR-606, the road the leg's archived line follows here for 120 m (road_followed)"
             }
           ],
           "separations": [
@@ -30367,7 +30367,7 @@
               "angle_deg": 94.0,
               "road": "CR-606 / HAMILTON AVENUE",
               "line": "ovs:10da2c4f-3538-4248-950e-0fd4698ea30d:2 passenger_only tracks=2 day=69 night=18 trains=read mph=20 speed=read passenger=87 passenger_kind=read traffic_conflict=locomotive_freight traffic_kind=derived",
-              "matched": "name HAMILTON AVE, the road the leg's archived line follows here for 120 m (road_followed), and the map's level crossing ovc:cdf9624a-9b88-46b3-9ecb-2dc8bf7f49a9 by name HAMILTON AVE, the road the leg's archived line follows here for 120 m (road_followed)"
+              "matched": "ref CR-606, the road the leg's archived line follows here for 120 m (road_followed), and the map's level crossing ovc:cdf9624a-9b88-46b3-9ecb-2dc8bf7f49a9 by ref CR-606, the road the leg's archived line follows here for 120 m (road_followed)"
             }
           ],
           "separations": [
@@ -35414,7 +35414,7 @@
               "angle_deg": 93.9,
               "road": "CR-606 / HAMILTON AVENUE",
               "line": "ovs:10da2c4f-3538-4248-950e-0fd4698ea30d:2 passenger_only tracks=2 day=69 night=18 trains=read mph=20 speed=read passenger=87 passenger_kind=read traffic_conflict=locomotive_freight traffic_kind=derived",
-              "matched": "name HAMILTON AVE, the road the leg's archived line follows here for 135 m (road_followed), and the map's level crossing ovc:cdf9624a-9b88-46b3-9ecb-2dc8bf7f49a9 by name HAMILTON AVE, the road the leg's archived line follows here for 135 m (road_followed)"
+              "matched": "ref CR-606, the road the leg's archived line follows here for 135 m (road_followed), and the map's level crossing ovc:cdf9624a-9b88-46b3-9ecb-2dc8bf7f49a9 by ref CR-606, the road the leg's archived line follows here for 135 m (road_followed)"
             }
           ],
           "separations": [
@@ -38266,6 +38266,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.59,
+              "id": "fra:172157E",
+              "warning": "lights",
+              "horn": "unknown",
+              "angle_deg": 132.6,
+              "road": "CR-540 / PARK AVENUE",
+              "line": "ovs:39c0dfd2-9fe6-4ad5-bc07-9ac7eb151b68 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read traffic_confidence=high",
+              "matched": "ref CR-540, the road the leg's archived line follows here for 205 m (road_followed), and the map's level crossing ovc:c0d3d4ff-86fd-4e57-82e0-6a978ae7ef6d by ref CR-540, the road the leg's archived line follows here for 205 m (road_followed)"
+            },
+            {
               "at_mi": 9.49,
               "id": "fra:586526U",
               "warning": "lights",
@@ -40531,6 +40541,16 @@
         ],
         "rail": {
           "crossings": [
+            {
+              "at_mi": 0.38,
+              "id": "fra:586338E",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 88.3,
+              "road": "CR-540 / PARK AVENUE",
+              "line": "ovs:81f83bb3-c09e-4e0b-993a-1f7e6626f279:1 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read traffic_confidence=high",
+              "matched": "ref CR-540, the road the leg's archived line follows here for 85 m (road_followed), and the map's level crossing ovc:15693b0a-b1bb-46a4-b7a5-923f7d012ea7 by ref CR-540, the road the leg's archived line follows here for 85 m (road_followed)"
+            },
             {
               "at_mi": 1.44,
               "id": "fra:172166D",

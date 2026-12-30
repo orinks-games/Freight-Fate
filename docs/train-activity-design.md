@@ -214,6 +214,19 @@ came out with every leg unchanged.
   `osm-railway.json.gz` (`level_node_roads`). In the six first regions all
   three crossings on a motorway share their node with the leg's road, and
   still block.
+- A county road is a road class of its own: "CR 470", "CR-470",
+  "CR470", "County Road 5" and "CNTY 12" all read as county road 470, 5
+  or 12 (director, 2026-12-30, after the Wildwood row fra:625284K on
+  CR 470 failed to match the CR 470 the leg follows). "CO" is never read
+  as a county: it is Colorado's state route prefix. "Road" between a
+  class and its number is filler, as "Highway" is ("State Road 100").
+- Where the federal track is drawn off, its crossing of the leg's line can
+  lie 60 to 150 m from a record that sits on the line itself. Then the
+  road is read at the record's own place, and the crossing stands only if
+  the leg's line crosses the map's track through the record's own level
+  crossing node, within 60 m of the record (director, 2026-12-30: Broad
+  Street in New Bern, fra:722701H, whose federal track crosses the line
+  from Greenville 149 m away).
 - A way's `ref` is a list ("16;20", "I 25 Business;US 20"). In Canada
   its items are bare highway numbers, read as the leg's own Canadian ways
   are, so "16;20" on Railway Avenue in Yorkton is Highway 16. A business
@@ -315,10 +328,14 @@ came out with every leg unchanged.
   record's track, which the federal layer can draw tens of metres off. The
   record's own node is the level crossing node within 60 m of the record
   and 30 m of the leg's line nearest that first place, and the stop moves
-  to the place on the line nearest it, looked for only within 0.15 mile,
-  so a line that passes one crossing twice keeps its pass (Presque Isle,
-  fra:051068D). With no such node the stop stays, and a record by the
-  other carriageway keeps the place its own rule gave it. No stop may lie
+  to the place on the line nearest it, looked for only within 0.15 mile
+  of one pass. A line that passes one crossing twice attaches the record
+  to the first pass the truck meets (director, 2026-12-30): Topeka to
+  Lawrence, fra:813842U, moved from mile 23.31 to 18.97. That leg's line
+  runs 4.3 miles out and back through Lecompton, a fault in the route
+  itself, which this layer leaves alone. With no such node the stop stays
+  on its pass, and a record by the other carriageway keeps the place its
+  own rule gave it. No stop may lie
   more than 60 m along the line from its node, or from its record when it
   has none; one that does is kept as the conflict `stop_far_from_record`
   and never blocks. The move changed no verdict when it was made.

@@ -368,6 +368,7 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                             ),
                         ),
                         other_carriageway: false,
+                        drawn_off: false,
                         divided: road_at(at_mi).oneway,
                         conflict: None,
                         weak: Some(super::weak::Weak {
@@ -414,13 +415,13 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
             if !other_carriageway {
                 hit.explained = true;
             }
-            let (at_mi, angle) = (hit.at_mi, hit.angle);
+            let (mut at_mi, angle) = (hit.at_mi, hit.angle);
             let mut line = line_facts(seg, Some(c));
             // Where a second source is asked: the record, or for the other
             // carriageway the place this one crosses the track.
             line.probe = (c.lat, c.lon);
-            let cross_at = plane.latlon(hit.xy.0, hit.xy.1);
-            let hit_xy = hit.xy;
+            let mut cross_at = plane.latlon(hit.xy.0, hit.xy.1);
+            let mut hit_xy = hit.xy;
             match c.position {
                 Position::AtGrade => {
                     if !c.may_block {
@@ -522,10 +523,33 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         )),
                         _ => fed,
                     };
-                    if !m.matched() && other_carriageway {
-                        left_far(&mut out);
-                        continue;
-                    }
+                    // The federal track drawn off (director, 2026-12-30,
+                    // fra:722701H on Broad St in New Bern): its crossing of
+                    // the leg's line lies far from a record that sits on the
+                    // line itself. The road is read where the record is, and
+                    // the map's track through the record's own level
+                    // crossing node must place it (`confirm_other_carriageways`).
+                    let mut drawn_off = false;
+                    let m = if !m.matched() && other_carriageway {
+                        let (off, rec_mi, _) = road.project(p);
+                        let there = road_at(rec_mi);
+                        let rec_fit =
+                            road_matches_ways(&there, &c.road.osm_ways, r_ref, r_name, canadian);
+                        if off > super::osm_state::ON_CARRIAGEWAY_M
+                            || !rec_fit.matched()
+                            || super::weak::by_slack(&rec_fit, &there)
+                        {
+                            left_far(&mut out);
+                            continue;
+                        }
+                        drawn_off = true;
+                        at_mi = rec_mi;
+                        hit_xy = p;
+                        cross_at = (c.lat, c.lon);
+                        rec_fit
+                    } else {
+                        m
+                    };
                     // A national inventory row the text does not place on
                     // the leg's road is kept for the map's test
                     // (`weak.rs`), which settles it after the reading.
@@ -559,7 +583,13 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         row_name: r_name.to_string(),
                         placed_by_node: false,
                     });
-                    let reason = if other_carriageway {
+                    let reason = if drawn_off {
+                        format!(
+                            "road matched by {} where the record lies on the leg's line; the \
+                             federal track is drawn off, crossing this line {hit_m:.0} m from it",
+                            m.describe()
+                        )
+                    } else if other_carriageway {
                         format!(
                             "road matched by {}; by the other carriageway, its track crosses \
                              this one {hit_m:.0} m from it",
@@ -607,6 +637,7 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                             },
                         ),
                         other_carriageway,
+                        drawn_off,
                         divided: road_at(at_mi).oneway,
                         conflict: None,
                         weak,

@@ -69,6 +69,11 @@ pub struct CrossingOut {
     /// crossing on this one (`rail-layer`, [`CARRIAGEWAY_LEVEL_M`]). Not
     /// stored.
     pub other_carriageway: bool,
+    /// Kept with `other_carriageway` where the federal track is drawn off
+    /// but the record lies on the leg's line and names its road there: only
+    /// the map's track through the record's own level crossing node can
+    /// place it, never the other carriageway's rule. Not stored.
+    pub drawn_off: bool,
     /// Every OpenStreetMap way the leg follows at the record is one-way:
     /// the map shows the road divided here. The other carriageway's rule
     /// needs it (director, 2026-12-30). Not stored.
