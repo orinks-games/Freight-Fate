@@ -853,19 +853,29 @@ fn node_place(
     }
     // Nearness is never enough (director, 2026-12-30): the leg's own line
     // must cross the map's track, the way the node sits on, and the node
-    // must lie within `crossing_reach` of that crossing. A leg that ends or
+    // must explain that crossing by the line's offset and the angle. A leg that ends or
     // turns away short of the track gets nothing.
     let track = seg_xy(
         plane,
         &export.segments[*export.segment_index.get(&m.segment)?],
     );
+    use super::osm_state::{node_fit_m, NODE_FIT_TOL_M};
     let hit = road_crossings(road, &track)
         .into_iter()
         .map(|it| (dist(it.xy, xy), it))
-        .filter(|(d, _)| *d <= super::osm_state::crossing_reach(on))
-        .min_by(|a, b| a.0.total_cmp(&b.0))?;
-    let (from_node, inter) = hit;
+        .min_by(|a, b| {
+            node_fit_m(on, a.0, a.1.angle)
+                .abs()
+                .total_cmp(&node_fit_m(on, b.0, b.1.angle).abs())
+        })?;
+    let (from_node, mut inter) = hit;
     let angle = inter.angle;
+    super::osm_state::trace_node("locomotive", &c.id, on, from_node, angle);
+    if node_fit_m(on, from_node, angle).abs() > NODE_FIT_TOL_M {
+        return None;
+    }
+    // The stop is the node's own place on the leg's line.
+    inter.at_mi = road.project(xy).1;
     Some((
         inter,
         format!(
