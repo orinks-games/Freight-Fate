@@ -1,0 +1,18 @@
+//! Trains along the road: the railways a trip passes, and the trains on them.
+//!
+//! Design: `docs/train-activity-design.md`. Nothing here is wired into a
+//! trip yet. These two modules are the contract the three parts of the build
+//! share:
+//!
+//! * [`route`] is what a trip knows about the railways on its route. The map
+//!   layer (`corridor.rail`, written by `cargo tools rail-layer`) is resolved
+//!   into it once per trip, for the trip's direction, the way
+//!   `river_crossing::RouteRiver` is resolved from the water landmarks.
+//! * [`scene`] is what the sound side is told each frame: every train sound
+//!   that can be heard, and where it is from the cab.
+//!
+//! The simulation between them (the crossing signal, the train and the
+//! truck-at-the-crossing state machines) is built on these types.
+
+pub mod route;
+pub mod scene;

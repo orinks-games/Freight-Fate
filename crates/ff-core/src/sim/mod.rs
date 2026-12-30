@@ -64,6 +64,7 @@ pub mod town_limits;
 pub mod town_pass;
 pub mod traffic_clock;
 pub mod traffic_manager;
+pub mod trains;
 pub mod transmission;
 pub mod trip;
 pub mod trip_models;
