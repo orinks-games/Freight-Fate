@@ -499,3 +499,40 @@ fn the_blinker_starts_at_half_a_mile_on_partial_lane_keeping() {
 fn the_blinker_starts_at_half_a_mile_on_full_lane_keeping() {
     armed_far_out_blinks_from_half_a_mile("full");
 }
+
+#[test]
+fn right_bend_at_the_taper_does_not_block_steering_into_the_exit_lane() {
+    // Regression for I-40 West exit 87 near Clarksville/Jackson, TN: a gentle
+    // right bend overlapped the open exit lane, so holding Right locked onto
+    // bend-following and centered the truck instead of taking the exit.
+    let (mut harness, stop) = rig("partial", 0, 0.8);
+    let at = stop.at_mi;
+    harness.with_drive(move |d, _| {
+        d.trip.curves.push(ff_core::data::curves::RouteCurve {
+            start_mi: at - 0.5,
+            apex_mi: at,
+            end_mi: at + 0.5,
+            direction: 'R',
+            advisory_mph: 55,
+            min_radius_ft: 1200,
+            deflection_deg: 28.0,
+            connector: false,
+        });
+    });
+    harness.press_key(Key::X, None);
+
+    drive_until(&mut harness, "exit lane opens", |h| {
+        h.read_drive(|d| d.lane.exit_lane_open)
+    });
+    assert!(
+        harness.read_drive(|d| d.lane.turn_in_play > 0.0),
+        "right bend should be in play at the taper"
+    );
+
+    steer(&mut harness, Some(Key::Right));
+    drive_until(&mut harness, "takes the ramp through the right bend", |h| {
+        h.read_drive(|d| d.ramp_mi.is_some())
+    });
+    steer(&mut harness, None);
+    assert_eq!(count(&harness, "not in the exit lane"), 0);
+}

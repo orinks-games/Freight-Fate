@@ -194,3 +194,57 @@ fn in_lane(lane: &LaneKeeping, what: &str) {
         lane.offset
     );
 }
+
+#[test]
+fn holding_right_enters_an_open_exit_lane_during_a_right_bend() {
+    let right_bend = -LEFT_BEND;
+    for turn_assist in [true, false] {
+        let mut lane = LaneKeeping::new(Some(10));
+        lane.turn_in_play = 1.0;
+        lane.exit_lane_open = true;
+        let mut entered = false;
+        for _ in 0..frames(4.0) {
+            lane.steer_input(1, 0.0);
+            bend_step(&mut lane, right_bend, turn_assist);
+            if lane.entered_exit_lane {
+                entered = true;
+                break;
+            }
+        }
+        assert!(
+            entered,
+            "turn_assist={turn_assist}: failed to enter open exit lane on a right bend (offset={}, following={})",
+            lane.offset,
+            lane.is_following()
+        );
+    }
+}
+
+#[test]
+fn exit_lane_opening_releases_an_existing_right_bend_follow_hold() {
+    let right_bend = -LEFT_BEND;
+    let mut lane = LaneKeeping::new(Some(11));
+    lane.turn_in_play = 1.0;
+    // Already holding right to follow the bend before the exit lane opens.
+    hold(&mut lane, 1, 0.0, right_bend, true, 1.5);
+    assert!(lane.is_following());
+    in_lane(&lane, "following before taper");
+
+    // Exit lane opens while Right is still held: it must steer into the lane.
+    lane.exit_lane_open = true;
+    let mut entered = false;
+    for _ in 0..frames(4.0) {
+        lane.steer_input(1, 0.0);
+        bend_step(&mut lane, right_bend, true);
+        if lane.entered_exit_lane {
+            entered = true;
+            break;
+        }
+    }
+    assert!(
+        entered,
+        "continued right hold never entered open exit lane (offset={}, following={})",
+        lane.offset,
+        lane.is_following()
+    );
+}
