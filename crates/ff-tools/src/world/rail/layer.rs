@@ -852,6 +852,12 @@ fn print_locomotive(dir: &Path, r: &super::locomotive::Report) {
             r.federal_linked, r.federal_unlinked, r.federal_replaced, r.raised_by_federal
         );
     }
+    if r.federal_outside_crossings + r.federal_outside_segments > 0 {
+        println!(
+            "  outside the export's squares, federal only: {} lines and {} crossings",
+            r.federal_outside_segments, r.federal_outside_crossings
+        );
+    }
     let over = r.level_on_structure.iter().filter(|l| l.1).count();
     let mut fed: Vec<_> = r.level_on_structure_federal.iter().collect();
     fed.sort();
@@ -940,6 +946,8 @@ mod check_tests {
         let dir = crate::util::repo_root().join("data").join("rail_export");
         let argv = [
             "--export".to_string(),
+            dir.join("locomotive").display().to_string(),
+            "--federal".to_string(),
             dir.display().to_string(),
             "--check".to_string(),
         ];

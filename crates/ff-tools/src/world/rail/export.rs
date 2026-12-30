@@ -375,6 +375,28 @@ pub struct Export {
     /// The export has no over or under records, so a place where the lines
     /// cross with no level crossing is a separation, derived.
     pub derive_separations: bool,
+    /// The one-degree squares whose crossings this export holds whole
+    /// (Locomotive's crossing tiles), as their south-west corners. Empty for
+    /// a federal export.
+    pub covered: Vec<(i32, i32)>,
+}
+
+impl Export {
+    /// Whether a point lies in one of [`Export::covered`]'s squares.
+    pub fn covers(&self, lat: f64, lon: f64) -> bool {
+        let (la, lo) = (lat.floor() as i32, lon.floor() as i32);
+        self.covered.contains(&(la, lo))
+    }
+}
+
+/// A tile name, `N39_W075`, as the south-west corner of its square.
+pub fn tile_corner(name: &str) -> Option<(i32, i32)> {
+    let (a, b) = name.split_once('_')?;
+    let lat: i32 = a.get(1..)?.parse().ok()?;
+    let lon: i32 = b.get(1..)?.parse().ok()?;
+    let lat = if a.starts_with('S') { -lat } else { lat };
+    let lon = if b.starts_with('W') { -lon } else { lon };
+    Some((lat, lon))
 }
 
 /// How to read an export.
@@ -623,7 +645,10 @@ mod tests {
     fn the_committed_sample_reads_whole() {
         let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/rail_export");
         let e = read_export(&dir, ReadOptions::default()).unwrap();
-        assert_eq!(e.regions, vec!["CA-SK", "US-KS", "US-NE"]);
+        assert_eq!(
+            e.regions,
+            vec!["CA-SK", "US-DE", "US-KS", "US-NE", "US-NJ", "US-PA"]
+        );
         assert!(
             e.refused.is_empty(),
             "{:?}",

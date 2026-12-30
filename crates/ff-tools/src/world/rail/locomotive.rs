@@ -245,6 +245,10 @@ pub struct Report {
     /// which won)`.
     pub traffic_disagrees: Vec<(String, String, String, String, &'static str)>,
     pub federal_linked: usize,
+    /// Federal records outside the squares the map export holds whole,
+    /// kept on their own lines.
+    pub federal_outside_segments: usize,
+    pub federal_outside_crossings: usize,
     pub federal_unlinked: usize,
     pub federal_replaced: usize,
     /// `unknown` lines given trains because a federal record on them counts
@@ -520,6 +524,12 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
         }
     }
     report.segments = out.segments.len();
+    out.covered = manifest
+        .tiles
+        .iter()
+        .filter(|t| t.kind == "crossings")
+        .filter_map(|t| super::export::tile_corner(&t.tile))
+        .collect();
     let mut read: Vec<(String, Vec<LocoCrossing>)> = Vec::new();
     for tile in manifest.tiles.iter().filter(|t| t.kind == "crossings") {
         let text = read_tile(dir, tile)?;

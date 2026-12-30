@@ -1,8 +1,8 @@
 //! The railways on the map's legs (`corridor.rail`), checked at the ten
-//! test places of `docs/train-activity-design.md`. Read from the Nebraska
-//! and Kansas sample (`data/rail_export/`) until the Locomotive export
-//! replaces it. Pairs 5, 8, 9 and 10 are the ones that must attach no
-//! crossing.
+//! test places of `docs/train-activity-design.md`, and at checked places in
+//! Saskatchewan, New Jersey, Pennsylvania and Delaware. Read from the
+//! federal layers and Locomotive's export in `data/rail_export/`. Pairs 5,
+//! 8, 9 and 10 are the ones that must attach no crossing.
 
 use crate::data_support::world;
 use ff_core::data::world_models::Leg;
@@ -172,11 +172,20 @@ fn pair_9_us385_county_roads_three_metres_away_do_not_block() {
     assert!(near.is_empty(), "{near:?}");
 }
 
+/// Pair 10 is I-80 across Nebraska, which crosses no track at grade. Legs
+/// named for I-80 elsewhere can leave it: the Pennsylvania legs into State
+/// College finish on US-322, which crosses R.J. Corman's line at grade.
 #[test]
 fn pair_10_no_i80_leg_has_a_crossing_at_grade() {
     let w = world();
     let mut bad = Vec::new();
-    for l in w.legs.iter().filter(|l| l.highway == "I-80") {
+    let in_nebraska = |l: &Leg| l.a.ends_with("_ne_us") || l.b.ends_with("_ne_us");
+    for l in w
+        .legs
+        .iter()
+        .filter(|l| l.highway == "I-80")
+        .filter(|l| in_nebraska(l))
+    {
         for c in &rail(l).crossings {
             bad.push(format!("{} to {}: {} at {}", l.a, l.b, c.id, c.at_mi));
         }
@@ -348,4 +357,85 @@ fn a_record_far_from_the_maps_level_crossing_still_blocks_neither_way() {
             "{from} to {to}"
         );
     }
+}
+
+/// US-9 (River Avenue) in Lakewood NJ crosses the Delaware and Raritan
+/// River Railroad at grade: FRA row 172064K, flashing lights, two trains a
+/// day, paired with the map's level crossing on the same road.
+#[test]
+fn new_jersey_us9_crossing_can_stop_the_truck() {
+    let w = world();
+    let c = crossing_near(
+        rail(leg(w, "toms_river_nj_us", "newark_nj_us")),
+        "fra:172064K",
+        10.0,
+    );
+    assert_eq!(c.warning, Warning::Lights);
+    assert_eq!(c.line.trains_day + c.line.trains_night, 2.0);
+}
+
+/// SEPTA's track runs in a tunnel under the Vine Street Expressway (I-676)
+/// at 9th Street. FRA row 592738L calls the track "RR Over", which
+/// is wrong (OpenStreetMap and Locomotive's map put the track in the
+/// tunnel); the map's record puts it under.
+#[test]
+fn the_vine_street_tunnel_runs_under_the_road() {
+    let w = world();
+    let r = rail(leg(w, "washington_dc_us", "philadelphia_pa_us"));
+    let near: Vec<_> = r
+        .separations
+        .iter()
+        .filter(|s| (141.4..141.9).contains(&s.at_mi))
+        .collect();
+    assert!(!near.is_empty(), "no separation at Vine Street");
+    assert!(near.iter().all(|s| !s.rail_over), "{near:?}");
+    assert!(
+        r.crossings
+            .iter()
+            .all(|c| !(141.4..141.9).contains(&c.at_mi)),
+        "a crossing at Vine Street"
+    );
+}
+
+/// I-76 crosses Norfolk Southern's Harrisburg Line on a bridge at West
+/// Conshohocken. Two federal rows sit at the same point: 592871R says the
+/// track is under, 515659S says over, and OpenStreetMap has I-76 on the
+/// bridge. Only the right one is kept.
+#[test]
+fn i76_crosses_over_the_harrisburg_line() {
+    let w = world();
+    let r = rail(leg(w, "harrisburg_pa_us", "philadelphia_pa_us"));
+    let s = r
+        .separations
+        .iter()
+        .find(|s| s.id == "fra:592871R")
+        .expect("592871R");
+    assert!((s.at_mi - 99.0).abs() < 1.0 && !s.rail_over, "{s:?}");
+    let wrong: Vec<_> = r
+        .separations
+        .iter()
+        .filter(|s| (98.5..99.5).contains(&s.at_mi) && s.rail_over)
+        .collect();
+    assert!(wrong.is_empty(), "{wrong:?}");
+}
+
+/// The Northeast Corridor runs beside I-95 through Bucks County, on the
+/// left of a Philadelphia-bound truck. It crosses no road at grade there,
+/// so nothing along the stretch can stop the truck.
+#[test]
+fn the_northeast_corridor_beside_i95_never_blocks() {
+    let w = world();
+    let r = rail(leg(w, "trenton_nj_us", "philadelphia_pa_us"));
+    let stretch = r
+        .beside
+        .iter()
+        .find(|b| b.left && b.from_mi < 18.0 && b.to_mi > 21.0 && b.line.speed_mph >= 100.0)
+        .expect("the Northeast Corridor beside I-95 from about mile 17 to 22");
+    assert!(stretch.offset_ft < 400.0, "{}", stretch.offset_ft);
+    let blocking: Vec<_> = r
+        .crossings
+        .iter()
+        .filter(|c| (stretch.from_mi..stretch.to_mi).contains(&c.at_mi))
+        .collect();
+    assert!(blocking.is_empty(), "{blocking:?}");
 }

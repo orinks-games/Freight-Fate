@@ -64,7 +64,18 @@ pub fn add_federal(into: &mut Export, federal: &Export, report: &mut Report) {
         .map(|c| nearest(&into.segments, &grid, c.lat, c.lon))
         .collect();
     let mut added: Vec<Crossing> = Vec::new();
+    // Outside the squares the map export holds whole, the federal records
+    // stand on their own lines, as in a federal-only run.
+    let covered = into.covered.clone();
+    let inside = |lat: f64, lon: f64| {
+        covered.is_empty() || covered.contains(&(lat.floor() as i32, lon.floor() as i32))
+    };
+    let mut outside: Vec<Crossing> = Vec::new();
     for (c, link) in federal.crossings.iter().zip(links) {
+        if !inside(c.lat, c.lon) {
+            outside.push(c.clone());
+            continue;
+        }
         let Some((_, si)) = link.filter(|(d, _)| *d <= LINK_M) else {
             report.federal_unlinked += 1;
             continue;
@@ -172,6 +183,38 @@ pub fn add_federal(into: &mut Export, federal: &Export, report: &mut Report) {
     });
     report.federal_replaced = before - into.crossings.len();
     into.crossings.extend(added);
+    if !into.covered.is_empty() {
+        for s in &federal.segments {
+            let mid = s.line[s.line.len() / 2];
+            if into.covers(mid[0], mid[1]) || into.segment_index.contains_key(&s.id) {
+                continue;
+            }
+            into.segment_index.insert(s.id.clone(), into.segments.len());
+            into.segments.push(s.clone());
+            report.federal_outside_segments += 1;
+        }
+        // A crossing whose own line lies inside is linked to the map's
+        // track near it instead, or left out.
+        let grid = grid_of(&into.segments);
+        for mut c in outside {
+            if !into.segment_index.contains_key(&c.segment) {
+                match nearest(&into.segments, &grid, c.lat, c.lon) {
+                    Some((d, si)) if d <= LINK_M => c.segment = into.segments[si].id.clone(),
+                    _ => {
+                        report.federal_unlinked += 1;
+                        continue;
+                    }
+                }
+            }
+            report.federal_outside_crossings += 1;
+            into.crossings.push(c);
+        }
+        for r in &federal.regions {
+            if !into.regions.contains(r) {
+                into.regions.push(r.clone());
+            }
+        }
+    }
     into.crossings.sort_by(|a, b| a.id.cmp(&b.id));
 }
 
