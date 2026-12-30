@@ -379,13 +379,18 @@ pub struct RoadAt {
     /// one of them alone says so ([`RoadMatch::Followed`]).
     pub followed_refs: BTreeSet<RouteRef>,
     pub followed_names: BTreeSet<String>,
+    /// Each followed road as added: `[ref, name]`, read the Canadian way,
+    /// and the metres the line follows it.
+    pub followed_roads: Vec<([String; 2], bool, f64)>,
 }
 
 impl RoadAt {
     /// Add a road the archived line follows here (`follow.rs`): its ref,
     /// read the Canadian way when `canadian`, and its name. Whatever the
     /// leg's own ways and checkpoints did not already give is marked.
-    pub fn add_followed(&mut self, way_ref: &str, name: &str, canadian: bool) {
+    pub fn add_followed(&mut self, way_ref: &str, name: &str, canadian: bool, len_m: f64) {
+        self.followed_roads
+            .push(([way_ref.to_string(), name.to_string()], canadian, len_m));
         let mut more = RoadAt::default();
         if canadian {
             more.add_way_ref_ca(way_ref);
@@ -414,7 +419,21 @@ impl RoadAt {
         r.names.retain(|x| !self.followed_names.contains(x));
         r.followed_refs.clear();
         r.followed_names.clear();
+        r.followed_roads.clear();
         r
+    }
+
+    /// The longest follow among the followed roads that alone give a match.
+    fn followed_len(&self, again: &impl Fn(&RoadAt) -> RoadMatch) -> Option<f64> {
+        self.followed_roads
+            .iter()
+            .filter(|(r, ca, _)| {
+                let mut one = RoadAt::default();
+                one.add_followed(&r[0], &r[1], *ca, 0.0);
+                again(&one).matched()
+            })
+            .map(|r| r.2)
+            .max_by(f64::total_cmp)
     }
 
     pub fn add_ref_text(&mut self, text: &str) {
@@ -470,7 +489,11 @@ impl RoadMatch {
             RoadMatch::Name(n) => format!("name {n}"),
             RoadMatch::Pair(p) => p.clone(),
             RoadMatch::Followed(m) => {
-                format!("{m}, the road the leg's archived line follows here (road_followed)")
+                let (what, len) = m.split_once("; followed ").unwrap_or((m, "?"));
+                format!(
+                    "{what}, the road the leg's archived line follows here for {len} \
+                     (road_followed)"
+                )
             }
             RoadMatch::No => "no".into(),
         }
@@ -517,7 +540,8 @@ pub fn road_matches_in(
 fn mark_followed(road: &RoadAt, m: RoadMatch, again: impl Fn(&RoadAt) -> RoadMatch) -> RoadMatch {
     let some = !road.followed_refs.is_empty() || !road.followed_names.is_empty();
     if m.matched() && some && !again(&road.without_followed()).matched() {
-        RoadMatch::Followed(m.describe())
+        let len = road.followed_len(&again).unwrap_or(0.0);
+        RoadMatch::Followed(format!("{}; followed {len:.0} m", m.describe()))
     } else {
         m
     }

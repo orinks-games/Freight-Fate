@@ -28430,7 +28430,15 @@
             "lanes": 2,
             "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-10: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "3.22 fra:519303X under 89 narn:384072 freight tracks=1 day=0 night=0 trains=derived mph=15 speed=read op=CSXT",
+            "11.94 fra:855006D over 126.3 narn:529511 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=MSTR"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true
     },
@@ -34313,7 +34321,18 @@
             "lanes": 2,
             "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-10: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "2.67 fra:519576S under 68.9 narn:383166 passenger_only tracks=1 day=3 night=3 trains=read mph=60 speed=read passenger=6 passenger_kind=read traffic_conflict=narn_shared op=CSXT"
+          ],
+          "beside": [
+            "2.75 4.05 right 65 | narn:383166 passenger_only tracks=1 day=3 night=3 trains=derived mph=60 speed=derived passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared op=CSXT",
+            "4.45 4.95 right 1800 | narn:383166 passenger_only tracks=1 day=3 night=3 trains=derived mph=60 speed=derived passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared op=CSXT"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes": 1,
@@ -35234,7 +35253,7 @@
               "matched": "ref US-53; position derived from the OpenStreetMap level crossing 14 m from the record and 1 m from the leg's line: the leg's line crosses the map's track 15 m from the node, at 119 degrees, since the federal track is drawn off here"
             }
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -56952,7 +56971,27 @@
             "lanes": 2,
             "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 61.23,
+              "id": "fra:512977T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 100.7,
+              "road": "ST-12 / BRADLEY STREET",
+              "line": "narn:381239 freight tracks=1 day=0 night=0 trains=read mph=40 speed=read op=CSXT",
+              "matched": "ref ST-12, the road the leg's archived line follows here for 145 m (road_followed)"
+            }
+          ],
+          "beside": [
+            "60.15 60.75 left 2234 | narn:389585 freight tracks=1 day=0 night=0 trains=derived mph=40 speed=derived op=CSXT",
+            "61.45 62.05 right 2014 | narn:383036 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSXT"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -76207,7 +76246,21 @@
             "lanes": 2,
             "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "10.26 fra:520840U under 121.5 narn:381572 passenger_only tracks=2 day=3 night=3 trains=read mph=60 speed=derived passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared op=CSXT",
+            "21.44 fra:519704X over 102 narn:383595 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CSXT",
+            "22.49 fra:519565E under 121.8 narn:383600 freight tracks=1 day=3 night=3 trains=read mph=10 speed=read op=CSXT",
+            "28.1 fra:519577Y under 11.7 narn:383166 passenger_only tracks=1 day=3 night=3 trains=read mph=50 speed=read passenger=6 passenger_kind=read traffic_conflict=narn_shared op=CSXT"
+          ],
+          "beside": [
+            "26.2 28.05 left 105 | narn:383166 passenger_only tracks=1 day=3 night=3 trains=derived mph=60 speed=derived passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared op=CSXT",
+            "28.1 29.1 right 65 | narn:383166 passenger_only tracks=1 day=3 night=3 trains=derived mph=60 speed=derived passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared op=CSXT"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -121820,7 +121873,23 @@
             "lanes": 1,
             "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-10: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 6.99,
+              "id": "fra:871246B",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 51.3,
+              "road": "ST-37 / SR 37",
+              "line": "narn:387811 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=NYOG",
+              "matched": "ref ST-37"
+            }
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes": 1,
@@ -123524,7 +123593,7 @@
           "separations": [
             "2.53 fra:284188N under 114.2 narn:500985 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=CN"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -123903,7 +123972,7 @@
           "beside": [
             "5.1 6.4 right 220 | narn:513012 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived op=CN | 5.66 gates sounded; 5.84 passive sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -147711,7 +147780,7 @@
             "178.95 182.8 right 389 | narn:509341 out_of_use tracks=1 day=2 night=0 trains=derived mph=20 speed=derived passenger=2 passenger_kind=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=NSSR | 179.49 passive quiet_zone; 179.67 gates quiet_zone; 179.79 passive quiet_zone; 179.93 passive quiet_zone; 180.03 passive quiet_zone; 180.21 passive quiet_zone; 180.31 passive quiet_zone; 180.47 passive quiet_zone; 180.73 lights quiet_zone; 180.76 lights quiet_zone; 180.94 passive sounded; 180.99 gates quiet_zone; 181.13 passive quiet_zone; 181.24 passive quiet_zone; 181.45 passive quiet_zone; 181.54 passive quiet_zone; 181.63 lights quiet_zone; 182.78 passive unknown",
             "182.85 185.8 left 132 | narn:509341 out_of_use tracks=1 day=2 night=0 trains=derived mph=20 speed=derived passenger=2 passenger_kind=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=NSSR | 185.02 passive unknown; 185.56 lights sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -172918,7 +172987,7 @@
             "8.55 9.15 left 1521 | narn:497005 freight tracks=2 day=5 night=3 trains=derived mph=45 speed=derived op=CSXT",
             "9.8 10.75 right 1555 | narn:497003 freight tracks=2 day=0 night=0 trains=derived mph=10 speed=derived op=CSXT | 10.06 gates sounded; 10.09 gates sounded; 10.19 gates sounded; 10.27 gates sounded; 10.41 gates sounded; 10.53 gates sounded; 10.59 gates sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },

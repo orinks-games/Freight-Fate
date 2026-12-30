@@ -83232,7 +83232,17 @@
             "lanes": 2,
             "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "67.05 fra:247718C under 120.1 narn:376324 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=NECR"
+          ],
+          "beside": [
+            "47.05 49.5 right 320 | narn:377011 passenger_only tracks=1 day=0 night=2 trains=derived mph=59 speed=derived passenger=2 passenger_kind=derived traffic_conflict=narn_shared op=NECR"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -86316,7 +86326,26 @@
             "lanes": 2,
             "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 68.5,
+              "id": "fra:249119N",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 132.8,
+              "road": "SR-9 / MARGARET ST",
+              "line": "narn:376405 shared tracks=1 day=2 night=1 trains=read mph=25 speed=read passenger=2 passenger_kind=read op=CPKC",
+              "matched": "name MARGARET ST"
+            }
+          ],
+          "separations": [
+            "55.13 fra:249147S under 66.9 narn:376409 shared tracks=1 day=2 night=1 trains=read mph=60 speed=read passenger=2 passenger_kind=read op=CPKC"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -95807,7 +95836,20 @@
             "lanes": 2,
             "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "56.41 fra:850875F under 127.4 narn:376770 freight tracks=1 day=2 night=0 trains=read mph=30 speed=read op=VTR"
+          ],
+          "beside": [
+            "56.6 62.2 left 1473 | narn:376796 freight tracks=1 day=1 night=0 trains=derived mph=30 speed=derived op=VTR | 56.83 passive sounded; 57.75 lights sounded; 57.77 lights sounded; 57.93 lights sounded; 59.63 passive sounded",
+            "81.65 82.35 left 1789 | narn:376768 freight tracks=1 day=0 night=0 trains=derived mph=30 speed=derived op=VTR | 82.23 lights sounded",
+            "84.65 85.65 left 2026 | narn:376725 freight tracks=1 day=0 night=0 trains=derived mph=30 speed=derived op=VTR | 84.84 lights sounded; 85.27 passive sounded",
+            "86.1 87.85 left 1988 | narn:376725 freight tracks=1 day=0 night=0 trains=derived mph=30 speed=derived op=VTR | 86.91 lights sounded; 87.48 passive sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."

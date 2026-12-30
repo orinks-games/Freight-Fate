@@ -131,7 +131,7 @@ pub fn road_at(
     checkpoints: &[(f64, String)],
     tags: &BTreeMap<i64, WayTags>,
     canada: &[(f64, f64)],
-    follows: &[(f64, Vec<[String; 2]>)],
+    follows: &[super::follow::FollowPlace],
     mile: f64,
 ) -> RoadAt {
     let mut road = RoadAt::default();
@@ -178,8 +178,8 @@ pub fn road_at(
     let in_canada = canada.iter().any(|&(f, t)| f <= mile && mile <= t);
     for (at, roads) in follows {
         if (at - mile).abs() <= super::follow::PLACE_MI {
-            for r in roads {
-                road.add_followed(&r[0], &r[1], in_canada);
+            for (r, len) in roads {
+                road.add_followed(&r[0], &r[1], in_canada, *len);
             }
         }
     }
@@ -282,10 +282,18 @@ pub fn main(argv: &[String]) -> Result<i32> {
     }
     let (touched, left) = super::tourist::spread(&mut export);
     for (op, n) in &touched {
-        println!("  tourist railroad {op}: {n} pieces run no trains");
+        println!(
+            "  tourist railroad {op}: {n} pieces run no trains; trains/passenger by piece: {}",
+            super::tourist::figures(&export, op)
+        );
     }
     for op in &left {
         println!("  not a tourist railroad, nothing spread: {op}");
+        let code = op.split(' ').next().unwrap_or_default();
+        println!(
+            "    trains/passenger by piece: {}",
+            super::tourist::figures(&export, code)
+        );
     }
     let regions = export.regions.join(",");
     let index = Index::new(&export);
@@ -432,6 +440,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
         if let (Some((c, ..)), Some(near)) = (&cut, &near_index) {
             // Kept only where a followed road adds to what the leg's own
             // ways give at that mile.
+            if std::env::var_os("RAIL_FOLLOW_CALIB").is_some() {
+                super::follow_calib::trace(&id, &route, c, near, &ways, &tags, &canada);
+            }
             let all = super::follow::follows(&route, c, near);
             if std::env::var_os("RAIL_FOLLOW_TRACE").is_some() {
                 for (mi, roads) in &all {
@@ -443,11 +454,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 .filter_map(|(mi, roads)| {
                     let base = road_at(&hw, &ways, &cps, &tags, &canada, &[], mi);
                     let in_canada = canada.iter().any(|&(f, t)| f <= mi && mi <= t);
-                    let adds: Vec<[String; 2]> = roads
+                    let adds: Vec<([String; 2], f64)> = roads
                         .into_iter()
-                        .filter(|r| {
+                        .filter(|(r, len)| {
                             let mut more = base.clone();
-                            more.add_followed(&r[0], &r[1], in_canada);
+                            more.add_followed(&r[0], &r[1], in_canada, *len);
                             !more.followed_refs.is_empty()
                                 || !more.followed_names.is_empty()
                                 || more.slack_names.len() < base.slack_names.len()

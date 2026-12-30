@@ -1062,14 +1062,28 @@
               "road": "US 13 / US 13",
               "line": "narn:392980 freight tracks=1 day=1 night=2 trains=read mph=25 speed=read op=DCR",
               "matched": "ref US-13"
+            },
+            {
+              "at_mi": 56.06,
+              "id": "fra:530498L",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 82.4,
+              "road": "US 13 / n SALISBURY BLVD",
+              "line": "narn:390915 freight tracks=1 day=1 night=0 trains=read mph=5 speed=read op=DCR",
+              "matched": "ref US-13"
             }
+          ],
+          "separations": [
+            "55.37 fra:530216T under 140 narn:393746 freight tracks=1 day=2 night=2 trains=read mph=15 speed=read op=DCR"
           ],
           "beside": [
             "0.3 1.15 right 1611 | ovs:d6d4222f-be35-41f0-b89f-6dbd4d644946:0 freight tracks=2 day=2 night=1 trains=assumed mph=25 speed=read traffic_kind=assumed",
             "10.45 11.95 right 2352 | ovs:d6d4222f-be35-41f0-b89f-6dbd4d644946:0 freight tracks=2 day=2 night=1 trains=assumed mph=25 speed=read traffic_kind=assumed | 10.48 lights sounded; 10.95 gates sounded; 11.01 lights sounded; 11.13 gates sounded",
-            "17.05 28.65 right 1444 | narn:392982 freight tracks=1 day=1 night=2 trains=derived mph=25 speed=derived op=DCR | 18.83 gates sounded; 19.5 gates sounded; 20.74 lights sounded; 21.69 lights sounded; 24.25 lights sounded; 25.16 gates sounded; 25.26 lights sounded; 26.41 lights sounded; 28.3 gates sounded"
+            "17.05 28.65 right 1444 | narn:392982 freight tracks=1 day=1 night=2 trains=derived mph=25 speed=derived op=DCR | 18.83 gates sounded; 19.5 gates sounded; 20.74 lights sounded; 21.69 lights sounded; 24.25 lights sounded; 25.16 gates sounded; 25.26 lights sounded; 26.41 lights sounded; 28.3 gates sounded",
+            "55.4 56.8 left 339 | narn:393745 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=derived op=DCR | 55.75 gates sounded; 56.12 passive sounded; 56.19 lights sounded; 56.24 lights sounded; 56.66 gates sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -3517,7 +3531,35 @@
               "reverse"
             ]
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 21.08,
+              "id": "fra:526401F",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 102.5,
+              "road": "MD 302 / MD ROUTE 302",
+              "line": "ovs:31f4078e-ec65-4de4-819c-e500cab39791 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=MDDE",
+              "matched": "ref ST-302, and the map's level crossing ovc:92be069c-0bf1-454f-8ef1-52c6b3bbaf32 by way 17656592"
+            }
+          ],
+          "separations": [
+            "77.3 fra:532284B under 116.1 narn:394113 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=read op=CSXT",
+            "87.48 fra:140266U over 71.7 narn:394107 freight tracks=1 day=11 night=12 trains=read mph=25 speed=read op=CSXT",
+            "89.33 fra:922913N under 35.4 narn:393100 passenger_only tracks=2 day=68 night=68 trains=read mph=50 speed=assumed passenger=136 passenger_kind=read split=assumed traffic_conflict=narn_shared op=AMTK",
+            "91.87 fra:529468X under 144.8 narn:392972 passenger_only tracks=1 day=68 night=68 trains=read mph=50 speed=assumed passenger=136 passenger_kind=read split=assumed traffic_conflict=narn_shared op=CSXT"
+          ],
+          "beside": [
+            "27.4 33.25 left 430 | narn:393753 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=MDDE | 28.02 passive sounded; 29.64 passive sounded; 32.29 passive sounded",
+            "84.4 88.35 left 423 | narn:393108 passenger_only tracks=2 day=68 night=68 trains=derived mph=25 speed=derived passenger=136 passenger_kind=read split=assumed traffic_conflict=narn_shared op=AMTK",
+            "88.4 89.15 left 552 | narn:393100 passenger_only tracks=2 day=68 night=68 trains=derived mph=50 speed=assumed passenger=136 passenger_kind=read split=assumed traffic_conflict=narn_shared op=AMTK",
+            "89.4 91.8 right 173 | narn:393100 passenger_only tracks=2 day=68 night=68 trains=derived mph=50 speed=assumed passenger=136 passenger_kind=read split=assumed traffic_conflict=narn_shared op=AMTK"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "terrain": "flat",
@@ -5268,9 +5310,9 @@
           "beside": [
             "40.2 40.7 left 2240 | ovs:923f3642-19fe-41d5-a9f5-bd3519339366 freight tracks=2 day=4 night=3 trains=derived mph=25 speed=assumed",
             "41.5 42.35 right 1564 | ovs:c0b85387-2444-4604-9a59-a7e4bf572dd4:0 freight tracks=2 day=2 night=1 trains=assumed mph=25 speed=assumed traffic_kind=assumed traffic_confidence=high",
-            "48.05 49.45 left 460 | ovs:1651d15f-0177-4df5-ac32-2880d13caeee:3 passenger_only tracks=3 day=71.5 night=71.5 trains=derived mph=110 speed=read passenger=143 passenger_kind=derived split=assumed op=Amtrak"
+            "48.05 49.45 left 460 | ovs:1651d15f-0177-4df5-ac32-2880d13caeee:3 shared tracks=3 day=68 night=68 trains=derived mph=110 speed=read passenger=107 passenger_kind=derived split=assumed op=Amtrak"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -7985,15 +8027,27 @@
             "1.84 ovx:a658321e-74e1-4e2f-82bd-4cb7f1f9e605:8272499c-f205-44cf-b10d-9190c1229869 under 14.5 ovs:a658321e-74e1-4e2f-82bd-4cb7f1f9e605 freight tracks=1 day=1 night=0 trains=assumed mph=10 speed=read traffic_kind=assumed",
             "2.96 fra:593542V under 31.5 ovs:342dc985-5c42-44e6-b40a-ee26f7b02d81 freight tracks=1 day=2 night=1 trains=assumed mph=10 speed=read traffic_kind=assumed traffic_confidence=high",
             "12.97 fra:540858J under 86.5 ovs:0e22348a-7ab0-4772-bbea-b90e6990032a:1 freight tracks=1 day=0 night=1 trains=read mph=30 speed=read traffic_confidence=high",
-            "20.63 ovx:69641597-bc23-47bd-a66b-77dd91a6ed7e:f3756ab8-8fe8-4ae6-8d9c-ad256776344e under 129.8 ovs:69641597-bc23-47bd-a66b-77dd91a6ed7e out_of_use tracks=2 day=10 night=10 trains=assumed mph=50 speed=read traffic_kind=assumed traffic_confidence=high conflict=locomotive_traffic_alone"
+            "16.4 ovx:5391db17-f5af-445b-9e61-c36cbb4552aa:3517fb62-433e-4a90-b5a7-7b4916eba507 under 120.1 ovs:5391db17-f5af-445b-9e61-c36cbb4552aa:11 passenger_only tracks=3 day=44 night=44 trains=derived mph=135 speed=read passenger=88 passenger_kind=read split=assumed op=Amtrak",
+            "20.63 fra:140779T under 129.8 ovs:69641597-bc23-47bd-a66b-77dd91a6ed7e freight tracks=1 day=9 night=7 trains=read mph=50 speed=read traffic_kind=assumed traffic_confidence=high",
+            "33.89 fra:517638F under 74.2 narn:394356 freight tracks=1 day=2 night=7 trains=read mph=30 speed=read op=NS",
+            "65.65 fra:908568Y under 62.2 narn:394551 freight tracks=2 day=12 night=9 trains=read mph=50 speed=read op=CSXT",
+            "66.14 fra:530852R under 93.4 narn:390927 freight tracks=1 day=0 night=0 trains=assumed mph=10 speed=assumed op=NS",
+            "68.69 fra:976965F under 131.4 narn:394157 freight tracks=1 day=0 night=0 trains=derived mph=8 speed=derived op=CTN",
+            "68.84 fra:960274A under 131 narn:414722 freight tracks=1 day=2 night=1 trains=read mph=10 speed=read op=NS",
+            "68.93 fra:958027H under 79.2 narn:394572 freight tracks=1 day=4 night=1 trains=read mph=10 speed=read op=NS",
+            "72.2 fra:918129S under 144 narn:394739 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CSXT",
+            "73.21 fra:918228P under 90.4 narn:394385 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=CSXT"
           ],
           "beside": [
             "0.6 1.2 left 459 | ovs:94630229-4cff-4bdd-83bb-ec042636dc2e:1 passenger_only tracks=4 day=53.5 night=53.5 trains=derived mph=50 speed=read passenger=107 passenger_kind=read split=assumed op=Amtrak",
-            "1.6 3.3 right 408 | ovs:1651d15f-0177-4df5-ac32-2880d13caeee:3 passenger_only tracks=3 day=71.5 night=71.5 trains=derived mph=110 speed=read passenger=143 passenger_kind=derived split=assumed op=Amtrak",
+            "1.6 3.3 right 408 | ovs:1651d15f-0177-4df5-ac32-2880d13caeee:3 shared tracks=3 day=68 night=68 trains=derived mph=110 speed=read passenger=107 passenger_kind=derived split=assumed op=Amtrak",
             "3.35 4.6 right 1677 | ovs:768fa667-2874-44f0-bfa7-31329a874872:4 passenger_only tracks=3 day=53.5 night=53.5 trains=derived mph=130 speed=read passenger=107 passenger_kind=read split=assumed op=Amtrak",
-            "18.65 20.2 right 1003 | ovs:77b018ca-617a-4e12-bdf8-82a359e7eb0b out_of_use tracks=2 day=10 night=10 trains=assumed mph=50 speed=assumed traffic_kind=assumed traffic_confidence=high conflict=locomotive_traffic_alone | 18.86 passive unknown; 18.86 passive unknown"
+            "18.65 20.2 right 1003 | ovs:77b018ca-617a-4e12-bdf8-82a359e7eb0b freight tracks=2 day=9 night=8 trains=derived mph=50 speed=assumed traffic_confidence=high",
+            "33.1 33.65 left 1658 | narn:394356 freight tracks=1 day=2 night=7 trains=derived mph=30 speed=derived op=NS",
+            "66.5 67.9 right 320 | narn:390642 freight tracks=1 day=0 night=0 trains=derived mph=8 speed=derived op=CTN | 66.9 lights sounded; 67.18 lights sounded; 67.35 lights sounded; 67.41 lights sounded",
+            "73.25 73.85 left 297 | narn:394256 freight tracks=2 day=11 night=8 trains=derived mph=25 speed=derived split=assumed op=CSXT"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -9931,10 +9985,10 @@
             "19.3 19.8 right 584 | ovs:a57fb3bb-0c58-44cb-be90-71f1227c1f97 freight tracks=2 day=4 night=2 trains=derived mph=10 speed=read",
             "19.85 20.35 left 608 | ovs:c6899f19-fd42-42fd-9df9-f54d7350ce2a freight tracks=2 day=4 night=2 trains=derived mph=25 speed=read traffic_confidence=high",
             "20.7 21.8 left 1743 | ovs:fbc65287-e44b-4c41-8cbd-23b3557491fe out_of_use tracks=2 day=2 night=1 trains=assumed mph=79 speed=read traffic_kind=assumed conflict=locomotive_traffic_alone | 21.5 passive unknown",
-            "27.6 28.7 left 284 | ovs:83edc2bd-67e2-40e2-bb92-f4f21cb607e7 freight tracks=12 day=71.5 night=71.5 trains=derived mph=30 speed=read split=assumed op=Amtrak",
+            "27.6 28.7 left 284 | ovs:83edc2bd-67e2-40e2-bb92-f4f21cb607e7 freight tracks=12 day=68 night=68 trains=derived mph=30 speed=read split=assumed op=Amtrak",
             "28.8 29.6 right 1488 | ovs:7a8d4c8d-df07-491f-bfca-0ae231c4d2c3 shared tracks=5 day=3 night=3 trains=assumed mph=20 speed=read"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -12750,6 +12804,16 @@
               "road": "US 13 / US 13",
               "line": "narn:392980 freight tracks=1 day=1 night=2 trains=read mph=25 speed=read op=DCR",
               "matched": "ref US-13"
+            },
+            {
+              "at_mi": 107.06,
+              "id": "fra:530498L",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 82.6,
+              "road": "US 13 / n SALISBURY BLVD",
+              "line": "narn:390915 freight tracks=1 day=1 night=0 trains=read mph=5 speed=read op=DCR",
+              "matched": "ref US-13"
             }
           ],
           "separations": [
@@ -12757,14 +12821,16 @@
             "2.16 ovx:a658321e-74e1-4e2f-82bd-4cb7f1f9e605:8272499c-f205-44cf-b10d-9190c1229869 under 14.5 ovs:a658321e-74e1-4e2f-82bd-4cb7f1f9e605 freight tracks=1 day=1 night=0 trains=assumed mph=10 speed=read traffic_kind=assumed",
             "3.28 fra:593542V under 31.3 ovs:342dc985-5c42-44e6-b40a-ee26f7b02d81 freight tracks=1 day=2 night=1 trains=assumed mph=10 speed=read traffic_kind=assumed traffic_confidence=high",
             "12.18 fra:913023E under 73.1 ovs:923f3642-19fe-41d5-a9f5-bd3519339366 freight tracks=1 day=4 night=3 trains=read mph=20 speed=read",
-            "15.36 fra:914894R under 80.7 ovs:c594d63a-ccf9-41ac-9926-7c8c32a9d6e2:1 freight tracks=1 day=3 night=2 trains=read mph=15 speed=read traffic_confidence=high"
+            "15.36 fra:914894R under 80.7 ovs:c594d63a-ccf9-41ac-9926-7c8c32a9d6e2:1 freight tracks=1 day=3 night=2 trains=read mph=15 speed=read traffic_confidence=high",
+            "106.37 fra:530216T under 140.1 narn:393746 freight tracks=1 day=2 night=2 trains=read mph=15 speed=read op=DCR"
           ],
           "beside": [
-            "1.9 4.9 right 608 | ovs:1651d15f-0177-4df5-ac32-2880d13caeee:3 passenger_only tracks=3 day=71.5 night=71.5 trains=derived mph=110 speed=read passenger=143 passenger_kind=derived split=assumed op=Amtrak",
+            "1.9 4.9 right 608 | ovs:1651d15f-0177-4df5-ac32-2880d13caeee:3 shared tracks=3 day=68 night=68 trains=derived mph=110 speed=read passenger=107 passenger_kind=derived split=assumed op=Amtrak",
             "61.3 62.85 right 2355 | ovs:d6d4222f-be35-41f0-b89f-6dbd4d644946:0 freight tracks=2 day=2 night=1 trains=assumed mph=25 speed=read traffic_kind=assumed | 61.33 lights sounded; 61.81 gates sounded; 61.87 lights sounded; 61.99 gates sounded",
-            "67.9 79.55 right 1438 | narn:392982 freight tracks=1 day=1 night=2 trains=derived mph=25 speed=derived op=DCR | 69.71 gates sounded; 70.38 gates sounded; 71.62 lights sounded; 72.58 lights sounded; 75.15 lights sounded; 76.06 gates sounded; 76.16 lights sounded; 77.32 lights sounded; 79.22 gates sounded"
+            "67.9 79.55 right 1438 | narn:392982 freight tracks=1 day=1 night=2 trains=derived mph=25 speed=derived op=DCR | 69.71 gates sounded; 70.38 gates sounded; 71.62 lights sounded; 72.58 lights sounded; 75.15 lights sounded; 76.06 gates sounded; 76.16 lights sounded; 77.32 lights sounded; 79.22 gates sounded",
+            "106.4 107.8 left 337 | narn:393745 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=derived op=DCR | 106.75 gates sounded; 107.12 passive sounded; 107.18 lights sounded; 107.24 lights sounded; 107.66 gates sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-CT,US-DC,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SD,US-VA,US-VT,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },

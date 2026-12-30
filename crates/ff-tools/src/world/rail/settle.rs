@@ -183,13 +183,21 @@ pub fn settle_place(group: Vec<SeparationOut>) -> (Vec<SeparationOut>, Vec<Note>
 /// disagree, the crossing is dropped and listed as a conflict, since a
 /// train on a bridge cannot block the road; a separation of another track
 /// leaves the crossing standing.
-/// Which of two records at one place is kept: lowest first.
-pub fn place_rank(c: &CrossingOut) -> (bool, bool, bool, bool) {
+/// Which of two records at one place is kept: lowest first. Between two
+/// counted road rows, the one nearer the leg's line, on the road the line
+/// drives (director, 2026-12-30: Kenosha keeps 56th Street, 1 m from the
+/// line, over 22nd Avenue, 25 m). `rows` gives each record's distance.
+pub fn place_rank(c: &CrossingOut, rows: &[super::matching::Row]) -> (bool, bool, bool, bool, u64) {
+    let off = rows
+        .iter()
+        .find(|r| r.id == c.id && r.verdict == "crossing")
+        .map_or(0.0, |r| r.off_m);
     (
         c.other_carriageway,
         c.weak.is_some(),
         c.line.day + c.line.night <= 0.0,
         is_path(&c.road),
+        (off * 10.0).round() as u64,
     )
 }
 
@@ -213,7 +221,8 @@ pub fn resolve_same_place(out: &mut LegRail) {
     // match before a row left for the map's test (`weak.rs`), and a counted
     // row on a road before one with no trains or on a path (director,
     // 2026-12-30: Mansfield, Madison).
-    out.crossings.sort_by_key(place_rank);
+    let rows = out.rows.clone();
+    out.crossings.sort_by_key(|c| place_rank(c, &rows));
     let mut kept: Vec<CrossingOut> = Vec::new();
     for c in std::mem::take(&mut out.crossings) {
         // Two rows left for the map's test are both kept: the test decides,
