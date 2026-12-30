@@ -95,7 +95,10 @@ fn strip_comments_and_tests(source: &str) -> String {
 pub fn check(root: &Path) -> Result<Vec<String>> {
     let states_dir = root.join(STATES_DIR);
     if !states_dir.is_dir() {
-        return Err(format!("states directory missing: {}", rel(&states_dir, root)));
+        return Err(format!(
+            "states directory missing: {}",
+            rel(&states_dir, root)
+        ));
     }
 
     let impl_state =
