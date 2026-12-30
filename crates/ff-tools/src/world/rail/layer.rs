@@ -434,7 +434,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let tags_path = args.path("way-tags").unwrap_or_else(default_way_tags);
     let mut tags = load_way_tags(&tags_path);
     let cut = match args.path("osm-cut") {
-        Some(dir) => Some((osm_cut::Cut::load(&dir)?, osm_cut::read_way_tags(&dir)?)),
+        Some(dir) => Some((
+            osm_cut::Cut::load(&dir)?,
+            osm_cut::read_way_tags(&dir)?,
+            osm_cut::read_node_roads(&dir)?,
+        )),
         None => None,
     };
     let bbox = export_bounds(&export);
@@ -451,7 +455,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         .cloned()
         .collect();
     println!("{} legs pass through the export's area", touching.len());
-    if let Some((c, cut_tags)) = &cut {
+    if let Some((c, cut_tags, _)) = &cut {
         let mut want: BTreeSet<i64> = BTreeSet::new();
         for leg in run.legs_mut()?.iter() {
             if touching.contains(&leg_id(leg)) {
@@ -515,8 +519,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut totals = Totals::default();
     let mut no_archive = 0;
     let mut results: BTreeMap<String, LegRail> = BTreeMap::new();
-    // Where each leg follows a motorway, as `(start_mi, end_mi)`.
-    let mut motorways: BTreeMap<String, Vec<(f64, f64)>> = BTreeMap::new();
+    // Each leg's ways, as `(start_mi, end_mi, way, is a motorway)`.
+    let mut motorways: BTreeMap<String, Vec<(f64, f64, i64, bool)>> = BTreeMap::new();
+    let mut node_on_own_way = [0usize; 2];
+    // What `road_at` reads for each leg, kept for the motorway rule.
+    let mut leg_roads = BTreeMap::new();
     for leg in run.legs_mut()?.iter_mut() {
         let id = leg_id(leg);
         if !only.wants(&id) {
@@ -547,12 +554,18 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let cps = leg_checkpoint_roads(leg);
         let canada = canada_spans(leg);
         let at = |m: f64| road_at(&hw, &ways, &cps, &tags, &canada, m);
-        let motorway: Vec<(f64, f64)> = ways
+        leg_roads.insert(
+            id.clone(),
+            (hw.clone(), ways.clone(), cps.clone(), canada.clone()),
+        );
+        let marked: Vec<(f64, f64, i64, bool)> = ways
             .iter()
-            .filter(|w| tags.get(&w.2).is_some_and(|t| t.highway == "motorway"))
-            .map(|w| (w.0, w.1))
+            .map(|w| {
+                let m = tags.get(&w.2).is_some_and(|t| t.highway == "motorway");
+                (w.0, w.1, w.2, m)
+            })
             .collect();
-        motorways.insert(id.clone(), motorway);
+        motorways.insert(id.clone(), marked);
         results.insert(id, match_leg(&index, &route, &at));
     }
     // The second source for whether trains run: OpenStreetMap's railway
@@ -567,7 +580,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     };
     let mapped = osm_state::from_export(&results, &export);
     let ask = match &cut {
-        Some((c, _)) => osm_state::Ask::Cut(c),
+        Some((c, _, _)) => osm_state::Ask::Cut(c),
         None => osm_state::Ask::api(),
     };
     if args.flag("fetch-osm-railway") || cut.is_some() {
@@ -597,6 +610,29 @@ pub fn main(argv: &[String]) -> Result<i32> {
         far.dedup_by(|a, b| osm_state::key(*a) == osm_state::key(*b));
         let f = osm_state::fetch_level_nodes(&ask, &far, &mut readings, &today)?;
         println!("{f} records by the other carriageway read for level crossing nodes");
+        if let Some((c, _, node_roads)) = &cut {
+            // Which roads pass through each row's level crossing nodes.
+            let places: Vec<String> = readings
+                .level_crossings
+                .iter()
+                .filter(|(_, d)| d.is_some())
+                .map(|(k, _)| k.clone())
+                .collect();
+            for k in places {
+                let mut it = k.split(',').filter_map(|x| x.parse::<f64>().ok());
+                let (Some(lat), Some(lon)) = (it.next(), it.next()) else {
+                    continue;
+                };
+                let mut roads: Vec<[String; 2]> = c
+                    .level_crossings_near(lat, lon, osm_state::LEVEL_CROSSING_M)
+                    .iter()
+                    .flat_map(|n| node_roads.get(n).into_iter().flatten().cloned())
+                    .collect();
+                roads.sort();
+                roads.dedup();
+                readings.level_node_roads.insert(k, roads);
+            }
+        }
         osm_state::save(&state_path, &readings)?;
         println!(
             "{n} places read for the track and {m} national inventory rows for level \
@@ -655,21 +691,66 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 }),
             }
         }
-        // No road crosses a railway at grade on a motorway (brief 04). The
-        // first run found three such records, each with a level crossing
-        // node on the map within 15 m and each blocking now; whether the
-        // motorway tag or the crossing wins is the director's call, so they
-        // are listed and not yet named (`CrossingOut::conflict`).
-        for c in &result.crossings {
-            let on = motorways
-                .get(&id)
-                .is_some_and(|m| m.iter().any(|&(a, b)| a <= c.at_mi && c.at_mi <= b));
-            if on {
-                println!(
-                    "  {id}: crossing {} at mile {:.2} lies on a road OpenStreetMap tags \
-                     highway=motorway",
-                    c.id, c.at_mi
-                );
+        // The motorway rule (director, 2026-12-30): where the leg's way is
+        // a motorway, a crossing blocks only if its level crossing node lies
+        // on a road way whose ref or name is the leg's road there, so the map
+        // says this road and this track share it. Otherwise the freeway bridges the track and a
+        // frontage road crosses: the record is kept, named, and screened at
+        // load.
+        let marked = motorways.get(&id).map_or(&[][..], |m| &m[..]);
+        for c in result.crossings.iter_mut() {
+            if !osm_state::needs_level_node(&c.id) {
+                continue;
+            }
+            let shared = leg_roads.get(&id).is_some_and(|(hw, ways, cps, canada)| {
+                let at = road_at(hw, ways, cps, &tags, canada, c.at_mi);
+                readings
+                    .level_node_roads
+                    .get(&osm_state::key(c.line.probe))
+                    .is_some_and(|rs| {
+                        rs.iter().any(|r| {
+                            super::roads::road_matches_in(
+                                &at,
+                                &r[0],
+                                &r[1],
+                                c.id.starts_with("tc:"),
+                            )
+                            .matched()
+                        })
+                    })
+            });
+            if osm_state::carries_trains(&c.line) {
+                node_on_own_way[usize::from(shared)] += 1;
+                if !shared {
+                    println!(
+                        "  {id}: blocking crossing {} at mile {:.2}: no way of the leg's road \
+                         passes through its level crossing node",
+                        c.id, c.at_mi
+                    );
+                }
+            }
+            let motorway = marked
+                .iter()
+                .any(|w| w.3 && w.0 <= c.at_mi && c.at_mi <= w.1);
+            if !motorway {
+                continue;
+            }
+            println!(
+                "  {id}: crossing {} at mile {:.2} lies on a road OpenStreetMap tags \
+                 highway=motorway; its level crossing node is {}on a way of the leg's road",
+                c.id,
+                c.at_mi,
+                if shared { "" } else { "not " }
+            );
+            if shared {
+                continue;
+            }
+            c.conflict = Some("motorway_at_grade".into());
+            if let Some(row) = result.rows.iter_mut().find(|r| r.id == c.id) {
+                row.verdict = "conflict";
+                row.reason = "at grade on a road OpenStreetMap tags highway=motorway, and no \
+                              way of the leg's road passes through the map's level crossing"
+                    .into();
             }
         }
         table.push_str(&table_rows(&id, &result));
@@ -719,6 +800,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
     }
     run.archive = archive;
     totals.print();
+    println!(
+        "Blocking national inventory crossings whose level crossing node is on a way of the \
+         leg's road: {}; not: {}",
+        node_on_own_way[1], node_on_own_way[0]
+    );
     println!("{no_archive} legs with no archived road kept as they are.");
     if let Some(path) = args.value("table") {
         std::fs::write(path, &table).map_err(|e| format!("{path}: {e}"))?;

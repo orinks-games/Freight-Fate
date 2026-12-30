@@ -189,11 +189,17 @@ came out with every leg unchanged.
   use is left as it is, since it cannot block. Rows without a node are
   listed in `data/rail_export/unconfirmed-crossings.md`.
 - A crossing object may carry `conflict`, a record kept but never
-  blocking, screened at load. The first such reason is to be
-  `motorway_at_grade`: a crossing on a way OpenStreetMap tags
-  `highway=motorway`. The run lists these places. It does not yet name
-  them, because the three it found each have a level crossing node on the
-  map within 15 m; the director decides which source wins.
+  blocking, screened at load. `motorway_at_grade` is the first such
+  reason (director, 2026-12-30). Where the leg's way at a crossing is
+  `highway=motorway`, the crossing blocks only if its level crossing node
+  lies on a road way whose ref or name is the leg's road there. The map
+  then says this road and this track share the node. Otherwise the
+  freeway bridges the track and a frontage road crosses: the record is
+  kept, named, and screened. The road ways through every level crossing
+  come from the cut's `crossroads.osm.pbf`, kept per row in
+  `osm-railway.json` (`level_node_roads`). In the six first regions all
+  three crossings on a motorway share their node with the leg's road, and
+  still block.
 
 ### Size
 

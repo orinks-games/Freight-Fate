@@ -252,6 +252,31 @@ impl Cut {
         })
     }
 
+    /// The `railway=level_crossing` nodes within `reach_m` of a place.
+    pub fn level_crossings_near(&self, lat: f64, lon: f64, reach_m: f64) -> Vec<i64> {
+        let dlat = reach_m / 111_000.0 * 1.2;
+        let dlon = dlat / lat.to_radians().cos().max(0.05);
+        let (a, b) = (cell(lat - dlat, lon - dlon), cell(lat + dlat, lon + dlon));
+        let mut out = Vec::new();
+        for y in a.0..=b.0 {
+            for x in a.1..=b.1 {
+                for &i in self.cells.get(&(y, x)).into_iter().flatten() {
+                    let n = self.nodes[i as usize];
+                    let level = self.node_tags.get(&n.0).is_some_and(|t| {
+                        t.iter()
+                            .any(|(k, v)| k == "railway" && v == "level_crossing")
+                    });
+                    let dy = (n.1 - lat) * 111_320.0;
+                    let dx = (n.2 - lon) * 111_320.0 * lat.to_radians().cos();
+                    if level && (dx * dx + dy * dy).sqrt() <= reach_m {
+                        out.push(n.0);
+                    }
+                }
+            }
+        }
+        out
+    }
+
     fn node(&self, id: i64) -> Option<(f64, f64)> {
         self.nodes
             .binary_search_by_key(&id, |n| n.0)
@@ -307,6 +332,38 @@ impl Cut {
         }
         json!({"elements": elements})
     }
+}
+
+/// Node id to the `[ref, name]` of every road way through it, from the
+/// cut's `crossroads.osm.pbf`: the `highway` ways holding a level crossing
+/// node (`osmium getparents` on the raw cut).
+pub fn read_node_roads(dir: &Path) -> Result<HashMap<i64, Vec<[String; 2]>>> {
+    let pairs = each_block(&dir.join("crossroads.osm.pbf"), |block| {
+        let mut out = Vec::new();
+        for group in block.groups() {
+            for w in group.ways() {
+                let mut road = [String::new(), String::new()];
+                let mut highway = false;
+                for (k, v) in w.tags() {
+                    match k {
+                        "highway" => highway = true,
+                        "ref" => road[0] = v.to_string(),
+                        "name" => road[1] = v.to_string(),
+                        _ => {}
+                    }
+                }
+                if highway {
+                    out.extend(w.refs().map(|n| (n, road.clone())));
+                }
+            }
+        }
+        out
+    })?;
+    let mut map: HashMap<i64, Vec<[String; 2]>> = HashMap::new();
+    for (n, r) in pairs {
+        map.entry(n).or_default().push(r);
+    }
+    Ok(map)
 }
 
 /// The `ref`, `name`, `oneway` and `highway` tags of every way in the cut's

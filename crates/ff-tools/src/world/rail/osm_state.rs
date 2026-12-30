@@ -85,6 +85,13 @@ pub struct Readings {
     /// line must cross for a node to place a crossing.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub level_tracks: BTreeMap<String, Vec<Vec<[f64; 2]>>>,
+    /// `"<lat>,<lon>"` of a national inventory row to the `[ref, name]` of
+    /// every road way through a `railway=level_crossing` node within
+    /// [`LEVEL_CROSSING_M`] of it: which roads the map says cross the track
+    /// there (director, 2026-12-30, the motorway rule). Read from a planet
+    /// cut's `crossroads.osm.pbf` only.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub level_node_roads: BTreeMap<String, Vec<[String; 2]>>,
 }
 
 /// The director's reach (2026-12-30): a record blocks the other
@@ -749,6 +756,11 @@ fn lines(r: &LegRail) -> impl Iterator<Item = &LineOut> {
         .map(|c| &c.line)
         .chain(r.separations.iter().map(|s| &s.line))
         .chain(r.beside.iter().map(|b| &b.line))
+}
+
+/// Whether a line's crossing blocks: it carries trains, and counts some.
+pub fn carries_trains(l: &LineOut) -> bool {
+    carries(l) && l.day + l.night > 0.0
 }
 
 fn carries(l: &LineOut) -> bool {
