@@ -5953,6 +5953,121 @@ msgstr "District of Columbia"
 msgid "the District of Columbia"
 msgstr "District of Columbia"
 
+msgid "freight"
+msgstr ""
+
+msgid "shared"
+msgstr ""
+
+msgid "read"
+msgstr "read"
+
+# leave empty: matched against or logged from the weather service's English text, never spoken
+msgid "derived"
+msgstr ""
+
+msgid "assumed"
+msgstr "assumed"
+
+msgid "gates"
+msgstr ""
+
+msgid "lights"
+msgstr "semáforos"
+
+msgid "passive"
+msgstr ""
+
+msgid "sounded"
+msgstr ""
+
+msgid "unknown"
+msgstr "desconocido"
+
+msgid "an empty line"
+msgstr ""
+
+msgid "a line with no traffic"
+msgstr ""
+
+#. placeholders: {k}, {v}
+msgid "{k}={v} is not a count"
+msgstr ""
+
+#. placeholders: {w}
+msgid "{w} is not key=value"
+msgstr ""
+
+#. placeholders: {k}
+msgid "unknown key {k}"
+msgstr ""
+
+#. placeholders: {segment}, {traffic_name}, {tracks}, {trains_day}, {trains_night}, {kind_name}, {speed_mph}, {kind_name2}
+msgid ""
+"{segment} {traffic_name} tracks={tracks} day={trains_day} "
+"night={trains_night} trains={kind_name} mph={speed_mph} speed={kind_name2}"
+msgstr ""
+
+#. placeholders: {from_city}, {to_city}, {what}
+msgid "{from_city} to {to_city} rail: {what}"
+msgstr ""
+
+msgid "must be an object"
+msgstr ""
+
+# leave empty: an agent server status line or word, never spoken
+msgid "line"
+msgstr ""
+
+msgid "crossings"
+msgstr ""
+
+#. placeholders: {c}
+msgid "crossing {c} has no at_mi"
+msgstr ""
+
+msgid "warning"
+msgstr ""
+
+#. placeholders: {c}
+msgid "warning {c}"
+msgstr ""
+
+msgid "horn"
+msgstr "claxon"
+
+#. placeholders: {c}
+msgid "horn {c}"
+msgstr ""
+
+msgid "separations"
+msgstr ""
+
+#. placeholders: {text}
+msgid "separation {text}"
+msgstr ""
+
+#. placeholders: {id}, {other}
+msgid "separation {id}: {other} is not over or under"
+msgstr ""
+
+msgid "beside"
+msgstr ""
+
+msgid "a stretch beside the road lacks from_mi, to_mi or offset_ft"
+msgstr ""
+
+msgid "side"
+msgstr ""
+
+#. placeholders: {other}
+msgid "side {other} is not left or right"
+msgstr ""
+
+#. placeholders: {text}
+msgid "side crossing {text}"
+msgstr ""
+
 msgid "northeast"
 msgstr "noreste"
 
@@ -6755,9 +6870,6 @@ msgstr "aparcamiento para camiones limitado"
 msgid "parking not verified"
 msgstr "aparcamiento sin verificar"
 
-msgid "unknown"
-msgstr "desconocido"
-
 msgid "no truck parking"
 msgstr "sin aparcamiento para camiones"
 
@@ -6766,12 +6878,6 @@ msgstr "curated"
 
 msgid "placeholder"
 msgstr "placeholder"
-
-msgid "assumed"
-msgstr "assumed"
-
-msgid "read"
-msgstr "read"
 
 msgid "ta "
 msgstr "ta "
@@ -7594,10 +7700,6 @@ msgstr ""
 "{p}, un segmento de la aproximación local {rid} muestra texto en bruto de "
 "la fuente"
 
-# leave empty: matched against or logged from the weather service's English text, never spoken
-msgid "derived"
-msgstr ""
-
 msgid "statutory"
 msgstr "statutory"
 
@@ -8183,9 +8285,6 @@ msgstr "deslizar a fondo hacia abajo"
 
 msgid "a two-finger hold"
 msgstr "mantener con dos dedos"
-
-msgid "horn"
-msgstr "claxon"
 
 msgid "a two-finger turn to the right"
 msgstr "girar dos dedos hacia la derecha"
@@ -14832,10 +14931,6 @@ msgid "{masthead}, issue {issue}. {dates}."
 msgstr ""
 
 # leave empty: an agent server status line or word, never spoken
-msgid "line"
-msgstr ""
-
-# leave empty: an agent server status line or word, never spoken
 msgid "heading"
 msgstr ""
 
@@ -18014,9 +18109,6 @@ msgstr "acercándote"
 msgid "ran"
 msgstr ""
 
-msgid "warning"
-msgstr ""
-
 msgid "occupied"
 msgstr ""
 
@@ -18024,9 +18116,6 @@ msgid "clearing"
 msgstr ""
 
 msgid "crossing"
-msgstr ""
-
-msgid "beside"
 msgstr ""
 
 msgid "scheduled"
@@ -33926,9 +34015,6 @@ msgstr "carretera abierta"
 
 msgid "school"
 msgstr "colegio"
-
-msgid "lights"
-msgstr "semáforos"
 
 msgid "save point"
 msgstr "punto de guardado"
