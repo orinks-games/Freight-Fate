@@ -108,7 +108,8 @@ fn a_separation_naming_the_legs_road_links_within_150_m_and_replaces_the_guess()
         true,
     );
     assert_eq!(verdict(&out, "ovx:cf").0, "left off");
-    assert!(out.separations.iter().all(|s| s.id.starts_with("a:")));
+    // And nothing is guessed in its place.
+    assert!(out.separations.is_empty(), "{:#?}", out.separations);
 }
 
 /// I-76 over the NS Harrisburg Line: one federal record says the track is

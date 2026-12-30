@@ -16,9 +16,10 @@
 //! Distance alone never attaches a crossing. Where the lines cross and no
 //! record says how, nothing is attached and the place is listed, unless the
 //! export has no over or under records at all ([`Export::derive_separations`],
-//! Locomotive's export): then the place is a separation, derived. The
-//! track's bridge part says the track is over; its tunnel part says it is
-//! under; with neither, the road is assumed to bridge the track.
+//! Locomotive's export) and the track has a bridge or tunnel there: then
+//! the place is a separation, derived. The bridge says the track is over,
+//! the tunnel that it is under. With neither, nothing is attached and the
+//! place is listed: no guess (director, 2026-12-30).
 
 use std::collections::HashMap;
 
@@ -127,7 +128,7 @@ pub struct CrossingOut {
 pub struct SeparationOut {
     pub at_mi: f64,
     /// The record's id; a derived one is `d:` (from the track's bridge or
-    /// tunnel) or `a:` (which is on top assumed) and the segment's id.
+    /// tunnel) and the segment's id.
     pub id: String,
     pub rail_over: bool,
     /// Read from a record, derived from a bridge or tunnel, or assumed.
@@ -730,7 +731,11 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
             continue;
         }
         last = Some(it.at_mi);
-        if export.derive_separations {
+        // Derived only from the track's own bridge or tunnel. With neither,
+        // nothing says which is on top, and nothing is attached: the road-
+        // over guess was wrong at 3 of 3 places checked in NJ/PA (director,
+        // 2026-12-30).
+        if export.derive_separations && structure_at(&export.segments[it.seg], it.seg_m).is_some() {
             let mut sep = derived_separation(&export.segments[it.seg], it);
             sep.line.probe = plane.latlon(it.xy.0, it.xy.1);
             out.separations.push(sep);
@@ -772,18 +777,14 @@ fn structure_at(seg: &Segment, at_m: f64) -> Option<bool> {
         .map(|st| st.kind == "bridge")
 }
 
+/// A separation from the track's bridge or tunnel at the place.
 fn derived_separation(seg: &Segment, it: &Inter) -> SeparationOut {
     let on = structure_at(seg, it.seg_m);
     SeparationOut {
         at_mi: it.at_mi,
-        id: format!("{}:{}", if on.is_some() { "d" } else { "a" }, seg.id),
-        // With no bridge or tunnel on the track, the road bridges it.
+        id: format!("d:{}", seg.id),
         rail_over: on == Some(true),
-        kind: if on.is_some() {
-            Confidence::Derived
-        } else {
-            Confidence::Assumed
-        },
+        kind: Confidence::Derived,
         angle_deg: (it.angle * 10.0).round() / 10.0,
         line: line_facts(seg, None),
         road: RoadFit::Unnamed,
@@ -794,8 +795,7 @@ fn derived_separation(seg: &Segment, it: &Inter) -> SeparationOut {
 fn derived_reason(seg: &Segment, it: &Inter) -> &'static str {
     match structure_at(seg, it.seg_m) {
         Some(true) => "derived: no level crossing here, and the track is on a bridge",
-        Some(false) => "derived: no level crossing here, and the track is in a tunnel",
-        None => "derived: no level crossing here; the road is assumed to bridge the track",
+        _ => "derived: no level crossing here, and the track is in a tunnel",
     }
 }
 

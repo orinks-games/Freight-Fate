@@ -279,8 +279,8 @@ pub const RAIL_SOURCE: &str = "cargo tools rail-layer over the rail export named
      tag is assumed). A crossing at grade is attached only where the record's road is the \
      leg's road at that mile; `matched` says how. From an export with no over or under \
      records (ff-rail-export), a place where the lines cross with no level crossing is a \
-     separation: `d:` where the track's bridge or tunnel says which is on top (derived), \
-     `a:` where neither does and the road is assumed to bridge the track.";
+     separation, `d:`, only where the track's bridge or tunnel says which is on top \
+     (derived); with neither, nothing is attached.";
 
 /// What each leg's layer carries in place of the whole note, which goes in
 /// the world meta once.

@@ -44,7 +44,7 @@ type Note = (String, &'static str, String);
 /// One place's separations: which one is kept, and why the rest are not.
 ///
 /// * A record naming another road gives way to one naming the leg's road.
-/// * An assumed which-on-top (`separated_unknown`, the `a:` guess) gives
+/// * An assumed which-on-top (`separated_unknown`) gives
 ///   way to any reading.
 /// * Readings that agree keep one record.
 /// * Readings that disagree are settled by the sources: the side two or
