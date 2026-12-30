@@ -38462,6 +38462,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 96.5,
+              "id": "fra:297223M",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 120.5,
+              "road": "US-45 / US-45X",
+              "line": "narn:456767 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=PAL",
+              "matched": "by the map: its level crossing, 9 m from the row and 2 m from the leg's line, is on US 45 Business/Kentucky Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is US-45 / US-45X, the leg is on US-45 BUS, US-51"
+            }
+          ],
           "separations": [
             "49.3 fra:299226P under 77.8 narn:460691 shared tracks=2 day=7 night=7 trains=read mph=20 speed=read passenger=2 passenger_kind=read op=CN",
             "49.35 fra:296768N under 112.8 narn:460692 freight tracks=1 day=6 night=8 trains=read mph=20 speed=read op=CN",

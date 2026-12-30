@@ -1954,7 +1954,17 @@
               "angle_deg": 42.4,
               "road": "ILL31 / S LAKE STREET",
               "line": "narn:498405 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=BNSF",
-              "matched": "by the map: its level crossing, 4 m from the row and 4 m from the leg's line, is on IL 31/South Lake Street; road_text_disagrees: no text: the row's road is ILL31 / S LAKE STREET, the leg is on I-55, ST-31"
+              "matched": "name S LAKE ST, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 2.64,
+              "id": "fra:093670X",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 48.3,
+              "road": "ILL31 / N LAKE STREET",
+              "line": "narn:498580 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 5 m from the row and 14 m from the leg's line, is on IL 31/South Lake Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is ILL31 / N LAKE STREET, the leg is on I-55, ST-31"
             },
             {
               "at_mi": 13.63,
@@ -1974,7 +1984,17 @@
               "angle_deg": 71.9,
               "road": "ILL47 / EAST ST",
               "line": "narn:491804 freight tracks=2 day=22 night=21 trains=read mph=70 speed=read op=BNSF",
-              "matched": "by the map: its level crossing, 3 m from the row and 2 m from the leg's line, is on IL 47/East Street; road_text_disagrees: no text: the row's road is ILL47 / EAST ST, the leg is on I-55, ST-47"
+              "matched": "name E ST, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 111.66,
+              "id": "fra:475060W",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 67.6,
+              "road": "US150 / MARKET ST",
+              "line": "narn:491477 freight tracks=1 day=1 night=3 trains=read mph=20 speed=read op=NS",
+              "matched": "ref US-150, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -14011,6 +14031,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 66.87,
+              "id": "fra:290051H",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 89.1,
+              "road": "FAU5127 / 9TH ST",
+              "line": "narn:510695 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CN",
+              "matched": "name 9TH ST, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 68.29,
               "id": "fra:290029V",
               "warning": "gates",
@@ -14018,7 +14048,7 @@
               "angle_deg": 70.9,
               "road": "ILL251 / KISHWAUKEE ST",
               "line": "narn:511544 freight tracks=1 day=7 night=4 trains=read mph=25 speed=read op=CN",
-              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on IL 251/Kishwaukee Street; road_text_disagrees: no text: the row's road is ILL251 / KISHWAUKEE ST (name KISHWAUKEE ST reaches this mile only across a gap in the leg's way list), the leg is on I-88, ST-251"
+              "matched": "name KISHWAUKEE ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -21689,7 +21719,7 @@
               "angle_deg": 118.9,
               "road": "ILL2 / S MAIN STREET",
               "line": "narn:517964 freight tracks=1 day=10 night=5 trains=read mph=25 speed=read op=CN",
-              "matched": "by the map: its level crossing, 1 m from the row and 2 m from the leg's line, is on IL 2/South Main Street; road_text_disagrees: no text: the row's road is ILL2 / S MAIN STREET (name S MAIN ST reaches this mile only across a gap in the leg's way list), the leg is on I-39, ST-2"
+              "matched": "name S MAIN ST, the road the leg's archived line follows here (road_followed)"
             },
             {
               "at_mi": 136.6,
@@ -39026,6 +39056,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 1.52,
+              "id": "fra:292856K",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 96.1,
+              "road": "US51B / N WATER ST",
+              "line": "narn:489876 freight tracks=1 day=2 night=2 trains=read mph=20 speed=read op=CN",
+              "matched": "name N WATER ST, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 21.72,
               "id": "fra:313628J",
               "warning": "gates",
@@ -43549,7 +43589,7 @@
               "angle_deg": 81.2,
               "road": "ILL33 / S WILLOW STREET",
               "line": "narn:363095 freight tracks=2 day=2 night=3 trains=read mph=40 speed=read op=CSXT",
-              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on IL 33/South Willow Street; road_text_disagrees: no text: the row's road is ILL33 / S WILLOW STREET, the leg is on US-40, US-45, US-50, ST-33"
+              "matched": "name S WILLOW ST, the road the leg's archived line follows here (road_followed)"
             },
             {
               "at_mi": 23.73,
@@ -43559,7 +43599,7 @@
               "angle_deg": 90.3,
               "road": "ILL130 / S VAN BUREN ST",
               "line": "narn:347270 freight tracks=1 day=2 night=2 trains=read mph=30 speed=read op=INRD",
-              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on IL 130/South Van Buren Street; road_text_disagrees: no text: the row's road is ILL130 / S VAN BUREN ST (name S VAN BUREN ST reaches this mile only across a gap in the leg's way list), the leg is on US-50, ST-130"
+              "matched": "name S VAN BUREN ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -54757,6 +54797,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.43,
+              "id": "fra:346465U",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 61.1,
+              "road": "ILL15 C / MAIN STREET",
+              "line": "narn:346591 freight tracks=1 day=0 night=0 trains=read mph=25 speed=read op=EVWR",
+              "matched": "name MAIN ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "3.84 fra:346469W under 80.8 narn:362772 freight tracks=1 day=0 night=0 trains=derived mph=40 speed=read op=EVWR",
             "11.9 fra:951466T under 130.2 narn:364325 freight tracks=1 day=3 night=4 trains=read mph=50 speed=derived op=NS",
@@ -56789,6 +56841,16 @@
         },
         "rail": {
           "crossings": [
+            {
+              "at_mi": 1.64,
+              "id": "fra:167709G",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 66.5,
+              "road": "ILL37 / South 10th Street/IL 37",
+              "line": "narn:360843 freight tracks=1 day=0 night=0 trains=read mph=49 speed=read op=UP",
+              "matched": "ref ST-37, the road the leg's archived line follows here (road_followed)"
+            },
             {
               "at_mi": 89.16,
               "id": "fra:539796S",
@@ -59070,6 +59132,28 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.54,
+              "id": "fra:167709G",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 67.1,
+              "road": "ILL37 / South 10th Street/IL 37",
+              "line": "narn:360843 freight tracks=1 day=0 night=0 trains=read mph=49 speed=read op=UP",
+              "matched": "ref ST-37, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 100.5,
+              "id": "fra:297223M",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 120.8,
+              "road": "US-45 / US-45X",
+              "line": "narn:456767 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=PAL",
+              "matched": "by the map: its level crossing, 9 m from the row and 2 m from the leg's line, is on US 45 Business/Kentucky Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is US-45 / US-45X, the leg is on I-57, US-45 BUS"
+            }
+          ],
           "separations": [
             "25.78 fra:431096G under 42.1 narn:347697 freight tracks=1 day=12 night=5 trains=read mph=55 speed=read op=UP",
             "45.1 fra:068977U over 133.1 narn:359310 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=BNSF",
@@ -62410,6 +62494,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.43,
+              "id": "fra:346465U",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 63.6,
+              "road": "ILL15 C / MAIN STREET",
+              "line": "narn:346591 freight tracks=1 day=0 night=0 trains=read mph=25 speed=read op=EVWR",
+              "matched": "name MAIN ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "3.82 fra:346469W under 81.4 narn:362772 freight tracks=1 day=0 night=0 trains=derived mph=40 speed=read op=EVWR",
             "11.86 fra:951466T under 129.8 narn:364325 freight tracks=1 day=3 night=4 trains=read mph=50 speed=derived op=NS",
@@ -63503,7 +63599,7 @@
               "angle_deg": 90.8,
               "road": "I55B / KEOKUK STREET",
               "line": "narn:490078 shared tracks=1 day=10 night=9 trains=read mph=90 speed=read passenger=9 passenger_kind=read op=UP",
-              "matched": "by the map: its level crossing, 3 m from the row and 1 m from the leg's line, is on I 55 BUS;IL 10;IL 121;US 66 Hist/Keokuk Street; road_text_disagrees: no text: the row's road is I55B / KEOKUK STREET, the leg is on ST-10, ST-121"
+              "matched": "name KEOKUK ST, the road the leg's archived line follows here (road_followed)"
             },
             {
               "at_mi": 47.63,
@@ -69084,6 +69180,38 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 33.52,
+              "id": "fra:603978C",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 89.8,
+              "road": "ILL18 / 3RD STREET",
+              "line": "narn:507072 freight tracks=1 day=2 night=1 trains=read mph=25 speed=read op=IAIS",
+              "matched": "name 3RD ST, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 131.85,
+              "id": "fra:290051H",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 89.1,
+              "road": "FAU5127 / 9TH ST",
+              "line": "narn:510695 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CN",
+              "matched": "name 9TH ST, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 133.29,
+              "id": "fra:290029V",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 71.1,
+              "road": "ILL251 / KISHWAUKEE ST",
+              "line": "narn:511544 freight tracks=1 day=7 night=4 trains=read mph=25 speed=read op=CN",
+              "matched": "name KISHWAUKEE ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "18.95 fra:004554S over 80.5 narn:492605 freight tracks=1 day=26 night=26 trains=read mph=70 speed=read op=BNSF",
             "51.47 fra:925371S under 90.2 narn:492061 freight tracks=1 day=1 night=1 trains=read mph=25 speed=read op=NS",
@@ -70912,6 +71040,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 2.33,
+              "id": "fra:801678J",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 103.4,
+              "road": "ILL8 / N MAIN ST",
+              "line": "narn:502602 freight tracks=1 day=1 night=2 trains=read mph=10 speed=read op=TPW",
+              "matched": "name N MAIN ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "0.71 fra:604041A under 73.9 narn:507324 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=TZPR",
             "13.9 fra:004909R under 81.5 narn:507217 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=TPW",
@@ -84126,6 +84266,46 @@
         },
         "rail": {
           "crossings": [
+            {
+              "at_mi": 3.07,
+              "id": "fra:174596V",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 32.4,
+              "road": "ILL251 / North Second Street",
+              "line": "narn:507513 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP",
+              "matched": "name N 2ND ST, the road the leg's archived line follows here (road_followed); it blocks the other carriageway, and OpenStreetMap has a level crossing on this one, 0 m from its line and 1 m from where it meets the record's track (read)"
+            },
+            {
+              "at_mi": 3.25,
+              "id": "fra:174597C",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 100.7,
+              "road": "FAU5166 / LANDSTROM ROAD",
+              "line": "narn:507513 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP",
+              "matched": "name LANDSTROM RD, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 72.39,
+              "id": "fra:391714S",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 158.9,
+              "road": "LS / JOHN NOLEN DRIVE /  OLIN ROAD",
+              "line": "narn:508108 freight tracks=1 day=2 night=2 trains=read mph=20 speed=read op=WSOR",
+              "matched": "by the map: its level crossing, 9 m from the row and 0 m from the leg's line, is on /John Nolen Drive; road_text_disagrees: no text: the row's road is LS / JOHN NOLEN DRIVE /  OLIN ROAD, the leg is on I-90"
+            },
+            {
+              "at_mi": 73.65,
+              "id": "fra:177817F",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 108.0,
+              "road": "USH-151 / NORTH SHORE DRIVE",
+              "line": "narn:518774 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=WSOR",
+              "matched": "ref US-151, the road the leg's archived line follows here (road_followed)"
+            },
             {
               "at_mi": 73.94,
               "id": "fra:391716F",

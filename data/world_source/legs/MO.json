@@ -4577,6 +4577,16 @@
               "road": "ILL13 / West Deyoung Street/IL 13",
               "line": "narn:356095 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=UP",
               "matched": "ref ST-13"
+            },
+            {
+              "at_mi": 121.77,
+              "id": "fra:342615L",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.7,
+              "road": "City-state hwy / W 4TH ST/hwy 62",
+              "line": "narn:495721 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=EVWR",
+              "matched": "bare number HWY-62, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -8174,6 +8184,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 72.5,
+              "id": "fra:297223M",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 120.6,
+              "road": "US-45 / US-45X",
+              "line": "narn:456767 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=PAL",
+              "matched": "by the map: its level crossing, 9 m from the row and 0 m from the leg's line, is on US 45 Business/Kentucky Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is US-45 / US-45X, the leg is on US-45 BUS, US-60"
+            }
+          ],
           "separations": [
             "1.17 fra:663981Y under 130 narn:359757 freight tracks=1 day=3 night=2 trains=read mph=20 speed=read op=BNSF",
             "10.51 fra:916313X under 88.6 narn:362321 freight tracks=2 day=13 night=13 trains=read mph=40 speed=read op=UP",
@@ -26600,6 +26622,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.34,
+              "id": "fra:669572C",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 76.9,
+              "road": "BUS 44 / MAIN",
+              "line": "narn:364736 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=MNA",
+              "matched": "by the map: its level crossing, 1 m from the row and 1 m from the leg's line, is on I 44 Business;MO 43/South Main Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is BUS 44 / MAIN, the leg is on I-44 BUS, US-69, ST-43"
+            },
+            {
               "at_mi": 81.49,
               "id": "fra:415894N",
               "warning": "lights",
@@ -28843,7 +28875,7 @@
               "angle_deg": 76.8,
               "road": "BUS 44 / MAIN",
               "line": "narn:364736 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=MNA",
-              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on I 44 Business;MO 43/South Main Street, a variant of the leg's route, its node 0 m from the leg's line; road_text_disagrees: no text: the row's road is BUS 44 / MAIN, the leg is on I-44"
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on I 44 Business;MO 43/South Main Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is BUS 44 / MAIN, the leg is on I-44, I-44 BUS, ST-43"
             },
             {
               "at_mi": 73.91,
@@ -31632,7 +31664,17 @@
               "angle_deg": 76.9,
               "road": "BUS 44 / MAIN",
               "line": "narn:364736 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=MNA",
-              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on I 44 Business;MO 43/South Main Street, a variant of the leg's route, its node 0 m from the leg's line; road_text_disagrees: no text: the row's road is BUS 44 / MAIN, the leg is on I-44"
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on I 44 Business;MO 43/South Main Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is BUS 44 / MAIN, the leg is on I-44, I-44 BUS, ST-43"
+            },
+            {
+              "at_mi": 112.15,
+              "id": "fra:413355T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 46.3,
+              "road": "TBD / E 1ST ST",
+              "line": "narn:437267 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=UP",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /East 1st Street South, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is TBD / E 1ST ST, the leg is on I-44"
             }
           ],
           "separations": [
@@ -53736,7 +53778,7 @@
               "angle_deg": 154.5,
               "road": "city street / W COLLEGE ST",
               "line": "narn:348147 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=MNA",
-              "matched": "by the map: its level crossing, 3 m from the row and 1 m from the leg's line, is on /West College Street, the name the leg carries here only across a gap in its way list (name_by_slack); road_text_disagrees: no text: the row's road is city street / W COLLEGE ST (name W COLLEGE ST reaches this mile only across a gap in the leg's way list), the leg is on ST-13"
+              "matched": "name W COLLEGE ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -63290,7 +63332,23 @@
             "name": "Phelps County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 142.63,
+              "id": "fra:664600L",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 46.4,
+              "road": "Not Yet Reported by State / N ROLLA ST",
+              "line": "narn:359036 freight tracks=1 day=1 night=0 trains=read mph=35 speed=read op=BNSF",
+              "matched": "name N ROLLA ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "terrain": "flat",
@@ -110175,6 +110233,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 180.16,
+              "id": "fra:413355T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 46.4,
+              "road": "TBD / E 1ST ST",
+              "line": "narn:437267 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=UP",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /East 1st Street South, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is TBD / E 1ST ST, the leg is on I-244, I-44, US-412"
+            }
+          ],
           "separations": [
             "2.6 fra:664192D over 58.1 narn:360904 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=BNSF",
             "35.37 fra:435147D under 72.9 narn:354409 freight tracks=1 day=3 night=2 trains=read mph=40 speed=read op=MNA",

@@ -191,3 +191,79 @@ fn a_freight_railroad_with_tourist_trips_keeps_its_trains() {
         .unwrap_or_else(|| panic!("{:?}", r.beside));
     assert_eq!(b.line.trains_day + b.line.trains_night, 16.0, "{b:?}");
 }
+
+/// The reviewer's batch 2 misses: a leg's way list has gaps where a way
+/// carries no lanes tag, often the piece at a crossing. The road there
+/// is read from the map road its archived line follows. Each of these
+/// crossings is on the street the leg drives and must block.
+#[test]
+fn crossings_on_the_street_the_leg_follows_block() {
+    for (a, b, id) in [
+        ("marion_oh_us", "findlay_oh_us", "fra:481541D"),
+        ("fond_du_lac_wi_us", "oshkosh_wi_us", "fra:690102V"),
+        ("lima_oh_us", "muncie_in_us", "fra:879204S"),
+        ("peoria_il_us", "rockford_il_us", "fra:290029V"),
+        ("jackson_mi_us", "kalamazoo_mi_us", "fra:536562D"),
+        ("findlay_oh_us", "lima_oh_us", "fra:532707Y"),
+        ("fort_wayne_in_us", "lima_oh_us", "fra:532710G"),
+        ("jackson_mi_us", "ann_arbor_mi_us", "fra:545284N"),
+    ] {
+        let r = rail(a, b);
+        let c = r
+            .crossings
+            .iter()
+            .find(|c| c.id == id)
+            .unwrap_or_else(|| panic!("{a} to {b}: no {id}"));
+        assert!(
+            c.line.trains_day + c.line.trains_night > 0.0,
+            "{a} to {b}: {c:?}"
+        );
+    }
+}
+
+/// Two rows at one place: a counted row on the road is kept before a row
+/// with no trains or one on a bike path (director, 2026-12-30).
+#[test]
+fn a_counted_road_row_wins_its_place() {
+    for (a, b, keep, lose) in [
+        (
+            "akron_oh_us",
+            "mansfield_oh_us",
+            "fra:502661F",
+            "fra:152164K",
+        ),
+        (
+            "rockford_il_us",
+            "madison_wi_us",
+            "fra:391714S",
+            "fra:391713K",
+        ),
+    ] {
+        let r = rail(a, b);
+        assert!(
+            r.crossings.iter().any(|c| c.id == keep),
+            "{a} to {b}: no {keep}"
+        );
+        assert!(
+            !r.crossings.iter().any(|c| c.id == lose),
+            "{a} to {b}: {lose} kept"
+        );
+    }
+}
+
+/// The I-25 frontage roads in Colorado cross the Union Pacific beside the
+/// freeway; the freeway does not, and the follow read never names a
+/// frontage road.
+#[test]
+fn the_i25_frontage_crossings_stay_off() {
+    for (a, b) in [
+        ("fort_collins_co_us", "denver_co_us"),
+        ("cheyenne_wy_us", "denver_co_us"),
+        ("pueblo_co_us", "cheyenne_wy_us"),
+    ] {
+        let r = rail(a, b);
+        for id in ["fra:849336V", "fra:872112F", "fra:244855Y"] {
+            assert!(!r.crossings.iter().any(|c| c.id == id), "{a} to {b}: {id}");
+        }
+    }
+}

@@ -21,8 +21,8 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
-use super::export::{read_export, Confidence, Export, ReadOptions};
-use super::matching::{match_leg, BesideOut, CrossingOut, Index, LegRail, LineOut, SeparationOut};
+use super::export::{read_export, Export, ReadOptions};
+use super::matching::{match_leg, Index, LegRail};
 use super::roads::RoadAt;
 pub use super::totals::Totals;
 use super::way_tags::{
@@ -131,6 +131,7 @@ pub fn road_at(
     checkpoints: &[(f64, String)],
     tags: &BTreeMap<i64, WayTags>,
     canada: &[(f64, f64)],
+    follows: &[(f64, Vec<[String; 2]>)],
     mile: f64,
 ) -> RoadAt {
     let mut road = RoadAt::default();
@@ -174,6 +175,14 @@ pub fn road_at(
         .filter(|n| !road_named(leg_highway, checkpoints, mile, n))
         .cloned()
         .collect();
+    let in_canada = canada.iter().any(|&(f, t)| f <= mile && mile <= t);
+    for (at, roads) in follows {
+        if (at - mile).abs() <= super::follow::PLACE_MI {
+            for r in roads {
+                road.add_followed(&r[0], &r[1], in_canada);
+            }
+        }
+    }
     road
 }
 
@@ -190,191 +199,7 @@ fn road_named(leg_highway: &str, checkpoints: &[(f64, String)], mile: f64, name:
     own.names.contains(name)
 }
 
-/// A line's facts in one compact string, the way `corridor.pavement`
-/// writes its runs: `"<segment> <traffic> tracks=N day=D night=N
-/// trains=<kind> mph=S speed=<kind> [op=<operator>]"`.
-pub fn line_text(l: &LineOut) -> String {
-    let mut t = format!(
-        "{} {} tracks={} day={} night={} trains={} mph={} speed={}",
-        l.segment,
-        l.traffic,
-        l.tracks,
-        num(l.day),
-        num(l.night),
-        l.trains_kind.name(),
-        num(l.speed_mph),
-        l.speed_kind.name()
-    );
-    if let Some(p) = l.passenger {
-        t.push_str(&format!(
-            " passenger={} passenger_kind={}",
-            num(p),
-            l.passenger_kind.name()
-        ));
-    }
-    if let Some(k) = l.split_kind.filter(|k| *k != l.trains_kind) {
-        t.push_str(&format!(" split={}", k.name()));
-    }
-    if let Some(c) = &l.traffic_conflict {
-        t.push_str(&format!(" traffic_conflict={c}"));
-    }
-    if l.traffic_kind != Confidence::Read {
-        t.push_str(&format!(" traffic_kind={}", l.traffic_kind.name()));
-    }
-    if let Some(c) = &l.traffic_confidence {
-        t.push_str(&format!(" traffic_confidence={c}"));
-    }
-    if let Some(c) = &l.conflict {
-        t.push_str(&format!(" conflict={c}"));
-    }
-    if !l.operator.is_empty() && !l.operator.contains(char::is_whitespace) {
-        t.push_str(&format!(" op={}", l.operator));
-    }
-    t
-}
-
-fn line_value(l: &LineOut) -> Value {
-    Value::from(line_text(l))
-}
-
-fn crossing_value(c: &CrossingOut) -> Value {
-    let mut o = Object::new();
-    o.insert("at_mi", Value::from(round(c.at_mi, 2)));
-    o.insert("id", Value::from(c.id.as_str()));
-    o.insert("warning", Value::from(c.warning));
-    o.insert("horn", Value::from(c.horn));
-    o.insert("angle_deg", Value::from(c.angle_deg));
-    o.insert("road", Value::from(c.road.as_str()));
-    o.insert("line", line_value(&c.line));
-    o.insert("matched", Value::from(c.matched.as_str()));
-    if let Some(why) = &c.conflict {
-        o.insert("conflict", Value::from(why.as_str()));
-    }
-    Value::Object(o)
-}
-
-/// A separation in one string: `"<at_mi> <id> over|under <angle_deg>
-/// <line>"`. There are many, and each says little.
-fn separation_value(s: &SeparationOut) -> Value {
-    Value::from(format!(
-        "{} {} {} {} {}",
-        num(round(s.at_mi, 2)),
-        s.id,
-        if s.rail_over { "over" } else { "under" },
-        num(s.angle_deg),
-        line_text(&s.line)
-    ))
-}
-
-/// `"<from_mi> <to_mi> left|right <offset_ft> | <line> | <side crossings>"`:
-/// one string, since a stretch is the layer's commonest record (the size
-/// budget). Each side crossing is `"<at_mi> <warning> <horn>"`, joined by
-/// `"; "`; the last part is left out when there are none.
-fn beside_value(b: &BesideOut) -> Value {
-    let sides: Vec<String> = b
-        .side_crossings
-        .iter()
-        .map(|s| format!("{} {} {}", num(s.at_mi), s.warning, s.horn))
-        .collect();
-    let mut t = format!(
-        "{} {} {} {} | {}",
-        num(b.from_mi),
-        num(b.to_mi),
-        if b.left { "left" } else { "right" },
-        num(b.offset_ft),
-        line_text(&b.line)
-    );
-    if !sides.is_empty() {
-        t.push_str(" | ");
-        t.push_str(&sides.join("; "));
-    }
-    Value::from(t)
-}
-
-/// A number as short as it reads: `21`, not `21.0`.
-fn num(x: f64) -> String {
-    let t = crate::pyjson::float_repr(x);
-    t.strip_suffix(".0").map(String::from).unwrap_or(t)
-}
-
-/// The `corridor.rail` object for one leg's result.
-pub fn rail_value(r: &LegRail, regions: &str) -> Value {
-    let mut o = Object::new();
-    let list = |v: Vec<Value>| Value::from(v);
-    if !r.crossings.is_empty() {
-        o.insert(
-            "crossings",
-            list(r.crossings.iter().map(crossing_value).collect()),
-        );
-    }
-    if !r.separations.is_empty() {
-        o.insert(
-            "separations",
-            list(r.separations.iter().map(separation_value).collect()),
-        );
-    }
-    if !r.beside.is_empty() {
-        o.insert("beside", list(r.beside.iter().map(beside_value).collect()));
-    }
-    o.insert("export", Value::from(regions));
-    o.insert("source", Value::from(RAIL_SOURCE_SHORT));
-    Value::Object(o)
-}
-
-/// One note for every leg's layer, so each record need not carry its own.
-pub const RAIL_SOURCE: &str = "cargo tools rail-layer over the rail export named in `export`. \
-     READ from each record: position (at grade, track over, track under), road, warning devices, \
-     horn rule, and the crossing's train counts and timetable speed where it states them. \
-     DERIVED: at_mi and angle_deg, where the record's track crosses the leg's archived road \
-     (within 60 m of the record's point); a stretch beside the road, where a main or branch \
-     line runs within 800 m of the road and within 30 degrees of its heading for 0.5 mi or \
-     more (offset is the median). Each line's trains_kind and speed_kind say read, derived \
-     or assumed; traffic_kind, where present, says how the traffic word is known (a map \
-     tag is assumed). A crossing at grade is attached only where the record's road is the \
-     leg's road at that mile; `matched` says how. From an export with no over or under \
-     records (ff-rail-export), a place where the lines cross with no level crossing is a \
-     separation, `d:`, only where the track's bridge or tunnel says which is on top \
-     (derived); with neither, nothing is attached. A grade-separated federal row reporting 0 \
-     and 0 through trains is no count; a line no counted row speaks for takes ASSUMED counts \
-     by its class (the export manifest's `assumed_counts` table, each figure with its source), \
-     with `passenger=` where the federal layer marks passenger service, and an assumed count \
-     never makes a crossing at grade block. A line any source calls heritage or tourist runs \
-     no trains (`conflict=` names the source).";
-
-/// What each leg's layer carries in place of the whole note, which goes in
-/// the world meta once.
-pub const RAIL_SOURCE_SHORT: &str = "rail-layer; see meta rail_layer_bake.source";
-
-pub const TABLE_HEADER: &str = "leg\tat_mi\tid\tposition\toff_m\troad\tverdict\treason\n";
-
-pub fn table_rows(leg: &str, r: &LegRail) -> String {
-    let mut s = String::new();
-    for row in &r.rows {
-        s.push_str(&format!(
-            "{leg}\t{:.2}\t{}\t{}\t{:.0}\t{}\t{}\t{}\n",
-            row.at_mi, row.id, row.position, row.off_m, row.road, row.verdict, row.reason
-        ));
-    }
-    for u in &r.unexplained {
-        s.push_str(&format!(
-            "{leg}\t{:.2}\t{}\tunknown\t0\t\tno record\tthe lines cross at {:.5},{:.5} and no record says how\n",
-            u.at_mi, u.segment, u.lat, u.lon
-        ));
-    }
-    for b in &r.beside {
-        s.push_str(&format!(
-            "{leg}\t{:.2}\t{}\tbeside\t{:.0}\t\tbeside\tto mile {:.2} on the {}, {} tracks, {} side crossings\n",
-            b.from_mi,
-            b.line.segment,
-            b.offset_ft * 0.3048,
-            b.to_mi,
-            if b.left { "left" } else { "right" },
-            b.line.tracks,
-            b.side_crossings.len()
-        ));
-    }
-    s
-}
+pub use super::layer_values::*;
 
 pub fn main(argv: &[String]) -> Result<i32> {
     let args = Args::parse(
@@ -559,6 +384,22 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut node_on_own_way = [0usize; 2];
     // What `road_at` reads for each leg, kept for the motorway rule.
     let mut leg_roads = BTreeMap::new();
+    // The roads each leg's archived line follows at its level crossings
+    // (`follow.rs`): from the cut's near roads, or as kept.
+    let state_path = args
+        .path("osm-railway")
+        .unwrap_or_else(osm_state::default_path);
+    let near_index = match &args.path("osm-cut") {
+        Some(dir) => osm_cut::read_near_roads(dir)?.map(super::follow::RoadIndex::new),
+        None => None,
+    };
+    if cut.is_some() && near_index.is_none() {
+        println!("the cut has no roads-near.osm.pbf: no follows read");
+    }
+    let mut leg_follows: BTreeMap<String, super::follow::Follows> = match &cut {
+        Some(_) => BTreeMap::new(),
+        None => osm_state::load(&state_path).leg_follows,
+    };
     for leg in run.legs_mut()?.iter_mut() {
         let id = leg_id(leg);
         if !only.wants(&id) {
@@ -588,10 +429,55 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let ways = leg_ways(leg);
         let cps = leg_checkpoint_roads(leg);
         let canada = canada_spans(leg);
-        let at = |m: f64| road_at(&hw, &ways, &cps, &tags, &canada, m);
+        if let (Some((c, ..)), Some(near)) = (&cut, &near_index) {
+            // Kept only where a followed road adds to what the leg's own
+            // ways give at that mile.
+            let all = super::follow::follows(&route, c, near);
+            if std::env::var_os("RAIL_FOLLOW_TRACE").is_some() {
+                for (mi, roads) in &all {
+                    println!("FOLLOW\t{id}\t{mi:.2}\t{roads:?}");
+                }
+            }
+            let kept: super::follow::Follows = all
+                .into_iter()
+                .filter_map(|(mi, roads)| {
+                    let base = road_at(&hw, &ways, &cps, &tags, &canada, &[], mi);
+                    let in_canada = canada.iter().any(|&(f, t)| f <= mi && mi <= t);
+                    let adds: Vec<[String; 2]> = roads
+                        .into_iter()
+                        .filter(|r| {
+                            let mut more = base.clone();
+                            more.add_followed(&r[0], &r[1], in_canada);
+                            !more.followed_refs.is_empty()
+                                || !more.followed_names.is_empty()
+                                || more.slack_names.len() < base.slack_names.len()
+                        })
+                        .collect();
+                    (!adds.is_empty()).then_some((mi, adds))
+                })
+                .collect();
+            if std::env::var_os("RAIL_FOLLOW_TRACE").is_some() {
+                for (mi, roads) in &kept {
+                    println!("FOLLOWKEPT\t{id}\t{mi:.2}\t{roads:?}");
+                }
+            }
+            if kept.is_empty() {
+                leg_follows.remove(&id);
+            } else {
+                leg_follows.insert(id.clone(), kept);
+            }
+        }
+        let follows = leg_follows.get(&id).cloned().unwrap_or_default();
+        let at = |m: f64| road_at(&hw, &ways, &cps, &tags, &canada, &follows, m);
         leg_roads.insert(
             id.clone(),
-            (hw.clone(), ways.clone(), cps.clone(), canada.clone()),
+            (
+                hw.clone(),
+                ways.clone(),
+                cps.clone(),
+                canada.clone(),
+                follows.clone(),
+            ),
         );
         let marked: Vec<(f64, f64, i64, bool)> = ways
             .iter()
@@ -603,11 +489,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
         motorways.insert(id.clone(), marked);
         results.insert(id, match_leg(&index, &route, &at));
     }
+    drop(near_index);
     // The second source for whether trains run: OpenStreetMap's railway
     // tag where each record's track was looked at.
-    let state_path = args
-        .path("osm-railway")
-        .unwrap_or_else(osm_state::default_path);
     let mut readings = match &cut {
         // Every reading taken again from the one planet file.
         Some(_) => osm_state::Readings::default(),
@@ -704,6 +588,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 readings.level_node_ways.insert(k, ways);
             }
         }
+        readings.leg_follows = leg_follows.clone();
         osm_state::save(&state_path, &readings)?;
         println!(
             "{n} places read for the track and {m} national inventory rows for level \
@@ -766,9 +651,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
             &id,
             &mut result,
             &|mi| {
-                leg_roads
-                    .get(&id)
-                    .map(|(hw, ways, cps, canada)| road_at(hw, ways, cps, &tags, canada, mi))
+                leg_roads.get(&id).map(|(hw, ways, cps, canada, fl)| {
+                    road_at(hw, ways, cps, &tags, canada, fl, mi)
+                })
             },
             &|probe| {
                 readings
@@ -789,9 +674,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
             if !osm_state::needs_level_node(&c.id) {
                 continue;
             }
-            let at = leg_roads
-                .get(&id)
-                .map(|(hw, ways, cps, canada)| road_at(hw, ways, cps, &tags, canada, c.at_mi));
+            let at = leg_roads.get(&id).map(|(hw, ways, cps, canada, fl)| {
+                road_at(hw, ways, cps, &tags, canada, fl, c.at_mi)
+            });
             let node_roads = readings
                 .level_node_roads
                 .get(&osm_state::key(c.line.probe))
@@ -969,6 +854,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
         println!("{} source file(s) would change", changed.len());
         return Ok(1);
     }
+    // The cut is the largest thing held; the index rebuild after the
+    // write needs the room (2026-12-30: a write ran out of memory there).
+    drop(cut);
+    drop(readings);
+    drop(index);
     run.finish(args.flag("write"))
 }
 

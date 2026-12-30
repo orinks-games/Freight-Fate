@@ -11721,6 +11721,16 @@
               "road": "US 177 / S PERKINS RD",
               "line": "narn:449356 freight tracks=1 day=0 night=0 trains=read mph=25 speed=read op=SLWC",
               "matched": "ref US-177"
+            },
+            {
+              "at_mi": 104.79,
+              "id": "fra:012835W",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 95.0,
+              "road": "SH 51 / E 6TH AVE",
+              "line": "narn:447311 freight tracks=1 day=0 night=0 trains=read mph=25 speed=read op=SLWC",
+              "matched": "ref ST-51, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -19379,6 +19389,16 @@
               "road": "US70 / 3417 W MAIN ST",
               "line": "narn:448910 freight tracks=1 day=1 night=2 trains=read mph=25 speed=read op=KRR",
               "matched": "ref US-70"
+            },
+            {
+              "at_mi": 51.66,
+              "id": "fra:413757A",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 101.7,
+              "road": "SH 78 / W MAIN ST",
+              "line": "narn:431373 freight tracks=1 day=9 night=8 trains=read mph=40 speed=read op=UP",
+              "matched": "ref ST-78, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -30243,6 +30263,28 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 108.98,
+              "id": "fra:013167Y",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 70.6,
+              "road": "US83 Hwy / US-83 Highway",
+              "line": "narn:346191 freight tracks=1 day=1 night=1 trains=read mph=25 speed=read op=CVR",
+              "matched": "ref US-83, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 143.46,
+              "id": "fra:012939D",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 88.7,
+              "road": "US-63 LS / MAIN ST",
+              "line": "narn:362756 shared tracks=1 day=3 night=2 trains=read mph=60 speed=read passenger=2 passenger_kind=derived traffic_conflict=narn_freight op=BNSF",
+              "matched": "by the map: its level crossing, 1 m from the row and 10 m from the leg's line, is on US 83 Business/South Main Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is US-63 LS / MAIN ST, the leg is on US-56, US-83 BUS"
+            }
+          ],
           "separations": [
             "1.42 fra:014053P under 123.1 narn:438086 freight tracks=1 day=4 night=3 trains=derived mph=10 speed=read op=BNSF"
           ],
@@ -33282,6 +33324,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.13,
+              "id": "fra:413756T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 97.5,
+              "road": "TBD / W CEDAR ST",
+              "line": "narn:449786 freight tracks=1 day=9 night=8 trains=read mph=60 speed=read op=UP",
+              "matched": "name W CEDAR ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "beside": [
             "0.1 2.1 left 499 | narn:437848 freight tracks=1 day=3 night=0 trains=derived mph=25 speed=derived op=KRR | 0.51 gates sounded; 0.51 gates sounded; 0.51 gates sounded; 0.51 passive sounded; 0.58 gates sounded; 0.65 gates sounded; 0.72 passive sounded; 0.79 gates sounded; 1.06 gates sounded; 1.27 passive sounded; 1.34 gates sounded; 1.5 passive sounded; 1.8 passive sounded; 1.99 lights sounded",
             "16.25 16.85 right 2488 | narn:438113 freight tracks=1 day=8 night=8 trains=derived mph=60 speed=derived op=UP",
@@ -34626,6 +34680,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.13,
+              "id": "fra:413756T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 96.2,
+              "road": "TBD / W CEDAR ST",
+              "line": "narn:449786 freight tracks=1 day=9 night=8 trains=read mph=60 speed=read op=UP",
+              "matched": "name W CEDAR ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "0.73 fra:413755L under 101.6 narn:430333 freight tracks=1 day=9 night=8 trains=read mph=60 speed=read op=UP",
             "50.37 fra:671621W under 127 narn:447876 freight tracks=1 day=1 night=2 trains=derived mph=10 speed=derived op=KRR",
@@ -37776,7 +37842,7 @@
               "angle_deg": 105.0,
               "road": "HWY 60 / E OWEN K GARRIOTT RD",
               "line": "narn:436449 freight tracks=1 day=3 night=2 trains=read mph=20 speed=read op=UP",
-              "matched": "by the map: its level crossing, 3 m from the row and 1 m from the leg's line, is on US 412;CR E0430/East Owen K. Garriott Road; road_text_disagrees: no text: the row's road is HWY 60 / E OWEN K GARRIOTT RD, the leg is on US-412"
+              "matched": "name E OWEN K GARRIOTT RD, the road the leg's archived line follows here (road_followed)"
             },
             {
               "at_mi": 4.09,
@@ -40260,6 +40326,16 @@
         ],
         "rail": {
           "crossings": [
+            {
+              "at_mi": 0.39,
+              "id": "fra:595372K",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 105.9,
+              "road": "HWY 60 / E OWEN K GARRIOTT RD",
+              "line": "narn:436449 freight tracks=1 day=3 night=2 trains=read mph=20 speed=read op=UP",
+              "matched": "name E OWEN K GARRIOTT RD, the road the leg's archived line follows here (road_followed)"
+            },
             {
               "at_mi": 4.11,
               "id": "fra:673829S",
@@ -48890,6 +48966,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.47,
+              "id": "fra:669140D",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 75.7,
+              "road": "city st / E GORE BLVD",
+              "line": "narn:436069 freight tracks=1 day=2 night=2 trains=read mph=25 speed=read op=SLWC",
+              "matched": "name E GORE BLVD, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "beside": [
             "0.75 1.25 right 1262 | narn:437760 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived op=SLWC"
           ],
@@ -52273,7 +52361,17 @@
               "angle_deg": 94.2,
               "road": "TBD / W OKMULGEE AVE",
               "line": "narn:437772 freight tracks=1 day=8 night=7 trains=read mph=60 speed=read op=UP",
-              "matched": "by the map: its level crossing, 2 m from the row and 1 m from the leg's line, is on /East Okmulgee Avenue; road_text_disagrees: no text: the row's road is TBD / W OKMULGEE AVE, the leg is on I-40"
+              "matched": "name W OKMULGEE AVE, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 0.94,
+              "id": "fra:676652M",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 91.2,
+              "road": "LS / E OKMULGEE ST",
+              "line": "narn:438683 freight tracks=2 day=2 night=0 trains=read mph=10 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 1 m from the row and 1 m from the leg's line, is on /East Okmulgee Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is LS / E OKMULGEE ST, the leg is on I-40"
             }
           ],
           "separations": [
@@ -72058,7 +72156,7 @@
               "angle_deg": 89.7,
               "road": "LS / W GRAND AVE",
               "line": "narn:437200 freight tracks=1 day=6 night=6 trains=read mph=55 speed=read op=BNSF",
-              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on US 60 Business/West Grand Avenue, a variant of the leg's route, its node 0 m from the leg's line; road_text_disagrees: no text: the row's road is LS / W GRAND AVE, the leg is on US-60"
+              "matched": "name W GRAND AVE, the road the leg's archived line follows here (road_followed)"
             },
             {
               "at_mi": 69.56,
@@ -72987,6 +73085,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.25,
+              "id": "fra:011927F",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 89.7,
+              "road": "LS / W GRAND AVE",
+              "line": "narn:437200 freight tracks=1 day=6 night=6 trains=read mph=55 speed=read op=BNSF",
+              "matched": "name W GRAND AVE, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 3.99,
               "id": "fra:595310M",
               "warning": "gates",
@@ -73005,6 +73113,16 @@
               "road": "US 177 / US HIGHWAY 177",
               "line": "narn:437676 freight tracks=1 day=7 night=6 trains=read mph=70 speed=read op=BNSF",
               "matched": "ref US-177"
+            },
+            {
+              "at_mi": 42.79,
+              "id": "fra:012835W",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 97.6,
+              "road": "SH 51 / E 6TH AVE",
+              "line": "narn:447311 freight tracks=1 day=0 night=0 trains=read mph=25 speed=read op=SLWC",
+              "matched": "ref ST-51, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "beside": [
@@ -74278,6 +74396,16 @@
               "road": "US 64 / E OWEN K GARRIOTT RD",
               "line": "narn:437223 freight tracks=1 day=3 night=3 trains=read mph=50 speed=read op=BNSF",
               "matched": "ref US-64"
+            },
+            {
+              "at_mi": 67.61,
+              "id": "fra:595372K",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 106.1,
+              "road": "HWY 60 / E OWEN K GARRIOTT RD",
+              "line": "narn:436449 freight tracks=1 day=3 night=2 trains=read mph=20 speed=read op=UP",
+              "matched": "name E OWEN K GARRIOTT RD, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -80875,7 +81003,7 @@
               "angle_deg": 106.1,
               "road": "HWY 60 / E OWEN K GARRIOTT RD",
               "line": "narn:436449 freight tracks=1 day=3 night=2 trains=read mph=20 speed=read op=UP",
-              "matched": "by the map: its level crossing, 3 m from the row and 0 m from the leg's line, is on US 412;CR E0430/East Owen K. Garriott Road; road_text_disagrees: no text: the row's road is HWY 60 / E OWEN K GARRIOTT RD, the leg is on US-412"
+              "matched": "name E OWEN K GARRIOTT RD, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -87661,6 +87789,16 @@
         },
         "rail": {
           "crossings": [
+            {
+              "at_mi": 0.74,
+              "id": "fra:413357G",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 33.1,
+              "road": "TBD / S LANSING AVE / E 2ND ST",
+              "line": "narn:437267 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=UP",
+              "matched": "by the map: its level crossing, 3 m from the row and 0 m from the leg's line, is on US Historic 66 1926-1932/East 2nd Street South, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is TBD / S LANSING AVE / E 2ND ST, the leg is on US-69"
+            },
             {
               "at_mi": 120.81,
               "id": "fra:411869S",

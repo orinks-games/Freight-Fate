@@ -916,6 +916,26 @@
               "road": "US-52 / US HWY 52",
               "line": "narn:302849 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=NPR",
               "matched": "ref US-52"
+            },
+            {
+              "at_mi": 99.28,
+              "id": "fra:698957W",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 43.6,
+              "road": "local rural / 170TH AVE NW",
+              "line": "narn:302859 freight tracks=1 day=6 night=6 trains=read mph=60 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on /170th Avenue Northwest, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is local rural / 170TH AVE NW, the leg is on US-52, ST-5, HWY-39, HWY-52"
+            },
+            {
+              "at_mi": 99.8,
+              "id": "fra:698956P",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 133.8,
+              "road": "local rural / 226TH ST NW",
+              "line": "narn:302859 freight tracks=1 day=6 night=6 trains=read mph=60 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 3 m from the row and 0 m from the leg's line, is on /226th Street Northwest, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is local rural / 226TH ST NW, the leg is on US-52, HWY-39"
             }
           ],
           "separations": [
@@ -1386,6 +1406,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 58.66,
+              "id": "tc:26930",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 102.3,
+              "road": "Government Rd",
+              "line": "narn:700924 freight tracks=1 day=5 night=5 trains=assumed mph=50 speed=read op=CPKC",
+              "matched": "name GOVERNMENT RD, the road the leg's archived line follows here (road_followed); Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
           "beside": [
             "4.8 5.7 right 810 | narn:701393 freight tracks=2 day=2 night=1 trains=assumed mph=25 speed=assumed op=CPKC | 5.07 gates unknown",
             "5.9 58.55 right 246 | narn:701544 freight tracks=1 day=5 night=5 trains=assumed mph=50 speed=derived op=CPKC | 6.08 gates unknown; 7.39 gates unknown; 9.23 passive unknown; 10.69 passive unknown; 11.04 passive unknown; 12.16 passive unknown; 13.61 passive unknown; 13.99 passive unknown; 16.49 passive unknown; 16.98 passive unknown; 17.9 passive unknown; 19.33 passive unknown; 19.88 passive unknown; 21.33 passive unknown; 22.13 gates unknown; 22.83 passive unknown; 23.58 passive unknown; 24.99 passive unknown; 25.79 passive unknown; 26.31 passive unknown; 28.96 passive unknown; 30.2 passive unknown; 30.61 passive unknown; 31.29 gates unknown; 31.67 passive unknown; 32.25 passive unknown; 33.02 passive unknown; 35.07 passive unknown; 35.93 passive unknown; 37.38 passive unknown; 37.9 passive unknown; 38.83 passive unknown; 39.31 passive unknown; 40.29 passive unknown; 40.72 passive unknown; 41.74 passive unknown; 43.55 passive unknown; 43.92 passive unknown; 46.37 passive unknown; 46.86 passive unknown; 48.24 passive unknown; 50.73 passive unknown; 51.98 passive unknown; 53.07 passive unknown; 53.23 passive unknown; 54.45 passive unknown; 56.24 gates unknown; 57.32 lights unknown; 57.61 passive unknown; 57.64 passive unknown; 58.4 gates unknown"
@@ -10439,6 +10471,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 1.41,
+              "id": "tc:36465",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 90.1,
+              "road": "Dewdney Anenue",
+              "line": "narn:705169 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=15 speed=read op=CN",
+              "matched": "by the map: its level crossing, 6 m from the row and 9 m from the leg's line, is on /Dewdney Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is Dewdney Anenue, the leg is on HWY-11; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
               "at_mi": 2.25,
               "id": "tc:12826",
               "warning": "lights",
@@ -10446,7 +10488,7 @@
               "angle_deg": 144.0,
               "road": "Albert St",
               "line": "narn:705169 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=15 speed=read op=CN",
-              "matched": "by the map: its level crossing, 10 m from the row and 12 m from the leg's line, is on 6/Albert Street; road_text_disagrees: no text: the row's road is Albert St (name ALBERT ST reaches this mile only across a gap in the leg's way list), the leg is on HWY-11, HWY-6; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+              "matched": "name ALBERT ST, the road the leg's archived line follows here (road_followed); Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
             },
             {
               "at_mi": 2.53,
@@ -11082,6 +11124,16 @@
               "road": "Hwy 6 / Hwy 6",
               "line": "narn:700875 freight tracks=1 day=5 night=5 trains=assumed mph=50 speed=read op=CPKC",
               "matched": "bare number HWY-6; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 70.3,
+              "id": "tc:26928",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 38.1,
+              "road": "Hwy 13 / Hwy 13",
+              "line": "narn:711611 freight tracks=1 day=5 night=5 trains=assumed mph=50 speed=read op=CPKC",
+              "matched": "bare number HWY-13, the road the leg's archived line follows here (road_followed); Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
             }
           ],
           "beside": [
@@ -12334,6 +12386,26 @@
               "road": "Hwy 10 / Hwy 10",
               "line": "narn:705153 freight tracks=1 day=1.85 night=1.85 trains=assumed mph=25 speed=read op=CN",
               "matched": "bare number HWY-10; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed); position derived from the OpenStreetMap level crossing 3 m from the record and 15 m from the leg's line: the leg's line crosses the map's track 62 m from the node, at 14 degrees, since the federal track is drawn off here"
+            },
+            {
+              "at_mi": 116.45,
+              "id": "tc:31261",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 117.7,
+              "road": "Gladstone Ave. N Sk.",
+              "line": "narn:706683 freight tracks=1 day=2 night=2 trains=assumed mph=30 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 3 m from the row and 4 m from the leg's line, is on 16A/Gladstone Avenue N, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is Gladstone Ave. N Sk., the leg is on HWY-10; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 117.42,
+              "id": "tc:49484",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 88.2,
+              "road": "Gladstone Ave N",
+              "line": "narn:706642 freight tracks=1 day=0.05 night=0.05 trains=assumed mph=10 speed=read op=CN",
+              "matched": "by the map: its level crossing, 12 m from the row and 0 m from the leg's line, is on /Gladstone Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is Gladstone Ave N, the leg is on HWY-10; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
             }
           ],
           "beside": [
@@ -17577,6 +17649,16 @@
               "road": "Hwy 16 / Hwy 16",
               "line": "narn:706683 freight tracks=1 day=2 night=2 trains=assumed mph=30 speed=read op=CPKC",
               "matched": "bare number HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 205.42,
+              "id": "tc:49484",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 88.2,
+              "road": "Gladstone Ave N",
+              "line": "narn:706642 freight tracks=1 day=0.05 night=0.05 trains=assumed mph=10 speed=read op=CN",
+              "matched": "by the map: its level crossing, 12 m from the row and 0 m from the leg's line, is on /Gladstone Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is Gladstone Ave N, the leg is on HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
             }
           ],
           "beside": [
@@ -20010,6 +20092,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.37,
+              "id": "tc:26930",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 101.7,
+              "road": "Government Rd",
+              "line": "narn:700924 freight tracks=1 day=5 night=5 trains=assumed mph=50 speed=read op=CPKC",
+              "matched": "name GOVERNMENT RD, the road the leg's archived line follows here (road_followed); Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
           "beside": [
             "0.5 52.65 left 245 | narn:701544 freight tracks=1 day=5 night=5 trains=assumed mph=50 speed=derived op=CPKC | 0.64 gates unknown; 1.37 passive unknown; 1.41 passive unknown; 1.69 lights unknown; 2.76 gates unknown; 4.54 passive unknown; 5.75 passive unknown; 5.91 passive unknown; 6.99 passive unknown; 8.23 passive unknown; 10.69 passive unknown; 12.06 passive unknown; 12.54 passive unknown; 14.97 passive unknown; 15.34 passive unknown; 17.13 passive unknown; 18.14 passive unknown; 18.57 passive unknown; 19.54 passive unknown; 20.02 passive unknown; 20.94 passive unknown; 21.45 passive unknown; 22.89 passive unknown; 23.74 passive unknown; 25.78 passive unknown; 26.54 passive unknown; 27.11 passive unknown; 27.48 gates unknown; 28.16 passive unknown; 28.52 passive unknown; 29.8 passive unknown; 32.43 passive unknown; 32.94 passive unknown; 33.73 passive unknown; 35.13 passive unknown; 35.87 passive unknown; 36.57 gates unknown; 37.36 passive unknown; 38.8 passive unknown; 39.35 passive unknown; 40.75 passive unknown; 41.67 passive unknown; 42.15 passive unknown; 44.61 passive unknown; 45.04 passive unknown; 46.44 passive unknown; 47.55 passive unknown; 47.9 passive unknown; 49.35 passive unknown; 51.16 gates unknown; 52.47 gates unknown",
             "52.9 53.75 left 839 | narn:701393 freight tracks=2 day=2 night=1 trains=assumed mph=25 speed=assumed op=CPKC | 53.46 gates unknown"
@@ -20573,6 +20667,16 @@
         ],
         "rail": {
           "crossings": [
+            {
+              "at_mi": 1.72,
+              "id": "tc:26928",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 38.1,
+              "road": "Hwy 13 / Hwy 13",
+              "line": "narn:711611 freight tracks=1 day=5 night=5 trains=assumed mph=50 speed=read op=CPKC",
+              "matched": "bare number HWY-13, the road the leg's archived line follows here (road_followed); Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
             {
               "at_mi": 43.95,
               "id": "tc:26883",
@@ -22396,6 +22500,26 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.4,
+              "id": "tc:49486",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 88.2,
+              "road": "Industrial Rd",
+              "line": "narn:706642 freight tracks=1 day=0.05 night=0.05 trains=assumed mph=10 speed=read op=CN",
+              "matched": "by the map: its level crossing, 10 m from the row and 0 m from the leg's line, is on /Industrial Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is Industrial Rd, the leg is on HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 0.71,
+              "id": "tc:17865",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 95.9,
+              "road": "York Road",
+              "line": "narn:706762 freight tracks=1 day=0.75 night=0.75 trains=assumed mph=10 speed=read op=CN",
+              "matched": "by the map: its level crossing, 12 m from the row and 0 m from the leg's line, is on /York Road West, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is York Road, the leg is on HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
               "at_mi": 29.9,
               "id": "tc:8982",
               "warning": "lights",
@@ -23637,6 +23761,26 @@
         ],
         "rail": {
           "crossings": [
+            {
+              "at_mi": 0.4,
+              "id": "tc:49486",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 88.2,
+              "road": "Industrial Rd",
+              "line": "narn:706642 freight tracks=1 day=0.05 night=0.05 trains=assumed mph=10 speed=read op=CN",
+              "matched": "by the map: its level crossing, 10 m from the row and 0 m from the leg's line, is on /Industrial Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is Industrial Rd, the leg is on HWY-10; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 1.54,
+              "id": "tc:31261",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 118.4,
+              "road": "Gladstone Ave. N Sk.",
+              "line": "narn:706683 freight tracks=1 day=2 night=2 trains=assumed mph=30 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 3 m from the row and 12 m from the leg's line, is on 16A/Gladstone Avenue N, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is Gladstone Ave. N Sk., the leg is on HWY-10; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
             {
               "at_mi": 73.3,
               "id": "tc:12603",
@@ -24910,6 +25054,16 @@
         ],
         "rail": {
           "crossings": [
+            {
+              "at_mi": 0.4,
+              "id": "tc:49486",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 88.2,
+              "road": "Industrial Rd",
+              "line": "narn:706642 freight tracks=1 day=0.05 night=0.05 trains=assumed mph=10 speed=read op=CN",
+              "matched": "by the map: its level crossing, 10 m from the row and 0 m from the leg's line, is on /Industrial Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is Industrial Rd, the leg is on HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
             {
               "at_mi": 2.25,
               "id": "tc:31263",

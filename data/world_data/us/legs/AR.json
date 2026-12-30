@@ -4197,6 +4197,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 65.66,
+              "id": "fra:669572C",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 76.7,
+              "road": "BUS 44 / MAIN",
+              "line": "narn:364736 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=MNA",
+              "matched": "by the map: its level crossing, 1 m from the row and 1 m from the leg's line, is on I 44 Business;MO 43/South Main Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is BUS 44 / MAIN, the leg is on I-44 BUS, I-49, ST-43"
+            }
+          ],
           "separations": [
             "33.01 fra:927112M under 70.1 narn:373016 freight tracks=1 day=9 night=8 trains=read mph=40 speed=read op=CPKC",
             "43.28 fra:916317A under 118 narn:364538 freight tracks=1 day=6 night=6 trains=read mph=35 speed=read op=BNSF",

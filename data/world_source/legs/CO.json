@@ -46511,6 +46511,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.4,
+              "id": "fra:244639F",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 90.1,
+              "road": "FAU5050 / W MOUNTAIN AVE",
+              "line": "narn:354332 freight tracks=1 day=2 night=1 trains=read mph=20 speed=read op=BNSF",
+              "matched": "name W MOUNTAIN AVE, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 1.64,
               "id": "fra:244861C",
               "warning": "gates",
@@ -51162,6 +51172,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.4,
+              "id": "fra:244639F",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 89.7,
+              "road": "FAU5050 / W MOUNTAIN AVE",
+              "line": "narn:354332 freight tracks=1 day=2 night=1 trains=read mph=20 speed=read op=BNSF",
+              "matched": "name W MOUNTAIN AVE, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 1.64,
               "id": "fra:244861C",
               "warning": "gates",
@@ -53994,6 +54014,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.4,
+              "id": "fra:244639F",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 89.7,
+              "road": "FAU5050 / W MOUNTAIN AVE",
+              "line": "narn:354332 freight tracks=1 day=2 night=1 trains=read mph=20 speed=read op=BNSF",
+              "matched": "name W MOUNTAIN AVE, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 1.63,
               "id": "fra:244861C",
               "warning": "gates",
@@ -55348,6 +55378,16 @@
         },
         "rail": {
           "crossings": [
+            {
+              "at_mi": 0.4,
+              "id": "fra:244639F",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 90.1,
+              "road": "FAU5050 / W MOUNTAIN AVE",
+              "line": "narn:354332 freight tracks=1 day=2 night=1 trains=read mph=20 speed=read op=BNSF",
+              "matched": "name W MOUNTAIN AVE, the road the leg's archived line follows here (road_followed)"
+            },
             {
               "at_mi": 0.83,
               "id": "fra:244856F",
@@ -63252,7 +63292,7 @@
               "angle_deg": 90.1,
               "road": "FAP 50 / MAIN ST",
               "line": "narn:347820 shared tracks=1 day=2 night=2 trains=read mph=79 speed=read passenger=2 passenger_kind=derived op=BNSF",
-              "matched": "by the map: its level crossing, 6 m from the row and 0 m from the leg's line, is on US 50;US 287/North Main Street; road_text_disagrees: no text: the row's road is FAP 50 / MAIN ST, the leg is on US-50"
+              "matched": "by the map: its level crossing, 6 m from the row and 0 m from the leg's line, is on US 50;US 287/North Main Street; road_text_disagrees: no text: the row's road is FAP 50 / MAIN ST, the leg is on US-287, US-50"
             },
             {
               "at_mi": 67.52,
@@ -64533,6 +64573,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.28,
+              "id": "fra:003231T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.1,
+              "road": "FAP 50 / MAIN ST",
+              "line": "narn:347820 shared tracks=1 day=2 night=2 trains=read mph=79 speed=read passenger=2 passenger_kind=derived op=BNSF",
+              "matched": "by the map: its level crossing, 6 m from the row and 0 m from the leg's line, is on US 50;US 287/North Main Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is FAP 50 / MAIN ST, the leg is on US-287, US-50, ST-10"
+            }
+          ],
           "separations": [
             "37.89 fra:003264F under 60.1 narn:373643 freight tracks=1 day=6 night=6 trains=read mph=79 speed=read traffic_conflict=narn_shared op=BNSF",
             "56.85 fra:003286F over 81.7 narn:365921 freight tracks=1 day=1 night=1 trains=read mph=79 speed=read traffic_conflict=narn_shared op=BNSF"
@@ -68685,6 +68737,16 @@
               "road": "FAP 138 / US138 WO CR43",
               "line": "narn:355479 freight tracks=1 day=5 night=5 trains=read mph=50 speed=read op=BNSF",
               "matched": "ref US-138"
+            },
+            {
+              "at_mi": 145.75,
+              "id": "fra:089026B",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 58.3,
+              "road": "N-19 / RD 107",
+              "line": "narn:364190 freight tracks=1 day=7 night=6 trains=read mph=50 speed=read op=BNSF",
+              "matched": "ref ST-19, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -89999,6 +90061,16 @@
               "road": "SH 14C / East Mulberry Road",
               "line": "narn:371649 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=GWR",
               "matched": "ref ST-14"
+            },
+            {
+              "at_mi": 177.59,
+              "id": "fra:244639F",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 90.2,
+              "road": "FAU5050 / W MOUNTAIN AVE",
+              "line": "narn:354332 freight tracks=1 day=2 night=1 trains=read mph=20 speed=read op=BNSF",
+              "matched": "name W MOUNTAIN AVE, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -94669,6 +94741,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.64,
+              "id": "fra:003343S",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 67.5,
+              "road": "FAU8839 / COMMERCIAL ST",
+              "line": "narn:371460 freight tracks=1 day=1 night=1 trains=read mph=20 speed=read traffic_conflict=narn_shared op=BNSF",
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on /North Commercial Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is FAU8839 / COMMERCIAL ST, the leg is on I-25"
+            }
+          ],
           "separations": [
             "6.48 fra:245190J under 139.6 narn:349591 freight tracks=1 day=3 night=3 trains=read mph=35 speed=read op=BNSF"
           ],
@@ -96480,7 +96564,7 @@
               "angle_deg": 76.8,
               "road": "FAP 925 / MAIN ST",
               "line": "narn:351020 freight tracks=2 day=3 night=3 trains=read mph=40 speed=read op=BNSF",
-              "matched": "by the map: its level crossing, 3 m from the row and 1 m from the leg's line, is on I 25 Business/Main Street, a variant of the leg's route, its node 1 m from the leg's line; road_text_disagrees: no text: the row's road is FAP 925 / MAIN ST, the leg is on I-25"
+              "matched": "name MAIN ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [

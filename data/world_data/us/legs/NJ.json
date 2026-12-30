@@ -7256,6 +7256,16 @@
               "road": "US-40 / EAST AVENUE",
               "line": "ovs:47eeaa93-ab72-4e9a-a4c2-0742b15725e4 freight tracks=1 day=0 night=0 trains=read mph=20 speed=read op=SLRS",
               "matched": "ref US-40, and the map's level crossing ovc:d372cc6d-d5c0-463a-a8b8-2fc5e7a437d4 by way 11757436; position derived from the map's level crossing (OpenStreetMap node 3190500695) 1 m from the record and 1 m from the leg's line: the leg's line crosses the map's track 1 m from the node, at 95 degrees, since the federal track is drawn off here"
+            },
+            {
+              "at_mi": 33.9,
+              "id": "fra:586343B",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 89.9,
+              "road": "LS / ELMER STREET",
+              "line": "ovs:e59e27a9-9dab-45fb-8e1e-1d1e20ba49a6:0 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read traffic_kind=assumed traffic_confidence=high",
+              "matched": "name ELMER ST, the road the leg's archived line follows here (road_followed), and the map's level crossing ovc:679bedae-70a7-436c-bb9f-724554ac93ef by name ELMER ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -11353,6 +11363,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 4.85,
+              "id": "fra:361307G",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 91.8,
+              "road": "LS / PAINE AVE",
+              "line": "ovs:89512b50-fd91-414d-9b99-0d7a263cae3d freight tracks=1 day=1 night=0 trains=read mph=10 speed=read traffic_kind=assumed traffic_confidence=high",
+              "matched": "name PAINE AVE, the road the leg's archived line follows here (road_followed), and the map's level crossing ovc:95776839-cfa1-4e68-9f65-d94b37808f28 by name PAINE AVE, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "5.14 fra:960446F over 147.8 ovs:89512b50-fd91-414d-9b99-0d7a263cae3d freight tracks=3 day=2 night=2 trains=read mph=30 speed=read traffic_kind=assumed traffic_confidence=high",
             "40.14 ovx:c818bc48-3852-43ff-b6c0-83196dd76833:dacaadea-ffe7-47e0-9ff0-07d3a2eb9241 under 45.8 ovs:c818bc48-3852-43ff-b6c0-83196dd76833:2 shared tracks=2 day=12 night=15 trains=derived mph=70 speed=read passenger=5 passenger_kind=derived",
@@ -24559,6 +24581,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 57.25,
+              "id": "fra:516038A",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 94.1,
+              "road": "CR-606 / HAMILTON AVENUE",
+              "line": "ovs:10da2c4f-3538-4248-950e-0fd4698ea30d:2 passenger_only tracks=2 day=69 night=18 trains=read mph=20 speed=read passenger=87 passenger_kind=read traffic_conflict=locomotive_freight traffic_kind=derived",
+              "matched": "name HAMILTON AVE, the road the leg's archived line follows here (road_followed), and the map's level crossing ovc:cdf9624a-9b88-46b3-9ecb-2dc8bf7f49a9 by name HAMILTON AVE, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "1.99 ovx:230cbf8a-2adb-4088-9761-21d9daac3131:01898e9c-ac26-4dff-9986-174b3c9c4967 under 26.4 ovs:230cbf8a-2adb-4088-9761-21d9daac3131 shared tracks=6 day=3 night=3 trains=assumed mph=45 speed=read op=Amtrak",
             "2.07 ovx:13696e69-2d9c-4e0a-b1e5-0e700481bc02:abbe40ae-c6b6-44bd-ad31-f4d371ff0324 under 39.1 ovs:13696e69-2d9c-4e0a-b1e5-0e700481bc02 freight tracks=2 day=1 night=0 trains=assumed mph=10 speed=assumed traffic_kind=assumed op=Amtrak",
@@ -30309,6 +30343,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 43.25,
+              "id": "fra:516038A",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 94.0,
+              "road": "CR-606 / HAMILTON AVENUE",
+              "line": "ovs:10da2c4f-3538-4248-950e-0fd4698ea30d:2 passenger_only tracks=2 day=69 night=18 trains=read mph=20 speed=read passenger=87 passenger_kind=read traffic_conflict=locomotive_freight traffic_kind=derived",
+              "matched": "name HAMILTON AVE, the road the leg's archived line follows here (road_followed), and the map's level crossing ovc:cdf9624a-9b88-46b3-9ecb-2dc8bf7f49a9 by name HAMILTON AVE, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "41.79 fra:960572A under 29.5 ovs:10da2c4f-3538-4248-950e-0fd4698ea30d:0 freight tracks=1 day=2 night=2 trains=read mph=25 speed=read traffic_conflict=locomotive_shared traffic_kind=assumed"
           ],
@@ -35344,6 +35390,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.75,
+              "id": "fra:516038A",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 93.9,
+              "road": "CR-606 / HAMILTON AVENUE",
+              "line": "ovs:10da2c4f-3538-4248-950e-0fd4698ea30d:2 passenger_only tracks=2 day=69 night=18 trains=read mph=20 speed=read passenger=87 passenger_kind=read traffic_conflict=locomotive_freight traffic_kind=derived",
+              "matched": "name HAMILTON AVE, the road the leg's archived line follows here (road_followed), and the map's level crossing ovc:cdf9624a-9b88-46b3-9ecb-2dc8bf7f49a9 by name HAMILTON AVE, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "2.48 ovx:10da2c4f-3538-4248-950e-0fd4698ea30d:9e04ced3-da5e-480c-a3b6-b6328bf5538d under 51.8 ovs:10da2c4f-3538-4248-950e-0fd4698ea30d:0 shared tracks=2 day=10 night=10 trains=assumed mph=65 speed=read traffic_kind=assumed",
             "4.24 ovx:10da2c4f-3538-4248-950e-0fd4698ea30d:d4e39602-fd64-4056-994b-1234fbedbc84 under 130.5 ovs:10da2c4f-3538-4248-950e-0fd4698ea30d:0 shared tracks=2 day=10 night=10 trains=assumed mph=65 speed=read traffic_kind=assumed",
@@ -39239,6 +39297,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.07,
+              "id": "fra:586341M",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 90.4,
+              "road": "LS / WOOD STREET",
+              "line": "ovs:e59e27a9-9dab-45fb-8e1e-1d1e20ba49a6:0 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read traffic_kind=assumed traffic_confidence=high",
+              "matched": "name WOOD ST, the road the leg's archived line follows here (road_followed), and the map's level crossing ovc:059e788a-8bd9-4015-b7e7-a4e2ed050758 by name WOOD ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "8.21 ovx:e59e27a9-9dab-45fb-8e1e-1d1e20ba49a6:9e0962d0-8473-4b8d-a334-375eab245fc8 under 86 ovs:e59e27a9-9dab-45fb-8e1e-1d1e20ba49a6:0 freight tracks=1 day=1 night=0 trains=assumed mph=10 speed=read traffic_kind=assumed traffic_confidence=high",
             "12.11 ovx:e59e27a9-9dab-45fb-8e1e-1d1e20ba49a6:1f5b2778-f6a7-49a6-ac2c-3dccae0c3470 under 144.2 ovs:e59e27a9-9dab-45fb-8e1e-1d1e20ba49a6:1 freight tracks=1 day=1 night=0 trains=assumed mph=10 speed=read traffic_kind=assumed traffic_confidence=high"
@@ -40445,6 +40515,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.44,
+              "id": "fra:172166D",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 94.3,
+              "road": "ST-47 / DELSEA DRIVE",
+              "line": "ovs:2d15abd0-0889-4a1c-9b68-12b572f51136 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read traffic_confidence=high",
+              "matched": "ref ST-47, the road the leg's archived line follows here (road_followed), and the map's level crossing ovc:e1be7b62-ed86-4437-ac7f-7cd147572bf3 by ref ST-47, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "3.36 fra:960574N under 85.9 ovs:d3031d72-73cf-4271-89cd-f9eae5bd0374:0 freight tracks=1 day=2 night=2 trains=read mph=45 speed=read traffic_confidence=high",
             "23.78 fra:960576C over 112.3 ovs:1d4cb6dc-a361-49f4-a79d-b464d6a7f23e freight tracks=1 day=2 night=2 trains=read mph=45 speed=read traffic_kind=assumed traffic_confidence=high",

@@ -10779,6 +10779,28 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 495.24,
+              "id": "fra:244861C",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 44.0,
+              "road": "SH 14C / East Mulberry Road",
+              "line": "narn:371649 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=GWR",
+              "matched": "ref ST-14, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 496.59,
+              "id": "fra:244639F",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 90.1,
+              "road": "FAU5050 / W MOUNTAIN AVE",
+              "line": "narn:354332 freight tracks=1 day=2 night=1 trains=read mph=20 speed=read op=BNSF",
+              "matched": "name W MOUNTAIN AVE, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "120 fra:104165M under 143.2 narn:310027 freight tracks=1 day=5 night=5 trains=read mph=45 speed=read op=BNSF",
             "126.25 fra:103876D under 45.3 narn:310031 freight tracks=1 day=5 night=4 trains=read mph=45 speed=read op=BNSF",

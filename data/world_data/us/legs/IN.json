@@ -448,6 +448,48 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 4.86,
+              "id": "fra:538921Y",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 139.2,
+              "road": "CR 180 / CR 100S",
+              "line": "narn:494170 freight tracks=2 day=4 night=1 trains=read mph=60 speed=read op=CSXT",
+              "matched": "by the map: its level crossing, 3 m from the row and 0 m from the leg's line, is on /East 100 South, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is CR 180 / CR 100S, the leg is on ST-67"
+            },
+            {
+              "at_mi": 24.09,
+              "id": "fra:537497D",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 130.0,
+              "road": "LS / HOYT AVENUE",
+              "line": "narn:491045 freight tracks=1 day=1 night=1 trains=read mph=15 speed=read op=NS",
+              "matched": "by the map: its level crossing, 4 m from the row and 0 m from the leg's line, is on /South Hoyt Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is LS / HOYT AVENUE, the leg is on ST-67"
+            },
+            {
+              "at_mi": 24.28,
+              "id": "fra:538899N",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 76.1,
+              "road": "CITY ST / LIBERTY STREET",
+              "line": "narn:494445 freight tracks=2 day=4 night=2 trains=read mph=30 speed=read op=CSXT",
+              "matched": "by the map: its level crossing, 0 m from the row and 0 m from the leg's line, is on /South Liberty Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is CITY ST / LIBERTY STREET, the leg is on ST-67"
+            },
+            {
+              "at_mi": 24.35,
+              "id": "fra:477180U",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 100.8,
+              "road": "LS / LIBERTY STREET",
+              "line": "narn:495814 freight tracks=1 day=2 night=3 trains=read mph=40 speed=read op=NS",
+              "matched": "by the map: its level crossing, 12 m from the row and 0 m from the leg's line, is on /South Liberty Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is LS / LIBERTY STREET, the leg is on ST-67"
+            }
+          ],
           "beside": [
             "0.45 4.7 right 522 | narn:494170 freight tracks=2 day=4 night=1 trains=derived mph=60 speed=derived op=CSXT | 0.55 gates sounded; 0.64 lights sounded; 0.7 gates sounded; 0.79 gates sounded; 0.87 gates sounded; 0.96 gates sounded; 1.19 lights sounded; 1.27 lights sounded; 1.34 lights sounded; 1.57 gates sounded; 1.97 lights sounded; 2.15 lights sounded; 2.73 gates sounded; 2.74 gates sounded; 3.37 passive sounded; 3.58 passive sounded; 3.94 gates sounded",
             "4.9 9.6 left 124 | narn:494170 freight tracks=2 day=4 night=1 trains=derived mph=60 speed=derived op=CSXT | 5.4 gates sounded; 7.05 gates sounded; 8.47 gates sounded"
@@ -3880,6 +3922,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 118.45,
+              "id": "fra:342869B",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 145.9,
+              "road": "LS / DIVISION STREET",
+              "line": "narn:500197 out_of_use tracks=1 day=0 night=0 trains=read mph=10 speed=assumed conflict=osm_way_1298949185_railway_disused op=CSXT",
+              "matched": "name DIVISION ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "58.04 fra:936059C under 84.9 narn:495184 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CSXT",
             "86.49 fra:960118N under 75.7 narn:500121 freight tracks=1 day=4 night=6 trains=read mph=50 speed=read op=NS",
@@ -6349,6 +6403,16 @@
               "road": "CS-1838 / EAST FOURTH ST",
               "line": "narn:456702 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CSXT",
               "matched": "name E 4TH ST"
+            },
+            {
+              "at_mi": 120.1,
+              "id": "fra:296543J",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 61.6,
+              "road": "CS-1837 / EAST SECOND ST",
+              "line": "narn:456781 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CSXT",
+              "matched": "name E 2ND ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -9544,6 +9608,38 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 83.16,
+              "id": "fra:342400M",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 150.4,
+              "road": "SR 61 / NORTH SIXTH STREET",
+              "line": "narn:495012 freight tracks=1 day=3 night=6 trains=read mph=25 speed=read op=CSXT",
+              "matched": "by the map: its level crossing, 1 m from the row and 1 m from the leg's line, is on US 41 Business/North 6th Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is SR 61 / NORTH SIXTH STREET, the leg is on I-69, US-41 BUS"
+            },
+            {
+              "at_mi": 83.31,
+              "id": "fra:155927E",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 78.5,
+              "road": "CITY ST / 6TH ST",
+              "line": "narn:496766 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read op=CSXT",
+              "matched": "by the map: its level crossing, 4 m from the row and 1 m from the leg's line, is on US 41 Business/North 6th Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is CITY ST / 6TH ST, the leg is on I-69, US-41 BUS"
+            },
+            {
+              "at_mi": 83.38,
+              "id": "fra:152804H",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 50.4,
+              "road": "CITY ST / 6TH ST",
+              "line": "narn:506514 freight tracks=1 day=1 night=0 trains=read mph=25 speed=read op=CSXT",
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on US 41 Business/North 6th Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is CITY ST / 6TH ST, the leg is on I-69, US-41 BUS"
+            }
+          ],
           "separations": [
             "58.56 fra:936060W under 56.9 narn:495184 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CSXT",
             "65.74 fra:969563G under 106.1 narn:491889 freight tracks=1 day=1 night=2 trains=read mph=20 speed=read op=ISRR",
@@ -18519,6 +18615,16 @@
               "road": "US 30 / US 30",
               "line": "narn:522762 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CKIN",
               "matched": "ref US-30"
+            },
+            {
+              "at_mi": 131.27,
+              "id": "fra:522786K",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.9,
+              "road": "CITY ST / ML KING",
+              "line": "narn:494144 freight tracks=1 day=2 night=0 trains=read mph=40 speed=read op=CSXT",
+              "matched": "by the map: its level crossing, 5 m from the row and 1 m from the leg's line, is on /Martin Luther King Drive, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is CITY ST / ML KING, the leg is on US-30"
             }
           ],
           "separations": [
@@ -24893,6 +24999,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 65.87,
+              "id": "fra:532710G",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.4,
+              "road": "L / NORTH MAIN STREET",
+              "line": "narn:400018 freight tracks=1 day=5 night=5 trains=read mph=40 speed=read op=CFE",
+              "matched": "name N MAIN ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "4 fra:478217K under 143.2 narn:494991 freight tracks=2 day=14 night=14 trains=read mph=50 speed=read op=NS"
           ],
@@ -62256,6 +62374,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 74.85,
+              "id": "fra:373605R",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 91.2,
+              "road": "US 41 / 3RD ST / US 41",
+              "line": "narn:492571 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=INRD",
+              "matched": "ref US-41, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 75.08,
               "id": "fra:542310R",
               "warning": "lights",
@@ -63066,6 +63194,32 @@
             "deck_read_share": 1.0,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-23; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 42.84,
+              "id": "fra:873119G",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 88.9,
+              "road": "CS / SOUTH STREET",
+              "line": "narn:495683 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=NS",
+              "matched": "name S ST, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 43.12,
+              "id": "fra:873120B",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 88.8,
+              "road": "CITY / SOUTH ST",
+              "line": "narn:496130 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=NS",
+              "matched": "name S ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -66470,6 +66624,28 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.89,
+              "id": "fra:873120B",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 72.4,
+              "road": "CITY / SOUTH ST",
+              "line": "narn:496130 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=NS",
+              "matched": "name S ST, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 1.17,
+              "id": "fra:873119G",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 88.8,
+              "road": "CS / SOUTH STREET",
+              "line": "narn:495683 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=NS",
+              "matched": "name S ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "6.66 fra:474792F under 105.3 narn:494818 freight tracks=1 day=4 night=2 trains=read mph=49 speed=read op=NS",
             "35.72 fra:535685L over 54.5 narn:507281 freight tracks=1 day=1 night=0 trains=derived mph=25 speed=read op=CSXT",
@@ -71124,6 +71300,16 @@
         },
         "rail": {
           "crossings": [
+            {
+              "at_mi": 2.0,
+              "id": "fra:879204S",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 110.4,
+              "road": "LS / MCGALLIARD ROAD",
+              "line": "narn:491042 freight tracks=1 day=13 night=10 trains=read mph=60 speed=read op=NS",
+              "matched": "by the map: its level crossing, 5 m from the row and 14 m from the leg's line, is on /East McGalliard Road, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is LS / MCGALLIARD ROAD, the leg is on US-27"
+            },
             {
               "at_mi": 57.1,
               "id": "fra:261736J",
@@ -81757,6 +81943,16 @@
               "road": "US 20 / LINCOLN WAY W",
               "line": "narn:507169 passenger_only tracks=1 day=9 night=9 trains=read mph=35 speed=read passenger=18 passenger_kind=read split=assumed traffic_conflict=narn_shared op=NICD",
               "matched": "by the map: its level crossing, 5 m from the row and 0 m from the leg's line, is on US 20 Business/Lincolnway West; road_text_disagrees: no text: the row's road is US 20 / LINCOLN WAY W, the leg is on I-196, US-20 BUS"
+            },
+            {
+              "at_mi": 113.97,
+              "id": "fra:235025W",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 70.9,
+              "road": "CITY / WEALTHY ST",
+              "line": "narn:496864 shared tracks=2 day=2 night=1 trains=read mph=10 speed=read passenger=1 passenger_kind=read op=CSXT",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /Wealthy Street Southwest, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is CITY / WEALTHY ST, the leg is on I-196"
             }
           ],
           "separations": [
@@ -85320,7 +85516,7 @@
               "angle_deg": 50.3,
               "road": "CITY ST / 6TH ST",
               "line": "narn:506514 freight tracks=1 day=1 night=0 trains=read mph=25 speed=read op=CSXT",
-              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on US 41 Business/North 6th Street, a variant of the leg's route, its node 0 m from the leg's line; road_text_disagrees: no text: the row's road is CITY ST / 6TH ST, the leg is on US-41"
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on US 41 Business/North 6th Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is CITY ST / 6TH ST, the leg is on US-41, US-41 BUS"
             },
             {
               "at_mi": 0.68,
@@ -85330,7 +85526,7 @@
               "angle_deg": 78.4,
               "road": "CITY ST / 6TH ST",
               "line": "narn:496766 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read op=CSXT",
-              "matched": "by the map: its level crossing, 4 m from the row and 0 m from the leg's line, is on US 41 Business/North 6th Street, a variant of the leg's route, its node 0 m from the leg's line; road_text_disagrees: no text: the row's road is CITY ST / 6TH ST, the leg is on US-41"
+              "matched": "by the map: its level crossing, 4 m from the row and 0 m from the leg's line, is on US 41 Business/North 6th Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is CITY ST / 6TH ST, the leg is on US-41, US-41 BUS"
             },
             {
               "at_mi": 0.83,
@@ -85340,7 +85536,7 @@
               "angle_deg": 150.2,
               "road": "SR 61 / NORTH SIXTH STREET",
               "line": "narn:495012 freight tracks=1 day=3 night=6 trains=read mph=25 speed=read op=CSXT",
-              "matched": "by the map: its level crossing, 1 m from the row and 2 m from the leg's line, is on US 41 Business/North 6th Street, a variant of the leg's route, its node 2 m from the leg's line; road_text_disagrees: no text: the row's road is SR 61 / NORTH SIXTH STREET, the leg is on US-41"
+              "matched": "by the map: its level crossing, 1 m from the row and 2 m from the leg's line, is on US 41 Business/North 6th Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is SR 61 / NORTH SIXTH STREET, the leg is on US-41, US-41 BUS"
             },
             {
               "at_mi": 30.24,

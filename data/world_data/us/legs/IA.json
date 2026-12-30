@@ -977,6 +977,26 @@
               "road": "US 69 / Main Street/US 69",
               "line": "narn:361941 freight tracks=1 day=1 night=0 trains=read mph=25 speed=read op=UP",
               "matched": "ref US-69"
+            },
+            {
+              "at_mi": 55.93,
+              "id": "fra:307366R",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 102.3,
+              "road": "P 59 / QUAIL AVE",
+              "line": "narn:363774 freight tracks=1 day=2 night=2 trains=read mph=50 speed=read op=CN",
+              "matched": "name QUAIL AVE, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 59.73,
+              "id": "fra:271579V",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 124.7,
+              "road": "LOCAL / SOUTH 25TH STREET",
+              "line": "narn:367900 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read op=UP",
+              "matched": "name S 25TH ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -6995,6 +7015,28 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 77.07,
+              "id": "fra:840192M",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 89.1,
+              "road": "LS-99 / S CAPITOL ST",
+              "line": "narn:529705 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CIC",
+              "matched": "name S CAPITOL ST, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 77.31,
+              "id": "fra:606878H",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 91.0,
+              "road": "LOCAL / DUBUQUE STREET",
+              "line": "narn:528935 freight tracks=1 day=3 night=3 trains=read mph=25 speed=read op=IAIS",
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on /South Dubuque Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is LOCAL / DUBUQUE STREET, the leg is on US-218"
+            }
+          ],
           "separations": [
             "0.37 fra:919719S under 129.1 narn:353483 shared tracks=1 day=6 night=6 trains=read mph=20 speed=read passenger=2 passenger_kind=read op=BNSF",
             "0.79 fra:063022Y under 78.8 narn:353483 shared tracks=1 day=6 night=6 trains=read mph=20 speed=read passenger=1 passenger_kind=derived op=BNSF",
@@ -20356,6 +20398,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.27,
+              "id": "fra:604341N",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 89.2,
+              "road": "LOCAL / WESTERN AVE",
+              "line": "narn:370376 freight tracks=1 day=6 night=2 trains=read mph=25 speed=read op=IAIS",
+              "matched": "name WESTERN AVE, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "6.43 fra:393010P under 148.8 narn:349659 freight tracks=1 day=0 night=0 trains=derived mph=1 speed=read op=CPKC",
             "21.07 fra:200119Y under 103.5 narn:346732 freight tracks=1 day=21 night=20 trains=read mph=70 speed=read op=UP",
@@ -24419,6 +24473,16 @@
               "matched": "ref ST-5"
             },
             {
+              "at_mi": 120.71,
+              "id": "fra:290051H",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 89.1,
+              "road": "FAU5127 / 9TH ST",
+              "line": "narn:510695 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CN",
+              "matched": "name 9TH ST, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 122.2,
               "id": "fra:290029V",
               "warning": "gates",
@@ -24426,7 +24490,7 @@
               "angle_deg": 71.0,
               "road": "ILL251 / KISHWAUKEE ST",
               "line": "narn:511544 freight tracks=1 day=7 night=4 trains=read mph=25 speed=read op=CN",
-              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on IL 251/Kishwaukee Street; road_text_disagrees: no text: the row's road is ILL251 / KISHWAUKEE ST (name KISHWAUKEE ST reaches this mile only across a gap in the leg's way list), the leg is on I-88, ST-251"
+              "matched": "name KISHWAUKEE ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -37356,6 +37420,28 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 4.57,
+              "id": "fra:903404R",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 62.9,
+              "road": "LOCAL / PARK AVENUE",
+              "line": "narn:363834 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=UP",
+              "matched": "name PARK AVE, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 4.68,
+              "id": "fra:922305U",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 107.2,
+              "road": "LOCAL / PARK AVENUE",
+              "line": "narn:358625 freight tracks=1 day=3 night=0 trains=read mph=30 speed=read op=UP",
+              "matched": "name PARK AVE, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "1.03 fra:603732E under 63.2 narn:368522 freight tracks=1 day=3 night=1 trains=read mph=25 speed=read op=IAIS",
             "45.69 fra:074072H over 75.9 narn:356366 shared tracks=1 day=10 night=10 trains=read mph=79 speed=read passenger=2 passenger_kind=read op=BNSF",
@@ -49711,7 +49797,7 @@
               "angle_deg": 56.5,
               "road": "61-USH / ELM ST",
               "line": "narn:508709 freight tracks=1 day=1 night=1 trains=read mph=25 speed=read op=WSOR",
-              "matched": "by the map: its level crossing, 2 m from the row and 4 m from the leg's line, is on US 61;WI 133/Elm Street; road_text_disagrees: no text: the row's road is 61-USH / ELM ST, the leg is on US-61"
+              "matched": "name ELM ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -56151,6 +56237,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.22,
+              "id": "fra:196626W",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 98.3,
+              "road": "LOCAL / 6th Avenue South",
+              "line": "narn:374073 freight tracks=1 day=2 night=1 trains=read mph=25 speed=read op=UP",
+              "matched": "name 6TH AVE S, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "1.24 fra:307381T under 91.2 narn:361447 freight tracks=1 day=2 night=2 trains=read mph=25 speed=read op=CN",
             "2.91 fra:196549Y over 57.5 narn:366018 freight tracks=1 day=2 night=1 trains=read mph=49 speed=read op=UP",
@@ -57872,6 +57970,16 @@
         ],
         "rail": {
           "crossings": [
+            {
+              "at_mi": 0.22,
+              "id": "fra:196626W",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 97.6,
+              "road": "LOCAL / 6th Avenue South",
+              "line": "narn:374073 freight tracks=1 day=2 night=1 trains=read mph=25 speed=read op=UP",
+              "matched": "name 6TH AVE S, the road the leg's archived line follows here (road_followed)"
+            },
             {
               "at_mi": 28.78,
               "id": "fra:176074E",
@@ -59886,6 +59994,56 @@
         ],
         "rail": {
           "crossings": [
+            {
+              "at_mi": 0.28,
+              "id": "fra:271580P",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 38.0,
+              "road": "LOCAL / 8TH AVENUE SOUTH",
+              "line": "narn:367900 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP",
+              "matched": "name 8TH AVE S, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 1.52,
+              "id": "fra:271592J",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 126.5,
+              "road": "LOCAL / South 32nd Street",
+              "line": "narn:355743 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP",
+              "matched": "name S 32ND ST, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 1.74,
+              "id": "fra:200941X",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 90.1,
+              "road": "LOCAL / PARAGON AVE",
+              "line": "narn:365639 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP",
+              "matched": "name PARAGON AVE, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 2.55,
+              "id": "fra:271600Y",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 93.0,
+              "road": "LOCAL / MILL ROAD",
+              "line": "narn:365639 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP",
+              "matched": "name MILL RD, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 2.92,
+              "id": "fra:307370F",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 102.1,
+              "road": "RD / MILL RD",
+              "line": "narn:351785 freight tracks=1 day=2 night=2 trains=read mph=50 speed=read op=CN",
+              "matched": "name MILL RD, the road the leg's archived line follows here (road_followed)"
+            },
             {
               "at_mi": 91.28,
               "id": "fra:201861H",
@@ -62076,6 +62234,28 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.22,
+              "id": "fra:196626W",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 98.1,
+              "road": "LOCAL / 6th Avenue South",
+              "line": "narn:374073 freight tracks=1 day=2 night=1 trains=read mph=25 speed=read op=UP",
+              "matched": "name 6TH AVE S, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 116.74,
+              "id": "fra:064031B",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 89.4,
+              "road": "Not Yet Reported by State / 6TH STREET",
+              "line": "narn:361741 freight tracks=1 day=0 night=0 trains=read mph=20 speed=read op=BNSF",
+              "matched": "name 6TH ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "1.24 fra:307381T under 91.1 narn:361447 freight tracks=1 day=2 night=2 trains=read mph=25 speed=read op=CN",
             "7.87 fra:924256G over 100.1 narn:353117 freight tracks=1 day=2 night=2 trains=derived mph=30 speed=read op=UP",
@@ -63908,6 +64088,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.27,
+              "id": "fra:271579V",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 124.8,
+              "road": "LOCAL / SOUTH 25TH STREET",
+              "line": "narn:367900 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read op=UP",
+              "matched": "name S 25TH ST, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 4.08,
               "id": "fra:307366R",
               "warning": "gates",
@@ -63915,7 +64105,7 @@
               "angle_deg": 102.3,
               "road": "P 59 / QUAIL AVE",
               "line": "narn:363774 freight tracks=1 day=2 night=2 trains=read mph=50 speed=read op=CN",
-              "matched": "by the map: its level crossing, 2 m from the row and 4 m from the leg's line, is on US 20 Business/Quail Avenue, a variant of the leg's route, its node 4 m from the leg's line; road_text_disagrees: no text: the row's road is P 59 / QUAIL AVE, the leg is on US-20"
+              "matched": "name QUAIL AVE, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -79800,6 +79990,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 88.47,
+              "id": "fra:603717C",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 92.1,
+              "road": "LOCAL / SW 2ND ST",
+              "line": "narn:361138 freight tracks=1 day=4 night=1 trains=read mph=25 speed=read op=IAIS",
+              "matched": "by the map: its level crossing, 3 m from the row and 0 m from the leg's line, is on /Southwest 2nd Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is LOCAL / SW 2ND ST, the leg is on ST-5"
+            }
+          ],
           "separations": [
             "3.45 fra:375788T under 54.8 narn:536768 freight tracks=1 day=0 night=0 trains=derived mph=1 speed=read op=CPKC",
             "27.49 fra:924192X under 90.1 narn:359502 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=read op=UP",

@@ -15979,6 +15979,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 92.78,
+              "id": "fra:344240H",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 105.3,
+              "road": "KY-2155 / BRECKENRIDGE ST",
+              "line": "narn:452540 freight tracks=1 day=0 night=1 trains=read mph=25 speed=read op=CSXT",
+              "matched": "ref ST-2155, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "0.99 fra:343565N under 112.4 narn:535057 freight tracks=1 day=8 night=9 trains=read mph=40 speed=read op=CSXT",
             "4.83 fra:343572Y under 106.5 narn:459134 freight tracks=1 day=8 night=8 trains=read mph=60 speed=read op=CSXT",
@@ -43697,6 +43709,36 @@
               "road": "US 150 / US 150",
               "line": "narn:496071 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CSXT",
               "matched": "ref US-150"
+            },
+            {
+              "at_mi": 113.16,
+              "id": "fra:342400M",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 150.4,
+              "road": "SR 61 / NORTH SIXTH STREET",
+              "line": "narn:495012 freight tracks=1 day=3 night=6 trains=read mph=25 speed=read op=CSXT",
+              "matched": "by the map: its level crossing, 1 m from the row and 1 m from the leg's line, is on US 41 Business/North 6th Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is SR 61 / NORTH SIXTH STREET, the leg is on US-150, US-41 BUS"
+            },
+            {
+              "at_mi": 113.31,
+              "id": "fra:155927E",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 78.1,
+              "road": "CITY ST / 6TH ST",
+              "line": "narn:496766 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read op=CSXT",
+              "matched": "by the map: its level crossing, 4 m from the row and 1 m from the leg's line, is on US 41 Business/North 6th Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is CITY ST / 6TH ST, the leg is on US-150, US-41 BUS"
+            },
+            {
+              "at_mi": 113.38,
+              "id": "fra:152804H",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 50.1,
+              "road": "CITY ST / 6TH ST",
+              "line": "narn:506514 freight tracks=1 day=1 night=0 trains=read mph=25 speed=read op=CSXT",
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on US 41 Business/North 6th Street, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is CITY ST / 6TH ST, the leg is on US-150, US-41 BUS"
             }
           ],
           "separations": [
@@ -52304,6 +52346,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 36.45,
+              "id": "fra:342869B",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 146.2,
+              "road": "LS / DIVISION STREET",
+              "line": "narn:500197 out_of_use tracks=1 day=0 night=0 trains=read mph=10 speed=assumed conflict=osm_way_1298949185_railway_disused op=CSXT",
+              "matched": "name DIVISION ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "20.79 fra:874885E under 96.5 narn:507302 freight tracks=1 day=2 night=1 trains=read mph=10 speed=derived op=NS",
             "36.56 fra:938117C under 57 narn:500197 out_of_use tracks=1 day=0 night=0 trains=derived mph=10 speed=assumed conflict=osm_way_1298949185_railway_disused op=CSXT"
@@ -54421,6 +54475,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 2.25,
+              "id": "fra:297218R",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 83.8,
+              "road": "US-60 / WAYNE SULLIVAN DR",
+              "line": "narn:474469 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=PAL",
+              "matched": "name WAYNE SULLIVAN DR, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "31.11 fra:925631H under 135.8 narn:456147 freight tracks=1 day=2 night=4 trains=derived mph=35 speed=derived op=PAL"
           ],
@@ -57959,6 +58025,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 2.24,
+              "id": "fra:297218R",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 83.4,
+              "road": "US-60 / WAYNE SULLIVAN DR",
+              "line": "narn:474469 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=PAL",
+              "matched": "name WAYNE SULLIVAN DR, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "30.97 fra:925631H under 135.7 narn:456147 freight tracks=1 day=2 night=4 trains=derived mph=35 speed=derived op=PAL",
             "71.7 fra:345308X under 47.4 narn:460572 freight tracks=1 day=14 night=14 trains=read mph=45 speed=read op=CSXT",

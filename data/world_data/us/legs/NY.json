@@ -59366,6 +59366,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 46.94,
+              "id": "fra:524137T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 75.9,
+              "road": "PA 5A / EAST 6TH STREET",
+              "line": "narn:384705 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CSXT",
+              "matched": "name E 6TH ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "46.05 fra:471889S over 124 narn:384761 freight tracks=1 day=8 night=5 trains=read mph=40 speed=read op=NS",
             "46.27 fra:928668H under 144.2 narn:384705 shared tracks=1 day=26 night=26 trains=read mph=79 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_freight op=CSXT"
@@ -61920,6 +61932,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 33.15,
+              "id": "fra:505735F",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 154.5,
+              "road": "PA 666 / Main Street",
+              "line": "narn:395710 freight tracks=1 day=1 night=1 trains=read mph=25 speed=read op=BPRR",
+              "matched": "ref ST-666, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 62.07,
               "id": "fra:148641U",
               "warning": "gates",
@@ -61928,6 +61950,16 @@
               "road": "SR 0948 / Montmorenci Road",
               "line": "narn:392164 freight tracks=1 day=2 night=2 trains=read mph=30 speed=read op=BPRR",
               "matched": "ref ST-948"
+            },
+            {
+              "at_mi": 83.37,
+              "id": "fra:528235X",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 104.1,
+              "road": "SR 0153 / Hooverstown Rd",
+              "line": "narn:395099 freight tracks=1 day=1 night=1 trains=read mph=30 speed=read op=BPRR",
+              "matched": "ref ST-153, the road the leg's archived line follows here (road_followed)"
             },
             {
               "at_mi": 108.11,

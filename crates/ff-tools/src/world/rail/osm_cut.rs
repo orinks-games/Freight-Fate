@@ -397,6 +397,63 @@ pub fn read_node_road_lines(dir: &Path) -> Result<HashMap<i64, Vec<NodeRoad>>> {
     Ok(map)
 }
 
+/// A road way near a level crossing on a leg's line: its `[ref, name]`,
+/// its `highway` tag and its points (`roads-near.osm.pbf`, `follow.rs`).
+#[derive(Debug, Clone)]
+pub struct NearRoad {
+    pub road: [String; 2],
+    pub highway: String,
+    pub pts: Vec<(f64, f64)>,
+}
+
+/// Every road way in the cut's `roads-near.osm.pbf`: the ways within a
+/// few hundred metres of each level crossing a leg's line passes, cut with
+/// their nodes (`osmium extract -s complete_ways`). `None` where the cut
+/// has no such file (a cut made before 2026-12-30 17:30 UTC).
+pub fn read_near_roads(dir: &Path) -> Result<Option<Vec<NearRoad>>> {
+    let path = dir.join("roads-near.osm.pbf");
+    if !path.exists() {
+        return Ok(None);
+    }
+    let items = each_block(&path, items)?;
+    let mut coords: HashMap<i64, (f64, f64)> = HashMap::new();
+    let mut ways: Vec<CutWay> = Vec::new();
+    for it in items {
+        match it {
+            Item::Node(id, lat, lon, _) => {
+                coords.insert(id, (lat, lon));
+            }
+            Item::Way(w) => ways.push(w),
+        }
+    }
+    let mut out = Vec::new();
+    for w in ways {
+        let tag = |key: &str| {
+            w.tags
+                .iter()
+                .find(|(k, _)| k == key)
+                .map_or(String::new(), |(_, v)| v.clone())
+        };
+        let highway = tag("highway");
+        if highway.is_empty() {
+            continue;
+        }
+        let pts: Vec<(f64, f64)> = w
+            .refs
+            .iter()
+            .filter_map(|r| coords.get(r).copied())
+            .collect();
+        if pts.len() >= 2 {
+            out.push(NearRoad {
+                road: [tag("ref"), tag("name")],
+                highway,
+                pts,
+            });
+        }
+    }
+    Ok(Some(out))
+}
+
 /// Why a railway way's own tags say it runs no trains, or "".
 pub fn track_screen(tags: &[(String, String)]) -> String {
     let get = |key: &str| tags.iter().find(|(k, _)| k == key).map(|(_, v)| v.as_str());

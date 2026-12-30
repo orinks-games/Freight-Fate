@@ -10002,6 +10002,16 @@
               "matched": "ref US-151"
             },
             {
+              "at_mi": 71.34,
+              "id": "fra:177313F",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 54.9,
+              "road": "151-USH / EAST WASHINGTON AVENUE",
+              "line": "narn:508907 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=WSOR",
+              "matched": "name E WASHINGTON AVE, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 71.56,
               "id": "fra:177841G",
               "warning": "gates",
@@ -10009,7 +10019,7 @@
               "angle_deg": 138.3,
               "road": "151-USH / EAST WASHINGTON AVENUE",
               "line": "narn:512889 freight tracks=1 day=3 night=3 trains=read mph=10 speed=read op=WSOR",
-              "matched": "by the map: its level crossing, 12 m from the row and 4 m from the leg's line, is on US 151/East Washington Avenue; road_text_disagrees: no text: the row's road is 151-USH / EAST WASHINGTON AVENUE, the leg is on US-151"
+              "matched": "name E WASHINGTON AVE, the road the leg's archived line follows here (road_followed)"
             },
             {
               "at_mi": 72.84,
@@ -10889,6 +10899,22 @@
             "deck_read_share": 0.0,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.78,
+              "id": "fra:690102V",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 133.6,
+              "road": "USH151 / MILITARY AVE",
+              "line": "narn:508442 freight tracks=1 day=12 night=12 trains=read mph=40 speed=read op=CN",
+              "matched": "by the map: its level crossing, 0 m from the row and 2 m from the leg's line, is on /South Military Road, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is USH151 / MILITARY AVE, the leg is on I-41"
+            }
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -23456,6 +23482,16 @@
               "matched": "name DOUSMAN ST"
             },
             {
+              "at_mi": 2.01,
+              "id": "fra:281407P",
+              "warning": "lights",
+              "horn": "quiet_zone",
+              "angle_deg": 50.4,
+              "road": "54-STH / UNIVERSITY AVE",
+              "line": "narn:508842 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=FOXY",
+              "matched": "name UNIVERSITY AVE, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 394.37,
               "id": "fra:235614L",
               "warning": "lights",
@@ -23464,6 +23500,16 @@
               "road": "LS / US 31",
               "line": "narn:496284 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CSXT",
               "matched": "ref US-31"
+            },
+            {
+              "at_mi": 422.29,
+              "id": "fra:235045H",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 88.3,
+              "road": "LS / FULTON STREET",
+              "line": "narn:497686 freight tracks=1 day=2 night=1 trains=read mph=10 speed=read op=CSXT",
+              "matched": "by the map: its level crossing, 0 m from the row and 0 m from the leg's line, is on /Fulton Street West, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is LS / FULTON STREET, the leg is on I-94"
             }
           ],
           "separations": [
@@ -25532,6 +25578,16 @@
         ],
         "rail": {
           "crossings": [
+            {
+              "at_mi": 9.46,
+              "id": "fra:181344L",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 122.9,
+              "road": "B-CTH / SUNSET BEACH RD",
+              "line": "narn:509760 freight tracks=1 day=5 night=3 trains=read mph=49 speed=read op=CN",
+              "matched": "by the map: its level crossing, 5 m from the row and 10 m from the leg's line, is on CTH B/School Lane, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is B-CTH / SUNSET BEACH RD, the leg is on US-141"
+            },
             {
               "at_mi": 43.25,
               "id": "fra:857633J",
@@ -33401,6 +33457,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.72,
+              "id": "fra:176843S",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 151.7,
+              "road": "TBD / 22ND AVENUE",
+              "line": "narn:509022 freight tracks=1 day=3 night=0 trains=read mph=10 speed=read op=UP",
+              "matched": "name 22ND AVE, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "0.26 fra:176651A over 98.4 narn:508363 shared tracks=2 day=13 night=9 trains=read mph=70 speed=read passenger=19 passenger_kind=read traffic_conflict=narn_freight op=UP",
             "4.19 fra:176894C under 94.9 narn:511328 freight tracks=1 day=2 night=2 trains=read mph=50 speed=read op=UP",
@@ -36217,6 +36285,16 @@
               "road": "ILL2 / S MAIN STREET",
               "line": "narn:517964 freight tracks=1 day=10 night=5 trains=read mph=25 speed=read op=CN",
               "matched": "name S MAIN ST"
+            },
+            {
+              "at_mi": 105.6,
+              "id": "fra:080060C",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.5,
+              "road": "ILL2 / S MAIN ST",
+              "line": "narn:518406 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=IR",
+              "matched": "name S MAIN ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -42375,6 +42453,16 @@
               "road": "21-STH / HWY 21",
               "line": "narn:517999 freight tracks=1 day=4 night=0 trains=read mph=40 speed=read op=CN",
               "matched": "bare number HWY-21"
+            },
+            {
+              "at_mi": 154.24,
+              "id": "fra:387462L",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 149.1,
+              "road": "SH-91 / CLAIRVILLE ROAD",
+              "line": "narn:509034 freight tracks=1 day=1 night=1 trains=read mph=25 speed=read op=WSOR",
+              "matched": "ref ST-91, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [
@@ -48544,6 +48632,16 @@
         },
         "rail": {
           "crossings": [
+            {
+              "at_mi": 1.36,
+              "id": "fra:391716F",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 91.7,
+              "road": "STH-151 / NORTH SHORE DRIVE",
+              "line": "narn:517600 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=WSOR",
+              "matched": "name N SHORE DR, the road the leg's archived line follows here (road_followed)"
+            },
             {
               "at_mi": 1.63,
               "id": "fra:177817F",
@@ -57018,6 +57116,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 62.24,
+              "id": "fra:690102V",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 133.3,
+              "road": "USH151 / MILITARY AVE",
+              "line": "narn:508442 freight tracks=1 day=12 night=12 trains=read mph=40 speed=read op=CN",
+              "matched": "by the map: its level crossing, 0 m from the row and 3 m from the leg's line, is on /South Military Road, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is USH151 / MILITARY AVE, the leg is on I-41"
+            }
+          ],
           "separations": [
             "4.3 fra:387251P over 40.2 narn:514879 freight tracks=1 day=0 night=2 trains=read mph=10 speed=read op=WSOR",
             "9.44 fra:178874X under 117.8 narn:508760 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=read op=UP",
@@ -68768,6 +68878,28 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 92.72,
+              "id": "fra:174597C",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 100.8,
+              "road": "FAU5166 / LANDSTROM ROAD",
+              "line": "narn:507513 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP",
+              "matched": "name LANDSTROM RD, the road the leg's archived line follows here (road_followed)"
+            },
+            {
+              "at_mi": 92.93,
+              "id": "fra:174596V",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 27.9,
+              "road": "ILL251 / North Second Street",
+              "line": "narn:507513 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=UP",
+              "matched": "name N 2ND ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "1.6 fra:391358Y under 98.5 narn:511878 freight tracks=1 day=26 night=10 trains=read mph=79 speed=read op=CPKC",
             "4.65 fra:177182E under 144.4 narn:514613 freight tracks=2 day=2 night=2 trains=read mph=40 speed=read op=UP",
@@ -72835,6 +72967,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 2.03,
+              "id": "fra:179802X",
+              "warning": "lights",
+              "horn": "quiet_zone",
+              "angle_deg": 90.0,
+              "road": "76-STH / JACKSON ST",
+              "line": "narn:508805 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CN",
+              "matched": "name JACKSON ST, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "13.48 fra:689920H under 121.4 narn:515931 freight tracks=1 day=12 night=12 trains=read mph=60 speed=read op=CN",
             "18.88 fra:181829G under 134.6 narn:514813 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=FOXY",
@@ -79323,6 +79467,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 64.0,
+              "id": "fra:281407P",
+              "warning": "lights",
+              "horn": "quiet_zone",
+              "angle_deg": 55.2,
+              "road": "54-STH / UNIVERSITY AVE",
+              "line": "narn:508842 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=FOXY",
+              "matched": "name UNIVERSITY AVE, the road the leg's archived line follows here (road_followed)"
+            },
+            {
               "at_mi": 65.91,
               "id": "fra:181308R",
               "warning": "gates",
@@ -79330,7 +79484,7 @@
               "angle_deg": 106.0,
               "road": "141-USH / DOUSMAN ST",
               "line": "narn:513743 freight tracks=1 day=2 night=2 trains=read mph=49 speed=read op=CN",
-              "matched": "by the map: its level crossing, 2 m from the row and 1 m from the leg's line, is on US 141/Dousman Street; road_text_disagrees: no text: the row's road is 141-USH / DOUSMAN ST, the leg is on I-43, US-141, ST-29"
+              "matched": "name DOUSMAN ST, the road the leg's archived line follows here (road_followed)"
             }
           ],
           "separations": [

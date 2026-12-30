@@ -11328,6 +11328,26 @@
               "road": "Hwy 16 / Hwy 16",
               "line": "narn:706567 freight tracks=1 day=1 night=1 trains=assumed mph=10 speed=read op=CPKC",
               "matched": "bare number HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 230.29,
+              "id": "tc:17865",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 95.9,
+              "road": "York Road",
+              "line": "narn:706762 freight tracks=1 day=0.75 night=0.75 trains=assumed mph=10 speed=read op=CN",
+              "matched": "by the map: its level crossing, 12 m from the row and 0 m from the leg's line, is on /York Road West, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is York Road, the leg is on HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 230.6,
+              "id": "tc:49486",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 88.2,
+              "road": "Industrial Rd",
+              "line": "narn:706642 freight tracks=1 day=0.05 night=0.05 trains=assumed mph=10 speed=read op=CN",
+              "matched": "by the map: its level crossing, 10 m from the row and 0 m from the leg's line, is on /Industrial Avenue, the road the leg's archived line follows here (road_followed); road_text_disagrees: no text: the row's road is Industrial Rd, the leg is on HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
             }
           ],
           "beside": [
@@ -17249,6 +17269,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 146.96,
+              "id": "fra:081297E",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 58.0,
+              "road": "US 2 / HWY 2  GATEWAY DR",
+              "line": "narn:300344 freight tracks=1 day=4 night=4 trains=read mph=20 speed=read op=BNSF",
+              "matched": "ref US-2, the road the leg's archived line follows here (road_followed)"
+            }
+          ],
           "separations": [
             "103.02 fra:081875G over 58.8 narn:525069 freight tracks=1 day=1 night=0 trains=read mph=25 speed=read op=BNSF",
             "126.41 fra:697419L under 91.6 narn:520360 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived op=NPR"
