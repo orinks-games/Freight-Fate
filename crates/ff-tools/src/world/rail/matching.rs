@@ -79,6 +79,12 @@ pub struct LineOut {
     pub speed_mph: f64,
     pub speed_kind: Confidence,
     pub operator: String,
+    /// Where on the track the record was looked at, `(lat, lon)`: the place
+    /// a second source is asked about. Not stored.
+    pub probe: (f64, f64),
+    /// A second source that says no trains run, for example
+    /// `osm_way_14102655_railway_disused`. Stored in the line string.
+    pub conflict: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -258,6 +264,8 @@ pub fn line_facts(seg: &Segment, at: Option<&Crossing>) -> LineOut {
         speed_mph,
         speed_kind,
         operator: seg.operator.clone().unwrap_or_default(),
+        probe: (0.0, 0.0),
+        conflict: None,
     }
 }
 
@@ -437,7 +445,8 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
             };
             hit.explained = true;
             let (at_mi, angle) = (hit.at_mi, hit.angle);
-            let line = line_facts(seg, Some(c));
+            let mut line = line_facts(seg, Some(c));
+            line.probe = (c.lat, c.lon);
             match c.position {
                 Position::AtGrade => {
                     if !c.may_block {
@@ -526,8 +535,9 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
         }
         last = Some(it.at_mi);
         if export.derive_separations {
-            out.separations
-                .push(derived_separation(&export.segments[it.seg], it));
+            let mut sep = derived_separation(&export.segments[it.seg], it);
+            sep.line.probe = plane.latlon(it.xy.0, it.xy.1);
+            out.separations.push(sep);
             out.rows.push(Row {
                 id: out.separations[out.separations.len() - 1].id.clone(),
                 at_mi: it.at_mi,
@@ -691,6 +701,7 @@ fn beside(
         left: bool,
         /// Parallel tracks within [`TRACK_GROUP_M`] of the nearest.
         tracks: u32,
+        foot: (f64, f64),
     }
     let steps = (total / SAMPLE_MI).floor() as usize;
     let mut hits: Vec<Option<Hit>> = Vec::with_capacity(steps + 1);
@@ -760,6 +771,7 @@ fn beside(
                 off,
                 left: dir.0 * to.1 - dir.1 * to.0 > 0.0,
                 tracks,
+                foot,
             }
         }));
     }
@@ -812,6 +824,8 @@ fn beside(
             .unwrap_or(members[0].seg);
         let seg = &export.segments[main_seg];
         let mut line = line_facts(seg, None);
+        let mid = members[members.len() / 2].foot;
+        line.probe = road.plane.latlon(mid.0, mid.1);
         let mut counted: Vec<f64> = members.iter().map(|h| f64::from(h.tracks)).collect();
         line.tracks = line.tracks.max(median(&mut counted) as u32);
         // Public crossings at grade on this line, level with the stretch.

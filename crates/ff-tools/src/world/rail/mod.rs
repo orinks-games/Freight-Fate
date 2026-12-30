@@ -15,6 +15,7 @@ pub mod locomotive;
 #[cfg(test)]
 mod locomotive_tests;
 pub mod matching;
+pub mod osm_state;
 pub mod roads;
 pub mod sample;
 #[cfg(test)]

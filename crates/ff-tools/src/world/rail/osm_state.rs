@@ -1,0 +1,285 @@
+//! A second source for whether trains still run on a track: OpenStreetMap's
+//! `railway` tag where a record's track was looked at.
+//!
+//! The federal layers can be out of date: NTAD calls the Nebraska, Kansas
+//! and Colorado Railway's Wallace subdivision part of the network (`NET`
+//! `M`), and the FRA inventory counts a train a day at its crossings, while
+//! OpenStreetMap tags the track `railway=disused`. The rule (director,
+//! 2026-12-30): a line that any source calls disused, abandoned or out of use
+//! carries no trains, and its crossings never block. The record stays in the
+//! layer, its line marked `out_of_use` with the reading named in
+//! `conflict=`, and the load screen drops it, so the rule can be re-judged.
+//!
+//! Readings are kept in `data/rail_export/osm-railway.json`, keyed by the
+//! place asked about, so a run with no network reads the same answer. They
+//! come from the OpenStreetMap API (`/api/0.6/map.json`, about 70 m square
+//! around the place), ODbL.
+
+use std::collections::BTreeMap;
+use std::path::{Path, PathBuf};
+use std::time::Duration;
+
+use serde::{Deserialize, Serialize};
+
+use super::geom::{dist, nearest_on, Plane};
+use super::matching::{LegRail, LineOut};
+use crate::http;
+use crate::util::{self, Result};
+
+/// `railway` values of track that trains run on.
+const RUNNING: &[&str] = &["rail", "light_rail", "narrow_gauge"];
+/// `railway` values of track no train runs on.
+const STOPPED: &[&str] = &[
+    "disused",
+    "abandoned",
+    "razed",
+    "dismantled",
+    "construction",
+    "proposed",
+    "preserved",
+];
+/// A way this close to the place asked about is its track. The federal
+/// lines are drawn to within about 10 m.
+const SAME_TRACK_M: f64 = 25.0;
+/// Half the side of the square asked for, in degrees of latitude.
+const HALF_DEG: f64 = 0.000_35;
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Reading {
+    pub way: i64,
+    pub railway: String,
+    /// Metres from the place asked about.
+    pub m: f64,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Readings {
+    pub source: String,
+    pub licence: String,
+    /// The day the newest reading was taken.
+    pub read: String,
+    /// `"<lat>,<lon>"` to the track's reading, or `null` where no railway
+    /// way lies within 25 m.
+    pub points: BTreeMap<String, Option<Reading>>,
+}
+
+pub fn default_path() -> PathBuf {
+    util::repo_root()
+        .join("data")
+        .join("rail_export")
+        .join("osm-railway.json")
+}
+
+pub fn key(p: (f64, f64)) -> String {
+    format!("{:.5},{:.5}", p.0, p.1)
+}
+
+pub fn load(path: &Path) -> Readings {
+    std::fs::read_to_string(path)
+        .ok()
+        .and_then(|t| serde_json::from_str(&t).ok())
+        .unwrap_or_default()
+}
+
+pub fn save(path: &Path, r: &Readings) -> Result<()> {
+    let text = serde_json::to_string_pretty(r).map_err(|e| e.to_string())?;
+    std::fs::write(path, text + "\n").map_err(|e| format!("{}: {e}", path.display()))
+}
+
+/// Ask OpenStreetMap about every place not yet read. Returns how many were
+/// asked.
+pub fn fetch(places: &[(f64, f64)], into: &mut Readings, today: &str) -> Result<usize> {
+    let agent = http::agent(Some(Duration::from_secs(60)));
+    let mut asked = 0;
+    for &p in places {
+        let k = key(p);
+        if into.points.contains_key(&k) {
+            continue;
+        }
+        let dlon = HALF_DEG / p.0.to_radians().cos().max(0.05);
+        let url = format!(
+            "https://api.openstreetmap.org/api/0.6/map.json?bbox={:.6},{:.6},{:.6},{:.6}",
+            p.1 - dlon,
+            p.0 - HALF_DEG,
+            p.1 + dlon,
+            p.0 + HALF_DEG
+        );
+        let r = http::request(
+            &agent,
+            "GET",
+            &url,
+            &[("User-Agent", "ff-tools rail-layer")],
+            None,
+        )?;
+        if r.status != 200 {
+            return Err(format!(
+                "the OpenStreetMap API answered {} for {url}",
+                r.status
+            ));
+        }
+        let v: serde_json::Value = serde_json::from_slice(&r.body).map_err(|e| e.to_string())?;
+        into.points.insert(k, read_place(&v, p));
+        asked += 1;
+        if asked % 50 == 0 {
+            println!("  {asked} places asked");
+        }
+        std::thread::sleep(Duration::from_millis(300));
+    }
+    if asked > 0 {
+        into.read = today.to_string();
+    }
+    into.source = "OpenStreetMap API /api/0.6/map.json, the railway tag of the nearest track \
+                   way within 25 m of each place; a running track within 25 m wins over a \
+                   stopped one"
+        .into();
+    into.licence = "ODbL-1.0, © OpenStreetMap contributors".into();
+    Ok(asked)
+}
+
+/// The track at a place, from one map answer.
+fn read_place(v: &serde_json::Value, p: (f64, f64)) -> Option<Reading> {
+    let elements = v.get("elements")?.as_array()?;
+    let mut nodes: BTreeMap<i64, (f64, f64)> = BTreeMap::new();
+    for e in elements.iter().filter(|e| e["type"] == "node") {
+        if let (Some(id), Some(lat), Some(lon)) =
+            (e["id"].as_i64(), e["lat"].as_f64(), e["lon"].as_f64())
+        {
+            nodes.insert(id, (lat, lon));
+        }
+    }
+    let plane = Plane::around(&[p]);
+    let here = plane.xy(p.0, p.1);
+    let mut best: Option<(bool, Reading)> = None;
+    for w in elements.iter().filter(|e| e["type"] == "way") {
+        let Some(tag) = w["tags"]["railway"].as_str() else {
+            continue;
+        };
+        let running = RUNNING.contains(&tag);
+        if !running && !STOPPED.contains(&tag) {
+            continue;
+        }
+        let xy: Vec<(f64, f64)> = w["nodes"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|n| n.as_i64().and_then(|n| nodes.get(&n)))
+            .map(|q| plane.xy(q.0, q.1))
+            .collect();
+        if xy.is_empty() {
+            continue;
+        }
+        let m = if xy.len() == 1 {
+            dist(xy[0], here)
+        } else {
+            nearest_on(&xy, here).0
+        };
+        if m > SAME_TRACK_M {
+            continue;
+        }
+        let reading = Reading {
+            way: w["id"].as_i64().unwrap_or_default(),
+            railway: tag.to_string(),
+            m: (m * 10.0).round() / 10.0,
+        };
+        // A running track within reach wins: a disused spur beside a main
+        // line says nothing about the main line.
+        let better = match &best {
+            None => true,
+            Some((r, b)) => (running && !r) || (running == *r && reading.m < b.m),
+        };
+        if better {
+            best = Some((running, reading));
+        }
+    }
+    best.map(|(_, r)| r)
+}
+
+/// Every place a leg's records were looked at.
+pub fn places(r: &LegRail) -> Vec<(f64, f64)> {
+    lines(r)
+        .filter(|l| carries(l))
+        .map(|l| l.probe)
+        .filter(|p| *p != (0.0, 0.0))
+        .collect()
+}
+
+fn lines(r: &LegRail) -> impl Iterator<Item = &LineOut> {
+    r.crossings
+        .iter()
+        .map(|c| &c.line)
+        .chain(r.separations.iter().map(|s| &s.line))
+        .chain(r.beside.iter().map(|b| &b.line))
+}
+
+fn carries(l: &LineOut) -> bool {
+    matches!(l.traffic, "freight" | "shared" | "passenger_only")
+}
+
+/// Mark every line a reading calls stopped. Returns `(record id, reason)`
+/// for each.
+pub fn apply(r: &mut LegRail, readings: &Readings) -> Vec<(String, String)> {
+    let mut changed = Vec::new();
+    let mut mark = |id: &str, line: &mut LineOut| {
+        if !carries(line) {
+            return;
+        }
+        let Some(Some(reading)) = readings.points.get(&key(line.probe)) else {
+            return;
+        };
+        if RUNNING.contains(&reading.railway.as_str()) {
+            return;
+        }
+        line.traffic = "out_of_use";
+        line.conflict = Some(format!(
+            "osm_way_{}_railway_{}",
+            reading.way, reading.railway
+        ));
+        changed.push((
+            id.to_string(),
+            format!(
+                "OpenStreetMap calls the track {} (way {}), so no trains run",
+                reading.railway, reading.way
+            ),
+        ));
+    };
+    for c in &mut r.crossings {
+        mark(&c.id, &mut c.line);
+    }
+    for s in &mut r.separations {
+        mark(&s.id, &mut s.line);
+    }
+    for b in &mut r.beside {
+        let id = b.line.segment.clone();
+        mark(&id, &mut b.line);
+    }
+    changed
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn answer() -> serde_json::Value {
+        json!({"elements": [
+            {"type": "node", "id": 1, "lat": 0.4999, "lon": 0.5},
+            {"type": "node", "id": 2, "lat": 0.5001, "lon": 0.5},
+            {"type": "node", "id": 3, "lat": 0.4999, "lon": 0.50015},
+            {"type": "node", "id": 4, "lat": 0.5001, "lon": 0.50015},
+            {"type": "way", "id": 10, "nodes": [1, 2], "tags": {"railway": "disused"}},
+            {"type": "way", "id": 11, "nodes": [3, 4], "tags": {"railway": "rail"}},
+            {"type": "way", "id": 12, "nodes": [1, 3], "tags": {"railway": "platform"}}
+        ]})
+    }
+
+    #[test]
+    fn a_running_track_within_reach_wins_over_a_nearer_disused_one() {
+        let r = read_place(&answer(), (0.5, 0.5)).unwrap();
+        assert_eq!((r.way, r.railway.as_str()), (11, "rail"));
+        let mut v = answer();
+        v["elements"].as_array_mut().unwrap().remove(5);
+        let r = read_place(&v, (0.5, 0.5)).unwrap();
+        assert_eq!((r.way, r.railway.as_str()), (10, "disused"));
+        assert!(read_place(&v, (0.51, 0.5)).is_none(), "nothing within 25 m");
+    }
+}
