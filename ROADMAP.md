@@ -5220,6 +5220,12 @@ Each release after 2.0 carries one feature.
 - 2.5: home time. Dispatch plans a load for the driver's return from home,
   and a company truck is serviced while the driver is home (owner,
   2026-12-12).
+- Not assigned to a release (owner, 2026-12-29: not part of 2.0 and not a
+  blocker for it): trains along the road. Real grade crossings, track
+  beside the road and bridges over and under it, with simulated trains
+  heard from where they are. It reads the rail map that Freight Fate:
+  Locomotive builds. Design: [docs/train-activity-design.md](docs/train-activity-design.md).
+  The work is on its own branch and merges only on the owner's word.
 - Later: Driving School finished, headlights as a control, realistic
   hiring and probation (the 11 decisions in its plan wait until then),
   each carrier's own home-time promise (it ships with realistic hiring),

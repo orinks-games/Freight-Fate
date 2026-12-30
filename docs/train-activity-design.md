@@ -1,0 +1,345 @@
+# Trains along the road: design
+
+Written 2026-12-30 for the owner's review. Nothing in this file ships in
+2.0. The work lives on its own branch and merges only on the owner's word.
+
+## Summary
+
+The trucking map gains the railways near its roads. A simulated train can
+run on a real track beside the truck, pass over or under the road where the
+real track does, and stop the truck at a real grade crossing. Each train is
+placed in the world and heard from where it is, the way traffic is.
+
+Train traffic is simulated. The game never claims a real train is at a real
+place at that moment. How often trains run on a line comes from published
+counts where they exist.
+
+Three rules hold everywhere:
+
+1. A train blocks a road only at a crossing the data says is at grade and on
+   that road.
+2. The truck always has room to stop.
+3. A train is heard, not announced. The one spoken call comes only when
+   the truck must stop.
+
+## Where the facts come from
+
+Railway facts come from the rail map that Freight Fate: Locomotive builds.
+The proposed file format is in
+[rail-road-export-proposal.md](rail-road-export-proposal.md). The trucking
+game reads that format and nothing else, so a region can be added whenever
+the Locomotive map worker delivers it.
+
+Until the first real region arrives, two files stand in:
+
+- A synthetic fixture, `crates/ff-tools/fixtures/rail-road-export/v1/`. It
+  describes no real place.
+- A small real sample for Nebraska and Kansas, built by the trucking side in
+  the same format from two public federal layers: the FRA crossing inventory
+  and the North American Rail Network lines.
+
+## What was found before designing (2026-12-30)
+
+The federal crossing inventory was read along twelve Nebraska legs. Raw
+output is in the project files under `train-activity/probes/`.
+
+- US-30, Columbus to Grand Island, runs 35 to 80 metres from the Union
+  Pacific main line for about 35 miles. Forty inventory crossings lie within
+  80 metres of the highway. None is on US-30. A match by distance would put
+  forty false crossings on one leg.
+- The same leg starts on a bridge over that line. The inventory lists the
+  bridge as a crossing, with position "RR Under".
+- One county road crossing sits 3 metres from the line of US-385, a road it
+  is not on. Inventory coordinates are approximate, and the trucking map's
+  leg lines are simplified to within 30 metres.
+- Real crossings on a leg's own road do exist. US-77 crosses the Union
+  Pacific main line at grade (crossing 813785H: gates, 60 mph, 35 trains a
+  day).
+
+Distance cannot decide. The matching rule below follows from that.
+
+## Matching a railway to a road
+
+`cargo tools rail-layer` reads the export and writes `corridor.rail` on each
+leg. It attaches three kinds of record.
+
+**A crossing at grade** is attached only when all of these hold:
+
+- The record says `at_grade` and `public`.
+- The segment's traffic is `freight`, `shared` or `passenger_only`.
+- The record's road is the leg's road: its route number equals the leg's
+  highway at that mile, or its OpenStreetMap way is one the leg follows.
+- The segment's line crosses the leg's line within 60 metres of the
+  crossing point.
+
+**A separation** (the track passes over or under the road) is attached when
+the record says `rail_over` or `rail_under` and the lines cross. It never
+blocks. A train there is heard above or below.
+
+**A stretch beside the road** is attached where a segment with trains runs
+within 800 metres of the leg for at least half a mile. It stores the side
+(left or right in the leg's forward direction), the distance, and the
+public crossings on the track along it. The train sounds its horn for those
+crossings. They never block the truck.
+
+Where the lines cross and no record says how, nothing is attached. The tool
+lists the place in its report. A crossing is never assumed at grade.
+
+Every stored value carries its kind: `read`, `derived` or `assumed`. The
+tool prints the share of assumed values and stores it in the layer's
+`meta`. Records are screened when the game loads the layer, not deleted by
+the tool.
+
+Street chains (the streets between an exit and a facility) take crossings
+the same way. A crossing becomes a control on its street segment, beside
+stop signs and signals.
+
+### Size
+
+The layer holds only what touches a leg. The budget is 6 MB in
+`data/world_source` and 1.5 MB in the baked container for the United States
+and Canada. The pull request reports the measured size.
+
+## The simulation
+
+Three state machines in `ff-core`, each with one `next(event)` and a
+transition test table. The agent server's `status` reports each state. A
+`scenario` can set them and `start_at` can stage a drive at a crossing.
+
+### The crossing signal
+
+| From | Event | To | The player hears |
+|---|---|---|---|
+| `Idle` | a train is due | `Warning` | The bell starts. Gates lower where the crossing has them. |
+| `Warning` | the train reaches the crossing | `Occupied` | The train. The bell keeps ringing. |
+| `Occupied` | the last car clears | `Clearing` | The train leaves. Gates rise. |
+| `Clearing` | gates are up | `Idle` | The bell stops, then the sound a green light makes. |
+| any | the truck is placed (staged or resumed) | `Idle` | Nothing. |
+
+A crossing with crossbucks only has no bell. The train's horn is its
+warning.
+
+### The train
+
+| From | Event | To |
+|---|---|---|
+| `Scheduled` | within hearing of the truck | `Approaching` |
+| `Approaching` | its head is level with the truck, or on the crossing | `Passing` |
+| `Passing` | its last car is past | `Departing` |
+| `Departing` | out of hearing | `Gone` |
+
+The horn is a small machine inside it: long, long, short, long, begun 15 to
+20 seconds before a public crossing and never more than a quarter mile out,
+with the last blast held until the locomotive is on the crossing (49 CFR
+222.21). The horn stays silent where the record says quiet zone. Canada
+uses the same pattern (Canadian Rail Operating Rules, rule 14 l).
+
+### The truck at the crossing
+
+`Clear`, `Approaching`, `MustStop`, `Stopped`, `Released`, and `Ran` for a
+truck that drove through an active crossing. It follows the customs booth
+machine in `sim/booth.rs`.
+
+### Rules that keep it fair
+
+- **Room to stop.** A train is committed to a crossing only while the truck
+  can stop short of it with ordinary braking, or is already past. Otherwise
+  the train waits until the truck has cleared.
+- **Warning time.** The bell starts at least 20 seconds before the train
+  arrives, as 49 CFR 234.225 requires of a real crossing. Seconds are real
+  seconds at the wheel.
+- **Where the truck stops.** Between 15 and 50 feet short of the nearest
+  rail (49 CFR 392.10).
+- **How long.** A stop for a train lasts 15 to 45 real seconds. A long
+  train is drawn already part of the way across.
+- **How often.** The chance that a crossing is active when the truck
+  arrives is the line's trains per day times the time one train blocks it,
+  and never more than 12 in 100. No more than one stop for a train in 10
+  real minutes. No train stops the truck within 2 real minutes of a customs
+  booth, a scale or an inspection.
+- **Its own random stream.** Trains draw from their own random stream, seeded by the
+  trip, the crossing and the hour. No other system's draws move.
+- **The clock.** Near the truck a train runs on the same clock as traffic
+  (`sim/traffic_clock`), so a pass lasts as long as it sounds.
+- **Saves.** A train is never saved. A resumed drive starts with every
+  crossing idle and no train within warning time.
+- **The assists.** Cruise, the speed keeper and All assists treat an active
+  crossing as a red light. They stop the truck and pull away when it clears.
+- **Traffic.** Vehicles ahead stop at an active crossing where the traffic
+  code can hold them. Where it cannot, the train is committed only when no
+  vehicle is between the truck and the crossing.
+- **Driving through.** A truck that enters an active crossing gets the
+  red light citation. A truck that meets the train gets the existing
+  collision.
+
+### Which train
+
+A train's kind comes from its line. Freight is the default. A passenger
+train runs only where the record confirms passenger service. Consists come
+from a small table by line type: intermodal, unit coal or grain, mixed
+freight, a short local, and passenger. Where a Locomotive route pack covers
+the line, its services choose the consist. Length sets how long the pass
+lasts, inside the limit above.
+
+Speed is the record's timetable speed. A missing speed takes a default for
+the line type and is marked `assumed`.
+
+## Sound
+
+Every source is placed where the thing is and follows it, as
+`driving_traffic_sounds.rs` does for traffic.
+
+| Source | Where | Notes |
+|---|---|---|
+| Locomotive engine | head of the train | Level by notch: working uphill or pulling away, easing otherwise. |
+| Horn | head of the train | The pattern above. One horn model per region. |
+| Locomotive bell | head of the train | Near crossings. |
+| Cars rolling | the point of the train nearest the truck | A line of sound: it falls 3 dB with each doubling of distance, a single source 6 dB. |
+| Wheel clatter | the crossing, or the nearest joint | One hit per axle group, timed from car length and speed. |
+| Crossing bell | the crossing | From the bell's start to its stop. |
+| Gates | the crossing | One sound down, one up. |
+| The truck's own tires on the rails | under the cab | Each axle group as it crosses. |
+
+- **Pitch.** Doppler follows the real closing speed, to a limit of 12
+  percent.
+- **Direction.** With headphones, each source goes through the head model
+  already used for traffic (`Insert::Headphones`), by its bearing from the
+  cab. With speakers it is panned.
+- **Things in the way.** The cab window state muffles a train as it muffles
+  the outside beds. A train in a tunnel is silent. A train under the road
+  is low-passed. Buildings and terrain are not in the data, so town
+  stretches take a fixed extra loss, marked as assumed.
+- **Volume.** A new row, "Trains volume", beside "Outside sounds".
+- **Speech.** Train sounds sit under the speech duck like every other
+  outside sound.
+
+Loudness and feel are judged by ear, by the owner or a listening reviewer.
+The build measures levels and renders captures. It does not claim a
+listening result.
+
+## What the player is told
+
+Final wording. Canadian careers hear "railway" where these say "railroad".
+
+- The truck must stop for a train: "Train at the crossing." Standard speech
+  only. Quiet speech and urgent-only speech play the bell or the horn
+  alone, as for a red light.
+- The crossing clears: no line. The bell stops and the green light sound
+  plays.
+- The status key while stopped: "Waiting at a railroad crossing."
+- The truck drove through an active crossing: the citation names "a
+  railroad crossing signal".
+- A train beside the road, over it or under it: nothing is said.
+- Learn game sounds gains "Train horn", "Crossing bell", "Train passing"
+  and "Crossing gates".
+
+Settings, in the sound section:
+
+- "Trains": "On", "Sounds only", "Off". Help: "On: trains run on the tracks
+  near your road, and one can stop you at a railroad crossing. Sounds only:
+  you hear trains and they never stop you."
+- "Trains volume".
+
+No new key. The keyboard and the controller reach all of it through the
+settings menu.
+
+`docs/ontology.md` gains "railroad crossing" (Canada: "railway crossing")
+and "train".
+
+## Sounds: what exists and what is missing
+
+Candidates in the Locomotive repository, by its `CREDITS.md`. Each needs its
+source page checked again before it is copied:
+
+| Locomotive key | Stated licence | Use here |
+|---|---|---|
+| `horn/nathan_k5la`, `release/nathan_k5la` | CC0 | Freight and passenger horn, United States |
+| `horn/leslie_s3l`, `horn/leslie_s5t`, `horn/wabco_e2` | CC0 | Older and short-line power |
+| `horn/nathan_k3la` | made for Locomotive with genny (Klang attribution) | Horn for Canadian power |
+| `loco/bell` | public domain | Locomotive bell |
+| `crossing/us_bell` | public domain | Mechanical crossing bell |
+| `world/passing_train` | CC0 | A whole pass with its own motion. A far train only. |
+| `engine/emd_power`, `engine/ge_power`, `engine/diesel_two_stroke` | CC BY 3.0 (Trains21) | Trackside engines. Attribution required. |
+| `rolling/joints`, `rolling/flange_squeal` | public domain, CC0 | Clatter and squeal |
+
+Sounds with no source yet. This is the list for the sound maker. All are
+mono, 48 kHz, 24-bit WAV, recorded or made as heard from 50 feet beside the
+track unless noted, with no motion and no pitch slide in the file. The game
+adds distance, direction and Doppler.
+
+| Key | What it is | Length | Start and end |
+|---|---|---|---|
+| `train/crossing_ebell_loop` | Electronic crossing bell, the steady two-tone ring at a modern gated crossing | 4.0 s | Seamless loop. Whole strikes only, level constant. |
+| `train/crossing_gate_down` | Gate motor running and the arm coming to rest | 7 s | One shot. Starts on the motor. Ends on a soft stop with 0.3 s of tail. |
+| `train/crossing_gate_up` | Gate motor raising the arm | 7 s | One shot. Ends when the motor stops. |
+| `train/loco_idle_loop` | Road freight diesel at idle | 8 s | Seamless loop. No air release, no bell. |
+| `train/loco_power_loop` | The same locomotive pulling hard at steady speed | 10 s | Seamless loop. Constant pitch. |
+| `train/cars_slow_loop` | Freight cars rolling at 15 to 25 mph on welded rail | 12 s | Seamless loop. No single event a listener would notice repeating. |
+| `train/cars_mid_loop` | The same at 30 to 45 mph | 12 s | Seamless loop. |
+| `train/cars_fast_loop` | The same at 50 to 70 mph | 12 s | Seamless loop. |
+| `train/axle_clack_1` to `_6` | One two-axle truck crossing a joint: two close hits | 0.35 to 0.5 s | One shots. Dry, cut 5 ms before the first hit. Six takes that differ. |
+| `train/passenger_loop` | A passenger train rolling at 60 to 79 mph: lighter cars and the hum of head-end power | 10 s | Seamless loop. |
+| `train/tire_rail_1` to `_3` | One truck axle crossing a rail, heard in the cab: a short double thump | 0.25 s | One shots. Three takes. |
+| `train/overhead_loop` | A freight train on a steel bridge, heard from the road below | 8 s | Seamless loop. Low rumble and girder ring. |
+
+The list is final once the provenance check of the Locomotive sounds is
+done. That check may remove rows (a Locomotive sound already serves) or add
+one.
+
+Only finished, checked files go into the pack. Until then each key plays a
+stand-in from the reusable sounds above, and the pull request lists every
+stand-in as an audio gap.
+
+## Test places
+
+Real pairs read from the federal inventory on 2026-12-30. Miles are along
+the leg and approximate.
+
+| # | Leg | Place | What must happen |
+|---|---|---|---|
+| 1 | US-77, Lincoln to Junction City | mile 73.2, crossing 813785H, Union Pacific, gates, 60 mph, 35 trains a day | A train can stop the truck. |
+| 2 | US-183, Kearney to Hays | mile 35.7, crossing 076565C, BNSF, gates, 79 mph, 8 a day | A fast train in a small town. |
+| 3 | US-275, Norfolk to Omaha | mile 0.7, crossing 188950R, gates, 10 mph, 6 a day | A slow train on a busy street. |
+| 4 | US-20, Norfolk to Sioux City | mile 41.9, crossing 074597B, lights only, 1 a day | Rare. Lights and bell, no gates. |
+| 5 | US-30, Columbus to Grand Island | miles 5 to 35, Union Pacific main line beside the road | Trains pass beside the truck and sound the horn for side roads. Nothing ever blocks US-30. |
+| 6 | US-30, Columbus | mile 0.2, crossing 920350G, "RR Under" | The road is on a bridge. A train is heard below. No block. |
+| 7 | US-385, Scottsbluff to Sidney | mile 80.4, crossing 089035A, "RR Over" | The track is on a bridge. A train is heard above. No block. |
+| 8 | US-81, Norfolk to Grand Island | miles 44.0 to 44.7, three side-street crossings within 25 metres | No block. |
+| 9 | US-385, Scottsbluff to Sidney | miles 62.7 and 63.7, county road crossings 3 metres from the leg's line | No block. |
+| 10 | Any I-80 leg | whole leg | No crossing at grade. |
+
+To add as regions arrive: a tunnel, a line with passenger trains, a quiet
+zone, a street chain crossing, one mountain pair (Cajon or Tehachapi) and
+one Canadian pair.
+
+Each pair gets a data test (the layer holds the right record), a drive
+through the agent server with Facility streets off, and, for pairs 1, 3, 5,
+6 and 7, a recorded capture with a written description of the listener's
+position and heading and of the output (headphones with the head model, or
+speakers).
+
+Also tested: a save and resume beside a railway, traffic stopped at a
+crossing, a customs booth close to a crossing, the three "Trains" settings,
+each speech level, frame time with a train in hearing, and the existing
+sound and speech tests unchanged.
+
+## Order of work
+
+1. Map data: the export reader, `cargo tools rail-layer`, the layer in
+   `ff-core`, the Nebraska and Kansas sample, the data tests for the ten
+   pairs.
+2. Simulation: the three machines, the rules above, the assists, the
+   spoken lines, agent server support.
+3. Sound: the sources, settings, Learn game sounds, the provenance check,
+   stand-ins, captures and measurements.
+4. Drives of the ten pairs, the full test suite, the adversarial battery,
+   and builds on Windows, macOS and Linux.
+5. More regions as the Locomotive map worker delivers them.
+
+## Not in this work
+
+- A legal stop at every crossing for hazardous loads and buses (49 CFR
+  392.10). Recorded for later.
+- Rail yards, switching moves and trains standing on a crossing.
+- Streetcars and light rail.
+- Any claim about real trains at real times.
