@@ -16,3 +16,10 @@
 
 pub mod route;
 pub mod scene;
+
+pub mod approach;
+pub mod horn;
+pub mod schedule;
+pub mod signal;
+pub mod sim;
+pub mod train;
