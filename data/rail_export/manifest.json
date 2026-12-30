@@ -1,6 +1,22 @@
 {
   "attribution": "Rail lines and grade crossings: U.S. DOT, Bureau of Transportation Statistics, National Transportation Atlas Database (public domain). Contains information licensed under the Open Government Licence - Canada (Transport Canada, Grade Crossings Inventory).",
   "generated": "2026-12-30",
+  "kept_readings": [
+    {
+      "file": "osm-railway.json",
+      "licence": "ODbL-1.0",
+      "read": "the file's own `read` date",
+      "refresh": "cargo tools rail-layer --export data/rail_export --fetch-osm-railway",
+      "what": "OpenStreetMap's railway tag where each record's track was looked at, and the level crossings near each Transport Canada crossing"
+    },
+    {
+      "file": "osm-way-tags.json",
+      "licence": "ODbL-1.0",
+      "read": "the file's own `read` date",
+      "refresh": "cargo tools rail-layer --export data/rail_export --fetch-way-tags",
+      "what": "OpenStreetMap ref and name tags of the ways the legs near the export use"
+    }
+  ],
   "note": "A small real sample for the trucking game's matching tests. The Locomotive map worker's export replaces it region by region.",
   "regions": [
     {

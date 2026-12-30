@@ -50,12 +50,19 @@ pub struct WayTags {
     pub name: String,
 }
 
+/// The kept OpenStreetMap tags of the ways the legs near an export use,
+/// beside the export: `{"source", "licence", "read", "ways": {id: {"ref",
+/// "name"}}}`. In the repository, so `--check` needs no network.
 pub fn default_way_tags() -> PathBuf {
     util::repo_root()
-        .join(".route-cache")
-        .join("rail")
+        .join("data")
+        .join("rail_export")
         .join("osm-way-tags.json")
 }
+
+const WAY_TAGS_SOURCE: &str = "OpenStreetMap API /api/0.6/ways.json: the ref and name tags of \
+    each way a leg's lane segments name, for the legs that pass through the export's area";
+const WAY_TAGS_LICENCE: &str = "ODbL-1.0, © OpenStreetMap contributors";
 
 pub fn load_way_tags(path: &Path) -> BTreeMap<i64, WayTags> {
     let Some(text) = util::read_text_lf(path) else {
@@ -65,6 +72,9 @@ pub fn load_way_tags(path: &Path) -> BTreeMap<i64, WayTags> {
         return BTreeMap::new();
     };
     let mut out = BTreeMap::new();
+    // The kept file holds the ways under "ways"; an older cache is the map
+    // itself.
+    let v = v.get("ways").cloned().unwrap_or(v);
     if let Some(m) = v.as_object() {
         for (k, t) in m {
             if let Ok(id) = k.parse::<i64>() {
@@ -87,21 +97,36 @@ pub fn load_way_tags(path: &Path) -> BTreeMap<i64, WayTags> {
     out
 }
 
-fn save_way_tags(path: &Path, tags: &BTreeMap<i64, WayTags>) -> Result<()> {
-    let mut m = serde_json::Map::new();
-    for (id, t) in tags {
-        m.insert(
-            id.to_string(),
-            serde_json::json!({"ref": t.reference, "name": t.name}),
-        );
+/// The date a kept way-tags file says its tags were read.
+fn way_tags_read(path: &Path) -> Option<String> {
+    let v: serde_json::Value = serde_json::from_str(&util::read_text_lf(path)?).ok()?;
+    v.get("read")?.as_str().map(String::from)
+}
+
+/// Write the tags of `keep` only, one way to a line.
+fn save_way_tags(
+    path: &Path,
+    tags: &BTreeMap<i64, WayTags>,
+    keep: &BTreeSet<i64>,
+    read: &str,
+) -> Result<()> {
+    let mut lines = Vec::new();
+    for (id, t) in tags.iter().filter(|(id, _)| keep.contains(id)) {
+        let v = serde_json::json!({"ref": t.reference, "name": t.name});
+        lines.push(format!("    \"{id}\": {v}"));
     }
+    let head =
+        serde_json::json!({"source": WAY_TAGS_SOURCE, "licence": WAY_TAGS_LICENCE, "read": read});
+    let head = head.to_string();
+    let text = format!(
+        "{},\n  \"ways\": {{\n{}\n  }}\n}}\n",
+        &head[..head.len() - 1],
+        lines.join(",\n")
+    );
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     }
-    util::write_text(
-        path,
-        &serde_json::to_string_pretty(&m).map_err(|e| e.to_string())?,
-    )
+    util::write_text(path, &text)
 }
 
 /// Fetch the tags of `ids` from the OpenStreetMap API, 100 at a time. A way
@@ -614,15 +639,32 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let mut want: BTreeSet<i64> = BTreeSet::new();
         for leg in run.legs_mut()?.iter() {
             let id = leg_id(leg);
-            if only.wants(&id) && touching.contains(&id) {
+            if touching.contains(&id) {
                 want.extend(leg_ways(leg).iter().map(|w| w.2));
             }
         }
-        let missing: Vec<i64> = want.into_iter().filter(|w| !tags.contains_key(w)).collect();
+        let missing: Vec<i64> = want
+            .iter()
+            .copied()
+            .filter(|w| !tags.contains_key(w))
+            .collect();
         println!("fetching the tags of {} OpenStreetMap ways", missing.len());
         let n = fetch_way_tags(&missing, &mut tags)?;
-        save_way_tags(&tags_path, &tags)?;
-        println!("{n} ways fetched into {}", tags_path.display());
+        // Always into the kept file, trimmed to the ways these legs use;
+        // `--way-tags` may name an older cache to start from.
+        let kept = default_way_tags();
+        let today = chrono::Utc::now().format("%Y-%m-%d").to_string();
+        let read = if n > 0 {
+            today
+        } else {
+            way_tags_read(&kept).unwrap_or(today)
+        };
+        save_way_tags(&kept, &tags, &want, &read)?;
+        println!(
+            "{n} ways fetched; {} kept in {}",
+            want.len(),
+            kept.display()
+        );
     }
     println!("{} way tags from {}", tags.len(), tags_path.display());
     let archive = std::mem::take(&mut run.archive);
@@ -941,5 +983,26 @@ fn merge_export(into: &mut Export, e: Export) {
     into.refused.extend(e.refused);
     if into.manifest.is_none() {
         into.manifest = e.manifest;
+    }
+}
+
+#[cfg(test)]
+mod check_tests {
+    /// The railways stored on the legs are what the committed export, the
+    /// kept OpenStreetMap readings and the kept way tags write, with no
+    /// network and no cache: what `rail-layer --check` proves.
+    #[test]
+    fn the_stored_railways_are_what_the_committed_export_writes() {
+        let dir = crate::util::repo_root().join("data").join("rail_export");
+        let argv = [
+            "--export".to_string(),
+            dir.display().to_string(),
+            "--check".to_string(),
+        ];
+        assert_eq!(
+            super::main(&argv).unwrap(),
+            0,
+            "rail-layer --check found a change"
+        );
     }
 }
