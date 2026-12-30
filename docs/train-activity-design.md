@@ -268,10 +268,12 @@ Final wording. Canadian careers hear "railway" where these say "railroad".
   coming. Clear the crossing." No train can reach the truck sooner than 20
   real seconds after that signal came on.
 - The warning is never silent (owner, 2026-12-29). Both lines are spoken at
-  every speech level whenever no sound can carry them: the build has no
-  train sounds, "Trains volume" is at zero, the game's master volume is at
-  zero or there is no sound device, or the crossing has neither a bell nor
-  a sounded horn.
+  every speech level unless the sound side has said, in this drive, that
+  its output can be heard. They are also spoken when "Trains volume" or
+  the master volume is at zero, and at a crossing with neither a bell nor
+  a sounded horn. A lost sound device, a headless run and a build with no
+  train sounds all fall on the spoken side, because nothing has said
+  otherwise.
 - The crossing clears: no line. The bell stops and the green light sound
   plays.
 - The status key while stopped: "Waiting at a railroad crossing."
