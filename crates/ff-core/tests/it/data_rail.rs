@@ -552,3 +552,17 @@ fn the_de_41_crossing_is_placed_by_the_maps_level_crossing() {
     assert!(line.starts_with("ovs:d7bfd15d"), "{c}");
     assert!(line.contains(" out_of_use "), "{c}");
 }
+
+/// US-183 in Holdrege crosses BNSF's Hastings subdivision, which Amtrak's
+/// California Zephyr runs on: FRA reads 2 passenger trains a day there,
+/// inside the 8 through trains. The crossing blocks, on a shared line,
+/// with its passenger trains counted once.
+#[test]
+fn a_crossing_on_an_intercity_line_blocks_with_its_passenger_trains() {
+    let w = world();
+    let l = leg(w, "kearney_ne_us", "hays_ks_us");
+    let c = crossing_near(rail(l), "fra:076565C", 35.7);
+    assert_eq!(c.line.traffic, ff_core::sim::trains::route::Traffic::Shared);
+    assert_eq!(c.line.trains_day + c.line.trains_night, 8.0);
+    assert_eq!(l.rail().passenger.get(&c.line.segment), Some(&2.0));
+}

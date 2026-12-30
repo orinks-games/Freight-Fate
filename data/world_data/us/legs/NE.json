@@ -7495,7 +7495,7 @@
             "3.01 fra:817630E under 59.6 narn:349618 freight tracks=2 day=33 night=32 trains=read mph=70 speed=read op=UP",
             "25.06 fra:070382N under 139.4 narn:350642 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=BNSF",
             "77.43 fra:073210R under 75.8 narn:367424 freight tracks=1 day=9 night=8 trains=read mph=60 speed=read op=BNSF",
-            "96.52 fra:070134P over 90.1 narn:364828 shared tracks=1 day=5 night=5 trains=read mph=25 speed=read op=BNSF"
+            "96.52 fra:070134P over 90.1 narn:364828 freight tracks=1 day=5 night=5 trains=read mph=25 speed=read traffic_conflict=narn_shared op=BNSF"
           ],
           "beside": [
             "0.3 1.5 right 764 | narn:354055 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP | 0.71 gates sounded; 0.71 passive sounded; 1.1 gates sounded",
@@ -10021,7 +10021,7 @@
           ],
           "separations": [
             "21.24 fra:070382N under 139.7 narn:350642 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=BNSF",
-            "59.26 fra:073483K under 85.7 narn:362117 freight tracks=1 day=4 night=4 trains=read mph=79 speed=read passenger=2 passenger_kind=read op=BNSF",
+            "59.26 fra:073483K under 85.7 narn:362117 shared tracks=1 day=4 night=4 trains=read mph=79 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_freight op=BNSF",
             "86.34 fra:813625U under 123.3 narn:364094 freight tracks=1 day=20 night=19 trains=read mph=60 speed=read op=UP",
             "117.8 fra:598861F under 72.9 narn:370501 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=KYLE",
             "135.48 fra:011031E under 89 narn:370592 freight tracks=1 day=2 night=1 trains=read mph=10 speed=read op=BNSF",
@@ -11970,7 +11970,7 @@
               "horn": "sounded",
               "angle_deg": 75.4,
               "road": "US 183 / BURLINGTON ST",
-              "line": "narn:351321 freight tracks=1 day=4 night=4 trains=read mph=79 speed=read passenger=2 passenger_kind=read op=BNSF",
+              "line": "narn:351321 shared tracks=1 day=4 night=4 trains=read mph=79 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_freight op=BNSF",
               "matched": "ref US-183"
             },
             {

@@ -163,3 +163,92 @@ mod tests {
         assert!(line_passenger(&[Some(0.0), Some(0.0)], &[]).is_none());
     }
 }
+
+/// FRA's own reading of its counts, quoted in the manifest: through trains
+/// include passenger trains, so the passenger figure is part of the total.
+pub const THRU_INCLUDES_PASSENGER: &str = "FRA, U.S. DOT Crossing Inventory Guide \
+     (FRA Form 6180.71), Part II Item 1.A, Total Day Thru Trains: \"passenger and commuter rail \
+     train movements are considered to be thru train movements for purposes of the Crossing \
+     Inventory.\" Part I Item 22, Average Passenger Train Count Per Day: the value \"may not \
+     exceed the sum of the total train count in Part II, Item 1.\" \
+     https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/18855/Crossing_Inventory_Guide_01916.pdf";
+
+/// A row's trains a day, with its passenger trains inside the total.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct RowTotal {
+    pub day: f64,
+    pub night: f64,
+    pub passenger: Option<f64>,
+    /// The day and night split is assumed (half each): it came from a
+    /// passenger figure, which FRA gives for the whole day.
+    pub split_assumed: bool,
+    /// The row's passenger figure is above its through count, which FRA's
+    /// guide says includes passenger trains: the row contradicts itself,
+    /// and the passenger figure is taken as the total.
+    pub contradicts: bool,
+}
+
+/// The row's total from its through count (`None` where it states none,
+/// or says nothing) and its passenger figure. A train is never counted
+/// twice: the passenger trains are part of the through count.
+pub fn row_total(through: Option<(f64, f64)>, passenger: Option<f64>) -> Option<RowTotal> {
+    let p = passenger.filter(|p| *p > 0.0);
+    let kept = |day: f64, night: f64, passenger| RowTotal {
+        day,
+        night,
+        passenger,
+        split_assumed: false,
+        contradicts: false,
+    };
+    match (through, p) {
+        (None, None) => None,
+        (Some((day, night)), None) => Some(kept(day, night, None)),
+        (Some((day, night)), Some(p)) if p <= day + night => Some(kept(day, night, Some(p))),
+        (through, Some(p)) => Some(RowTotal {
+            day: p / 2.0,
+            night: p / 2.0,
+            passenger: Some(p),
+            split_assumed: true,
+            contradicts: through.is_some(),
+        }),
+    }
+}
+
+/// The traffic word a line's counts give: no passenger trains is freight,
+/// some is shared, all is passenger only.
+pub fn traffic_of_counts(total: f64, passenger: Option<f64>) -> &'static str {
+    match passenger.filter(|p| *p > 0.0) {
+        None => "freight",
+        Some(p) if p < total => "shared",
+        Some(_) => "passenger_only",
+    }
+}
+
+#[cfg(test)]
+mod total_tests {
+    use super::*;
+
+    #[test]
+    fn passenger_trains_are_inside_the_through_count() {
+        // A shared line: 20 through trains, 6 of them passenger trains.
+        let t = row_total(Some((12.0, 8.0)), Some(6.0)).unwrap();
+        assert_eq!((t.day, t.night, t.contradicts), (12.0, 8.0, false));
+        assert_eq!(traffic_of_counts(20.0, Some(6.0)), "shared");
+        // The Northeast Corridor's 531574F: 0 through, 173 passenger. The
+        // row contradicts itself; the passenger figure is the total.
+        let t = row_total(Some((0.0, 0.0)), Some(173.0)).unwrap();
+        assert_eq!((t.day, t.night), (86.5, 86.5));
+        assert!(t.contradicts && t.split_assumed);
+        assert_eq!(traffic_of_counts(173.0, Some(173.0)), "passenger_only");
+        // A row stating passenger trains only.
+        let t = row_total(None, Some(4.0)).unwrap();
+        assert!(t.split_assumed && !t.contradicts);
+        // No passenger trains: freight.
+        assert_eq!(
+            row_total(Some((3.0, 1.0)), Some(0.0)).unwrap().passenger,
+            None
+        );
+        assert_eq!(traffic_of_counts(4.0, None), "freight");
+        assert_eq!(row_total(None, None), None);
+    }
+}

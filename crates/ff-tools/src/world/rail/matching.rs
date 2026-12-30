@@ -90,6 +90,11 @@ pub struct LineOut {
     pub passenger: Option<f64>,
     /// How `passenger` is known.
     pub passenger_kind: Confidence,
+    /// How the day and night split is known, where it differs from
+    /// `trains_kind`.
+    pub split_kind: Option<Confidence>,
+    /// The traffic word another source gave, where the counts set it.
+    pub traffic_conflict: Option<String>,
     pub speed_mph: f64,
     pub speed_kind: Confidence,
     pub operator: String,
@@ -306,9 +311,20 @@ pub fn line_facts(seg: &Segment, at: Option<&Crossing>) -> LineOut {
     // assumed only in their day and night split, so they stand.
     let class_assumed = counts
         .is_none_or(|t| t.kind == Confidence::Assumed && !t.source.contains("Transport Canada"));
-    if at.is_some_and(|c| c.position == Position::AtGrade) && !own && class_assumed {
+    let zeroed = at.is_some_and(|c| c.position == Position::AtGrade) && !own && class_assumed;
+    if zeroed {
         day = 0.0;
         night = 0.0;
+    }
+    // FRA's through counts include passenger trains (FRA Form 6180.71
+    // guide, Part II Item 1.A), so the total is at least the passenger
+    // figure; its day and night split is then assumed. Never where the
+    // count was set to 0 above: a crossing decides its own verdict.
+    let mut split_kind = counts.and_then(|t| t.split_kind);
+    if let Some(p) = passenger.filter(|p| !zeroed && *p > day + night) {
+        day = p / 2.0;
+        night = p / 2.0;
+        split_kind = Some(Confidence::Assumed);
     }
     let speed = at
         .and_then(|c| c.max_speed_kmh)
@@ -330,6 +346,26 @@ pub fn line_facts(seg: &Segment, at: Option<&Crossing>) -> LineOut {
         Some(h) => ("out_of_use", Some(h.clone())),
         None => (seg.traffic.name(), None),
     };
+    // Where FRA's counts are read or derived, the traffic word follows
+    // them (director, 2026-12-30): no passenger trains is freight, some is
+    // shared, all is passenger only. The word another source gave is named.
+    let fra_counted =
+        counts.is_some_and(|t| t.kind != Confidence::Assumed && t.source.contains("FRA"));
+    let mut traffic_conflict = seg.traffic_conflict.clone();
+    let traffic = if fra_counted && conflict.is_none() && seg.traffic.carries_trains() && !zeroed {
+        let word = super::fra_passenger::traffic_of_counts(day + night, passenger);
+        if word != traffic {
+            let source = if seg.id.starts_with("ov") {
+                "locomotive"
+            } else {
+                "narn"
+            };
+            traffic_conflict = Some(format!("{source}_{traffic}"));
+        }
+        word
+    } else {
+        traffic
+    };
     LineOut {
         track: line_key(seg),
         segment: seg.id.clone(),
@@ -343,8 +379,10 @@ pub fn line_facts(seg: &Segment, at: Option<&Crossing>) -> LineOut {
         day,
         night,
         trains_kind,
+        split_kind,
         passenger,
         passenger_kind,
+        traffic_conflict,
         speed_mph,
         speed_kind,
         operator: seg.operator.clone().unwrap_or_default(),

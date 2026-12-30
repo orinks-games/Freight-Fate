@@ -499,6 +499,7 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
                     passenger: None,
                 }),
                 trains_per_day: None,
+                traffic_conflict: None,
                 structures,
                 source: source(&s.segment_id),
                 verified: verified.clone(),

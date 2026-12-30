@@ -1,9 +1,9 @@
 {
   "assumed_counts": {
-    "lines": 2647,
+    "lines": 2631,
     "of": 10914,
     "rule": "A grade-separated row reporting 0 and 0 through trains is no count. A row at grade reporting 0 and 0 on a line NARN marks for intercity or commuter service keeps its own 0 but does not speak for its line (FRA counts passenger trains apart from through trains). A US line with no counted row on it or its subdivision takes ASSUMED counts by its class, each with its source.",
-    "silent_passenger_rows": 16,
+    "silent_passenger_rows": 15,
     "silent_rows": 686,
     "table": [
       {
@@ -67,9 +67,25 @@
     "fields": "crossingid,numberpassengertrainperday,revisiondate",
     "licence": "public-domain",
     "lines_derived": 802,
+    "lines_raised": {
+      "lines": [
+        "narn:394786 RIVER LINE: 68 through, 76 passenger"
+      ],
+      "rule": "a line whose passenger figure is above its through count takes the passenger figure as its total, split evenly (assumed)"
+    },
     "lines_read": 216,
     "metadata": "https://data.transportation.gov/api/views/m2f8-22s6.json",
     "publisher": "Federal Railroad Administration",
+    "rows_above_through": {
+      "rows": [
+        "fra:329673B: 0 through trains, 2 passenger trains",
+        "fra:974257A: 0 through trains, 2 passenger trains",
+        "fra:083046S: 0 through trains, 2 passenger trains",
+        "fra:586089B: 26 through trains, 28 passenger trains",
+        "fra:916236A: 31 through trains, 34 passenger trains"
+      ],
+      "rule": "a row whose passenger figure is above its through count contradicts itself; the passenger figure is its total, split evenly between day and night (assumed)"
+    },
     "rows_asked": 5164,
     "rows_stating_one": 4822,
     "rows_updated": "2026-12-29",
@@ -690,7 +706,17 @@
         "narn:535154 OMAHA (BNSF) (BNSF): 2 derived"
       ]
     },
-    "source": "FRA Crossing Inventory Data (Form 71) - Current"
+    "source": "FRA Crossing Inventory Data (Form 71) - Current",
+    "through_includes_passenger": "FRA, U.S. DOT Crossing Inventory Guide (FRA Form 6180.71), Part II Item 1.A, Total Day Thru Trains: \"passenger and commuter rail train movements are considered to be thru train movements for purposes of the Crossing Inventory.\" Part I Item 22, Average Passenger Train Count Per Day: the value \"may not exceed the sum of the total train count in Part II, Item 1.\" https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/18855/Crossing_Inventory_Guide_01916.pdf",
+    "traffic_from_counts": {
+      "changed": {
+        "freight to passenger_only": 42,
+        "freight to shared": 479,
+        "shared to freight": 100,
+        "shared to passenger_only": 176
+      },
+      "rule": "where a US line's counts are read or derived, its traffic word follows them: no passenger trains is freight, some is shared, all is passenger only; a NARN word that disagrees is named in traffic_conflict"
+    }
   },
   "regions": [
     {
@@ -709,7 +735,7 @@
       "id": "US-DE",
       "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
       "segments": 225,
-      "sha256": "adc2aed7d90f364e391c8ce2bd4525eb0f02fde060c04d01f97f75910b7d2603",
+      "sha256": "27b615b545f7849283319b46715a785601ad45e89b3318e4cfcc6055ef781d35",
       "status": "partial",
       "verified": "2026-12-30"
     },
@@ -719,7 +745,7 @@
       "id": "US-KS",
       "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
       "segments": 2040,
-      "sha256": "73529cdf5b14c94c65cf15d475d101525109746b71f164f93959866ae19f2e70",
+      "sha256": "e5e01ba68c74758cc4d6430b040fa40cf0a105893bcbb6ff475f43eb93ca8ef7",
       "status": "partial",
       "verified": "2026-12-30"
     },
@@ -729,7 +755,7 @@
       "id": "US-NE",
       "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
       "segments": 1109,
-      "sha256": "9c968ac9049e8a7b4bedc13df6e94a72076c02a7f27d3793c15c2eb034b7c697",
+      "sha256": "c08806102106a6b8bbf45eb83aaadb6fb8a86d48d992b348cc031765e4e71ff0",
       "status": "partial",
       "verified": "2026-12-30"
     },
@@ -739,7 +765,7 @@
       "id": "US-NJ",
       "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
       "segments": 2025,
-      "sha256": "31dddd86f7f1702ae1b295a5e512cec3690166b5bf15bf1c4f4d7b2eeb07c089",
+      "sha256": "0f236531e92c95c2bb39fd9540dd146f21a95ab22dafa9f73cd43a56a85e4fe2",
       "status": "partial",
       "verified": "2026-12-30"
     },
@@ -749,7 +775,7 @@
       "id": "US-PA",
       "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
       "segments": 3244,
-      "sha256": "85c9c55630f025e5861a279303a7be36ce849d07777ffe2d475ca9bb6c81526d",
+      "sha256": "d5ce926cb53e42a57ffd81e3b9a61ac6a42350891e687d70b0eba6bd311d403d",
       "status": "partial",
       "verified": "2026-12-30"
     }

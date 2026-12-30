@@ -184,6 +184,13 @@ pub fn parse_line(text: &str) -> Result<Option<LineFacts>, String> {
             "passenger_kind" => {
                 kind_from(v).ok_or(format!("passenger_kind={v}"))?;
             }
+            // How the day and night split is known (a passenger figure is
+            // for the whole day), and the traffic word another source gave
+            // where the counts set it. Checked here, not kept.
+            "split" => {
+                kind_from(v).ok_or(format!("split={v}"))?;
+            }
+            "traffic_conflict" => {}
             _ => return Err(format!("unknown key {k:?}")),
         }
     }

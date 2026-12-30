@@ -469,27 +469,42 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut pass_arc: HashMap<usize, Vec<Option<f64>>> = HashMap::new();
     let mut silent = 0;
     let mut silent_passenger = 0;
+    // Arcs and subdivisions a pooled count came partly from a passenger
+    // figure's assumed day and night split.
+    let mut split_arc: std::collections::HashSet<usize> = Default::default();
+    let mut contradicting: Vec<String> = Vec::new();
     for (ai, a, _) in &crossings {
-        pass_arc
-            .entry(*ai)
-            .or_default()
-            .push(fra_pass.get(&s(a, "CrossingID")).copied());
+        let p = fra_pass.get(&s(a, "CrossingID")).copied();
+        pass_arc.entry(*ai).or_default().push(p);
         let e = per_arc.entry(*ai).or_default();
-        if let (Some(d), Some(n)) = (
-            num(a, "TotalDaylightThruTrains"),
-            num(a, "TotalNighttimeThruTrains"),
-        ) {
-            let on_passenger_line = carries_passengers(&s(&arcs[*ai].attrs, "PASSNGR"));
-            if silent_count(&s(a, "CrossingPosition"), d, n) {
-                silent += 1;
-            } else if on_passenger_line && d == 0.0 && n == 0.0 {
-                // The row itself still reads 0 and never blocks; it only
-                // does not speak for the line's count.
-                silent_passenger += 1;
-            } else {
-                e.0.push(d);
-                e.1.push(n);
+        let position = s(a, "CrossingPosition");
+        let through = num(a, "TotalDaylightThruTrains").zip(num(a, "TotalNighttimeThruTrains"));
+        let said = through.filter(|&(d, n)| !silent_count(&position, d, n));
+        if through.is_some() && said.is_none() {
+            silent += 1;
+        }
+        let total = fra_passenger::row_total(said, p);
+        let on_passenger_line = carries_passengers(&s(&arcs[*ai].attrs, "PASSNGR"));
+        match total {
+            // A 0 and 0 at grade on a passenger line with no passenger
+            // figure keeps its own 0; it does not speak for the line.
+            Some(t) if on_passenger_line && t.day + t.night == 0.0 => silent_passenger += 1,
+            Some(t) => {
+                e.0.push(t.day);
+                e.1.push(t.night);
+                if t.split_assumed {
+                    split_arc.insert(*ai);
+                }
+                if t.contradicts {
+                    contradicting.push(format!(
+                        "fra:{}: {} through trains, {} passenger trains",
+                        s(a, "CrossingID"),
+                        through.map_or(0.0, |(d, n)| d + n),
+                        t.passenger.unwrap_or_default()
+                    ));
+                }
             }
+            None => {}
         }
         if let Some(v) = num(a, "MaximumTimetableSpeed").filter(|v| *v > 0.0) {
             e.2.push(v);
@@ -523,6 +538,12 @@ pub fn main(argv: &[String]) -> Result<i32> {
         e.2.extend(v);
     }
 
+    let split_sub: std::collections::HashSet<String> = split_arc
+        .iter()
+        .map(|ai| subdiv_key(&arcs[*ai].attrs))
+        .collect();
+    let mut lines_raised: Vec<String> = Vec::new();
+    let mut traffic_changed: BTreeMap<String, usize> = BTreeMap::new();
     let mut pass_sub: HashMap<String, Vec<f64>> = HashMap::new();
     for (ai, v) in &pass_arc {
         pass_sub
@@ -653,13 +674,43 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 .get(&subdiv_key(a))
                 .filter(|_| !s(a, "SUBDIV").is_empty())
                 .map_or(&[][..], |v| &v[..]);
-            if let Some((p, kind, from)) = fra_passenger::line_passenger(own, sub) {
+            let own_counts = per_arc.get(&ai).is_some_and(|e| !e.0.is_empty());
+            let split = if own_counts {
+                split_arc.contains(&ai)
+            } else {
+                split_sub.contains(&subdiv_key(a))
+            };
+            if split && rec["trains_per_day"].is_object() {
+                rec["trains_per_day"]["split_kind"] = json!("assumed");
+            }
+            let line_pass = fra_passenger::line_passenger(own, sub);
+            if let Some((p, kind, from)) = &line_pass {
+                let (p, kind) = (*p, *kind);
                 let t = &mut rec["trains_per_day"];
                 if t.is_object() {
                     t["passenger"] = json!(p);
                     t["passenger_kind"] = json!(kind.name());
                     let was = t["source"].as_str().unwrap_or_default().to_string();
-                    t["source"] = json!(format!("{was}; passenger trains: {from}"));
+                    let total =
+                        t["day"].as_f64().unwrap_or(0.0) + t["night"].as_f64().unwrap_or(0.0);
+                    if p > total {
+                        // The passenger trains are part of the total, so
+                        // the total is at least the passenger figure.
+                        t["day"] = json!(p / 2.0);
+                        t["night"] = json!(p / 2.0);
+                        t["kind"] = json!(kind.name());
+                        t["split_kind"] = json!("assumed");
+                        t["source"] = json!(format!(
+                            "{from}, which is above the line's through count ({was}) and so is its total"
+                        ));
+                        lines_raised.push(format!(
+                            "{} {}: {total} through, {p} passenger",
+                            rec["id"].as_str().unwrap_or_default(),
+                            rec["name"].as_str().unwrap_or_default()
+                        ));
+                    } else {
+                        t["source"] = json!(format!("{was}; passenger trains: {from}"));
+                    }
                 }
                 match kind {
                     fra_passenger::Known::Read => passenger_lines.0 += 1,
@@ -678,11 +729,33 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 }
             }
         }
+        // The traffic word follows the counts where they are read or
+        // derived; a word NARN gives that disagrees is named.
+        let t = &rec["trains_per_day"];
+        let counted = t["kind"] == "read" || t["kind"] == "derived";
+        if !canada && counted && matches!(traffic, "freight" | "shared" | "passenger_only") {
+            let total = t["day"].as_f64().unwrap_or(0.0) + t["night"].as_f64().unwrap_or(0.0);
+            let word = fra_passenger::traffic_of_counts(total, t["passenger"].as_f64());
+            if word != traffic {
+                rec["traffic"] = json!(word);
+                rec["traffic_conflict"] = json!(format!("narn_{traffic}"));
+                *traffic_changed
+                    .entry(format!("{traffic} to {word}"))
+                    .or_default() += 1;
+            }
+        }
         by_region
             .entry(region_of(&arc.state))
             .or_default()
             .push((id, rec));
     }
+    println!(
+        "{} rows state more passenger trains than through trains (which include them); \
+         {} lines take their passenger figure as their total; traffic words from the counts: {:?}",
+        contradicting.len(),
+        lines_raised.len(),
+        traffic_changed
+    );
     println!(
         "passenger trains: {} lines read, {} derived; {} on lines NARN marks with no \
          passenger service (listed in the manifest, kept)",
@@ -710,31 +783,43 @@ pub fn main(argv: &[String]) -> Result<i32> {
             _ => "highway",
         };
         let id = format!("fra:{}", s(a, "CrossingID"));
-        let tpd = match (
-            num(a, "TotalDaylightThruTrains"),
-            num(a, "TotalNighttimeThruTrains"),
-        ) {
-            (Some(d), Some(n)) if !silent_count(&s(a, "CrossingPosition"), d, n) => {
-                json!({"day": d, "night": n, "switching": null, "kind": "read", "source": "FRA crossing inventory"})
+        let position_text = s(a, "CrossingPosition");
+        let said = num(a, "TotalDaylightThruTrains")
+            .zip(num(a, "TotalNighttimeThruTrains"))
+            .filter(|&(d, n)| !silent_count(&position_text, d, n));
+        // The row's own trains, its passenger trains (read from FRA's
+        // inventory) inside the total.
+        let tpd = match fra_passenger::row_total(said, fra_pass.get(&s(a, "CrossingID")).copied()) {
+            None => J::Null,
+            Some(t) => {
+                let mut o = json!({"day": t.day, "night": t.night, "switching": null,
+                    "kind": "read", "source": "FRA crossing inventory"});
+                if let Some(p) = t.passenger {
+                    o["passenger"] = json!(p);
+                    o["passenger_kind"] = json!("read");
+                    o["source"] = json!(if t.contradicts {
+                        format!(
+                            "the passenger trains in {}, above the row's own through count, \
+                            which includes them; the passenger figure is the total",
+                            fra_passenger::NAME
+                        )
+                    } else if t.split_assumed {
+                        format!(
+                            "the passenger trains in {}; the row states no through count",
+                            fra_passenger::NAME
+                        )
+                    } else {
+                        format!(
+                            "FRA crossing inventory; passenger trains: {}",
+                            fra_passenger::NAME
+                        )
+                    });
+                }
+                if t.split_assumed {
+                    o["split_kind"] = json!("assumed");
+                }
+                o
             }
-            _ => J::Null,
-        };
-        // The row's own passenger trains, read from FRA's inventory.
-        let tpd = match (tpd, fra_pass.get(&s(a, "CrossingID"))) {
-            // A row stating 0 passenger trains gives none: no passenger service.
-            (mut t, Some(&p)) if t.is_object() && p > 0.0 => {
-                t["passenger"] = json!(p);
-                t["passenger_kind"] = json!("read");
-                t["source"] = json!(format!(
-                    "FRA crossing inventory; passenger trains: {}",
-                    fra_passenger::NAME
-                ));
-                t
-            }
-            (_, Some(&p)) if p > 0.0 => json!({"day": null, "night": null, "switching": null,
-                "passenger": p, "passenger_kind": "read", "kind": "read",
-                "source": format!("passenger trains: {}; through trains not stated", fra_passenger::NAME)}),
-            (t, _) => t,
         };
         let rec = json!({
             "access": if s(a, "CrossingType") == "Public" { "public" } else { "private" },
@@ -879,6 +964,10 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "lines_read": passenger_lines.0,
             "lines_derived": passenger_lines.1,
             "rule": "Passenger trains per day are READ at each kept US row from FRA's current inventory, joined by crossing number (the newest revision). A line's count is read where every row on it states one, derived (the median) where only some do or from its subdivision, and absent otherwise; a median of 0 is no passenger service. Through and passenger trains are kept apart. Nothing is assumed.",
+            "through_includes_passenger": fra_passenger::THRU_INCLUDES_PASSENGER,
+            "rows_above_through": {"rule": "a row whose passenger figure is above its through count contradicts itself; the passenger figure is its total, split evenly between day and night (assumed)", "rows": contradicting},
+            "lines_raised": {"rule": "a line whose passenger figure is above its through count takes the passenger figure as its total, split evenly (assumed)", "lines": lines_raised},
+            "traffic_from_counts": {"rule": "where a US line's counts are read or derived, its traffic word follows them: no passenger trains is freight, some is shared, all is passenger only; a NARN word that disagrees is named in traffic_conflict", "changed": traffic_changed},
             "screen": {"conflict": "FRA counts passenger trains on these lines; NARN marks them with no passenger service. Listed, kept.", "lines": passenger_screen},
         },
         "assumed_counts": {

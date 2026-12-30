@@ -868,6 +868,8 @@ mod tests {
             trains_kind: super::super::export::Confidence::Read,
             passenger: None,
             passenger_kind: super::super::export::Confidence::Read,
+            split_kind: None,
+            traffic_conflict: None,
             speed_mph: 20.0,
             speed_kind: super::super::export::Confidence::Read,
             operator: String::new(),

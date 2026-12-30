@@ -179,6 +179,12 @@ pub fn line_text(l: &LineOut) -> String {
             l.passenger_kind.name()
         ));
     }
+    if let Some(k) = l.split_kind.filter(|k| *k != l.trains_kind) {
+        t.push_str(&format!(" split={}", k.name()));
+    }
+    if let Some(c) = &l.traffic_conflict {
+        t.push_str(&format!(" traffic_conflict={c}"));
+    }
     if l.traffic_kind != Confidence::Read {
         t.push_str(&format!(" traffic_kind={}", l.traffic_kind.name()));
     }

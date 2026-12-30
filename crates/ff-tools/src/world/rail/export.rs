@@ -150,6 +150,10 @@ pub struct TrainsPerDay {
     /// How the passenger figure is known, where it differs from `kind`.
     #[serde(default)]
     pub passenger_kind: Option<Confidence>,
+    /// How the day and night split is known, where it differs from `kind`
+    /// (a passenger figure is for the whole day).
+    #[serde(default)]
+    pub split_kind: Option<Confidence>,
     pub kind: Confidence,
     #[serde(default)]
     pub source: String,
@@ -213,6 +217,10 @@ pub struct Segment {
     /// rule, 2026-12-30). Not part of `rail-road-export/1`.
     #[serde(default)]
     pub heritage: Option<String>,
+    /// The traffic word another source gave before the counts set it
+    /// (`narn_shared`). Not part of `rail-road-export/1`.
+    #[serde(default)]
+    pub traffic_conflict: Option<String>,
 }
 
 fn read() -> Confidence {
