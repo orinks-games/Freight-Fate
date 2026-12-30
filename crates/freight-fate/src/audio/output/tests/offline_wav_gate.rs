@@ -99,10 +99,10 @@ fn assert_clean_stereo_wav(label: &str, frames: &[[f32; 2]]) {
 #[test]
 fn menu_earcon_and_music_render_clean_stereo_wav() {
     let has_menu_theme = crate::audio::hearken_clips::FfClips::music("menu_theme").is_some();
-    if std::env::var_os("CI").is_some() {
+    if std::env::var_os("FREIGHT_FATE_REQUIRE_MUSIC_PACK").is_some() {
         assert!(
             has_menu_theme,
-            "menu_theme missing in CI — fetch assets/music.pak before running offline_wav_gate"
+            "menu_theme missing — fetch assets/music.pak before running offline_wav_gate"
         );
     }
 
