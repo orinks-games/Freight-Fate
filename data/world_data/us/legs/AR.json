@@ -4195,6 +4195,20 @@
             "deck_read_share": 0.556,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "33.01 fra:927112M under 70.1 narn:373016 freight tracks=1 day=9 night=8 trains=read mph=40 speed=read op=CPKC",
+            "43.28 fra:916317A under 118 narn:364538 freight tracks=1 day=6 night=6 trains=read mph=35 speed=read op=BNSF",
+            "51.36 fra:330960K under 127.8 narn:362273 freight tracks=1 day=9 night=8 trains=read mph=50 speed=read op=CPKC",
+            "59.7 fra:330063P under 61.7 narn:347168 freight tracks=1 day=9 night=8 trains=read mph=50 speed=read op=CPKC"
+          ],
+          "beside": [
+            "51.6 52.15 left 1433 | narn:362273 freight tracks=1 day=9 night=8 trains=derived mph=50 speed=derived op=CPKC | 51.69 passive sounded",
+            "65.45 65.95 right 2155 | narn:363599 freight tracks=1 day=9 night=8 trains=derived mph=50 speed=derived op=CPKC | 65.55 lights sounded; 65.77 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -18386,7 +18400,31 @@
             "name": "Muskogee County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 29.19,
+              "id": "fra:330612G",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 102.6,
+              "road": "US 62 / CHINCAPIN ST",
+              "line": "narn:437338 freight tracks=1 day=8 night=8 trains=read mph=40 speed=read op=CPKC",
+              "matched": "ref US-62"
+            }
+          ],
+          "separations": [
+            "77.59 fra:422031P under 94.9 narn:437375 freight tracks=1 day=4 night=4 trains=read mph=50 speed=read op=UP",
+            "83.8 fra:797352H under 132.5 narn:437601 freight tracks=1 day=7 night=7 trains=read mph=60 speed=read op=UP",
+            "83.84 fra:413604W under 132.6 narn:437387 freight tracks=1 day=11 night=7 trains=read mph=60 speed=read op=UP"
+          ],
+          "beside": [
+            "84.65 85.9 left 817 | narn:437978 freight tracks=2 day=6 night=6 trains=derived mph=60 speed=derived op=UP | 85.28 passive sounded; 85.53 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "terrain": "flat",
@@ -22954,7 +22992,24 @@
             "name": "Okmulgee County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "23.72 fra:330679N under 39.3 narn:437774 freight tracks=1 day=8 night=8 trains=read mph=40 speed=read op=CPKC",
+            "67.39 fra:413644U under 112.7 narn:436492 freight tracks=1 day=11 night=10 trains=read mph=60 speed=read op=UP"
+          ],
+          "beside": [
+            "18.55 20.75 left 1665 | narn:437454 freight tracks=1 day=8 night=8 trains=derived mph=40 speed=derived op=CPKC | 18.79 gates sounded; 20 gates sounded",
+            "22.75 23.5 left 1723 | narn:437454 freight tracks=1 day=8 night=8 trains=derived mph=40 speed=derived op=CPKC",
+            "24 24.7 right 1612 | narn:437774 freight tracks=1 day=8 night=8 trains=derived mph=40 speed=derived op=CPKC | 24.58 gates sounded",
+            "32.55 33.35 right 1661 | narn:436476 freight tracks=1 day=5 night=4 trains=derived mph=50 speed=derived op=UP",
+            "33.75 35.35 right 2035 | narn:436476 freight tracks=1 day=5 night=4 trains=derived mph=50 speed=derived op=UP | 35.28 gates sounded",
+            "36.15 36.7 right 2571 | narn:437455 freight tracks=1 day=5 night=4 trains=derived mph=50 speed=derived op=UP | 36.45 gates sounded",
+            "37.2 39.05 right 954 | narn:437455 freight tracks=1 day=5 night=4 trains=derived mph=50 speed=derived op=UP | 37.47 passive sounded; 38.45 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "terrain": "flat",
@@ -52872,7 +52927,24 @@
             "name": "Okmulgee County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "161.63 fra:434109R under 31.5 narn:437393 freight tracks=1 day=4 night=4 trains=read mph=50 speed=read op=UP",
+            "180.03 fra:330679N under 31.1 narn:437774 freight tracks=1 day=8 night=8 trains=read mph=40 speed=read op=CPKC",
+            "223.52 fra:413644U under 115.1 narn:436492 freight tracks=1 day=11 night=10 trains=read mph=60 speed=read op=UP"
+          ],
+          "beside": [
+            "158.65 161.6 left 796 | narn:437393 freight tracks=1 day=5 night=4 trains=derived mph=50 speed=derived op=UP | 160.84 passive sounded",
+            "174.95 177.15 left 1677 | narn:437454 freight tracks=1 day=8 night=8 trains=derived mph=40 speed=derived op=CPKC | 175.2 gates sounded; 176.41 gates sounded",
+            "188.85 189.65 right 1654 | narn:436476 freight tracks=1 day=5 night=4 trains=derived mph=50 speed=derived op=UP",
+            "190.05 191.5 right 2005 | narn:436476 freight tracks=1 day=5 night=4 trains=derived mph=50 speed=derived op=UP | 191.45 gates sounded",
+            "192.45 193 right 2575 | narn:437455 freight tracks=1 day=5 night=4 trains=derived mph=50 speed=derived op=UP | 192.73 gates sounded",
+            "193.45 194.95 right 732 | narn:437455 freight tracks=1 day=5 night=4 trains=derived mph=50 speed=derived op=UP | 193.76 passive sounded; 194.7 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "terrain": "flat",
@@ -64375,7 +64447,27 @@
             "name": "Phelps County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "72.65 fra:667855T under 53.8 narn:346752 freight tracks=1 day=8 night=7 trains=read mph=50 speed=read op=BNSF",
+            "86.32 fra:667863K under 75.1 narn:360453 freight tracks=1 day=10 night=10 trains=read mph=40 speed=read op=BNSF"
+          ],
+          "beside": [
+            "55.1 55.6 right 755 | narn:346503 freight tracks=1 day=10 night=10 trains=derived mph=45 speed=derived op=BNSF",
+            "57.05 58.45 right 1185 | narn:346503 freight tracks=1 day=10 night=10 trains=derived mph=45 speed=derived op=BNSF",
+            "60.6 61.55 right 1850 | narn:355251 freight tracks=2 day=10 night=9 trains=derived mph=45 speed=derived op=BNSF | 61.38 gates sounded",
+            "62.5 63.95 right 824 | narn:372591 freight tracks=1 day=10 night=10 trains=derived mph=45 speed=derived op=BNSF | 63.78 gates sounded",
+            "64.7 65.45 left 1995 | narn:372591 freight tracks=1 day=10 night=10 trains=derived mph=45 speed=derived op=BNSF",
+            "75.55 76.2 right 1878 | narn:349631 freight tracks=1 day=10 night=10 trains=derived mph=40 speed=derived op=BNSF",
+            "76.65 77.35 right 376 | narn:349631 freight tracks=1 day=10 night=10 trains=derived mph=40 speed=derived op=BNSF",
+            "77.9 78.9 right 388 | narn:366709 freight tracks=1 day=10 night=10 trains=derived mph=40 speed=derived op=BNSF",
+            "79.15 79.8 right 293 | narn:353055 freight tracks=1 day=10 night=10 trains=derived mph=40 speed=derived op=BNSF",
+            "86.45 87.55 right 237 | narn:360453 freight tracks=1 day=10 night=10 trains=derived mph=40 speed=derived op=BNSF"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "terrain": "flat",

@@ -4317,7 +4317,7 @@
             "194.95 210.9 right 221 | narn:705791 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 195.4 passive unknown; 196.4 passive unknown; 197.44 passive unknown; 198.43 passive unknown; 199.38 passive unknown; 201.46 passive unknown; 202.54 lights unknown; 203.55 passive unknown; 204.56 passive unknown; 205.61 passive unknown; 206.63 passive unknown; 207.66 passive unknown; 208.69 gates unknown; 209.72 passive unknown",
             "227.2 227.85 right 2177 | narn:705258 freight tracks=2 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -11335,7 +11335,7 @@
             "201.25 202.15 right 1769 | narn:706924 freight tracks=1 day=2 night=2 trains=assumed mph=40 speed=derived op=CPKC",
             "202.55 226.95 right 140 | narn:706914 freight tracks=1 day=2 night=2 trains=assumed mph=40 speed=derived op=CPKC | 202.89 passive unknown; 203.79 passive unknown; 206.15 passive unknown; 207.79 passive unknown; 209.12 passive unknown; 210.27 passive unknown; 210.59 lights unknown; 210.96 passive unknown; 211.6 lights unknown; 212.47 passive unknown; 213.74 passive unknown; 215.05 passive unknown; 216.44 passive unknown; 219.17 passive unknown; 219.44 passive unknown; 220.65 passive unknown; 220.92 passive unknown; 222.06 passive unknown; 222.4 passive unknown; 223.41 passive unknown; 224.07 passive unknown; 224.66 passive unknown; 225.54 passive unknown; 226.33 passive unknown; 226.87 passive unknown"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -17247,7 +17247,21 @@
             "name": "Grand Forks County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "103.02 fra:081875G over 58.8 narn:525069 freight tracks=1 day=1 night=0 trains=read mph=25 speed=read op=BNSF",
+            "126.41 fra:697419L under 91.6 narn:520360 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived op=NPR"
+          ],
+          "beside": [
+            "82.25 89.45 left 359 | narn:302843 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=BNSF | 83.61 passive sounded; 86.92 passive sounded; 88.97 passive sounded",
+            "92.55 102.6 left 780 | narn:318326 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=BNSF | 93.17 passive sounded; 94.21 passive sounded; 96.15 passive sounded; 100.09 gates sounded; 100.47 passive sounded; 100.75 passive sounded; 100.83 passive sounded; 100.92 passive sounded; 101 passive sounded; 101.26 passive sounded",
+            "135.1 142.15 right 158 | narn:303217 freight tracks=1 day=1 night=1 trains=derived mph=40 speed=derived op=BNSF | 135.3 passive sounded; 135.6 passive sounded; 140.74 gates sounded; 141.05 passive sounded",
+            "142.55 144.35 right 285 | narn:303217 freight tracks=1 day=1 night=1 trains=derived mph=40 speed=derived op=BNSF | 143.33 passive sounded; 144.22 passive sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
       "border_crossing": {

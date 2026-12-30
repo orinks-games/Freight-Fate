@@ -200,6 +200,14 @@ came out with every leg unchanged.
   `osm-railway.json` (`level_node_roads`). In the six first regions all
   three crossings on a motorway share their node with the leg's road, and
   still block.
+- A way's `ref` is a list ("16;20", "I 25 Business;US 20"). In Canada
+  its items are bare highway numbers, read as the leg's own Canadian ways
+  are, so "16;20" on Railway Avenue in Yorkton is Highway 16. A business
+  route is a different road from its Interstate.
+- A frontage or service road ("E I25 FRNTGE RD", "East Service Rd")
+  matches the leg only by its own name, never by the freeway's number.
+  Batch 1 found two I-25 frontage crossings in Colorado blocking the
+  freeway that way.
 
 ### Size
 

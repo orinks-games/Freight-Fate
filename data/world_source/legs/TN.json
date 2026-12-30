@@ -39561,7 +39561,15 @@
             "name": "Butler County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "62.05 fra:920211L under 91.6 narn:361826 freight tracks=1 day=6 night=5 trains=read mph=70 speed=read op=UP",
+            "88.91 fra:446314F under 94.5 narn:373160 freight tracks=2 day=17 night=16 trains=read mph=75 speed=read traffic_conflict=narn_shared op=UP"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "terrain": "flat",
@@ -92409,7 +92417,33 @@
             "osm": "way/37908564 way/123680960 way/172865935 way/172865936 way/1523781652 way/1523781654",
             "source": "Name read from the name of way 37908564, a bridge's name; span derived by projecting its ways (way/37908564 way/123680960 way/172865935 way/172865936 way/1523781652 way/1523781654) onto the leg's archived road, rescaled to leg miles (over the length bar, 6215 ft); water derived from a waterway or coastline the bridge ways cross. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "120.59 fra:787281L over 48.5 narn:351549 freight tracks=1 day=7 night=6 trains=read mph=10 speed=read op=UP",
+            "164.38 fra:789079H under 109 narn:349848 freight tracks=1 day=13 night=13 trains=read mph=60 speed=read op=UP",
+            "167.93 fra:663968K under 65.8 narn:367069 freight tracks=1 day=3 night=2 trains=read mph=50 speed=read op=BNSF",
+            "225.69 fra:371094B under 105.1 narn:374237 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=assumed op=UP",
+            "248.28 fra:371200G under 48.1 narn:365358 freight tracks=1 day=1 night=0 trains=read mph=10 speed=derived op=PVTX",
+            "251.28 fra:663882B under 85.9 narn:353509 freight tracks=1 day=3 night=2 trains=read mph=45 speed=read op=BNSF",
+            "255.35 fra:445878L under 76.8 narn:347847 shared tracks=1 day=3 night=2 trains=read mph=55 speed=read passenger=3 passenger_kind=read op=UP",
+            "255.96 fra:663873C under 32.4 narn:368549 freight tracks=1 day=3 night=2 trains=read mph=45 speed=read op=BNSF",
+            "271.04 fra:663840P over 99.4 narn:370349 freight tracks=1 day=3 night=2 trains=read mph=45 speed=read op=BNSF",
+            "277.35 fra:424957P under 143.4 narn:370098 shared tracks=1 day=3 night=2 trains=read mph=60 speed=read passenger=3 passenger_kind=read op=UP",
+            "283.73 fra:976596L over 94.9 narn:532179 shared tracks=2 day=8 night=8 trains=read mph=20 speed=read passenger=6 passenger_kind=read traffic_conflict=narn_freight op=TRRA",
+            "283.88 fra:440823G over 68 narn:347663 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=UP"
+          ],
+          "beside": [
+            "90.6 92.3 left 2010 | narn:361105 freight tracks=1 day=2 night=2 trains=derived mph=55 speed=derived op=BNSF | 91.43 passive sounded",
+            "256.2 261.1 right 760 | narn:364206 freight tracks=1 day=3 night=2 trains=derived mph=45 speed=derived op=BNSF | 256.29 passive sounded; 256.59 passive sounded; 258.9 passive sounded",
+            "261.95 265.05 right 233 | narn:354977 freight tracks=1 day=3 night=2 trains=derived mph=45 speed=derived op=BNSF | 264.55 passive sounded",
+            "271.4 272.35 left 1491 | narn:370349 freight tracks=1 day=3 night=2 trains=derived mph=45 speed=derived op=BNSF",
+            "272.65 273.55 left 851 | narn:370349 freight tracks=1 day=3 night=2 trains=derived mph=45 speed=derived op=BNSF",
+            "283.6 284.4 right 836 | narn:364143 shared tracks=1 day=8 night=12 trains=derived mph=25 speed=derived passenger=6 passenger_kind=read op=TRRA"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "stops": [
         {
