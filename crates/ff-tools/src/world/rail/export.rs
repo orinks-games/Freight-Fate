@@ -670,13 +670,21 @@ mod tests {
         let e = read_export(&dir, ReadOptions::default()).unwrap();
         assert_eq!(
             e.regions,
-            vec!["CA-SK", "US-DE", "US-KS", "US-NE", "US-NJ", "US-PA"]
+            vec![
+                "CA-SK", "US-CO", "US-DE", "US-IA", "US-KS", "US-MN", "US-MO", "US-ND", "US-NE",
+                "US-NJ", "US-OK", "US-PA", "US-SD", "US-WY"
+            ]
         );
-        assert!(
-            e.refused.is_empty(),
-            "{:?}",
-            &e.refused[..e.refused.len().min(5)]
-        );
+        // A federal row that names no road at all (fra:413953G in Oklahoma,
+        // 0 trains a day) is refused by the reader, not dropped by the
+        // sampler: the screen stays where it can be re-judged.
+        let other: Vec<_> = e
+            .refused
+            .iter()
+            .filter(|r| r.reason != "road has no ref, name or osm_way")
+            .collect();
+        assert!(other.is_empty(), "{:?}", &other[..other.len().min(5)]);
+        assert!(e.refused.len() <= 1, "{:?}", e.refused);
         assert!(e.segments.len() > 1000 && e.crossings.len() > 1000);
     }
 

@@ -6441,6 +6441,22 @@
             "deck_read_share": 0.826,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "82.04 fra:083007B under 94.9 narn:490774 freight tracks=1 day=8 night=8 trains=read mph=30 speed=read op=BNSF",
+            "87.07 fra:379618M over 26.1 narn:511598 passenger_only tracks=1 day=3 night=3 trains=read mph=40 speed=read passenger=6 passenger_kind=read traffic_conflict=narn_shared op=CPKC",
+            "88.3 fra:379623J over 149.9 narn:511831 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CPKC",
+            "89.48 fra:379625X over 28.9 narn:513421 out_of_use tracks=1 day=0 night=0 trains=assumed mph=10 speed=assumed conflict=osm_way_24112533_railway_abandoned op=CPKC"
+          ],
+          "beside": [
+            "80.85 81.75 left 1513 | narn:516246 freight tracks=2 day=10 night=9 trains=derived mph=45 speed=derived traffic_conflict=narn_shared op=BNSF",
+            "81.8 82.4 left 1779 | narn:513425 shared tracks=2 day=3 night=3 trains=assumed mph=25 speed=assumed op=CPKC",
+            "85.95 86.75 left 1577 | narn:507659 passenger_only tracks=1 day=3 night=3 trains=derived mph=40 speed=derived passenger=6 passenger_kind=read traffic_conflict=narn_shared op=CPKC",
+            "87.1 87.7 right 300 | narn:511598 passenger_only tracks=1 day=3 night=3 trains=derived mph=40 speed=derived passenger=6 passenger_kind=read traffic_conflict=narn_shared op=CPKC | 87.67 gates quiet_zone"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -8419,7 +8435,17 @@
             "name": "Olmsted County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "50.38 fra:391152Y over 109.9 narn:515283 shared tracks=1 day=10 night=10 trains=read mph=65 speed=read passenger=2 passenger_kind=read op=CPKC"
+          ],
+          "beside": [
+            "50.7 55.1 left 297 | narn:515283 shared tracks=1 day=10 night=10 trains=derived mph=75 speed=derived passenger=2 passenger_kind=read op=CPKC | 54.9 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes": 1,
@@ -43874,7 +43900,31 @@
             "name": "Black Hawk County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 136.73,
+              "id": "fra:307944T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 97.4,
+              "road": "US 63 / LOGAN AVE",
+              "line": "narn:346548 freight tracks=1 day=4 night=2 trains=read mph=10 speed=read op=CN",
+              "matched": "ref US-63"
+            }
+          ],
+          "separations": [
+            "4.2 fra:376251J under 95.1 narn:507941 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=read op=CPKC",
+            "98.95 fra:924701S under 54.3 narn:373321 freight tracks=1 day=2 night=2 trains=read mph=40 speed=read op=CPKC",
+            "137.4 fra:307123N over 131.7 narn:355397 freight tracks=1 day=7 night=4 trains=read mph=50 speed=read op=CN"
+          ],
+          "beside": [
+            "4.3 6.6 left 195 | narn:517162 freight tracks=1 day=6 night=6 trains=derived mph=30 speed=derived op=CPKC"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes": 1,
@@ -64645,6 +64695,22 @@
             "deck_read_share": 0.84,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "326.09 fra:083007B under 94.3 narn:490774 freight tracks=1 day=8 night=8 trains=read mph=30 speed=read op=BNSF",
+            "331.09 fra:379618M over 25.8 narn:511598 passenger_only tracks=1 day=3 night=3 trains=read mph=40 speed=read passenger=6 passenger_kind=read traffic_conflict=narn_shared op=CPKC",
+            "332.32 fra:379623J over 150.2 narn:511831 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CPKC",
+            "333.49 fra:379625X over 28.9 narn:513421 out_of_use tracks=1 day=0 night=0 trains=assumed mph=10 speed=assumed conflict=osm_way_24112533_railway_abandoned op=CPKC"
+          ],
+          "beside": [
+            "325 325.8 left 1420 | narn:516246 freight tracks=2 day=10 night=9 trains=derived mph=45 speed=derived traffic_conflict=narn_shared op=BNSF",
+            "325.85 326.45 left 1772 | narn:513425 shared tracks=1 day=3 night=3 trains=assumed mph=25 speed=assumed op=CPKC",
+            "330 330.8 left 1472 | narn:507659 passenger_only tracks=1 day=3 night=3 trains=derived mph=40 speed=derived passenger=6 passenger_kind=read traffic_conflict=narn_shared op=CPKC",
+            "331.1 331.7 right 301 | narn:511598 passenger_only tracks=1 day=3 night=3 trains=derived mph=40 speed=derived passenger=6 passenger_kind=read traffic_conflict=narn_shared op=CPKC | 331.69 gates quiet_zone"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -76609,7 +76675,16 @@
             "osm": "way/48535656 way/119012021 way/778140087 way/778140088",
             "source": "Name read from the name of way 48535656, a bridge's name; span derived by projecting its ways (way/48535656 way/119012021 way/778140087 way/778140088) onto the leg's archived road, rescaled to leg miles (over the length bar, 7885 ft); water derived from a waterway or coastline the bridge ways cross. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "95.65 fra:974385H under 24.2 narn:529980 freight tracks=1 day=0 night=0 trains=assumed mph=10 speed=read op=BNSF",
+            "95.81 fra:974384B under 47.8 narn:509698 freight tracks=1 day=0 night=0 trains=assumed mph=10 speed=read op=BNSF",
+            "96.51 fra:974380Y under 42.6 narn:517729 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=BNSF"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "terrain": "flat",
       "divided": true,

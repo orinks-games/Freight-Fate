@@ -23,7 +23,9 @@ pub(super) fn beside(
 ) -> Vec<BesideOut> {
     let export = index.export;
     let total = road.route.total_mi();
-    let usable: Vec<usize> = seg_lines
+    // Sorted, so a tie between two equally near lines always goes the same
+    // way: the map's order, not the hash map's, picks the line.
+    let mut usable: Vec<usize> = seg_lines
         .keys()
         .copied()
         .filter(|&i| {
@@ -31,6 +33,7 @@ pub(super) fn beside(
             s.traffic.carries_trains() && matches!(s.usage, Usage::Main | Usage::Branch)
         })
         .collect();
+    usable.sort_unstable();
     if usable.is_empty() {
         return Vec::new();
     }

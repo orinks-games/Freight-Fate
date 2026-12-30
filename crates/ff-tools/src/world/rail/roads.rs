@@ -291,6 +291,21 @@ pub fn is_placeholder(text: &str) -> bool {
         )
 }
 
+/// A frontage or service road named after the route it runs beside
+/// ("E I25 FRNTGE RD", "East I-25 Frontage Road"). Its route number names
+/// the freeway, not this road, so it never matches by ref (found in batch
+/// 1, 2026-12-30: fra:849336V on the I-25 frontage road attached to I-25).
+pub fn is_frontage(text: &str) -> bool {
+    let f = fold_name(text);
+    let words: Vec<&str> = f.split(' ').collect();
+    words.iter().any(|w| {
+        matches!(
+            *w,
+            "FRONTAGE" | "FRNTGE" | "FRNTG" | "FRTG" | "FRTGE" | "FTG" | "SVC" | "SERVICE"
+        )
+    })
+}
+
 /// The leg's road at one place: the route refs and street names it carries.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct RoadAt {
@@ -393,6 +408,10 @@ pub fn road_matches_in(
     let parse = if canadian { parse_refs_ca } else { parse_refs };
     let mut theirs = parse(record_ref);
     theirs.extend(parse(record_name));
+    if is_frontage(record_name) || is_frontage(record_ref) {
+        // Only the frontage road's own name can match.
+        theirs.clear();
+    }
     for r in &theirs {
         if r.class == RouteClass::Bare {
             continue;
@@ -419,8 +438,64 @@ pub fn road_matches_in(
     RoadMatch::No
 }
 
+/// Whether an OpenStreetMap way (its `ref` and `name` tags) is the leg's
+/// road. A way's ref is a list, "16;20" or "I 25 Business;US 20". A
+/// Canadian way writes its highways as bare numbers, so its ref is read
+/// with [`parse_way_ref_ca`], and a bare number matches the leg's highway
+/// of that number; otherwise the way is compared as a record is.
+pub fn way_matches_in(road: &RoadAt, way_ref: &str, way_name: &str, canadian: bool) -> RoadMatch {
+    if canadian && !is_frontage(way_name) && !is_frontage(way_ref) {
+        for r in parse_way_ref_ca(way_ref) {
+            if road
+                .refs
+                .iter()
+                .any(|o| o.number == r.number && o.modifier == r.modifier)
+            {
+                return RoadMatch::Bare(r.to_string());
+            }
+        }
+    }
+    road_matches_in(road, way_ref, way_name, canadian)
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_frontage_road_never_matches_its_freeway_by_ref() {
+        use super::*;
+        let mut road = RoadAt::default();
+        road.add_ref_text("I-25");
+        assert!(road_matches(&road, "I-25", "").matched());
+        assert!(!road_matches(&road, "public", "E  I25 FRNTGE RD").matched());
+        assert!(!road_matches(&road, "", "East I-25 Frontage Road").matched());
+        assert!(!road_matches(&road, "cr", "i25 east frontage road").matched());
+        assert!(is_frontage("I-70 SERVICE RD"));
+        assert!(!is_frontage("FRONT STREET"));
+    }
+
+    /// A way's ref is a list. "16;20" on Railway Avenue in Yorkton is
+    /// highways 16 and 20; the leg on Highway 16 is that road.
+    #[test]
+    fn a_canadian_way_ref_list_matches_each_highway_in_it() {
+        use super::*;
+        let mut road = RoadAt::default();
+        road.add_name("Hwy 16");
+        road.add_name("Yellowhead Hwy");
+        assert!(way_matches_in(&road, "16;20", "Railway Avenue", true).matched());
+        assert!(way_matches_in(&road, "16", "Yellowhead Route", true).matched());
+        assert!(!way_matches_in(&road, "20", "Railway Avenue", true).matched());
+        assert!(!way_matches_in(&road, "16", "Railway Avenue", false).matched());
+        let mut us = RoadAt::default();
+        us.add_ref_text("US-20");
+        assert!(way_matches_in(
+            &us,
+            "I 25 Business;US 20;US 26",
+            "North Beverly Street",
+            false
+        )
+        .matched());
+    }
+
     use super::*;
 
     fn refs(t: &str) -> Vec<String> {

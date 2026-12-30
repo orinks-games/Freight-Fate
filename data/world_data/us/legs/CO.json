@@ -4110,6 +4110,35 @@
             "deck_read_share": 0.0,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-23; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.43,
+              "id": "fra:253850N",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 100.7,
+              "road": "US 285A / WEST AVE - US 285",
+              "line": "narn:367128 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CXRG",
+              "matched": "ref US-285"
+            },
+            {
+              "at_mi": 29.35,
+              "id": "fra:844975W",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 87.8,
+              "road": "US 285A / US 285 SEO SH 17",
+              "line": "narn:536532 out_of_use tracks=1 day=2 night=0 trains=read mph=8 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_shared conflict=osm_way_1137973295_usage_tourism op=CTSR",
+              "matched": "ref US-285"
+            }
+          ],
+          "beside": [
+            "0.5 29.2 left 94 | narn:372206 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CXRG | 0.51 passive sounded; 0.74 passive sounded; 1.28 passive sounded; 1.67 passive sounded; 2.06 passive sounded; 3.17 passive sounded; 4.26 passive sounded; 5.37 passive sounded; 7.55 passive sounded; 8.72 passive sounded; 10.36 passive sounded; 12.24 passive sounded; 14.03 passive sounded; 14.49 passive sounded; 14.56 passive sounded; 14.64 passive sounded; 14.71 passive sounded; 14.78 passive sounded; 15.07 passive sounded; 15.68 passive sounded; 17.12 passive sounded; 18.14 passive sounded; 20.26 passive sounded; 21.26 passive sounded; 21.77 passive sounded; 21.92 passive sounded; 22.28 passive sounded; 23.32 passive sounded; 24.37 passive sounded; 27.98 passive sounded; 28.36 passive sounded; 28.49 passive sounded; 28.7 passive sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -7018,6 +7047,23 @@
             "deck_read_share": 1.0,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "69.99 fra:253472V under 139.8 narn:536757 freight tracks=1 day=4 night=4 trains=derived mph=20 speed=read op=UP"
+          ],
+          "beside": [
+            "0.85 1.6 right 2370 | narn:357193 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CXRG | 1.37 passive sounded",
+            "20.1 27.55 right 439 | narn:346361 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=CXRG | 20.45 passive sounded; 20.58 passive sounded; 20.95 passive sounded; 21.95 passive sounded; 22.97 passive sounded; 23.98 passive sounded; 25.05 lights sounded; 26.9 passive sounded",
+            "31.7 32.85 right 626 | narn:368153 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=CXRG",
+            "33.05 34.6 right 1110 | narn:368153 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=CXRG",
+            "60.8 62.75 right 2009 | narn:353663 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=CXRG | 61.82 passive sounded",
+            "65.25 65.9 right 1029 | narn:536756 freight tracks=1 day=0 night=0 trains=derived mph=20 speed=derived op=CXRG | 65.42 passive sounded",
+            "68.4 69.9 right 1383 | narn:536757 freight tracks=1 day=4 night=4 trains=derived mph=20 speed=derived op=UP",
+            "70.1 71.8 left 529 | narn:349021 freight tracks=2 day=1 night=1 trains=derived mph=20 speed=derived op=UP | 70.83 passive sounded; 71.69 passive sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "terrain": "hills",
@@ -7918,7 +7964,28 @@
             "name": "Prowers County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 38.62,
+              "id": "fra:805487M",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 89.5,
+              "road": "US 385C / EAST 5TH STREET",
+              "line": "narn:347029 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=UP",
+              "matched": "ref US-385"
+            }
+          ],
+          "beside": [
+            "0.45 0.95 right 2220 | narn:349980 freight tracks=1 day=1 night=1 trains=derived mph=30 speed=derived op=KYLE",
+            "38.75 63.05 right 250 | narn:349569 freight tracks=1 day=1 night=1 trains=derived mph=49 speed=derived op=UP | 39.47 gates sounded; 40.22 gates sounded; 45.35 passive sounded; 49.43 passive sounded; 52.43 passive sounded; 58.69 passive sounded",
+            "83.1 85.95 left 111 | narn:372788 freight tracks=1 day=1 night=0 trains=derived mph=10 speed=derived op=CXR | 83.56 passive sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "terrain": "flat",
@@ -9143,6 +9210,19 @@
             "deck_read_share": 1.0,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-23; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "beside": [
+            "0.45 0.95 right 2220 | narn:349980 freight tracks=1 day=1 night=1 trains=derived mph=30 speed=derived op=KYLE",
+            "3.8 8.4 right 2058 | narn:362258 freight tracks=1 day=1 night=1 trains=derived mph=30 speed=derived op=KYLE | 4.44 passive sounded; 5.44 passive sounded; 6.44 passive sounded; 7.44 passive sounded",
+            "9.7 15.5 right 1464 | narn:358241 freight tracks=1 day=1 night=1 trains=derived mph=30 speed=derived op=KYLE | 11.46 passive sounded; 13.52 passive sounded; 15.48 passive sounded",
+            "24.05 25.2 right 2602 | narn:365004 freight tracks=1 day=1 night=1 trains=derived mph=30 speed=derived op=KYLE | 24.38 passive sounded",
+            "35.4 36.1 right 2449 | narn:353279 freight tracks=1 day=1 night=1 trains=derived mph=30 speed=derived op=KYLE",
+            "38.75 76.15 right 252 | narn:347294 freight tracks=1 day=1 night=1 trains=derived mph=30 speed=derived op=KYLE | 43.77 lights sounded; 44.29 lights sounded; 45.78 lights sounded; 61.81 lights sounded; 67.35 lights sounded; 69.92 passive sounded",
+            "76.8 77.7 left 535 | narn:354925 freight tracks=2 day=1 night=0 trains=assumed mph=25 speed=assumed op=KYLE"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -10724,10 +10804,32 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.68,
+              "id": "fra:594712R",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 82.7,
+              "road": "US 385C / 8TH ST",
+              "line": "narn:357914 freight tracks=1 day=1 night=1 trains=read mph=30 speed=read op=KYLE",
+              "matched": "ref US-385"
+            },
+            {
+              "at_mi": 55.26,
+              "id": "fra:057341D",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 107.2,
+              "road": "FAP 385 / US HWY 385",
+              "line": "narn:363429 shared tracks=1 day=4 night=3 trains=read mph=79 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_freight op=BNSF",
+              "matched": "ref US-385"
+            }
+          ],
           "separations": [
             "152.55 fra:815472A under 138.5 narn:352324 freight tracks=2 day=31 night=34 trains=read mph=70 speed=read op=UP"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -12420,6 +12522,26 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.68,
+              "id": "fra:594712R",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 82.7,
+              "road": "US 385C / 8TH ST",
+              "line": "narn:357914 freight tracks=1 day=1 night=1 trains=read mph=30 speed=read op=KYLE",
+              "matched": "ref US-385"
+            },
+            {
+              "at_mi": 55.21,
+              "id": "fra:057341D",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 107.2,
+              "road": "FAP 385 / US HWY 385",
+              "line": "narn:363429 shared tracks=1 day=4 night=3 trains=read mph=79 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_freight op=BNSF",
+              "matched": "ref US-385"
+            },
+            {
               "at_mi": 168.45,
               "id": "fra:815655T",
               "warning": "lights",
@@ -12435,9 +12557,10 @@
             "168.11 fra:089035A over 129.1 narn:370818 freight tracks=1 day=7 night=6 trains=read mph=40 speed=read op=BNSF"
           ],
           "beside": [
+            "123.2 124.6 left 293 | narn:368371 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP | 124.15 gates sounded",
             "167.2 169 right 703 | narn:351397 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP | 167.64 gates sounded; 167.64 passive sounded; 167.64 passive sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -20671,6 +20794,39 @@
             "deck_read_share": 0.902,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "0.59 fra:253093V under 91.3 narn:368074 freight tracks=1 day=7 night=6 trains=derived mph=30 speed=read split=assumed op=BNSF",
+            "6.12 fra:905065V over 87.4 narn:529060 freight tracks=1 day=0 night=0 trains=derived mph=5 speed=derived op=USG",
+            "44.12 fra:253150G under 68.7 narn:346652 freight tracks=1 day=7 night=6 trains=derived mph=10 speed=read split=assumed op=BNSF",
+            "44.3 fra:422009C under 129.1 narn:360643 out_of_use tracks=1 day=0 night=0 trains=assumed mph=10 speed=assumed conflict=osm_way_319498658_railway_abandoned op=BNSF",
+            "44.83 fra:253464D over 99.9 narn:351116 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=read op=UP",
+            "92.21 fra:966488M under 81.3 narn:361666 freight tracks=1 day=2 night=1 trains=read mph=40 speed=read op=BNSF",
+            "122.32 fra:245191R over 144.6 narn:349591 freight tracks=1 day=5 night=5 trains=read mph=35 speed=read op=BNSF",
+            "128.53 fra:003345F under 25.5 narn:371460 freight tracks=1 day=1 night=1 trains=read mph=20 speed=read traffic_conflict=narn_shared op=BNSF"
+          ],
+          "beside": [
+            "1.1 4.1 left 1570 | narn:348548 freight tracks=1 day=11 night=11 trains=derived mph=40 speed=derived op=BNSF | 1.67 lights sounded; 2.13 gates sounded; 3.1 gates sounded",
+            "14.35 37.05 left 516 | narn:362582 freight tracks=1 day=5 night=4 trains=derived mph=55 speed=derived op=BNSF | 14.37 gates unknown; 19.22 passive sounded; 21.09 gates sounded; 21.09 gates sounded; 23.71 passive sounded; 25.06 passive sounded; 25.94 passive sounded; 26.13 passive sounded; 26.98 passive sounded; 27.13 passive sounded; 30.5 passive sounded; 30.51 passive sounded; 31.23 passive sounded; 31.23 passive sounded; 32.23 gates sounded; 32.24 gates sounded; 34.35 passive sounded; 34.36 passive sounded",
+            "37.55 40.3 left 556 | narn:348880 freight tracks=1 day=10 night=9 trains=derived mph=45 speed=derived op=UP | 38.5 lights sounded",
+            "40.75 43.4 left 395 | narn:348880 freight tracks=1 day=10 night=9 trains=derived mph=45 speed=derived op=UP | 41.99 gates sounded",
+            "43.6 44.2 left 1184 | narn:348880 freight tracks=1 day=10 night=9 trains=derived mph=45 speed=derived op=UP | 44.07 lights sounded",
+            "45 47.1 left 298 | narn:351116 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=derived op=UP | 45.55 passive sounded",
+            "98.25 100.7 right 944 | narn:360716 freight tracks=1 day=3 night=3 trains=derived mph=35 speed=derived op=BNSF",
+            "101.4 102.8 right 1004 | narn:360716 freight tracks=1 day=3 night=3 trains=derived mph=35 speed=derived op=BNSF",
+            "104.8 114.05 right 720 | narn:354219 freight tracks=1 day=3 night=3 trains=derived mph=45 speed=derived op=BNSF | 104.87 passive sounded; 108.13 gates sounded",
+            "120.8 121.8 right 738 | narn:349591 freight tracks=1 day=3 night=3 trains=derived mph=35 speed=derived op=BNSF",
+            "122.5 123.7 left 358 | narn:349591 freight tracks=1 day=3 night=3 trains=derived mph=35 speed=derived op=BNSF",
+            "123.95 125.5 left 1391 | narn:349591 freight tracks=1 day=3 night=3 trains=derived mph=35 speed=derived op=BNSF | 124.44 passive sounded",
+            "126.75 127.25 left 1096 | narn:353257 freight tracks=2 day=0 night=0 trains=derived mph=10 speed=derived op=BNSF",
+            "127.4 128.5 left 265 | narn:346493 freight tracks=2 day=1 night=1 trains=derived mph=20 speed=derived traffic_conflict=narn_shared op=BNSF | 127.81 lights sounded; 128.26 gates sounded; 128.46 gates sounded",
+            "131.3 139.6 right 328 | narn:351945 passenger_only tracks=2 day=1 night=1 trains=derived mph=30 speed=derived passenger=2 passenger_kind=read traffic_conflict=narn_shared op=BNSF | 131.57 lights sounded; 132.01 lights sounded; 132.75 passive sounded",
+            "139.8 140.55 right 310 | narn:349590 passenger_only tracks=2 day=1 night=1 trains=derived mph=20 speed=derived passenger=2 passenger_kind=read split=assumed traffic_conflict=narn_shared op=BNSF",
+            "140.9 141.5 right 2121 | narn:349590 passenger_only tracks=2 day=1 night=1 trains=derived mph=20 speed=derived passenger=2 passenger_kind=read split=assumed traffic_conflict=narn_shared op=BNSF"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -23792,6 +23948,28 @@
             "deck_read_share": 0.833,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-12-09; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "0.59 fra:253093V under 92.1 narn:368074 freight tracks=1 day=7 night=6 trains=derived mph=30 speed=read split=assumed op=BNSF",
+            "5.84 fra:253085D under 148 narn:359960 freight tracks=1 day=15 night=15 trains=derived mph=45 speed=read op=BNSF",
+            "30.72 fra:253069U under 41.9 narn:354252 freight tracks=1 day=4 night=3 trains=read mph=45 speed=read op=BNSF",
+            "40.77 fra:253064K over 148 narn:350855 freight tracks=1 day=13 night=13 trains=derived mph=45 speed=read op=BNSF",
+            "65.7 fra:253028P under 59.5 narn:354268 freight tracks=2 day=3 night=3 trains=read mph=45 speed=derived op=BNSF",
+            "67.46 fra:974339G under 66.8 narn:348248 freight tracks=1 day=12 night=12 trains=derived mph=10 speed=read op=BNSF"
+          ],
+          "beside": [
+            "0.7 5.8 right 321 | narn:355855 freight tracks=1 day=7 night=6 trains=derived mph=45 speed=derived split=assumed op=BNSF",
+            "6.35 8.2 left 1563 | narn:365390 freight tracks=1 day=15 night=15 trains=derived mph=45 speed=derived op=BNSF",
+            "15.35 16.65 left 2159 | narn:368854 freight tracks=1 day=9 night=8 trains=derived mph=25 speed=derived op=BNSF",
+            "17.05 18.35 left 2268 | narn:368854 freight tracks=1 day=9 night=8 trains=derived mph=25 speed=derived op=BNSF",
+            "24.5 30.55 left 1227 | narn:349498 freight tracks=1 day=10 night=10 trains=derived mph=45 speed=derived op=BNSF | 25.62 passive sounded; 25.74 lights sounded; 29.41 lights sounded; 29.52 gates sounded; 30.47 gates sounded",
+            "30.9 40.1 left 237 | narn:369822 freight tracks=1 day=1 night=1 trains=derived mph=45 speed=derived op=BNSF | 34.5 gates sounded; 37.49 passive sounded; 38.91 passive sounded; 39.9 gates sounded; 39.97 gates sounded",
+            "41.15 42.7 left 2214 | narn:350855 freight tracks=1 day=13 night=13 trains=derived mph=45 speed=derived op=BNSF",
+            "65.95 68.7 right 729 | narn:366977 freight tracks=2 day=9 night=8 trains=derived mph=30 speed=derived op=BNSF | 66.56 gates sounded; 66.66 gates sounded; 68.51 gates sounded; 68.69 lights sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -24953,7 +25131,17 @@
             "name": "Lincoln County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "71.74 fra:805458C under 60.2 narn:359140 freight tracks=1 day=2 night=1 trains=read mph=49 speed=read op=UP"
+          ],
+          "beside": [
+            "71.9 72.9 right 349 | narn:359140 freight tracks=1 day=2 night=1 trains=derived mph=49 speed=derived op=UP | 72.71 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "route_via": [
         {
@@ -26356,6 +26544,22 @@
             "deck_read_share": 0.6,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "1.17 fra:253100D over 106.6 narn:369104 freight tracks=1 day=11 night=11 trains=derived mph=30 speed=read op=BNSF",
+            "4.96 fra:905065V over 90.8 narn:529060 freight tracks=1 day=0 night=0 trains=derived mph=5 speed=derived op=USG",
+            "43.31 fra:253150G under 68.6 narn:346652 freight tracks=1 day=7 night=6 trains=derived mph=10 speed=read split=assumed op=BNSF",
+            "43.48 fra:422009C under 130 narn:360643 out_of_use tracks=1 day=0 night=0 trains=assumed mph=10 speed=assumed conflict=osm_way_319498658_railway_abandoned op=BNSF"
+          ],
+          "beside": [
+            "1.6 3.1 left 1759 | narn:348548 freight tracks=1 day=11 night=11 trains=derived mph=40 speed=derived op=BNSF | 1.88 gates sounded",
+            "13.25 39.6 left 393 | narn:362582 freight tracks=1 day=5 night=4 trains=derived mph=55 speed=derived op=BNSF | 13.3 gates unknown; 18.18 passive sounded; 20.06 gates sounded; 20.06 gates sounded; 22.71 passive sounded; 24.07 passive sounded; 24.96 passive sounded; 25.15 passive sounded; 25.99 passive sounded; 26.14 passive sounded; 29.55 passive sounded; 29.56 passive sounded; 30.29 passive sounded; 30.29 passive sounded; 31.3 gates sounded; 31.3 gates sounded; 33.44 passive sounded; 33.45 passive sounded; 37.63 lights sounded",
+            "39.9 42.6 left 374 | narn:348880 freight tracks=1 day=10 night=9 trains=derived mph=45 speed=derived op=UP | 41.15 gates sounded",
+            "42.85 43.4 left 1251 | narn:348880 freight tracks=1 day=10 night=9 trains=derived mph=45 speed=derived op=UP | 43.26 lights sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -27700,6 +27904,31 @@
             "deck_read_share": 0.333,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.4,
+              "id": "fra:254020N",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 59.7,
+              "road": "US 50A / US 50",
+              "line": "narn:355833 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=UP",
+              "matched": "ref US-50"
+            }
+          ],
+          "separations": [
+            "39.01 fra:253779G under 80.9 narn:365889 freight tracks=2 day=3 night=2 trains=read mph=35 speed=read traffic_conflict=narn_shared op=UP"
+          ],
+          "beside": [
+            "30.1 30.65 left 1218 | narn:361461 freight tracks=1 day=1 night=1 trains=derived mph=10 speed=derived op=UP | 30.2 gates sounded",
+            "35.7 36.5 left 2328 | narn:365142 freight tracks=1 day=1 night=1 trains=derived mph=10 speed=derived op=UP",
+            "38.35 39 left 598 | narn:365142 freight tracks=1 day=1 night=1 trains=derived mph=10 speed=derived op=UP",
+            "39.3 40 right 723 | narn:370188 shared tracks=1 day=6 night=5 trains=derived mph=35 speed=derived passenger=2 passenger_kind=read op=UP"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "terrain": "flat",
@@ -30592,6 +30821,14 @@
             "deck_read_share": 1.0,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-23; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "1.9 fra:253018J under 70.7 narn:359345 freight tracks=1 day=3 night=3 trains=derived mph=10 speed=read op=UP",
+            "2.28 fra:245398X under 84.3 narn:346944 freight tracks=1 day=14 night=14 trains=derived mph=10 speed=read op=BNSF"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -35304,6 +35541,53 @@
             "deck_read_share": 0.889,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 174.7,
+              "id": "fra:253678V",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 17.6,
+              "road": "US 40A / SH 40",
+              "line": "narn:349656 freight tracks=1 day=0 night=0 trains=read mph=40 speed=read op=UP",
+              "matched": "ref US-40"
+            },
+            {
+              "at_mi": 187.26,
+              "id": "fra:253690C",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 142.4,
+              "road": "US 40A / US 40",
+              "line": "narn:356954 freight tracks=1 day=0 night=0 trains=read mph=50 speed=read op=UP",
+              "matched": "ref US-40"
+            }
+          ],
+          "separations": [
+            "1.89 fra:253018J under 70.9 narn:359345 freight tracks=1 day=3 night=3 trains=derived mph=10 speed=read op=UP",
+            "2.27 fra:245398X under 84.4 narn:346944 freight tracks=1 day=14 night=14 trains=derived mph=10 speed=read op=BNSF",
+            "102.75 fra:253346B under 97.2 narn:369116 freight tracks=1 day=2 night=2 trains=read mph=70 speed=read traffic_conflict=narn_shared op=UP",
+            "175.06 fra:440693M over 91 narn:353418 freight tracks=1 day=0 night=0 trains=derived mph=40 speed=read op=UP"
+          ],
+          "beside": [
+            "45.45 46.55 left 243 | narn:536778 out_of_use tracks=1 day=6 night=6 trains=derived mph=50 speed=assumed passenger=12 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=osm_way_99649898_usage_tourism op=GLRX",
+            "102.85 103.75 left 409 | narn:374150 freight tracks=2 day=1 night=0 trains=assumed mph=25 speed=assumed op=UP",
+            "151.75 152.75 left 2343 | narn:357649 freight tracks=1 day=0 night=0 trains=derived mph=50 speed=derived op=UP",
+            "154 157.15 left 632 | narn:357649 freight tracks=1 day=0 night=0 trains=derived mph=50 speed=derived op=UP | 154.3 gates sounded; 154.48 gates sounded; 154.79 gates sounded; 155 lights sounded; 155.71 gates sounded; 156.33 gates sounded",
+            "157.55 158.6 left 1481 | narn:370272 freight tracks=1 day=0 night=0 trains=derived mph=50 speed=derived op=UP",
+            "160.05 160.8 left 1502 | narn:370272 freight tracks=1 day=0 night=0 trains=derived mph=50 speed=derived op=UP",
+            "161.8 165.85 left 121 | narn:370272 freight tracks=1 day=0 night=0 trains=derived mph=50 speed=derived op=UP | 163.02 gates sounded",
+            "166.35 174.65 left 112 | narn:361393 freight tracks=1 day=0 night=0 trains=derived mph=40 speed=derived op=UP | 166.83 passive sounded; 167.58 gates sounded; 167.58 gates sounded",
+            "176.15 187.15 right 332 | narn:356954 freight tracks=1 day=0 night=0 trains=derived mph=50 speed=derived op=UP | 177.65 passive sounded; 178.82 passive sounded; 179.99 passive sounded; 180.51 gates sounded; 183.56 passive sounded; 185.08 passive sounded",
+            "187.35 190.55 left 200 | narn:350126 freight tracks=1 day=0 night=0 trains=derived mph=50 speed=derived op=UP",
+            "192.05 194.35 left 959 | narn:349551 freight tracks=1 day=0 night=0 trains=derived mph=50 speed=derived op=UP",
+            "194.7 197.35 left 510 | narn:349551 freight tracks=1 day=0 night=0 trains=derived mph=50 speed=derived op=UP | 196.22 gates sounded; 197.14 passive sounded; 197.33 gates sounded",
+            "272.55 275.2 left 1355 | narn:334332 freight tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=DPR"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "divided": false,
@@ -37839,6 +38123,17 @@
             "deck_read_share": 1.0,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "1.89 fra:253018J under 71.8 narn:359345 freight tracks=1 day=3 night=3 trains=derived mph=10 speed=read op=UP",
+            "2.26 fra:245398X under 84.3 narn:346944 freight tracks=1 day=14 night=14 trains=derived mph=10 speed=read op=BNSF"
+          ],
+          "beside": [
+            "45.3 46.4 left 262 | narn:536778 out_of_use tracks=1 day=6 night=6 trains=derived mph=50 speed=assumed passenger=12 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=osm_way_99649898_usage_tourism op=GLRX"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -41843,6 +42138,31 @@
             "deck_read_share": 0.0,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 10.61,
+              "id": "fra:253709S",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 154.3,
+              "road": "US 550B / US 550 NO CR 203",
+              "line": "narn:354260 shared tracks=1 day=8 night=0 trains=read mph=15 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_passenger_only op=DSNG",
+              "matched": "ref US-550"
+            }
+          ],
+          "separations": [
+            "14.9 fra:971723T under 68.7 narn:354260 passenger_only tracks=1 day=4 night=0 trains=read mph=10 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_shared op=DSNG"
+          ],
+          "beside": [
+            "0.65 10.6 right 119 | narn:357932 freight tracks=1 day=4 night=0 trains=derived mph=20 speed=derived traffic_conflict=narn_shared op=DSNG | 1.19 passive unknown; 1.84 lights sounded; 2.28 passive sounded; 2.49 passive sounded; 8.58 gates sounded",
+            "10.7 14.4 left 404 | narn:354260 passenger_only tracks=1 day=4 night=0 trains=derived mph=15 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_shared op=DSNG",
+            "15.3 16.25 right 1789 | narn:354260 passenger_only tracks=1 day=4 night=0 trains=derived mph=15 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_shared op=DSNG | 16.05 passive sounded",
+            "44.15 46.55 right 1473 | narn:355885 shared tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=DSNG"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "terrain": "mountain",
@@ -43195,6 +43515,13 @@
             "deck_read_share": 1.0,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "beside": [
+            "0.3 0.8 left 455 | narn:373085 shared tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=DSNG | 0.42 passive sounded; 0.5 lights sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "terrain": "mountain",
@@ -44697,6 +45024,24 @@
             "deck_read_share": 0.75,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "29.68 fra:905778D under 59 narn:354515 shared tracks=1 day=2 night=1 trains=read mph=40 speed=read passenger=2 passenger_kind=read op=UP",
+            "37.93 fra:440793S under 36.3 narn:529707 freight tracks=1 day=2 night=1 trains=read mph=30 speed=read traffic_conflict=narn_shared op=UP",
+            "38.71 fra:440794Y under 149.3 narn:364430 freight tracks=1 day=2 night=1 trains=read mph=30 speed=read traffic_conflict=narn_shared op=UP"
+          ],
+          "beside": [
+            "23.75 24.25 left 1975 | narn:353747 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=derived op=UP",
+            "24.5 28.65 left 1240 | narn:353747 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=derived op=UP",
+            "29 29.5 left 1680 | narn:353747 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=derived op=UP",
+            "30.6 37.9 left 366 | narn:347426 shared tracks=1 day=4 night=3 trains=derived mph=50 speed=derived passenger=2 passenger_kind=derived op=UP",
+            "38.15 38.65 right 397 | narn:529707 freight tracks=1 day=2 night=1 trains=derived mph=30 speed=derived traffic_conflict=narn_shared op=UP",
+            "38.8 46.15 left 329 | narn:364430 freight tracks=1 day=2 night=1 trains=derived mph=30 speed=derived traffic_conflict=narn_shared op=UP",
+            "46.7 47.8 left 296 | narn:345978 freight tracks=1 day=2 night=1 trains=derived mph=50 speed=derived traffic_conflict=narn_shared op=UP"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -46120,6 +46465,35 @@
             "deck_read_share": 1.0,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.64,
+              "id": "fra:244861C",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 38.7,
+              "road": "SH 14C / East Mulberry Road",
+              "line": "narn:371649 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=GWR",
+              "matched": "ref ST-14"
+            }
+          ],
+          "separations": [
+            "37.91 fra:810581L under 112.4 narn:353581 freight tracks=1 day=5 night=4 trains=read mph=40 speed=read op=UP",
+            "38.66 fra:245619X under 42.4 narn:365095 freight tracks=2 day=2 night=2 trains=read mph=49 speed=read op=BNSF",
+            "43.78 fra:810588J under 60.3 narn:374095 freight tracks=4 day=21 night=21 trains=read mph=40 speed=read op=UP",
+            "44.86 fra:245615V over 93.2 narn:349811 freight tracks=1 day=2 night=2 trains=read mph=20 speed=read op=BNSF"
+          ],
+          "beside": [
+            "9.65 12.9 left 2600 | narn:363485 freight tracks=1 day=2 night=2 trains=derived mph=49 speed=derived op=BNSF | 10 passive sounded; 11 gates sounded",
+            "17.3 23.3 left 309 | narn:352166 freight tracks=1 day=2 night=1 trains=derived mph=49 speed=derived op=BNSF | 23.12 gates sounded",
+            "34.15 36.45 left 550 | narn:364550 freight tracks=1 day=2 night=2 trains=derived mph=49 speed=derived op=BNSF",
+            "38.9 42 right 405 | narn:365095 freight tracks=1 day=2 night=2 trains=derived mph=49 speed=derived op=BNSF",
+            "44.4 46.3 right 450 | narn:347250 freight tracks=4 day=21 night=20 trains=derived mph=35 speed=derived op=UP | 44.71 gates quiet_zone"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -50732,6 +51106,47 @@
             "deck_read_share": 0.889,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-12-09; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.64,
+              "id": "fra:244861C",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 39.9,
+              "road": "SH 14C / East Mulberry Road",
+              "line": "narn:371649 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=GWR",
+              "matched": "ref ST-14"
+            }
+          ],
+          "separations": [
+            "7.68 fra:244875K under 136.2 narn:355623 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=GWR",
+            "15.71 fra:804576B under 129.9 narn:351705 freight tracks=1 day=4 night=3 trains=read mph=25 speed=read op=UP",
+            "17.33 fra:872121E over 89.6 narn:372190 freight tracks=1 day=2 night=0 trains=derived mph=10 speed=derived op=GWR",
+            "58.63 fra:253268W under 81.3 narn:373164 freight tracks=1 day=19 night=18 trains=read mph=20 speed=read op=UP",
+            "61.47 fra:253255V under 113.8 narn:535235 passenger_only tracks=1 day=18 night=18 trains=read mph=10 speed=read passenger=36 passenger_kind=read split=assumed traffic_conflict=narn_shared op=DRTD",
+            "65.14 fra:974339G under 67.4 narn:348248 freight tracks=1 day=12 night=12 trains=derived mph=10 speed=read op=BNSF",
+            "66.91 fra:253028P under 59.4 narn:354268 freight tracks=2 day=3 night=3 trains=read mph=45 speed=derived op=BNSF",
+            "91.88 fra:253064K over 147.7 narn:350855 freight tracks=1 day=13 night=13 trains=derived mph=45 speed=read op=BNSF",
+            "102 fra:253069U under 34.2 narn:354252 freight tracks=1 day=4 night=3 trains=read mph=45 speed=read op=BNSF",
+            "126.92 fra:253085D under 149.2 narn:359960 freight tracks=1 day=15 night=15 trains=derived mph=45 speed=read op=BNSF",
+            "132.3 fra:253093V under 94.2 narn:368074 freight tracks=1 day=7 night=6 trains=derived mph=30 speed=read split=assumed op=BNSF"
+          ],
+          "beside": [
+            "59.4 60.85 right 2093 | narn:535245 shared tracks=2 day=25 night=18 trains=derived mph=45 speed=derived passenger=36 passenger_kind=read split=assumed op=DRTD",
+            "62.1 63.4 left 1765 | narn:346908 freight tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=BNSF",
+            "63.65 66.65 left 728 | narn:366977 freight tracks=2 day=9 night=8 trains=derived mph=30 speed=derived op=BNSF | 63.71 gates quiet_zone; 63.91 lights sounded; 64.06 gates sounded; 65.93 gates sounded; 66.03 gates sounded",
+            "89.85 91.5 right 2192 | narn:350855 freight tracks=1 day=13 night=13 trains=derived mph=45 speed=derived op=BNSF",
+            "92.45 108.25 right 368 | narn:369822 freight tracks=1 day=1 night=1 trains=derived mph=45 speed=derived op=BNSF | 92.55 gates sounded; 92.69 gates sounded; 92.76 gates sounded; 93.76 passive sounded; 95.19 passive sounded; 98.2 gates sounded; 102.24 gates sounded; 103.17 gates sounded; 103.29 lights sounded; 106.98 lights sounded; 107.11 passive sounded",
+            "114.35 115.75 right 2136 | narn:368854 freight tracks=1 day=9 night=8 trains=derived mph=25 speed=derived op=BNSF",
+            "116.05 118 right 1997 | narn:368854 freight tracks=1 day=9 night=8 trains=derived mph=25 speed=derived op=BNSF",
+            "124.55 125.1 right 2180 | narn:365390 freight tracks=1 day=15 night=15 trains=derived mph=45 speed=derived op=BNSF",
+            "125.45 126.45 right 1268 | narn:365390 freight tracks=1 day=15 night=15 trains=derived mph=45 speed=derived op=BNSF",
+            "127.05 132.15 left 417 | narn:355855 freight tracks=1 day=7 night=6 trains=derived mph=45 speed=derived split=assumed op=BNSF"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -53523,6 +53938,33 @@
             "deck_read_share": 0.667,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-12-09; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.63,
+              "id": "fra:244861C",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 38.3,
+              "road": "SH 14C / East Mulberry Road",
+              "line": "narn:371649 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=GWR",
+              "matched": "ref ST-14"
+            }
+          ],
+          "separations": [
+            "7.65 fra:244875K under 136.3 narn:355623 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=GWR",
+            "15.64 fra:804576B under 129.4 narn:351705 freight tracks=1 day=4 night=3 trains=read mph=25 speed=read op=UP",
+            "17.25 fra:872121E over 90.4 narn:372190 freight tracks=1 day=2 night=0 trains=derived mph=10 speed=derived op=GWR",
+            "58.38 fra:253268W under 81.4 narn:373164 freight tracks=1 day=19 night=18 trains=read mph=20 speed=read op=UP",
+            "61.21 fra:253255V under 113.9 narn:535235 passenger_only tracks=1 day=18 night=18 trains=read mph=10 speed=read passenger=36 passenger_kind=read split=assumed traffic_conflict=narn_shared op=DRTD"
+          ],
+          "beside": [
+            "59 60.65 right 2078 | narn:535245 shared tracks=2 day=25 night=18 trains=derived mph=45 speed=derived passenger=36 passenger_kind=read split=assumed op=DRTD",
+            "61.85 63.45 left 1678 | narn:354241 freight tracks=2 day=180 night=180 trains=derived mph=20 speed=derived split=assumed op=BNSF | 63.42 gates quiet_zone"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -54851,6 +55293,53 @@
             "deck_read_share": 1.0,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.83,
+              "id": "fra:244856F",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 153.9,
+              "road": "US 287C / North College Avenue/CO 14/US 287",
+              "line": "narn:361867 freight tracks=1 day=2 night=0 trains=read mph=20 speed=read op=UP",
+              "matched": "ref US-287"
+            },
+            {
+              "at_mi": 0.93,
+              "id": "fra:244643V",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 50.2,
+              "road": "FAP 287 / N COLLEGE AVE",
+              "line": "narn:368687 freight tracks=1 day=2 night=2 trains=read mph=20 speed=read op=BNSF",
+              "matched": "name N COLLEGE AVE"
+            },
+            {
+              "at_mi": 3.75,
+              "id": "fra:804514D",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 59.7,
+              "road": "US 287C / North Shield Street and US 287",
+              "line": "narn:361867 freight tracks=1 day=4 night=3 trains=read mph=10 speed=read op=UP",
+              "matched": "ref US-287"
+            }
+          ],
+          "separations": [
+            "51.53 fra:810450H under 122 narn:363740 freight tracks=1 day=21 night=21 trains=read mph=65 speed=read op=UP",
+            "63.51 fra:810430W under 151.3 narn:370301 freight tracks=2 day=21 night=21 trains=read mph=45 speed=read op=UP"
+          ],
+          "beside": [
+            "0.85 2.25 left 926 | narn:361867 freight tracks=1 day=1 night=1 trains=derived mph=10 speed=derived op=UP | 1.47 passive sounded; 1.6 passive sounded; 2.14 passive sounded",
+            "50.65 51.15 right 1976 | narn:363740 freight tracks=1 day=21 night=21 trains=derived mph=65 speed=derived op=UP",
+            "51.8 62.7 left 493 | narn:351676 freight tracks=1 day=21 night=21 trains=derived mph=70 speed=derived op=UP | 61.55 gates sounded",
+            "62.75 63.5 right 1007 | narn:370301 freight tracks=2 day=21 night=21 trains=derived mph=45 speed=derived op=UP",
+            "63.8 64.8 left 822 | narn:362596 freight tracks=2 day=21 night=21 trains=derived mph=70 speed=derived op=UP"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -57103,6 +57592,33 @@
             "deck_read_share": 0.833,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "7.87 fra:253560F under 41.2 narn:346426 freight tracks=1 day=2 night=1 trains=read mph=45 speed=read op=UP",
+            "29.38 fra:254368E under 141.6 narn:534710 shared tracks=1 day=2 night=1 trains=read mph=70 speed=read passenger=2 passenger_kind=read op=UP",
+            "41.63 fra:254364C under 84 narn:354634 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=UP",
+            "52.03 fra:908135T under 50.1 narn:362109 freight tracks=1 day=2 night=1 trains=read mph=45 speed=read traffic_conflict=narn_shared op=UP",
+            "73.2 fra:253598C under 140.9 narn:359454 shared tracks=1 day=2 night=1 trains=read mph=50 speed=read passenger=2 passenger_kind=read op=UP"
+          ],
+          "beside": [
+            "0.05 7.75 left 404 | narn:352851 shared tracks=1 day=4 night=3 trains=derived mph=50 speed=derived passenger=2 passenger_kind=read op=UP | 4.87 lights sounded",
+            "7.95 16.15 right 119 | narn:359279 shared tracks=1 day=4 night=3 trains=derived mph=65 speed=derived passenger=2 passenger_kind=read op=UP | 12.47 passive sounded; 14.18 lights sounded; 15.9 lights sounded",
+            "16.2 17.95 left 46 | narn:357157 shared tracks=1 day=4 night=3 trains=derived mph=70 speed=derived passenger=2 passenger_kind=read op=UP",
+            "18 19.8 right 172 | narn:360266 freight tracks=1 day=2 night=1 trains=derived mph=70 speed=derived traffic_conflict=narn_shared op=UP",
+            "25.3 26.05 right 1091 | narn:370086 shared tracks=1 day=4 night=3 trains=derived mph=70 speed=derived passenger=2 passenger_kind=read op=UP",
+            "26.25 26.85 right 2143 | narn:348655 shared tracks=2 day=4 night=3 trains=derived mph=50 speed=derived passenger=2 passenger_kind=derived op=UP",
+            "28.15 28.65 right 2554 | narn:534710 shared tracks=1 day=4 night=3 trains=derived mph=70 speed=derived passenger=2 passenger_kind=read op=UP",
+            "29.8 49.1 left 1001 | narn:372014 freight tracks=1 day=10 night=13 trains=derived mph=70 speed=derived traffic_conflict=narn_shared op=UP | 41.65 gates unknown; 41.97 passive unknown; 46.84 gates sounded",
+            "52.9 54.75 right 1455 | narn:365130 freight tracks=2 day=2 night=1 trains=derived mph=45 speed=derived traffic_conflict=narn_shared op=UP",
+            "59.25 70.05 right 593 | narn:346595 shared tracks=1 day=4 night=3 trains=derived mph=40 speed=derived passenger=2 passenger_kind=read op=UP",
+            "70.1 70.95 right 2168 | narn:362422 freight tracks=2 day=1 night=0 trains=assumed mph=25 speed=assumed op=UP",
+            "71.25 73.05 right 565 | narn:359454 shared tracks=1 day=6 night=5 trains=derived mph=50 speed=derived passenger=2 passenger_kind=read op=UP",
+            "73.65 74.9 left 1474 | narn:353361 shared tracks=2 day=4 night=3 trains=derived mph=79 speed=derived passenger=2 passenger_kind=read op=UP | 73.76 gates sounded; 74.83 gates sounded; 74.83 gates sounded",
+            "81.1 86.9 left 264 | narn:363557 freight tracks=1 day=3 night=2 trains=derived mph=79 speed=derived traffic_conflict=narn_shared op=UP | 81.36 gates sounded; 82.31 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -59382,6 +59898,20 @@
             "deck_read_share": 1.0,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "6.66 fra:253788F under 60 narn:369756 shared tracks=1 day=4 night=4 trains=read mph=79 speed=read passenger=2 passenger_kind=read op=UP",
+            "22.29 fra:253804M under 111.9 narn:349394 shared tracks=1 day=4 night=4 trains=read mph=65 speed=read passenger=2 passenger_kind=read op=UP"
+          ],
+          "beside": [
+            "0.1 0.75 left 1110 | narn:370188 shared tracks=1 day=6 night=5 trains=derived mph=35 speed=derived passenger=2 passenger_kind=read op=UP | 0.62 gates sounded",
+            "1.5 2.65 left 1686 | narn:350391 shared tracks=2 day=4 night=4 trains=derived mph=50 speed=derived passenger=2 passenger_kind=read op=UP",
+            "2.7 6.45 left 195 | narn:371361 shared tracks=1 day=4 night=4 trains=derived mph=70 speed=derived passenger=2 passenger_kind=read op=UP | 3.34 lights sounded; 5.83 gates sounded",
+            "7.05 13.9 right 478 | narn:361117 shared tracks=1 day=3 night=3 trains=derived mph=79 speed=derived passenger=2 passenger_kind=read op=UP | 9.13 gates sounded; 12.37 lights sounded; 12.65 gates sounded; 13.79 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -60860,6 +61390,22 @@
             "deck_read_share": 0.5,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "55.71 fra:805474L under 147.2 narn:524144 freight tracks=1 day=1 night=1 trains=read mph=49 speed=read op=UP"
+          ],
+          "beside": [
+            "32.8 35.6 right 111 | narn:372788 freight tracks=1 day=1 night=0 trains=derived mph=10 speed=derived op=CXR | 35.14 passive sounded",
+            "55.9 72.95 left 287 | narn:348933 freight tracks=1 day=1 night=1 trains=derived mph=49 speed=derived op=UP | 55.91 gates sounded; 69.11 passive sounded",
+            "73.2 73.75 left 1959 | narn:348933 freight tracks=1 day=1 night=1 trains=derived mph=49 speed=derived op=UP",
+            "92.8 109.3 left 770 | narn:353059 freight tracks=1 day=1 night=1 trains=derived mph=49 speed=derived op=UP | 92.81 passive sounded; 102.18 passive sounded; 102.18 gates sounded; 102.28 gates sounded; 102.28 passive unknown",
+            "111.05 113.75 left 254 | narn:366388 freight tracks=1 day=1 night=1 trains=derived mph=49 speed=derived op=UP",
+            "115.45 116.15 right 1265 | narn:356717 freight tracks=1 day=1 night=1 trains=derived mph=30 speed=derived op=KYLE",
+            "116.8 117.7 left 532 | narn:354925 freight tracks=2 day=1 night=0 trains=assumed mph=25 speed=assumed op=KYLE"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "terrain": "flat",
@@ -62631,7 +63177,38 @@
             "name": "Pueblo County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 67.52,
+              "id": "fra:003389F",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 89.8,
+              "road": "FAP 50 / SWINK AVE",
+              "line": "narn:537294 freight tracks=1 day=6 night=6 trains=read mph=55 speed=read op=BNSF",
+              "matched": "name SWINK AVE"
+            }
+          ],
+          "separations": [
+            "38.01 fra:003264F under 60.1 narn:373643 freight tracks=1 day=6 night=6 trains=read mph=79 speed=read traffic_conflict=narn_shared op=BNSF",
+            "57.03 fra:003286F over 81.6 narn:365921 freight tracks=1 day=1 night=1 trains=read mph=79 speed=read traffic_conflict=narn_shared op=BNSF",
+            "61.67 fra:003657N over 115.9 narn:363859 freight tracks=1 day=4 night=4 trains=read mph=55 speed=read op=BNSF",
+            "74.78 fra:003415T under 45.3 narn:360167 freight tracks=1 day=5 night=4 trains=read mph=55 speed=read op=BNSF",
+            "118.34 fra:245054J under 90.9 narn:371374 freight tracks=1 day=5 night=5 trains=read mph=20 speed=read op=BNSF"
+          ],
+          "beside": [
+            "36.9 37.85 left 621 | narn:357385 shared tracks=2 day=6 night=6 trains=derived mph=79 speed=derived passenger=2 passenger_kind=read op=BNSF | 36.94 gates sounded; 37.45 gates sounded",
+            "38.15 51.65 right 313 | narn:373643 freight tracks=1 day=6 night=6 trains=derived mph=79 speed=derived traffic_conflict=narn_shared op=BNSF | 39.06 gates sounded; 39.57 passive sounded; 40.32 passive sounded; 41.3 passive sounded; 41.55 passive sounded; 42.3 passive sounded; 48.15 passive sounded",
+            "52.15 56.65 right 604 | narn:346095 freight tracks=2 day=6 night=6 trains=derived mph=79 speed=derived traffic_conflict=narn_shared op=BNSF | 56.57 gates sounded",
+            "56.85 61.55 right 102 | narn:373443 freight tracks=1 day=4 night=4 trains=derived mph=55 speed=derived op=BNSF | 61.02 lights sounded; 61.32 lights sounded",
+            "61.85 74.65 left 135 | narn:361517 freight tracks=1 day=5 night=4 trains=derived mph=55 speed=derived op=BNSF | 62.05 passive sounded; 63.16 gates sounded; 63.72 passive sounded; 64.28 gates sounded; 65.41 gates sounded; 65.98 gates sounded; 66.87 gates sounded; 67.03 gates sounded; 67.11 gates sounded; 67.19 gates sounded; 67.33 gates sounded; 67.69 gates sounded; 68.83 gates sounded; 69.96 passive sounded; 71.09 passive sounded; 72.2 passive sounded; 73.33 passive sounded; 74.41 passive sounded",
+            "74.9 91.8 right 117 | narn:363081 freight tracks=1 day=5 night=4 trains=derived mph=55 speed=derived op=BNSF | 76.11 gates sounded; 76.11 gates sounded; 76.69 passive sounded; 78.22 passive sounded; 78.73 passive sounded; 82.55 passive sounded; 83.32 passive sounded; 84.87 passive unknown; 84.9 gates sounded; 91.73 lights sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "terrain": "flat",
@@ -63880,7 +64457,21 @@
             "name": "Huerfano County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "37.89 fra:003264F under 60.1 narn:373643 freight tracks=1 day=6 night=6 trains=read mph=79 speed=read traffic_conflict=narn_shared op=BNSF",
+            "56.85 fra:003286F over 81.7 narn:365921 freight tracks=1 day=1 night=1 trains=read mph=79 speed=read traffic_conflict=narn_shared op=BNSF"
+          ],
+          "beside": [
+            "36.8 37.7 left 626 | narn:357385 shared tracks=2 day=6 night=6 trains=derived mph=79 speed=derived passenger=2 passenger_kind=read op=BNSF | 36.83 gates sounded; 37.33 gates sounded",
+            "38.05 51.5 right 312 | narn:373643 freight tracks=1 day=6 night=6 trains=derived mph=79 speed=derived traffic_conflict=narn_shared op=BNSF | 38.94 gates sounded; 39.44 passive sounded; 40.19 passive sounded; 41.17 passive sounded; 41.42 passive sounded; 42.17 passive sounded; 48 passive sounded",
+            "52 56.5 right 607 | narn:346095 freight tracks=2 day=6 night=6 trains=derived mph=79 speed=derived traffic_conflict=narn_shared op=BNSF | 56.39 gates sounded",
+            "127.5 129.85 right 410 | narn:361666 freight tracks=1 day=2 night=1 trains=derived mph=40 speed=derived op=BNSF | 128.47 passive sounded; 129.77 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "terrain": "flat",
@@ -66591,7 +67182,36 @@
             "ramp_length_source": "derived from OpenStreetMap geometry: summed node-to-node distance along this exit's motorway_link way(s), from the gore node where the ramp leaves the motorway to the nearest node where it ends (a public road -- trunk to residential, not a service or private way -- or a dead end, else a motorway merge). Per direction of travel: the gore nearest the exit's junction nodes whose first ramp edge runs that way. Starts at the OSM diverge, at or near the gore, so any deceleration lane before it is not included. Screened: under 300 ft or over 1.5 mi dropped, not clamped. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/",
             "ramp_terminal_source": "read from OpenStreetMap topology: the node where the same walk that measures ramp_length ends (the public crossroad or dead end the motorway_link way reaches), per direction of travel. Only baked beside a length that passed its screen, and never for a ramp that ends in a merge. OpenStreetMap planet file of 2026-12-14: https://www.openstreetmap.org/"
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "48.86 fra:805526B under 41.3 narn:346928 freight tracks=1 day=2 night=1 trains=read mph=40 speed=read op=UP",
+            "74.12 fra:805503U under 149.5 narn:367940 freight tracks=1 day=2 night=1 trains=read mph=49 speed=read op=UP",
+            "76.2 fra:945883N over 77.9 narn:535230 passenger_only tracks=2 day=73 night=73 trains=read mph=79 speed=derived passenger=146 passenger_kind=read split=assumed traffic_conflict=narn_shared op=DRTD",
+            "80.46 fra:804689G under 89.5 narn:360803 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=USG",
+            "84.71 fra:924618R under 91 narn:362866 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=BNSF",
+            "85.55 fra:804269C over 138.7 narn:370341 freight tracks=2 day=5 night=5 trains=derived mph=10 speed=read op=UP",
+            "86.27 fra:966560B under 138.6 narn:535234 passenger_only tracks=1 day=36 night=36 trains=read mph=50 speed=assumed passenger=72 passenger_kind=read split=assumed traffic_conflict=narn_shared op=RTDC",
+            "88.18 fra:253255V under 113.8 narn:535235 passenger_only tracks=1 day=18 night=18 trains=read mph=10 speed=read passenger=36 passenger_kind=read split=assumed traffic_conflict=narn_shared op=DRTD"
+          ],
+          "beside": [
+            "0.1 1.05 left 398 | narn:359140 freight tracks=1 day=2 night=1 trains=derived mph=49 speed=derived op=UP | 0.28 gates sounded",
+            "1.65 8.1 left 451 | narn:362626 freight tracks=1 day=1 night=0 trains=derived mph=49 speed=derived op=UP | 6.49 passive sounded",
+            "8.9 12 left 1202 | narn:367435 freight tracks=1 day=1 night=1 trains=derived mph=49 speed=derived split=assumed op=UP",
+            "12.7 14.5 left 1476 | narn:352194 freight tracks=1 day=2 night=1 trains=derived mph=49 speed=derived op=UP",
+            "16.85 35.35 left 726 | narn:367699 freight tracks=1 day=1 night=0 trains=derived mph=49 speed=derived op=UP | 21.04 lights sounded; 24.57 passive sounded; 32.7 lights sounded; 33.05 lights sounded; 33.05 passive sounded",
+            "35.7 36.55 left 2422 | narn:351550 freight tracks=1 day=1 night=0 trains=derived mph=49 speed=derived op=UP",
+            "38.25 47.25 left 483 | narn:349562 freight tracks=1 day=1 night=0 trains=derived mph=45 speed=derived op=UP | 39.12 passive sounded; 43.46 passive sounded; 45.26 gates sounded; 46.56 lights sounded",
+            "49.65 54.05 right 318 | narn:362110 freight tracks=1 day=1 night=1 trains=derived mph=49 speed=derived split=assumed op=UP | 50.82 lights sounded",
+            "65.15 71.15 right 1693 | narn:354382 freight tracks=1 day=1 night=0 trains=derived mph=49 speed=derived op=UP | 66.12 gates sounded; 66.12 passive unknown; 66.86 gates sounded; 69.89 gates sounded",
+            "74.15 75.75 left 1352 | narn:347571 freight tracks=1 day=1 night=0 trains=derived mph=49 speed=derived op=UP | 75.13 gates sounded",
+            "78.5 86.05 left 2362 | narn:373020 passenger_only tracks=2 day=73 night=73 trains=derived mph=49 speed=derived passenger=146 passenger_kind=read split=assumed traffic_conflict=narn_freight op=UP | 79.25 passive sounded; 80 passive sounded; 82.94 passive sounded; 83.05 passive sounded; 83.15 passive sounded; 85.38 gates quiet_zone; 85.44 gates quiet_zone",
+            "87.15 87.75 right 1888 | narn:535245 shared tracks=2 day=25 night=18 trains=derived mph=45 speed=derived passenger=36 passenger_kind=read split=assumed op=DRTD",
+            "88.8 90.4 left 1747 | narn:346908 freight tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=BNSF"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "terrain": "flat",
       "divided": true,
@@ -67981,12 +68601,34 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 113.43,
+              "id": "fra:057547D",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 137.3,
+              "road": "FAP 138 / US138 WO CR43",
+              "line": "narn:355479 freight tracks=1 day=5 night=5 trains=read mph=50 speed=read op=BNSF",
+              "matched": "ref US-138"
+            }
+          ],
+          "separations": [
+            "73.45 fra:057271R over 89.9 narn:347846 shared tracks=1 day=3 night=3 trains=read mph=79 speed=read passenger=2 passenger_kind=read op=BNSF",
+            "109.94 fra:450560X under 68.1 narn:346082 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=UP",
+            "109.98 fra:440746J under 90.8 narn:359825 freight tracks=1 day=3 night=2 trains=derived mph=10 speed=read op=UP"
+          ],
           "beside": [
-            "138 145.3 left 151 | narn:346663 freight tracks=1 day=7 night=6 trains=derived mph=50 speed=derived op=BNSF | 139.23 passive sounded; 140.29 passive sounded; 141.35 gates sounded",
+            "0.3 0.85 right 704 | narn:354925 freight tracks=2 day=1 night=0 trains=assumed mph=25 speed=assumed op=KYLE",
+            "73.55 74.35 right 551 | narn:533606 shared tracks=1 day=3 night=3 trains=derived mph=60 speed=derived passenger=2 passenger_kind=read op=BNSF | 73.69 gates sounded",
+            "74.4 75.5 left 1938 | narn:532158 freight tracks=1 day=2 night=2 trains=derived mph=60 speed=derived op=BNSF",
+            "110.15 110.65 right 853 | narn:359825 freight tracks=2 day=3 night=2 trains=derived mph=20 speed=derived op=UP",
+            "110.85 119.15 right 93 | narn:365383 freight tracks=1 day=1 night=0 trains=derived mph=25 speed=derived op=UP | 111.19 passive sounded; 111.55 gates sounded; 111.55 gates sounded; 112.87 gates sounded; 113.78 passive sounded; 114.95 passive sounded; 115.83 passive sounded; 117.51 passive sounded",
+            "133.2 145.3 left 174 | narn:346663 freight tracks=1 day=7 night=6 trains=derived mph=50 speed=derived op=BNSF | 134.13 passive sounded; 135.03 gates sounded; 135.18 passive sounded; 136.26 passive sounded; 137.35 passive sounded; 139.23 passive sounded; 140.29 passive sounded; 141.35 gates sounded",
             "146.15 146.95 right 1563 | narn:364190 freight tracks=1 day=7 night=6 trains=derived mph=50 speed=derived op=BNSF",
             "148.95 151.8 left 171 | narn:363030 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=UP | 149.98 gates sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -70179,6 +70821,51 @@
             "deck_read_share": 0.0,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 72.9,
+              "id": "fra:253886W",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 33.6,
+              "road": "US 160A / US 160 PARK AVE",
+              "line": "narn:350832 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CXRG",
+              "matched": "ref US-160"
+            },
+            {
+              "at_mi": 74.62,
+              "id": "fra:254318B",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 138.2,
+              "road": "US 160A / US 160 AND US 285",
+              "line": "narn:366764 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CXSL",
+              "matched": "ref US-160"
+            },
+            {
+              "at_mi": 74.72,
+              "id": "fra:253874C",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 47.2,
+              "road": "US 160A / US 160 and US 285",
+              "line": "narn:359653 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CXSL",
+              "matched": "ref US-160"
+            }
+          ],
+          "beside": [
+            "43.3 44.5 right 84 | narn:364002 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=SLRG | 43.68 passive sounded; 44.44 passive sounded",
+            "44.55 45.2 left 43 | narn:364002 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=SLRG",
+            "45.25 46.3 right 99 | narn:364002 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=SLRG | 45.48 passive sounded",
+            "46.35 57.9 left 707 | narn:364002 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=SLRG | 49.68 passive sounded; 52.74 passive sounded",
+            "58.3 63.3 left 265 | narn:372565 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CXRG | 58.56 passive sounded; 58.72 passive sounded; 58.79 passive sounded; 60.02 passive sounded; 62.51 passive sounded",
+            "71.55 72.85 left 1300 | narn:372565 out_of_use tracks=1 day=0 night=0 trains=derived mph=10 speed=derived conflict=osm_way_263592026_railway_disused op=CXRG | 72.45 lights sounded; 72.6 passive sounded; 72.68 passive sounded",
+            "72.95 89.8 right 63 | narn:367128 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CXRG | 73.03 passive sounded; 73.12 passive sounded; 73.29 passive sounded; 73.37 passive sounded; 73.56 passive sounded; 74.61 lights sounded; 74.73 passive sounded; 75.88 passive sounded; 76.49 passive sounded; 77.03 passive sounded; 78.17 passive sounded; 78.9 passive sounded; 79.31 passive sounded; 82.74 passive sounded; 83.89 passive sounded; 84.98 passive sounded; 86.11 passive sounded; 86.86 passive sounded; 87.26 passive sounded; 88.34 gates sounded; 88.99 passive sounded; 89.61 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "terrain": "mountain",
@@ -79057,6 +79744,50 @@
             "deck_read_share": 0.806,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-12-09; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "0.02 fra:253464D over 101.5 narn:351116 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=read op=UP",
+            "1.36 fra:422009C under 129.8 narn:360643 out_of_use tracks=1 day=0 night=0 trains=assumed mph=10 speed=assumed conflict=osm_way_319498658_railway_abandoned op=BNSF",
+            "1.56 fra:253150G under 67.8 narn:346652 freight tracks=1 day=7 night=6 trains=derived mph=10 speed=read split=assumed op=BNSF",
+            "39.77 fra:905065V over 90.3 narn:529060 freight tracks=1 day=0 night=0 trains=derived mph=5 speed=derived op=USG",
+            "50.45 fra:253085D under 148 narn:359960 freight tracks=1 day=15 night=15 trains=derived mph=45 speed=read op=BNSF",
+            "75.48 fra:253069U under 34.7 narn:354252 freight tracks=1 day=4 night=3 trains=read mph=45 speed=read op=BNSF",
+            "85.59 fra:253064K over 151.8 narn:350855 freight tracks=1 day=13 night=13 trains=derived mph=45 speed=read op=BNSF",
+            "110.62 fra:253028P under 59.5 narn:354268 freight tracks=2 day=3 night=3 trains=read mph=45 speed=derived op=BNSF",
+            "112.38 fra:974339G under 66.8 narn:348248 freight tracks=1 day=12 night=12 trains=derived mph=10 speed=read op=BNSF",
+            "116.01 fra:253255V under 114.3 narn:535235 passenger_only tracks=1 day=18 night=18 trains=read mph=10 speed=read passenger=36 passenger_kind=read split=assumed traffic_conflict=narn_shared op=DRTD",
+            "118.89 fra:253268W under 81.3 narn:373164 freight tracks=1 day=19 night=18 trains=read mph=20 speed=read op=UP",
+            "160.27 fra:872121E over 89.5 narn:372190 freight tracks=1 day=2 night=0 trains=derived mph=10 speed=derived op=GWR",
+            "161.86 fra:804576B under 129.8 narn:351705 freight tracks=1 day=4 night=3 trains=read mph=25 speed=read op=UP",
+            "169.9 fra:244875K under 135.4 narn:355623 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=GWR",
+            "205.73 fra:810581L under 113.1 narn:353581 freight tracks=1 day=5 night=4 trains=read mph=40 speed=read op=UP",
+            "206.46 fra:245619X under 40.1 narn:365095 freight tracks=2 day=2 night=2 trains=read mph=49 speed=read op=BNSF",
+            "211.57 fra:810588J under 61 narn:374095 freight tracks=4 day=21 night=21 trains=read mph=40 speed=read op=UP",
+            "213.21 fra:245510G under 99.3 narn:363183 freight tracks=1 day=2 night=1 trains=read mph=20 speed=read op=BNSF"
+          ],
+          "beside": [
+            "1.5 2.05 right 1112 | narn:348880 freight tracks=1 day=10 night=9 trains=derived mph=45 speed=derived op=UP | 1.6 lights sounded",
+            "2.25 7.8 right 344 | narn:348880 freight tracks=1 day=10 night=9 trains=derived mph=45 speed=derived op=UP | 3.7 gates sounded; 7.2 lights sounded",
+            "7.85 8.75 left 81 | narn:348880 freight tracks=1 day=10 night=9 trains=derived mph=45 speed=derived op=UP",
+            "8.8 21.15 right 686 | narn:362582 freight tracks=1 day=5 night=4 trains=derived mph=55 speed=derived op=BNSF | 11.35 passive sounded; 11.36 passive sounded; 13.49 gates sounded; 13.49 gates sounded; 14.49 passive sounded; 14.5 passive sounded; 15.24 passive sounded; 15.24 passive sounded; 18.64 passive sounded; 18.79 passive sounded; 19.64 passive sounded; 19.82 passive sounded; 20.72 passive sounded",
+            "21.5 31.6 right 263 | narn:363910 freight tracks=1 day=5 night=4 trains=derived mph=50 speed=derived op=BNSF | 22.06 passive sounded; 24.7 gates sounded; 26.6 passive sounded; 31.49 gates unknown",
+            "41.6 50.4 right 1123 | narn:355855 freight tracks=1 day=7 night=6 trains=derived mph=45 speed=derived split=assumed op=BNSF | 42.83 gates sounded; 43.8 gates sounded; 44.24 lights sounded",
+            "50.95 52.85 left 1553 | narn:365390 freight tracks=1 day=15 night=15 trains=derived mph=45 speed=derived op=BNSF",
+            "60 61.35 left 2175 | narn:368854 freight tracks=1 day=9 night=8 trains=derived mph=25 speed=derived op=BNSF",
+            "61.7 63 left 2265 | narn:368854 freight tracks=1 day=9 night=8 trains=derived mph=25 speed=derived op=BNSF",
+            "69.2 85 left 439 | narn:369822 freight tracks=1 day=1 night=1 trains=derived mph=45 speed=derived op=BNSF | 70.35 passive sounded; 70.47 lights sounded; 74.16 lights sounded; 74.27 gates sounded; 75.21 gates sounded; 79.25 gates sounded; 82.27 passive sounded; 83.7 passive sounded; 84.7 gates sounded; 84.77 gates sounded; 84.91 gates sounded",
+            "85.6 87.5 left 2107 | narn:350855 freight tracks=1 day=13 night=13 trains=derived mph=45 speed=derived op=BNSF",
+            "110.85 113.9 right 656 | narn:366977 freight tracks=2 day=9 night=8 trains=derived mph=30 speed=derived op=BNSF | 111.48 gates sounded; 111.58 gates sounded; 113.43 gates sounded; 113.6 lights sounded; 113.81 gates quiet_zone",
+            "114.1 115.35 right 1771 | narn:346908 freight tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=BNSF",
+            "116.65 118 left 2184 | narn:535245 shared tracks=2 day=25 night=18 trains=derived mph=45 speed=derived passenger=36 passenger_kind=read split=assumed op=DRTD",
+            "185.2 191.1 left 448 | narn:352166 freight tracks=1 day=2 night=1 trains=derived mph=49 speed=derived op=BNSF | 190.97 gates sounded",
+            "202.05 204 left 417 | narn:364550 freight tracks=1 day=2 night=2 trains=derived mph=49 speed=derived op=BNSF",
+            "206.7 209.9 right 479 | narn:365095 freight tracks=1 day=2 night=2 trains=derived mph=49 speed=derived op=BNSF",
+            "211.95 212.7 right 1707 | narn:349811 freight tracks=1 day=2 night=2 trains=derived mph=20 speed=derived op=BNSF | 212.21 gates quiet_zone"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "terrain": "hills",
@@ -82966,6 +83697,36 @@
             "deck_read_share": 0.727,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-12-09; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "0.02 fra:253464D over 101.2 narn:351116 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=read op=UP",
+            "1.36 fra:422009C under 129.6 narn:360643 out_of_use tracks=1 day=0 night=0 trains=assumed mph=10 speed=assumed conflict=osm_way_319498658_railway_abandoned op=BNSF",
+            "1.56 fra:253150G under 67.9 narn:346652 freight tracks=1 day=7 night=6 trains=derived mph=10 speed=read split=assumed op=BNSF",
+            "39.79 fra:905065V over 90.5 narn:529060 freight tracks=1 day=0 night=0 trains=derived mph=5 speed=derived op=USG",
+            "50.47 fra:253085D under 147.9 narn:359960 freight tracks=1 day=15 night=15 trains=derived mph=45 speed=read op=BNSF",
+            "75.52 fra:253069U under 34.8 narn:354252 freight tracks=1 day=4 night=3 trains=read mph=45 speed=read op=BNSF",
+            "85.63 fra:253064K over 151.7 narn:350855 freight tracks=1 day=13 night=13 trains=derived mph=45 speed=read op=BNSF",
+            "110.67 fra:253028P under 59.5 narn:354268 freight tracks=2 day=3 night=3 trains=read mph=45 speed=derived op=BNSF",
+            "112.44 fra:974339G under 67 narn:348248 freight tracks=1 day=12 night=12 trains=derived mph=10 speed=read op=BNSF"
+          ],
+          "beside": [
+            "1.5 2.05 right 1117 | narn:348880 freight tracks=1 day=10 night=9 trains=derived mph=45 speed=derived op=UP | 1.6 lights sounded",
+            "2.25 7.8 right 345 | narn:348880 freight tracks=1 day=10 night=9 trains=derived mph=45 speed=derived op=UP | 3.7 gates sounded; 7.2 lights sounded",
+            "7.85 8.75 left 82 | narn:348880 freight tracks=1 day=10 night=9 trains=derived mph=45 speed=derived op=UP",
+            "8.8 21.15 right 685 | narn:362582 freight tracks=1 day=5 night=4 trains=derived mph=55 speed=derived op=BNSF | 11.35 passive sounded; 11.37 passive sounded; 13.5 gates sounded; 13.5 gates sounded; 14.5 passive sounded; 14.5 passive sounded; 15.25 passive sounded; 15.25 passive sounded; 18.64 passive sounded; 18.79 passive sounded; 19.65 passive sounded; 19.83 passive sounded; 20.73 passive sounded",
+            "21.55 31.6 right 256 | narn:363910 freight tracks=1 day=5 night=4 trains=derived mph=50 speed=derived op=BNSF | 22.07 passive sounded; 24.71 gates sounded; 26.62 passive sounded; 31.51 gates unknown",
+            "41.6 50.4 right 1116 | narn:355855 freight tracks=1 day=7 night=6 trains=derived mph=45 speed=derived split=assumed op=BNSF | 42.85 gates sounded; 43.82 gates sounded; 44.26 lights sounded",
+            "50.95 52.85 left 1562 | narn:365390 freight tracks=1 day=15 night=15 trains=derived mph=45 speed=derived op=BNSF",
+            "60.05 61.35 left 2167 | narn:368854 freight tracks=1 day=9 night=8 trains=derived mph=25 speed=derived op=BNSF",
+            "61.75 63.05 left 2281 | narn:368854 freight tracks=1 day=9 night=8 trains=derived mph=25 speed=derived op=BNSF",
+            "69.25 85.05 left 441 | narn:369822 freight tracks=1 day=1 night=1 trains=derived mph=45 speed=derived op=BNSF | 70.38 passive sounded; 70.51 lights sounded; 74.2 lights sounded; 74.31 gates sounded; 75.25 gates sounded; 79.29 gates sounded; 82.31 passive sounded; 83.74 passive sounded; 84.75 gates sounded; 84.81 gates sounded; 84.95 gates sounded",
+            "85.1 85.6 right 348 | narn:350855 freight tracks=1 day=13 night=13 trains=derived mph=45 speed=derived op=BNSF",
+            "85.65 87.5 left 2117 | narn:350855 freight tracks=1 day=13 night=13 trains=derived mph=45 speed=derived op=BNSF",
+            "110.95 113.5 right 744 | narn:366977 freight tracks=2 day=9 night=8 trains=derived mph=30 speed=derived op=BNSF | 111.54 gates sounded; 111.63 gates sounded; 113.5 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "terrain": "hills",
@@ -89152,6 +89913,56 @@
             "deck_read_share": 0.8,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-12-09; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 176.24,
+              "id": "fra:244861C",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 42.1,
+              "road": "SH 14C / East Mulberry Road",
+              "line": "narn:371649 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=GWR",
+              "matched": "ref ST-14"
+            }
+          ],
+          "separations": [
+            "0.02 fra:253464D over 101.4 narn:351116 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=read op=UP",
+            "1.36 fra:422009C under 129.7 narn:360643 out_of_use tracks=1 day=0 night=0 trains=assumed mph=10 speed=assumed conflict=osm_way_319498658_railway_abandoned op=BNSF",
+            "1.56 fra:253150G under 67.8 narn:346652 freight tracks=1 day=7 night=6 trains=derived mph=10 speed=read split=assumed op=BNSF",
+            "39.76 fra:905065V over 90.3 narn:529060 freight tracks=1 day=0 night=0 trains=derived mph=5 speed=derived op=USG",
+            "50.43 fra:253085D under 148 narn:359960 freight tracks=1 day=15 night=15 trains=derived mph=45 speed=read op=BNSF",
+            "75.45 fra:253069U under 34.7 narn:354252 freight tracks=1 day=4 night=3 trains=read mph=45 speed=read op=BNSF",
+            "85.56 fra:253064K over 151.7 narn:350855 freight tracks=1 day=13 night=13 trains=derived mph=45 speed=read op=BNSF",
+            "110.58 fra:253028P under 59.5 narn:354268 freight tracks=2 day=3 night=3 trains=read mph=45 speed=derived op=BNSF",
+            "112.34 fra:974339G under 66.8 narn:348248 freight tracks=1 day=12 night=12 trains=derived mph=10 speed=read op=BNSF",
+            "115.97 fra:253255V under 114.3 narn:535235 passenger_only tracks=1 day=18 night=18 trains=read mph=10 speed=read passenger=36 passenger_kind=read split=assumed traffic_conflict=narn_shared op=DRTD",
+            "118.85 fra:253268W under 81.3 narn:373164 freight tracks=1 day=19 night=18 trains=read mph=20 speed=read op=UP",
+            "160.21 fra:872121E over 89.5 narn:372190 freight tracks=1 day=2 night=0 trains=derived mph=10 speed=derived op=GWR",
+            "161.8 fra:804576B under 129.8 narn:351705 freight tracks=1 day=4 night=3 trains=read mph=25 speed=read op=UP",
+            "169.85 fra:244875K under 135.8 narn:355623 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=GWR"
+          ],
+          "beside": [
+            "1.5 2.05 right 1112 | narn:348880 freight tracks=1 day=10 night=9 trains=derived mph=45 speed=derived op=UP | 1.6 lights sounded",
+            "2.25 7.8 right 344 | narn:348880 freight tracks=1 day=10 night=9 trains=derived mph=45 speed=derived op=UP | 3.7 gates sounded; 7.19 lights sounded",
+            "7.85 8.75 left 80 | narn:348880 freight tracks=1 day=10 night=9 trains=derived mph=45 speed=derived op=UP",
+            "8.8 21.15 right 689 | narn:362582 freight tracks=1 day=5 night=4 trains=derived mph=55 speed=derived op=BNSF | 11.34 passive sounded; 11.36 passive sounded; 13.49 gates sounded; 13.49 gates sounded; 14.49 passive sounded; 14.49 passive sounded; 15.23 passive sounded; 15.24 passive sounded; 18.63 passive sounded; 18.78 passive sounded; 19.63 passive sounded; 19.82 passive sounded; 20.71 passive sounded",
+            "21.5 31.6 right 268 | narn:363910 freight tracks=1 day=5 night=4 trains=derived mph=50 speed=derived op=BNSF | 22.05 passive sounded; 24.69 gates sounded; 26.59 passive sounded; 31.48 gates unknown",
+            "41.6 50.35 right 1116 | narn:355855 freight tracks=1 day=7 night=6 trains=derived mph=45 speed=derived split=assumed op=BNSF | 42.81 gates sounded; 43.78 gates sounded; 44.22 lights sounded",
+            "50.95 52.8 left 1560 | narn:365390 freight tracks=1 day=15 night=15 trains=derived mph=45 speed=derived op=BNSF",
+            "60 61.3 left 2162 | narn:368854 freight tracks=1 day=9 night=8 trains=derived mph=25 speed=derived op=BNSF",
+            "61.7 63 left 2270 | narn:368854 freight tracks=1 day=9 night=8 trains=derived mph=25 speed=derived op=BNSF",
+            "69.2 84.95 left 439 | narn:369822 freight tracks=1 day=1 night=1 trains=derived mph=45 speed=derived op=BNSF | 70.32 passive sounded; 70.44 lights sounded; 74.13 lights sounded; 74.24 gates sounded; 75.18 gates sounded; 79.22 gates sounded; 82.24 passive sounded; 83.67 passive sounded; 84.67 gates sounded; 84.74 gates sounded; 84.88 gates sounded",
+            "85.05 85.55 right 340 | narn:350855 freight tracks=1 day=13 night=13 trains=derived mph=45 speed=derived op=BNSF",
+            "85.6 87.45 left 2125 | narn:350855 freight tracks=1 day=13 night=13 trains=derived mph=45 speed=derived op=BNSF",
+            "110.85 113.85 right 637 | narn:366977 freight tracks=2 day=9 night=8 trains=derived mph=30 speed=derived op=BNSF | 111.44 gates sounded; 111.54 gates sounded; 113.39 gates sounded; 113.56 lights sounded; 113.77 gates quiet_zone",
+            "114.05 115.35 right 1697 | narn:354241 freight tracks=2 day=180 night=180 trains=derived mph=20 speed=derived split=assumed op=BNSF",
+            "116.6 117.95 left 2185 | narn:535245 shared tracks=2 day=25 night=18 trains=derived mph=45 speed=derived passenger=36 passenger_kind=read split=assumed op=DRTD",
+            "176.3 177.2 right 63 | narn:358828 freight tracks=2 day=1 night=1 trains=derived mph=10 speed=derived op=UP | 176.86 gates sounded; 177.04 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "terrain": "hills",
@@ -91370,7 +92181,15 @@
             "name": "Denver County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            "30.4 31.5 right 227 | narn:536778 out_of_use tracks=1 day=6 night=6 trains=derived mph=50 speed=assumed passenger=12 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=osm_way_99649898_usage_tourism op=GLRX",
+            "74.65 75.5 right 989 | narn:346944 freight tracks=2 day=14 night=14 trains=derived mph=30 speed=derived op=BNSF | 75.5 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "stops": [],
       "lanes": 2,
@@ -93774,6 +94593,24 @@
             "deck_read_share": 0.0,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-23; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "6.48 fra:245190J under 139.6 narn:349591 freight tracks=1 day=3 night=3 trains=read mph=35 speed=read op=BNSF"
+          ],
+          "beside": [
+            "0.7 1.5 right 236 | narn:346493 freight tracks=2 day=1 night=1 trains=derived mph=20 speed=derived traffic_conflict=narn_shared op=BNSF | 1.11 lights sounded",
+            "1.7 2.25 right 1190 | narn:353257 freight tracks=2 day=0 night=0 trains=derived mph=10 speed=derived op=BNSF",
+            "2.6 3.1 right 420 | narn:349591 freight tracks=1 day=3 night=3 trains=derived mph=35 speed=derived op=BNSF",
+            "3.4 6.4 right 981 | narn:349591 freight tracks=1 day=3 night=3 trains=derived mph=35 speed=derived op=BNSF | 4.47 passive sounded",
+            "6.7 8.1 left 753 | narn:349591 freight tracks=1 day=3 night=3 trains=derived mph=35 speed=derived op=BNSF",
+            "14.9 16.9 left 945 | narn:354219 freight tracks=1 day=3 night=3 trains=derived mph=45 speed=derived op=BNSF",
+            "17.1 24.1 left 637 | narn:354219 freight tracks=1 day=3 night=3 trains=derived mph=45 speed=derived op=BNSF | 20.81 gates sounded; 24.02 passive sounded",
+            "25.75 27.65 left 845 | narn:360716 freight tracks=1 day=3 night=3 trains=derived mph=35 speed=derived op=BNSF",
+            "28.2 30.6 left 938 | narn:360716 freight tracks=1 day=3 night=3 trains=derived mph=35 speed=derived op=BNSF"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -95558,6 +96395,16 @@
             "deck_read_share": 0.0,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "47.97 fra:253464D over 101.1 narn:351116 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=read op=UP"
+          ],
+          "beside": [
+            "45.7 47.8 right 268 | narn:351116 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=derived op=UP | 47.24 passive sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "terrain": "hills",

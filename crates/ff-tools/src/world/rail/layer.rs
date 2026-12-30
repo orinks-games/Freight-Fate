@@ -702,30 +702,38 @@ pub fn main(argv: &[String]) -> Result<i32> {
             if !osm_state::needs_level_node(&c.id) {
                 continue;
             }
-            let shared = leg_roads.get(&id).is_some_and(|(hw, ways, cps, canada)| {
-                let at = road_at(hw, ways, cps, &tags, canada, c.at_mi);
-                readings
-                    .level_node_roads
-                    .get(&osm_state::key(c.line.probe))
-                    .is_some_and(|rs| {
-                        rs.iter().any(|r| {
-                            super::roads::road_matches_in(
-                                &at,
-                                &r[0],
-                                &r[1],
-                                c.id.starts_with("tc:"),
-                            )
-                            .matched()
-                        })
-                    })
+            let at = leg_roads
+                .get(&id)
+                .map(|(hw, ways, cps, canada)| road_at(hw, ways, cps, &tags, canada, c.at_mi));
+            let node_roads = readings
+                .level_node_roads
+                .get(&osm_state::key(c.line.probe))
+                .map_or(&[][..], |r| &r[..]);
+            let shared = at.as_ref().is_some_and(|at| {
+                node_roads.iter().any(|r| {
+                    super::roads::way_matches_in(at, &r[0], &r[1], c.id.starts_with("tc:"))
+                        .matched()
+                })
             });
             if osm_state::carries_trains(&c.line) {
                 node_on_own_way[usize::from(shared)] += 1;
                 if !shared {
+                    let leg_road = at.as_ref().map_or(String::new(), |a| {
+                        let mut v: Vec<String> = a.refs.iter().map(|r| r.to_string()).collect();
+                        v.extend(a.names.iter().cloned());
+                        v.join(", ")
+                    });
+                    let theirs: Vec<String> = node_roads
+                        .iter()
+                        .map(|r| format!("{}/{}", r[0], r[1]))
+                        .collect();
                     println!(
                         "  {id}: blocking crossing {} at mile {:.2}: no way of the leg's road \
-                         passes through its level crossing node",
-                        c.id, c.at_mi
+                         passes through its level crossing node; leg's road [{leg_road}], \
+                         node's roads [{}]",
+                        c.id,
+                        c.at_mi,
+                        theirs.join("; ")
                     );
                 }
             }
