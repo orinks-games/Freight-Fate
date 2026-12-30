@@ -353,6 +353,19 @@ The layer holds only what touches a leg. The budget is 6 MB in
 `data/world_source` and 1.5 MB in the baked container for the United States
 and Canada. The pull request reports the measured size.
 
+`data/rail_export`, the reading the layer is rebuilt from, must stay under
+15 MB for the whole map (director, 2026-12-30). At 38 regions it held
+6.86 MB: the region files 4.39 MB, Locomotive's copy 1.58 MB, the map's
+readings 0.87 MB, the manifest 18 KB. Projected by leg miles to the whole
+map: 12.8 MB. The size plan (measured on those 38 regions) dropped what
+the layer never reads: a segment's `country`, `electrification` (always
+"none") and `gauge_mm` (always 1435), and the copies of a record's id in
+`source.id` and `ids.fra`. The country is in the region id, and the ids
+are in the record's own id; the manifest's `dropped` note says so. Each
+record keeps `verified`, `licence`, `region` and its source key and
+release. The manifest is gzipped. Brotli would save another 1.6 MB but
+adds a dependency, so it waits until the projection passes 13.5 MB.
+
 ## The simulation
 
 Three state machines in `ff-core`, each with one `next(event)` and a

@@ -433,9 +433,16 @@ pub struct ReadOptions {
 
 /// Read every region of the export in `dir` that the status rule takes.
 pub fn read_export(dir: &Path, options: ReadOptions) -> Result<Export> {
-    let manifest_path = dir.join("manifest.json");
-    let text = std::fs::read_to_string(&manifest_path)
-        .map_err(|e| format!("{}: {e}", manifest_path.display()))?;
+    // Gzipped in the committed layout since the size plan (director,
+    // 2026-12-30); a plain manifest.json is read too (the fixtures).
+    let gz = dir.join("manifest.json.gz");
+    let manifest_path = if gz.is_file() {
+        gz
+    } else {
+        dir.join("manifest.json")
+    };
+    let text = super::way_tags::read_kept(&manifest_path)
+        .ok_or_else(|| format!("{}: cannot be read", manifest_path.display()))?;
     let manifest: Manifest = serde_json::from_str(&text).map_err(|e| {
         format!(
             "{}: not a rail export manifest: {e}",
