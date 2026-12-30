@@ -25,12 +25,20 @@ use std::collections::HashMap;
 use super::export::{Access, Confidence, Crossing, Export, Position, Segment, Usage};
 use super::geom::{crossing_angle, dist, heading, nearest_on, seg_intersect, Plane};
 use super::roads::{road_matches, RoadAt};
+use super::settle::settle_place;
 use crate::world::layers::{Grid, Route};
 
 /// The leg's line is simplified to within 30 m and the track's to within
 /// 10 m, so two lines that really cross meet within 40 m of the record's
 /// point; 60 m leaves room for the inventory's own coordinate error.
 pub const CROSS_TOL_M: f64 = 60.0;
+/// A separation record that names the leg's road links to its track's
+/// crossing of the road this far away. Leg lines run up to about 80 m from
+/// the real road at interchanges (checked on the NJ Turnpike, I-476 and
+/// I-76 in Locomotive's NJ/PA sample, 2026-12-30), and a separation never
+/// blocks, so a wider link costs nothing. A crossing at grade keeps
+/// [`CROSS_TOL_M`].
+pub const NAMED_SEPARATION_M: f64 = 150.0;
 /// The design's beside distance.
 pub const BESIDE_MAX_M: f64 = 800.0;
 /// The design's shortest stretch beside the road.
@@ -112,6 +120,21 @@ pub struct SeparationOut {
     pub kind: Confidence,
     pub angle_deg: f64,
     pub line: LineOut,
+    /// Whether the record's road is the leg's road.
+    pub road: RoadFit,
+    /// How far the record lies from the leg's line.
+    pub off_m: f64,
+}
+
+/// Whether a separation record is about the leg's road.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RoadFit {
+    /// It names the leg's road.
+    Leg,
+    /// It names a road, and not the leg's.
+    Other,
+    /// It names no road, or the record is derived.
+    Unnamed,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -290,6 +313,28 @@ pub fn horn_of(c: &Crossing) -> &'static str {
     }
 }
 
+/// Transport Canada's inventory has no whistle field. Trains sound the
+/// horn at a public crossing unless a whistle cessation is in force, so it
+/// is ASSUMED sounded, and [`tc_note`] says so.
+fn tc_horn(c: &Crossing) -> &'static str {
+    match horn_of(c) {
+        "unknown" if c.id.starts_with("tc:") => "sounded",
+        h => h,
+    }
+}
+
+/// What a Transport Canada crossing's record rests on, after the match.
+fn tc_note(c: &Crossing, matched: String) -> String {
+    if !c.id.starts_with("tc:") {
+        return matched;
+    }
+    format!(
+        "{matched}; Transport Canada Grade Crossings Inventory, {} (read); horn assumed \
+         sounded; trains a day split evenly between day and night (assumed)",
+        super::tc::RELEASE.replace('-', " ")
+    )
+}
+
 fn road_text(c: &Crossing) -> String {
     let r = c.road.reference.clone().unwrap_or_default();
     let n = c.road.name.clone().unwrap_or_default();
@@ -429,17 +474,36 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                 }
                 continue;
             }
+            let is_separation = matches!(c.position, Position::RailOver | Position::RailUnder);
+            let (r_ref, r_name) = (
+                c.road.reference.as_deref().unwrap_or_default(),
+                c.road.name.as_deref().unwrap_or_default(),
+            );
+            let fit = if !is_separation {
+                RoadFit::Unnamed
+            } else if road_matches(&road_at(mile), r_ref, r_name).matched() {
+                RoadFit::Leg
+            } else if r_ref.trim().is_empty() && super::roads::is_placeholder(r_name) {
+                RoadFit::Unnamed
+            } else {
+                RoadFit::Other
+            };
+            let tol = if fit == RoadFit::Leg {
+                NAMED_SEPARATION_M
+            } else {
+                CROSS_TOL_M
+            };
             // The segment's own crossing of the road nearest the record.
             let hit = inters
                 .iter_mut()
                 .filter(|it| it.seg == si as usize)
                 .map(|it| (dist(it.xy, p), it))
                 .min_by(|a, b| a.0.total_cmp(&b.0));
-            let Some((_, hit)) = hit.filter(|(d, _)| *d <= CROSS_TOL_M) else {
+            let Some((_, hit)) = hit.filter(|(d, _)| *d <= tol) else {
                 if near {
                     out.rows.push(row(
                         "left off",
-                        "its track does not cross the road within 60 m".into(),
+                        format!("its track does not cross the road within {tol:.0} m"),
                         mile,
                     ));
                 }
@@ -496,11 +560,11 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         at_mi,
                         id: c.id.clone(),
                         warning: warning_of(c),
-                        horn: horn_of(c),
+                        horn: tc_horn(c),
                         angle_deg: (angle * 10.0).round() / 10.0,
                         line,
                         road: road_text(c),
-                        matched: m.describe(),
+                        matched: tc_note(c, m.describe()),
                     });
                 }
                 Position::RailOver | Position::RailUnder => {
@@ -514,6 +578,8 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         kind: c.confidence,
                         angle_deg: (angle * 10.0).round() / 10.0,
                         line,
+                        road: fit,
+                        off_m,
                     });
                 }
             }
@@ -592,6 +658,8 @@ fn derived_separation(seg: &Segment, it: &Inter) -> SeparationOut {
         },
         angle_deg: (it.angle * 10.0).round() / 10.0,
         line: line_facts(seg, None),
+        road: RoadFit::Unnamed,
+        off_m: 0.0,
     }
 }
 
@@ -647,41 +715,26 @@ fn resolve_same_place(out: &mut LegRail) {
         }
     }
     out.crossings = kept;
-    out.separations
-        .sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi).then(a.id.cmp(&b.id)));
-    // The federal inventory's record goes first: where two records at one
-    // place disagree on which is on top, the survey wins and the other is
-    // listed as a conflict.
     let mut all = std::mem::take(&mut out.separations);
-    all.sort_by_key(|s| !s.id.starts_with("fra:"));
-    let mut seps: Vec<SeparationOut> = Vec::new();
+    all.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi).then(a.id.cmp(&b.id)));
+    // Separations at one place, chained by SAME_PLACE_MI.
+    let mut groups: Vec<Vec<SeparationOut>> = Vec::new();
     for s in all {
-        let here = seps
-            .iter()
-            .find(|k| (k.at_mi - s.at_mi).abs() < SAME_PLACE_MI && k.kind != Confidence::Assumed);
-        let verdict = match here {
-            Some(k) if k.rail_over == s.rail_over => {
-                Some(("left off", "same place as another separation".to_string()))
-            }
-            Some(k) if s.kind != Confidence::Assumed => Some((
-                "conflict",
-                format!(
-                    "conflict: disagrees with {} on which is on top; {} kept",
-                    k.id, k.id
-                ),
-            )),
-            // An assumed which-on-top gives way to a record.
-            Some(_) => Some(("left off", "same place as another separation".to_string())),
-            None => None,
-        };
-        if let Some((verdict, reason)) = verdict {
-            if let Some(row) = out.rows.iter_mut().find(|row| row.id == s.id) {
+        match groups.last_mut() {
+            Some(g) if g.iter().any(|k| (k.at_mi - s.at_mi).abs() < SAME_PLACE_MI) => g.push(s),
+            _ => groups.push(vec![s]),
+        }
+    }
+    let mut seps: Vec<SeparationOut> = Vec::new();
+    for group in groups {
+        let (kept, notes) = settle_place(group);
+        for (id, verdict, reason) in notes {
+            if let Some(row) = out.rows.iter_mut().find(|row| row.id == id) {
                 row.verdict = verdict;
                 row.reason = reason;
             }
-            continue;
         }
-        seps.push(s);
+        seps.extend(kept);
     }
     seps.sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi).then(a.id.cmp(&b.id)));
     out.separations = seps;

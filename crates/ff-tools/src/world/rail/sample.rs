@@ -658,12 +658,22 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "crossings": xs,
             "file": file,
             "id": region,
-            "note": format!(
-                "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to \
-                 {clip_m:.0} m of a trucking leg. Not the Locomotive export: no OpenStreetMap \
-                 ways, no structures, no electrification, and segment links, usage and line \
-                 counts are derived."
-            ),
+            "note": if region.starts_with("CA-") {
+                format!(
+                    "Built by cargo tools rail-export-sample from NTAD's North American rail \
+                     lines and Transport Canada's Grade Crossings Inventory, clipped to \
+                     {clip_m:.0} m of a trucking leg. No grade separations, no OpenStreetMap \
+                     ways and no structures; segment links, usage and line counts are \
+                     derived, and the day and night split of each daily count is assumed."
+                )
+            } else {
+                format!(
+                    "Built by cargo tools rail-export-sample from the two NTAD layers, clipped \
+                     to {clip_m:.0} m of a trucking leg. Not the Locomotive export: no \
+                     OpenStreetMap ways, no structures, no electrification, and segment links, \
+                     usage and line counts are derived."
+                )
+            },
             "segments": segs,
             "sha256": sha,
             "status": "partial",

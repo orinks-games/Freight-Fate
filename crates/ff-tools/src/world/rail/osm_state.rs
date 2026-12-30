@@ -61,7 +61,19 @@ pub struct Readings {
     /// `"<lat>,<lon>"` to the track's reading, or `null` where no railway
     /// way lies within 25 m.
     pub points: BTreeMap<String, Option<Reading>>,
+    /// `"<lat>,<lon>"` of a Transport Canada crossing to the metres from it
+    /// to the nearest `railway=level_crossing` node, or `null` where none
+    /// lies within [`LEVEL_CROSSING_M`].
+    #[serde(default)]
+    pub level_crossings: BTreeMap<String, Option<f64>>,
 }
+
+/// A Canadian crossing blocks only where OpenStreetMap has a level crossing
+/// this close to the inventory's row (director's rule, 2026-12-30).
+pub const LEVEL_CROSSING_M: f64 = 60.0;
+/// Half the side of the box asked for around a crossing: a little more
+/// than [`LEVEL_CROSSING_M`].
+const LEVEL_HALF_DEG: f64 = 0.000_6;
 
 pub fn default_path() -> PathBuf {
     util::repo_root()
@@ -134,6 +146,108 @@ pub fn fetch(places: &[(f64, f64)], into: &mut Readings, today: &str) -> Result<
         .into();
     into.licence = "ODbL-1.0, © OpenStreetMap contributors".into();
     Ok(asked)
+}
+
+/// Ask OpenStreetMap for the level crossings near every Transport Canada
+/// crossing not yet read. Returns how many were asked.
+pub fn fetch_level_crossings(
+    places: &[(f64, f64)],
+    into: &mut Readings,
+    today: &str,
+) -> Result<usize> {
+    let agent = http::agent(Some(Duration::from_secs(60)));
+    let mut asked = 0;
+    for &p in places {
+        let k = key(p);
+        if into.level_crossings.contains_key(&k) {
+            continue;
+        }
+        let dlon = LEVEL_HALF_DEG / p.0.to_radians().cos().max(0.05);
+        let url = format!(
+            "https://api.openstreetmap.org/api/0.6/map.json?bbox={:.6},{:.6},{:.6},{:.6}",
+            p.1 - dlon,
+            p.0 - LEVEL_HALF_DEG,
+            p.1 + dlon,
+            p.0 + LEVEL_HALF_DEG
+        );
+        let r = http::request(
+            &agent,
+            "GET",
+            &url,
+            &[("User-Agent", "ff-tools rail-layer")],
+            None,
+        )?;
+        if r.status != 200 {
+            return Err(format!(
+                "the OpenStreetMap API answered {} for {url}",
+                r.status
+            ));
+        }
+        let v: serde_json::Value = serde_json::from_slice(&r.body).map_err(|e| e.to_string())?;
+        into.level_crossings
+            .insert(k.clone(), read_level_crossing(&v, p));
+        into.points.entry(k).or_insert_with(|| read_place(&v, p));
+        asked += 1;
+        std::thread::sleep(Duration::from_millis(300));
+    }
+    if asked > 0 {
+        into.read = today.to_string();
+    }
+    Ok(asked)
+}
+
+/// Metres to the nearest `railway=level_crossing` node within
+/// [`LEVEL_CROSSING_M`].
+fn read_level_crossing(v: &serde_json::Value, p: (f64, f64)) -> Option<f64> {
+    let plane = Plane::around(&[p]);
+    let here = plane.xy(p.0, p.1);
+    v.get("elements")?
+        .as_array()?
+        .iter()
+        .filter(|e| e["type"] == "node" && e["tags"]["railway"] == "level_crossing")
+        .filter_map(|e| Some(dist(plane.xy(e["lat"].as_f64()?, e["lon"].as_f64()?), here)))
+        .filter(|m| *m <= LEVEL_CROSSING_M)
+        .min_by(f64::total_cmp)
+        .map(|m| (m * 10.0).round() / 10.0)
+}
+
+/// The Transport Canada crossings a leg would block at.
+pub fn tc_places(r: &LegRail) -> Vec<(f64, f64)> {
+    r.crossings
+        .iter()
+        .filter(|c| c.id.starts_with("tc:"))
+        .map(|c| c.line.probe)
+        .collect()
+}
+
+/// Take off every Transport Canada crossing that OpenStreetMap does not
+/// show as a level crossing within [`LEVEL_CROSSING_M`]. Returns `(record
+/// id, reason)` for each.
+pub fn screen_level_crossings(r: &mut LegRail, readings: &Readings) -> Vec<(String, String)> {
+    let mut out = Vec::new();
+    r.crossings.retain(|c| {
+        if !c.id.starts_with("tc:") {
+            return true;
+        }
+        match readings.level_crossings.get(&key(c.line.probe)) {
+            Some(Some(_)) => true,
+            Some(None) => {
+                out.push((
+                    c.id.clone(),
+                    format!("OpenStreetMap has no level crossing within {LEVEL_CROSSING_M:.0} m"),
+                ));
+                false
+            }
+            None => {
+                out.push((
+                    c.id.clone(),
+                    "OpenStreetMap not read here yet (pass --fetch-osm-railway)".into(),
+                ));
+                false
+            }
+        }
+    });
+    out
 }
 
 /// The track at a place, from one map answer.
@@ -270,6 +384,18 @@ mod tests {
             {"type": "way", "id": 11, "nodes": [3, 4], "tags": {"railway": "rail"}},
             {"type": "way", "id": 12, "nodes": [1, 3], "tags": {"railway": "platform"}}
         ]})
+    }
+
+    #[test]
+    fn the_nearest_level_crossing_node_within_60_m_is_read() {
+        let v = json!({"elements": [
+            {"type": "node", "id": 1, "lat": 0.5003, "lon": 0.5, "tags": {"railway": "level_crossing"}},
+            {"type": "node", "id": 2, "lat": 0.5001, "lon": 0.5, "tags": {"railway": "crossing"}},
+            {"type": "node", "id": 3, "lat": 0.5007, "lon": 0.5, "tags": {"railway": "level_crossing"}}
+        ]});
+        let m = read_level_crossing(&v, (0.5, 0.5)).unwrap();
+        assert!((m - 33.4).abs() < 0.5, "{m}");
+        assert!(read_level_crossing(&v, (0.4990, 0.5)).is_none());
     }
 
     #[test]
