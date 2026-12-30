@@ -57,6 +57,7 @@ macro_rules! transcript {
     };
 }
 
+mod critical;
 mod hold;
 pub(crate) use hold::{EventLine, HeldEvent, VoiceWatch};
 
@@ -445,6 +446,7 @@ impl GameContext {
             // this way). The reply still answers first; the cut line queues
             // right behind it.
             cut = self.event_pacer.note_channel_purged();
+            self.forget_critical_in_voice();
         }
         self.speech.say(&text, interrupt);
         self.note_main_said();
@@ -540,6 +542,7 @@ impl GameContext {
         // grep the requeues, read each one, ask whether it was still true.
         transcript!("[pacer] cut line requeued: {}", text);
         self.note_handed_back(&text);
+        self.note_critical_start(&text, priority, 0.0);
         if interrupt {
             self.event_pacer.note_ahead(&text);
         } else {
@@ -853,12 +856,17 @@ impl GameContext {
         let mut cut = None;
         if self.settings.sapi_events {
             if interrupt {
+                self.forget_critical_in_voice();
                 cut = self
                     .event_pacer
                     .note_interrupt(&text, priority, protect, valid);
-            } else if matches!(backlog, Backlog::QueueBehindVoice) {
+                self.note_critical_start(&text, priority, 0.0);
+            } else if matches!(backlog, Backlog::QueueBehindVoice) || self.critical_in_voice() {
+                // A critical line still speaking or waiting is not a stale
+                // backlog: this line goes in behind it (see `critical`).
                 self.event_pacer
                     .note_queued(&text, priority, protect, valid);
+                self.note_critical_start(&text, priority, 0.0);
             } else if self
                 .event_pacer
                 .should_flush(&text, priority, protect, valid)
@@ -876,10 +884,16 @@ impl GameContext {
                 // it. Requeued behind instead, the road played backwards:
                 // "assistance is taking you onto the streets" after
                 // "assistance released" (agent drive, 2026-09-23).
+                self.forget_critical_in_voice();
+                let mut ahead_s = 0.0;
                 if let Some(first) = cut.take() {
+                    ahead_s = self.event_pacer.duration_s(&first.0);
                     self.deliver_cut_event(first, true);
                     interrupt = false;
                 }
+                self.note_critical_start(&text, priority, ahead_s);
+            } else {
+                self.note_critical_start(&text, priority, 0.0);
             }
             self.speech.say_event(&text, interrupt);
         } else {
@@ -963,6 +977,7 @@ impl GameContext {
     /// (tester transcript, 2026-08-11).
     pub fn pause_event_speech(&mut self) {
         self.event_pacer.pause();
+        self.forget_critical_in_voice();
         self.held_events.clear();
         self.speech.stop_event();
     }
@@ -970,6 +985,7 @@ impl GameContext {
     /// Back at the wheel; nothing from before the pause is news.
     pub fn resume_event_speech(&mut self) {
         self.event_pacer.resume();
+        self.forget_critical_in_voice();
         self.held_events.clear();
         self.speech.stop_event();
     }
@@ -1061,6 +1077,7 @@ impl GameContext {
 
     pub fn stop_event_speech(&mut self) {
         self.event_pacer.reset();
+        self.forget_critical_in_voice();
         self.held_events.clear();
         self.speech.stop_event();
     }
@@ -1073,6 +1090,7 @@ impl GameContext {
     /// the game.
     pub fn stop_speech(&mut self) {
         self.event_pacer.reset();
+        self.forget_critical_in_voice();
         self.held_events.clear();
         self.speech.stop_main();
         self.speech.stop_event();

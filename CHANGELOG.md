@@ -226,6 +226,7 @@
 
 ### Fixed
 
+- **A road call right after a collision no longer cuts off the collision report.** You hear the damage total in full, then the load's condition.
 - **Changing lanes in time avoids a sudden lane closure even when the next lane opens after the warning.** (#1135)
 - **Scrolling the message log while driving now interrupts the previous line, and Control silences speech when no screen reader is running.**
 - **The engine no longer revs back up during the last automatic downshift of a hard stop.**
