@@ -19667,14 +19667,14 @@
         },
         "rail": {
           "separations": [
-            "62.16 ovx:69641597-bc23-47bd-a66b-77dd91a6ed7e:f3756ab8-8fe8-4ae6-8d9c-ad256776344e under 137.2 ovs:69641597-bc23-47bd-a66b-77dd91a6ed7e freight tracks=2 day=10 night=10 trains=assumed mph=50 speed=read traffic_kind=assumed traffic_confidence=high",
+            "62.16 ovx:69641597-bc23-47bd-a66b-77dd91a6ed7e:f3756ab8-8fe8-4ae6-8d9c-ad256776344e under 137.2 ovs:69641597-bc23-47bd-a66b-77dd91a6ed7e out_of_use tracks=2 day=10 night=10 trains=assumed mph=50 speed=read traffic_kind=assumed traffic_confidence=high conflict=locomotive_traffic_alone",
             "69.79 fra:540858J under 86.8 ovs:0e22348a-7ab0-4772-bbea-b90e6990032a:1 freight tracks=1 day=0 night=1 trains=read mph=30 speed=read traffic_confidence=high",
             "80.07 fra:593542V under 31.8 ovs:342dc985-5c42-44e6-b40a-ee26f7b02d81 freight tracks=1 day=2 night=1 trains=assumed mph=10 speed=read traffic_kind=assumed traffic_confidence=high",
             "81.41 ovx:a658321e-74e1-4e2f-82bd-4cb7f1f9e605:4ccd3d81-04fd-4e14-b20b-346ec8fd5074 under 14.6 ovs:a658321e-74e1-4e2f-82bd-4cb7f1f9e605 freight tracks=1 day=1 night=0 trains=assumed mph=10 speed=read traffic_kind=assumed",
             "81.47 fra:530830R under 28.4 ovs:5fe3ee7d-0202-43f3-8cd0-1e0d5ba35dfe:2 passenger_only tracks=3 day=53.5 night=53.5 trains=read mph=50 speed=read passenger=107 passenger_kind=read split=assumed op=Amtrak"
           ],
           "beside": [
-            "62.6 63.85 left 1105 | ovs:77b018ca-617a-4e12-bdf8-82a359e7eb0b freight tracks=2 day=10 night=10 trains=assumed mph=50 speed=assumed traffic_kind=assumed traffic_confidence=high",
+            "62.6 63.85 left 1105 | ovs:77b018ca-617a-4e12-bdf8-82a359e7eb0b out_of_use tracks=2 day=10 night=10 trains=assumed mph=50 speed=assumed traffic_kind=assumed traffic_confidence=high conflict=locomotive_traffic_alone",
             "80.05 81.45 left 459 | ovs:1651d15f-0177-4df5-ac32-2880d13caeee:3 passenger_only tracks=3 day=71.5 night=71.5 trains=derived mph=110 speed=read passenger=143 passenger_kind=derived split=assumed op=Amtrak"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",

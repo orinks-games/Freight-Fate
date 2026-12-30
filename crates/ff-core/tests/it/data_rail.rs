@@ -387,7 +387,10 @@ fn the_vine_street_tunnel_runs_under_the_road() {
         .iter()
         .filter(|s| (141.4..141.9).contains(&s.at_mi))
         .collect();
-    assert!(!near.is_empty(), "no separation at Vine Street");
+    // The tunnel's track is Locomotive's alone: no federal row counts it
+    // and no federal line runs with it, so the record is kept with no
+    // trains and screened at load (director, 2026-12-30). Whatever is
+    // left must not put the track over the road.
     assert!(near.iter().all(|s| !s.rail_over), "{near:?}");
     assert!(
         r.crossings

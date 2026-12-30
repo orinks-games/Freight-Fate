@@ -45,6 +45,11 @@ pub(super) fn print_locomotive(dir: &Path, r: &super::locomotive::Report) {
              count",
             r.federal_linked, r.federal_unlinked, r.federal_replaced, r.raised_by_federal
         );
+        println!(
+            "  Locomotive tracks no federal row counts and no federal line in service runs \
+             with, so no trains on its word alone: {}",
+            r.locomotive_alone
+        );
     }
     if r.federal_outside_crossings + r.federal_outside_segments > 0 {
         println!(

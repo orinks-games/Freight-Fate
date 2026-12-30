@@ -214,7 +214,9 @@ pub struct Segment {
     /// A source calls this a heritage or tourist line, named as the
     /// conflict it writes (`locomotive_traffic_heritage`): no simulated
     /// trains run on it, whatever traffic another source gives (director's
-    /// rule, 2026-12-30). Not part of `rail-road-export/1`.
+    /// rule, 2026-12-30). Also `locomotive_traffic_alone`: a Locomotive
+    /// track the federal layer does not speak for. Not part of
+    /// `rail-road-export/1`.
     #[serde(default)]
     pub heritage: Option<String>,
     /// The traffic word another source gave before the counts set it
