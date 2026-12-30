@@ -485,3 +485,45 @@ fn batch_4_new_bern_broad_street_blocks_on_every_leg() {
         assert!((c.at_mi - mi).abs() < 0.05, "{a}: {c:?}");
     }
 }
+
+/// Batch 5. US 70 and US 84 at Farwell cross BNSF's Southern Transcon at
+/// grade with gates, 65 trains a day.
+#[test]
+fn batch_5_farwell_us70_crossing_blocks() {
+    let r = rail("clovis_nm_us", "lubbock_tx_us");
+    let c = r
+        .crossings
+        .iter()
+        .find(|c| c.id == "fra:014787R")
+        .expect("fra:014787R");
+    assert!((c.at_mi - 9.61).abs() < 0.2, "{c:?}");
+    assert_eq!(c.line.trains_day + c.line.trains_night, 65.0);
+    assert_eq!(c.line.operator, "BNSF");
+}
+
+/// Batch 5. Leaving Amarillo toward Dallas the road passes under BNSF's
+/// line (fra:014601A): the track is over the road, and nothing blocks.
+#[test]
+fn batch_5_bnsf_bridges_the_road_out_of_amarillo() {
+    let r = rail("amarillo_tx_us", "dallas_tx_us");
+    let s = r
+        .separations
+        .iter()
+        .find(|s| s.id == "fra:014601A")
+        .expect("fra:014601A");
+    assert!((s.at_mi - 3.74).abs() < 0.2 && s.rail_over, "{s:?}");
+    assert!(r.crossings.iter().all(|c| (c.at_mi - s.at_mi).abs() > 0.05));
+}
+
+/// Batch 5. BNSF runs beside US 287 for 24 miles north of Stratford; a
+/// line beside the road never blocks.
+#[test]
+fn batch_5_bnsf_beside_us287_north_of_stratford() {
+    let r = rail("stratford_tx_us", "boise_city_ok_us");
+    let b = r
+        .beside
+        .iter()
+        .find(|b| b.from_mi < 1.0 && b.to_mi > 24.0 && b.line.operator == "BNSF")
+        .unwrap_or_else(|| panic!("{:?}", r.beside));
+    assert!(b.line.trains_day + b.line.trains_night > 0.0);
+}

@@ -347,6 +347,14 @@ came out with every leg unchanged.
   left out when names are compared, so Marion's separations on State
   Street still hold its N State Street rows as conflicts.
 
+- Values derived along a whole line (a line's train count from the
+  median of its rows, its passenger count, its speed) take in every row
+  on the line that a written region holds. Writing a new region can
+  change such a value in a region written earlier, as when a line runs on
+  into the new state (batch 4: Quincy's passenger count from 2 to 4). They
+  settle only when every region is written, so each batch report lists
+  every one that moved.
+
 ### Size
 
 The layer holds only what touches a leg. The budget is 6 MB in
