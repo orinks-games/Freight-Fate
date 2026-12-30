@@ -617,10 +617,13 @@ impl LaneKeeping {
         // the hold owns the wheel, and at street speed a turn's lead is the
         // better part of a minute, long enough for the wander to walk an
         // unanswerable truck off its lane.
-        if self.steering == 0.0 || self.steering * self.following < 0.0 {
+        // An open exit lane is a right steer the cab explicitly asked for;
+        // a right bend in play must not swallow it as bend-following.
+        let steering_into_exit = self.exit_lane_open && self.steering > 0.0;
+        if self.steering == 0.0 || self.steering * self.following < 0.0 || steering_into_exit {
             self.following = 0.0;
         }
-        if self.following == 0.0 && self.steering * self.turn_in_play > 0.0 {
+        if self.following == 0.0 && self.steering * self.turn_in_play > 0.0 && !steering_into_exit {
             self.following = self.turn_in_play.signum();
         }
         // The driver's own steer asks for a heading (see LANE_CHANGE_S): as
@@ -645,11 +648,13 @@ impl LaneKeeping {
         // not anything is helping with the driver's own error. A following
         // hold, key or stick, hands it over too; with assistance on it was
         // already there, so the hold adds nothing on top.
-        let tracking_yaw = if turn_assist || self.following != 0.0 {
-            fps * tracking_steer_rad(road_curvature).tan() / WHEELBASE_FT
-        } else {
-            0.0
-        };
+        let tracking_yaw =
+            if turn_assist || self.following != 0.0 || (steering_into_exit && road_curvature > 0.0)
+            {
+                fps * tracking_steer_rad(road_curvature).tan() / WHEELBASE_FT
+            } else {
+                0.0
+            };
         let commanded = helper.clamp(-1.0, 1.0) * MAX_STEER_RAD;
         let rate_at = |g: f64| {
             if fps > 1.0 {
