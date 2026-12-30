@@ -275,6 +275,40 @@ fn read_level_nodes(v: &serde_json::Value, p: (f64, f64)) -> Vec<[f64; 2]> {
     out
 }
 
+/// A level crossing node this close to a record that names the leg's road
+/// is the record's crossing, wherever the federal track is drawn
+/// (director and reviewer, 2026-12-30: at tc:12603 the node is 3 m from
+/// the record and NARN's line meets the road 72 m away).
+pub const NODE_AT_RECORD_M: f64 = 60.0;
+
+/// The record's own crossing, read from OpenStreetMap: a level crossing
+/// node within [`ON_CARRIAGEWAY_M`] of the leg's line and
+/// [`NODE_AT_RECORD_M`] of the record, with the federal track's meeting
+/// point within [`CARRIAGEWAY_RECORD_M`] of it. Returns `(leg mile nearest
+/// the node, metres from the line, metres from the record)`.
+fn node_at_record(nodes: &[[f64; 2]], c: &CrossingOut) -> Option<(f64, f64, f64)> {
+    let plane = Plane::around(&c.near_road);
+    let line: Vec<(f64, f64)> = c.near_road.iter().map(|q| plane.xy(q.0, q.1)).collect();
+    if line.len() < 2 {
+        return None;
+    }
+    let at = plane.xy(c.cross_at.0, c.cross_at.1);
+    let rec = plane.xy(c.line.probe.0, c.line.probe.1);
+    nodes
+        .iter()
+        .filter_map(|q| {
+            let xy = plane.xy(q[0], q[1]);
+            let (on, i, t, _) = nearest_on(&line, xy);
+            let from_rec = dist(xy, rec);
+            let ok = on <= ON_CARRIAGEWAY_M
+                && from_rec <= NODE_AT_RECORD_M
+                && dist(xy, at) <= CARRIAGEWAY_RECORD_M;
+            let mi = &c.near_road_mi;
+            ok.then(|| (mi[i] + t * (mi[i + 1] - mi[i]), on, from_rec))
+        })
+        .min_by(|a, b| a.2.total_cmp(&b.2))
+}
+
 /// The level crossing node on this carriageway, at its crossing of the
 /// record's track: `(metres from the carriageway, metres from that
 /// crossing)` of the nearest such node.
@@ -345,10 +379,26 @@ pub fn confirm_other_carriageways(results: &mut BTreeMap<String, LegRail>, readi
             if !c.other_carriageway {
                 return true;
             }
-            let reading = readings
-                .level_nodes
-                .get(&key(c.line.probe))
-                .map(|n| node_on_carriageway(n, c));
+            let nodes = readings.level_nodes.get(&key(c.line.probe));
+            let reading = nodes.map(|n| node_on_carriageway(n, c));
+            // The other carriageway's rule first: where it holds, the
+            // crossing stays where this carriageway meets the track.
+            let carriageway = blocking.contains(&c.id) && matches!(reading, Some(Some(_)));
+            if !carriageway {
+                // The track drawn off, not the road: the map's node at the
+                // record places the crossing.
+                if let Some((mi, on, from_rec)) = nodes.and_then(|n| node_at_record(n, c)) {
+                    c.at_mi = (mi * 100.0).round() / 100.0;
+                    let derived = format!(
+                    "position derived from the OpenStreetMap level crossing {from_rec:.0} m from \
+                     the record and {on:.0} m from the leg's line, since the federal track is \
+                     drawn off here"
+                );
+                    c.matched = format!("{}; {derived}", c.matched);
+                    notes.push((c.id.clone(), format!("{derived}|{:.2}", c.at_mi)));
+                    return true;
+                }
+            }
             let why = if !blocking.contains(&c.id) {
                 "by the other carriageway, and it blocks neither".to_string()
             } else {
@@ -373,6 +423,16 @@ pub fn confirm_other_carriageways(results: &mut BTreeMap<String, LegRail>, readi
             false
         });
         for (id, why) in notes {
+            if let Some((note, mi)) = why.rsplit_once('|') {
+                if let Some(row) = r.rows.iter_mut().find(|row| row.id == id) {
+                    // The record is placed by the map's node, not as the
+                    // other carriageway's.
+                    let matched = row.reason.split("; by the other carriageway").next();
+                    row.reason = format!("{}; {note}", matched.unwrap_or_default());
+                    row.at_mi = mi.parse().unwrap_or(row.at_mi);
+                }
+                continue;
+            }
             if let Some(row) = r
                 .rows
                 .iter_mut()

@@ -119,6 +119,8 @@ pub struct CrossingOut {
     /// Not stored.
     pub cross_at: (f64, f64),
     pub near_road: Vec<(f64, f64)>,
+    /// The leg's mile at each point of `near_road`.
+    pub near_road_mi: Vec<f64>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -611,6 +613,15 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         format!("road matched by {}", m.describe())
                     };
                     out.rows.push(row("crossing", reason, at_mi));
+                    // The road's piece through the crossing and one either
+                    // side: the archive's points can lie further apart than
+                    // the reach.
+                    let near_span = if other_carriageway {
+                        let i = road.project(hit_xy).2;
+                        i.saturating_sub(1)..(i + 3).min(road.xy.len())
+                    } else {
+                        0..0
+                    };
                     own.push((ci, at_mi));
                     out.crossings.push(CrossingOut {
                         at_mi,
@@ -623,19 +634,11 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         matched: tc_note(c, m.describe()),
                         other_carriageway,
                         cross_at,
-                        near_road: if other_carriageway {
-                            // The road's piece through the crossing and one
-                            // either side: the archive's points can lie
-                            // further apart than the reach.
-                            let i = road.project(hit_xy).2;
-                            let (lo, hi) = (i.saturating_sub(1), (i + 3).min(road.xy.len()));
-                            road.xy[lo..hi]
-                                .iter()
-                                .map(|q| plane.latlon(q.0, q.1))
-                                .collect()
-                        } else {
-                            Vec::new()
-                        },
+                        near_road: near_span
+                            .clone()
+                            .map(|i| plane.latlon(road.xy[i].0, road.xy[i].1))
+                            .collect(),
+                        near_road_mi: near_span.map(|i| road.route.cum_mi[i]).collect(),
                     });
                 }
                 Position::RailOver | Position::RailUnder => {

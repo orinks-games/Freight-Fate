@@ -309,3 +309,43 @@ fn a_divided_highway_crossing_stops_the_truck_both_ways() {
     assert_eq!(west.warning, east.warning);
     assert_eq!(east.line.operator, west.line.operator);
 }
+
+/// Saskatchewan Hwy 10 at Fort Qu'Appelle: the federal track line meets
+/// the road 72 m from the real crossing, but OpenStreetMap's level crossing
+/// is 3 m from Transport Canada's row tc:12603. The crossing is placed at
+/// that node and stops the truck both ways.
+#[test]
+fn a_crossing_placed_by_the_maps_level_crossing_stops_the_truck_both_ways() {
+    let w = world();
+    let north = crossing_near(
+        rail(leg(w, "regina_sk_ca", "yorkton_sk_ca")),
+        "tc:12603",
+        44.7,
+    );
+    let south = crossing_near(
+        rail(leg(w, "yorkton_sk_ca", "regina_sk_ca")),
+        "tc:12603",
+        73.3,
+    );
+    assert_eq!(north.warning, Warning::Lights);
+    assert_eq!(south.warning, Warning::Lights);
+}
+
+/// Coffeyville: FRA's fra:672797K on E 7th Street lies 145 m off the leg.
+/// Its node is on the road, but far from the record, so nothing blocks.
+#[test]
+fn a_record_far_from_the_maps_level_crossing_still_blocks_neither_way() {
+    let w = world();
+    for (from, to) in [
+        ("coffeyville_ks_us", "joplin_mo_us"),
+        ("joplin_mo_us", "coffeyville_ks_us"),
+    ] {
+        let Some(l) = w.legs.iter().find(|l| l.a == from && l.b == to) else {
+            continue;
+        };
+        assert!(
+            rail(l).crossings.iter().all(|c| c.id != "fra:672797K"),
+            "{from} to {to}"
+        );
+    }
+}
