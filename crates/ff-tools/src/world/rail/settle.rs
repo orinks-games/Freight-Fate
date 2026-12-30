@@ -214,6 +214,47 @@ pub fn is_path(road: &str) -> bool {
         })
 }
 
+/// The road a record's row names, or "" when it has none.
+fn road_of<'a>(rows: &'a [super::matching::Row], id: &str) -> &'a str {
+    rows.iter()
+        .find(|r| r.id == id)
+        .map_or("", |r| r.road.as_str())
+}
+
+/// Whether two records' roads ("LOCAL / HYANNIS-BARNSTABLE ROAD") share a
+/// part that names a road: a route ref in both, or the same folded name.
+/// Placeholder parts ("TBD", "LOCAL", "CITY") name nothing.
+pub fn names_same_road(a: &str, b: &str) -> bool {
+    fn parts(t: &str) -> Vec<&str> {
+        t.split('/')
+            .map(str::trim)
+            .filter(|p| {
+                let f = super::roads::fold_name(p);
+                !super::roads::is_placeholder(p)
+                    && !matches!(
+                        f.as_str(),
+                        "LOCAL" | "LOCAL ST" | "LOCAL RURAL" | "CITY" | "MC URBAN"
+                    )
+            })
+            .collect()
+    }
+    // Directions are left out: "STATE ST" and "N STATE ST" are one road
+    // (Marion, fra:262077K over fra:262076D).
+    fn bare(t: &str) -> String {
+        super::roads::fold_name(t)
+            .split(' ')
+            .filter(|w| !matches!(*w, "N" | "S" | "E" | "W" | "NE" | "NW" | "SE" | "SW"))
+            .collect::<Vec<_>>()
+            .join(" ")
+    }
+    let (pa, pb) = (parts(a), parts(b));
+    pa.iter().any(|x| {
+        let (fx, rx) = (bare(x), super::roads::parse_refs(x));
+        pb.iter()
+            .any(|y| fx == bare(y) || !rx.is_disjoint(&super::roads::parse_refs(y)))
+    })
+}
+
 pub fn resolve_same_place(out: &mut LegRail) {
     out.crossings
         .sort_by(|a, b| a.at_mi.total_cmp(&b.at_mi).then(a.id.cmp(&b.id)));
@@ -236,9 +277,17 @@ pub fn resolve_same_place(out: &mut LegRail) {
             // about a crossing at the same place.
             // Only a separation of the same track: a bridge over another
             // line beside the crossing says nothing about it.
+            // A separation that names another road, neither the leg's
+            // nor the row's, says nothing about this crossing (director,
+            // 2026-12-30: Barnstable's Hyannis Road, fra:536713R, against
+            // a farm road bridge 44 m off, fra:536709B).
+            let row_road = road_of(&out.rows, &c.id);
             out.separations
                 .iter()
                 .filter(|s| s.kind != Confidence::Assumed && s.line.track == c.line.track)
+                .filter(|s| {
+                    s.road != RoadFit::Other || names_same_road(road_of(&out.rows, &s.id), row_road)
+                })
                 .find(|s| (s.at_mi - c.at_mi).abs() < SAME_PLACE_MI)
                 .map(|s| {
                     format!(

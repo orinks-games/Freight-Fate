@@ -263,7 +263,11 @@ came out with every leg unchanged.
   The verdict spreads along the railroad, the segment's `operator`: every
   piece of it carrying the tourist mark runs no trains. A railroad with a
   piece whose read or derived count is above the passenger trains it
-  states runs freight, and nothing spreads there: BNSF, which lends two
+  states, on a piece with no tourist mark, runs freight, and nothing
+  spreads there. A tourist-marked piece is no evidence of freight: Conway
+  Scenic's one such piece (3 trains against 2 passenger, derived) is
+  marked tourist, so Conway Scenic runs no trains. Railroads that keep
+  their trains: BNSF, which lends two
   pieces near Duluth to the North Shore Scenic, and Delaware-Lackawanna,
   which runs Steamtown trips (8 trains against 4 passenger on a piece). A
   piece that states no passenger figure says nothing of the split: the
@@ -283,7 +287,7 @@ came out with every leg unchanged.
   reviewer's batch 2 misses: Marion, Fond du Lac, Muncie, Rockford). The
   archive holds the leg's line as points only, so the road there is
   derived from the line and the map (`follow.rs`): at each level crossing
-  node within 30 m of the leg's line, the line is sampled every 5 m for
+  node within 15 m of the leg's line, the line is sampled every 5 m for
   100 m each side, and a sample follows a road way within 15 m of it that
   runs within 30 degrees of its heading. A road followed for 40 m or more
   is the leg's road within 0.05 mile of the node. Service, path and
@@ -291,9 +295,14 @@ came out with every leg unchanged.
   for nothing. A match that holds only by such a road says
   `road_followed` and the metres followed, so it can be judged again
   without the planet cut. Calibrated on 4,070 nodes where the leg's own
-  ways name the road (batch 3 report): at 40 m the follow names that road
-  at 83 in 100 and names nothing at 7; the shortest real gains, Vineland's
-  Wood and Elmer Streets, follow 40 m, and the next is 65 m. The follows are kept in `osm-railway.json.gz`
+  ways name the road (batch 3 report). Both bounds are calibrated, not
+  assumed. At 40 m the follow names that road at 83 in 100 and names
+  nothing at 7. The shortest real gains, Vineland's Wood and Elmer
+  Streets, follow 40 m, and the next is 65 m, so any bound from 45 to
+  65 m would drop only Vineland. Every row the follow makes block has a
+  node naming its road within 12.3 m of the line, so the 15 m node bound
+  moves no verdict, and the two I-25 frontage nodes that must stay off
+  sit at 16.8 and 24.2 m. The follows are kept in `osm-railway.json.gz`
   (`leg_follows`) where they add a ref or name the leg's own ways do not
   give, so `--check` runs offline.
 - Two records at one place: a record on this carriageway before one by
@@ -301,6 +310,13 @@ came out with every leg unchanged.
   one with no trains, a road before a bike path, then the row nearer the
   leg's line, on the road the line drives (director, 2026-12-30:
   Mansfield keeps fra:502661F, Madison fra:391714S, Kenosha fra:176844Y).
+- A separation record of the same track at the same place makes a
+  conflict with a row at grade only when it names the row's road or the
+  leg's road, or names no road. One that names another road says nothing
+  about the crossing (director, 2026-12-30: Hyannis Road in Barnstable,
+  fra:536713R, blocks beside a farm road bridge 44 m off). Directions are
+  left out when names are compared, so Marion's separations on State
+  Street still hold its N State Street rows as conflicts.
 
 ### Size
 

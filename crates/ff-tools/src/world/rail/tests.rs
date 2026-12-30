@@ -274,3 +274,18 @@ fn the_node_allowance_follows_the_crossing_angle() {
     // Square to the track, 60 m off the node: 60 + d would let it in.
     assert!(node_fit_m(5.0, 60.0, 90.0).abs() > NODE_FIT_TOL_M);
 }
+
+#[test]
+fn a_separation_names_the_row_road_only_by_a_shared_part() {
+    use super::settle::names_same_road;
+    // Barnstable: a farm road bridge says nothing about Hyannis Road.
+    assert!(!names_same_road(
+        "HINCKLEY'S FARMRD",
+        "LOCAL / HYANNIS-BARNSTABLE  ROAD"
+    ));
+    assert!(names_same_road("US 50 / PICCADILLY ST", "FAP 50 / US 50"));
+    assert!(names_same_road("CITY / Main Street", "LS / MAIN ST"));
+    assert!(names_same_road("SR4423 / STATE ST", "CITY ST / N STATE ST"));
+    // Placeholders name nothing.
+    assert!(!names_same_road("TBD / LOCAL", "TBD / LOCAL"));
+}
