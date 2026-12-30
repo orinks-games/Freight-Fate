@@ -67,6 +67,26 @@ pub use super::counts::{assumed_counts, carries_passengers, silent_count, ASSUME
 /// 2026-12-30).
 pub const LINES_RELEASE: &str = "2026-10-19";
 pub const CROSSINGS_RELEASE: &str = "2026-10-09";
+/// How far from every line of its own state a row on another state's line
+/// may lie: a row at a state line sits on either side of it.
+const OFF_STATE_M: f64 = 50_000.0;
+
+/// Whether a row linked to `arcs[ai]` lies on another state's line and
+/// farther than [`OFF_STATE_M`] from every kept line of its own state.
+fn off_own_state(arcs: &[Arc], ai: usize, state: &str, at: (f64, f64)) -> bool {
+    if arcs[ai].state == state || state.is_empty() {
+        return false;
+    }
+    let near = |p: &(f64, f64)| {
+        let dy = (p.0 - at.0) * 111_000.0;
+        let dx = (p.1 - at.1) * 111_000.0 * at.0.to_radians().cos();
+        dx.hypot(dy) <= OFF_STATE_M
+    };
+    !arcs
+        .iter()
+        .filter(|a| a.state == state)
+        .any(|a| a.pts.iter().any(near))
+}
 
 fn s(v: &J, k: &str) -> String {
     match &v[k] {
@@ -280,6 +300,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         }
         best.map(|(_, ai, at_m)| (ai, at_m))
     };
+    let mut off_state: Vec<J> = Vec::new();
     let mut crossings: Vec<(usize, J, f64)> = Vec::new(); // (arc, attrs, at_m)
     let mut unlinked = 0;
     for f in &xings_raw {
@@ -290,6 +311,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         if lat == 0.0 && lon == 0.0 {
             continue;
         }
+
         if !near_road(&[(lat, lon), (lat, lon)]) {
             continue;
         }
@@ -298,6 +320,18 @@ pub fn main(argv: &[String]) -> Result<i32> {
             s(arc, "RROWNER1") == rr || (1..=9).any(|k| s(arc, &format!("TRKRGHTS{k}")) == rr)
         };
         match link(lat, lon, &own) {
+            // A row whose position lies on another state's line, far from
+            // every line of its own state, contradicts itself: in the
+            // 2026-10-09 release Michigan rows (Vernor Avenue, Chrysler
+            // Stamping) sit in New Jersey and Philadelphia, and New Jersey
+            // and Pennsylvania rows (Gloucester Sewage Plant, the
+            // Philadelphia piers) sit in Detroit. Refused, and listed in
+            // the manifest. A row at a state line stays.
+            Some((ai, _)) if off_own_state(&arcs, ai, &s(a, "StateAbbreviation"), (lat, lon)) => {
+                off_state.push(json!({"id": format!("fra:{}", s(a, "CrossingID")),
+                    "state": s(a, "StateAbbreviation"), "line_state": arcs[ai].state,
+                    "lat": r6(lat), "lon": r6(lon), "street": s(a, "STREET")}));
+            }
             Some((ai, at_m)) => crossings.push((ai, a.clone(), at_m)),
             None => unlinked += 1,
         }
@@ -363,6 +397,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
         trim.1, trim.0
     );
     println!("{} arcs and {} crossings lie near a leg; {unlinked} crossings near a leg have no arc within {LINK_M} m and are left out", arcs.len(), crossings.len());
+    off_state.sort_by_key(|a| s(a, "id"));
+    println!(
+        "{} crossings lie on another state's line, far from their own state's, and are left out",
+        off_state.len()
+    );
 
     // Counts and speeds per arc, then per subdivision.
     let mut per_arc: HashMap<usize, Readings> = HashMap::new();
@@ -847,8 +886,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
         "generated": generated,
         "note": "The federal rail lines and crossings near the trucking legs. Where Locomotive's export in locomotive/ holds a square whole, its map goes on top; elsewhere these stand alone.",
         "regions": regions,
+        "rows_off_their_state": {"rule": "a federal row whose position lies on another state's line and more than 50 km from every kept line of its own state contradicts itself and is left out", "rows": off_state},
         "kept_readings": [
-            {"file": "osm-railway.json", "what": "OpenStreetMap's railway tag where each record's track was looked at, and the level crossings near each Transport Canada crossing", "licence": "ODbL-1.0", "refresh": "cargo tools rail-layer --export data/rail_export/locomotive --federal data/rail_export --fetch-osm-railway", "read": "the file's own `read` date"},
+            {"file": "osm-railway.json.gz", "what": "OpenStreetMap's railway tag where each record's track was looked at, and the level crossings near each Transport Canada crossing", "licence": "ODbL-1.0", "refresh": "cargo tools rail-layer --export data/rail_export/locomotive --federal data/rail_export --fetch-osm-railway", "read": "the file's own `read` date"},
             {"file": "osm-way-tags.json.gz", "what": "OpenStreetMap ref and name tags of the ways the legs near the export use", "licence": "ODbL-1.0", "refresh": "cargo tools rail-layer --export data/rail_export/locomotive --federal data/rail_export --fetch-way-tags", "read": "the file's own `read` date"}
         ],
         "passenger_counts": {
@@ -910,4 +950,33 @@ pub fn main(argv: &[String]) -> Result<i32> {
         out_dir.join("manifest.json").display()
     );
     Ok(0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn arc(state: &str, pts: Vec<(f64, f64)>) -> Arc {
+        Arc {
+            attrs: J::Null,
+            pts,
+            state: state.into(),
+        }
+    }
+
+    /// A Michigan row filed at a Newark position lies on a New Jersey line,
+    /// far from every Michigan line: refused. A row just over a state line
+    /// stays.
+    #[test]
+    fn a_row_far_from_its_own_state_is_refused_and_one_at_the_line_stays() {
+        let arcs = vec![
+            arc("NJ", vec![(40.73, -74.13), (40.74, -74.12)]),
+            arc("MI", vec![(42.30, -83.10), (42.31, -83.09)]),
+            arc("IA", vec![(41.84, -90.30), (41.85, -90.29)]),
+            arc("IL", vec![(41.84, -90.17), (41.85, -90.16)]),
+        ];
+        assert!(off_own_state(&arcs, 0, "MI", (40.7367, -74.1286)));
+        assert!(!off_own_state(&arcs, 3, "IA", (41.8378, -90.1859)));
+        assert!(!off_own_state(&arcs, 0, "NJ", (40.7367, -74.1286)));
+    }
 }

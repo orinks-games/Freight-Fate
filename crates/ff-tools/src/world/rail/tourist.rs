@@ -6,18 +6,34 @@
 //! counts passenger trains equal to its total, the rest read "freight" or
 //! "shared" with no passenger count.
 //!
-//! A railroad whose tourist-marked pieces are fewer than half its pieces
-//! is not a tourist railroad, so nothing spreads there: BNSF lends two
-//! pieces near Duluth to the North Shore Scenic but runs freight on the
-//! rest, and only the piece that counts passenger trains alone is quiet.
+//! A railroad with a piece that reads more trains than passenger trains
+//! runs freight, so nothing spreads there (director, 2026-12-30; this
+//! replaced a share of pieces, which spared Delaware-Lackawanna by one
+//! piece in 39). BNSF lends two pieces near Duluth to the North Shore Scenic
+//! but counts freight on the rest, and Delaware-Lackawanna runs Steamtown
+//! trips but reads 8 trains against 4 passenger on a piece: both keep their
+//! trains by the counts, and only a piece that counts passenger trains alone
+//! is quiet. A count read from the federal inventory or derived from it is
+//! evidence, where it states the passenger trains; an assumed count is not.
 
 use std::collections::BTreeMap;
 
-use super::export::{Export, Segment};
+use super::export::{Confidence, Export, Segment};
 
 /// The tourist mark.
 fn marked(s: &Segment) -> bool {
     s.passenger.iter().any(|p| p == "tourist")
+}
+
+/// Freight on a piece: a read or derived count above the passenger trains
+/// it states. A piece that states no passenger figure says nothing of the
+/// split: the Durango and Silverton's federal rows count 4 to 8 through
+/// trains a day and no passenger figure, and every one is a tourist train.
+fn reads_freight(s: &Segment) -> bool {
+    s.trains_per_day.as_ref().is_some_and(|t| {
+        let all = t.day.unwrap_or(0.0) + t.night.unwrap_or(0.0);
+        t.kind != Confidence::Assumed && t.passenger.is_some_and(|p| all > p)
+    })
 }
 
 /// Every train a passenger train, on a piece marked tourist.
@@ -33,24 +49,28 @@ pub fn tourist_only(s: &Segment) -> bool {
 /// `tourist_passenger_only`. Returns `(operator, pieces marked)` for each
 /// railroad touched, and the railroads left alone.
 pub fn spread(export: &mut Export) -> (Vec<(String, usize)>, Vec<String>) {
+    // (pieces reading freight, pieces marked tourist, any tourist-only)
     let mut pieces: BTreeMap<String, (usize, usize, bool)> = BTreeMap::new();
     for s in &export.segments {
         let Some(op) = s.operator.clone() else {
             continue;
         };
         let e = pieces.entry(op).or_default();
-        e.0 += 1;
+        e.0 += usize::from(reads_freight(s));
         e.1 += usize::from(marked(s));
         e.2 |= tourist_only(s);
     }
     let mut touched = Vec::new();
     let mut left = Vec::new();
-    for (op, (all, tourist, any_only)) in &pieces {
+    for (op, (freight, tourist, any_only)) in &pieces {
         if !any_only {
             continue;
         }
-        if tourist * 2 < *all {
-            left.push(format!("{op} ({tourist} of {all} pieces marked tourist)"));
+        if *freight > 0 {
+            left.push(format!(
+                "{op} ({freight} pieces read more trains than passenger trains; \
+                 {tourist} marked tourist)"
+            ));
             continue;
         }
         let mut n = 0;

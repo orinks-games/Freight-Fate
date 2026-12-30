@@ -269,10 +269,12 @@ pub fn map_test(c: &CrossingOut, leg: &RoadAt, nodes: &[NodeWays]) -> MapTest {
                     .get(ri)
                     .map_or(Vec::new(), |l| xy_line(&plane, l));
                 let f = follow_m(&line, &way, node);
-                println!(
-                    "VARIANTFOLLOW\t{}\t{:.1}\t{}/{}\tline_m={line_m:.1}",
-                    c.id, f, r[0], r[1]
-                );
+                if std::env::var_os("RAIL_NODE_TRACE").is_some() {
+                    println!(
+                        "VARIANTFOLLOW\t{}\t{:.1}\t{}/{}\tline_m={line_m:.1}",
+                        c.id, f, r[0], r[1]
+                    );
+                }
                 if line_m <= VARIANT_NODE_M && found.is_none() {
                     found = Some((ri, "variant", f));
                 }
@@ -374,8 +376,8 @@ pub fn settle(
                 );
                 let how = match kind {
                     "variant" => format!(
-                        ", a variant of the leg's route (its node {line_m:.0} m from the leg's \
-                         line; the two part by up to {follow_m:.0} m within 200 m)"
+                        ", a variant of the leg's route, its node {line_m:.0} m from the leg's \
+                         line"
                     ),
                     "name_by_slack" => {
                         ", the name the leg carries here only across a gap in its way list \

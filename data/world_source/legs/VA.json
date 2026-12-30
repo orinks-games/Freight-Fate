@@ -3476,7 +3476,58 @@
             "name": "Perry County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 101.91,
+              "id": "fra:346314E",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 37.7,
+              "road": "KY-15 / S KENTUCKY HIGHWAY 15",
+              "line": "narn:477313 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CSXT",
+              "matched": "ref ST-15"
+            },
+            {
+              "at_mi": 102.26,
+              "id": "fra:346311J",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 140.7,
+              "road": "KY-15 / S KENTUCKY HIGHWAY 15",
+              "line": "narn:478615 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CSXT",
+              "matched": "ref ST-15"
+            },
+            {
+              "at_mi": 103.36,
+              "id": "fra:346303S",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 138.1,
+              "road": "CR-1106 / SR 15",
+              "line": "narn:478615 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CSXT",
+              "matched": "ref ST-15"
+            }
+          ],
+          "separations": [
+            "88.17 fra:346247M over 84.6 narn:478050 freight tracks=1 day=0 night=1 trains=read mph=25 speed=read op=CSXT",
+            "99.99 fra:346321P under 142.8 narn:478613 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=CSXT",
+            "103.14 fra:346304Y under 43.9 narn:478615 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=CSXT",
+            "105.27 fra:346299E under 70.1 narn:478615 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=CSXT",
+            "105.72 fra:346123U under 83.1 narn:478260 freight tracks=1 day=0 night=1 trains=read mph=30 speed=read op=CSXT",
+            "110.23 fra:351713B under 109.6 narn:477315 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=CSXT",
+            "110.97 fra:346114V under 130.7 narn:478280 freight tracks=1 day=0 night=1 trains=read mph=10 speed=read op=CSXT"
+          ],
+          "beside": [
+            "104.75 105.3 right 2039 | narn:478260 freight tracks=1 day=0 night=1 trains=derived mph=25 speed=derived op=CSXT",
+            "105.9 109.85 right 486 | narn:478302 freight tracks=1 day=0 night=1 trains=derived mph=25 speed=derived op=CSXT | 109.43 passive sounded",
+            "110.25 110.8 right 1028 | narn:477879 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived op=CSXT | 110.34 lights sounded; 110.74 gates sounded",
+            "111.1 111.75 left 665 | narn:477725 freight tracks=1 day=0 night=1 trains=derived mph=25 speed=derived op=CSXT | 111.48 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "terrain": "hills",
@@ -5550,7 +5601,17 @@
             "name": "Pike County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "92.73 fra:977216F under 104.2 narn:476865 freight tracks=1 day=2 night=1 trains=read mph=20 speed=read op=CSXT"
+          ],
+          "beside": [
+            "92.95 97.8 left 727 | narn:477993 freight tracks=1 day=2 night=1 trains=derived mph=35 speed=derived op=CSXT | 96.99 passive sounded; 97.06 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "terrain": "hills",
@@ -87618,6 +87679,18 @@
             "deck_read_share": 0.333,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "separations": [
+            "24.97 fra:144610G over 114 narn:404307 shared tracks=2 day=18 night=14 trains=read mph=60 speed=read passenger=2 passenger_kind=read op=CSXT"
+          ],
+          "beside": [
+            "9.15 9.7 right 2383 | narn:390125 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=derived op=WW | 9.55 lights sounded",
+            "12.15 16.55 right 1801 | narn:404305 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=derived op=WW | 12.3 lights sounded; 12.57 lights sounded; 14.12 lights sounded; 14.36 lights sounded; 15.46 passive sounded; 16.52 lights sounded",
+            "19.15 21.15 right 1012 | narn:403885 freight tracks=1 day=4 night=0 trains=derived mph=10 speed=derived op=WW | 19.18 gates sounded; 20.92 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [

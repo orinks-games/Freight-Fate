@@ -10,7 +10,7 @@
 //! layer, its line marked `out_of_use` with the reading named in
 //! `conflict=`, and the load screen drops it, so the rule can be re-judged.
 //!
-//! Readings are kept in `data/rail_export/osm-railway.json`, keyed by the
+//! Readings are kept in `data/rail_export/osm-railway.json.gz`, keyed by the
 //! place asked about, so a run with no network reads the same answer. They
 //! come from the OpenStreetMap API (`/api/0.6/map.json`, about 70 m square
 //! around the place), ODbL.
@@ -106,11 +106,13 @@ pub struct NodeWays {
     pub at: [f64; 2],
     pub roads: Vec<[String; 2]>,
     /// Each road way's points within 300 m of the node, in the order of
-    /// `roads`; empty where the cut holds no road points.
-    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    /// `roads`; empty where the cut holds no road points. Never kept: no
+    /// rule reads it, only the follow distance a run with the cut and
+    /// `RAIL_NODE_TRACE` prints for the batch reports.
+    #[serde(skip)]
     pub road_lines: Vec<Vec<[f64; 2]>>,
-    /// The railway ways through the node, within 300 m of it: the map's
-    /// own track, which the leg's line must cross.
+    /// The railway ways through the node, within [`NODE_TRACK_REACH_M`] of
+    /// it: the map's own track, which the leg's line must cross.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub tracks: Vec<Vec<[f64; 2]>>,
     /// What each track's own tags say, in the order of `tracks`: empty, or
@@ -119,8 +121,14 @@ pub struct NodeWays {
     pub track_screens: Vec<String>,
 }
 
-/// How far either side of a node its ways are kept.
+/// How far either side of a node its road ways are read (not kept).
 pub const NODE_WAY_REACH_M: f64 = 300.0;
+/// How far either side of a node its tracks are kept. The leg's line meets
+/// the track at about its distance from the node over the sine of the
+/// angle; with the leg's line within 30 m of the node, 150 m covers every
+/// angle above 12 degrees. Measured: the stored legs are the same at 150 m
+/// as at 300 m.
+pub const NODE_TRACK_REACH_M: f64 = 150.0;
 
 /// The director's reach (2026-12-30): a record blocks the other
 /// carriageway only through a level crossing node this close to it.
@@ -148,23 +156,30 @@ pub fn default_path() -> PathBuf {
     util::repo_root()
         .join("data")
         .join("rail_export")
-        .join("osm-railway.json")
+        .join("osm-railway.json.gz")
 }
 
 pub fn key(p: (f64, f64)) -> String {
     format!("{:.5},{:.5}", p.0, p.1)
 }
 
+/// The readings, gunzipped when the name ends in `.gz` (the kept file is
+/// gzipped since batch 2: the shapes through each level crossing made it
+/// 5 MB as text).
 pub fn load(path: &Path) -> Readings {
-    std::fs::read_to_string(path)
-        .ok()
+    super::way_tags::read_kept(path)
         .and_then(|t| serde_json::from_str(&t).ok())
         .unwrap_or_default()
 }
 
 pub fn save(path: &Path, r: &Readings) -> Result<()> {
-    let text = serde_json::to_string_pretty(r).map_err(|e| e.to_string())?;
-    std::fs::write(path, text + "\n").map_err(|e| format!("{}: {e}", path.display()))
+    let text = if path.extension().is_some_and(|e| e == "gz") {
+        serde_json::to_string(r)
+    } else {
+        serde_json::to_string_pretty(r)
+    }
+    .map_err(|e| e.to_string())?;
+    super::way_tags::write_kept(path, &(text + "\n"))
 }
 
 /// A heritage reading as OpenStreetMap writes the tag.

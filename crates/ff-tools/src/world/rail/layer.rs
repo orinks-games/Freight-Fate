@@ -671,7 +671,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
                     .iter()
                     .filter_map(|n| {
                         let (la, lo) = c.node(*n)?;
-                        let tracks = c.rail_lines_through(*n, reach);
+                        let tracks = c.rail_lines_through(*n, osm_state::NODE_TRACK_REACH_M);
                         let mut through = node_roads.get(n).cloned().unwrap_or_default();
                         through.sort_by(|a, b| a.0.cmp(&b.0));
                         through.dedup_by(|a, b| a.0 == b.0);
@@ -917,7 +917,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         "conflicts",
         Value::from(format!(
             "{} crossings, {} separations, {} beside kept with no trains: OpenStreetMap \
-             (data/rail_export/osm-railway.json) calls the track out of use, or a source calls \
+             (data/rail_export/osm-railway.json.gz) calls the track out of use, or a source calls \
              it a heritage or tourist line",
             totals.conflicts.0, totals.conflicts.1, totals.conflicts.2
         )),
