@@ -533,7 +533,14 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let speed = per_arc
             .get(&ai)
             .and_then(|e| med(&e.2))
-            .or_else(|| per_sub.get(&subdiv_key(a)).and_then(|e| med(&e.2)));
+            // A line with no subdivision named shares nothing: a blank key
+            // would pool every unnamed line of every state read.
+            .or_else(|| {
+                per_sub
+                    .get(&subdiv_key(a))
+                    .filter(|_| !s(a, "SUBDIV").is_empty())
+                    .and_then(|e| med(&e.2))
+            });
         let tracks = num(a, "TRACKS").unwrap_or(0.0).max(0.0) as u32;
         let usage = refine_usage(
             &net,
