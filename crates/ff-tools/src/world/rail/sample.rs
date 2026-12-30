@@ -5,7 +5,7 @@
 //!
 //! ```text
 //! cargo tools rail-export-sample [--states NE,KS] [--out data/rail_export]
-//!     [--clip-m 1000] [--refresh]
+//!     [--clip-m 1000] [--tc-inventory CSV] [--refresh]
 //! ```
 //!
 //! Sources (both public domain, USDOT/BTS National Transportation Atlas):
@@ -20,6 +20,12 @@
 //!   the nearest arc within [`LINK_M`], preferring the railroad the record
 //!   names.
 //!
+//! * With `--tc-inventory FILE`, Transport Canada's Grade Crossings
+//!   Inventory (Open Government Licence - Canada) gives the crossings of
+//!   the Canadian provinces named in `--states`, `tc:<TC Number>`; NARN
+//!   gives their lines. See [`super::tc`] for what is read and what is
+//!   assumed. Regions are `CA-<province>`.
+//!
 //! Only what lies within `--clip-m` of a trucking leg is kept, so the
 //! sample stays small. Answers are cached under `.route-cache/rail-ntad/`.
 
@@ -30,13 +36,14 @@ use serde_json::{json, Value as J};
 use sha2::{Digest, Sha256};
 
 use super::geom::{dist, nearest_on, simplify, Plane};
+use super::tc;
 use crate::cli::{Args, Spec};
 use crate::util::{self, Result};
 use crate::world::layers::hpms::Client;
 use crate::world::layers::{Grid, Run};
 
 const USAGE: &str =
-    "usage: rail-export-sample [--states NE,KS] [--out DIR] [--clip-m M] [--refresh]";
+    "usage: rail-export-sample [--states NE,KS] [--out DIR] [--clip-m M] [--tc-inventory CSV] [--refresh]";
 
 const NTAD: &str = "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services";
 const LINES: &str = "NTAD_North_American_Rail_Network_Lines";
@@ -128,6 +135,33 @@ pub fn horn_of(whistle_ban: &str) -> &'static str {
     }
 }
 
+/// NARN's owner code for a railway Transport Canada names, where the two
+/// are the same company. Used only to break a near tie between tracks.
+fn tc_railroad(name: &str) -> Option<&'static str> {
+    match name {
+        n if n.starts_with("Canadian National") => Some("CN"),
+        n if n.starts_with("Canadian Pacific") => Some("CPKC"),
+        n if n.starts_with("Carlton Trail") => Some("CTRW"),
+        n if n.starts_with("Great Sandhills") => Some("GSR"),
+        n if n.starts_with("Great Western") => Some("GWRS"),
+        n if n.starts_with("Last Mountain") => Some("LMR"),
+        n if n.starts_with("Fife Lake") => Some("FLR"),
+        n if n.starts_with("Southern Railway of British") => Some("SRY"),
+        _ => None,
+    }
+}
+
+/// A road name that is a numbered highway ("Hwy 42", "Highway 16") is its
+/// route number too.
+fn tc_ref(road: &str) -> &str {
+    let l = road.to_ascii_lowercase();
+    if l.starts_with("hwy") || l.starts_with("highway") || l.starts_with("route") {
+        road
+    } else {
+        ""
+    }
+}
+
 fn s(v: &J, k: &str) -> String {
     match &v[k] {
         J::String(x) => x.trim().to_string(),
@@ -189,7 +223,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let args = Args::parse(
         argv,
         &Spec {
-            values: &["states", "out", "clip-m"],
+            values: &["states", "out", "clip-m", "tc-inventory"],
             flags: &["refresh"],
         },
     )
@@ -205,6 +239,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
         .unwrap_or_else(|| util::repo_root().join("data").join("rail_export"));
     let clip_m: f64 = args.number("clip-m", 1000.0).map_err(|e| e.to_string())?;
     let refresh = args.flag("refresh");
+    let tc_path = args.path("tc-inventory");
     let list = states
         .iter()
         .map(|x| format!("'{x}'"))
@@ -303,7 +338,28 @@ pub fn main(argv: &[String]) -> Result<i32> {
         arc_grid.insert_line(&a.pts, i as u32);
     }
 
-    // Crossings linked to an arc.
+    // Crossings linked to an arc: the nearest within LINK_M, the record's
+    // own railroad winning a near tie (20 m).
+    let link = |lat: f64, lon: f64, own_rr: &dyn Fn(&J) -> bool| -> Option<(usize, f64)> {
+        let mut best: Option<(f64, usize, f64)> = None;
+        let plane = Plane::around(&[(lat, lon)]);
+        let p = plane.xy(lat, lon);
+        for ai in arc_grid.along(&[(lat, lon), (lat, lon)], 1) {
+            let arc = &arcs[ai as usize];
+            let xy: Vec<(f64, f64)> = arc.pts.iter().map(|q| plane.xy(q.0, q.1)).collect();
+            let (d, i, t, _) = nearest_on(&xy, p);
+            if d > LINK_M {
+                continue;
+            }
+            let score = if own_rr(&arc.attrs) { d - 20.0 } else { d };
+            let at_m = xy[..=i].windows(2).map(|w| dist(w[0], w[1])).sum::<f64>()
+                + t * dist(xy[i], xy[(i + 1).min(xy.len() - 1)]);
+            if best.is_none_or(|(b, _, _)| score < b) {
+                best = Some((score, ai as usize, at_m));
+            }
+        }
+        best.map(|(_, ai, at_m)| (ai, at_m))
+    };
     let mut crossings: Vec<(usize, J, f64)> = Vec::new(); // (arc, attrs, at_m)
     let mut unlinked = 0;
     for f in &xings_raw {
@@ -318,30 +374,46 @@ pub fn main(argv: &[String]) -> Result<i32> {
             continue;
         }
         let rr = s(a, "RailroadCode");
-        let mut best: Option<(f64, usize, f64)> = None;
-        let plane = Plane::around(&[(lat, lon)]);
-        let p = plane.xy(lat, lon);
-        for ai in arc_grid.along(&[(lat, lon), (lat, lon)], 1) {
-            let arc = &arcs[ai as usize];
-            let xy: Vec<(f64, f64)> = arc.pts.iter().map(|q| plane.xy(q.0, q.1)).collect();
-            let (d, i, t, _) = nearest_on(&xy, p);
-            if d > LINK_M {
-                continue;
-            }
-            // The record's own railroad wins a near tie (20 m).
-            let own = s(&arc.attrs, "RROWNER1") == rr
-                || (1..=9).any(|k| s(&arc.attrs, &format!("TRKRGHTS{k}")) == rr);
-            let score = if own { d - 20.0 } else { d };
-            let at_m = xy[..=i].windows(2).map(|w| dist(w[0], w[1])).sum::<f64>()
-                + t * dist(xy[i], xy[(i + 1).min(xy.len() - 1)]);
-            if best.is_none_or(|(b, _, _)| score < b) {
-                best = Some((score, ai as usize, at_m));
-            }
-        }
-        match best {
-            Some((_, ai, at_m)) => crossings.push((ai, a.clone(), at_m)),
+        let own = |arc: &J| {
+            s(arc, "RROWNER1") == rr || (1..=9).any(|k| s(arc, &format!("TRKRGHTS{k}")) == rr)
+        };
+        match link(lat, lon, &own) {
+            Some((ai, at_m)) => crossings.push((ai, a.clone(), at_m)),
             None => unlinked += 1,
         }
+    }
+    let mut tc_linked: Vec<(usize, tc::Crossing, f64)> = Vec::new();
+    if let Some(path) = &tc_path {
+        let canadian: Vec<String> = states
+            .iter()
+            .filter(|x| tc::is_canadian(x))
+            .cloned()
+            .collect();
+        let (rows, report) = tc::read_file(path, &canadian)?;
+        let (mut far, mut none) = (0, 0);
+        for c in rows {
+            if !near_road(&[(c.lat, c.lon), (c.lat, c.lon)]) {
+                far += 1;
+                continue;
+            }
+            let code = tc_railroad(&c.railway);
+            let own = |arc: &J| code.is_some_and(|k| s(arc, "RROWNER1") == k);
+            match link(c.lat, c.lon, &own) {
+                Some((ai, at_m)) => tc_linked.push((ai, c, at_m)),
+                None => none += 1,
+            }
+        }
+        println!(
+            "Transport Canada inventory: {} rows in {}; {} with no position and {} with a \
+             position rounded to more than {} m left out; {far} not near a leg; {none} near a leg \
+             with no arc within {LINK_M} m; {} linked",
+            report.in_provinces,
+            canadian.join(", "),
+            report.no_position,
+            report.coarse_position,
+            tc::MAX_ROUNDING_M,
+            tc_linked.len()
+        );
     }
     println!("{} arcs and {} crossings lie near a leg; {unlinked} crossings near a leg have no arc within {LINK_M} m and are left out", arcs.len(), crossings.len());
 
@@ -357,6 +429,17 @@ pub fn main(argv: &[String]) -> Result<i32> {
             e.1.push(n);
         }
         if let Some(v) = num(a, "MaximumTimetableSpeed").filter(|v| *v > 0.0) {
+            e.2.push(v);
+        }
+    }
+    // Transport Canada gives one daily total; the even split is assumed.
+    for (ai, c, _) in &tc_linked {
+        let e = per_arc.entry(*ai).or_default();
+        if let Some(t) = c.trains_daily {
+            e.0.push(t / 2.0);
+            e.1.push(t / 2.0);
+        }
+        if let Some(v) = c.max_mph {
             e.2.push(v);
         }
     }
@@ -379,17 +462,29 @@ pub fn main(argv: &[String]) -> Result<i32> {
 
     let generated = chrono::Utc::now().format("%Y-%m-%d").to_string();
     let mut by_region: BTreeMap<String, Vec<(String, J)>> = BTreeMap::new();
-    let region_of = |st: &str| format!("US-{st}");
+    let region_of = |st: &str| {
+        if tc::is_canadian(st) {
+            format!("CA-{st}")
+        } else {
+            format!("US-{st}")
+        }
+    };
     for (ai, arc) in arcs.iter().enumerate() {
         let a = &arc.attrs;
         let (net, pass) = (s(a, "NET"), s(a, "PASSNGR"));
         let Some((traffic, _, passenger)) = traffic_of(&net, &pass) else {
             continue;
         };
+        let canada = tc::is_canadian(&arc.state);
         let (counts, from) = match per_arc.get(&ai).filter(|e| !e.0.is_empty()) {
             Some(e) => (
                 Some((e.0.clone(), e.1.clone())),
-                "the median of the FRA inventory counts at its crossings",
+                if canada {
+                    "the median of the Transport Canada daily estimates at its crossings, \
+                     split evenly between day and night (the split is assumed)"
+                } else {
+                    "the median of the FRA inventory counts at its crossings"
+                },
             ),
             None => match per_sub
                 .get(&subdiv_key(a))
@@ -397,7 +492,13 @@ pub fn main(argv: &[String]) -> Result<i32> {
             {
                 Some(e) => (
                     Some((e.0.clone(), e.1.clone())),
-                    "the median of the FRA inventory counts on its subdivision",
+                    if canada {
+                        "the median of the Transport Canada daily estimates on its \
+                         subdivision, split evenly between day and night (the split is \
+                         assumed)"
+                    } else {
+                        "the median of the FRA inventory counts on its subdivision"
+                    },
                 ),
                 None => (None, ""),
             },
@@ -422,7 +523,7 @@ pub fn main(argv: &[String]) -> Result<i32> {
             .unwrap_or_default();
         let rec = json!({
             "confidence": "derived",
-            "country": "US",
+            "country": if canada { "CA" } else { "US" },
             "electrification": "none",
             "gauge_mm": 1435,
             "id": id,
@@ -439,7 +540,8 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "tracks": tracks.max(1),
             "traffic": traffic,
             "trains_per_day": match (day, night) {
-                (Some(d), Some(n)) => json!({"day": d, "night": n, "switching": null, "kind": "derived", "source": from}),
+                (Some(d), Some(n)) => json!({"day": d, "night": n, "switching": null,
+                    "kind": if canada { "assumed" } else { "derived" }, "source": from}),
                 _ => J::Null,
             },
             "usage": usage,
@@ -500,6 +602,40 @@ pub fn main(argv: &[String]) -> Result<i32> {
         by_region.entry(region_of(&st)).or_default().push((id, rec));
     }
 
+    for (ai, c, at_m) in &tc_linked {
+        let arc = &arcs[*ai];
+        let id = format!("tc:{}", c.number);
+        let rec = json!({
+            "access": if c.public { "public" } else { "private" },
+            "at_m": (at_m * 10.0).round() / 10.0,
+            "confidence": "derived",
+            "horn": "unknown",
+            "id": id,
+            "ids": {"fra": null, "osm_node": null, "tc": c.number},
+            "lat": r6(c.lat),
+            "licence": tc::LICENCE,
+            "lon": r6(c.lon),
+            "main_tracks": c.tracks,
+            "max_speed_kmh": c.max_mph.map(|v| (v * 1.609_344).round()),
+            "position": "at_grade",
+            "purpose": "highway",
+            "region": region_of(&c.province),
+            "road": {"class": null, "name": c.road, "osm_way": null, "ref": tc_ref(&c.road)},
+            "segment": format!("narn:{}", s(&arc.attrs, "FRAARCID")),
+            "source": {"id": c.number, "key": "tc-crossings", "release": tc::RELEASE},
+            "t": "crossing",
+            "trains_per_day": c.trains_daily.map(|t| json!({"day": t / 2.0, "night": t / 2.0,
+                "switching": null, "kind": "assumed",
+                "source": "Transport Canada daily estimate, read; split evenly between day and night, assumed"})),
+            "verified": generated,
+            "warning": c.warning,
+        });
+        by_region
+            .entry(region_of(&c.province))
+            .or_default()
+            .push((id, rec));
+    }
+
     std::fs::create_dir_all(&out_dir).map_err(|e| format!("{}: {e}", out_dir.display()))?;
     let mut regions = Vec::new();
     for (region, mut recs) in by_region {
@@ -535,7 +671,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
         }));
     }
     let manifest = json!({
-        "attribution": "Rail lines and grade crossings: U.S. DOT, Bureau of Transportation Statistics, National Transportation Atlas Database (public domain).",
+        "attribution": if tc_linked.is_empty() {
+            "Rail lines and grade crossings: U.S. DOT, Bureau of Transportation Statistics, National Transportation Atlas Database (public domain)."
+        } else {
+            "Rail lines and grade crossings: U.S. DOT, Bureau of Transportation Statistics, National Transportation Atlas Database (public domain). Contains information licensed under the Open Government Licence - Canada (Transport Canada, Grade Crossings Inventory)."
+        },
         "generated": generated,
         "note": "A small real sample for the trucking game's matching tests. The Locomotive map worker's export replaces it region by region.",
         "regions": regions,
@@ -544,7 +684,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
             {"key": "ntad-narn", "licence": "public-domain", "name": "NTAD North American Rail Network Lines", "release": LINES_RELEASE,
              "url": format!("{NTAD}/{LINES}/FeatureServer/0")},
             {"key": "fra-crossings", "licence": "public-domain", "name": "NTAD Railroad Grade Crossings (FRA crossing inventory)", "release": CROSSINGS_RELEASE,
-             "url": format!("{NTAD}/{CROSSINGS}/FeatureServer/0")}
+             "url": format!("{NTAD}/{CROSSINGS}/FeatureServer/0")},
+            {"key": "tc-crossings", "licence": tc::LICENCE, "name": "Transport Canada Grade Crossings Inventory", "release": tc::RELEASE,
+             "url": tc::URL}
         ],
         "synthetic": false,
     });
