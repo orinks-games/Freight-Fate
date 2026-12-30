@@ -31371,6 +31371,16 @@
               "road": "FAP 287 / SH287 NO CAMPO",
               "line": "narn:352524 freight tracks=1 day=4 night=3 trains=read mph=49 speed=read op=BNSF",
               "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on US 287;US 385/; road_text_disagrees: no text: the row's road is FAP 287 / SH287 NO CAMPO, the leg is on US-287, US-385"
+            },
+            {
+              "at_mi": 48.8,
+              "id": "fra:003713T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.0,
+              "road": "FA 0287 / MAIN ST",
+              "line": "narn:359089 freight tracks=1 day=4 night=3 trains=read mph=25 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 5 m from the row and 11 m from the leg's line, is on US 287;US 385/Main Street; road_text_disagrees: no federal track crossing: the row's road is FA 0287 / MAIN ST"
             }
           ],
           "beside": [
@@ -72048,7 +72058,7 @@
               "angle_deg": 89.7,
               "road": "LS / W GRAND AVE",
               "line": "narn:437200 freight tracks=1 day=6 night=6 trains=read mph=55 speed=read op=BNSF",
-              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on US 60 Business/West Grand Avenue; road_text_disagrees: no text: the row's road is LS / W GRAND AVE, the leg is on US-60"
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on US 60 Business/West Grand Avenue, a variant of the leg's route (its node 0 m from the leg's line; the two part by up to 197 m within 200 m); road_text_disagrees: no text: the row's road is LS / W GRAND AVE, the leg is on US-60"
             },
             {
               "at_mi": 69.56,

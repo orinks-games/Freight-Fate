@@ -85,13 +85,53 @@ fn pierre_crossing_blocks_by_the_map_despite_its_route_label() {
 /// tourist railway, so nothing on US 550 north of Durango blocks for it.
 #[test]
 fn the_durango_and_silverton_never_blocks() {
-    let r = rail("durango_co_us", "montrose_co_us");
-    assert!(
-        r.crossings
+    for (a, b) in [
+        ("durango_co_us", "montrose_co_us"),
+        ("durango_co_us", "pagosa_springs_co_us"),
+        ("durango_co_us", "moab_ut_us"),
+    ] {
+        let r = rail(a, b);
+        assert!(
+            r.crossings
+                .iter()
+                .filter(|c| c.line.operator == "DSNG")
+                .all(|c| c.line.trains_day + c.line.trains_night == 0.0),
+            "{:?}",
+            r.crossings
+        );
+        assert!(
+            r.crossings
+                .iter()
+                .all(|c| !matches!(c.id.as_str(), "fra:253709S" | "fra:253705P")
+                    || c.line.trains_day + c.line.trains_night == 0.0),
+            "{:?}",
+            r.crossings
+        );
+    }
+}
+
+/// Crossings the map's test places that later rules must not lose (the
+/// reviewer's checks of 3f1fdcfd): Cedar Rapids, where I-380's ramps pass
+/// 20 m from the node but the leg follows 29th St NE; Bemidji, on a
+/// primary_link; Springfield CO, whose federal track is drawn more than
+/// 150 m off and is placed by the map's own track; Paxton Street in
+/// Harrisburg, which the leg reaches across a gap in its way list and the
+/// map's way names too.
+#[test]
+fn crossings_placed_by_the_map_stay_placed() {
+    for (a, b, id, mile) in [
+        ("cedar_rapids_ia_us", "davenport_ia_us", "fra:307841T", 1.15),
+        ("bemidji_mn_us", "st_cloud_mn_us", "fra:097817J", 1.6),
+        ("boise_city_ok_us", "lamar_co_us", "fra:003713T", 48.8),
+        ("lancaster_pa_us", "harrisburg_pa_us", "fra:591910B", 37.63),
+    ] {
+        let r = rail(a, b);
+        let c = r
+            .crossings
             .iter()
-            .filter(|c| c.id == "fra:253709S")
-            .all(|c| c.line.trains_day + c.line.trains_night == 0.0),
-        "{:?}",
-        r.crossings
-    );
+            .find(|c| c.id == id)
+            .unwrap_or_else(|| panic!("{a} to {b}: no {id}"));
+        assert!((c.at_mi - mile).abs() < 0.3, "{c:?}");
+        assert!(c.line.trains_day + c.line.trains_night > 0.0, "{c:?}");
+    }
 }

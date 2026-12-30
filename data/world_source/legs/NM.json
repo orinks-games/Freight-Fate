@@ -38730,7 +38730,7 @@
         },
         "rail": {
           "beside": [
-            "51.15 51.7 right 411 | narn:373085 shared tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=DSNG | 51.51 lights sounded; 51.59 passive sounded"
+            "51.15 51.7 right 411 | narn:373085 out_of_use tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed conflict=tourist_passenger_only op=DSNG | 51.51 lights sounded; 51.59 passive sounded"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"

@@ -42184,16 +42184,6 @@
         "rail": {
           "crossings": [
             {
-              "at_mi": 0.27,
-              "id": "fra:253705P",
-              "warning": "lights",
-              "horn": "sounded",
-              "angle_deg": 66.1,
-              "road": "LS 14th, main / MAIN AVE 14TH ST",
-              "line": "narn:357932 freight tracks=1 day=8 night=0 trains=read mph=15 speed=read traffic_conflict=narn_shared op=DSNG",
-              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /Main Avenue; road_text_disagrees: no text: the row's road is LS 14th, main / MAIN AVE 14TH ST, the leg is on US-550"
-            },
-            {
               "at_mi": 10.61,
               "id": "fra:253709S",
               "warning": "gates",
@@ -42208,10 +42198,10 @@
             "14.9 fra:971723T under 68.7 narn:354260 out_of_use tracks=1 day=4 night=0 trains=read mph=10 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=DSNG"
           ],
           "beside": [
-            "0.65 10.6 right 119 | narn:357932 freight tracks=1 day=4 night=0 trains=derived mph=20 speed=derived traffic_conflict=narn_shared op=DSNG | 1.19 passive unknown; 1.84 lights sounded; 2.28 passive sounded; 2.49 passive sounded; 8.58 gates sounded",
+            "0.65 10.6 right 119 | narn:357932 out_of_use tracks=1 day=4 night=0 trains=derived mph=20 speed=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=DSNG | 1.19 passive unknown; 1.84 lights sounded; 2.28 passive sounded; 2.49 passive sounded; 8.58 gates sounded",
             "10.7 14.4 left 404 | narn:354260 out_of_use tracks=1 day=4 night=0 trains=derived mph=15 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=DSNG",
             "15.3 16.25 right 1789 | narn:354260 out_of_use tracks=1 day=4 night=0 trains=derived mph=15 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=DSNG | 16.05 passive sounded",
-            "44.15 46.55 right 1473 | narn:355885 shared tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=DSNG"
+            "44.15 46.55 right 1473 | narn:355885 out_of_use tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed conflict=tourist_passenger_only op=DSNG"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -43570,7 +43560,7 @@
         },
         "rail": {
           "beside": [
-            "0.3 0.8 left 455 | narn:373085 shared tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=DSNG | 0.42 passive sounded; 0.5 lights sounded"
+            "0.3 0.8 left 455 | narn:373085 out_of_use tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed conflict=tourist_passenger_only op=DSNG | 0.42 passive sounded; 0.5 lights sounded"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -96490,7 +96480,7 @@
               "angle_deg": 76.8,
               "road": "FAP 925 / MAIN ST",
               "line": "narn:351020 freight tracks=2 day=3 night=3 trains=read mph=40 speed=read op=BNSF",
-              "matched": "by the map: its level crossing, 3 m from the row and 1 m from the leg's line, is on I 25 Business/Main Street; road_text_disagrees: no text: the row's road is FAP 925 / MAIN ST, the leg is on I-25"
+              "matched": "by the map: its level crossing, 3 m from the row and 1 m from the leg's line, is on I 25 Business/Main Street, a variant of the leg's route (its node 1 m from the leg's line; the two part by up to 116 m within 200 m); road_text_disagrees: no text: the row's road is FAP 925 / MAIN ST, the leg is on I-25"
             }
           ],
           "separations": [

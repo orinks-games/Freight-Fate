@@ -537,6 +537,65 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                 }),
             };
             let Some((hit_m, hit)) = found else {
+                // A national inventory row at grade whose federal track
+                // never reaches the leg's line: the map's test may still
+                // place it, by the map's own track (director, 2026-12-30).
+                let (off_m, at_mi, i) = road.project(p);
+                if at_grade
+                    && c.may_block
+                    && c.access == Access::Public
+                    && c.purpose.as_deref() != Some("pedestrian")
+                    && super::osm_state::needs_level_node(&c.id)
+                    && off_m <= super::weak::MAP_ROW_NODE_M + super::osm_state::ON_CARRIAGEWAY_M
+                {
+                    let mi = &road.route.cum_mi;
+                    let here = mi[i.min(mi.len() - 1)];
+                    let lo = (0..=i).rev().find(|&k| here - mi[k] > 0.25).unwrap_or(0);
+                    let hi = (i..mi.len())
+                        .find(|&k| mi[k] - here > 0.25)
+                        .map_or(road.xy.len(), |k| k + 1);
+                    let span = lo..hi.max(i + 3).min(road.xy.len());
+                    let mut line = line_facts(seg, Some(c));
+                    line.probe = (c.lat, c.lon);
+                    out.rows.push(row(
+                        "crossing",
+                        "its federal track does not reach the leg's line; the map is asked".into(),
+                        at_mi,
+                    ));
+                    out.crossings.push(CrossingOut {
+                        at_mi,
+                        id: c.id.clone(),
+                        warning: warning_of(c),
+                        horn: tc_horn(c),
+                        angle_deg: 90.0,
+                        line,
+                        road: road_text(c),
+                        matched: tc_note(
+                            c,
+                            format!(
+                                "no federal track crossing: the row's road is {}",
+                                road_text(c)
+                            ),
+                        ),
+                        other_carriageway: false,
+                        divided: road_at(at_mi).oneway,
+                        conflict: None,
+                        weak: Some(super::weak::Weak {
+                            kind: "by_map",
+                            parent: None,
+                            row_ref: r_ref.to_string(),
+                            row_name: r_name.to_string(),
+                            placed_by_node: true,
+                        }),
+                        cross_at: (c.lat, c.lon),
+                        near_road: span
+                            .clone()
+                            .map(|k| plane.latlon(road.xy[k].0, road.xy[k].1))
+                            .collect(),
+                        near_road_mi: span.map(|k| road.route.cum_mi[k]).collect(),
+                    });
+                    continue;
+                }
                 if near {
                     let tol = if at_grade { CROSS_TOL_M } else { tol };
                     out.rows.push(row(
@@ -708,6 +767,7 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
                         parent: None,
                         row_ref: r_ref.to_string(),
                         row_name: r_name.to_string(),
+                        placed_by_node: false,
                     });
                     let reason = if other_carriageway {
                         format!(
