@@ -85,6 +85,13 @@ pub struct Readings {
     /// line must cross for a node to place a crossing.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub level_tracks: BTreeMap<String, Vec<Vec<[f64; 2]>>>,
+    /// `"<lat>,<lon>"` of a national inventory row to the `[ref, name]` of
+    /// every road way through a `railway=level_crossing` node within
+    /// [`LEVEL_CROSSING_M`] of it: which roads the map says cross the track
+    /// there (director, 2026-12-30, the motorway rule). Read from a planet
+    /// cut's `crossroads.osm.pbf` only.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub level_node_roads: BTreeMap<String, Vec<[String; 2]>>,
 }
 
 /// The director's reach (2026-12-30): a record blocks the other
@@ -307,15 +314,32 @@ fn read_level_nodes(v: &serde_json::Value, p: (f64, f64)) -> Vec<[f64; 2]> {
 /// the record and NARN's line meets the road 72 m away).
 pub const NODE_AT_RECORD_M: f64 = 60.0;
 
-/// How far from a level crossing node the leg's line may cross the map's
-/// track and still be that crossing: [`NODE_AT_RECORD_M`], plus the line's
-/// own distance from the node, since a line that lies off the road meets
-/// the track that much farther along it. At Fort Qu'Appelle (tc:12603) the
-/// archived line is 23 m off the node and crosses the track 62 m from it;
-/// at Vineland the Carneys Point leg crosses 118 m away, at Elmer Street,
-/// with the line 18 m off the Landis Avenue node.
-pub fn crossing_reach(on_m: f64) -> f64 {
-    NODE_AT_RECORD_M + on_m
+/// How far the measured distance from a level crossing node to where the
+/// leg's line crosses the map's track may differ from what the line's
+/// offset and the crossing angle explain, `on / sin(angle)` (director and
+/// reviewer, 2026-12-30: the bound follows the angle, not a flat reach).
+/// CALIBRATED on every node the rules weighed in the six first regions:
+/// the two accepted (fra:586688W, tc:12603) fit within 2 m; the nearest
+/// rejected (fra:912964W) misses by 107 m. Thin evidence: re-measure with
+/// each batch (`RAIL_NODE_TRACE=1`).
+pub const NODE_FIT_TOL_M: f64 = 15.0;
+
+/// Measured distance minus what the offset and angle explain: 0 where the
+/// map's track runs straight through the node to the leg's line.
+pub fn node_fit_m(on_m: f64, to_hit_m: f64, angle_deg: f64) -> f64 {
+    let s = angle_deg.to_radians().sin().abs().max(0.02);
+    to_hit_m - on_m / s
+}
+
+/// Print every node a rule weighed, accepted or not, when
+/// `RAIL_NODE_TRACE` is set: how the tolerance was chosen.
+pub fn trace_node(rule: &str, id: &str, on: f64, to_hit: f64, angle: f64) {
+    if std::env::var_os("RAIL_NODE_TRACE").is_some() {
+        println!(
+            "NODETRACE\t{rule}\t{id}\t{on:.1}\t{to_hit:.1}\t{angle:.1}\t{:.1}",
+            node_fit_m(on, to_hit, angle)
+        );
+    }
 }
 
 /// The record's own crossing, read from OpenStreetMap: a level crossing
@@ -386,11 +410,22 @@ fn node_at_record(
             if !ok {
                 return None;
             }
-            let (to_hit, mile, angle) = crossings
+            let (to_hit, _, angle) = crossings
                 .iter()
                 .map(|(p, m, a)| (dist(*p, xy), *m, *a))
-                .filter(|(d, _, _)| *d <= crossing_reach(on))
-                .min_by(|a, b| a.0.total_cmp(&b.0))?;
+                .min_by(|a, b| {
+                    node_fit_m(on, a.0, a.2)
+                        .abs()
+                        .total_cmp(&node_fit_m(on, b.0, b.2).abs())
+                })?;
+            trace_node("osm", &c.id, on, to_hit, angle);
+            if node_fit_m(on, to_hit, angle).abs() > NODE_FIT_TOL_M {
+                return None;
+            }
+            // The stop is the node's own place on the leg's line, not the
+            // intersection: at tc:12603 that is nearer the real crossing.
+            let (_, i, t, _) = nearest_on(&line, xy);
+            let mile = mi[i] + t * (mi.get(i + 1).copied().unwrap_or(mi[i]) - mi[i]);
             Some(NodePlace {
                 mile,
                 on,
@@ -749,6 +784,11 @@ fn lines(r: &LegRail) -> impl Iterator<Item = &LineOut> {
         .map(|c| &c.line)
         .chain(r.separations.iter().map(|s| &s.line))
         .chain(r.beside.iter().map(|b| &b.line))
+}
+
+/// Whether a line's crossing blocks: it carries trains, and counts some.
+pub fn carries_trains(l: &LineOut) -> bool {
+    carries(l) && l.day + l.night > 0.0
 }
 
 fn carries(l: &LineOut) -> bool {

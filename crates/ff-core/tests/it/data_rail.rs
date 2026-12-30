@@ -566,3 +566,49 @@ fn a_crossing_on_an_intercity_line_blocks_with_its_passenger_trains() {
     assert_eq!(c.line.trains_day + c.line.trains_night, 8.0);
     assert_eq!(l.rail().passenger.get(&c.line.segment), Some(&2.0));
 }
+
+/// FRA counts passenger trains inside the through count, so no stored line
+/// may say more passenger trains than trains in all. The Corridor once read
+/// 8 and 8 with 173 passenger trains.
+#[test]
+fn no_stored_line_has_more_passenger_trains_than_trains() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/world_source/legs");
+    let mut lines = 0;
+    let mut bad = Vec::new();
+    for entry in std::fs::read_dir(dir).unwrap() {
+        let path = entry.unwrap().path();
+        let v: serde_json::Value =
+            serde_json::from_str(&std::fs::read_to_string(&path).unwrap()).unwrap();
+        for leg in v["legs"].as_array().into_iter().flatten() {
+            let rail = &leg["corridor"]["rail"];
+            let mut texts: Vec<String> = Vec::new();
+            for c in rail["crossings"].as_array().into_iter().flatten() {
+                texts.push(c["line"].as_str().unwrap_or_default().to_string());
+            }
+            for s in rail["separations"].as_array().into_iter().flatten() {
+                let t = s.as_str().unwrap_or_default();
+                texts.push(t.splitn(5, ' ').nth(4).unwrap_or_default().to_string());
+            }
+            for b in rail["beside"].as_array().into_iter().flatten() {
+                let t = b.as_str().unwrap_or_default();
+                texts.push(t.split(" | ").nth(1).unwrap_or_default().to_string());
+            }
+            for t in texts {
+                lines += 1;
+                let num = |k: &str| {
+                    t.split(' ')
+                        .find_map(|w| w.strip_prefix(k))
+                        .and_then(|x| x.parse::<f64>().ok())
+                };
+                if let Some(p) = num("passenger=") {
+                    let total = num("day=").unwrap_or(0.0) + num("night=").unwrap_or(0.0);
+                    if p > total {
+                        bad.push(format!("{}: {t}", path.display()));
+                    }
+                }
+            }
+        }
+    }
+    assert!(lines > 1000, "only {lines} line strings read");
+    assert!(bad.is_empty(), "{bad:#?}");
+}
