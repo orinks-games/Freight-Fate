@@ -226,10 +226,11 @@ impl DrivingState {
             format!("{} {} at mile {:.2}", n.kind, n.id, n.at_mi)
         });
         format!(
-            "{} (crossing {} {}, trains [{}], next {next}, sources {}, last draw {})",
+            "{} (crossing {} {}, {}, trains [{}], next {next}, sources {}, last draw {})",
             status.approach,
             status.crossing_id.as_deref().unwrap_or("none"),
             status.crossing_signal,
+            status.activation,
             trains.join("; "),
             status.sources,
             status.last_draw

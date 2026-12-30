@@ -667,6 +667,69 @@ fn a_truck_on_the_rails_is_told_to_clear_and_warned_twenty_seconds() {
     }
 }
 
+/// A driver who ignores "Train at the crossing." and holds 55 mph through a
+/// gated crossing a mile up: the call was the warning, so a train on the
+/// crossing as the truck crosses hits it, and the cab is never told to clear
+/// a crossing it ran (reviewer's run, 2026-12-30).
+#[test]
+fn a_truck_that_runs_the_call_meets_the_train() {
+    let (mut called, mut ran, mut hit, mut cleared) = (0, 0, 0, 0);
+    for seed in 0..2_000 {
+        let mut d = Drive::new(gated(1.0), seed, 55.0);
+        d.drive_through = true;
+        d.run_to(1.0 + 200.0 / FT, 200.0);
+        let has = |want: fn(&RailEvent) -> bool| d.first(want).is_some();
+        let told = has(|e| matches!(e, RailEvent::MustStop { .. }));
+        called += usize::from(told);
+        ran += usize::from(has(|e| matches!(e, RailEvent::RanSignal { .. })));
+        cleared += usize::from(has(|e| matches!(e, RailEvent::ClearTheCrossing { .. })));
+        if has(|e| matches!(e, RailEvent::Collision { .. })) {
+            assert!(told, "seed {seed}: hit with no call");
+            hit += 1;
+        }
+    }
+    eprintln!("2,000 seeds: {called} called, {ran} ran, {hit} hit, {cleared} told to clear");
+    assert!(called > 0, "no seed drew a train");
+    assert_eq!(ran, called, "every called truck ran the signal");
+    assert_eq!(
+        cleared, 0,
+        "a truck that ran the signal is never told to clear it"
+    );
+    assert!(hit > 0, "a truck that ran the call never met the train");
+}
+
+/// The train already on the crossing, the truck 300 ft short at 40 mph and
+/// never braking: the call, the run, the hit, and no "clear the crossing".
+#[test]
+fn a_truck_driven_into_a_train_on_the_crossing_is_hit() {
+    let mut d = Drive::new(gated(1.0), 1, 40.0);
+    d.drive_through = true;
+    d.pos_mi = 1.0 - 300.0 / FT;
+    d.sim.place(d.pos_mi, 40.0);
+    let plan = schedule::Plan {
+        consist: ff_core::sim::trains::train::Consist::Unit,
+        speed_mph: 50.0,
+        length_ft: 6_000.0,
+        arrive_s: 0.0,
+        clear_s: 0.0,
+        wait_s: 0.0,
+    };
+    d.sim.place_crossing_train(0, plan, false, 1.0);
+    d.run_to(1.0 + 200.0 / FT, 60.0);
+    let order: Vec<&str> = d
+        .log
+        .iter()
+        .filter_map(|(_, e)| match e {
+            RailEvent::MustStop { .. } => Some("call"),
+            RailEvent::RanSignal { .. } => Some("ran"),
+            RailEvent::ClearTheCrossing { .. } => Some("clear"),
+            RailEvent::Collision { .. } => Some("hit"),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(order, ["call", "ran", "hit"]);
+}
+
 /// The frame cost on a real route: US-30 Columbus to Grand Island, beside
 /// the Union Pacific main with its side crossings, at 60 mph under ten
 /// times compression, a train drawn on every stretch. Prints the mean and

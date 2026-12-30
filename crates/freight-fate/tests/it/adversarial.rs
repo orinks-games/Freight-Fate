@@ -177,6 +177,9 @@ scenarios!(
     repeat_citations_stop_compounding,
     honk_the_air_down_to_the_valve,
     prepass_green_is_not_a_bypass_charge,
+    // trains
+    floor_it_at_a_closing_gate,
+    stop_on_the_tracks,
 );
 
 /// A renamed or deleted scenario must not silently retire its finding.
