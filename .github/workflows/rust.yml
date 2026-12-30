@@ -144,6 +144,9 @@ jobs:
       - name: Test targets
         run: target/debug/ff-tools test-targets
 
+      - name: Screen names
+        run: target/debug/ff-tools screen-names
+
       # The game keeps its own state stack, menus and speech delivery and
       # takes only Hearken's services and leaf types. Hearken's `Ctx`
       # carries an inherent `say` that would silently shadow the game's
@@ -253,3 +256,64 @@ jobs:
         with:
           path: ${{ runner.temp }}/prism-lib
           key: prism-lib-clippy-${{ runner.os }}-${{ steps.rust-setup.outputs.msvc-ver }}-${{ hashFiles('vendor/prism-sys/**', 'rust-toolchain.toml') }}
+
+  audio_a11y:
+    # Fast Linux PR audio and accessibility gate: offline-WAV non-silence,
+    # non-clipping and NaN/Inf assertions plus targeted speech-routing,
+    # pacer, ducking, collision-flush, Ctrl silence-key and agent-server
+    # tests. Uses mold + -fno-lto + sccache and excludes slow-tests.
+    name: audio and accessibility (Linux)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FREIGHT_FATE_NO_SPEECH: "1"
+      HEARKEN_TEST_NO_SPEECH: "1"
+      SDL_VIDEODRIVER: dummy
+      SDL_AUDIODRIVER: dummy
+      CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS: "-C link-arg=-fno-lto -C link-arg=-fuse-ld=mold"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.cargo/
+            /.github/actions/
+            /crates/
+            /vendor/
+            /lang/
+            /assets/
+            /data/
+            !/data/world_source/
+            !/data/spider/
+            /tests/
+            /tools/jaws/
+
+      - name: Set up Rust and the build caches
+        uses: ./.github/actions/rust-setup
+        with:
+          cache-key: audio-a11y
+          sccache: "true"
+          linux-packages: mold
+
+      - name: Fetch verified sound effects
+        if: hashFiles('assets/sounds.pak') == ''
+        run: cargo run -p ff-tools --no-default-features --locked -- fetch-sounds-pack
+
+      - name: Offline WAV audio gate
+        run: cargo test -p freight-fate --lib --locked audio::output::tests::offline_wav_gate
+
+      - name: Speech routing, pacer, ducking and silence-key tests
+        run: |
+          cargo test -p freight-fate --test it --locked -- \
+            app_speech_audio \
+            app_driving_speech_ladder \
+            app_speech_ducking \
+            app_event_speech_pacer \
+            speech_collision_flush \
+            transcript_menu_stop_speech
+
+      - name: Agent server tests
+        run: cargo test -p freight-fate --test agent_server --locked

@@ -14,6 +14,7 @@
 //! core crate: `cargo run -p ff-tools --no-default-features -- <command>`.
 
 mod agent_script;
+mod check_screen_names;
 mod check_test_targets;
 mod cli;
 mod http;
@@ -117,6 +118,11 @@ const COMMANDS: &[(&str, &str, Command)] = &[
         "test-targets",
         "check that every crate's integration tests stay in one test binary",
         check_test_targets::main,
+    ),
+    (
+        "screen-names",
+        "check that every game screen has a unique *State name and non-empty static title",
+        check_screen_names::main,
     ),
     (
         "l10n-extract",
