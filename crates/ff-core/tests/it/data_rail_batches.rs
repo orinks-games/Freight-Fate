@@ -135,3 +135,59 @@ fn crossings_placed_by_the_map_stay_placed() {
         assert!(c.line.trains_day + c.line.trains_night > 0.0, "{c:?}");
     }
 }
+
+/// Batch 2. US-41 (Third Street) in Terre Haute crosses CSX at grade with
+/// flashing lights, 20 trains a day.
+#[test]
+fn batch_2_us41_terre_haute_crossing_blocks() {
+    let r = rail("bloomington_in_us", "terre_haute_in_us");
+    let c = r
+        .crossings
+        .iter()
+        .find(|c| c.id == "fra:542310R")
+        .expect("fra:542310R");
+    assert!((c.at_mi - 60.07).abs() < 0.2, "{c:?}");
+    assert_eq!(c.line.trains_day + c.line.trains_night, 20.0);
+    assert_eq!(c.line.operator, "CSXT");
+}
+
+/// Batch 2. CSX's two-track main goes over I-77 north of Akron: the track
+/// is on the bridge.
+#[test]
+fn batch_2_csx_bridges_i77_north_of_akron() {
+    let r = rail("akron_oh_us", "cleveland_oh_us");
+    let s = r
+        .separations
+        .iter()
+        .find(|s| s.id == "fra:524289P")
+        .expect("fra:524289P");
+    assert!((s.at_mi - 33.01).abs() < 0.2 && s.rail_over, "{s:?}");
+}
+
+/// Batch 2. Norfolk Southern's main runs beside US-23 north of Ashland for
+/// 19 miles; no crossing at grade on the leg.
+#[test]
+fn batch_2_norfolk_southern_beside_us23_never_blocks() {
+    let r = rail("ashland_ky_us", "chillicothe_oh_us");
+    let b = r
+        .beside
+        .iter()
+        .find(|b| b.from_mi < 7.0 && b.to_mi > 24.0 && b.line.operator == "NS")
+        .unwrap_or_else(|| panic!("{:?}", r.beside));
+    assert!(b.line.trains_day + b.line.trains_night >= 20.0);
+    assert!(r.crossings.is_empty(), "{:?}", r.crossings);
+}
+
+/// Delaware-Lackawanna runs Steamtown trips but reads more trains than
+/// passenger trains, so the tourist verdict does not spread to it: beside
+/// the road out of Scranton it keeps its 16 trains a day.
+#[test]
+fn a_freight_railroad_with_tourist_trips_keeps_its_trains() {
+    let r = rail("scranton_pa_us", "allentown_pa_us");
+    let b = r
+        .beside
+        .iter()
+        .find(|b| b.line.operator == "DL" && b.from_mi < 1.0)
+        .unwrap_or_else(|| panic!("{:?}", r.beside));
+    assert_eq!(b.line.trains_day + b.line.trains_night, 16.0, "{b:?}");
+}

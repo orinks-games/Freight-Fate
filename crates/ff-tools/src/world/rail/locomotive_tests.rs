@@ -546,3 +546,28 @@ fn version_1_2_new_traffic_words_carry_no_trains_and_suspect_level_records_never
         );
     }
 }
+
+/// Locomotive's 1.5 will move freight known only from an operator's
+/// statement about its whole network to a new, not yet named status. Until
+/// this reader names it, an unknown traffic word or track state runs no
+/// trains and does not fail the read (director, 2026-12-30).
+#[test]
+fn an_unknown_status_word_runs_no_trains_and_does_not_fail_the_read() {
+    let mut state = across("st", 0.53, "freight");
+    state["rail"]["state"] = json!("unconfirmed_operator_wide");
+    let mut basis = across("ba", 0.55, "freight");
+    basis["activity"]["basis"] = json!("operator_statement");
+    basis["activity"]["confidence"] = json!("unconfirmed");
+    let segments = vec![across("tw", 0.51, "freight_unconfirmed"), state, basis];
+    let dir = tempfile::tempdir().unwrap();
+    write_export(dir.path(), "1.3.0", &segments, &[]);
+    let (export, report) = read_locomotive(dir.path()).unwrap();
+    let seg = |id: &str| &export.segments[export.segment_index[id]];
+    assert_eq!(seg("ovs:tw").traffic, Traffic::OutOfUse);
+    assert_eq!(report.unread_traffic.get("freight_unconfirmed"), Some(&1));
+    assert_eq!(seg("ovs:st").traffic, Traffic::OutOfUse);
+    // A basis or confidence word it does not know is no evidence: the
+    // traffic word stands, its count kind stays assumed.
+    assert_eq!(seg("ovs:ba").traffic, Traffic::Freight);
+    assert_eq!(seg("ovs:ba").traffic_kind, Confidence::Assumed);
+}

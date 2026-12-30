@@ -197,7 +197,7 @@ came out with every leg unchanged.
   freeway bridges the track and a frontage road crosses: the record is
   kept, named, and screened. The road ways through every level crossing
   come from the cut's `crossroads.osm.pbf`, kept per row in
-  `osm-railway.json` (`level_node_roads`). In the six first regions all
+  `osm-railway.json.gz` (`level_node_roads`). In the six first regions all
   three crossings on a motorway share their node with the leg's road, and
   still block.
 - A way's `ref` is a list ("16;20", "I 25 Business;US 20"). In Canada
@@ -225,8 +225,10 @@ came out with every leg unchanged.
   text does not matter, and `matched` says `road_text_disagrees`. On the
   first fourteen regions the rows the map's test placed lie 0.5 to 11.6 m
   from their node; rows placed by text, median 3.4 m, 90 in 100 within
-  16 m. The road ways through every node are kept per row in
-  `osm-railway.json` (`level_node_ways`).
+  16 m. The road ways through every node (their tags) and its tracks
+  within 150 m are kept per row in `osm-railway.json.gz`
+  (`level_node_ways`), gzipped. Road shapes are read from the cut only for
+  the batch reports' trace, never kept: no rule reads them.
 - The map's test uses only the map: the leg's line must cross the map's
   own railway way through the node, where the node explains the crossing
   by the offset and the angle (as node placement does), and that way's
@@ -245,9 +247,19 @@ came out with every leg unchanged.
   a tourist railway: no trains, conflict `tourist_passenger_only` (the
   Durango and Silverton, which OpenStreetMap tags no tourism or heritage).
   The verdict spreads along the railroad, the segment's `operator`: every
-  piece of it carrying the tourist mark runs no trains. A railroad with
-  fewer than half its pieces marked tourist is not a tourist railroad
-  (BNSF lends two pieces near Duluth to the North Shore Scenic).
+  piece of it carrying the tourist mark runs no trains. A railroad with a
+  piece whose read or derived count is above the passenger trains it
+  states runs freight, and nothing spreads there: BNSF, which lends two
+  pieces near Duluth to the North Shore Scenic, and Delaware-Lackawanna,
+  which runs Steamtown trips (8 trains against 4 passenger on a piece). A
+  piece that states no passenger figure says nothing of the split: the
+  Durango and Silverton's rows count 4 to 8 through trains and no
+  passenger figure.
+- A federal row whose position lies on another state's line, more than
+  50 km from every kept line of its own state, contradicts itself and is
+  left out (`rows_off_their_state` in the manifest). In the 2026-10-09
+  release, Michigan rows sit in Newark and Philadelphia and New Jersey and
+  Pennsylvania rows sit in Detroit.
 - A frontage or service road ("E I25 FRNTGE RD", "East Service Rd")
   matches the leg only by its own name, never by the freeway's number.
   Batch 1 found two I-25 frontage crossings in Colorado blocking the

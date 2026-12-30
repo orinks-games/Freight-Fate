@@ -982,7 +982,7 @@
           "separations": [
             "37.65 fra:196634N over 64.2 narn:368970 freight tracks=1 day=1 night=0 trains=read mph=40 speed=read op=UP"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -3065,7 +3065,7 @@
           "beside": [
             "1.65 2.65 right 2261 | narn:356268 freight tracks=2 day=21 night=20 trains=derived mph=40 speed=derived op=UP"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -4691,7 +4691,7 @@
             "76.65 77.7 left 731 | narn:352219 freight tracks=1 day=4 night=5 trains=derived mph=25 speed=derived op=CPKC | 77.61 gates sounded",
             "78.1 79.55 right 292 | narn:369623 freight tracks=1 day=4 night=5 trains=derived mph=25 speed=derived op=CPKC | 78.72 gates sounded; 79.13 gates sounded; 79.36 lights sounded; 79.44 gates sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -5581,12 +5581,20 @@
         "rail": {
           "separations": [
             "0.37 fra:919719S under 129.1 narn:353483 shared tracks=1 day=6 night=6 trains=read mph=20 speed=read passenger=2 passenger_kind=read op=BNSF",
-            "1.16 fra:606898U under 76.3 narn:363363 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=BJRY"
+            "1.16 fra:606898U under 76.3 narn:363363 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=BJRY",
+            "2.16 fra:079194E under 124.4 narn:492182 shared tracks=1 day=5 night=4 trains=read mph=60 speed=read passenger=2 passenger_kind=read op=BNSF",
+            "28.28 fra:079039A under 65.5 narn:489958 shared tracks=1 day=5 night=4 trains=read mph=79 speed=read passenger=2 passenger_kind=read op=BNSF",
+            "45.5 fra:004664C under 146.4 narn:489811 freight tracks=1 day=11 night=10 trains=read mph=30 speed=read op=BNSF"
           ],
           "beside": [
-            "0.85 1.5 right 2046 | narn:348740 shared tracks=1 day=10 night=10 trains=derived mph=79 speed=derived passenger=2 passenger_kind=derived op=BNSF | 1.06 gates quiet_zone"
+            "0.85 1.5 right 2046 | narn:348740 shared tracks=1 day=10 night=10 trains=derived mph=79 speed=derived passenger=2 passenger_kind=derived op=BNSF | 1.06 gates quiet_zone",
+            "2.4 3.7 left 1300 | narn:492182 shared tracks=2 day=5 night=4 trains=derived mph=60 speed=derived passenger=2 passenger_kind=read op=BNSF",
+            "15.45 18.65 left 1152 | narn:490291 shared tracks=2 day=9 night=9 trains=derived mph=79 speed=derived passenger=2 passenger_kind=read op=BNSF | 16.35 gates sounded",
+            "22.7 24.5 left 402 | narn:489958 shared tracks=2 day=9 night=9 trains=derived mph=79 speed=derived passenger=2 passenger_kind=derived op=BNSF | 23.49 passive sounded",
+            "40.95 43.2 right 463 | narn:490679 freight tracks=2 day=14 night=14 trains=derived mph=50 speed=derived op=BNSF | 41.39 gates sounded",
+            "44.3 45.45 right 1327 | narn:489481 freight tracks=2 day=22 night=21 trains=derived mph=70 speed=derived op=BNSF | 45 passive sounded; 45.25 gates quiet_zone"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -7003,7 +7011,7 @@
             "69.95 74.1 right 2196 | narn:347062 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CIC",
             "74.45 75.7 right 82 | narn:347062 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CIC | 74.94 passive sounded; 75.4 passive sounded; 75.66 passive sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -8513,7 +8521,7 @@
             "75 76.8 left 788 | narn:356369 shared tracks=2 day=10 night=10 trains=derived mph=79 speed=derived passenger=2 passenger_kind=derived op=BNSF",
             "78.4 79.55 left 374 | narn:360021 shared tracks=2 day=10 night=10 trains=derived mph=40 speed=derived passenger=2 passenger_kind=derived op=BNSF | 78.71 gates quiet_zone; 79.21 gates quiet_zone"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -9867,7 +9875,8 @@
             "26.07 fra:004958M under 52.5 narn:525482 shared tracks=1 day=14 night=13 trains=read mph=90 speed=read passenger=1 passenger_kind=read op=BNSF",
             "27.72 fra:966572V under 138.6 narn:366473 freight tracks=1 day=2 night=2 trains=read mph=40 speed=read op=BNSF",
             "41.01 fra:606272P under 58 narn:362299 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=BNSF",
-            "85.3 fra:072393H under 119.8 narn:357383 freight tracks=1 day=2 night=2 trains=read mph=25 speed=read op=BNSF"
+            "85.3 fra:072393H under 119.8 narn:357383 freight tracks=1 day=2 night=2 trains=read mph=25 speed=read op=BNSF",
+            "86.48 fra:072766E under 91.8 narn:507308 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=BJRY"
           ],
           "beside": [
             "6.4 13.3 left 719 | narn:365660 freight tracks=1 day=1 night=1 trains=derived mph=40 speed=derived op=BNSF | 6.57 passive sounded; 10.26 gates sounded; 10.82 gates sounded; 11.91 gates sounded",
@@ -9877,7 +9886,7 @@
             "61 64.3 left 836 | narn:371988 freight tracks=1 day=2 night=2 trains=derived mph=40 speed=derived op=BNSF | 61.46 passive sounded",
             "84.85 85.65 left 2316 | narn:370604 freight tracks=1 day=2 night=2 trains=derived mph=40 speed=derived split=assumed op=BNSF | 84.99 passive sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -12668,7 +12677,7 @@
             "15.35 15.95 right 1089 | narn:360314 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CIC",
             "16.7 17.2 left 2031 | narn:359358 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CIC"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -15493,7 +15502,7 @@
             "5.55 6.25 left 187 | narn:371975 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived op=CN",
             "116.85 118.5 right 1536 | narn:354863 freight tracks=2 day=5 night=5 trains=derived mph=30 speed=derived op=UP"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -16972,7 +16981,7 @@
           "beside": [
             "68.9 69.75 right 70 | narn:347868 freight tracks=1 day=3 night=4 trains=derived mph=25 speed=derived op=CN"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -18549,7 +18558,7 @@
             "15.35 16 right 1121 | narn:360314 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CIC",
             "16.75 17.25 left 2060 | narn:359358 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=CIC"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -20358,7 +20367,7 @@
             "6.75 8.45 left 1315 | narn:536764 freight tracks=1 day=0 night=0 trains=derived mph=1 speed=derived op=CPKC | 6.89 passive sounded; 7.7 passive sounded",
             "70.9 71.75 right 69 | narn:347868 freight tracks=1 day=3 night=4 trains=derived mph=25 speed=derived op=CN"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -22071,7 +22080,7 @@
           "beside": [
             "4.75 5.55 right 1899 | narn:355200 freight tracks=1 day=0 night=0 trains=derived mph=1 speed=derived op=CPKC"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -24398,15 +24407,48 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 13.16,
+              "id": "fra:069587K",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 52.7,
+              "road": "ILL5 / RTE 5  92",
+              "line": "narn:490220 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read op=BNSF",
+              "matched": "ref ST-5"
+            },
+            {
+              "at_mi": 122.2,
+              "id": "fra:290029V",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 71.0,
+              "road": "ILL251 / KISHWAUKEE ST",
+              "line": "narn:511544 freight tracks=1 day=7 night=4 trains=read mph=25 speed=read op=CN",
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on IL 251/Kishwaukee Street; road_text_disagrees: no text: the row's road is ILL251 / KISHWAUKEE ST (name KISHWAUKEE ST reaches this mile only across a gap in the leg's way list), the leg is on I-88, ST-251"
+            }
+          ],
           "separations": [
             "0.86 fra:607137A under 84 narn:347206 freight tracks=1 day=4 night=5 trains=read mph=25 speed=read op=IAIS",
             "2.1 fra:375956W over 153.5 narn:355200 freight tracks=1 day=0 night=0 trains=derived mph=1 speed=read op=CPKC",
-            "4.23 fra:865645Y under 103.3 narn:346998 freight tracks=1 day=4 night=5 trains=read mph=40 speed=read op=CPKC"
+            "4.23 fra:865645Y under 103.3 narn:346998 freight tracks=1 day=4 night=5 trains=read mph=40 speed=read op=CPKC",
+            "5.28 fra:972116J under 61.2 narn:490210 freight tracks=1 day=1 night=0 trains=read mph=60 speed=read op=BNSF",
+            "12.2 fra:605943H under 74.9 narn:489439 freight tracks=1 day=3 night=2 trains=read mph=20 speed=read op=IAIS",
+            "41.03 fra:093675G under 54 narn:492055 freight tracks=1 day=7 night=6 trains=read mph=60 speed=read op=BNSF",
+            "63.69 fra:924272R under 96.3 narn:491958 freight tracks=1 day=1 night=0 trains=read mph=40 speed=read op=UP",
+            "97.06 fra:178833T under 83.8 narn:506518 freight tracks=2 day=14 night=14 trains=read mph=35 speed=read op=UP",
+            "122.84 fra:174425U under 117.5 narn:509906 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=UP",
+            "123.61 fra:174471V under 102.8 narn:507513 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=UP"
           ],
           "beside": [
-            "0.3 4.05 right 88 | narn:346998 freight tracks=1 day=4 night=5 trains=derived mph=40 speed=derived op=CPKC | 0.37 gates sounded; 0.53 lights sounded; 0.68 gates unknown; 1.53 gates sounded; 2.22 lights sounded; 3.86 gates sounded"
+            "0.3 4.05 right 88 | narn:346998 freight tracks=1 day=4 night=5 trains=derived mph=40 speed=derived op=CPKC | 0.37 gates sounded; 0.53 lights sounded; 0.68 gates unknown; 1.53 gates sounded; 2.22 lights sounded; 3.86 gates sounded",
+            "5.5 11.55 left 745 | narn:489439 freight tracks=1 day=3 night=2 trains=derived mph=20 speed=derived op=IAIS | 5.63 gates sounded; 7.05 passive sounded; 7.06 gates sounded; 8.08 gates sounded; 8.44 gates sounded; 8.63 passive sounded; 8.98 gates sounded; 9.21 gates sounded; 9.36 gates sounded; 9.64 gates sounded; 9.64 gates sounded; 9.81 gates sounded; 9.9 gates sounded; 10 gates sounded; 10.06 gates sounded",
+            "24.45 26.25 right 1773 | narn:489817 freight tracks=1 day=7 night=6 trains=derived mph=60 speed=derived op=BNSF | 25.21 passive sounded",
+            "73.3 74.1 left 2296 | narn:490797 passenger_only tracks=3 day=29.5 night=29.5 trains=derived mph=70 speed=derived passenger=59 passenger_kind=derived split=assumed traffic_conflict=narn_freight op=UP",
+            "122.5 123 left 1807 | narn:513266 freight tracks=1 day=5 night=2 trains=derived mph=25 speed=derived op=CPKC"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -25904,7 +25946,7 @@
           "beside": [
             "3.1 4.8 left 1548 | narn:354863 freight tracks=2 day=5 night=5 trains=derived mph=30 speed=derived op=UP"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -32886,14 +32928,22 @@
             "108.72 fra:608007G under 33.8 narn:368474 freight tracks=1 day=3 night=3 trains=read mph=25 speed=read op=IAIS",
             "110.82 fra:840176D under 56.5 narn:357009 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=CIC",
             "164.61 fra:375971Y under 92.2 narn:368277 freight tracks=1 day=0 night=0 trains=derived mph=1 speed=read op=CPKC",
-            "175.16 fra:865613T under 91.4 narn:347873 freight tracks=1 day=4 night=5 trains=read mph=40 speed=read op=CPKC"
+            "175.16 fra:865613T under 91.4 narn:347873 freight tracks=1 day=4 night=5 trains=read mph=40 speed=read op=CPKC",
+            "175.73 fra:372523F under 92.9 narn:490176 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=CPKC",
+            "203.2 fra:093675G under 53.9 narn:492055 freight tracks=1 day=7 night=6 trains=read mph=60 speed=read op=BNSF",
+            "225.02 fra:924272R under 99.1 narn:491958 freight tracks=1 day=1 night=0 trains=read mph=40 speed=read op=UP",
+            "256.67 fra:069795L under 79.4 narn:491783 freight tracks=1 day=10 night=10 trains=read mph=60 speed=read op=BNSF",
+            "271.87 fra:175762N under 107.2 narn:490866 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=UP"
           ],
           "beside": [
             "3.05 4.6 left 1384 | narn:354863 freight tracks=2 day=5 night=5 trains=derived mph=30 speed=derived op=UP",
             "13.4 17 right 1358 | narn:354341 freight tracks=1 day=2 night=1 trains=derived mph=40 speed=derived op=IAIS | 14.16 passive sounded; 15.21 gates sounded; 16.24 passive sounded",
-            "44.25 46.45 left 2013 | narn:355413 freight tracks=1 day=3 night=1 trains=derived mph=40 speed=derived op=IAIS | 45.79 passive sounded; 46.38 passive sounded"
+            "44.25 46.45 left 2013 | narn:355413 freight tracks=1 day=3 night=1 trains=derived mph=40 speed=derived op=IAIS | 45.79 passive sounded; 46.38 passive sounded",
+            "187.45 189.05 right 1849 | narn:489817 freight tracks=1 day=7 night=6 trains=derived mph=60 speed=derived op=BNSF | 188.05 passive sounded",
+            "234.2 234.95 left 2340 | narn:490797 passenger_only tracks=3 day=29.5 night=29.5 trains=derived mph=70 speed=derived passenger=59 passenger_kind=derived split=assumed traffic_conflict=narn_freight op=UP",
+            "298.35 298.85 left 2112 | narn:491474 shared tracks=2 day=7 night=6 trains=derived mph=55 speed=derived passenger=2 passenger_kind=read op=BNSF | 298.48 passive unknown; 298.52 passive sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -37309,15 +37359,15 @@
           "separations": [
             "1.03 fra:603732E under 63.2 narn:368522 freight tracks=1 day=3 night=1 trains=read mph=25 speed=read op=IAIS",
             "45.69 fra:074072H over 75.9 narn:356366 shared tracks=1 day=10 night=10 trains=read mph=79 speed=read passenger=2 passenger_kind=read op=BNSF",
-            "187.28 fra:483903U under 37 narn:360269 freight tracks=1 day=9 night=10 trains=read mph=35 speed=derived op=BNSF",
+            "187.28 fra:483903U under 37 narn:360269 freight tracks=1 day=9 night=10 trains=read mph=50 speed=derived op=BNSF",
             "188.36 fra:329737K under 57.3 narn:352367 freight tracks=1 day=2 night=1 trains=read mph=15 speed=read op=CPKC",
             "188.4 fra:429450L under 66.7 narn:349026 freight tracks=2 day=7 night=7 trains=read mph=20 speed=read op=UP",
             "188.52 fra:334466S under 72.7 narn:348343 freight tracks=4 day=19 night=0 trains=read mph=40 speed=read op=UP"
           ],
           "beside": [
-            "186.1 186.95 left 1326 | narn:360269 freight tracks=2 day=9 night=10 trains=derived mph=35 speed=derived op=BNSF | 186.32 passive sounded; 186.51 passive sounded; 186.69 passive unknown; 186.71 passive sounded; 186.92 passive sounded"
+            "186.1 186.95 left 1326 | narn:360269 freight tracks=2 day=9 night=10 trains=derived mph=50 speed=derived op=BNSF | 186.32 passive sounded; 186.51 passive sounded; 186.69 passive unknown; 186.71 passive sounded; 186.92 passive sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -39137,7 +39187,7 @@
           "beside": [
             "3.05 4.65 left 1547 | narn:354863 freight tracks=2 day=5 night=5 trains=derived mph=30 speed=derived op=UP"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -43011,7 +43061,7 @@
             "122.3 125.8 left 1042 | narn:373988 freight tracks=1 day=2 night=1 trains=derived mph=40 speed=derived op=IAIS | 123.59 passive sounded",
             "125.85 126.6 left 891 | narn:354631 freight tracks=1 day=4 night=2 trains=derived mph=10 speed=derived op=IAIS | 125.85 gates sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -47511,7 +47561,7 @@
           "beside": [
             "175.7 176.35 left 1712 | narn:530750 freight tracks=2 day=4 night=3 trains=derived mph=45 speed=derived op=BNSF | 176.26 gates quiet_zone"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -49652,14 +49702,30 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 52.4,
+              "id": "fra:391898U",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 56.5,
+              "road": "61-USH / ELM ST",
+              "line": "narn:508709 freight tracks=1 day=1 night=1 trains=read mph=25 speed=read op=WSOR",
+              "matched": "by the map: its level crossing, 2 m from the row and 4 m from the leg's line, is on US 61;WI 133/Elm Street; road_text_disagrees: no text: the row's road is 61-USH / ELM ST, the leg is on US-61"
+            }
+          ],
           "separations": [
-            "1.26 fra:924706B under 135.3 narn:372345 freight tracks=1 day=6 night=6 trains=read mph=25 speed=read op=CPKC"
+            "1.26 fra:924706B under 135.3 narn:372345 freight tracks=1 day=6 night=6 trains=read mph=25 speed=read op=CPKC",
+            "3.18 fra:093705W under 112.8 narn:514618 freight tracks=1 day=5 night=5 trains=read mph=60 speed=read op=BNSF",
+            "116.66 fra:079882S under 19.6 narn:514138 freight tracks=1 day=6 night=6 trains=read mph=60 speed=read op=BNSF"
           ],
           "beside": [
             "0.55 1.25 right 96 | narn:372345 freight tracks=1 day=6 night=6 trains=derived mph=25 speed=derived op=CPKC | 0.91 gates sounded; 1.07 gates sounded; 1.22 gates sounded",
-            "1.7 2.2 left 1740 | narn:360422 freight tracks=1 day=6 night=6 trains=derived mph=25 speed=derived op=CPKC"
+            "1.7 2.2 left 1740 | narn:360422 freight tracks=1 day=6 night=6 trains=derived mph=25 speed=derived op=CPKC",
+            "116 116.65 left 388 | narn:511692 freight tracks=2 day=13 night=13 trains=derived mph=60 speed=derived op=BNSF | 116.28 gates quiet_zone",
+            "116.7 117.9 right 1148 | narn:514138 freight tracks=2 day=13 night=13 trains=derived mph=60 speed=derived op=BNSF | 117.22 gates quiet_zone"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -52438,13 +52504,16 @@
         ],
         "rail": {
           "separations": [
-            "1.26 fra:924706B under 135.1 narn:372345 freight tracks=1 day=6 night=6 trains=read mph=25 speed=read op=CPKC"
+            "1.26 fra:924706B under 135.1 narn:372345 freight tracks=1 day=6 night=6 trains=read mph=25 speed=read op=CPKC",
+            "3.18 fra:093705W under 112.9 narn:514618 freight tracks=1 day=5 night=5 trains=read mph=60 speed=read op=BNSF",
+            "91.73 fra:391722J over 109.9 narn:513611 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read op=WSOR"
           ],
           "beside": [
             "0.55 1.25 right 97 | narn:372345 freight tracks=1 day=6 night=6 trains=derived mph=25 speed=derived op=CPKC | 0.91 gates sounded; 1.07 gates sounded; 1.22 gates sounded",
-            "1.7 2.2 left 1744 | narn:360422 freight tracks=1 day=6 night=6 trains=derived mph=25 speed=derived op=CPKC"
+            "1.7 2.2 left 1744 | narn:360422 freight tracks=1 day=6 night=6 trains=derived mph=25 speed=derived op=CPKC",
+            "91 91.55 left 1427 | narn:514342 freight tracks=1 day=1 night=0 trains=derived mph=10 speed=derived op=WSOR | 91.01 passive sounded; 91.05 lights sounded; 91.17 gates sounded; 91.24 lights sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -54631,12 +54700,19 @@
         ],
         "rail": {
           "separations": [
-            "1.19 fra:924706B under 134.8 narn:372345 freight tracks=1 day=6 night=6 trains=read mph=25 speed=read op=CPKC"
+            "1.19 fra:924706B under 134.8 narn:372345 freight tracks=1 day=6 night=6 trains=read mph=25 speed=read op=CPKC",
+            "3 fra:093705W under 113.1 narn:514618 freight tracks=1 day=5 night=5 trains=read mph=60 speed=read op=BNSF",
+            "20.47 fra:309076P under 80.4 narn:507520 freight tracks=1 day=3 night=2 trains=read mph=50 speed=read op=CN",
+            "60.17 fra:306827U under 28.1 narn:510732 freight tracks=1 day=3 night=2 trains=read mph=50 speed=read op=CN"
           ],
           "beside": [
-            "0.55 1.15 right 102 | narn:372345 freight tracks=1 day=6 night=6 trains=derived mph=25 speed=derived op=CPKC | 0.86 gates sounded; 1.01 gates sounded; 1.15 gates sounded"
+            "0.55 1.15 right 102 | narn:372345 freight tracks=1 day=6 night=6 trains=derived mph=25 speed=derived op=CPKC | 0.86 gates sounded; 1.01 gates sounded; 1.15 gates sounded",
+            "7.3 11.3 right 263 | narn:509913 freight tracks=1 day=7 night=7 trains=derived mph=60 speed=derived op=BNSF | 7.33 gates sounded; 7.49 gates sounded; 9.51 lights sounded; 9.55 lights sounded; 10.18 gates sounded; 10.19 gates sounded",
+            "20.9 21.4 left 2532 | narn:507112 freight tracks=1 day=3 night=4 trains=derived mph=50 speed=derived op=CN",
+            "56.05 60.15 left 497 | narn:514382 freight tracks=1 day=3 night=2 trains=derived mph=50 speed=derived op=CN | 56.09 gates sounded; 58.07 gates sounded; 58.4 gates sounded; 59.11 gates sounded",
+            "92.15 93 right 1922 | narn:512329 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=UP | 92.53 passive sounded; 92.63 passive sounded; 92.76 gates sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -56085,7 +56161,7 @@
             "1.95 2.8 left 334 | narn:366018 freight tracks=1 day=2 night=1 trains=derived mph=49 speed=derived op=UP",
             "38.35 41.15 left 1251 | narn:363421 freight tracks=2 day=21 night=21 trains=derived mph=70 speed=derived op=UP | 39.3 gates sounded; 41.15 gates sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -57845,7 +57921,7 @@
             "127.25 129.15 left 1848 | narn:508908 freight tracks=1 day=3 night=2 trains=derived mph=40 speed=derived op=UP | 128.51 gates sounded",
             "129.5 132.8 left 489 | narn:508908 freight tracks=1 day=3 night=2 trains=derived mph=40 speed=derived op=UP | 131.12 gates sounded; 132.27 passive sounded; 132.37 gates sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -59840,7 +59916,7 @@
           "beside": [
             "1.15 1.65 right 2482 | narn:367512 freight tracks=1 day=2 night=1 trains=derived mph=10 speed=derived op=UP"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -62012,7 +62088,7 @@
             "116.1 116.95 left 1973 | narn:370130 freight tracks=1 day=5 night=5 trains=derived mph=30 speed=derived op=BNSF | 116.72 gates sounded",
             "117 117.7 left 1561 | narn:372519 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=BNSF | 117.18 gates sounded; 117.49 gates quiet_zone; 117.57 gates quiet_zone; 117.64 lights quiet_zone"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -63839,7 +63915,7 @@
               "angle_deg": 102.3,
               "road": "P 59 / QUAIL AVE",
               "line": "narn:363774 freight tracks=1 day=2 night=2 trains=read mph=50 speed=read op=CN",
-              "matched": "by the map: its level crossing, 2 m from the row and 4 m from the leg's line, is on US 20 Business/Quail Avenue, a variant of the leg's route (its node 4 m from the leg's line; the two part by up to 5 m within 200 m); road_text_disagrees: no text: the row's road is P 59 / QUAIL AVE, the leg is on US-20"
+              "matched": "by the map: its level crossing, 2 m from the row and 4 m from the leg's line, is on US 20 Business/Quail Avenue, a variant of the leg's route, its node 4 m from the leg's line; road_text_disagrees: no text: the row's road is P 59 / QUAIL AVE, the leg is on US-20"
             }
           ],
           "separations": [
@@ -63847,7 +63923,7 @@
             "45.39 fra:975180T under 129.6 narn:362032 freight tracks=1 day=6 night=5 trains=read mph=50 speed=derived op=UP",
             "62.27 fra:909030H under 115.7 narn:536923 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=IARR"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -66802,7 +66878,7 @@
             "97.3 100.95 left 1378 | narn:354341 freight tracks=1 day=2 night=1 trains=derived mph=40 speed=derived op=IAIS | 98.09 passive sounded; 99.14 gates sounded; 100.19 passive sounded",
             "109.85 111.55 right 1484 | narn:354863 freight tracks=2 day=5 night=5 trains=derived mph=30 speed=derived op=UP"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -69049,7 +69125,7 @@
             "85.55 88.45 left 1592 | narn:365455 shared tracks=2 day=10 night=10 trains=derived mph=79 speed=derived passenger=2 passenger_kind=derived op=BNSF | 86.55 gates sounded; 87.52 passive sounded",
             "93.9 95.7 left 784 | narn:356369 shared tracks=2 day=10 night=10 trains=derived mph=79 speed=derived passenger=2 passenger_kind=derived op=BNSF"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -71264,7 +71340,8 @@
             "1.24 fra:606881R over 77.5 narn:362079 freight tracks=1 day=3 night=3 trains=read mph=25 speed=read op=IAIS",
             "27.59 fra:607259E under 92.7 narn:349480 freight tracks=1 day=0 night=0 trains=derived mph=1 speed=read op=CPKC",
             "51.85 fra:966493J under 91.5 narn:366218 shared tracks=2 day=5 night=5 trains=read mph=79 speed=derived passenger=2 passenger_kind=read op=BNSF",
-            "132.3 fra:072393H under 119.8 narn:357383 freight tracks=1 day=2 night=2 trains=read mph=25 speed=read op=BNSF"
+            "132.3 fra:072393H under 119.8 narn:357383 freight tracks=1 day=2 night=2 trains=read mph=25 speed=read op=BNSF",
+            "133.48 fra:072766E under 91.9 narn:507308 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=BJRY"
           ],
           "beside": [
             "0.3 0.8 left 1676 | narn:362079 freight tracks=1 day=3 night=3 trains=derived mph=25 speed=derived op=IAIS | 0.38 lights sounded",
@@ -71273,7 +71350,7 @@
             "105.45 108.75 left 811 | narn:371988 freight tracks=1 day=2 night=2 trains=derived mph=40 speed=derived op=BNSF | 105.94 passive sounded",
             "131.85 132.65 left 2315 | narn:370604 freight tracks=1 day=2 night=2 trains=derived mph=40 speed=derived split=assumed op=BNSF | 131.99 passive sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -72191,7 +72268,7 @@
             "17.15 18.9 right 2090 | narn:371699 freight tracks=2 day=21 night=20 trains=derived mph=70 speed=derived op=UP | 17.97 passive sounded",
             "31.4 32.45 right 1907 | narn:370111 freight tracks=1 day=2 night=1 trains=derived mph=30 speed=derived op=UP | 31.88 gates sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -73556,7 +73633,7 @@
             "68.85 69.55 right 149 | narn:371975 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived op=CN",
             "72.5 73.65 left 421 | narn:361454 freight tracks=1 day=2 night=1 trains=derived mph=25 speed=derived op=CN | 73.01 gates sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -75448,7 +75525,7 @@
             "62.2 65.8 right 1761 | narn:373801 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=UP | 62.88 passive sounded; 63.13 passive sounded; 63.38 passive sounded; 64.79 gates sounded; 64.85 passive sounded; 64.91 passive sounded; 64.97 lights sounded; 65.07 gates sounded; 65.13 gates sounded; 65.19 lights sounded; 65.25 passive sounded; 65.56 gates sounded; 65.58 gates sounded",
             "71.5 73.2 right 779 | narn:350999 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=UP | 73.05 passive sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -78118,7 +78195,7 @@
             "70 76.25 right 140 | narn:371393 freight tracks=1 day=1 night=0 trains=derived mph=40 speed=derived op=CN | 74.9 lights sounded; 75.54 lights sounded; 75.91 passive sounded",
             "77.5 79.55 left 2127 | narn:358209 freight tracks=1 day=2 night=2 trains=derived mph=50 speed=derived op=CN | 79.14 lights sounded; 79.38 gates sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -79733,7 +79810,7 @@
             "19.95 21.65 left 842 | narn:350999 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=UP | 20.09 passive sounded; 21.65 passive sounded",
             "72.9 77.05 right 169 | narn:374214 freight tracks=1 day=3 night=3 trains=derived mph=60 speed=derived op=UP | 74.76 gates sounded; 75.61 gates sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -81818,7 +81895,7 @@
             "70.85 71.4 left 193 | narn:366878 freight tracks=1 day=21 night=20 trains=derived mph=70 speed=derived op=UP",
             "114.55 116.05 right 505 | narn:532155 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=derived op=CN"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -83896,7 +83973,7 @@
             "53.45 54 left 2341 | narn:372088 freight tracks=1 day=3 night=3 trains=derived mph=40 speed=derived op=UP | 53.67 passive sounded; 53.97 passive sounded",
             "76.55 92.3 left 321 | narn:371608 freight tracks=1 day=2 night=0 trains=derived mph=40 speed=derived op=CN | 77.05 gates sounded; 80.54 passive sounded; 81.22 passive sounded; 82.55 passive sounded; 87.07 lights sounded; 88.06 gates sounded; 89.01 passive sounded; 90.35 passive sounded; 90.39 gates sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -85999,7 +86076,7 @@
             "7.75 13.65 right 930 | narn:305871 freight tracks=1 day=1 night=0 trains=derived mph=40 speed=derived op=BNSF | 7.75 passive unknown; 8.08 gates sounded; 8.78 gates sounded; 10.5 passive sounded; 12.21 passive sounded; 13.26 lights sounded; 13.56 gates sounded",
             "14.5 20.25 right 2227 | narn:305870 freight tracks=1 day=1 night=0 trains=derived mph=40 speed=derived op=BNSF | 14.94 passive sounded; 16.34 passive sounded; 16.65 passive sounded; 17.99 gates sounded; 19.39 passive sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -87528,7 +87605,7 @@
             "1.85 3.35 left 641 | narn:532155 freight tracks=1 day=2 night=2 trains=derived mph=10 speed=derived op=CN",
             "49.5 51.7 left 278 | narn:361454 freight tracks=1 day=2 night=1 trains=derived mph=25 speed=derived op=CN | 49.5 gates quiet_zone; 49.76 gates quiet_zone; 50.04 gates quiet_zone; 51.04 gates sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -88952,7 +89029,7 @@
             "71.15 72.4 left 1609 | narn:357954 freight tracks=1 day=3 night=4 trains=derived mph=50 speed=derived op=CN",
             "85.45 86.7 left 1108 | narn:364859 freight tracks=1 day=3 night=4 trains=derived mph=25 speed=derived op=CN"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-KS,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OK,US-PA,US-SD,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-CO,US-DE,US-IA,US-IL,US-IN,US-KS,US-KY,US-MI,US-MN,US-MO,US-ND,US-NE,US-NJ,US-OH,US-OK,US-PA,US-SD,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },

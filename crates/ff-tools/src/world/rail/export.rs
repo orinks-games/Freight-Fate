@@ -671,20 +671,22 @@ mod tests {
         assert_eq!(
             e.regions,
             vec![
-                "CA-SK", "US-CO", "US-DE", "US-IA", "US-KS", "US-MN", "US-MO", "US-ND", "US-NE",
-                "US-NJ", "US-OK", "US-PA", "US-SD", "US-WY"
+                "CA-SK", "US-CO", "US-DE", "US-IA", "US-IL", "US-IN", "US-KS", "US-KY", "US-MI",
+                "US-MN", "US-MO", "US-ND", "US-NE", "US-NJ", "US-OH", "US-OK", "US-PA", "US-SD",
+                "US-WI", "US-WV", "US-WY"
             ]
         );
         // A federal row that names no road at all (fra:413953G in Oklahoma,
-        // 0 trains a day) is refused by the reader, not dropped by the
-        // sampler: the screen stays where it can be re-judged.
+        // fra:696848L in Michigan) is refused by the reader, not dropped by
+        // the sampler: the screen stays where it can be re-judged.
         let other: Vec<_> = e
             .refused
             .iter()
             .filter(|r| r.reason != "road has no ref, name or osm_way")
             .collect();
         assert!(other.is_empty(), "{:?}", &other[..other.len().min(5)]);
-        assert!(e.refused.len() <= 1, "{:?}", e.refused);
+        let ids: Vec<&str> = e.refused.iter().map(|r| r.id.as_str()).collect();
+        assert_eq!(ids, ["fra:696848L", "fra:413953G"], "{:?}", e.refused);
         assert!(e.segments.len() > 1000 && e.crossings.len() > 1000);
     }
 

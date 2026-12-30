@@ -41,7 +41,7 @@ pub fn default_way_tags() -> PathBuf {
 }
 
 /// The text of a kept file, gunzipped when its name ends in `.gz`.
-fn read_kept(path: &Path) -> Option<String> {
+pub(crate) fn read_kept(path: &Path) -> Option<String> {
     if path.extension().is_some_and(|e| e == "gz") {
         let bytes = std::fs::read(path).ok()?;
         let mut text = String::new();
@@ -58,7 +58,7 @@ fn read_kept(path: &Path) -> Option<String> {
 
 /// Write a kept file, gzipped when its name ends in `.gz` (no time in the
 /// header, so the same tags give the same bytes).
-fn write_kept(path: &Path, text: &str) -> Result<()> {
+pub(crate) fn write_kept(path: &Path, text: &str) -> Result<()> {
     if path.extension().is_some_and(|e| e == "gz") {
         use std::io::Write;
         let mut gz = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::best());
