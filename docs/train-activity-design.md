@@ -204,6 +204,14 @@ came out with every leg unchanged.
   its items are bare highway numbers, read as the leg's own Canadian ways
   are, so "16;20" on Railway Avenue in Yorkton is Highway 16. A business
   route is a different road from its Interstate.
+- A business, alternate, bypass, spur, truck or loop route is a
+  different road from its parent, whether the kind is written before the
+  number ("Business US 20") or after it ("US 20 Alt"). So is a lettered
+  route written onto its number ("US 14A", "SH 64D", "I-35W", Oklahoma's
+  "SH 3E"). It matches only a leg whose own ways carry the same kind.
+  Colorado's federal rows are the exception: "US 385C" is the Colorado
+  DOT's code for a piece of US 385, so the letter is taken off (derived
+  from the department's route field, three digits and a letter).
 - A frontage or service road ("E I25 FRNTGE RD", "East Service Rd")
   matches the leg only by its own name, never by the freeway's number.
   Batch 1 found two I-25 frontage crossings in Colorado blocking the

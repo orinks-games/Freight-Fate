@@ -460,8 +460,12 @@ pub fn match_leg(index: &Index, route: &Route, road_at: &dyn Fn(f64) -> RoadAt) 
             let is_separation = matches!(c.position, Position::RailOver | Position::RailUnder);
             // A Transport Canada row writes "Hwy 6 & 16" for two highways.
             let canadian = c.id.starts_with("tc:");
+            let cdot = (c.region == "US-CO").then(|| {
+                super::roads::cdot_segment_ref(c.road.reference.as_deref().unwrap_or_default())
+            });
             let (r_ref, r_name) = (
-                c.road.reference.as_deref().unwrap_or_default(),
+                cdot.as_deref()
+                    .unwrap_or(c.road.reference.as_deref().unwrap_or_default()),
                 c.road.name.as_deref().unwrap_or_default(),
             );
             let fit = if !is_separation {
