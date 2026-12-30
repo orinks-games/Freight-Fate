@@ -11,6 +11,9 @@
 pub mod export;
 pub mod geom;
 pub mod layer;
+pub mod locomotive;
+#[cfg(test)]
+mod locomotive_tests;
 pub mod matching;
 pub mod roads;
 pub mod sample;

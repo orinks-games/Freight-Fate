@@ -5522,7 +5522,7 @@ msgid ""
 "This mile of highway is sponsored by {carrier}. The litter is not ours."
 msgstr ""
 
-#: crates/ff-core/src/data/border_yards.rs crates/ff-core/src/data/rail.rs crates/ff-core/src/sim/real_weather_alerts.rs crates/ff-core/src/sim/truck_parking.rs
+#: crates/ff-core/src/data/border_yards.rs crates/ff-core/src/sim/real_weather_alerts.rs crates/ff-core/src/sim/truck_parking.rs crates/freight-fate/src/states/driving_rest_states/rest_stop/services.rs
 msgid "id"
 msgstr ""
 
@@ -6486,152 +6486,6 @@ msgstr ""
 msgid "the District of Columbia"
 msgstr ""
 
-#: crates/ff-core/src/data/rail.rs
-msgid "freight"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs
-msgid "shared"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs crates/ff-core/src/data/world_constants.rs crates/ff-core/src/data/world_local_data.rs crates/ff-core/src/sim/real_weather_canada.rs
-msgid "read"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs crates/ff-core/src/data/world_local_data.rs crates/ff-core/src/sim/real_weather_canada.rs
-msgid "derived"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs crates/ff-core/src/data/world_constants.rs crates/ff-core/src/data/world_local_data.rs
-msgid "assumed"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs
-msgid "gates"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs crates/freight-fate/src/states/driving_core/constants.rs
-msgid "lights"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs
-msgid "passive"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs
-msgid "sounded"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs crates/ff-core/src/data/world_constants.rs crates/ff-core/src/data/world_models.rs crates/ff-core/src/models/exchange.rs
-msgid "unknown"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs
-msgid "an empty line"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs
-msgid "a line with no traffic"
-msgstr ""
-
-#. placeholders: {k}, {v}
-#: crates/ff-core/src/data/rail.rs
-msgid "{k}={v} is not a count"
-msgstr ""
-
-#. placeholders: {w}
-#: crates/ff-core/src/data/rail.rs
-msgid "{w} is not key=value"
-msgstr ""
-
-#. placeholders: {k}
-#: crates/ff-core/src/data/rail.rs
-msgid "unknown key {k}"
-msgstr ""
-
-#. placeholders: {segment}, {traffic_name}, {tracks}, {trains_day}, {trains_night}, {kind_name}, {speed_mph}, {kind_name2}
-#: crates/ff-core/src/data/rail.rs
-msgid ""
-"{segment} {traffic_name} tracks={tracks} day={trains_day} "
-"night={trains_night} trains={kind_name} mph={speed_mph} speed={kind_name2}"
-msgstr ""
-
-#. placeholders: {from_city}, {to_city}, {what}
-#: crates/ff-core/src/data/rail.rs
-msgid "{from_city} to {to_city} rail: {what}"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs
-msgid "must be an object"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs crates/ff-core/src/newspaper.rs
-msgid "line"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs
-msgid "crossings"
-msgstr ""
-
-#. placeholders: {c}
-#: crates/ff-core/src/data/rail.rs
-msgid "crossing {c} has no at_mi"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs crates/ff-core/src/sim/trains/signal.rs crates/ff-core/src/sim/trains/sim.rs
-msgid "warning"
-msgstr ""
-
-#. placeholders: {c}
-#: crates/ff-core/src/data/rail.rs
-msgid "warning {c}"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs crates/ff-core/src/input_hints.rs crates/ff-core/src/touch/recognizer.rs crates/ff-core/src/touch_holds.rs
-msgid "horn"
-msgstr ""
-
-#. placeholders: {c}
-#: crates/ff-core/src/data/rail.rs
-msgid "horn {c}"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs
-msgid "separations"
-msgstr ""
-
-#. placeholders: {text}
-#: crates/ff-core/src/data/rail.rs
-msgid "separation {text}"
-msgstr ""
-
-#. placeholders: {id}, {other}
-#: crates/ff-core/src/data/rail.rs
-msgid "separation {id}: {other} is not over or under"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs crates/ff-core/src/sim/trains/sim.rs
-msgid "beside"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs
-msgid "a stretch beside the road lacks from_mi, to_mi or offset_ft"
-msgstr ""
-
-#: crates/ff-core/src/data/rail.rs
-msgid "side"
-msgstr ""
-
-#. placeholders: {other}
-#: crates/ff-core/src/data/rail.rs
-msgid "side {other} is not left or right"
-msgstr ""
-
-#. placeholders: {text}
-#: crates/ff-core/src/data/rail.rs
-msgid "side crossing {text}"
-msgstr ""
-
 #: crates/ff-core/src/data/regions.rs crates/ff-core/src/data/world_constants.rs crates/ff-core/src/models/economy.rs crates/ff-core/src/sim/season.rs
 msgid "northeast"
 msgstr ""
@@ -7493,6 +7347,10 @@ msgstr ""
 msgid "parking not verified"
 msgstr ""
 
+#: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/data/world_models.rs crates/ff-core/src/models/exchange.rs crates/ff-core/src/sim/hos/counted_under.rs
+msgid "unknown"
+msgstr ""
+
 #: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/sim/trip_models.rs
 msgid "no truck parking"
 msgstr ""
@@ -7503,6 +7361,14 @@ msgstr ""
 
 #: crates/ff-core/src/data/world_constants.rs
 msgid "placeholder"
+msgstr ""
+
+#: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/data/world_local_data.rs
+msgid "assumed"
+msgstr ""
+
+#: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/data/world_local_data.rs crates/ff-core/src/sim/real_weather_canada.rs crates/freight-fate/src/states/driving_menu_states/drive_ref.rs
+msgid "read"
 msgstr ""
 
 #: crates/ff-core/src/data/world_constants.rs
@@ -8454,6 +8320,10 @@ msgstr ""
 msgid "{p} local approach {rid} segment exposes raw source text"
 msgstr ""
 
+#: crates/ff-core/src/data/world_local_data.rs crates/ff-core/src/sim/real_weather_canada.rs
+msgid "derived"
+msgstr ""
+
 #: crates/ff-core/src/data/world_local_data.rs
 msgid "statutory"
 msgstr ""
@@ -9171,6 +9041,10 @@ msgstr ""
 
 #: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch/table.rs
 msgid "a two-finger hold"
+msgstr ""
+
+#: crates/ff-core/src/input_hints.rs crates/ff-core/src/touch/recognizer.rs crates/ff-core/src/touch_holds.rs crates/freight-fate/src/app/ios_actions.rs
+msgid "horn"
 msgstr ""
 
 #: crates/ff-core/src/input_hints.rs crates/freight-fate/src/bindings/touch/table.rs
@@ -16294,6 +16168,10 @@ msgid "{masthead}, issue {issue}. {dates}."
 msgstr ""
 
 #: crates/ff-core/src/newspaper.rs
+msgid "line"
+msgstr ""
+
+#: crates/ff-core/src/newspaper.rs
 msgid "heading"
 msgstr ""
 
@@ -20147,6 +20025,10 @@ msgstr ""
 msgid "ran"
 msgstr ""
 
+#: crates/ff-core/src/sim/trains/signal.rs crates/ff-core/src/sim/trains/sim.rs
+msgid "warning"
+msgstr ""
+
 #: crates/ff-core/src/sim/trains/signal.rs
 msgid "occupied"
 msgstr ""
@@ -20157,6 +20039,10 @@ msgstr ""
 
 #: crates/ff-core/src/sim/trains/sim.rs
 msgid "crossing"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/sim.rs
+msgid "beside"
 msgstr ""
 
 #: crates/ff-core/src/sim/trains/train.rs
@@ -37667,6 +37553,10 @@ msgstr ""
 
 #: crates/freight-fate/src/states/driving_core/constants.rs
 msgid "school"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_core/constants.rs
+msgid "lights"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_core/constants.rs
