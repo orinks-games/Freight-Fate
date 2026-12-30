@@ -205,14 +205,15 @@ fn each_kind_of_record_is_read_the_way_the_design_says() {
         vec![
             ("ovc:b", true, Confidence::Derived),
             ("ovc:t", false, Confidence::Derived),
-            ("a:ovs:f", false, Confidence::Assumed),
             ("d:ovs:ob", true, Confidence::Derived),
         ],
         "{:#?}",
         out.rows
     );
     assert!(out.rows.iter().any(|r| r.reason.starts_with("conflict")));
-    assert!(out.unexplained.is_empty());
+    // No guess where nothing says how: the footway's track is listed.
+    let unexplained: Vec<&str> = out.unexplained.iter().map(|u| u.segment.as_str()).collect();
+    assert_eq!(unexplained, vec!["ovs:f"]);
     assert!((out.separations[0].at_mi - mile(0.52)).abs() < 0.02);
     // The two tracks are one stretch beside the road.
     assert_eq!(out.beside.len(), 1, "{:#?}", out.beside);
@@ -276,8 +277,10 @@ fn a_federal_record_naming_the_road_blocks_and_the_federal_line_wins() {
     let ids: Vec<&str> = out.crossings.iter().map(|c| c.id.as_str()).collect();
     assert_eq!(ids, vec!["fra:1"], "{:#?}", out.rows);
     assert_eq!(out.crossings[0].warning, "gates");
-    // The line the federal layer named now has a derived separation.
-    assert!(out.separations.iter().any(|s| s.id == "a:ovs:u"));
+    // The line the federal layer named now carries trains; with no bridge
+    // or tunnel and no record, nothing is guessed there: it is listed.
+    assert!(out.unexplained.iter().any(|u| u.segment == "ovs:u"));
+    assert!(!out.separations.iter().any(|s| s.id.ends_with("ovs:u")));
 }
 
 #[test]
@@ -395,15 +398,14 @@ fn version_1_1_separation_kinds_are_read_and_never_block() {
             ("ovx:tw", true, Confidence::Read),
             ("ovx:su", false, Confidence::Assumed),
             ("ovx:lvo", true, Confidence::Read),
-            ("a:ovs:ev", false, Confidence::Assumed),
         ],
         "{:#?}",
         out.rows
     );
     // No separation is derived where a record already says how.
-    assert!(!out.separations.iter().any(|s| s.id == "a:ovs:ro"));
-    let ev = out.separations.iter().find(|s| s.id == "a:ovs:ev").unwrap();
-    assert_eq!(ev.line.traffic_confidence.as_deref(), Some("high"));
+    assert!(!out.separations.iter().any(|s| s.id.ends_with("ovs:ro")));
+    // And none is guessed where nothing does.
+    assert!(out.unexplained.iter().any(|u| u.segment == "ovs:ev"));
 }
 
 fn federal_at(lon: f64, id: &str) -> Export {

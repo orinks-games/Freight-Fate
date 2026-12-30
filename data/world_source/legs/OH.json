@@ -22123,7 +22123,20 @@
             "name": "Erie County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "32.25 fra:051938C under 133 narn:382247 freight tracks=1 day=3 night=1 trains=read mph=30 speed=read op=CN",
+            "48.51 fra:928615J under 55.9 narn:381190 shared tracks=2 day=25 night=26 trains=read mph=60 speed=read op=CSXT",
+            "51.61 fra:938230V under 91 narn:383869 freight tracks=1 day=0 night=0 trains=read mph=60 speed=derived op=CSXT"
+          ],
+          "beside": [
+            "20.95 21.45 right 1944 | narn:395077 freight tracks=1 day=3 night=3 trains=derived mph=35 speed=derived op=CN",
+            "22.35 26.35 right 2057 | narn:395077 freight tracks=1 day=3 night=3 trains=derived mph=35 speed=derived op=CN | 23.09 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes": 2,
@@ -23421,7 +23434,17 @@
             "name": "Crawford County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "51.92 fra:262780A under 149.9 narn:395911 freight tracks=1 day=0 night=0 trains=read mph=15 speed=read op=WNYP"
+          ],
+          "beside": [
+            "52 52.95 left 1149 | narn:395771 freight tracks=1 day=0 night=0 trains=derived mph=15 speed=derived op=WNYP | 52.16 passive sounded; 52.32 gates sounded; 52.69 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes": 2,
@@ -102533,7 +102556,21 @@
               "reverse"
             ]
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "32.79 fra:502540H over 140.4 narn:532288 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=NS",
+            "32.84 fra:502539N over 89.5 narn:395712 freight tracks=1 day=0 night=2 trains=read mph=10 speed=read op=NS",
+            "33.29 fra:584891G under 83.5 narn:397505 freight tracks=1 day=16 night=16 trains=read mph=50 speed=read op=CSXT",
+            "33.43 fra:503760G over 83.6 narn:397489 freight tracks=1 day=1 night=1 trains=read mph=40 speed=read op=NS"
+          ],
+          "beside": [
+            "26.6 28.3 right 1984 | narn:395029 shared tracks=2 day=19 night=20 trains=derived mph=60 speed=derived op=NS | 27.3 gates sounded; 28.04 gates sounded",
+            "32.15 32.8 right 180 | narn:395032 shared tracks=2 day=19 night=19 trains=derived mph=45 speed=derived op=NS | 32.23 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "route_via": [
         {
@@ -105848,7 +105885,19 @@
             "name": "Clearfield County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "36.77 fra:051789D under 64.2 narn:414637 freight tracks=1 day=3 night=3 trains=read mph=35 speed=read op=CN",
+            "111.64 fra:148658X under 87.2 narn:392172 freight tracks=1 day=2 night=2 trains=read mph=30 speed=read op=BPRR"
+          ],
+          "beside": [
+            "111.85 112.5 right 1663 | narn:393171 freight tracks=1 day=2 night=2 trains=derived mph=30 speed=derived op=BPRR | 112.25 gates sounded",
+            "112.55 117 right 132 | narn:395762 freight tracks=1 day=1 night=1 trains=derived mph=20 speed=derived op=BPRR | 114.21 gates sounded; 114.63 lights sounded; 114.81 passive sounded; 115.03 lights sounded; 115.98 lights sounded; 116.02 lights sounded; 116.53 passive sounded; 116.55 passive sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-DE,US-KS,US-NE,US-NJ,US-PA",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "terrain": "hills",

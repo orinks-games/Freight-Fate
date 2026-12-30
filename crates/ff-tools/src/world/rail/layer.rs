@@ -279,8 +279,8 @@ pub const RAIL_SOURCE: &str = "cargo tools rail-layer over the rail export named
      tag is assumed). A crossing at grade is attached only where the record's road is the \
      leg's road at that mile; `matched` says how. From an export with no over or under \
      records (ff-rail-export), a place where the lines cross with no level crossing is a \
-     separation: `d:` where the track's bridge or tunnel says which is on top (derived), \
-     `a:` where neither does and the road is assumed to bridge the track.";
+     separation, `d:`, only where the track's bridge or tunnel says which is on top \
+     (derived); with neither, nothing is attached.";
 
 /// What each leg's layer carries in place of the whole note, which goes in
 /// the world meta once.
@@ -852,6 +852,12 @@ fn print_locomotive(dir: &Path, r: &super::locomotive::Report) {
             r.federal_linked, r.federal_unlinked, r.federal_replaced, r.raised_by_federal
         );
     }
+    if r.federal_outside_crossings + r.federal_outside_segments > 0 {
+        println!(
+            "  outside the export's squares, federal only: {} lines and {} crossings",
+            r.federal_outside_segments, r.federal_outside_crossings
+        );
+    }
     let over = r.level_on_structure.iter().filter(|l| l.1).count();
     let mut fed: Vec<_> = r.level_on_structure_federal.iter().collect();
     fed.sort();
@@ -940,6 +946,8 @@ mod check_tests {
         let dir = crate::util::repo_root().join("data").join("rail_export");
         let argv = [
             "--export".to_string(),
+            dir.join("locomotive").display().to_string(),
+            "--federal".to_string(),
             dir.display().to_string(),
             "--check".to_string(),
         ];

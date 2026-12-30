@@ -533,7 +533,14 @@ pub fn main(argv: &[String]) -> Result<i32> {
         let speed = per_arc
             .get(&ai)
             .and_then(|e| med(&e.2))
-            .or_else(|| per_sub.get(&subdiv_key(a)).and_then(|e| med(&e.2)));
+            // A line with no subdivision named shares nothing: a blank key
+            // would pool every unnamed line of every state read.
+            .or_else(|| {
+                per_sub
+                    .get(&subdiv_key(a))
+                    .filter(|_| !s(a, "SUBDIV").is_empty())
+                    .and_then(|e| med(&e.2))
+            });
         let tracks = num(a, "TRACKS").unwrap_or(0.0).max(0.0) as u32;
         let usage = refine_usage(
             &net,
@@ -725,11 +732,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
             "Rail lines and grade crossings: U.S. DOT, Bureau of Transportation Statistics, National Transportation Atlas Database (public domain). Contains information licensed under the Open Government Licence - Canada (Transport Canada, Grade Crossings Inventory)."
         },
         "generated": generated,
-        "note": "A small real sample for the trucking game's matching tests. The Locomotive map worker's export replaces it region by region.",
+        "note": "The federal rail lines and crossings near the trucking legs. Where Locomotive's export in locomotive/ holds a square whole, its map goes on top; elsewhere these stand alone.",
         "regions": regions,
         "kept_readings": [
-            {"file": "osm-railway.json", "what": "OpenStreetMap's railway tag where each record's track was looked at, and the level crossings near each Transport Canada crossing", "licence": "ODbL-1.0", "refresh": "cargo tools rail-layer --export data/rail_export --fetch-osm-railway", "read": "the file's own `read` date"},
-            {"file": "osm-way-tags.json", "what": "OpenStreetMap ref and name tags of the ways the legs near the export use", "licence": "ODbL-1.0", "refresh": "cargo tools rail-layer --export data/rail_export --fetch-way-tags", "read": "the file's own `read` date"}
+            {"file": "osm-railway.json", "what": "OpenStreetMap's railway tag where each record's track was looked at, and the level crossings near each Transport Canada crossing", "licence": "ODbL-1.0", "refresh": "cargo tools rail-layer --export data/rail_export/locomotive --federal data/rail_export --fetch-osm-railway", "read": "the file's own `read` date"},
+            {"file": "osm-way-tags.json.gz", "what": "OpenStreetMap ref and name tags of the ways the legs near the export use", "licence": "ODbL-1.0", "refresh": "cargo tools rail-layer --export data/rail_export/locomotive --federal data/rail_export --fetch-way-tags", "read": "the file's own `read` date"}
         ],
         "trim": {
             "rule": format!("segments whose line comes within {clip_m:.0} m of a trucking leg, cut to \

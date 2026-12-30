@@ -1,5 +1,5 @@
 //! The OpenStreetMap `ref` and `name` tags of the ways the legs follow,
-//! kept beside the export in `data/rail_export/osm-way-tags.json` so a run
+//! kept beside the export in `data/rail_export/osm-way-tags.json.gz` so a run
 //! needs no network. `rail-layer --fetch-way-tags` refreshes them.
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -23,7 +23,37 @@ pub fn default_way_tags() -> PathBuf {
     util::repo_root()
         .join("data")
         .join("rail_export")
-        .join("osm-way-tags.json")
+        .join("osm-way-tags.json.gz")
+}
+
+/// The text of a kept file, gunzipped when its name ends in `.gz`.
+fn read_kept(path: &Path) -> Option<String> {
+    if path.extension().is_some_and(|e| e == "gz") {
+        let bytes = std::fs::read(path).ok()?;
+        let mut text = String::new();
+        std::io::Read::read_to_string(
+            &mut flate2::read::GzDecoder::new(bytes.as_slice()),
+            &mut text,
+        )
+        .ok()?;
+        Some(text.replace("\r\n", "\n"))
+    } else {
+        util::read_text_lf(path)
+    }
+}
+
+/// Write a kept file, gzipped when its name ends in `.gz` (no time in the
+/// header, so the same tags give the same bytes).
+fn write_kept(path: &Path, text: &str) -> Result<()> {
+    if path.extension().is_some_and(|e| e == "gz") {
+        use std::io::Write;
+        let mut gz = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::best());
+        gz.write_all(text.as_bytes()).map_err(|e| e.to_string())?;
+        let bytes = gz.finish().map_err(|e| e.to_string())?;
+        std::fs::write(path, bytes).map_err(|e| format!("{}: {e}", path.display()))
+    } else {
+        util::write_text(path, text)
+    }
 }
 
 const WAY_TAGS_SOURCE: &str = "OpenStreetMap API /api/0.6/ways.json: the ref and name tags of \
@@ -31,7 +61,7 @@ const WAY_TAGS_SOURCE: &str = "OpenStreetMap API /api/0.6/ways.json: the ref and
 const WAY_TAGS_LICENCE: &str = "ODbL-1.0, © OpenStreetMap contributors";
 
 pub fn load_way_tags(path: &Path) -> BTreeMap<i64, WayTags> {
-    let Some(text) = util::read_text_lf(path) else {
+    let Some(text) = read_kept(path) else {
         return BTreeMap::new();
     };
     let Ok(v) = serde_json::from_str::<serde_json::Value>(&text) else {
@@ -65,7 +95,7 @@ pub fn load_way_tags(path: &Path) -> BTreeMap<i64, WayTags> {
 
 /// The date a kept way-tags file says its tags were read.
 pub fn way_tags_read(path: &Path) -> Option<String> {
-    let v: serde_json::Value = serde_json::from_str(&util::read_text_lf(path)?).ok()?;
+    let v: serde_json::Value = serde_json::from_str(&read_kept(path)?).ok()?;
     v.get("read")?.as_str().map(String::from)
 }
 
@@ -92,7 +122,7 @@ pub fn save_way_tags(
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
     }
-    util::write_text(path, &text)
+    write_kept(path, &text)
 }
 
 /// Fetch the tags of `ids` from the OpenStreetMap API, 100 at a time. A way

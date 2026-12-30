@@ -6,18 +6,18 @@
       "file": "osm-railway.json",
       "licence": "ODbL-1.0",
       "read": "the file's own `read` date",
-      "refresh": "cargo tools rail-layer --export data/rail_export --fetch-osm-railway",
+      "refresh": "cargo tools rail-layer --export data/rail_export/locomotive --federal data/rail_export --fetch-osm-railway",
       "what": "OpenStreetMap's railway tag where each record's track was looked at, and the level crossings near each Transport Canada crossing"
     },
     {
-      "file": "osm-way-tags.json",
+      "file": "osm-way-tags.json.gz",
       "licence": "ODbL-1.0",
       "read": "the file's own `read` date",
-      "refresh": "cargo tools rail-layer --export data/rail_export --fetch-way-tags",
+      "refresh": "cargo tools rail-layer --export data/rail_export/locomotive --federal data/rail_export --fetch-way-tags",
       "what": "OpenStreetMap ref and name tags of the ways the legs near the export use"
     }
   ],
-  "note": "A small real sample for the trucking game's matching tests. The Locomotive map worker's export replaces it region by region.",
+  "note": "The federal rail lines and crossings near the trucking legs. Where Locomotive's export in locomotive/ holds a square whole, its map goes on top; elsewhere these stand alone.",
   "regions": [
     {
       "crossings": 940,
@@ -30,12 +30,22 @@
       "verified": "2026-12-30"
     },
     {
+      "crossings": 144,
+      "file": "US-DE.jsonl.gz",
+      "id": "US-DE",
+      "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
+      "segments": 225,
+      "sha256": "c511b7f9e2883b6e85b3a80c6b6f6779ab73a97ac07b058d3441f15c1b366de0",
+      "status": "partial",
+      "verified": "2026-12-30"
+    },
+    {
       "crossings": 1590,
       "file": "US-KS.jsonl.gz",
       "id": "US-KS",
       "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
       "segments": 2040,
-      "sha256": "593957a8b21c6db679a92a96d99de5cd5d3c85bf142e97105cbc47be1a6e7c62",
+      "sha256": "7f6b25929007d8a0340e7b67742587733c8f78522c13b03d94354a4abed823ee",
       "status": "partial",
       "verified": "2026-12-30"
     },
@@ -45,7 +55,27 @@
       "id": "US-NE",
       "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
       "segments": 1109,
-      "sha256": "d71626f0033fe2dd9313c4d2bc65d7bc149d7709a9eaa0a649b065d2f33f7551",
+      "sha256": "4eaf741855697b3fac647e5ac619cd4e66b7aa6987217aef353fcef603020c09",
+      "status": "partial",
+      "verified": "2026-12-30"
+    },
+    {
+      "crossings": 637,
+      "file": "US-NJ.jsonl.gz",
+      "id": "US-NJ",
+      "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
+      "segments": 2025,
+      "sha256": "8743e5280b60c7289eac391667a3e52e46309f419937de716907966694e7f9e7",
+      "status": "partial",
+      "verified": "2026-12-30"
+    },
+    {
+      "crossings": 2081,
+      "file": "US-PA.jsonl.gz",
+      "id": "US-PA",
+      "note": "Built by cargo tools rail-export-sample from the two NTAD layers, clipped to 1000 m of a trucking leg. Not the Locomotive export: no OpenStreetMap ways, no structures, no electrification, and segment links, usage and line counts are derived.",
+      "segments": 3244,
+      "sha256": "3be99ef3982a8c33f461d24546af8e3bd82da77855c282604fd930f6591c2b00",
       "status": "partial",
       "verified": "2026-12-30"
     }
@@ -77,18 +107,18 @@
   "synthetic": false,
   "trim": {
     "arc_points": {
-      "after_cut": 20003,
-      "before_cut": 22128
+      "after_cut": 43311,
+      "before_cut": 48438
     },
     "checked_by": "cargo tools rail-layer --export data/rail_export --check (the legs it would write are byte-identical to the stored ones)",
-    "command": "cargo tools rail-export-sample --states NE,KS,SK --tc-inventory <the inventory CSV, from its url> --clip-m 1000",
+    "command": "cargo tools rail-export-sample --states NE,KS,SK,NJ,PA,DE --tc-inventory <the inventory CSV, from its url> --clip-m 1000",
     "rows_kept": {
-      "crossings": 3242,
-      "segments": 5420
+      "crossings": 6104,
+      "segments": 10914
     },
     "rows_read": {
-      "crossings": 17648,
-      "segments": 18202
+      "crossings": 31138,
+      "segments": 39485
     },
     "rule": "segments whose line comes within 1000 m of a trucking leg, cut to the stretch within 1500 m of one; crossings within 1000 m of a leg and linked to such a segment; everything else is dropped"
   }
