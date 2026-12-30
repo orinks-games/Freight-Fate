@@ -159,7 +159,9 @@ pub fn plan(
         // train was already crossing before the truck came near. A drawn
         // length, at least as long as the time left.
         let drawn = min_len + (max_len - min_len) * cars_share.clamp(0.0, 1.0);
-        let length = drawn.max(clear_at.max(0.0) * fps).min(max_len.max(clear_at * fps));
+        let length = drawn
+            .max(clear_at.max(0.0) * fps)
+            .min(max_len.max(clear_at * fps));
         (length, clear_at - length / fps)
     };
     Plan {

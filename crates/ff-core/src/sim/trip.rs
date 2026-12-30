@@ -355,6 +355,8 @@ pub struct Trip {
     /// river it is for (`sim::river_crossing`).
     pub rivers: Vec<crate::sim::river_crossing::RouteRiver>,
     pub river: crate::sim::river_crossing::RiverCrossing,
+    /// The trains on the route (`trip_trains`). Never saved.
+    pub trains: crate::sim::trip_trains::TripTrains,
     pub billboards: Vec<RoadsideCallout>,
     pub chain_law_areas: Vec<(f64, f64)>,
     pub posts: Vec<EnforcementPost>,
@@ -612,6 +614,7 @@ impl Trip {
             bridge: Default::default(),
             rivers: Vec::new(),
             river: Default::default(),
+            trains: Default::default(),
             billboards: Vec::new(),
             chain_law_areas: Vec::new(),
             posts: Vec::new(),
@@ -876,6 +879,11 @@ impl Trip {
             // 2026-11-22). Under the bypass speed the truck stops at the
             // booth anyway, so the low-speed pacing runs as usual.
             return Some("border booth");
+        }
+        if self.rail_holding() {
+            // Held for a train at a railroad crossing: the bell, the wait and
+            // the pull-away are real seconds (design: "Warning time").
+            return Some("railroad crossing");
         }
         if self.booth_stop_active {
             // All assists braking for a customs booth, all the way to the

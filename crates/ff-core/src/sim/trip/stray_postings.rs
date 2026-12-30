@@ -188,7 +188,7 @@ impl Trip {
 
     /// Whether the route is in Canada here: the design standard the rule
     /// rests on is the United States'.
-    pub(super) fn in_canada_at_mile(&self, mile: f64) -> bool {
+    pub(crate) fn in_canada_at_mile(&self, mile: f64) -> bool {
         let (leg_i, leg_start) = self.leg_at_mile(mile);
         let leg = &self.route.legs[leg_i];
         let offset = (mile - leg_start).clamp(0.0, leg.miles.max(0.0));

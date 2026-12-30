@@ -9,7 +9,9 @@
 
 use super::horn::Horn;
 use super::route::Traffic;
-use super::scene::{self, Cover, Event, EventKind, HornModel, Place, Service, Source, SourceKind, TrainFacts};
+use super::scene::{
+    self, Cover, Event, EventKind, HornModel, Place, Service, Source, SourceKind, TrainFacts,
+};
 
 pub const FT_PER_MI: f64 = 5_280.0;
 pub const FPS_PER_MPH: f64 = 5_280.0 / 3_600.0;
@@ -278,7 +280,9 @@ impl Train {
     /// Move the phase machine on from where the train now is.
     pub fn update_phase(&mut self, truck_mi: f64) {
         let near = self.distance_ft(truck_mi) <= HEARING_FT;
-        let level_s = self.clack_at_s.unwrap_or_else(|| self.track.nearest_s(truck_mi));
+        let level_s = self
+            .clack_at_s
+            .unwrap_or_else(|| self.track.nearest_s(truck_mi));
         let head_past = (self.head_s - level_s) * self.dir >= 0.0;
         let tail_past = (self.tail_s() - level_s) * self.dir >= 0.0;
         if near {

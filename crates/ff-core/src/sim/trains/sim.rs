@@ -20,9 +20,9 @@ use super::route::{Horn as HornRule, RouteRail, Warning};
 use super::scene::{
     self, BellKind, Cover, CrossingFacts, Event, EventKind, Place, SignalState, SoundScene,
 };
+use super::scene::{Source, SourceKind};
 use super::schedule::{self, Plan};
 use super::signal::{CrossingSignal, SignalEvent};
-use super::scene::{Source, SourceKind};
 use super::train::{self, Consist, Track, Train, TrainPhase, FPS_PER_MPH, FT_PER_MI, HEARING_FT};
 
 /// The "Trains" setting.
@@ -128,6 +128,8 @@ pub struct CrossingState {
     /// The crossing's `owner` in the scene, from the same counter as the
     /// trains'.
     pub owner: u32,
+    /// The truck met this crossing's train: reported once.
+    pub collided: bool,
 }
 
 /// Where the truck's axles sit behind the front bumper, feet (assumed: a
@@ -157,6 +159,9 @@ pub struct RailSim {
     pub events: Vec<RailEvent>,
     /// The route is in Canada: the horn pick follows it.
     pub canada: bool,
+    /// The next crossing draw comes up with a train, for the agent server's
+    /// staging. Every fairness rule still applies.
+    pub force_draw: bool,
 }
 
 impl RailSim {
@@ -244,7 +249,11 @@ impl RailSim {
         let track = Track {
             at_mi: record.at_mi,
             right_ft: 0.0,
-            angle_deg: if record.angle_deg > 0.0 { record.angle_deg } else { 90.0 },
+            angle_deg: if record.angle_deg > 0.0 {
+                record.angle_deg
+            } else {
+                90.0
+            },
             up_ft: 0.0,
             cover: Cover::Open,
             on_bridge: false,
@@ -342,13 +351,14 @@ impl RailSim {
             let mut rng = schedule::stream(self.seed, &record.id, input.hour);
             let chance = schedule::active_chance(&record.line, input.hour);
             let roll = rng.random();
-            let wait = schedule::STOP_MIN_S
-                + rng.random() * (schedule::STOP_MAX_S - schedule::STOP_MIN_S);
+            let wait =
+                schedule::STOP_MIN_S + rng.random() * (schedule::STOP_MAX_S - schedule::STOP_MIN_S);
             let kinds = train::consists_for(record.line.traffic);
             let consist = kinds[rng.choice_index(kinds.len())];
             let share = rng.random();
             let toward = if rng.random() < 0.5 { 1.0 } else { -1.0 };
-            if roll >= chance {
+            let forced = std::mem::take(&mut self.force_draw);
+            if roll >= chance && !forced {
                 continue;
             }
             let room = ahead_ft >= schedule::stop_need_ft(input.speed_mph);
@@ -379,13 +389,11 @@ impl RailSim {
                 let speed = schedule::line_speed(&line, consist);
                 let truck_s = ahead_ft / (input.road_mph().max(5.0) * FPS_PER_MPH);
                 let row = train::row(consist);
-                let cars = row.min_cars
-                    + (f64::from(row.max_cars - row.min_cars) * share) as u32;
+                let cars = row.min_cars + (f64::from(row.max_cars - row.min_cars) * share) as u32;
                 let plan = Plan {
                     consist,
                     speed_mph: speed,
-                    length_ft: f64::from(cars) * row.car_ft
-                        + f64::from(row.locos) * train::LOCO_FT,
+                    length_ft: f64::from(cars) * row.car_ft + f64::from(row.locos) * train::LOCO_FT,
                     arrive_s: truck_s + schedule::BEHIND_S,
                     clear_s: 0.0,
                     wait_s: 0.0,
@@ -504,7 +512,11 @@ impl RailSim {
                 // Assumed clearances: 23 feet for a road under the track,
                 // the same for the track under the road.
                 up_ft: if s.rail_over { 23.0 } else { -23.0 },
-                cover: if s.rail_over { Cover::Open } else { Cover::Below },
+                cover: if s.rail_over {
+                    Cover::Open
+                } else {
+                    Cover::Below
+                },
                 on_bridge: s.rail_over,
             };
             let id = self.new_id();
@@ -578,7 +590,9 @@ impl RailSim {
                     self.set_signal(i, SignalEvent::TrainArrives);
                     self.set_signal(i, SignalEvent::LastCarClear);
                 }
-                (CrossingSignal::Clearing, _) if self.crossings[i].in_state_s >= schedule::CLEAR_S => {
+                (CrossingSignal::Clearing, _)
+                    if self.crossings[i].in_state_s >= schedule::CLEAR_S =>
+                {
                     self.set_signal(i, SignalEvent::GatesUp);
                 }
                 _ => {}
@@ -631,7 +645,8 @@ impl RailSim {
             .train
             .and_then(|id| self.trains.iter().find(|t| t.id == id))
             .is_some_and(|t| t.covers(0.0));
-        if on_crossing && train_on {
+        if on_crossing && train_on && !self.crossings[i].collided {
+            self.crossings[i].collided = true;
             self.events.push(RailEvent::Collision { crossing: i });
         }
         if pos >= at + len_mi {
@@ -662,7 +677,13 @@ impl RailSim {
         let mut events = Vec::new();
         let truck_mph = input.speed_mph;
         for train in &mut self.trains {
-            train.sounds(input.real_dt, input.position_mi, truck_mph, &mut sources, &mut events);
+            train.sounds(
+                input.real_dt,
+                input.position_mi,
+                truck_mph,
+                &mut sources,
+                &mut events,
+            );
         }
         let entered: Vec<(usize, &'static str)> = self
             .events
@@ -822,7 +843,15 @@ impl RailSim {
             offer("crossing", c.at_mi, &c.id);
         }
         for s in &self.rail.separations {
-            offer(if s.rail_over { "rail_over" } else { "rail_under" }, s.at_mi, &s.id);
+            offer(
+                if s.rail_over {
+                    "rail_over"
+                } else {
+                    "rail_under"
+                },
+                s.at_mi,
+                &s.id,
+            );
         }
         for b in &self.rail.beside {
             let at = if position_mi > b.from_mi && position_mi < b.to_mi {

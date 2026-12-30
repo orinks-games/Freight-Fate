@@ -3,8 +3,8 @@
 //! brakes for the stop line the way the assists do.
 
 use ff_core::sim::trains::route::{
-    Horn, LineFacts, RouteBeside, RouteCrossing, RouteRail, RouteSeparation, SideCrossing,
-    Traffic, Warning,
+    Horn, LineFacts, RouteBeside, RouteCrossing, RouteRail, RouteSeparation, SideCrossing, Traffic,
+    Warning,
 };
 use ff_core::sim::trains::scene::SourceKind;
 use ff_core::sim::trains::schedule;
@@ -92,7 +92,11 @@ impl Drive {
                     -v / DT
                 } else {
                     let need = v * v / (2.0 * d);
-                    if need > 2.5 { -need } else { 0.0 }
+                    if need > 2.5 {
+                        -need
+                    } else {
+                        0.0
+                    }
                 }
             }
             _ if self.mph < self.cruise_mph => 2.0,
@@ -143,7 +147,8 @@ fn seeds_that_stop(rail: &RouteRail, mph: f64, n: i64) -> Vec<i64> {
             let mut d = Drive::new(rail.clone(), seed, mph);
             let at = rail.crossings[0].at_mi;
             d.run_to(at - 0.02, 400.0);
-            d.first(|e| matches!(e, RailEvent::MustStop { .. })).is_some()
+            d.first(|e| matches!(e, RailEvent::MustStop { .. }))
+                .is_some()
         })
         .collect()
 }
@@ -156,15 +161,21 @@ fn a_gated_crossing_stops_the_truck_with_room_and_lets_it_go() {
     for &seed in seeds.iter().take(12) {
         let mut d = Drive::new(rail.clone(), seed, 55.0);
         d.run_to(2.0, 400.0);
-        let must = d.first(|e| matches!(e, RailEvent::MustStop { .. })).unwrap();
+        let must = d
+            .first(|e| matches!(e, RailEvent::MustStop { .. }))
+            .unwrap();
         let halted = d
             .first(|e| matches!(e, RailEvent::Halted { .. }))
             .expect("the truck stops");
         let released = d
             .first(|e| matches!(e, RailEvent::Released { .. }))
             .expect("the crossing clears");
-        assert!(d.first(|e| matches!(e, RailEvent::RanSignal { .. })).is_none());
-        assert!(d.first(|e| matches!(e, RailEvent::Collision { .. })).is_none());
+        assert!(d
+            .first(|e| matches!(e, RailEvent::RanSignal { .. }))
+            .is_none());
+        assert!(d
+            .first(|e| matches!(e, RailEvent::Collision { .. }))
+            .is_none());
         assert!(halted > must);
         let wait = released - halted;
         assert!(
@@ -186,8 +197,14 @@ fn the_bell_rings_twenty_seconds_before_the_train() {
     for seed in seeds_that_stop(&rail, 55.0, 300) {
         let mut d = Drive::new(rail.clone(), seed, 55.0);
         d.run_to(2.0, 400.0);
-        let warning = d.signal_log.iter().find(|(_, s)| *s == CrossingSignal::Warning);
-        let occupied = d.signal_log.iter().find(|(_, s)| *s == CrossingSignal::Occupied);
+        let warning = d
+            .signal_log
+            .iter()
+            .find(|(_, s)| *s == CrossingSignal::Warning);
+        let occupied = d
+            .signal_log
+            .iter()
+            .find(|(_, s)| *s == CrossingSignal::Occupied);
         if let (Some((w, _)), Some((o, _))) = (warning, occupied) {
             assert!(o - w >= 20.0, "seed {seed}: {:.1} s of warning", o - w);
         } else {
@@ -205,10 +222,13 @@ fn a_truck_too_close_to_stop_is_never_stopped() {
         let mut d = Drive::new(rail.clone(), seed, 60.0);
         d.run_to(0.2, 30.0);
         assert!(
-            d.first(|e| matches!(e, RailEvent::MustStop { .. })).is_none(),
+            d.first(|e| matches!(e, RailEvent::MustStop { .. }))
+                .is_none(),
             "seed {seed}"
         );
-        assert!(d.first(|e| matches!(e, RailEvent::Collision { .. })).is_none());
+        assert!(d
+            .first(|e| matches!(e, RailEvent::Collision { .. }))
+            .is_none());
     }
 }
 
@@ -219,7 +239,10 @@ fn the_chance_never_passes_twelve_in_a_hundred() {
     let stops = seeds_that_stop(&rail, 55.0, n).len() as f64;
     let share = stops / n as f64;
     assert!(share <= 0.12 + 0.025, "{share}");
-    assert!(share >= 0.12 - 0.04, "{share}: the cap is reached on a busy line");
+    assert!(
+        share >= 0.12 - 0.04,
+        "{share}: the cap is reached on a busy line"
+    );
 
     let mut quiet = rail.clone();
     quiet.crossings[0].line.trains_day = 1.0;
@@ -232,8 +255,12 @@ fn the_chance_never_passes_twelve_in_a_hundred() {
 fn two_stops_are_ten_minutes_apart() {
     let mut rail = gated(1.0);
     for k in 1..12 {
-        rail.crossings
-            .push(crossing(1.0 + f64::from(k) * 0.6, &format!("test:{k}"), Warning::Gates, Horn::Sounded));
+        rail.crossings.push(crossing(
+            1.0 + f64::from(k) * 0.6,
+            &format!("test:{k}"),
+            Warning::Gates,
+            Horn::Sounded,
+        ));
     }
     for seed in 0..80 {
         let mut d = Drive::new(rail.clone(), seed, 50.0);
@@ -245,7 +272,10 @@ fn two_stops_are_ten_minutes_apart() {
             .map(|(t, _)| *t)
             .collect();
         for w in stops.windows(2) {
-            assert!(w[1] - w[0] >= schedule::STOP_SPACING_S, "seed {seed}: {stops:?}");
+            assert!(
+                w[1] - w[0] >= schedule::STOP_SPACING_S,
+                "seed {seed}: {stops:?}"
+            );
         }
     }
 }
@@ -258,19 +288,29 @@ fn no_stop_near_a_booth_a_scale_or_with_a_vehicle_in_between() {
         let mut d = Drive::new(rail.clone(), seed, 55.0);
         d.enforcement_near = true;
         d.run_to(2.0, 400.0);
-        assert!(d.first(|e| matches!(e, RailEvent::MustStop { .. })).is_none());
+        assert!(d
+            .first(|e| matches!(e, RailEvent::MustStop { .. }))
+            .is_none());
 
         let mut d = Drive::new(rail.clone(), seed, 55.0);
         d.vehicle_ahead_mi = Some(1.45);
         d.run_to(2.0, 400.0);
-        assert!(d.first(|e| matches!(e, RailEvent::MustStop { .. })).is_none());
+        assert!(d
+            .first(|e| matches!(e, RailEvent::MustStop { .. }))
+            .is_none());
 
         let mut d = Drive::new(rail.clone(), seed, 55.0);
         d.mode = TrainsMode::SoundsOnly;
         d.run_to(2.0, 400.0);
-        assert!(d.first(|e| matches!(e, RailEvent::MustStop { .. })).is_none());
-        assert!(d.first(|e| matches!(e, RailEvent::RanSignal { .. })).is_none());
-        assert!(d.first(|e| matches!(e, RailEvent::Collision { .. })).is_none());
+        assert!(d
+            .first(|e| matches!(e, RailEvent::MustStop { .. }))
+            .is_none());
+        assert!(d
+            .first(|e| matches!(e, RailEvent::RanSignal { .. }))
+            .is_none());
+        assert!(d
+            .first(|e| matches!(e, RailEvent::Collision { .. }))
+            .is_none());
     }
 }
 
@@ -287,8 +327,15 @@ fn a_train_that_waits_for_the_truck_crosses_after_it() {
     while d.t < passed_at + 60.0 {
         d.step();
     }
-    let occupied = d.signal_log.iter().find(|(_, s)| *s == CrossingSignal::Occupied);
-    assert!(occupied.is_some_and(|(t, _)| *t > passed_at), "{:?}", d.signal_log);
+    let occupied = d
+        .signal_log
+        .iter()
+        .find(|(_, s)| *s == CrossingSignal::Occupied);
+    assert!(
+        occupied.is_some_and(|(t, _)| *t > passed_at),
+        "{:?}",
+        d.signal_log
+    );
 }
 
 #[test]
@@ -367,13 +414,20 @@ fn driving_through_an_active_crossing_draws_the_citation() {
     let mut d = Drive::new(rail, seed, 55.0);
     d.drive_through = true;
     d.run_to(1.6, 400.0);
-    assert!(d.first(|e| matches!(e, RailEvent::RanSignal { .. })).is_some());
+    assert!(d
+        .first(|e| matches!(e, RailEvent::RanSignal { .. }))
+        .is_some());
 }
 
 #[test]
 fn a_passive_crossing_has_the_horn_and_no_bell() {
     let rail = RouteRail {
-        crossings: vec![crossing(1.5, "test:passive", Warning::Passive, Horn::Sounded)],
+        crossings: vec![crossing(
+            1.5,
+            "test:passive",
+            Warning::Passive,
+            Horn::Sounded,
+        )],
         ..Default::default()
     };
     let (mut bell, mut horn) = (false, false);
@@ -397,7 +451,10 @@ fn the_same_seed_draws_the_same_trains() {
         let mut d = Drive::new(rail.clone(), seed, 55.0);
         d.hour = hour;
         d.run_to(2.0, 400.0);
-        d.log.iter().map(|(t, e)| format!("{t:.2} {e:?}")).collect::<Vec<_>>()
+        d.log
+            .iter()
+            .map(|(t, e)| format!("{t:.2} {e:?}"))
+            .collect::<Vec<_>>()
     };
     for seed in 0..20 {
         assert_eq!(run(seed, 12.0), run(seed, 12.0));
@@ -418,7 +475,11 @@ fn placing_the_truck_idles_every_crossing() {
     d.sim.place(1.45, 0.0);
     assert!(!d.sim.holding());
     assert!(d.sim.trains.is_empty());
-    assert!(d.sim.crossings.iter().all(|c| c.signal == CrossingSignal::Idle));
+    assert!(d
+        .sim
+        .crossings
+        .iter()
+        .all(|c| c.signal == CrossingSignal::Idle));
     // And the crossing a quarter mile on is not drawn again.
     let mut d2 = Drive {
         pos_mi: 1.45,
@@ -427,7 +488,9 @@ fn placing_the_truck_idles_every_crossing() {
     };
     d2.sim.place(1.45, 0.0);
     d2.run_to(1.6, 100.0);
-    assert!(d2.first(|e| matches!(e, RailEvent::MustStop { .. })).is_none());
+    assert!(d2
+        .first(|e| matches!(e, RailEvent::MustStop { .. }))
+        .is_none());
 }
 
 #[test]
@@ -463,7 +526,6 @@ fn a_tick_with_a_train_in_hearing_is_cheap() {
     // Debug builds are slow; the release figure is in the report.
     assert!(per_ms < 1.0, "{per_ms} ms a tick");
 }
-
 
 #[test]
 fn the_scene_keeps_its_limits_and_names_each_owner() {
