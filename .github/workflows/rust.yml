@@ -2,7 +2,7 @@
 #
 # Windows clippy runs here so PR CI and direct pushes catch `cfg(windows)`
 # lints. The full suite, slow tests and clippy included, is the Tests
-# workflow (tests.yml): each night on dev and feat/career-2.0, and on request. The Career 1.9
+# workflow (tests.yml): each night on dev and feat/career-2.1, and on request. The Career 1.9
 # snapshot (build-career-1.9.yml) builds and packages only. Local and cloud
 # sessions run the full suite before a PR is ready.
 #
@@ -27,7 +27,7 @@ on:
   push:
     # Alongside main and dev, the Rust release lines take direct pushes instead
     # of PRs, so each needs its own entry for this CI to run.
-    branches: [main, dev, feat/career-1.9, feat/career-2.0, feat/rust-port]
+    branches: [main, dev, feat/career-1.9, feat/career-2.1, feat/rust-port]
     # A release tag runs everything below plus the macOS tests. GitHub does
     # not apply the path filter to a tag push, so a tag always runs.
     tags: ["v*"]
@@ -53,7 +53,7 @@ on:
       # with the spoken text in crates/ by `cargo tools l10n-extract`.
       - "lang/**"
   pull_request:
-    branches: [main, dev, feat/career-1.9, feat/career-2.0]
+    branches: [main, dev, feat/career-1.9, feat/career-2.1]
     # Keep in step with the push list.
     paths:
       - "crates/**"
