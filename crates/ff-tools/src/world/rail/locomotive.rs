@@ -254,6 +254,9 @@ pub struct Report {
     /// `unknown` lines given trains because a federal record on them counts
     /// trains.
     pub raised_by_federal: usize,
+    /// Tracks no federal row counts and no federal line in service runs
+    /// with: no trains, on Locomotive's word alone.
+    pub locomotive_alone: usize,
     /// 1.3.0: level crossings with a DOT number, with a warning the tags
     /// settle, and with an OpenStreetMap node.
     pub dot_numbers: usize,

@@ -124,6 +124,20 @@ The same check found wrong traffic tags on 4 of 88 lines sampled worldwide,
 for example a busy shared line tagged passenger only. Traffic from map
 tags is stored as assumed, never as read.
 
+No train runs on Locomotive's word alone (director, 2026-12-30). Its
+1.4.0 notes say that much of its "verified" freight rests on an operator's
+statement about its whole network. A Locomotive track is treated as a
+federal line outside the squares is:
+
+- a federal row counts it: its read or derived trains;
+- no counted row, but a federal line in service runs with it: the class
+  count, assumed, which never makes a crossing block;
+- neither: no trains, with the reason `locomotive_traffic_alone`, counted in
+  the layer's meta.
+
+A traffic, state or basis word the reader does not know runs no trains and
+does not fail the read.
+
 About a quarter of the sample's crossings are on lines whose traffic is
 `unknown`, and another quarter are out of use. A third of its segments are
 `unknown`.

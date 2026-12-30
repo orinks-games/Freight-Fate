@@ -571,3 +571,34 @@ fn an_unknown_status_word_runs_no_trains_and_does_not_fail_the_read() {
     assert_eq!(seg("ovs:ba").traffic, Traffic::Freight);
     assert_eq!(seg("ovs:ba").traffic_kind, Confidence::Assumed);
 }
+
+/// A Locomotive track runs trains only where the federal layer speaks for
+/// it (director, 2026-12-30): a federal row counts it, or a federal line in
+/// service runs with it. Otherwise no trains, whatever Locomotive's
+/// traffic word says, and the reason is named.
+#[test]
+fn a_locomotive_track_runs_no_trains_on_its_own_word() {
+    let segments = vec![
+        across("alone", 0.52, "freight"),
+        across("counted", 0.56, "freight"),
+        across("withfed", 0.58, "freight"),
+    ];
+    let dir = tempfile::tempdir().unwrap();
+    write_export(dir.path(), "1.3.0", &segments, &[]);
+    let (mut export, mut report) = read_locomotive(dir.path()).unwrap();
+    let mut fed = federal_at(0.56, "fra:c");
+    let line = json!({"t":"segment","id":"narn:1","region":"US-ZZ",
+        "line":[[0.49,0.58],[0.51,0.58]],"traffic":"freight","usage":"main","tracks":1,
+        "source":{"key":"narn","id":"1"},"verified":"2026-10-09","confidence":"read",
+        "licence":"public-domain"});
+    read_region("US-ZZ", &line.to_string(), &mut fed);
+    add_federal(&mut export, &fed, &mut report);
+    let seg = |id: &str| &export.segments[export.segment_index[id]];
+    assert_eq!(
+        seg("ovs:alone").heritage.as_deref(),
+        Some(super::federal_link::LOCOMOTIVE_ALONE)
+    );
+    assert_eq!(seg("ovs:counted").heritage, None);
+    assert_eq!(seg("ovs:withfed").heritage, None);
+    assert_eq!(report.locomotive_alone, 1);
+}

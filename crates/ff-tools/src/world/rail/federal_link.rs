@@ -9,6 +9,13 @@ use super::geom::{crossing_angle, dist, heading, nearest_on, Plane};
 use super::locomotive::{Report, LINK_M, SAME_CROSSING_M, SAME_LINE_DEG, SAME_LINE_M};
 use crate::world::layers::Grid;
 
+/// The reason a Locomotive line runs no trains: no federal row counts it and
+/// it runs with no federal line in service, so only Locomotive's traffic
+/// word says trains run (director, 2026-12-30, after Locomotive's 1.4.0
+/// warned that much of its "verified" freight rests on an operator's
+/// statement about its whole network).
+pub const LOCOMOTIVE_ALONE: &str = "locomotive_traffic_alone";
+
 /// Bring in what the federal layers know, from a `rail-road-export/1`
 /// folder built from them (`rail-export-sample`):
 ///
@@ -25,12 +32,19 @@ pub fn add_federal(into: &mut Export, federal: &Export, report: &mut Report) {
     // a spur beside a heritage line that takes the federal traffic runs no
     // trains either.
     let mut runs_with: Vec<(usize, usize)> = Vec::new();
+    // Tracks the federal layer speaks for: a federal line in service runs
+    // with it (the class count, assumed, where no row counts the line), or
+    // a federal row on it counts trains.
+    let mut federal_basis: HashSet<usize> = HashSet::new();
     let mut heritage_lines: HashMap<usize, String> = HashMap::new();
     for (si, seg) in into.segments.iter_mut().enumerate() {
         let Some(fi) = same_line(seg, federal, &fed_grid) else {
             continue;
         };
         runs_with.push((si, fi));
+        if federal.segments[fi].traffic.carries_trains() {
+            federal_basis.insert(si);
+        }
         if let Some(h) = &seg.heritage {
             heritage_lines.entry(fi).or_insert_with(|| h.clone());
         }
@@ -103,6 +117,9 @@ pub fn add_federal(into: &mut Export, federal: &Export, report: &mut Report) {
             .trains_per_day
             .as_ref()
             .is_some_and(|t| t.day.unwrap_or(0.0) + t.night.unwrap_or(0.0) > 0.0);
+        if fed_trains {
+            federal_basis.insert(si);
+        }
         let seg = &mut into.segments[si];
         if c.position == Position::AtGrade && fed_trains && seg.traffic == Traffic::Uncertain {
             seg.traffic = Traffic::Freight;
@@ -187,7 +204,25 @@ pub fn add_federal(into: &mut Export, federal: &Export, report: &mut Report) {
                 fc.segment = theirs.clone();
             }
         }
+        // The map's level crossing's own track is the row's track too.
+        let counts = fc
+            .trains_per_day
+            .as_ref()
+            .is_some_and(|t| t.day.unwrap_or(0.0) + t.night.unwrap_or(0.0) > 0.0);
+        if let Some(&ti) = into.segment_index.get(&into.crossings[i].segment) {
+            if counts {
+                federal_basis.insert(ti);
+            }
+        }
         fc.map = Some(side);
+    }
+    // A track the federal layer does not speak for runs no trains on
+    // Locomotive's word alone.
+    for (si, seg) in into.segments.iter_mut().enumerate() {
+        if !federal_basis.contains(&si) && seg.traffic.carries_trains() && seg.heritage.is_none() {
+            seg.heritage = Some(LOCOMOTIVE_ALONE.to_string());
+            report.locomotive_alone += 1;
+        }
     }
     let before = into.crossings.len();
     // A federal record replaces a Locomotive level record at its place;

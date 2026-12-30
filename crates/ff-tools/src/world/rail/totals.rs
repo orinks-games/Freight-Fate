@@ -26,6 +26,11 @@ pub struct Totals {
     /// Distinct lines written, and those whose train counts are assumed.
     pub lines: BTreeSet<String>,
     pub assumed_lines: BTreeSet<String>,
+    /// Locomotive lines with no train because only Locomotive's word says
+    /// trains run (`locomotive_traffic_alone`), and the records on them:
+    /// `(lines, separations, beside)`.
+    pub locomotive_alone: BTreeSet<String>,
+    pub locomotive_alone_records: (usize, usize),
 }
 
 impl Totals {
@@ -89,7 +94,15 @@ impl Totals {
             .map(|x| &x.line)
             .chain(r.separations.iter().map(|x| &x.line))
             .chain(r.beside.iter().map(|x| &x.line));
+        let alone = |l: &super::matching::LineOut| {
+            l.conflict.as_deref() == Some(super::federal_link::LOCOMOTIVE_ALONE)
+        };
+        self.locomotive_alone_records.0 += r.separations.iter().filter(|x| alone(&x.line)).count();
+        self.locomotive_alone_records.1 += r.beside.iter().filter(|x| alone(&x.line)).count();
         for l in all {
+            if alone(l) {
+                self.locomotive_alone.insert(l.segment.clone());
+            }
             self.lines.insert(l.segment.clone());
             if l.trains_kind == Confidence::Assumed {
                 self.assumed_lines.insert(l.segment.clone());

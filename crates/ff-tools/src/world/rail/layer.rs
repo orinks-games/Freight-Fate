@@ -823,6 +823,16 @@ pub fn main(argv: &[String]) -> Result<i32> {
         "assumed_line_share",
         Value::from(round(totals.assumed_line_share(), 3)),
     );
+    meta.insert(
+        "locomotive_traffic_alone",
+        Value::from(format!(
+            "{} Locomotive lines run no trains: no federal row counts them and no federal line \
+             in service runs with them ({} separations, {} stretches beside)",
+            totals.locomotive_alone.len(),
+            totals.locomotive_alone_records.0,
+            totals.locomotive_alone_records.1
+        )),
+    );
     meta.insert("source", Value::from(RAIL_SOURCE));
     if !credits.is_empty() {
         credits.dedup();
