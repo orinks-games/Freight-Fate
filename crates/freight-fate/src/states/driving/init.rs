@@ -624,6 +624,7 @@ impl DrivingState {
             rail_stop_brake: 0.0,
             rail_assist_held: false,
             rail_pull_away: false,
+            train_sounds_audible: false,
             booth_close_up: false,
             chain_stop_areas_done: HashSet::new(),
             chain_set: Default::default(),

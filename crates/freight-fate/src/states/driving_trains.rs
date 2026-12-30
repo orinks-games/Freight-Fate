@@ -38,19 +38,15 @@ impl DrivingState {
         }
     }
 
-    /// Whether crossing `crossing`'s own sounds can warn the driver, so that
-    /// quiet and urgent-only speech may leave the warning to them. They
-    /// cannot when this build has no train sounds, when Trains volume, the
-    /// master volume or the sound device gives silence, or when the
-    /// crossing has neither a bell nor a sounded horn.
+    /// Whether the crossing's own sounds carry its warning, so Quiet and
+    /// Urgent only speech can leave the call to them. Only when the train
+    /// sounds have said, this drive, that they can be heard, both volumes
+    /// are up, and the crossing has a bell or a sounded horn. Silence is
+    /// never the default.
     pub(crate) fn crossing_sounds_carry(&self, ctx: &GameContext, crossing: usize) -> bool {
-        if ff_core::sound_catalog::entry_by_name("Crossing bell").is_none() {
-            return false;
-        }
-        if ctx.settings.trains_volume <= 0.0
+        if !self.train_sounds_audible
+            || ctx.settings.trains_volume <= 0.0
             || ctx.settings.master_volume <= 0.0
-            || !ctx.audio.enabled()
-            || ctx.audio.master_volume() <= 0.0
         {
             return false;
         }
@@ -176,9 +172,13 @@ impl DrivingState {
         }
         self.rail_stop_brake = 0.0;
         if speed <= 3.0 {
-            // Stopped short: close up at a crawl.
+            // Stopped short: close up at a crawl when speed control is
+            // armed, as a red light's assist does; without it the pedal is
+            // the driver's.
             truck.brake = 0.0;
-            truck.throttle = truck.throttle.max(LINE_CLOSE_UP_THROTTLE);
+            if self.speed_control_armed {
+                truck.throttle = truck.throttle.max(LINE_CLOSE_UP_THROTTLE);
+            }
         } else {
             // Coasting in: no throttle toward a crossing that is active.
             truck.throttle = 0.0;
@@ -186,10 +186,16 @@ impl DrivingState {
     }
 
     /// After the crossing clears: roll until speed control can pick the
-    /// truck up again, then hand back.
+    /// truck up again, then hand back. With no speed control armed the
+    /// truck waits for the driver's pedal, as after a red light's green:
+    /// a crawl that handed back at walking pace left it creeping to a stop
+    /// with nobody driving (reviewer's drive, 2026-12-30).
     fn rail_pull_away_step(&mut self, ctx: &mut GameContext) {
         let truck = &self.trip.truck;
-        if !self.rail_stop_is_assisted(ctx) || truck.speed_mph() >= keeper_pickup_mph(truck) {
+        if !self.speed_control_armed
+            || !self.rail_stop_is_assisted(ctx)
+            || truck.speed_mph() >= keeper_pickup_mph(truck)
+        {
             self.rail_pull_away = false;
             self.rail_assist_held = false;
             return;
@@ -205,6 +211,7 @@ impl DrivingState {
         self.rail_stop_brake = 0.0;
         self.rail_assist_held = false;
         self.rail_pull_away = false;
+        self.train_sounds_audible = false;
     }
 
     /// The agent server's STATE entry: the setting, the truck at the
@@ -226,14 +233,22 @@ impl DrivingState {
             format!("{} {} at mile {:.2}", n.kind, n.id, n.at_mi)
         });
         format!(
-            "{} (crossing {} {}, {}, trains [{}], next {next}, sources {}, last draw {})",
+            "{} (crossing {} {}, {}, trains [{}], next {next}, sources {}, last draw {}, sounds {})",
             status.approach,
             status.crossing_id.as_deref().unwrap_or("none"),
             status.crossing_signal,
             status.activation,
             trains.join("; "),
             status.sources,
-            status.last_draw
+            status.last_draw,
+            if self.train_sounds_audible {
+                "audible"
+            } else {
+                "not audible, calls spoken"
+            }
         )
     }
 }
+
+#[cfg(test)]
+mod tests;

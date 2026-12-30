@@ -381,6 +381,11 @@ pub struct DrivingState {
     pub rail_assist_held: bool,
     /// The crossing cleared: roll until speed control picks the truck up.
     pub rail_pull_away: bool,
+    /// The train sounds told the drive, this drive, that their output can
+    /// be heard: only then is a crossing's warning left to its bell and
+    /// horn. Set each frame by `update_train_sounds`; false at every start,
+    /// resume and staging, so the call is spoken until the sounds say so.
+    pub(crate) train_sounds_audible: bool,
     /// Chain-law areas the chain-up stop has handled, declined or had
     /// cancelled: never retried.
     pub chain_stop_areas_done: HashSet<usize>,
