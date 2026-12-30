@@ -5119,7 +5119,15 @@
             "name": "Adams County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "72.43 fra:431299L over 97.2 narn:455337 freight tracks=1 day=1 night=1 trains=read mph=20 speed=read op=NTZR",
+            "73.09 fra:431300D under 74.5 narn:455336 freight tracks=1 day=1 night=1 trains=read mph=20 speed=read op=NTZR"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AL,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SC,US-SD,US-TN,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes": 1,
@@ -10642,6 +10650,28 @@
             "deck_read_share": 0.807,
             "deck_source": "National Bridge Inventory, NTAD feature service (Bureau of Transportation Statistics, https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0), accessed 2026-11-22; codes per the FHWA Recording and Coding Guide for the Structure Inventory and Appraisal of the Nation's Bridges (1995, https://www.fhwa.dot.gov/bridge/mtguide.pdf): Item 5A record type (page 2), Item 43B structure type (page 24), Items 45, 48 and 49 spans and lengths (pages 26 to 28), Item 107 deck structure type and Item 108A wearing surface (page 70). A structure's deck= is READ: open_grating is Item 107 code 3; concrete is 107 code 1 or 2 under 108A 0 to 4; asphalt is 108A code 6; other is anything else. Which record belongs to which structure is DERIVED: a record carried on the structure whose point projects within 60 m of the archived road, inside the structure or within 0.02 mi of its ends, with an Item 49 length within 0.05 mi of the structure's measured span; the best length fit wins, then the nearer point. nbi= is the record's state FIPS and structure number. grate=from:to on a movable open grating (43B 15, 16 or 17) is DERIVED: Item 45 spans times Item 48, centred on the structure (NBI's point may be the bridge's beginning, Item 16, page 8), clipped to it. A structure with no tag matched no record."
           }
+        },
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 135.8,
+              "id": "fra:340235X",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 73.6,
+              "road": "US49 / 25TH AVENUE/US HWY 4",
+              "line": "narn:476832 shared tracks=1 day=4 night=2 trains=read mph=45 speed=read passenger=4 passenger_kind=read op=CSXT",
+              "matched": "ref US-49"
+            }
+          ],
+          "separations": [
+            "131.37 fra:305195K under 79.9 narn:475771 freight tracks=1 day=3 night=2 trains=read mph=49 speed=read op=CPKC"
+          ],
+          "beside": [
+            "131.6 135.65 right 825 | narn:475768 freight tracks=1 day=3 night=2 trains=derived mph=49 speed=derived op=CPKC | 131.76 gates sounded; 132.64 passive sounded; 133.08 passive sounded; 133.4 gates sounded; 134.36 gates sounded; 134.79 gates sounded; 135.05 gates sounded; 135.52 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AL,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SC,US-SD,US-TN,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "stops": [
@@ -20987,7 +21017,43 @@
             "name": "Forrest County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 125.29,
+              "id": "fra:725609T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 142.0,
+              "road": "CS / SOUTHERN AVE",
+              "line": "narn:475813 shared tracks=1 day=7 night=5 trains=read mph=60 speed=read passenger=2 passenger_kind=read op=NS",
+              "matched": "name SOUTHERN AVE, the road the leg's archived line follows here for 100 m (road_followed)"
+            },
+            {
+              "at_mi": 125.52,
+              "id": "fra:725597B",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 45.4,
+              "road": "NONE / RONIE STREET",
+              "line": "narn:475814 shared tracks=1 day=7 night=5 trains=read mph=79 speed=read passenger=2 passenger_kind=read op=NS",
+              "matched": "name RONIE ST, the road the leg's archived line follows here for 205 m (road_followed)"
+            }
+          ],
+          "separations": [
+            "60.26 fra:725676M over 66.8 narn:475449 out_of_use tracks=1 day=0 night=0 trains=derived mph=10 speed=derived conflict=osm_way_106780223_railway_disused op=NS",
+            "122.31 fra:725615W over 69.2 narn:475837 shared tracks=1 day=7 night=5 trains=read mph=60 speed=read passenger=2 passenger_kind=read op=NS"
+          ],
+          "beside": [
+            "59.35 59.95 left 1869 | narn:475805 shared tracks=1 day=6 night=5 trains=derived mph=79 speed=derived passenger=2 passenger_kind=read op=NS",
+            "121 121.9 left 1857 | narn:475837 shared tracks=1 day=7 night=5 trains=derived mph=60 speed=derived passenger=2 passenger_kind=read op=NS",
+            "122.7 124.35 right 1459 | narn:476278 shared tracks=1 day=7 night=5 trains=derived mph=79 speed=derived passenger=2 passenger_kind=read op=NS | 122.83 gates sounded; 124.23 gates sounded",
+            "124.65 125.15 right 573 | narn:476278 shared tracks=1 day=7 night=5 trains=derived mph=79 speed=derived passenger=2 passenger_kind=read op=NS | 124.81 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AL,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SC,US-SD,US-TN,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes": 2,
@@ -39267,7 +39333,15 @@
             "name": "Adams County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "95.43 fra:431299L over 96.9 narn:455337 freight tracks=1 day=1 night=1 trains=read mph=20 speed=read op=NTZR",
+            "96.09 fra:431300D under 74.7 narn:455336 freight tracks=1 day=1 night=1 trains=read mph=20 speed=read op=NTZR"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AL,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SC,US-SD,US-TN,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes": 2,
@@ -40670,7 +40744,20 @@
             "osm": "way/27884167 way/118154057 way/172808840 way/172808841",
             "source": "Name read from the name of way 27884167, a bridge's name; span derived by projecting its ways (way/27884167 way/118154057 way/172808840 way/172808841) onto the leg's archived road, rescaled to leg miles (over the length bar, 3707 ft); water derived from a waterway or coastline the bridge ways cross. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "74.15 fra:302707P under 108.8 narn:453156 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=CPKC",
+            "75.01 fra:302705B under 137 narn:463301 freight tracks=1 day=7 night=6 trains=read mph=59 speed=read op=CPKC",
+            "76.65 fra:302396R under 105.4 narn:456605 freight tracks=1 day=7 night=6 trains=read mph=59 speed=read op=CPKC"
+          ],
+          "beside": [
+            "75.25 76.8 left 1003 | narn:456605 freight tracks=1 day=7 night=6 trains=derived mph=59 speed=derived op=CPKC | 76.64 gates quiet_zone; 76.71 gates quiet_zone",
+            "76.95 77.6 left 54 | narn:463045 freight tracks=1 day=1 night=1 trains=derived mph=10 speed=derived op=VSOR | 77.11 passive sounded; 77.25 passive sounded; 77.32 passive sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AL,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-IL,US-IN,US-KS,US-KY,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NY,US-OH,US-OK,US-PA,US-RI,US-SC,US-SD,US-TN,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "stops": [
         {

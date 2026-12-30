@@ -37,6 +37,7 @@ pub mod sample;
 pub mod settle;
 #[cfg(test)]
 mod settle_tests;
+pub mod stops;
 pub mod tc;
 #[cfg(test)]
 mod tests;

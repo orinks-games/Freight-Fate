@@ -379,3 +379,70 @@ fn a_bridge_on_another_road_leaves_the_crossing_standing() {
     let r = rail("tulsa_ok_us", "bartlesville_ok_us");
     assert!(trains_at(r, "fra:413357G").is_none(), "{:?}", r.crossings);
 }
+
+/// Stops sit at the crossing (director, 2026-12-30): at the map's level
+/// crossing node on the same pass of the line. Vincennes to Evansville's
+/// US 41 crossing (fra:539796S) moves to its node at mile 48.12; Presque
+/// Isle (fra:051068D), which the Madawaska to Bangor line passes twice,
+/// keeps one stop on its first pass; Kalamazoo (fra:544052V) stays at the
+/// East Kalamazoo Avenue node.
+#[test]
+fn stops_sit_at_the_crossing_node() {
+    for (a, b, id, mi) in [
+        ("vincennes_in_us", "evansville_in_us", "fra:539796S", 48.12),
+        ("madawaska_me_us", "bangor_me_us", "fra:051068D", 58.97),
+        ("jackson_mi_us", "kalamazoo_mi_us", "fra:544052V", 65.14),
+    ] {
+        let r = rail(a, b);
+        let at: Vec<f64> = r
+            .crossings
+            .iter()
+            .filter(|c| c.id == id)
+            .map(|c| c.at_mi)
+            .collect();
+        assert_eq!(at.len(), 1, "{a} {b} {id}: {at:?}");
+        assert!((at[0] - mi).abs() < 0.006, "{a} {b} {id}: {at:?}");
+    }
+}
+
+/// Batch 4. NC 43 Business (Grand Avenue) in Rocky Mount crosses CSX's
+/// main at grade with gates, 21 trains a day.
+#[test]
+fn batch_4_rocky_mount_grand_avenue_crossing_blocks() {
+    let r = rail("rocky_mount_nc_us", "raleigh_nc_us");
+    let c = r
+        .crossings
+        .iter()
+        .find(|c| c.id == "fra:630082X")
+        .expect("fra:630082X");
+    assert!((c.at_mi - 1.22).abs() < 0.2, "{c:?}");
+    assert_eq!(c.line.trains_day + c.line.trains_night, 21.0);
+    assert_eq!(c.line.operator, "CSXT");
+}
+
+/// Batch 4. Norfolk Southern passes under the road at fra:723530M on the
+/// way into Valdosta: a bridge, and nothing blocks there.
+#[test]
+fn batch_4_norfolk_southern_passes_under_the_road_at_valdosta() {
+    let r = rail("albany_ga_us", "valdosta_ga_us");
+    let s = r
+        .separations
+        .iter()
+        .find(|s| s.id == "fra:723530M")
+        .expect("fra:723530M");
+    assert!((s.at_mi - 80.01).abs() < 0.2 && !s.rail_over, "{s:?}");
+    assert!(r.crossings.iter().all(|c| (c.at_mi - s.at_mi).abs() > 0.05));
+}
+
+/// Batch 4. Norfolk Southern runs beside the road for four and a half
+/// miles out of Americus; a line beside the road never blocks.
+#[test]
+fn batch_4_norfolk_southern_beside_the_road_out_of_americus() {
+    let r = rail("americus_ga_us", "albany_ga_us");
+    let b = r
+        .beside
+        .iter()
+        .find(|b| b.from_mi < 6.5 && b.to_mi > 10.0 && b.line.operator == "NS")
+        .unwrap_or_else(|| panic!("{:?}", r.beside));
+    assert!(b.line.trains_day + b.line.trains_night > 0.0);
+}

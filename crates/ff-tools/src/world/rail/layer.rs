@@ -387,6 +387,8 @@ pub fn main(argv: &[String]) -> Result<i32> {
     let mut totals = Totals::default();
     let mut no_archive = 0;
     let mut results: BTreeMap<String, LegRail> = BTreeMap::new();
+    // Each leg's line, kept to place stops at their nodes (`stops.rs`).
+    let mut routes: BTreeMap<String, Route> = BTreeMap::new();
     // Each leg's ways, as `(start_mi, end_mi, way, is a motorway)`.
     let mut motorways: BTreeMap<String, Vec<(f64, f64, i64, bool)>> = BTreeMap::new();
     let mut node_on_own_way = [0usize; 2];
@@ -498,7 +500,8 @@ pub fn main(argv: &[String]) -> Result<i32> {
             })
             .collect();
         motorways.insert(id.clone(), marked);
-        results.insert(id, match_leg(&index, &route, &at));
+        results.insert(id.clone(), match_leg(&index, &route, &at));
+        routes.insert(id, route);
     }
     drop(near_index);
     // The second source for whether trains run: OpenStreetMap's railway
@@ -743,6 +746,15 @@ pub fn main(argv: &[String]) -> Result<i32> {
                               way of the leg's road passes through the map's level crossing"
                     .into();
             }
+        }
+        if let Some(route) = routes.get(&id) {
+            super::stops::report(&id, route, &mut result, &|p| {
+                readings
+                    .level_node_ways
+                    .get(&osm_state::key(p))
+                    .cloned()
+                    .unwrap_or_default()
+            });
         }
         table.push_str(&table_rows(&id, &result));
         for u in &result.unexplained {
