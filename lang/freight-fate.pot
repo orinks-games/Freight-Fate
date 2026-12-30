@@ -49692,10 +49692,6 @@ msgid "railroad"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_trains.rs
-msgid "Crossing bell"
-msgstr ""
-
-#: crates/freight-fate/src/states/driving_trains.rs
 msgid "Train at the crossing."
 msgstr ""
 
@@ -49735,11 +49731,20 @@ msgstr ""
 msgid "{kind} {id} at mile {at_mi}"
 msgstr ""
 
-#. placeholders: {approach}, {as_deref}, {crossing_signal}, {activation}, {join}, {next}, {sources}, {last_draw}
+#. placeholders: {approach}, {as_deref}, {crossing_signal}, {activation}, {join}, {next}, {sources}, {last_draw}, {else}
 #: crates/freight-fate/src/states/driving_trains.rs
 msgid ""
 "{approach} (crossing {as_deref} {crossing_signal}, {activation}, trains "
-"[{join}], next {next}, sources {sources}, last draw {last_draw})"
+"[{join}], next {next}, sources {sources}, last draw {last_draw}, sounds "
+"{else})"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_trains.rs
+msgid "audible"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_trains.rs
+msgid "not audible, calls spoken"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_turns.rs
