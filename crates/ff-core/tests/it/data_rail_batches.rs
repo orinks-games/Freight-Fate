@@ -741,3 +741,32 @@ fn batch_6_bnsf_beside_i40_in_arizona() {
         .iter()
         .all(|c| c.at_mi < b.from_mi || c.at_mi > b.to_mi || c.line.operator != "BNSF"));
 }
+
+/// Batch 7. Highway 16 crosses CN's main line at grade with gates west of
+/// Portage la Prairie; Transport Canada's estimate is 27.86 trains a day.
+#[test]
+fn batch_7_yellowhead_cn_crossing_blocks() {
+    let r = rail("portage_la_prairie_mb_ca", "yorkton_sk_ca");
+    let c = r
+        .crossings
+        .iter()
+        .find(|c| c.id == "tc:13185")
+        .expect("tc:13185");
+    assert!((c.at_mi - 10.16).abs() < 0.2, "{c:?}");
+    assert!(c.line.trains_day + c.line.trains_night > 20.0, "{c:?}");
+    assert_eq!(c.line.operator, "CN");
+}
+
+/// Batch 7. The Trans-Canada crosses CPKC's main line several times
+/// between Calgary and Golden, each on a bridge Transport Canada does not
+/// list as a grade crossing: nothing blocks there.
+#[test]
+fn batch_7_trans_canada_in_the_rockies_never_blocks() {
+    let r = rail("calgary_ab_ca", "golden_bc_ca");
+    for mi in [63.47, 82.99, 112.0, 115.6, 119.13] {
+        assert!(
+            r.crossings.iter().all(|c| (c.at_mi - mi).abs() > 0.1),
+            "{mi}"
+        );
+    }
+}
