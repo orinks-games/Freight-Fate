@@ -485,6 +485,7 @@ pub fn track_screen(tags: &[(String, String)]) -> String {
         get("tourism"),
     ) {
         (Some(r @ ("disused" | "abandoned" | "razed")), ..) => format!("osm_railway_{r}"),
+        (Some(r), ..) if super::osm_state::CITY.contains(&r) => "light_rail".into(),
         (_, Some("tourism"), ..) => "osm_usage_tourism".into(),
         (_, _, Some("yes"), _) => "osm_railway_preserved".into(),
         (.., Some(_)) => "osm_tourism".into(),

@@ -30,7 +30,13 @@ pub use super::carriageway::{
 };
 
 /// `railway` values of track that trains run on.
-const RUNNING: &[&str] = &["rail", "light_rail", "narrow_gauge"];
+const RUNNING: &[&str] = &["rail", "narrow_gauge"];
+/// `railway` values of city track: light rail, streetcars and subways. The
+/// simulation has no such vehicle, so no simulated train runs there and its
+/// crossings never block; the record stays with the conflict `light_rail`
+/// (director, 2026-12-31, Edmonton tc:5272 on the Capital Line). A running
+/// track within reach still wins, where the two share a corridor.
+pub const CITY: &[&str] = &["light_rail", "tram", "subway"];
 /// `railway` values of track no train runs on.
 const STOPPED: &[&str] = &[
     "disused",
@@ -489,13 +495,14 @@ fn read_place(v: &serde_json::Value, p: (f64, f64)) -> Option<Reading> {
     }
     let plane = Plane::around(&[p]);
     let here = plane.xy(p.0, p.1);
-    let mut best: Option<(bool, Reading)> = None;
+    let mut best: Option<(u8, Reading)> = None;
     for w in elements.iter().filter(|e| e["type"] == "way") {
         let Some(tag) = w["tags"]["railway"].as_str() else {
             continue;
         };
         let running = RUNNING.contains(&tag);
-        if !running && !STOPPED.contains(&tag) {
+        let city = CITY.contains(&tag);
+        if !running && !city && !STOPPED.contains(&tag) {
             continue;
         }
         let xy: Vec<(f64, f64)> = w["nodes"]
@@ -531,12 +538,15 @@ fn read_place(v: &serde_json::Value, p: (f64, f64)) -> Option<Reading> {
         };
         // A running track within reach wins: a disused spur beside a main
         // line says nothing about the main line.
+        // City track wins over stopped track: a disused spur beside a light
+        // rail line says nothing about it either.
+        let rank = if running { 2 } else { u8::from(city) };
         let better = match &best {
             None => true,
-            Some((r, b)) => (running && !r) || (running == *r && reading.m < b.m),
+            Some((r, b)) => rank > *r || (rank == *r && reading.m < b.m),
         };
         if better {
-            best = Some((running, reading));
+            best = Some((rank, reading));
         }
     }
     best.map(|(_, r)| r)
@@ -655,7 +665,7 @@ fn would_carry(l: &LineOut, readings: &Readings) -> bool {
 /// for each.
 pub fn apply(r: &mut LegRail, readings: &Readings) -> Vec<(String, String)> {
     let mut changed = Vec::new();
-    let mut mark = |id: &str, line: &mut LineOut| {
+    let mut mark = |id: &str, line: &mut LineOut, crossing: bool| {
         if !carries(line) {
             return;
         }
@@ -679,6 +689,26 @@ pub fn apply(r: &mut LegRail, readings: &Readings) -> Vec<(String, String)> {
         if RUNNING.contains(&reading.railway.as_str()) {
             return;
         }
+        if CITY.contains(&reading.railway.as_str()) {
+            // Only a crossing's own place speaks for it. A separation or
+            // a stretch beside the road is read at one point of a line
+            // that can run on for miles: CN's line beside the Yellowhead
+            // from Edmonton is read where the Capital Line runs with it.
+            if !crossing {
+                return;
+            }
+            line.traffic = "out_of_use";
+            line.conflict = Some("light_rail".to_string());
+            changed.push((
+                id.to_string(),
+                format!(
+                    "OpenStreetMap tags the track railway={} (way {}): city track, where no \
+                     simulated train runs",
+                    reading.railway, reading.way
+                ),
+            ));
+            return;
+        }
         line.traffic = "out_of_use";
         line.conflict = Some(format!(
             "osm_way_{}_railway_{}",
@@ -693,14 +723,14 @@ pub fn apply(r: &mut LegRail, readings: &Readings) -> Vec<(String, String)> {
         ));
     };
     for c in &mut r.crossings {
-        mark(&c.id, &mut c.line);
+        mark(&c.id, &mut c.line, true);
     }
     for s in &mut r.separations {
-        mark(&s.id, &mut s.line);
+        mark(&s.id, &mut s.line, false);
     }
     for b in &mut r.beside {
         let id = b.line.segment.clone();
-        mark(&id, &mut b.line);
+        mark(&id, &mut b.line, false);
     }
     changed
 }

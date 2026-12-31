@@ -10,6 +10,19 @@ fn kmh_to_mph(kmh: f64) -> f64 {
     (kmh / 1.609_344).round()
 }
 
+/// A Transport Canada row its own `Location` marks for removal: "Hwy 4 Sb -
+/// Remove", "Removed", "duplicate to be removed" (READ). Its trains are
+/// not trusted, so it is stored out of use with the conflict
+/// `tc_marked_remove` (director, 2026-12-31, Milk River tc:51126 and
+/// tc:51127): no newer source shows trains there.
+pub fn marked_remove(c: &Crossing) -> bool {
+    c.id.starts_with("tc:")
+        && c.road
+            .name
+            .as_deref()
+            .is_some_and(|n| n.to_lowercase().contains("remove"))
+}
+
 /// A line's facts, from the crossing's own counts where it has them.
 pub fn line_facts(seg: &Segment, at: Option<&Crossing>) -> LineOut {
     let (dd, dn, dmph) = usage_default(seg.usage);
@@ -79,6 +92,7 @@ pub fn line_facts(seg: &Segment, at: Option<&Crossing>) -> LineOut {
     // its line out of use with the source named, like a disused one.
     let tourist_only = super::tourist::tourist_only(seg);
     let (traffic, conflict) = match &seg.heritage {
+        _ if at.is_some_and(marked_remove) => ("out_of_use", Some("tc_marked_remove".to_string())),
         Some(h) => ("out_of_use", Some(h.clone())),
         None if tourist_only => ("out_of_use", Some("tourist_passenger_only".to_string())),
         None => (seg.traffic.name(), None),
