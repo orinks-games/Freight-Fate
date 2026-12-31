@@ -2,6 +2,22 @@
 use crate::data::place_article::with_article;
 use crate::data::route_words::spoken_road;
 use crate::data::world_models::{Leg, StateCrossing};
+use crate::sim::trip_models::NavigationCue;
+
+impl NavigationCue {
+    /// Profiles store the original English sentence in states_crossed.
+    /// Rebuild it from the unchanged sign label, even after speech changes.
+    pub fn crossing_history_entry(&self) -> String {
+        let Some((_, destination)) = self.text.split_once(" into ") else {
+            return self.near_text.clone();
+        };
+        let Some((into, place)) = destination.split_once(" near ") else {
+            return self.near_text.clone();
+        };
+        let name = with_article(into);
+        format!("Crossing into {name} near {place}.")
+    }
+}
 
 /// A leg can change roads before the boundary. Only the crossing's own
 /// label identifies the road there. Match the stored pair even in reverse.

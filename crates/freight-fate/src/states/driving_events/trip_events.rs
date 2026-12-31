@@ -684,7 +684,7 @@ impl DrivingState {
             .data
             .cue
             .as_ref()
-            .map(|cue| cue.near_text.clone())
+            .map(|cue| cue.crossing_history_entry())
             .unwrap_or_else(|| event.text().to_string());
         if let Some(profile) = ctx.profile.as_mut() {
             add_unique_stat(profile, "states_crossed", &state);

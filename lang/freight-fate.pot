@@ -20188,6 +20188,11 @@ msgstr ""
 msgid "customs booth stop"
 msgstr ""
 
+#. placeholders: {name}, {place}
+#: crates/ff-core/src/sim/trip/crossing_words.rs
+msgid "Crossing into {name} near {place}."
+msgstr ""
+
 #. placeholders: {name}
 #: crates/ff-core/src/sim/trip/crossing_words.rs
 msgid "Crossing into {name}."
@@ -20201,11 +20206,6 @@ msgstr ""
 #. placeholders: {name}, {place}
 #: crates/ff-core/src/sim/trip/crossing_words.rs
 msgid "Crossing into {name} at {place}."
-msgstr ""
-
-#. placeholders: {name}, {place}
-#: crates/ff-core/src/sim/trip/crossing_words.rs
-msgid "Crossing into {name} near {place}."
 msgstr ""
 
 #. placeholders: {name}, {river}, {town}
