@@ -33463,7 +33463,7 @@
             "88.95 90.2 right 1144 | narn:701818 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=40 speed=derived op=CN | 89.6 passive unknown",
             "94.75 95.95 left 1984 | narn:701818 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=40 speed=derived op=CN"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AL,US-AR,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NY,US-OH,US-OK,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -46945,7 +46945,18 @@
             "name": "Toole County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "73.52 fra:966541W under 31.4 narn:302705 freight tracks=1 day=1 night=1 trains=read mph=40 speed=read op=BNSF",
+            "100.72 fra:088065N under 92.5 narn:322626 shared tracks=1 day=5 night=5 trains=read mph=45 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_freight op=BNSF"
+          ],
+          "beside": [
+            "68.9 73.3 left 1186 | narn:302705 freight tracks=1 day=1 night=1 trains=derived mph=40 speed=derived op=BNSF | 69.69 passive sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
       "border_crossing": {
@@ -49016,7 +49027,7 @@
             "37.9 67.55 right 189 | narn:701812 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 38.09 passive unknown; 39.07 passive unknown; 40.27 passive unknown; 41.37 passive unknown; 42.41 passive unknown; 43.64 passive unknown; 44.46 passive unknown; 45.63 passive unknown; 46.74 passive unknown; 49.14 passive unknown; 50.24 passive unknown; 51.26 passive unknown; 52.47 gates unknown; 53.46 passive unknown; 54.62 passive unknown; 55.67 passive unknown; 56.75 passive unknown; 59.02 passive unknown; 60.13 passive unknown; 61.24 passive unknown; 62.36 passive unknown; 63.46 passive unknown; 65.59 passive unknown; 66.65 passive unknown; 66.92 passive unknown",
             "67.9 74.5 right 204 | narn:762971 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 68.05 passive unknown; 69.17 passive unknown; 70.23 passive unknown; 71.44 passive unknown; 72.61 passive unknown; 73.71 passive unknown"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AL,US-AR,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NY,US-OH,US-OK,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -51503,7 +51514,7 @@
             "101.55 120.1 right 1121 | narn:700359 freight tracks=1 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC | 101.96 passive unknown; 104.23 gates unknown; 105.96 passive unknown; 106.63 gates unknown; 107.97 passive unknown; 109.28 passive unknown; 110.45 passive unknown; 112.61 gates unknown; 115.71 passive unknown; 117.09 passive unknown; 118.07 passive unknown; 119.27 passive unknown",
             "131.45 140.15 right 1143 | narn:700406 freight tracks=2 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC | 132.45 passive unknown; 133.68 passive unknown; 137.17 gates unknown; 139.21 gates unknown"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AL,US-AR,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NY,US-OH,US-OK,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-VA,US-VT,US-WI,US-WV,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },

@@ -673,3 +673,49 @@ fn the_cumbres_and_toltec_never_blocks() {
         .filter(|c| c.id == "fra:844975W" || c.line.operator == "CTSR")
         .all(|c| c.line.trains_day + c.line.trains_night == 0.0));
 }
+
+/// Batch 6. The Parks Highway crosses the Alaska Railroad at grade with
+/// gates south of Healy; the federal row counts 20 trains a day, read.
+#[test]
+fn batch_6_parks_highway_alaska_railroad_crossing_blocks() {
+    let r = rail("healy_ak_us", "wasilla_ak_us");
+    let c = r
+        .crossings
+        .iter()
+        .find(|c| c.id == "fra:868343G")
+        .expect("fra:868343G");
+    assert!((c.at_mi - 79.58).abs() < 0.2, "{c:?}");
+    assert_eq!(c.line.trains_day + c.line.trains_night, 20.0);
+    assert_eq!(c.line.operator, "ARR");
+}
+
+/// Batch 6. I-40 passes over BNSF's Southern Transcon east of Winslow: a
+/// bridge, and nothing blocks there.
+#[test]
+fn batch_6_i40_bridges_bnsf_in_arizona() {
+    let r = rail("albuquerque_nm_us", "phoenix_az_us");
+    let s = r
+        .separations
+        .iter()
+        .find(|s| s.id == "fra:025107Y")
+        .expect("fra:025107Y");
+    assert!((s.at_mi - 281.73).abs() < 0.2 && !s.rail_over, "{s:?}");
+    assert!(r.crossings.iter().all(|c| (c.at_mi - s.at_mi).abs() > 0.05));
+}
+
+/// Batch 6. BNSF runs beside I-40 for 15 miles in Arizona; a line beside
+/// the road never blocks.
+#[test]
+fn batch_6_bnsf_beside_i40_in_arizona() {
+    let r = rail("albuquerque_nm_us", "phoenix_az_us");
+    let b = r
+        .beside
+        .iter()
+        .find(|b| b.from_mi < 267.0 && b.to_mi > 281.0 && b.line.operator == "BNSF")
+        .unwrap_or_else(|| panic!("{:?}", r.beside));
+    assert!(b.line.trains_day + b.line.trains_night > 0.0);
+    assert!(r
+        .crossings
+        .iter()
+        .all(|c| c.at_mi < b.from_mi || c.at_mi > b.to_mi || c.line.operator != "BNSF"));
+}
