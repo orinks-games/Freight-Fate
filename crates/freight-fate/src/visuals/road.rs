@@ -9,6 +9,7 @@
 
 use super::draw::{Painter, Rgba};
 use super::palette::{self, Land, Light};
+use super::rail;
 use super::scene_drive::{
     DriveView, LaneLook, RoadAhead, SignView, TrafficView, ROAD_SAMPLES, ROAD_START_FT,
     ROAD_STEP_FT,
@@ -228,6 +229,7 @@ impl Camera {
 /// Things drawn in depth order with the road.
 enum Obj<'a> {
     Prop(Prop),
+    Rail(&'a rail::Item),
     Sign(&'a SignView),
     Vehicle(&'a TrafficView),
     Truck,
@@ -256,7 +258,13 @@ pub fn draw(p: &mut Painter, text: &mut Text, f: &RoadFrame) {
     // Everything beside and on the road, far to near.
     let mut objs: Vec<(f32, Obj)> = Vec::new();
     for prop in scenery::props(view, g) {
+        if rail::intersects(&view.rail, g, prop) {
+            continue;
+        }
         objs.push((prop.s, Obj::Prop(prop)));
+    }
+    for item in &view.rail {
+        objs.push((item.paint_at(), Obj::Rail(item)));
     }
     for sign in &view.signs {
         objs.push((sign.ahead_ft, Obj::Sign(sign)));
@@ -328,6 +336,7 @@ fn headlight_strength(light: &Light) -> f32 {
 fn draw_obj(p: &mut Painter, text: &mut Text, f: &RoadFrame, obj: &Obj) {
     match obj {
         Obj::Prop(prop) => scenery::draw(p, f, prop),
+        Obj::Rail(item) => rail::draw(p, f, item),
         Obj::Sign(sign) => signs::draw(p, text, f, sign),
         Obj::Vehicle(v) => vehicles::draw_traffic(p, f, v),
         Obj::Truck => vehicles::draw_truck(p, f),

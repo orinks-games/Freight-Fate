@@ -46,6 +46,7 @@
 - **Each truck draws on one of eight diesel sounds.** Work trucks have a rougher idle, while highway sleepers sound smoother under load.
 - **Cab switches and knobs sound different from truck to truck.** A sleeper’s bunk softens the reflections you hear in a day cab.
 - **Alt+V cycles through Driver’s seat, Hood and Outside chase.** On a controller, open Pause, Driving commands, Truck, then Cycle audio view.
+- **The road view shows passing trains and crossing signs.** Watch the lights flash and the gates lower at equipped crossings.
 - **The terminal now tells you how far away your requested destination is.**
 - **How to play and the manual now credit OpenStreetMap for the map data.** It is the last line of How to play's first page.
 
