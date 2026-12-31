@@ -92,7 +92,7 @@ pub trait ShortStay: FuelPump + Sized + 'static {
                 )
             } else {
                 format!(
-                    "Coffee break. {}. No lift while the last coffee lasts. Does not count as \
+                    "Coffee break. {}. No extra lift until the last coffee wears off. Does not count as \
                      your 30-minute break. {}",
                     clock_text(d.trip.local_hour()),
                     deadline_text(d, ctx)

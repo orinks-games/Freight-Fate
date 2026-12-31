@@ -165,7 +165,8 @@ fn test_how_to_play_documents_new_gameplay_systems() {
         "next multiple of five",
         "computer clock",
         "8 points of fatigue an hour",
-        "comes back when it wears off",
+        "when coffee or an energy drink wears off, the fatigue returns",
+        "pick your home country, region and city, then choose your career start",
         "hours of a run fall at night",
     ] {
         assert!(

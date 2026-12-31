@@ -108,7 +108,7 @@ The stop menus already read each task's minutes, so the longer figure is read th
 - **Poor sleep** (lot, shoulder, chain control) removes 5 an hour and keeps today's floor of 30.
 - **The bunk while a co-driver drives** drops from 10 to 8 an hour, the same as parked sleep.
 - **Breaks and splits** keep today's values.
-- **Stimulants are a loan.** The instant lift from a coffee break, a coffee or an energy drink comes back when it wears off (two hours for the coffee break). The existing worn-off line carries it: "The energy drink has worn off." A second stimulant while one is active adds nothing. Meals and showers stay real relief.
+- **Stimulants are a loan.** A coffee break, a coffee or an energy drink gives an instant lift. When it wears off (two hours for the coffee break), the game adds back the fatigue points it took off. The driver hears the existing line, for example "The energy drink has worn off." A second stimulant while one is active adds no lift. Fatigue relieved by meals and showers stays off.
 
 Coffee still gets a driver to the next stop. It no longer gets them through the night.
 

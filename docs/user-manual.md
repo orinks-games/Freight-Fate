@@ -1,6 +1,6 @@
 # Freight Fate Player Manual
 
-Freight Fate is an audio game for blind and visually impaired players. You haul freight across the United States, Alaska and Canada and build a trucking career. Each load means planning fuel, rest and truck care so the cargo arrives on time and undamaged. Driving assistance can steer and brake for you while you learn the sounds and controls, and you can turn it down later.
+Freight Fate is an audio game for blind and visually impaired players. You haul freight across the United States, Alaska and Canada and build a trucking career. Plan where to refuel, rest and service your truck so you can deliver each load on time and undamaged. Driving assistance can steer and brake for you while you learn the sounds and controls, and you can turn it down later.
 
 Start at the [main menu](#main-menu), then follow [your first delivery](#quick-start). The [driving controls](#driving-controls) list every key. In the game, How to play is a shorter guide that names your current keys.
 
@@ -51,11 +51,11 @@ The menu sounds like a dispatch office when you first start. It follows the care
 
 ### New career
 
-Choose New career to start a new driver. You'll enter a name, choose your career start, and select a home terminal. The [first-delivery walkthrough](#quick-start) explains these choices and takes you through finding your first load at the terminal.
+Enter your driver's name, then choose your home country, region and city. Career start lists the carriers that hire there, followed by the owner-operator option. The [first-delivery walkthrough](#quick-start) explains these choices and takes you through finding your first load at the terminal.
 
 ### Achievements
 
-Before you've created a career, Achievements tells you there are no saved careers. Once you've started playing, choose a saved career here to review its earned and locked achievements.
+Choose a saved career to review the achievements you've earned and those still locked. If you haven't started a career yet, the game tells you there are no saved careers.
 
 ### Online
 
@@ -83,7 +83,7 @@ Settings has Gameplay, Audio, Speech, Updates and Problem reports. Driving assis
 
 Report a problem opens the report form on orinks.net in your web browser, with your game log already attached. Say what happened, add your email address if you want a reply, and send it. If orinks.net cannot be reached, the bug-report page on GitHub opens instead, and the game says where to find the log to attach by hand.
 
-If the game closed without quitting the last time it ran, the main menu asks once whether to report it. Report it opens the same form with the previous run's log attached.
+If the game closed unexpectedly last time, the main menu asks once whether to report it. Choose Report it to open the same form with the previous run's log attached.
 
 ### Quit
 
@@ -117,13 +117,13 @@ When you first launch the game, it asks how much driving assistance you'd like. 
 
 ### Starting your career
 
-Choose New career on the main menu and enter your name. Then pick a home country, a region or a Canadian province or territory, a home city in it, and a carrier that hires there. The last list also has the owner-operator start. A company supplies your equipment and covers routine equipment costs. If you start as an owner-operator, those bills are yours. Keep that difference in mind when planning how much money you need between loads.
+Choose New career on the main menu and enter your name. Choose your home country, then a US region or a Canadian province or territory. Pick a home city. On the Career start menu, choose a carrier that hires there or the owner-operator option at the end of the list. A company supplies your equipment and covers routine equipment costs. As an owner-operator, set aside enough money between loads to pay those bills yourself.
 
-Home cities are in the lower 48 states, Alaska and Canada. Alaska is its own region, and Canada has a region for each province group: Alberta, the Atlantic provinces, British Columbia, Ontario, Quebec, Saskatchewan and Manitoba, and the Yukon and Northwest Territories. Only Canadian carriers hire in Canada, and only US carriers hire in the United States. In the Yukon and the Northwest Territories, Liard River Freight is the one carrier. A Canadian career has its own owner-operator start, leased to Longspur Transport, and its training list has no doubles or LCV course, since no Canadian lane offers that freight. A town where nothing ships a load a new driver can take isn't offered as a home.
+Home cities are in the lower 48 states, Alaska and Canada. Alaska is its own region, and Canada has a region for each province group: Alberta, the Atlantic provinces, British Columbia, Ontario, Quebec, Saskatchewan and Manitoba, and the Yukon and Northwest Territories. Only Canadian carriers hire in Canada, and only US carriers hire in the United States. In the Yukon and the Northwest Territories, Liard River Freight is the one carrier. A Canadian career has its own owner-operator start, leased to Longspur Transport, and its training list has no doubles or LCV course, since no Canadian lane offers that freight. You can only choose a home city that ships freight a new driver can haul.
 
 ### Choosing your carrier and home terminal
 
-Sixty-nine carriers hire drivers, thirteen of them in Canada. The career start list names how many hire in your home city, then lists local carriers, then regional, then national, nearest terminal first in each group, with the owner-operator start last. Each row says the carrier's kind, what freight it leans toward, its longest loads, and the terminal where your truck starts. Press F1 on a row for more.
+Sixty-nine carriers hire drivers, thirteen of them in Canada. Career start tells you how many hire in your home city. You'll hear local carriers first, then regional and national carriers. Each group starts with the nearest terminal. The owner-operator option comes last. Each row says the carrier's kind, what freight it leans toward, its longest loads, and the terminal where your truck starts. Press F1 on a row for more.
 
 | Kind | Where it hires | What it hauls |
 | --- | --- | --- |
@@ -137,7 +137,7 @@ Your carrier affects the work dispatch offers and how you're paid. Four carriers
 
 #### Northstar Freight Lines
 
-Northstar is a national with steady wages and a broad mix of freight, with no focus on one type of run.
+Northstar is a national carrier with steady wages and no freight specialty.
 
 #### Great Lakes Training Transport
 
@@ -155,13 +155,13 @@ Summit is a national with more long-haul and high-value lanes. It pays a better 
 
 Whichever start you choose, you're at level one. A company driver begins with 5,000 dollars, a full tank, and carrier equipment. A leased-on owner starts with 18,000 dollars and a new truck, but also has its operating costs to cover.
 
-Your home terminal is your carrier's own terminal, named for the carrier and the city, such as Northstar Freight Lines Chicago terminal. A new career starts there, even when it is in another city from your home. At the terminal, the game says where your truck is: at your carrier's terminal, at the facility where you last delivered, at a truck stop, or just the city. [Home terminal and time off](#home-terminal-and-time-off) explains going home and steering your work toward a city.
+You start at your carrier's terminal, which can be in a different city from your home. Its name includes the carrier and the city, as in Northstar Freight Lines Chicago terminal. At the terminal, the game says where your truck is: at your carrier's terminal, at the facility where you last delivered, at a truck stop, or just the city. [Home terminal and time off](#home-terminal-and-time-off) explains going home and steering your work toward a city.
 
-The first-day briefing gives you an initial objective and explains the costs you'll face. Once you've accepted dispatch, Career plan shows the next step in your career. You'll come back to the same work cycle: collect freight, deliver it, read the settlement, and find another load at the next terminal. Fuel and legal rest need room in that plan.
+The first-day briefing explains your first task and what you'll have to pay for. Once you accept a load, Career plan shows your next step. Allow time for fuel and legal rest on each trip. After delivery, read your settlement and find another load at the next terminal.
 
 ### Finding your first load
 
-You'll begin at a terminal, where the first-day briefing explains your work and costs. Open dispatch when you're ready and accept a load. You haven't collected the freight yet. The first drive takes you to the shipper, and you'll travel there without cargo.
+At the terminal, open dispatch and accept a load. You drive empty to the shipper to pick it up.
 
 ### Getting the truck moving
 
@@ -177,15 +177,15 @@ You don't have to hold the accelerator for the whole trip. When automatic speed 
 
 Follow the pickup guidance to the shipper and stop at the gate to check in. The yard will either load the truck or have a trailer waiting for you. If you're collecting a dropped trailer, walk around it before hooking it.
 
-Once you're loaded, a company driver follows the route dispatch assigned. As an owner, you'll choose your route after loading. You're now hauling the freight to its receiver, so the deadline and cargo condition matter for the rest of the trip.
+After loading, follow the route dispatch assigned if you're a company driver. As an owner-operator, choose your own route. Watch the deadline and the condition of the cargo on the way to the receiver.
 
 ### Keeping track of the road
 
-Use the readout hotkeys to check the trip while driving. Space reads your speed and truck state. R tells you where you are and how far you've come. C gives the clock and your next hours limit, while U describes the road ahead.
+While driving, press Space to hear your speed and truck state. R tells you where you are and how far you've come. C gives the clock and your next hours limit, while U describes the road ahead.
 
 On a controller, D-pad up reads where you are, D-pad left the weather, and D-pad right the clock with all your hours limits. D-pad down signals for an exit, and the right bumper with D-pad down plans a rest stop. The road ahead and the other readouts with no button are in Driving commands: hold the right bumper, press Start, and choose Driving commands.
 
-Check those readouts before you need a stop. T plans a stop for fuel, a break, sleep or food while you're rolling; X signals for its exit. Keep an eye on your legal driving time as well as the delivery clock. Alt+A tells you how much time you've used at the wheel and on duty. Alt+S tells you when your break is due, and Alt+D tells you what will end the shift and which rest stops you can reach.
+Check those readouts before you need a stop. T plans a stop for fuel, a break, sleep or food while you're rolling; X signals for its exit. Check both your legal driving time and your delivery deadline. Alt+A tells you how much time you've used at the wheel and on duty. Alt+S tells you when your break is due, and Alt+D tells you what will end the shift and which rest stops you can reach.
 
 When a break is due, pull into a stop and take it before driving farther. Don't wait for the 11-hour driving limit: your break can come due earlier, and under Realistic hours of service your work day can end before you've driven 11 hours. A short break won't reset your hours. Check the [hours of service guide](#hours-of-service) when you're deciding whether you need a break or sleep.
 
@@ -340,7 +340,7 @@ If a load needs a qualification you don't have, visit Licenses and training. Car
 
 ## Home terminal and time off
 
-Your career has two home places. Your home city is where you live. Your home terminal is your carrier's own terminal, named for the carrier and the city, such as Northstar Freight Lines Chicago terminal. A new career starts at the home terminal, even when it is in another city from your home. Restarts are free at either place.
+Your home city is where you live. Your home terminal is where your carrier starts you, sometimes in another city. The terminal name includes the carrier and the city, as in Northstar Freight Lines Chicago terminal. Restarts are free at either place.
 
 ### Going home between loads
 
@@ -1058,19 +1058,19 @@ While driving, the ELD app gives your hours, any active safe-parking grace and t
 
 ## Fatigue
 
-Fatigue comes in four bands: rested, worn from 40 percent, drowsy from 60 and severe from 80. A quiet yawn marks worn, and a yawn and "Getting drowsy." mark drowsy. From worn up, the Tab status screens name the band with the number, as in "Fatigue: 64 percent, drowsy." A band is left only once fatigue falls 5 points below where it began.
+Fatigue comes in four bands: rested, worn from 40 percent, drowsy from 60 and severe from 80. A quiet yawn marks worn, and a yawn and "Getting drowsy." mark drowsy. Once you reach worn, the Tab status screens give both the percentage and the band, as in "Fatigue: 64 percent, drowsy." To drop to the previous band, your fatigue has to fall 5 points below the level where you entered the current one.
 
 Night driving builds fatigue faster and leaves you less reaction time. On-duty time that isn't driving builds it at a third of the driving rate: fueling, the walk-around, docks, scales, inspections, repairs you wait out, chain work, and sitting stopped at the wheel. Off-duty and sleeper time builds none. When a nod-off warning sounds, respond by steering or braking. The left stick and left trigger answer it too. Miss it and the truck heads onto the shoulder; three successive misses force a stop. The first asleep departure is a preventable incident, and later ones become serious fatigued-driving violations.
 
-Fatigue slows work by hand. Fueling, the walk-around, chain work and pulling into a stop take 10 percent longer worn, 25 percent drowsy and 50 percent severe; relaxed pacing halves the extra. The menus read the longer minutes. Work someone else does, such as a dock, a mechanic or an officer, keeps its time.
+Fatigue slows down tasks you do yourself. Fueling, the walk-around, chain work and pulling into a stop take 10 percent longer when you're worn, 25 percent longer when you're drowsy and 50 percent longer when fatigue is severe. Relaxed pacing halves the extra time. The menus give the adjusted times in minutes. Dock crews, mechanics and officers still take the usual time.
 
-An officer can see it. An inspection, a log check or a traffic stop while you are severe ends, after the stop's own result, in a fatigue out-of-service order: ten hours off duty where you stand. With relaxed pacing the first one in a career is a warning instead.
+Officers can spot severe fatigue during an inspection, a log check or a traffic stop. After you hear the result of the stop, you get a fatigue out-of-service order. You must spend ten hours off duty where you are. On Relaxed pacing, the first such incident in a career earns a warning instead.
 
-Drowsy or severe on a load, Call dispatch offers Too tired to drive safely, once per load. Dispatch moves the appointment by a ten-hour rest plus the drive to the nearest stop with parking, and the load pays its base rate, with no on-time bonus. The third call inside seven days costs dispatch trust, as declining a load does. On a team load whose co-driver has hours, hand over the wheel instead.
+If you're drowsy or your fatigue is severe while hauling a load, choose Call dispatch, then Too tired to drive safely. You can do this once per load. Dispatch moves the appointment by a ten-hour rest plus the drive to the nearest stop with parking, and the load pays its base rate, with no on-time bonus. The third call inside seven days costs dispatch trust, as declining a load does. On a team load whose co-driver has hours, hand over the wheel instead.
 
-A thirty-minute break takes off 35 points and a meal eases fatigue for real. Coffee and energy drinks only lend a lift: when one wears off, two hours after a coffee break, the lift comes back, and a second one before then adds no lift. "The coffee has worn off." or the drink's own line tells you when.
+A thirty-minute break takes off 35 points of fatigue. A meal also eases fatigue. Coffee and energy drinks give you a temporary lift. When the drink wears off, the fatigue points it took off return. For a coffee break, that happens after two hours. A second drink before the first wears off gives no extra lift. "The coffee has worn off." or the drink's own line tells you when.
 
-Proper sleep, in sleeper parking, a motel or the terminal bunk room, takes off 8 points of fatigue an hour, so ten hours clears 80. Go to bed at 95 and you wake at 15; the sleep row reads the number before you choose. If a lot is full, it may offer a motel at your own expense. Sleep 10 hours in the lot gives poor rest: 5 points an hour, and never below 30.
+Proper sleep, in sleeper parking, a motel or the terminal bunk room, takes off 8 points of fatigue an hour, so ten hours clears 80. Go to bed at 95 and you wake at 15; the sleep row reads the number before you choose. If a lot is full, it may offer a motel at your own expense. If you sleep 10 hours in the lot, you get poor rest. Fatigue drops by 5 points an hour and never falls below 30.
 
 Away from route points, stop fully and use T or the pause menu for emergency shoulder sleep. On a controller, that's the right bumper with D-pad down, or Start for the pause menu. A nearby stop takes priority. Shoulder sleep secures the truck and resets legal hours after ten hours, but fatigue remains. You also risk a ticket or damage, and the delivery deadline keeps advancing.
 
@@ -1483,7 +1483,7 @@ On a controller, the right stick runs the radio. Push it right or left to tune, 
 
 ### Finding a station
 
-Hold Control with a tuning key to move between route music, Freight Fate stations, your playlists, favorites, terrestrial stations, AFN, satellite, international, fallback, web radio, and other stations. This saves you from moving through the whole dial one station at a time. Where a plain tune crosses into a category with more than one station, the radio names that category first, so you hear when you step past your last favorite. Open the [Radio app](#radio-app) with Shift+M if you already know the name or want to browse your favorites.
+Hold Control with a tuning key to move between route music, Freight Fate stations, your playlists, favorites, terrestrial stations, AFN, satellite, international, fallback, web radio, and other stations. This saves you from moving through the whole dial one station at a time. When you tune one station at a time and enter a category with more than one station, you hear the category name first. That tells you when you've gone past your last favorite. Open the [Radio app](#radio-app) with Shift+M if you already know the name or want to browse your favorites.
 
 The Radio app lists the stations you can receive and lets you search, tune, and manage favorites. Regional stations fade as you leave their range. A favorite does not fade: once its signal thins, the radio plays the station's stream instead, and the signal reads as streaming. When a station is lost, the radio goes to the strongest clear terrestrial station. With none in range, a station that faded out goes to the Roadhouse, and any other lost station goes to The Eagle. In streamer-safe mode, or with Synthesized music, it goes to the Roadhouse. A failed stream leaves the dial for that session. Roadhouse and Night Line are available across the map.
 

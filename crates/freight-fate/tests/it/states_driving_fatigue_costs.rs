@@ -1,7 +1,7 @@
 //! What builds and clears fatigue at the wheel and at a stop
 //! (`docs/fatigue-design.md` parts 2 and 5): on-duty time builds a third of
 //! the driving rate, sleep clears it by the hour, and a coffee or energy
-//! drink lends a lift that comes back when it wears off.
+//! drink eases fatigue only until it wears off.
 
 use ff_core::sim::alertness::Alertness;
 use ff_core::sim::driving_modes::tuning_for_time_scale;
@@ -175,7 +175,7 @@ fn a_coffee_break_is_paid_back_in_two_hours_with_one_line() {
     assert!(approx(fatigue(&harness), 42.0), "{}", fatigue(&harness));
     let said = harness.app.speech().lines().join(" ");
     assert!(
-        said.contains("No lift while the last coffee lasts."),
+        said.contains("No extra lift until the last coffee wears off."),
         "{said}"
     );
 
@@ -255,7 +255,7 @@ fn an_unaffordable_energy_drink_does_not_change_fatigue_or_open_a_loan() {
         .is_open());
     let said = harness.app.speech().lines().join(" ");
     assert!(said.contains("you have 0 dollars"), "{said}");
-    assert!(!said.contains("No lift"), "{said}");
+    assert!(!said.contains("No extra lift"), "{said}");
 }
 
 #[test]
@@ -268,7 +268,7 @@ fn a_first_energy_drink_at_zero_fatigue_keeps_its_purchase_line() {
     assert!(approx(fatigue(&harness), 0.0));
     let said = harness.app.speech().lines().join(" ");
     assert!(said.contains("You down the energy drink."), "{said}");
-    assert!(!said.contains("No lift"), "{said}");
+    assert!(!said.contains("No extra lift"), "{said}");
 }
 
 #[test]
@@ -290,7 +290,7 @@ fn a_second_energy_drink_explains_that_it_adds_no_lift() {
     assert!(approx(fatigue(&harness), 47.0));
     let said = harness.app.speech().lines().join(" ");
     assert!(
-        said.contains("No lift while the last stimulant lasts."),
+        said.contains("No extra lift until the last stimulant wears off."),
         "{said}"
     );
     assert!(!said.contains("You feel a little sharper"), "{said}");

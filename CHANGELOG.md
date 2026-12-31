@@ -6,10 +6,10 @@
 
 - **1.9 careers carry over on your first 2.0 start, and the originals stay playable in 1.9.** Continue picks the one you played last.
 - **1.9 careers the game had set aside carry over too, when they can be recovered.** Their original files stay untouched.
-- **Carried 1.9 Prairie Link drivers now choose a carrier at the terminal.** Stay with Prairie Link or pick another; money, level, trucks and record stay.
-- **Carried 1.9 careers keep the home city their first delivery left from.**
+- **Prairie Link drivers from 1.9 choose a carrier at the terminal.** Stay or switch and keep your money, level, trucks and record.
+- **In careers copied from 1.9, your home city is where you started your first delivery.**
 - **2.0 careers have their own cloud backups, such as Road Star (Career 2).** A 1.9 backup restored in 2.0 becomes a 2.0 career.
-- **A 1.9 Units choice of imperial becomes Automatic in 2.0.** A choice of metric stays metric.
+- **If you used imperial units in 1.9, Units switches to Automatic in 2.0.** Metric stays metric.
 
 ### Highlights
 
@@ -138,6 +138,7 @@
 
 ### Changed
 
+- **How to play now walks you through the career choices in order and explains when fatigue returns after coffee.**
 - **Hood and Outside chase mute driving speech and dashboard cues.** Use Alt+V to cycle back to the driver’s seat.
 - **Engine sound defaults to Truck-specific.** You can still choose Recorded Mack or Classic in Audio settings.
 - **Listening mode starts on Headphones.** In Audio settings, switch to Speakers or Mono and try Test listening mode.

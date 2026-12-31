@@ -45,8 +45,8 @@ msgid "Truck damage is {damage_pct} percent."
 msgstr "El camión tiene un {damage_pct} por ciento de daños."
 ```
 
-Change the `msgstr` line and leave the `msgid` line exactly as it is; the
-game finds a line by its English. Then either open a pull request against
+Edit the translation in `msgstr`. Leave `msgid` exactly as it is. The game
+uses that English text to find the translation. Then open a pull request against
 the `dev` branch, or attach the file to a translation correction issue.
 
 ### Hear your change before sending it
