@@ -1,0 +1,27 @@
+{
+  "schema": "rail-road-export/1",
+  "generated": "2026-12-30",
+  "synthetic": true,
+  "note": "SYNTHETIC test data. Nothing here describes a real railway, road or crossing. The coordinates are in the Gulf of Guinea, where there is neither.",
+  "regions": [
+    {
+      "id": "ZZ-SYN",
+      "file": "ZZ-SYN.jsonl",
+      "sha256": "9d7bd2194c5d2343fcc23c0713281349e2a1578e84fccc3efd72d260d7cc1042",
+      "status": "synthetic",
+      "segments": 7,
+      "crossings": 8,
+      "verified": "2026-12-30"
+    }
+  ],
+  "sources": [
+    {
+      "key": "synthetic",
+      "name": "Hand-written test fixture",
+      "release": "2026-12-30",
+      "licence": "CC0-1.0",
+      "url": ""
+    }
+  ],
+  "attribution": ""
+}

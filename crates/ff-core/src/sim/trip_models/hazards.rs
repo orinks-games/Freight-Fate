@@ -134,6 +134,14 @@ pub struct HazardDef {
     /// highway speed goes under the bumper and into the tanks.
     pub strike_pct: f64,
     pub name: &'static str,
+    /// Kept in the catalog, never drawn on the road (owner, 2026-12-29: the
+    /// sudden lane closure "feels quite weird and out of place" beside the
+    /// construction zones and road closures the map already carries). A
+    /// retired row can still be staged by name, and a test, transcript or
+    /// save that names it still finds it. Its share of the draw yields no
+    /// hazard (`hazard_draw_slots`), so every other hazard comes exactly as
+    /// often, and for a given seed at the same checks, as before.
+    pub retired: bool,
 }
 
 /// How a thing in the lane is taken when the truck does not go around it.
@@ -184,6 +192,7 @@ const fn hz(text: &'static str, weight: f64, name: &'static str) -> HazardDef {
         debris: None,
         strike_pct: 0.0,
         name,
+        retired: false,
     }
 }
 
@@ -291,8 +300,12 @@ pub static HAZARDS: &[HazardDef] = &[
     },
     // "A slow vehicle ahead" is deliberately NOT here (owner call,
     // 2026-08-20): a slow vehicle in the flow is the traffic bubble's job.
+    // Retired from the draw (owner, 2026-12-29). Roadwork and road closures
+    // close lanes from the map; this one came from nowhere. The row stays so
+    // it can be staged and so nothing that names it breaks.
     HazardDef {
         in_lane: true,
+        retired: true,
         ..hz("a sudden lane closure", 0.8, "the lane closure")
     },
     hz(
@@ -507,14 +520,17 @@ pub fn hazard_name(text: &str) -> &'static str {
         .unwrap_or("it")
 }
 
-/// Hazards plausible for the current context, as `(text, weight)` pairs.
-/// The nationwide staples have no restrictions, so the list is never empty.
-pub fn eligible_hazards(
+/// The weighted draw for the current context, one slot per plausible catalog
+/// row: the hazard's text, or `None` for a retired row. A retired row keeps
+/// its place and its weight, so drawing it yields no hazard and the draw
+/// for every other row is the one it always was. The nationwide staples
+/// have no restrictions, so the list is never empty.
+pub fn hazard_draw_slots(
     region: &str,
     weather: WeatherKind,
     terrain: &str,
     game_hours: f64,
-) -> Vec<(&'static str, f64)> {
+) -> Vec<(Option<&'static str>, f64)> {
     let nocturnal = WILDLIFE_TIMES.contains(&time_of_day(game_hours));
     let mut out = Vec::new();
     for hazard in HAZARDS {
@@ -531,7 +547,21 @@ pub fn eligible_hazards(
         if hazard.animal {
             weight *= if nocturnal { 2.2 } else { 0.25 };
         }
-        out.push((hazard.text, weight));
+        out.push(((!hazard.retired).then_some(hazard.text), weight));
     }
     out
+}
+
+/// Hazards that can be drawn in the current context, as `(text, weight)`
+/// pairs: [`hazard_draw_slots`] without the retired rows.
+pub fn eligible_hazards(
+    region: &str,
+    weather: WeatherKind,
+    terrain: &str,
+    game_hours: f64,
+) -> Vec<(&'static str, f64)> {
+    hazard_draw_slots(region, weather, terrain, game_hours)
+        .into_iter()
+        .filter_map(|(text, weight)| Some((text?, weight)))
+        .collect()
 }

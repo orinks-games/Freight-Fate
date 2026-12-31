@@ -13,6 +13,7 @@
 
 ### Highlights
 
+- **Learn game sounds now plays train horns, crossing bells, gates and passing freight cars.**
 - **You hear the diesel work harder uphill even at a steady speed.** The engine and turbo respond to your gear, throttle and load.
 - **Press Alt+V to listen from the driver’s seat, over the hood or behind the truck.**
 - **Choose Headphones, Speakers or Mono in Audio settings.** Headphones is the default.
@@ -41,10 +42,13 @@
 
 ### Added
 
+- **You now encounter railroad crossings on regular trips.** Stop for passing trains.
 - **Each truck draws on one of eight diesel sounds.** Work trucks have a rougher idle, while highway sleepers sound smoother under load.
 - **Cab switches and knobs sound different from truck to truck.** A sleeper’s bunk softens the reflections you hear in a day cab.
 - **Alt+V cycles through Driver’s seat, Hood and Outside chase.** On a controller, open Pause, Driving commands, Truck, then Cycle audio view.
+- **The road view shows passing trains and crossing signs.** Watch the lights flash and the gates lower at equipped crossings.
 - **The terminal now tells you how far away your requested destination is.**
+- **How to play and the manual now credit OpenStreetMap for the map data.** It is the last line of How to play's first page.
 
 - **The map now reaches Alaska,** from Tok and Fairbanks to Deadhorse, Anchorage, the Kenai Peninsula and Valdez, with real freight sites and highways.
 - **Skagway and Haines cross into the Yukon,** and Whittier is reached through the Anton Anderson Memorial Tunnel, with its one-lane gate and toll.
@@ -138,6 +142,7 @@
 - **Engine sound defaults to Truck-specific.** You can still choose Recorded Mack or Classic in Audio settings.
 - **Listening mode starts on Headphones.** In Audio settings, switch to Speakers or Mono and try Test listening mode.
 - **The main menu starts in a dispatch office.** Owner-operators hear the yard by day, and everyone hears a truck stop after dark.
+- **Sudden lane closures no longer appear as random road hazards.** Construction zones and road closures still close lanes.
 - **You can hear trailer exchanges, loading and unloading.** Press Enter or A to finish early without changing the logged time.
 - **Parking at a rest stop leaves you in the cab.** Press T or hold the right bumper and press D-pad down for services.
 - **You hear how much fuel you’ll use before sleeping.** Extreme heat or cold makes sleep less restful without climate control.
@@ -224,9 +229,14 @@
 
 ### Fixed
 
+- **Holding Right now steers into an open exit lane even during a right bend.**
+- **A road call right after a collision no longer cuts off the collision report.** You hear the damage total in full, then the load's condition.
+- **Changing lanes in time avoids a sudden lane closure even when the next lane opens after the warning.** (#1135)
+- **Scrolling the message log while driving now interrupts the previous line, and Control silences speech when no screen reader is running.**
 - **The engine no longer revs back up during the last automatic downshift of a hard stop.**
 - **The automatic transmission holds a steadier gear on slow downhill bends.** Cruise eases the engine brake if it slows you too much.
 - **Air horns now vary by truck.** The rig keeps its familiar horn. Other truck families use three new recordings.
+- **A hazard no longer strikes early when tire debris or an animal is called with it.** You keep its full braking time.
 - **The engine brake sounds steadier on a long descent.** Closing the window softens the exhaust growl.
 - **Passing traffic has less hiss.** Cars in the next lane fade as they pull ahead. The sound of wind around the cab is steadier at highway speeds.
 - **The Mountain Spec Hauler and four other trucks have less engine clatter with the window up, especially during acceleration and cruise.**
@@ -334,6 +344,7 @@
 
 - **On iPhone and iPad, wind around the cab sounds more even on both sides at highway speeds.**
 - **Android lets you switch between Alpha and Beta builds of the same version without a downgrade warning.**
+- **On Android, the 2.0 stable release installs over any 2.0 alpha or beta.**
 - **Freight Fate now runs on Android 8.0 and newer.**
 - **Freight Fate now requires iOS or iPadOS 15 or later.**
 - **The iPhone, iPad, and Android app icon is now a truck against an orange sun,** replacing the orange FF placeholder.

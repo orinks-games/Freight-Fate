@@ -41,6 +41,7 @@ Start at the [main menu](#main-menu), then follow [your first delivery](#quick-s
 - [Online sharing and cloud backups](#online-sharing-and-cloud-backups)
 - [Common questions](#common-questions)
 - [When you need help](#when-you-need-help)
+- [Credits](#credits)
 
 ## Main menu
 
@@ -1648,3 +1649,9 @@ If your controller doesn't respond, see [If the controller doesn't respond](#if-
 Trying to rest? **T** plans a stop while rolling and opens a supported stop's services once you are stopped. For emergency shoulder sleep, come to a complete stop first. If you missed a destination exit, follow the turnaround guidance.
 
 Still stuck, or ran into a bug? Open **Problem reports** in Settings or **Report a problem** on the main menu. **Where the game log is saved** shows where your session transcript and log live. They stay on your computer unless you choose to send a report.
+
+## Credits
+
+Map data © OpenStreetMap contributors. Much of the game's map, including its roads, exits and stops, is built from OpenStreetMap data. That data is available under the Open Database License. See [openstreetmap.org/copyright](https://www.openstreetmap.org/copyright).
+
+On a computer, the sound credits are in SOUND_CREDITS.md in the game's folder.

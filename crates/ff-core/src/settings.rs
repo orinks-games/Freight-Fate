@@ -952,6 +952,9 @@ settings_fields! {
     event_speech_pan: f64 = 0.0 => pan,
     /// Output mix preference for this device.
     listening_mode: String = "headphones" => str_plain,
+    /// Train and crossing sounds. A settings file from before it starts at
+    /// that player's Outside sounds level.
+    trains_volume: f64 = 0.65 => level,
 }
 
 impl Settings {

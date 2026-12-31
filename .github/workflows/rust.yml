@@ -2,7 +2,7 @@
 #
 # Windows clippy runs here so PR CI and direct pushes catch `cfg(windows)`
 # lints. The full suite, slow tests and clippy included, is the Tests
-# workflow (tests.yml): each night on dev and feat/career-2.0, and on request. The Career 1.9
+# workflow (tests.yml): each night on dev and feat/career-2.1, and on request. The Career 1.9
 # snapshot (build-career-1.9.yml) builds and packages only. Local and cloud
 # sessions run the full suite before a PR is ready.
 #
@@ -27,7 +27,7 @@ on:
   push:
     # Alongside main and dev, the Rust release lines take direct pushes instead
     # of PRs, so each needs its own entry for this CI to run.
-    branches: [main, dev, feat/career-1.9, feat/career-2.0, feat/rust-port]
+    branches: [main, dev, feat/career-1.9, feat/career-2.1, feat/rust-port]
     # A release tag runs everything below plus the macOS tests. GitHub does
     # not apply the path filter to a tag push, so a tag always runs.
     tags: ["v*"]
@@ -53,7 +53,7 @@ on:
       # with the spoken text in crates/ by `cargo tools l10n-extract`.
       - "lang/**"
   pull_request:
-    branches: [main, dev, feat/career-1.9, feat/career-2.0]
+    branches: [main, dev, feat/career-1.9, feat/career-2.1]
     # Keep in step with the push list.
     paths:
       - "crates/**"
@@ -144,6 +144,9 @@ jobs:
       - name: Test targets
         run: target/debug/ff-tools test-targets
 
+      - name: Screen names
+        run: target/debug/ff-tools screen-names
+
       # The game keeps its own state stack, menus and speech delivery and
       # takes only Hearken's services and leaf types. Hearken's `Ctx`
       # carries an inherent `say` that would silently shadow the game's
@@ -170,13 +173,155 @@ jobs:
       SDL_VIDEODRIVER: dummy
       SDL_AUDIODRIVER: dummy
     steps:
+      # Blobless sparse checkout: skips the 841 MB data/ tree and unused
+      # assets/ while keeping every compile-time file read by build.rs and
+      # include_str!/include_bytes! across all workspace targets.
       - uses: actions/checkout@v6
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.cargo/
+            /.github/actions/
+            /crates/
+            /vendor/
+            /lang/
+            /assets/fonts/
+            /assets/classic_music/
+            /assets/radio-rap/tracks.json
+            /tools/jaws/
+            /tests/fixtures/
+            /tests/python_signed_save.json
+            /tests/python_signed_save.key
+            /docs/billboard-spider-methodology.md
+            /docs/radio-september-2026.json
+            /docs/train-sound-manifest.json
+            /data/world_data/us/legs/AK.json
+            /data/world_data/ca/legs/YT.json
+            /data/world_data/ca/legs/BC.json
 
       - name: Set up Rust and the build caches
+        id: rust-setup
         uses: ./.github/actions/rust-setup
         with:
           cache-key: clippy
           sccache: "true"
 
+      # vendor/prism-sys is a local path patch, so Swatinem/rust-cache does
+      # not keep its C++/CMake build output. Cache the prebuilt prism.lib
+      # keyed on vendor/prism-sys, MSVC version and rust-toolchain.toml, and
+      # pass PRISM_LIB_DIR so build.rs skips CMake/MSVC on a hit.
+      - name: Restore prebuilt prism-sys library
+        id: prism-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/prism-lib
+          key: prism-lib-clippy-${{ runner.os }}-${{ steps.rust-setup.outputs.msvc-ver }}-${{ hashFiles('vendor/prism-sys/**', 'rust-toolchain.toml') }}
+
+      - name: Use cached prism-sys library
+        if: steps.prism-cache.outputs.cache-hit == 'true'
+        shell: pwsh
+        run: |
+          $dir = "${{ runner.temp }}\prism-lib"
+          if (Test-Path "$dir\prism.lib") {
+            "PRISM_LIB_DIR=$dir" >> $env:GITHUB_ENV
+            Write-Host "Using cached prism-sys library from $dir"
+          }
+
       - name: Lint Rust targets
         run: cargo clippy --all-targets --locked -- -D warnings
+
+      - name: Stage prebuilt prism-sys library for cache
+        id: prism-stage
+        if: steps.prism-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $lib = Get-ChildItem -Path "target\debug\build\prism-sys-*\out\lib\prism.lib" -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          if ($lib) {
+            $dst = "${{ runner.temp }}\prism-lib"
+            New-Item -ItemType Directory -Force -Path $dst | Out-Null
+            Copy-Item -Path "$($lib.DirectoryName)\*" -Destination $dst -Force
+            $binDir = Join-Path (Split-Path $lib.DirectoryName -Parent) "bin"
+            if (Test-Path $binDir) {
+              Copy-Item -Path "$binDir\*" -Destination $dst -Force
+            }
+            "staged=true" >> $env:GITHUB_OUTPUT
+            Write-Host "Staged prism-sys artifacts from $($lib.DirectoryName) into $dst"
+          }
+
+      - name: Save prebuilt prism-sys library
+        if: steps.prism-cache.outputs.cache-hit != 'true' && steps.prism-stage.outputs.staged == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/prism-lib
+          key: prism-lib-clippy-${{ runner.os }}-${{ steps.rust-setup.outputs.msvc-ver }}-${{ hashFiles('vendor/prism-sys/**', 'rust-toolchain.toml') }}
+
+  audio_a11y:
+    # Fast Linux PR audio and accessibility gate: offline-WAV non-silence,
+    # non-clipping and NaN/Inf assertions plus targeted speech-routing,
+    # pacer, ducking, collision-flush, Ctrl silence-key and agent-server
+    # tests. Uses mold + -fno-lto + sccache and excludes slow-tests.
+    name: audio and accessibility (Linux)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      FREIGHT_FATE_NO_SPEECH: "1"
+      FREIGHT_FATE_REQUIRE_MUSIC_PACK: "1"
+      HEARKEN_TEST_NO_SPEECH: "1"
+      SDL_VIDEODRIVER: dummy
+      SDL_AUDIODRIVER: dummy
+      CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS: "-C link-arg=-fno-lto -C link-arg=-fuse-ld=mold"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.cargo/
+            /.github/actions/
+            /crates/
+            /vendor/
+            /lang/
+            /assets/
+            /docs/train-sound-manifest.json
+            /data/
+            !/data/world_source/
+            !/data/spider/
+            /tests/
+            /tools/jaws/
+
+      - name: Set up Rust and the build caches
+        uses: ./.github/actions/rust-setup
+        with:
+          cache-key: audio-a11y
+          sccache: "true"
+          linux-packages: mold
+
+      - name: Fetch verified sound effects
+        if: hashFiles('assets/sounds.pak') == ''
+        run: cargo run -p ff-tools --no-default-features --locked -- fetch-sounds-pack
+
+      - name: Fetch verified music pack
+        if: hashFiles('assets/music.pak') == ''
+        run: cargo run -p ff-tools --no-default-features --locked -- fetch-music-pack
+
+      - name: Offline WAV audio gate
+        run: cargo test -p freight-fate --lib --locked audio::output::tests::offline_wav_gate
+
+      - name: Speech routing, pacer, ducking and silence-key tests
+        run: |
+          cargo test -p freight-fate --test it --locked -- \
+            app_speech_audio \
+            app_driving_speech_ladder \
+            app_speech_ducking \
+            app_event_speech_pacer \
+            speech_collision_flush \
+            transcript_menu_stop_speech
+
+      - name: Agent server tests
+        run: cargo test -p freight-fate --test agent_server --locked

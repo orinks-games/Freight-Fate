@@ -23,9 +23,7 @@ inputs:
   save-cache:
     description: >-
       Whether this run saves the rust-cache entry. The default saves only
-      from main, dev and feat/career-2.0 (the alpha line, whose builds were
-      otherwise cold every time), never from pull requests, tags or other
-      branches.
+      from main and dev, never from pull requests, tags or other branches.
       A cache is visible to its own branch, to PRs into it and (for main) to
       everyone, so an entry saved anywhere else helps no later run and only
       pushes main's and dev's entries out of the repository's 10 GB cache
@@ -33,7 +31,7 @@ inputs:
       until 2026-11-08 the nightly's release caches were being dropped
       within a day and the next build started cold.
     required: false
-    default: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/feat/career-2.0') }}
+    default: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') }}
   sccache:
     description: >-
       Also wrap rustc in sccache. Only clippy turns this on: clippy writes
@@ -43,14 +41,19 @@ inputs:
       library into the same 10 GB budget the rust-cache entries need.
     required: false
     default: "false"
+outputs:
+  msvc-ver:
+    description: Installed Visual Studio MSVC toolset version (Windows only).
+    value: ${{ steps.windows-deps.outputs.msvc-ver }}
 runs:
   using: composite
   steps:
-    - uses: ./.github/actions/linux-deps
+    - uses: orinks-games/hearken/.github/actions/linux-deps@fcb1a376fefa34f32e03b194c33f9b9b9e2d7035
       if: runner.os == 'Linux'
       with:
         extra-packages: ${{ inputs.linux-packages }}
-    - uses: ./.github/actions/windows-deps
+    - id: windows-deps
+      uses: orinks-games/hearken/.github/actions/windows-deps@fcb1a376fefa34f32e03b194c33f9b9b9e2d7035
       if: runner.os == 'Windows'
     # Windows Defender's real-time scan inspects every object file rustc
     # writes and every one the linker reads back, a known multiple on a

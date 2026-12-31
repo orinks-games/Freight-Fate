@@ -19,6 +19,7 @@ impl SettingsCategoryState {
             adjust(|s, ctx, d| s.toggle_lane_guide_tone(ctx, d)),
             adjust(|s, ctx, d| s.volume(ctx, "weather_volume", 0.1 * d as f64)),
             adjust(|s, ctx, d| s.volume(ctx, "outside_volume", 0.1 * d as f64)),
+            adjust(|s, ctx, d| s.volume(ctx, "trains_volume", 0.1 * d as f64)),
             adjust(|s, ctx, d| s.volume(ctx, "road_noise_volume", 0.1 * d as f64)),
             adjust(|s, ctx, d| s.volume(ctx, "road_surface_volume", 0.1 * d as f64)),
             adjust(|s, ctx, d| s.volume(ctx, "engine_volume", 0.1 * d as f64)),
@@ -120,6 +121,11 @@ impl SettingsCategoryState {
                 dyn_label(|s| format!("Outside sounds volume: {} percent", pct(s.outside_volume))),
                 adjust(|s, ctx, d| s.volume(ctx, "outside_volume", 0.1 * d as f64)),
                 "Birds by day, insects at night, and the rivers you pass.",
+            ),
+            row(
+                dyn_label(|s| format!("Trains volume: {} percent", pct(s.trains_volume))),
+                adjust(|s, ctx, d| s.volume(ctx, "trains_volume", 0.1 * d as f64)),
+                "Trains and crossing bells.",
             ),
             row(
                 dyn_label(|s| format!("Road noise volume: {} percent", pct(s.road_noise_volume))),

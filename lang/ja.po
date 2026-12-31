@@ -16292,6 +16292,81 @@ msgstr "渋滞が伸びています。"
 msgid "heavy traffic"
 msgstr "渋滞"
 
+msgid "approaching"
+msgstr "接近中"
+
+msgid "ran"
+msgstr ""
+
+msgid "warning"
+msgstr ""
+
+msgid "occupied"
+msgstr ""
+
+msgid "clearing"
+msgstr ""
+
+msgid "told to stop"
+msgstr ""
+
+msgid "caught on the rails"
+msgstr ""
+
+msgid "ran the signal"
+msgstr ""
+
+msgid "cited for the signal"
+msgstr ""
+
+msgid "hit by the train"
+msgstr ""
+
+msgid "no train"
+msgstr ""
+
+msgid "train stops the truck"
+msgstr ""
+
+msgid "train behind: no room to stop"
+msgstr ""
+
+msgid "train behind: a stop within ten minutes"
+msgstr ""
+
+msgid "train behind: a vehicle between"
+msgstr ""
+
+msgid "train behind: enforcement near"
+msgstr ""
+
+msgid "crossing"
+msgstr ""
+
+msgid "beside"
+msgstr ""
+
+msgid "under"
+msgstr "以内"
+
+msgid "scheduled"
+msgstr ""
+
+msgid "departing"
+msgstr ""
+
+msgid "gone"
+msgstr ""
+
+msgid "unit"
+msgstr ""
+
+msgid "mixed"
+msgstr ""
+
+msgid "passenger"
+msgstr ""
+
 msgid "Transmission is in automatic mode"
 msgstr "変速機はオートマモードです"
 
@@ -16339,6 +16414,9 @@ msgstr "計量所の注意"
 
 msgid "border booth"
 msgstr "国境の検問所"
+
+msgid "railroad crossing"
+msgstr ""
 
 msgid "customs booth stop"
 msgstr "税関の検問所での停車"
@@ -16490,9 +16568,6 @@ msgstr "{reason}区間の終わりです。"
 #. placeholders: {reason}, {speed_value}
 msgid "End of {reason} zone. Speed limit {speed_value}."
 msgstr "{reason}区間の終わりです。制限速度{speed_value}。"
-
-msgid "approaching"
-msgstr "接近中"
 
 msgid "leaving"
 msgstr "離脱"
@@ -17386,6 +17461,31 @@ msgstr "{lanes}に影響があります。"
 
 msgid "milepost (\\d+(?:\\.\\d+)?) and (\\d+(?:\\.\\d+)?)"
 msgstr "milepost (\\d+(?:\\.\\d+)?) and (\\d+(?:\\.\\d+)?)"
+
+msgid "this drive has no railway: stage one with start_at's rail"
+msgstr ""
+
+msgid "The next railway the truck reaches draws a train."
+msgstr ""
+
+msgid "no crossing ahead on this drive"
+msgstr ""
+
+#. placeholders: {at_mi}, {ahead_ft}
+msgid ""
+"A train is due at the crossing at mile {at_mi}, {ahead_ft} feet ahead."
+msgstr ""
+
+msgid "signal must be idle, warning, occupied or clearing"
+msgstr ""
+
+#. placeholders: {name}
+msgid "The crossing's signal is {name}."
+msgstr ""
+
+#. placeholders: {other}
+msgid "train action {other} must be due, place or signal"
+msgstr ""
 
 msgid "ohio"
 msgstr "ohio"
@@ -18763,6 +18863,33 @@ msgid ""
 msgstr ""
 "積み荷がタンクの側面に当たる音です。前後の衝撃とは違う音です。トラックを横転させるのはこちらだからです。曲がった後や車線を変えた後に来ます。"
 
+msgid "Trains"
+msgstr ""
+
+msgid "Train horn"
+msgstr ""
+
+msgid "A train is warning traffic at a crossing. It may be on a side road."
+msgstr ""
+
+msgid "Crossing bell"
+msgstr ""
+
+msgid "The crossing signal is active."
+msgstr ""
+
+msgid "Train passing"
+msgstr ""
+
+msgid "Wheels roll past and strike the rail joints."
+msgstr ""
+
+msgid "Crossing gates"
+msgstr ""
+
+msgid "The gate lowers, then rises once the train has cleared."
+msgstr ""
+
 msgid "Windshield"
 msgstr "フロントガラス"
 
@@ -18838,6 +18965,11 @@ msgstr "モノラルの右方向"
 
 msgid "Two centered higher taps mark the right side in Mono."
 msgstr "モノラルでは、中央で高く2回たたく音が右側を示します。"
+
+msgid ""
+"Alternate speeds, traction, cab filters and impacts in the four train "
+"demonstrations."
+msgstr ""
 
 msgid ""
 "The driver window, right after the key that moved it, which says what "
@@ -20137,6 +20269,9 @@ msgstr "{path}をデコードできませんでした"
 #. placeholders: {err}
 msgid "no sound device ({err})"
 msgstr "サウンドデバイスがありません（{err}）"
+
+msgid "train"
+msgstr ""
 
 msgid "Accelerate"
 msgstr "アクセル"
@@ -37652,9 +37787,6 @@ msgstr " 積荷の損傷は{amount}パーセントです。"
 msgid "less than 0.1 {unit}s"
 msgstr "0.1{unit}未満"
 
-msgid "under"
-msgstr "以内"
-
 #. placeholders: {label}, {pounds}, {side}
 msgid "{label}: {pounds} pounds {side} the gross-weight limit"
 msgstr "{label}：総重量制限を{pounds}ポンド{side}"
@@ -40699,6 +40831,57 @@ msgstr "{co_driver_name}は{place}で検査のために呼び込まれました�
 msgid ""
 "{co_driver_name} was pulled in for an inspection at {place}. {outcome}"
 msgstr "{co_driver_name}は{place}で検査のために呼び込まれました。{outcome}"
+
+msgid "railway"
+msgstr ""
+
+msgid "railroad"
+msgstr ""
+
+msgid "Train at the crossing."
+msgstr ""
+
+msgid "Train coming. Clear the crossing."
+msgstr ""
+
+#. placeholders: {rail_word}
+msgid "a {rail_word} crossing signal"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "The train hit the truck."
+msgstr ""
+
+#. placeholders: {damage}
+msgid "The train hit the truck. Total damage {damage} percent."
+msgstr ""
+
+#. placeholders: {rail_word}
+msgid "Waiting at a {rail_word} crossing."
+msgstr ""
+
+#. placeholders: {id}, {consist}, {phase}, {speed_mph}, {length_ft}, {distance_ft}
+msgid ""
+"{id} {consist} {phase} at {speed_mph} mph, {length_ft} ft long, "
+"{distance_ft} ft away"
+msgstr ""
+
+#. placeholders: {kind}, {id}, {at_mi}
+msgid "{kind} {id} at mile {at_mi}"
+msgstr ""
+
+#. placeholders: {approach}, {as_deref}, {crossing_signal}, {activation}, {join}, {next}, {sources}, {last_draw}, {else}, {as_deref2}
+msgid ""
+"{approach} (crossing {as_deref} {crossing_signal}, {activation}, trains "
+"[{join}], next {next}, sources {sources}, last draw {last_draw}, sounds "
+"{else}, signal place {as_deref2})"
+msgstr ""
+
+msgid "audible"
+msgstr ""
+
+msgid "not audible, calls spoken"
+msgstr ""
 
 msgid "advice"
 msgstr "助言"
@@ -44186,6 +44369,13 @@ msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr "昼は鳥、夜は虫、そして通り過ぎる川の音です。"
 
 #. placeholders: {pct}
+msgid "Trains volume: {pct} percent"
+msgstr ""
+
+msgid "Trains and crossing bells."
+msgstr ""
+
+#. placeholders: {pct}
 msgid "Road noise volume: {pct} percent"
 msgstr "ロードノイズの音量：{pct}パーセント"
 
@@ -45753,6 +45943,13 @@ msgstr "保存したキャリアがあれば、続けるで一番新しい保存
 msgid ""
 "Manage careers resets or deletes a career. Both ask you to confirm first."
 msgstr "キャリアの管理では、キャリアをリセットまたは削除します。どちらも先に確認があります。"
+
+msgid ""
+"Map data © OpenStreetMap contributors, available under the Open Database "
+"License. See openstreetmap.org/copyright."
+msgstr ""
+"地図データ © OpenStreetMap 貢献者。Open Database License で提供されています。詳しくは "
+"openstreetmap.org/copyright をご覧ください。"
 
 msgid "Your first delivery"
 msgstr "最初の配達"

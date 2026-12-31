@@ -29,6 +29,7 @@ pub static HELP_PAGES: &[(&str, &[&str])] = &[
             "Online has driver profiles, account achievements, sharing, and private cloud backups.",
             "Once you have a saved career, Continue returns to your newest saved trip. Choose career switches to another driver.",
             "Manage careers resets or deletes a career. Both ask you to confirm first.",
+            "Map data © OpenStreetMap contributors, available under the Open Database License. See openstreetmap.org/copyright.",
         ],
     ),
     (

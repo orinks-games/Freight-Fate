@@ -184,6 +184,7 @@ pub(super) enum MusicReplay {
 }
 
 pub struct HearkenBackend {
+    pub(super) trains: super::trains::Trains,
     pub(super) audio: Pool,
     pub(super) cab_scene: Option<super::hearken_cab::CabScene>,
     pub(super) buses: Buses,
@@ -274,6 +275,7 @@ impl HearkenBackend {
         log::info!("Hearken audio over {}", audio.backend_name());
         Self {
             audio,
+            trains: Default::default(),
             cab_scene: None,
             buses: Buses::new(),
             enabled: true,
@@ -852,6 +854,7 @@ impl HearkenBackend {
 
     pub(super) fn set_volumes(&mut self, volumes: &VolumeUpdate) {
         self.buses.apply(volumes);
+        self.train_levels();
         let mut channels: Vec<u32> = self.loops.keys().copied().collect();
         channels.sort_unstable();
         for channel in channels {
@@ -889,6 +892,7 @@ impl HearkenBackend {
     }
 
     pub(super) fn shutdown(&mut self) {
+        self.stop_trains();
         self.fades.clear();
         let channels: Vec<u32> = self.loops.keys().copied().collect();
         for channel in channels {

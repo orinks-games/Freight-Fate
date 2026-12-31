@@ -298,6 +298,9 @@ pub struct GameContext {
     /// from what the VOICE received has to be able to tell the two apart; the
     /// playtest rig reads this. Bounded: only the recent ones are kept.
     pub(crate) handed_back: VecDeque<String>,
+    /// When the newest critical road line is projected to leave the voice
+    /// (see `speech_delivery::critical`); 0 when none is in it.
+    pub(crate) critical_in_voice_until: f64,
     /// Road lines waiting for the event voice to fall quiet (see
     /// `speech_delivery::hold`).
     pub(crate) held_events: VecDeque<super::speech_delivery::HeldEvent>,
@@ -426,6 +429,7 @@ impl GameContext {
             ladder_said: HashSet::new(),
             ladder_last: HashMap::new(),
             handed_back: VecDeque::new(),
+            critical_in_voice_until: 0.0,
             held_events: VecDeque::new(),
             voice_watch: Default::default(),
             music_pool_positions: HashMap::new(),

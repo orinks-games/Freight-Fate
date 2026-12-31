@@ -21,9 +21,9 @@ use crate::speech_text::{typed_name, SpokenMessage};
 mod hazards;
 mod ramps;
 pub use hazards::{
-    eligible_hazards, hazard_brake_to_mph, hazard_by_name, hazard_debris, hazard_is_animal,
-    hazard_is_in_lane, hazard_name, hazard_strike_pct, DebrisClass, HazardDef, OpenSide,
-    ANIMAL_BRAKE_TO_MPH, BIG_DEBRIS_TAKE_MPH, HAZARDS, SMALL_DEBRIS_CALL_S,
+    eligible_hazards, hazard_brake_to_mph, hazard_by_name, hazard_debris, hazard_draw_slots,
+    hazard_is_animal, hazard_is_in_lane, hazard_name, hazard_strike_pct, DebrisClass, HazardDef,
+    OpenSide, ANIMAL_BRAKE_TO_MPH, BIG_DEBRIS_TAKE_MPH, HAZARDS, SMALL_DEBRIS_CALL_S,
     SMALL_DEBRIS_STRIKE_MIN_MPH, SMALL_DEBRIS_STRIKE_ODDS,
 };
 pub use ramps::{

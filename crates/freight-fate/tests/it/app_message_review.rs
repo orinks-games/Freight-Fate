@@ -673,3 +673,35 @@ fn copy_last_spoken_copies_the_line_being_reviewed() {
     assert_eq!(reviewed, "Loaded for Kenosha, Wisconsin in 45 minutes.");
     app.shutdown();
 }
+
+/// Stepping through the message buffer while driving (where unasked-for
+/// main-channel lines are queued) must still interrupt the previous line,
+/// so software voices like macOS AVSpeech do not read messages one at a time.
+#[test]
+fn review_keys_interrupt_while_driving_paces_main_speech() {
+    struct PacedDrive;
+    impl State for PacedDrive {
+        fn paces_main_speech(&self) -> bool {
+            true
+        }
+    }
+    let mut app = TestApp::new();
+    app.push_state(PacedDrive);
+    app.ctx.say("First message.");
+    app.ctx.say("Second message.");
+    app.clear_speech();
+
+    app.dispatch_to_state(&key_event(Key::Comma));
+    app.dispatch_to_state(&key_event(Key::Comma));
+    app.dispatch_to_state(&key_event(Key::Period));
+    app.dispatch_to_state(&key_event(Key::RightBracket));
+    app.dispatch_to_state(&key_event(Key::LeftBracket));
+
+    let calls = app.main_calls();
+    assert_eq!(calls.len(), 5, "expected five review utterances: {calls:?}");
+    assert!(
+        calls.iter().all(|(_, interrupt)| *interrupt),
+        "every message-review key press must interrupt: {calls:?}"
+    );
+    app.shutdown();
+}

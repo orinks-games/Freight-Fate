@@ -17,8 +17,10 @@ mod cab_scene;
 mod exterior_mono;
 mod mechanical;
 mod mixer_profile;
+mod offline_wav_gate;
 mod road_surfaces;
 mod traffic_overtakes;
+mod trains;
 
 const RATE: u32 = 48_000;
 

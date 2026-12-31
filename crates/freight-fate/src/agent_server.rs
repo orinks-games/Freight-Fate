@@ -307,6 +307,12 @@ pub enum Command {
     Hazard {
         name: String,
     },
+    /// Act on the live drive's trains (`Trip::stage_train`).
+    Train {
+        action: String,
+        signal: Option<String>,
+        wait_s: Option<f64>,
+    },
     /// Open a nod-off's reaction window on the live drive
     /// (`PlayerInputFrame::stage_nod`).
     Nod,
@@ -441,7 +447,7 @@ fn fatigue_state_line(
     });
     format!(
         "STATE: alertness {}; nod {} ({timer:.2} {unit}); nod_misses {}; lift_owed {lift}; \
-         rest_call {rest_call}; runaway {}{gate}{arrival}{co_driver}; jake_zone {}; touch_mode {}; recognizer {recognizer}; road_offer {}; \
+         rest_call {rest_call}; runaway {}{gate}{arrival}{co_driver}; jake_zone {}; trains {}; touch_mode {}; recognizer {recognizer}; road_offer {}; \
          touch_clutch {}; lane {}; lane_push {}; window {}; wipers {}; fan {} ({}); glass {} ({:.2}, issue {}, frost {:.2}, fog {:.2}); outside {} ({}, {}); water {} (last water named: {}); bridge {}; road_surface {}, {}; \
          tire song {}; structure {}; chain_control {}; bond {}{booth}; full_night {}; chains {}; abs {}; drive_traction {}; climb {}; trailer_sway {}; mirror_glance {}; \
          predictive_cruise {}; assisted_lane_change {}; lane_keep_availability {}; driving_physics {}; town_pass {}; in_passed_town {}; chain_worker {}; chain_stop {}; chain_wear {:.3} at {:.2} mph; \
@@ -451,6 +457,7 @@ fn fatigue_state_line(
         o.nod.misses,
         o.runaway.key(),
         o.jake_zone,
+        o.trains,
         mode.key(),
         o.road_offer.key(),
         o.touch_clutch.name(),
@@ -1293,6 +1300,13 @@ impl AgentPolicy {
                 }
                 Command::Hazard { name } => {
                     let _ = reply.send(input.stage_hazard(&name));
+                }
+                Command::Train {
+                    action,
+                    signal,
+                    wait_s,
+                } => {
+                    let _ = reply.send(input.stage_train(&action, signal.as_deref(), wait_s));
                 }
                 Command::DutyClocks {
                     quiet_s,

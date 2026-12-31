@@ -312,6 +312,9 @@ impl DrivingState {
             return;
         }
         self.entered_once = true;
+        // A resumed or staged drive starts with every crossing idle, where
+        // the truck now is.
+        self.reset_trains();
         let truck_key = ctx
             .profile
             .as_ref()
@@ -480,6 +483,7 @@ impl DrivingState {
         self.road_pan_applied = None;
         ctx.audio.stop_world();
         self.forget_stopped_loops();
+        self.reset_train_sounds(ctx);
         // Off the music channel before anything new starts there; the
         // station fading out keeps the voicing it started with.
         ctx.audio.set_radio_voicing(None);

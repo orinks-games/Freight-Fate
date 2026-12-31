@@ -780,10 +780,22 @@ impl DrivingState {
     /// the collision line that may precede it is an interrupt, and a busy
     /// stretch must not age the figure out.
     fn cite_signal_run(&mut self, ctx: &mut GameContext, offense: &str, base_fine: f64) {
+        let at_mi = self.terminal_seed_mi();
+        self.cite_signal_run_at(ctx, offense, base_fine, at_mi);
+    }
+
+    /// The signal-run citation for a control at route mile `at_mi`: the ramp
+    /// terminal's, and a railroad crossing's.
+    pub(crate) fn cite_signal_run_at(
+        &mut self,
+        ctx: &mut GameContext,
+        offense: &str,
+        base_fine: f64,
+        at_mi: f64,
+    ) {
         if ctx.profile.is_none() || self.enforcement_bypassed(ctx) {
             return;
         }
-        let at_mi = self.terminal_seed_mi();
         let mut rng = PyRandom::new_from_str(&format!("{}:signal-run:{at_mi:.1}", self.trip_seed));
         if rng.random() >= SIGNAL_RUN_CATCH_CHANCE {
             return;

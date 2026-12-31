@@ -16110,6 +16110,81 @@ msgstr "车流正在排队。"
 msgid "heavy traffic"
 msgstr "车流拥堵"
 
+msgid "approaching"
+msgstr "即将"
+
+msgid "ran"
+msgstr ""
+
+msgid "warning"
+msgstr ""
+
+msgid "occupied"
+msgstr ""
+
+msgid "clearing"
+msgstr ""
+
+msgid "told to stop"
+msgstr ""
+
+msgid "caught on the rails"
+msgstr ""
+
+msgid "ran the signal"
+msgstr ""
+
+msgid "cited for the signal"
+msgstr ""
+
+msgid "hit by the train"
+msgstr ""
+
+msgid "no train"
+msgstr ""
+
+msgid "train stops the truck"
+msgstr ""
+
+msgid "train behind: no room to stop"
+msgstr ""
+
+msgid "train behind: a stop within ten minutes"
+msgstr ""
+
+msgid "train behind: a vehicle between"
+msgstr ""
+
+msgid "train behind: enforcement near"
+msgstr ""
+
+msgid "crossing"
+msgstr ""
+
+msgid "beside"
+msgstr ""
+
+msgid "under"
+msgstr "低于"
+
+msgid "scheduled"
+msgstr ""
+
+msgid "departing"
+msgstr ""
+
+msgid "gone"
+msgstr ""
+
+msgid "unit"
+msgstr ""
+
+msgid "mixed"
+msgstr ""
+
+msgid "passenger"
+msgstr ""
+
 msgid "Transmission is in automatic mode"
 msgstr "变速箱处于自动模式"
 
@@ -16157,6 +16232,9 @@ msgstr "称重站提醒"
 
 msgid "border booth"
 msgstr "边境检查亭"
+
+msgid "railroad crossing"
+msgstr ""
 
 msgid "customs booth stop"
 msgstr "海关检查亭停车"
@@ -16308,9 +16386,6 @@ msgstr "{reason}区结束。"
 #. placeholders: {reason}, {speed_value}
 msgid "End of {reason} zone. Speed limit {speed_value}."
 msgstr "{reason}区结束。限速{speed_value}。"
-
-msgid "approaching"
-msgstr "即将"
 
 msgid "leaving"
 msgstr "离开"
@@ -17204,6 +17279,31 @@ msgstr "{lanes}受影响。"
 
 msgid "milepost (\\d+(?:\\.\\d+)?) and (\\d+(?:\\.\\d+)?)"
 msgstr "milepost (\\d+(?:\\.\\d+)?) and (\\d+(?:\\.\\d+)?)"
+
+msgid "this drive has no railway: stage one with start_at's rail"
+msgstr ""
+
+msgid "The next railway the truck reaches draws a train."
+msgstr ""
+
+msgid "no crossing ahead on this drive"
+msgstr ""
+
+#. placeholders: {at_mi}, {ahead_ft}
+msgid ""
+"A train is due at the crossing at mile {at_mi}, {ahead_ft} feet ahead."
+msgstr ""
+
+msgid "signal must be idle, warning, occupied or clearing"
+msgstr ""
+
+#. placeholders: {name}
+msgid "The crossing's signal is {name}."
+msgstr ""
+
+#. placeholders: {other}
+msgid "train action {other} must be due, place or signal"
+msgstr ""
 
 msgid "ohio"
 msgstr "ohio"
@@ -18525,6 +18625,33 @@ msgid ""
 "you have already turned or changed lanes."
 msgstr "货物撞到罐体侧面。它和前后撞击的声音不同，因为正是这种撞击会让卡车翻车。它在你已经转弯或变道之后才到来。"
 
+msgid "Trains"
+msgstr ""
+
+msgid "Train horn"
+msgstr ""
+
+msgid "A train is warning traffic at a crossing. It may be on a side road."
+msgstr ""
+
+msgid "Crossing bell"
+msgstr ""
+
+msgid "The crossing signal is active."
+msgstr ""
+
+msgid "Train passing"
+msgstr ""
+
+msgid "Wheels roll past and strike the rail joints."
+msgstr ""
+
+msgid "Crossing gates"
+msgstr ""
+
+msgid "The gate lowers, then rises once the train has cleared."
+msgstr ""
+
 msgid "Windshield"
 msgstr "挡风玻璃"
 
@@ -18599,6 +18726,11 @@ msgstr "单声道右方向"
 
 msgid "Two centered higher taps mark the right side in Mono."
 msgstr "在单声道下，两声居中的高音轻敲表示右侧。"
+
+msgid ""
+"Alternate speeds, traction, cab filters and impacts in the four train "
+"demonstrations."
+msgstr ""
 
 msgid ""
 "The driver window, right after the key that moved it, which says what "
@@ -19886,6 +20018,9 @@ msgstr "无法解码{path}"
 #. placeholders: {err}
 msgid "no sound device ({err})"
 msgstr "没有声音设备（{err}）"
+
+msgid "train"
+msgstr ""
 
 msgid "Accelerate"
 msgstr "加速"
@@ -37234,9 +37369,6 @@ msgstr " 货物损伤百分之{amount}。"
 msgid "less than 0.1 {unit}s"
 msgstr "不到0.1{unit}"
 
-msgid "under"
-msgstr "低于"
-
 #. placeholders: {label}, {pounds}, {side}
 msgid "{label}: {pounds} pounds {side} the gross-weight limit"
 msgstr "{label}：{side}总重限制{pounds}磅"
@@ -40226,6 +40358,57 @@ msgstr "{co_driver_name}在{place}被要求驶入检查。"
 msgid ""
 "{co_driver_name} was pulled in for an inspection at {place}. {outcome}"
 msgstr "{co_driver_name}在{place}被要求驶入检查。{outcome}"
+
+msgid "railway"
+msgstr ""
+
+msgid "railroad"
+msgstr ""
+
+msgid "Train at the crossing."
+msgstr ""
+
+msgid "Train coming. Clear the crossing."
+msgstr ""
+
+#. placeholders: {rail_word}
+msgid "a {rail_word} crossing signal"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "The train hit the truck."
+msgstr ""
+
+#. placeholders: {damage}
+msgid "The train hit the truck. Total damage {damage} percent."
+msgstr ""
+
+#. placeholders: {rail_word}
+msgid "Waiting at a {rail_word} crossing."
+msgstr ""
+
+#. placeholders: {id}, {consist}, {phase}, {speed_mph}, {length_ft}, {distance_ft}
+msgid ""
+"{id} {consist} {phase} at {speed_mph} mph, {length_ft} ft long, "
+"{distance_ft} ft away"
+msgstr ""
+
+#. placeholders: {kind}, {id}, {at_mi}
+msgid "{kind} {id} at mile {at_mi}"
+msgstr ""
+
+#. placeholders: {approach}, {as_deref}, {crossing_signal}, {activation}, {join}, {next}, {sources}, {last_draw}, {else}, {as_deref2}
+msgid ""
+"{approach} (crossing {as_deref} {crossing_signal}, {activation}, trains "
+"[{join}], next {next}, sources {sources}, last draw {last_draw}, sounds "
+"{else}, signal place {as_deref2})"
+msgstr ""
+
+msgid "audible"
+msgstr ""
+
+msgid "not audible, calls spoken"
+msgstr ""
 
 msgid "advice"
 msgstr "建议"
@@ -43650,6 +43833,13 @@ msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr "白天的鸟叫，夜里的虫鸣，还有你经过的河流。"
 
 #. placeholders: {pct}
+msgid "Trains volume: {pct} percent"
+msgstr ""
+
+msgid "Trains and crossing bells."
+msgstr ""
+
+#. placeholders: {pct}
 msgid "Road noise volume: {pct} percent"
 msgstr "路噪音量：百分之{pct}"
 
@@ -45158,6 +45348,13 @@ msgstr "有了已保存的职业生涯后，“继续”会回到你最新保存
 msgid ""
 "Manage careers resets or deletes a career. Both ask you to confirm first."
 msgstr "“管理职业生涯”可以重置或删除一个职业生涯。两者都会先请你确认。"
+
+msgid ""
+"Map data © OpenStreetMap contributors, available under the Open Database "
+"License. See openstreetmap.org/copyright."
+msgstr ""
+"地图数据 © OpenStreetMap 贡献者，依据 Open Database License 提供。详见 "
+"openstreetmap.org/copyright。"
 
 msgid "Your first delivery"
 msgstr "你的第一次送货"

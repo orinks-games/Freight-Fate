@@ -53,6 +53,7 @@ bookmarks usable.
 
 - [x] (Found along the way) A touch gesture for the radio (owner ask, 2026-12-03): a three-finger hold at the wheel switches the radio on or off. It is a Touch gestures slot like the others, so it can be moved. Still needs a phone: that a three-finger hold never sounds the horn first, and that a quick three-finger tap still opens the command list.
 - [x] (Found along the way) How to play and the first-day briefing teach the current touch controls for fuel, the posted speed limit, and radio power.
+- [x] (Found along the way) The random sudden lane closure is retired from the hazard draw (owner, 2026-12-29: "It feels quite weird and out of place."). Roadwork lane closures, road closures, stopped traffic, debris and animals are unchanged. The catalog row stays, marked `retired`, so it can still be staged by name and nothing that names it breaks. Its share of the draw (`hazard_draw_slots`) yields no hazard, so the other hazards come exactly as often as before.
 - [x] (Found along the way) Every touch gesture remappable, the fixed ones and the menu gestures included (owner ask, 2026-12-03). Planned in four steps (gestures a player makes up were asked for and dropped the same day):
   - [x] Step 1: every tap, flick and turn at the wheel is a row of one binding table (`bindings/touch/table.rs`), and Touch gestures, Driving gestures lists them in five groups by fingers. Double tap, the lane flicks, the two-finger tap and flicks, the engine turns, the three-finger tap and side flicks joined the 19 that could already move. Seven new commands carry what they did: the road's answer, Stop speech, Driving help, Previous and Next message, Start and Stop the engine. The cruise-on rule, the co-driver rule and the stop-only-when-stopped rule follow the command. A gesture on a radio tuning, volume or category command did nothing; it works now. Not yet tried on a phone.
   - [x] Step 2: the holds at the wheel are rows too: the four swipes and holds, the deep swipe, hold still and the two-finger hold. A hold runs one of seven held controls until the lift, or a one-time command once. One machine in `ff-core` (`touch_holds`) owns what each finger's hold presses, and the drive reads it beside the keys, so a touch hold no longer presses a keyboard key. Gas releasing the parking brake, the emergency brake setting it when stopped and the lane keeping line follow the control. Accelerate and Brake always keep a hold: a change swaps or is refused, and a saved layout without one gets its default back. Not yet tried on a phone.
@@ -5219,6 +5220,46 @@ Each release after 2.0 carries one feature.
 - 2.5: home time. Dispatch plans a load for the driver's return from home,
   and a company truck is serviced while the driver is home (owner,
   2026-12-12).
+- Not assigned to a release (owner, 2026-12-29: not part of 2.0 and not a
+  blocker for it): trains along the road. Real grade crossings, track
+  beside the road and bridges over and under it, with simulated trains
+  heard from where they are. It reads the rail map that Freight Fate:
+  Locomotive builds. Design: [docs/train-activity-design.md](docs/train-activity-design.md).
+  Train sound is Codex Cloud's work (owner, 2026-12-29), built against
+  [docs/train-sound-handoff.md](docs/train-sound-handoff.md).
+  The work is on its own branch and merges only on the owner's word.
+  - [x] Map data, first slices (2026-12-30): `cargo tools rail-layer` reads
+    a rail export and writes `corridor.rail`; Nebraska and Kansas come from
+    the federal rail layers (`data/rail_export/`); Locomotive's
+    `ff-rail-export` 1.x reads too, with the federal layers on top in the
+    United States (tested on its New Jersey and Philadelphia sample, not
+    written).
+  - [ ] (Found along the way) The rail layer is not a row of
+    `cargo tools osm-refresh`: it reads the federal layers and Locomotive's
+    export, not the planet cut. Re-run it by hand when either publishes,
+    until the world export has a home and a schedule.
+  - [ ] (Found along the way) 53 places in Nebraska and Kansas where a
+    track crosses a leg and no record says how; OpenStreetMap shows a
+    bridge at 37. Nothing is attached at any of them.
+  - [ ] (Found along the way) Street chains: crossings on a facility's
+    street chain are not read yet.
+  - [x] (Release gate for trains, 2026-12-30) The warning is never
+        silent. "Train at the crossing." is spoken in Standard speech, and
+        at every speech level when the crossing's own sounds cannot carry
+        it: no train sounds in the build, Trains volume or the master
+        volume at zero, no sound device, or a crossing with neither a bell
+        nor a sounded horn. A truck already on the crossing when its signal
+        comes on hears "Train coming. Clear the crossing." under the same
+        rule, and no train reaches it sooner than 20 seconds after the
+        signal came on.
+  - [x] (2026-12-30) There is no Trains setting (owner, 2026-12-29): a
+        truck waits at an occupied crossing, and track over or under the
+        road is heard only. Trains volume stays.
+  - [ ] (Found along the way, 2026-12-30) Traffic is not held at a
+        crossing. A train stops the truck only when no vehicle is between
+        the truck and the crossing. Otherwise the train passes after the
+        truck has crossed. Holding the vehicles ahead would let a train stop
+        the truck behind a queue.
 - Later: Driving School finished, headlights as a control, realistic
   hiring and probation (the 11 decisions in its plan wait until then),
   each carrier's own home-time promise (it ships with realistic hiring),

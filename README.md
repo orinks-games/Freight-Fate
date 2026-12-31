@@ -485,6 +485,10 @@ provenance are tracked in
 is set in [Overpass](https://github.com/RedHatOfficial/Overpass), built into
 the game under the [SIL Open Font License 1.1](assets/fonts/OFL.txt).
 
+**Map data:** © OpenStreetMap contributors. The map is built in part from
+OpenStreetMap data, available under the Open Database License; see
+[openstreetmap.org/copyright](https://www.openstreetmap.org/copyright).
+
 **Audio:** playback, decoding and the radio use Hearken, Freight Fate's own
 Rust audio engine (MIT or Apache-2.0), built on Kira and Symphonia. Earlier
 releases used the proprietary BASS library; nothing of it ships any more.

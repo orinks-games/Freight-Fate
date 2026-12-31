@@ -462,74 +462,76 @@ pub fn handle_message_review_with_focus(
         return false;
     };
     let ctrl = mods.ctrl;
-    if ctx.bindings.action_for(key, mods) == Some(Action::CopyLastSpoken) {
-        copy_last_spoken_with_focus(ctx, focus);
-        return true;
-    }
-    match key {
-        Key::LeftBracket => {
-            if let Some(category) = ctx.message_log.previous_category() {
-                let notice = hidden_notice(&mut ctx.message_log);
-                ctx.say_with(
-                    format!("{category} messages.{notice}"),
-                    Say::new().review(false),
-                );
-            }
-            true
+    ctx.player_asked(|ctx| {
+        if ctx.bindings.action_for(key, mods) == Some(Action::CopyLastSpoken) {
+            copy_last_spoken_with_focus(ctx, focus);
+            return true;
         }
-        Key::RightBracket => {
-            if let Some(category) = ctx.message_log.next_category() {
-                let notice = hidden_notice(&mut ctx.message_log);
-                ctx.say_with(
-                    format!("{category} messages.{notice}"),
-                    Say::new().review(false),
-                );
-            }
-            true
-        }
-        Key::Comma if ctrl => {
-            let message = ctx.message_log.first_message().cloned();
-            speak_review_message(ctx, message.as_ref());
-            true
-        }
-        Key::Period if ctrl => {
-            let message = ctx.message_log.last_message().cloned();
-            speak_review_message(ctx, message.as_ref());
-            true
-        }
-        Key::Comma => {
-            let message = ctx.message_log.previous_message().cloned();
-            speak_review_message(ctx, message.as_ref());
-            true
-        }
-        Key::Period => {
-            let message = ctx.message_log.next_message().cloned();
-            match message {
-                None => {
-                    // Already on the newest one this filter shows. Saying
-                    // nothing is what let a whole delivery settlement sit
-                    // invisible behind a filter left on Event, so the end of
-                    // the list is exactly where the count has to be spoken.
+        match key {
+            Key::LeftBracket => {
+                if let Some(category) = ctx.message_log.previous_category() {
                     let notice = hidden_notice(&mut ctx.message_log);
-                    if !notice.is_empty() {
-                        ctx.say_with(notice.trim().to_string(), Say::new().review(false));
-                    }
+                    ctx.say_with(
+                        format!("{category} messages.{notice}"),
+                        Say::new().review(false),
+                    );
                 }
-                Some(message) => speak_review_message(ctx, Some(&message)),
+                true
             }
-            true
-        }
-        Key::C if ctrl => {
-            let Some(message) = ctx.message_log.message_in_review().cloned() else {
-                return true;
-            };
-            if ctx.write_clipboard_text(&message.text) {
-                ctx.say_with("Message copied to clipboard.", Say::new().review(false));
+            Key::RightBracket => {
+                if let Some(category) = ctx.message_log.next_category() {
+                    let notice = hidden_notice(&mut ctx.message_log);
+                    ctx.say_with(
+                        format!("{category} messages.{notice}"),
+                        Say::new().review(false),
+                    );
+                }
+                true
             }
-            true
+            Key::Comma if ctrl => {
+                let message = ctx.message_log.first_message().cloned();
+                speak_review_message(ctx, message.as_ref());
+                true
+            }
+            Key::Period if ctrl => {
+                let message = ctx.message_log.last_message().cloned();
+                speak_review_message(ctx, message.as_ref());
+                true
+            }
+            Key::Comma => {
+                let message = ctx.message_log.previous_message().cloned();
+                speak_review_message(ctx, message.as_ref());
+                true
+            }
+            Key::Period => {
+                let message = ctx.message_log.next_message().cloned();
+                match message {
+                    None => {
+                        // Already on the newest one this filter shows. Saying
+                        // nothing is what let a whole delivery settlement sit
+                        // invisible behind a filter left on Event, so the end of
+                        // the list is exactly where the count has to be spoken.
+                        let notice = hidden_notice(&mut ctx.message_log);
+                        if !notice.is_empty() {
+                            ctx.say_with(notice.trim().to_string(), Say::new().review(false));
+                        }
+                    }
+                    Some(message) => speak_review_message(ctx, Some(&message)),
+                }
+                true
+            }
+            Key::C if ctrl => {
+                let Some(message) = ctx.message_log.message_in_review().cloned() else {
+                    return true;
+                };
+                if ctx.write_clipboard_text(&message.text) {
+                    ctx.say_with("Message copied to clipboard.", Say::new().review(false));
+                }
+                true
+            }
+            _ => false,
         }
-        _ => false,
-    }
+    })
 }
 
 /// The text the copy key puts on the clipboard: the newest line in the
