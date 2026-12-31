@@ -642,6 +642,10 @@ impl Settings {
             if !data.contains_key("road_noise_volume") {
                 s.road_noise_volume = s.sfx_volume;
             }
+            // Trains volume starts where Outside sounds is.
+            if !data.contains_key("trains_volume") {
+                s.trains_volume = s.outside_volume;
+            }
         }
         for level in [
             &mut s.master_volume,
@@ -650,6 +654,7 @@ impl Settings {
             &mut s.radio_volume,
             &mut s.weather_volume,
             &mut s.outside_volume,
+            &mut s.trains_volume,
             &mut s.road_noise_volume,
             &mut s.road_surface_volume,
             &mut s.engine_volume,

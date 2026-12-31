@@ -451,3 +451,65 @@ represented.
 | FM receiver | `radio/static_burst.ogg`, `radio/fm_hiss_loop.ogg`, `radio/picket_01.ogg` to `radio/picket_06.ogg` | Tuning, carrier noise and short interruptions from an original receiver effect generated with OpenAI Sound. |
 | Overspeed dash chime | `vehicle/overspeed_chime.ogg` | Procedurally synthesized two-partial bell strike (deterministic numpy/soundfile recipe, 2026-07-14) |
 | UI tick | `ui/tick.ogg` | Original synthesized 32 ms wooden keypress tick (`sound-test/audio_polish_2_0.py`, 2026-12-03) |
+
+## Trains and crossings
+
+The cuts below use [Freight Fate: Locomotive at f7f7ca8](https://github.com/orinks-games/freight-fate-rail/tree/f7f7ca8307b1221d37a69d116c9bd88efdd6ea35/sounds)
+and new effects made for the trucking game. The 61 mono 48 kHz cuts are
+encoded as Ogg Vorbis (quality 6) in `sounds.pak`. The four-stroke diesel
+and its filtered version start five milliseconds later in the same loop.
+The source tree's `docs/train-sound-manifest.json` identifies the sources,
+lengths, loop frames, measured levels and file hashes. The suffix
+`_sealed` means the same material with a 1.1 kHz low-pass filter.
+
+| Train keys | Source and rights | Edits |
+|---|---|---|
+| `horn_us`, `release_us` | HarveyHenkelmann, [AirChime K5LA](https://commons.wikimedia.org/wiki/File:AirChime_K5LA.ogg), CC0 1.0 | Resampled attack and sustain, blended seam and separate cutoff |
+| `horn_s3l`, `release_s3l` | HarveyHenkelmann, [Leslie S-3L](https://commons.wikimedia.org/wiki/File:Leslie_S-3L.ogg), CC0 1.0 | Retained attack and cutoff. Aligned and crossfaded multiple parts of the hold for a 3.636 s sustain |
+| `horn_s5t`, `release_s5t` | HarveyHenkelmann, [Leslie S-5T](https://commons.wikimedia.org/wiki/File:Leslie_S-5T.ogg), CC0 1.0 | Resampled attack and sustain, blended seam and separate cutoff |
+| `horn_e2`, `release_e2` | HarveyHenkelmann, [WABCO E2](https://commons.wikimedia.org/wiki/File:WABCO_E2.ogg), CC0 1.0 | Resampled attack and sustain, blended seam and separate cutoff |
+| `horn_ca`, `release_ca` | azumarill, [VIA Rail Train Horn Close Up Version 2](https://freesound.org/people/azumarill/sounds/760516/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | One blast, mixed to mono, resampled, rumble filtered, level stabilized and sustain crossfaded. Separate recorded cutoff and decay. |
+| `crossing_mechanical_loop` | mycompasstv, [Railway Crossing Warning Bell Signal](https://freesound.org/people/mycompasstv/sounds/457125/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Six strikes mixed to mono, filtered and leveled. Each ring extended with its own decay and spaced at 90 strikes per minute. |
+| `loco_bell_loop` | stephan, [Striking a bell](https://commons.wikimedia.org/wiki/File:Striking_a_bell_15cm_large.ogg), public domain | Rail's pitched strikes, layered every 0.55 s for the locomotive |
+| `crossing_ebell_loop` | stephan, [Striking a bell](https://commons.wikimedia.org/wiki/File:Striking_a_bell_15cm_large.ogg), public domain, and Freight Fate synthesis | Rail US bell strike aligned with the synthetic attack, two per second |
+| `crossing_gate_down`, `crossing_gate_up` | Original synthesis for Freight Fate | Motor load modulation, gear emphasis and mechanical stops |
+| `axle_clack_1` through `_6` | Cassiopeia sweet, [Rail Joint sound OER MSE](https://commons.wikimedia.org/wiki/File:Rail_Joint_sound_OER_MSE.ogg), public domain | Two pitched strikes per bogie, with impact resonance and Rail’s 102 ms joint cut mixed back in |
+| `tire_rail_1` through `_3` | Original synthesis for Freight Fate | Damped cab and rubber impacts |
+| `cars_slow_loop`, `cars_mid_loop`, `cars_fast_loop` | stephan, [Complete train ride](https://commons.wikimedia.org/wiki/File:Complete_train_ride_4_minutes.ogg), public domain | Rail’s welded and slow rolling textures, filtered and retimed, with original steel and air layers |
+| `passenger_loop`, `overhead_loop` | Same public-domain textures and Locomotive's original OpenAI Sound inverter and bridge takes | Filtered, layered and looped |
+| `electric_loop` | stephan, [Droning train motor on halt](https://commons.wikimedia.org/wiki/File:Droning_train_motor_on_halt.ogg), public domain, and Locomotive’s OpenAI Sound inverter and traction layers | Blended motor, inverter and fan loop |
+| `loco_idle_loop`, `loco_power_loop`, `loco_four_loop` | Trains21, CC BY 3.0 Unported | See recording details below |
+
+[Rail's Sound source manifest](https://github.com/orinks-games/freight-fate-rail/blob/f7f7ca8307b1221d37a69d116c9bd88efdd6ea35/sound-specs/generated/sources.json)
+identifies the generated material. The train wheels and rail joints use
+passenger recordings as ingredients in a modeled freight sound. The
+diesel recordings use the following additional licence.
+
+The VIA recording stands in for several Canadian services. The horn model
+is unknown. Its use on freight trains is an approximation.
+
+### Crossing listening references
+
+Two field recordings informed the review. Neither contributed samples to the game.
+
+- lonemonk, [06-2011 Freight Train Pass 1](https://freesound.org/people/lonemonk/sounds/122066/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Unedited reference for rolling noise and approach motion.
+- GaryEdstrom, [Train Passing Grade Crossing](https://freesound.org/people/GaryEdstrom/sounds/264117/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Unedited reference for the Glendale crossing bell and gate sequence.
+
+### Trains21 diesel recordings
+
+[GL][T-247] The INCREDIBLE Sounds of EMD Locomotives in Action | Trains 21,
+by **Trains21**, 14 May 2021. [Original upload](https://www.youtube.com/watch?v=8ymROEyWl_g)
+and [Commons copy](https://commons.wikimedia.org/wiki/File:EMD_diesel_locomotives_of_the_USA_in_operation_with_engine_sounds.webm).
+These three loops and their sealed counterparts retain the
+[Creative Commons Attribution 3.0 Unported licence](https://creativecommons.org/licenses/by/3.0/).
+The game licence does not limit reuse under that licence. No endorsement is implied.
+
+- `loco_idle_loop` uses Rail’s `engine/diesel_two_stroke`, 95.2 s, UP SD70ACe 8892 coupled to an ES44AC.
+- `loco_power_loop` uses `engine/emd_power`, 57.6 s, Pan Am SD40-2 3404 passing under power.
+- `loco_four_loop` uses `engine/ge_power`, 42.15 s, Norfolk Southern C44-9W 9011 leading a departure.
+
+Rail extracted the locomotive sounds, mixed to mono, filtered, crossfaded,
+levelled and encoded them at 44.1 kHz. Trucking resampled those Ogg files
+to 48 kHz, high-passed at 35 Hz, crossfaded the loop ends, levelled the
+results and produced filtered cab versions. Other units may be audible.
+Only the effects from Locomotive are used. No music is included.

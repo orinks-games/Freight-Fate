@@ -720,7 +720,21 @@ impl Audio for AudioEngine {
         self.backend.reverse_stop();
     }
 
+    fn train_scene(
+        &mut self,
+        scene: &ff_core::sim::trains::scene::SoundScene,
+        events: &[ff_core::sim::trains::scene::Event],
+        mix: super::TrainMix,
+    ) {
+        if let Some(backend) = self.hearken_mut() {
+            backend.train_scene(scene, events, mix);
+        }
+    }
+
     fn stop_world(&mut self) {
+        if let Some(backend) = self.hearken_mut() {
+            backend.stop_trains();
+        }
         self.engine_stop_with(false);
         for (key, _) in self.cue_holds.drain() {
             self.backend.stop_cue(&key, 0);

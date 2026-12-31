@@ -697,7 +697,42 @@
             "name": "Anchorage Municipality",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 49.56,
+              "id": "fra:868242V",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 87.8,
+              "road": "SR / PORTAGE GLACIER ROAD",
+              "line": "narn:323859 passenger_only tracks=1 day=6 night=0 trains=read mph=49 speed=read passenger=6 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+              "matched": "name PORTAGE GLACIER RD, the road the leg's archived line follows here for 200 m (road_followed)"
+            }
+          ],
+          "separations": [
+            "32.31 fra:910324P under 145.8 narn:301839 shared tracks=1 day=18 night=6 trains=read mph=40 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "beside": [
+            "0.75 1.25 left 1960 | narn:300025 shared tracks=1 day=18 night=6 trains=derived mph=20 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "7.3 9.2 right 2325 | narn:300017 shared tracks=2 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 7.33 gates sounded; 7.58 gates sounded; 8.32 gates sounded; 8.47 gates quiet_zone; 9.16 gates quiet_zone",
+            "10.9 18.55 right 66 | narn:310076 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "18.95 28.1 right 78 | narn:301982 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "28.3 29.4 right 207 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "29.45 30.75 left 75 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "30.8 32 right 57 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "32.4 37.5 left 147 | narn:301839 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "37.75 39.05 left 1218 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 37.94 passive sounded",
+            "40.05 45.95 left 346 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "46.25 49.35 left 221 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "51.55 52.3 left 2482 | narn:301977 freight tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=ARR",
+            "53.4 54.1 left 2167 | narn:301976 freight tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=ARR",
+            "54.3 55.6 left 1397 | narn:301652 freight tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=ARR"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -1330,7 +1365,23 @@
             "osm": "way/61042189 way/61042197",
             "source": "Name read from the curated sheet (Alaska DOT&PF, the Glenn Highway Knik River bridge, named in OpenStreetMap as SSG James L. Bondsteel Bridge of Honor (rank spelled out for speech)); span derived by projecting its ways (way/61042189 way/61042197) onto the leg's archived road, rescaled to leg miles (curated, 1620 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "27.87 fra:868309A under 46.8 narn:300057 shared tracks=1 day=16 night=4 trains=read mph=50 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "36.33 fra:910377N under 101.9 narn:301640 shared tracks=1 day=16 night=4 trains=read mph=55 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "beside": [
+            "0.75 1.75 left 2091 | narn:300025 shared tracks=1 day=18 night=6 trains=derived mph=20 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 1.34 gates sounded; 1.34 passive sounded; 1.72 gates sounded",
+            "26 27.4 left 2108 | narn:300059 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "28.05 31.25 right 460 | narn:300057 shared tracks=1 day=16 night=4 trains=derived mph=50 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "31.7 32.75 right 730 | narn:301968 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "33 34.9 right 2076 | narn:301968 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "36.75 37.25 right 2056 | narn:301906 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "route_via": [
         {
@@ -3303,7 +3354,54 @@
             "name": "Kenai Peninsula Borough",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 103.88,
+              "id": "fra:868236S",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 25.3,
+              "road": "SR 9 / SEWARD HIGHWAY",
+              "line": "narn:301829 shared tracks=1 day=6 night=0 trains=read mph=35 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+              "matched": "ref ST-9"
+            }
+          ],
+          "separations": [
+            "32.26 fra:910324P under 146 narn:301839 shared tracks=1 day=18 night=6 trains=read mph=40 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "108.99 fra:868357P under 160.9 narn:301829 shared tracks=1 day=6 night=0 trains=read mph=25 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "115.09 fra:868233W under 156.8 narn:301829 shared tracks=1 day=6 night=0 trains=read mph=25 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "beside": [
+            "0.75 1.25 left 1961 | narn:300025 shared tracks=1 day=18 night=6 trains=derived mph=20 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "7.25 9 right 2448 | narn:300017 shared tracks=2 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 7.32 gates sounded; 7.57 gates sounded; 8.31 gates sounded; 8.39 gates quiet_zone",
+            "10.5 18.5 right 70 | narn:310076 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR | 10.85 gates sounded",
+            "18.9 26.85 right 71 | narn:301982 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "27.05 27.9 right 474 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "28.45 29.35 right 172 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "29.4 30.7 left 75 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "30.75 31.95 right 58 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "32.35 37.4 left 153 | narn:301839 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "37.7 39 left 1220 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 37.88 passive sounded",
+            "40 44.3 left 430 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "44.45 45.15 right 113 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "45.2 45.9 left 167 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "46.15 49.3 left 366 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "97.25 98.15 left 1562 | narn:301826 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "98.45 99.55 left 955 | narn:301831 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "99.85 103.85 left 187 | narn:301831 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 102.15 passive sounded; 103.1 passive sounded",
+            "104.55 106.6 right 106 | narn:301829 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "107.7 108.95 right 203 | narn:301829 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "114.2 115.05 right 373 | narn:301829 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "115.1 115.7 left 156 | narn:301961 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "115.95 122.1 left 417 | narn:301962 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR | 120.34 gates sounded; 120.67 gates sounded",
+            "122.5 123.1 left 2247 | narn:301679 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 122.81 passive sounded",
+            "123.7 125.45 left 104 | narn:301679 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 123.74 gates sounded; 124.23 lights sounded; 124.92 passive sounded; 125.15 passive sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -5485,7 +5583,31 @@
             "name": "Kenai Peninsula Borough",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "32.25 fra:910324P under 146 narn:301839 shared tracks=1 day=18 night=6 trains=read mph=40 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "beside": [
+            "0.75 1.25 left 1961 | narn:300025 shared tracks=1 day=18 night=6 trains=derived mph=20 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "7.25 9 right 2445 | narn:300017 shared tracks=2 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 7.32 gates sounded; 7.57 gates sounded; 8.31 gates sounded; 8.39 gates quiet_zone",
+            "10.5 18.5 right 70 | narn:310076 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR | 10.85 gates sounded",
+            "18.9 26.85 right 71 | narn:301982 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "27.05 27.9 right 470 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "28.4 29.35 right 174 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "29.4 30.7 left 75 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "30.75 31.95 right 58 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "32.35 37.4 left 157 | narn:301839 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "37.7 39 left 1219 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 37.88 passive sounded",
+            "39.3 39.8 left 105 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "40 44.3 left 434 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "44.45 45.15 right 113 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "45.2 45.9 left 171 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "46.15 49.25 left 368 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -6099,7 +6221,24 @@
             "osm": "way/61042189 way/61042197",
             "source": "Name read from the curated sheet (Alaska DOT&PF, the Glenn Highway Knik River bridge, named in OpenStreetMap as SSG James L. Bondsteel Bridge of Honor (rank spelled out for speech)); span derived by projecting its ways (way/61042189 way/61042197) onto the leg's archived road, rescaled to leg miles (curated, 1620 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "28.05 fra:868309A under 46.8 narn:300057 shared tracks=1 day=16 night=4 trains=read mph=50 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "beside": [
+            "0.75 1.8 left 2111 | narn:300025 shared tracks=1 day=18 night=6 trains=derived mph=20 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 1.35 gates sounded; 1.35 passive sounded; 1.73 gates sounded",
+            "26.2 27.55 left 2128 | narn:300059 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "28.25 31.45 right 442 | narn:300057 shared tracks=1 day=16 night=4 trains=derived mph=50 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "31.95 33 right 737 | narn:301968 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "33.25 35.1 right 2099 | narn:301968 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "39.3 40.05 left 520 | narn:301640 shared tracks=1 day=16 night=4 trains=derived mph=35 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 39.9 gates sounded",
+            "40.5 41.7 left 2074 | narn:301640 shared tracks=1 day=16 night=4 trains=derived mph=35 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 40.61 gates sounded; 41.51 gates sounded",
+            "42.95 44 left 75 | narn:301640 shared tracks=1 day=16 night=4 trains=derived mph=35 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 43.87 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "route_via": [
         {
@@ -11880,7 +12019,23 @@
             "osm": "way/45458428",
             "source": "Name read from the curated sheet (Alaska DOT&PF, E. L. Patton Yukon River Bridge (Dalton Highway)); span derived by projecting its ways (way/45458428) onto the leg's archived road, rescaled to leg miles (curated, 2145 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 252.58,
+              "id": "fra:868296B",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 83.9,
+              "road": "SR / STEESE EXPRESSWAY",
+              "line": "narn:300062 freight tracks=1 day=2 night=2 trains=read mph=15 speed=read op=ARR",
+              "matched": "by the map: its level crossing, 6 m from the row and 0 m from the leg's line, is on AK 2/Steese Highway; road_text_disagrees: no text: the row's road is SR / STEESE EXPRESSWAY, the leg is on ST-2"
+            }
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -16266,7 +16421,14 @@
             "name": "Fairbanks North Star Borough",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "78.02 fra:868477F under 120.9 narn:301636 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=ARR"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -20660,7 +20822,23 @@
             "osm": "way/45458428",
             "source": "Name read from the curated sheet (Alaska DOT&PF, E. L. Patton Yukon River Bridge (Dalton Highway)); span derived by projecting its ways (way/45458428) onto the leg's archived road, rescaled to leg miles (curated, 2145 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.43,
+              "id": "fra:868296B",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 84.8,
+              "road": "SR / STEESE EXPRESSWAY",
+              "line": "narn:300062 freight tracks=1 day=2 night=2 trains=read mph=15 speed=read op=ARR",
+              "matched": "by the map: its level crossing, 7 m from the row and 3 m from the leg's line, is on AK 2/Steese Highway; road_text_disagrees: no text: the row's road is SR / STEESE EXPRESSWAY, the leg is on ST-2"
+            }
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -21152,7 +21330,23 @@
             "name": "Fairbanks North Star Borough",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.44,
+              "id": "fra:868296B",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 83.0,
+              "road": "SR / STEESE EXPRESSWAY",
+              "line": "narn:300062 freight tracks=1 day=2 night=2 trains=read mph=15 speed=read op=ARR",
+              "matched": "by the map: its level crossing, 7 m from the row and 3 m from the leg's line, is on AK 2/Steese Highway; road_text_disagrees: no text: the row's road is SR / STEESE EXPRESSWAY, the leg is on ST-2"
+            }
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -22029,7 +22223,21 @@
             "osm": "way/271529049",
             "source": "Name read from the curated sheet (Alaska DOT&PF, the Tanana River bridge at Nenana (George Parks Highway), named in OpenStreetMap); span derived by projecting its ways (way/271529049) onto the leg's archived road, rescaled to leg miles (curated, 1260 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "52.16 fra:910351L under 129.5 narn:533911 shared tracks=1 day=6 night=2 trains=read mph=49 speed=read passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "55.35 fra:868364A under 109.4 narn:533908 shared tracks=1 day=6 night=2 trains=read mph=25 speed=read passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "beside": [
+            "7.15 7.7 right 1186 | narn:301943 shared tracks=1 day=6 night=2 trains=derived mph=40 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "47.55 52 right 1784 | narn:533911 shared tracks=1 day=6 night=2 trains=derived mph=49 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR | 49.64 passive sounded",
+            "52.45 53.55 left 1551 | narn:533911 shared tracks=1 day=6 night=2 trains=derived mph=49 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "53.6 55 left 404 | narn:301837 shared tracks=2 day=6 night=2 trains=derived mph=40 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR | 54.11 passive sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -22217,7 +22425,26 @@
             "name": "Fairbanks North Star Borough",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 11.5,
+              "id": "fra:868453S",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 33.9,
+              "road": "SR 2 / RICHARDSON HIGHWAY 12 MILE",
+              "line": "narn:534051 freight tracks=1 day=2 night=2 trains=read mph=15 speed=read op=ARR",
+              "matched": "ref ST-2, the road the leg's archived line follows here for 205 m (road_followed)"
+            }
+          ],
+          "separations": [
+            "3.21 fra:868428J under 91 narn:301941 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=ARR"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -22732,7 +22959,23 @@
             "name": "Fairbanks North Star Borough",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 25.56,
+              "id": "fra:868296B",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 82.1,
+              "road": "SR / STEESE EXPRESSWAY",
+              "line": "narn:300062 freight tracks=1 day=2 night=2 trains=read mph=15 speed=read op=ARR",
+              "matched": "by the map: its level crossing, 6 m from the row and 0 m from the leg's line, is on AK 2/Steese Highway; road_text_disagrees: no text: the row's road is SR / STEESE EXPRESSWAY, the leg is on ST-2"
+            }
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -31733,7 +31976,16 @@
             "name": "Yukon-Koyukuk Census Area",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            "9.15 10.05 right 2202 | narn:301844 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "49.5 50.15 left 1005 | narn:300051 shared tracks=1 day=6 night=2 trains=derived mph=49 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "54.6 55.95 left 695 | narn:300051 shared tracks=1 day=6 night=2 trains=derived mph=49 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR | 55.23 passive sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -34448,7 +34700,77 @@
             "osm": "way/271035292",
             "source": "Name read from the curated sheet (Alaska DOT&PF, Susitna River bridge (George Parks Highway, milepost 104); the way carries no bridge name in OpenStreetMap); span derived by projecting its ways (way/271035292) onto the leg's archived road, rescaled to leg miles (curated, 1008 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 14.18,
+              "id": "fra:868348R",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 48.0,
+              "road": "SR3 / PARKS HIGHWAY",
+              "line": "narn:526241 shared tracks=1 day=16 night=4 trains=read mph=30 speed=read passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+              "matched": "ref ST-3"
+            },
+            {
+              "at_mi": 79.58,
+              "id": "fra:868343G",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 138.0,
+              "road": "SR3 / PARKS HIGHWAY",
+              "line": "narn:301918 shared tracks=1 day=16 night=4 trains=read mph=35 speed=read passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+              "matched": "ref ST-3"
+            }
+          ],
+          "separations": [
+            "6.26 fra:868353M under 63.5 narn:323861 shared tracks=1 day=16 night=4 trains=read mph=15 speed=read passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "12.57 fra:868349X over 102.9 narn:526241 shared tracks=1 day=16 night=4 trains=read mph=30 speed=read passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "45.75 fra:868346C under 152.3 narn:301664 shared tracks=1 day=16 night=4 trains=read mph=30 speed=read passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "54.57 fra:910392R under 29.5 narn:302057 shared tracks=1 day=16 night=4 trains=read mph=59 speed=read passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "148.18 fra:910387U under 73.2 narn:301989 shared tracks=1 day=16 night=4 trains=read mph=59 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "156.81 fra:910386M under 115.6 narn:301655 shared tracks=1 day=16 night=4 trains=read mph=59 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "181.92 fra:910340Y under 27.7 narn:301642 shared tracks=1 day=16 night=4 trains=read mph=40 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "191.83 fra:868326R over 130.3 narn:301641 shared tracks=1 day=16 night=4 trains=read mph=59 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "201.46 fra:910342M under 27.4 narn:301646 shared tracks=1 day=16 night=4 trains=read mph=40 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "beside": [
+            "4.25 5.75 left 2149 | narn:323861 shared tracks=1 day=16 night=4 trains=derived mph=15 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "6.65 9.95 right 1253 | narn:323861 shared tracks=1 day=16 night=4 trains=derived mph=15 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "12.65 14 left 308 | narn:526241 shared tracks=1 day=16 night=4 trains=derived mph=30 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "14.45 15 right 1606 | narn:526241 shared tracks=1 day=16 night=4 trains=derived mph=30 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "15.5 16 right 1982 | narn:526241 shared tracks=1 day=16 night=4 trains=derived mph=30 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "17.4 18.1 right 734 | narn:531386 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR | 18.01 passive unknown",
+            "25.35 26.6 right 2094 | narn:531382 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "26.85 28.2 right 1447 | narn:531382 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "28.8 31.75 right 1948 | narn:531382 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "33.7 34.65 right 2215 | narn:301909 freight tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=ARR",
+            "44.2 45.75 right 443 | narn:301664 shared tracks=1 day=16 night=4 trains=derived mph=30 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "45.8 51.3 left 848 | narn:302057 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "51.6 54.3 left 834 | narn:302057 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "54.6 61.3 right 891 | narn:301663 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "71.6 72.4 right 1125 | narn:318377 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "75.95 79.35 right 1675 | narn:301918 shared tracks=1 day=16 night=4 trains=derived mph=35 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "79.95 80.85 left 1617 | narn:301918 shared tracks=1 day=16 night=4 trains=derived mph=35 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "151.9 153.9 right 1759 | narn:301989 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "155.45 156.45 right 1894 | narn:301655 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "157.4 160.55 left 1035 | narn:301655 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 160.4 gates sounded",
+            "160.85 161.4 left 2344 | narn:301972 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "161.95 163.7 left 2043 | narn:301972 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "165.3 167.15 left 1960 | narn:301972 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 165.72 passive sounded",
+            "170.3 172.4 left 818 | narn:301654 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "175.4 180.05 left 1845 | narn:301654 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 177.36 gates sounded; 178.71 gates sounded",
+            "180.5 181.3 left 1746 | narn:301642 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "181.95 190.2 right 426 | narn:301642 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 183.76 passive sounded; 184.48 passive sounded",
+            "192.1 194.45 left 905 | narn:301641 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 193.41 gates sounded",
+            "199.3 201.4 left 262 | narn:318997 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR | 199.45 gates sounded",
+            "201.75 202.8 right 1778 | narn:301646 shared tracks=1 day=16 night=4 trains=derived mph=49 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "203.15 206 right 96 | narn:301646 shared tracks=1 day=16 night=4 trains=derived mph=49 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 203.59 gates sounded; 204.6 gates sounded; 205.12 passive sounded; 205.87 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -37272,7 +37594,20 @@
             "osm": "way/271529049",
             "source": "Name read from the curated sheet (Alaska DOT&PF, the Tanana River bridge at Nenana (George Parks Highway), named in OpenStreetMap); span derived by projecting its ways (way/271529049) onto the leg's archived road, rescaled to leg miles (curated, 1260 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "0.66 fra:868364A under 109.4 narn:533908 shared tracks=1 day=6 night=2 trains=read mph=25 speed=read passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "3.89 fra:910351L under 129.2 narn:533911 shared tracks=1 day=6 night=2 trains=read mph=49 speed=read passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "beside": [
+            "1.05 3.6 right 931 | narn:533911 shared tracks=1 day=6 night=2 trains=derived mph=49 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR | 1.92 passive sounded",
+            "4.05 8.55 left 1722 | narn:533911 shared tracks=1 day=6 night=2 trains=derived mph=49 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR | 6.45 passive sounded",
+            "48.95 49.55 left 1225 | narn:301943 shared tracks=1 day=6 night=2 trains=derived mph=40 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -37851,7 +38186,16 @@
             "name": "Denali Borough",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            "0.05 1.4 right 696 | narn:300051 shared tracks=1 day=6 night=2 trains=derived mph=49 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR | 0.77 passive sounded",
+            "5.85 6.5 right 1003 | narn:300051 shared tracks=1 day=6 night=2 trains=derived mph=49 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "45.95 46.8 left 2202 | narn:301844 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -38676,7 +39020,14 @@
             "name": "Southeast Fairbanks Census Area",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "3.8 fra:868477F under 123.3 narn:301636 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=ARR"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -38875,7 +39226,26 @@
             "name": "Fairbanks North Star Borough",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.98,
+              "id": "fra:868453S",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 27.7,
+              "road": "SR 2 / RICHARDSON HIGHWAY 12 MILE",
+              "line": "narn:534051 freight tracks=1 day=2 night=2 trains=read mph=15 speed=read op=ARR",
+              "matched": "ref ST-2"
+            }
+          ],
+          "separations": [
+            "10.58 fra:868428J under 91 narn:301941 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=ARR"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -39471,7 +39841,23 @@
             "osm": "way/61042189 way/61042197",
             "source": "Name read from the curated sheet (Alaska DOT&PF, the Glenn Highway Knik River bridge, named in OpenStreetMap as SSG James L. Bondsteel Bridge of Honor (rank spelled out for speech)); span derived by projecting its ways (way/61042189 way/61042197) onto the leg's archived road, rescaled to leg miles (curated, 1584 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "6.74 fra:910377N under 104 narn:301640 shared tracks=1 day=16 night=4 trains=read mph=55 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "15.22 fra:868309A under 47.1 narn:300057 shared tracks=1 day=16 night=4 trains=read mph=50 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "beside": [
+            "5.8 6.3 left 2065 | narn:301906 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "8.2 10.05 left 2180 | narn:301968 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "10.3 11.35 left 819 | narn:301968 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "11.8 15 left 501 | narn:300057 shared tracks=1 day=16 night=4 trains=derived mph=50 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "15.7 17.05 right 2066 | narn:300059 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "41.45 42.8 right 1660 | narn:300025 shared tracks=1 day=18 night=6 trains=derived mph=20 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 41.5 gates sounded; 41.86 gates sounded; 41.86 passive sounded; 42.19 gates sounded; 42.48 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -42051,7 +42437,14 @@
             "name": "Matanuska-Susitna Borough",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            "10.85 11.85 left 77 | narn:301640 shared tracks=1 day=16 night=4 trains=derived mph=35 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 10.89 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "route_via": [
         {
@@ -42636,7 +43029,23 @@
             "name": "Matanuska-Susitna Borough",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 38.85,
+              "id": "fra:868318Y",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.4,
+              "road": "SR / KNIK-GOOSE BAY ROAD",
+              "line": "narn:301646 shared tracks=1 day=16 night=4 trains=read mph=49 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+              "matched": "name KNIK GOOSE BAY RD"
+            }
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -44626,7 +45035,54 @@
             "name": "Anchorage Municipality",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 23.13,
+              "id": "fra:868236S",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 19.4,
+              "road": "SR 9 / SEWARD HIGHWAY",
+              "line": "narn:301829 shared tracks=1 day=6 night=0 trains=read mph=35 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+              "matched": "ref ST-9"
+            }
+          ],
+          "separations": [
+            "11.9 fra:868233W under 156.8 narn:301829 shared tracks=1 day=6 night=0 trains=read mph=25 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "18.01 fra:868357P under 160.9 narn:301829 shared tracks=1 day=6 night=0 trains=read mph=25 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "94.76 fra:910324P under 146 narn:301839 shared tracks=1 day=18 night=6 trains=read mph=40 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "beside": [
+            "1.55 3.3 right 104 | narn:301679 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 1.85 passive sounded; 2.08 passive sounded; 2.77 lights sounded; 3.26 gates sounded",
+            "3.9 4.5 right 2280 | narn:301679 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 4.21 passive sounded",
+            "5.2 11 right 367 | narn:301962 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR | 6.33 gates sounded; 6.65 gates sounded",
+            "11.25 11.9 right 163 | narn:301961 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "11.95 12.8 left 371 | narn:301829 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "18.05 19.3 left 208 | narn:301829 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "19.75 22.45 left 105 | narn:301829 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "23.15 27.15 right 186 | narn:301831 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 23.9 passive sounded; 24.85 passive sounded",
+            "27.45 28.55 right 968 | narn:301831 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "28.85 29.75 right 1556 | narn:301826 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "77.75 80.85 right 350 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "81.15 81.75 right 166 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "81.8 82.55 left 139 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "82.75 87.05 right 469 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "88.05 91.9 right 133 | narn:301839 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 89.14 passive sounded",
+            "92.15 94.7 right 201 | narn:301839 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "95.25 96.25 left 58 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "96.3 97.6 right 77 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "97.65 98.55 left 177 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "99.1 99.7 left 510 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "100.2 108.1 left 73 | narn:301982 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "108.55 116.5 left 72 | narn:310076 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR | 116.17 gates sounded",
+            "118.2 119.55 left 2487 | narn:300017 shared tracks=2 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 118.63 gates quiet_zone; 118.7 gates sounded; 119.45 gates sounded",
+            "125.85 126.8 right 1580 | narn:300025 shared tracks=1 day=18 night=6 trains=derived mph=20 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 125.86 passive sounded; 125.87 gates sounded; 126.19 gates sounded; 126.48 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -46019,7 +46475,39 @@
             "name": "Kenai Peninsula Borough",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 23.19,
+              "id": "fra:868236S",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 19.5,
+              "road": "SR 9 / SEWARD HIGHWAY",
+              "line": "narn:301829 shared tracks=1 day=6 night=0 trains=read mph=35 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+              "matched": "ref ST-9"
+            }
+          ],
+          "separations": [
+            "11.94 fra:868233W under 156.7 narn:301829 shared tracks=1 day=6 night=0 trains=read mph=25 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "18.05 fra:868357P under 160.7 narn:301829 shared tracks=1 day=6 night=0 trains=read mph=25 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "beside": [
+            "1.55 3.3 right 105 | narn:301679 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 1.85 passive sounded; 2.08 passive sounded; 2.78 lights sounded; 3.27 gates sounded",
+            "3.9 4.5 right 2305 | narn:301679 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 4.22 passive sounded",
+            "5.2 11.05 right 340 | narn:301962 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR | 6.34 gates sounded; 6.67 gates sounded",
+            "11.3 11.9 right 160 | narn:301961 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "11.95 13.2 left 405 | narn:301829 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "18.1 19.35 left 206 | narn:301829 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "19.8 22.5 left 108 | narn:301829 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "23.65 27.2 right 136 | narn:301831 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 23.97 passive sounded; 24.92 passive sounded",
+            "27.5 28.65 right 922 | narn:301831 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "28.95 29.8 right 1526 | narn:301826 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -48038,6 +48526,20 @@
           },
           "season": "year round",
           "source": "CBSA Fraser office 893 (https://cbsa-asfc.gc.ca/do-rb/offices-bureaux/521-eng.html) and OSM node 4775873780 for Fraser; DHS CBP land port hours report dated 2024-01-16 for Skagway; read 2026-11-22."
+        },
+        "rail": {
+          "beside": [
+            "0.1 1 right 668 | narn:323147 out_of_use tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed conflict=osm_way_768601779_usage_tourism op=WPY",
+            "1.35 2.95 right 1412 | narn:323052 shared tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=WPY",
+            "4.65 5.75 right 891 | narn:323148 out_of_use tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed conflict=osm_way_868913878_usage_tourism op=WPY",
+            "5.95 8.85 right 1240 | narn:323051 out_of_use tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed conflict=osm_way_41007852_usage_tourism op=WPY",
+            "16.9 17.8 right 2394 | narn:731336 out_of_use tracks=1 day=1 night=1 trains=derived mph=25 speed=derived split=assumed conflict=osm_way_143020386_usage_tourism op=WPY",
+            "20.4 21.5 right 1022 | narn:731336 out_of_use tracks=1 day=1 night=1 trains=derived mph=25 speed=derived split=assumed conflict=osm_way_492904818_usage_tourism op=WPY",
+            "21.7 26.3 right 282 | narn:731336 out_of_use tracks=1 day=1 night=1 trains=derived mph=25 speed=derived split=assumed conflict=osm_way_868922160_usage_tourism op=WPY",
+            "65.05 65.85 left 685 | narn:700003 out_of_use tracks=1 day=2 night=1 trains=assumed mph=25 speed=assumed conflict=osm_way_203823178_usage_tourism op=WPY"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
       "route_via": [
@@ -50270,7 +50772,31 @@
             "name": "Anchorage Municipality",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "115.77 fra:910324P under 146 narn:301839 shared tracks=1 day=18 night=6 trains=read mph=40 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "beside": [
+            "98.75 101.85 right 349 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "102.15 102.8 right 171 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "102.85 103.6 left 138 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "103.75 108.05 right 462 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "109.05 110.35 right 1213 | narn:301980 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 110.15 passive sounded",
+            "110.6 112.9 right 75 | narn:301839 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "113.15 115.7 right 200 | narn:301839 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "116.25 117.25 left 60 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "117.3 118.6 right 77 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "118.65 119.55 left 180 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "120 120.95 left 563 | narn:301838 shared tracks=1 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "121.2 129.1 left 74 | narn:301982 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "129.55 137.55 left 72 | narn:310076 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR | 137.18 gates sounded",
+            "139.2 140.55 left 2482 | narn:300017 shared tracks=2 day=18 night=6 trains=derived mph=40 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 139.64 gates quiet_zone; 139.7 gates sounded; 140.45 gates sounded",
+            "146.85 147.8 right 1580 | narn:300025 shared tracks=1 day=18 night=6 trains=derived mph=20 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 146.86 passive sounded; 146.87 gates sounded; 147.19 gates sounded; 147.48 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -53340,7 +53866,40 @@
             "name": "Kenai Peninsula Borough",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 70.81,
+              "id": "fra:868236S",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 25.5,
+              "road": "SR 9 / SEWARD HIGHWAY",
+              "line": "narn:301829 shared tracks=1 day=6 night=0 trains=read mph=35 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+              "matched": "ref ST-9"
+            }
+          ],
+          "separations": [
+            "75.94 fra:868357P under 160.7 narn:301829 shared tracks=1 day=6 night=0 trains=read mph=25 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "82.05 fra:868233W under 156.7 narn:301829 shared tracks=1 day=6 night=0 trains=read mph=25 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "beside": [
+            "64.2 65.05 left 1525 | narn:301826 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "65.35 66.45 left 924 | narn:301831 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "66.75 68.05 left 185 | narn:301831 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "68.35 70.35 left 115 | narn:301831 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 69.08 passive sounded; 70.03 passive sounded",
+            "71.5 73.55 right 107 | narn:301829 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "74.65 75.9 right 204 | narn:301829 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "81.15 82.05 right 342 | narn:301829 shared tracks=1 day=6 night=0 trains=derived mph=25 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "82.1 82.7 left 155 | narn:301961 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "82.95 89.1 left 404 | narn:301962 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR | 87.32 gates sounded; 87.65 gates sounded",
+            "89.5 90.1 left 2271 | narn:301679 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 89.8 passive sounded",
+            "90.7 92.45 left 105 | narn:301679 shared tracks=1 day=6 night=0 trains=derived mph=35 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 90.73 gates sounded; 91.22 lights sounded; 91.92 passive sounded; 92.15 passive sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -60848,7 +61407,24 @@
             "osm": "way/61042189 way/61042197",
             "source": "Name read from the curated sheet (Alaska DOT&PF, the Glenn Highway Knik River bridge, named in OpenStreetMap as SSG James L. Bondsteel Bridge of Honor (rank spelled out for speech)); span derived by projecting its ways (way/61042189 way/61042197) onto the leg's archived road, rescaled to leg miles (curated, 1584 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "16.02 fra:868309A under 47.1 narn:300057 shared tracks=1 day=16 night=4 trains=read mph=50 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "beside": [
+            "0 1.05 right 68 | narn:301640 shared tracks=1 day=16 night=4 trains=derived mph=35 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 0.13 gates sounded",
+            "1.85 3.5 right 1998 | narn:301640 shared tracks=1 day=16 night=4 trains=derived mph=35 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 2.51 gates sounded; 3.42 gates sounded",
+            "4 4.7 right 401 | narn:301640 shared tracks=1 day=16 night=4 trains=derived mph=35 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 4.13 gates sounded",
+            "9 10.85 left 2167 | narn:301968 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "11.05 12.1 left 829 | narn:301968 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "12.6 15.8 left 489 | narn:300057 shared tracks=1 day=16 night=4 trains=derived mph=50 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "16.5 17.9 right 2042 | narn:300059 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "42.4 43.75 right 1682 | narn:300025 shared tracks=1 day=18 night=6 trains=derived mph=20 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 42.49 gates sounded; 42.85 gates sounded; 42.85 passive sounded; 43.18 gates sounded; 43.47 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -63592,7 +64168,79 @@
             "osm": "way/271035292",
             "source": "Name read from the curated sheet (Alaska DOT&PF, Susitna River bridge (George Parks Highway, milepost 104); the way carries no bridge name in OpenStreetMap); span derived by projecting its ways (way/271035292) onto the leg's archived road, rescaled to leg miles (curated, 1009 ft); what it spans read from the curated sheet. OpenStreetMap, OpenStreetMap planet file of 2026-11-16: https://www.openstreetmap.org/."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 126.44,
+              "id": "fra:868343G",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 137.9,
+              "road": "SR3 / PARKS HIGHWAY",
+              "line": "narn:301918 shared tracks=1 day=16 night=4 trains=read mph=35 speed=read passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+              "matched": "ref ST-3"
+            },
+            {
+              "at_mi": 191.82,
+              "id": "fra:868348R",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 48.0,
+              "road": "SR3 / PARKS HIGHWAY",
+              "line": "narn:526241 shared tracks=1 day=16 night=4 trains=read mph=30 speed=read passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+              "matched": "ref ST-3"
+            }
+          ],
+          "separations": [
+            "4.63 fra:910342M under 30.7 narn:301646 shared tracks=1 day=16 night=4 trains=read mph=40 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "14.23 fra:868326R over 130.4 narn:301641 shared tracks=1 day=16 night=4 trains=read mph=59 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "24.13 fra:910340Y under 27.8 narn:301642 shared tracks=1 day=16 night=4 trains=read mph=40 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "49.24 fra:910386M under 115.6 narn:301655 shared tracks=1 day=16 night=4 trains=read mph=59 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "57.86 fra:910387U under 73.2 narn:301989 shared tracks=1 day=16 night=4 trains=read mph=59 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "151.44 fra:910392R under 29.5 narn:302057 shared tracks=1 day=16 night=4 trains=read mph=59 speed=read passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "160.26 fra:868346C under 152.3 narn:301664 shared tracks=1 day=16 night=4 trains=read mph=30 speed=read passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "193.42 fra:868349X over 102.9 narn:526241 shared tracks=1 day=16 night=4 trains=read mph=30 speed=read passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "199.74 fra:868353M under 63.5 narn:323861 shared tracks=1 day=16 night=4 trains=read mph=15 speed=read passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "beside": [
+            "0.15 2.9 left 104 | narn:301646 shared tracks=1 day=16 night=4 trains=derived mph=49 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 0.93 passive sounded; 1.46 gates sounded; 2.48 gates sounded",
+            "3.3 4.3 left 1767 | narn:301646 shared tracks=1 day=16 night=4 trains=derived mph=49 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "4.65 6.75 right 190 | narn:318997 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR | 6.62 gates sounded",
+            "11.6 13.95 right 899 | narn:301641 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 12.64 gates sounded",
+            "15.85 24.1 left 432 | narn:301642 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 21.57 passive sounded; 22.3 passive sounded",
+            "24.7 25.55 right 1783 | narn:301642 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "26.1 30.65 right 1858 | narn:301654 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 27.33 gates sounded; 28.69 gates sounded",
+            "33.65 35.75 right 832 | narn:301654 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "38.85 40.75 right 1968 | narn:301972 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 40.32 passive sounded",
+            "42.35 44.1 right 2052 | narn:301972 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "44.65 45.2 right 2338 | narn:301972 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "45.5 48.65 right 1036 | narn:301655 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 45.65 gates sounded",
+            "49.6 50.6 left 1902 | narn:301655 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "52.15 54.15 left 1749 | narn:301989 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "125.15 126.05 right 1645 | narn:301918 shared tracks=1 day=16 night=4 trains=derived mph=35 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "126.65 128 left 2328 | narn:301918 shared tracks=1 day=16 night=4 trains=derived mph=35 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "128.05 130.05 left 1490 | narn:534065 freight tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=ARR",
+            "133.65 134.4 left 1127 | narn:318377 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "144.8 151.4 left 890 | narn:301663 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "151.7 154.45 right 851 | narn:302057 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "154.7 160.25 right 842 | narn:302057 shared tracks=1 day=16 night=4 trains=derived mph=59 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "160.3 161.8 left 436 | narn:301664 shared tracks=1 day=16 night=4 trains=derived mph=30 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "171.65 172.35 left 2095 | narn:301909 freight tracks=1 day=1 night=0 trains=assumed mph=25 speed=assumed op=ARR",
+            "174.3 177.2 left 1909 | narn:531382 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "177.8 178.4 left 1235 | narn:531382 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "178.6 179.15 left 1769 | narn:531382 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "179.4 180.65 left 2096 | narn:531382 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR",
+            "187.9 188.6 left 769 | narn:531386 shared tracks=1 day=16 night=4 trains=derived mph=40 speed=derived passenger=4 passenger_kind=derived traffic_conflict=narn_freight op=ARR | 188 passive unknown",
+            "189.9 190.5 left 2233 | narn:526241 shared tracks=1 day=16 night=4 trains=derived mph=30 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "191 191.55 left 1605 | narn:526241 shared tracks=1 day=16 night=4 trains=derived mph=30 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "192 193.35 right 308 | narn:526241 shared tracks=1 day=16 night=4 trains=derived mph=30 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "196.05 199.35 left 1257 | narn:323861 shared tracks=1 day=16 night=4 trains=derived mph=15 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+            "200.3 201.8 right 2288 | narn:323861 shared tracks=1 day=16 night=4 trains=derived mph=15 speed=derived passenger=5 passenger_kind=read traffic_conflict=narn_freight op=ARR"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -63990,7 +64638,14 @@
             "name": "Matanuska-Susitna Borough",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            "0 0.85 right 77 | narn:301640 shared tracks=1 day=16 night=4 trains=derived mph=35 speed=derived passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR | 0.14 gates sounded"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "route_via": [
         {
@@ -64608,7 +65263,23 @@
             "name": "Matanuska-Susitna Borough",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.15,
+              "id": "fra:868318Y",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.4,
+              "road": "SR / KNIK-GOOSE BAY ROAD",
+              "line": "narn:301646 shared tracks=1 day=16 night=4 trains=read mph=49 speed=read passenger=4 passenger_kind=read traffic_conflict=narn_freight op=ARR",
+              "matched": "name KNIK GOOSE BAY RD"
+            }
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."

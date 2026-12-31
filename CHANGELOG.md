@@ -13,6 +13,7 @@
 
 ### Highlights
 
+- **Learn game sounds now plays train horns, crossing bells, gates and passing freight cars.**
 - **You hear the diesel work harder uphill even at a steady speed.** The engine and turbo respond to your gear, throttle and load.
 - **Press Alt+V to listen from the driver’s seat, over the hood or behind the truck.**
 - **Choose Headphones, Speakers or Mono in Audio settings.** Headphones is the default.
@@ -190,6 +191,7 @@
 
 ### Improved
 
+- **In Canada, passenger trains and some freight trains sound a new recorded horn. Mechanical crossing bells ring longer between strikes.**
 - **Pavement seams thump more softly at highway speeds so you can hear the engine and passing traffic.**
 - **The starter cranks, the diesel catches and the engine settles into idle.** Each truck family also has its own shutdown.
 - **The original driver yawn is back when you’re tired and in Learn game sounds.**

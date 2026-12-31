@@ -26,16 +26,29 @@ use crate::states::driving_core::siren::register_enforcement_sounds;
 
 /// The audio facade as the demo sequencer drives it. It lives beside its
 /// only user.
-pub struct DemoAudioBridge<'a>(RefCell<&'a mut dyn Audio>);
+pub struct DemoAudioBridge<'a>(RefCell<&'a mut dyn Audio>, f64);
 
 impl<'a> DemoAudioBridge<'a> {
     pub fn new(audio: &'a mut dyn Audio) -> Self {
-        Self(RefCell::new(audio))
+        Self(RefCell::new(audio), 1.0)
+    }
+
+    fn for_context(ctx: &'a mut GameContext) -> Self {
+        Self(RefCell::new(ctx.audio.as_mut()), ctx.settings.trains_volume)
+    }
+
+    fn gain(&self, key: &str, volume: f64) -> f64 {
+        if key.starts_with("train/") {
+            volume * self.1
+        } else {
+            volume
+        }
     }
 }
 
 impl DemoAudio for DemoAudioBridge<'_> {
     fn hold_alert(&mut self, key: &str, volume: f64) {
+        let volume = self.gain(key, volume);
         self.0.get_mut().hold_alert_with(
             key,
             volume,
@@ -60,6 +73,7 @@ impl DemoAudio for DemoAudioBridge<'_> {
     }
 
     fn play(&mut self, key: &str, volume: f64, pan: f64) {
+        let volume = self.gain(key, volume);
         self.0.get_mut().play_with(key, volume, pan);
     }
 
@@ -165,7 +179,7 @@ impl LearnSoundCategoryState {
         // borrow released inside its own scope -- `ctx.say` below needs the
         // context back.
         let playable = {
-            let audio = DemoAudioBridge::new(ctx.audio.as_mut());
+            let audio = DemoAudioBridge::for_context(ctx);
             self.demo.can_play(&audio, entry)
         };
         if !playable && entry.meaning.is_empty() && entry.when.is_empty() {
@@ -197,13 +211,13 @@ impl LearnSoundCategoryState {
             ));
             return;
         }
-        let mut audio = DemoAudioBridge::new(ctx.audio.as_mut());
+        let mut audio = DemoAudioBridge::for_context(ctx);
         self.demo.start(&mut audio, entry);
     }
 
     /// Stop the demo against the context's audio.
     pub fn stop_demo(&mut self, ctx: &mut GameContext) {
-        let mut audio = DemoAudioBridge::new(ctx.audio.as_mut());
+        let mut audio = DemoAudioBridge::for_context(ctx);
         self.demo.stop(&mut audio);
     }
 }
@@ -274,7 +288,7 @@ impl Menu for LearnSoundCategoryState {
 
     fn update(&mut self, ctx: &mut GameContext, dt: f64) {
         ctx.update_music_rotation(dt);
-        let mut audio = DemoAudioBridge::new(ctx.audio.as_mut());
+        let mut audio = DemoAudioBridge::for_context(ctx);
         self.demo.update(&mut audio, dt);
     }
 

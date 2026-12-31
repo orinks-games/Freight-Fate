@@ -9,8 +9,8 @@ use crate::util::{self, Result};
 
 /// The reviewed soundscape travels with the installed game. Only builders
 /// and source checkouts fetch it. Keep older names live for earlier builds.
-const SOUNDS_URL: &str = "https://crisp-crystal-9a9y.here.now/sounds-7f8d1a14.pak";
-const SOUNDS_SHA256: &str = "7f8d1a144c611a43766b3af5d12000fc378cbf1334bcd408d4ca634ecf8d0149";
+const SOUNDS_URL: &str = "https://crisp-crystal-9a9y.here.now/sounds-484d26e2.pak";
+const SOUNDS_SHA256: &str = "484d26e2fddcf4d803ee7a06b1df3d18e3936a564230118c9e883d64b43e6923";
 
 /// The music pack. Each rebuild is published under a new name beside the
 /// old one (`music-<first 8 hex of its SHA-256>.pak`), so a branch still

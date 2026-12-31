@@ -23,6 +23,7 @@ pub mod facilities;
 pub mod index;
 pub mod layers;
 pub mod osm;
+pub mod rail;
 pub mod refresh;
 pub mod reroute;
 pub mod spoken_name;
@@ -147,6 +148,22 @@ fn build_source_files(data: &Object, root: &Path) -> Vec<(PathBuf, String)> {
 /// changed. Only changed files are touched, and a shard with no legs left
 /// is removed so a renamed state cannot linger. `osm-speed-limits` writes
 /// the source through this.
+/// The source files that `save_world` would change.
+pub fn changed_files(data: &Object, root: &Path) -> Vec<std::path::PathBuf> {
+    let files = build_source_files(data, root);
+    let mut out: Vec<std::path::PathBuf> = files
+        .iter()
+        .filter(|(path, text)| util::read_text_lf(path).as_ref() != Some(text))
+        .map(|(p, _)| p.clone())
+        .collect();
+    for stale in util::glob_suffix(&root.join("legs"), ".json") {
+        if !files.iter().any(|(p, _)| *p == stale) {
+            out.push(stale);
+        }
+    }
+    out
+}
+
 pub fn save_world(data: &Object, root: &Path) -> Result<usize> {
     let files = build_source_files(data, root);
     std::fs::create_dir_all(root.join("legs")).map_err(|e| e.to_string())?;

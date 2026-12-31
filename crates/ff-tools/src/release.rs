@@ -52,7 +52,7 @@ use crate::windows_runtime;
 pub use archive::verify_archive;
 pub use packs::require_real_pack;
 #[cfg(feature = "world")]
-pub use resources::{prepare_hearken_alpha, verify_hearken_alpha};
+pub use resources::{prepare_hearken_snapshot, verify_hearken_snapshot};
 
 pub const APP_NAME: &str = "FreightFate";
 /// The checkout's packs sit under `assets/`; a release puts them in the

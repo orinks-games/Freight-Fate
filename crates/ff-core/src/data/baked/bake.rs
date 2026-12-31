@@ -73,6 +73,13 @@ pub struct BakeReport {
     pub bridge_legs: usize,
     pub bridges: usize,
     pub bridges_screened: usize,
+    /// Legs with railways, the crossings at grade, separations and
+    /// stretches beside the road, and the records the rail screens dropped.
+    pub rail_legs: usize,
+    pub rail_crossings: usize,
+    pub rail_separations: usize,
+    pub rail_beside: usize,
+    pub rail_screened: usize,
 }
 
 impl BakeReport {
@@ -258,6 +265,12 @@ pub fn bake_bytes(data_dir: &Path) -> Result<(Vec<u8>, BakeReport), DataError> {
         }
         writer.report.bridges += detail.bridges.bridges.len();
         writer.report.bridges_screened += detail.bridges.screened;
+        let rail = &detail.rail;
+        writer.report.rail_legs += usize::from(!rail.rail.is_empty());
+        writer.report.rail_crossings += rail.rail.crossings.len();
+        writer.report.rail_separations += rail.rail.separations.len();
+        writer.report.rail_beside += rail.rail.beside.len();
+        writer.report.rail_screened += rail.screened;
         let baked = BakedCorridor::from(detail);
         let plain = encode(&baked)?;
         // An empty corridor is the common case for a fixture-shaped leg and

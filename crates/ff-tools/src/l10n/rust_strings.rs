@@ -78,6 +78,9 @@ const SKIP_PATH_PARTS: &[&str] = &[
     "/online_journal.rs", "/sim/road_tally.rs",
     // The drivers-board duty machine: state names for the agent server.
     "/online_duty",
+    // Where a crossing's signal sounds from: data keys and the agent
+    // server's status line, never spoken.
+    "/sim/trains/signal_place",
     // Load-time map screens: record fields and patterns, never spoken.
     "/data/stop_bounds",
     // The sign-law table: jurisdiction names and statute citations, never spoken.
@@ -95,6 +98,9 @@ const SKIP_PATH_PARTS: &[&str] = &[
     "/models/carryover.rs",
     // The profile's test modules: fixture names and keys.
     "/profile/tests_",
+    // The railway layer's parser words (traffic, warning, read/derived/assumed):
+    // map record fields, never spoken.
+    "/data/rail.rs", "/data/baked/rail_record.rs",
 ];
 
 /// The hole an English plural ending ("s", "es") fills; a translation may

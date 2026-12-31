@@ -436,6 +436,8 @@ pub struct BakedCorridor {
     pub pavement: Option<BakedPavement>,
     #[serde(default)]
     pub bridges: BakedBridges,
+    #[serde(default)]
+    pub rail: super::rail_record::BakedRail,
 }
 
 impl From<&CorridorDetail> for BakedCorridor {
@@ -461,6 +463,7 @@ impl From<&CorridorDetail> for BakedCorridor {
             counties: to_mirror(&detail.counties),
             pavement: detail.pavement.as_ref().map(BakedPavement::from),
             bridges: BakedBridges::from(&detail.bridges),
+            rail: super::rail_record::BakedRail::from(&detail.rail),
         }
     }
 }
@@ -489,6 +492,7 @@ impl From<BakedCorridor> for CorridorDetail {
             counties,
             pavement: baked.pavement.map(Pavement::from),
             bridges: Bridges::from(baked.bridges),
+            rail: crate::data::rail::LegRail::from(baked.rail),
         }
     }
 }

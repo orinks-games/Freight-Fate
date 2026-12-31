@@ -24,6 +24,7 @@ pub mod national_network;
 pub mod pavement;
 pub mod place_article;
 pub mod province_limits;
+pub mod rail;
 pub mod regions;
 pub mod retired_legs;
 pub mod route_words;

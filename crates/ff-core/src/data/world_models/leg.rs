@@ -59,6 +59,8 @@ pub struct CorridorDetail {
     pub pavement: Option<Pavement>,
     /// The named bridges the leg drives over (`corridor.bridges`).
     pub bridges: Bridges,
+    /// The railways the leg meets (`corridor.rail`), native frame.
+    pub rail: crate::data::rail::LegRail,
 }
 
 /// The raw corridor JSON plus its parse context, held by a lazy leg until the
@@ -568,6 +570,12 @@ impl Leg {
     /// [`Bridges::for_direction`].
     pub fn bridges(&self) -> &Bridges {
         &self.corridor().bridges
+    }
+
+    /// The railways the leg meets, native frame; resolve by direction with
+    /// [`crate::data::rail::for_direction`].
+    pub fn rail(&self) -> &crate::data::rail::LegRail {
+        &self.corridor().rail
     }
 
     pub fn restrictions(&self) -> &[RouteRestriction] {
