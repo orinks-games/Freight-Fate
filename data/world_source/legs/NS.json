@@ -1460,7 +1460,17 @@
             "province": "New Brunswick",
             "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            "4.75 5.4 left 2410 | narn:731519 freight tracks=1 day=4 night=4 trains=assumed mph=70 speed=derived op=CN",
+            "8.4 11.5 left 400 | narn:733607 freight tracks=1 day=3 night=3 trains=assumed mph=20 speed=derived op=CN",
+            "31.2 31.7 right 2362 | narn:733588 freight tracks=1 day=3 night=3 trains=assumed mph=20 speed=derived op=CN",
+            "31.9 36.35 right 753 | narn:733588 freight tracks=1 day=3 night=3 trains=assumed mph=20 speed=derived op=CN"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -9467,7 +9477,14 @@
             "province": "Nova Scotia",
             "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            "3.95 5.35 right 1190 | narn:731967 freight tracks=1 day=2 night=2 trains=assumed mph=10 speed=derived op=CN | 4.29 gates unknown; 4.51 gates unknown; 4.64 passive unknown; 4.8 gates unknown; 4.88 passive unknown; 4.97 passive unknown; 5 passive unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -11765,7 +11782,18 @@
             "province": "Nova Scotia",
             "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            "12.9 13.4 left 1574 | narn:731960 freight tracks=2 day=5 night=5 trains=assumed mph=65 speed=derived op=CN",
+            "44.55 47.15 right 855 | narn:731474 freight tracks=1 day=5 night=5 trains=assumed mph=75 speed=derived op=CN",
+            "52.15 52.95 right 2253 | narn:731474 freight tracks=1 day=5 night=5 trains=assumed mph=75 speed=derived op=CN",
+            "55.15 59.2 right 1964 | narn:731692 freight tracks=1 day=5 night=5 trains=assumed mph=75 speed=derived op=CN | 55.25 gates unknown; 55.8 gates unknown; 57.39 lights unknown; 58.31 lights unknown",
+            "59.55 62.3 right 2298 | narn:731692 freight tracks=1 day=5 night=5 trains=assumed mph=75 speed=derived op=CN | 59.62 lights unknown; 61.15 gates unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -13867,7 +13895,15 @@
             "province": "Nova Scotia",
             "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            "56.65 58.15 left 1286 | narn:731576 freight tracks=1 day=4 night=4 trains=assumed mph=15 speed=derived op=CN | 57.05 passive unknown; 57.13 passive unknown; 57.2 passive unknown; 57.27 gates unknown; 57.4 passive unknown; 57.54 gates unknown; 57.74 gates unknown",
+            "60.35 60.9 right 659 | narn:731750 freight tracks=2 day=5 night=5 trains=assumed mph=65 speed=derived op=CN | 60.88 lights unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -16167,7 +16203,23 @@
             "province": "Nova Scotia",
             "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            "24.95 28.95 left 838 | narn:730924 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS | 25.57 lights unknown; 27.32 lights unknown; 28.41 lights unknown",
+            "39.35 39.95 left 1545 | narn:730921 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS",
+            "44.65 45.6 left 1405 | narn:730921 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS | 45.1 lights unknown",
+            "45.9 47.3 left 1102 | narn:730921 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS | 46.7 passive unknown",
+            "49.1 50.1 left 2101 | narn:732186 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS | 49.2 lights unknown",
+            "54.7 55.45 right 1712 | narn:732188 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS",
+            "60 60.7 left 663 | narn:732226 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS",
+            "63 64.75 left 457 | narn:732224 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS",
+            "64.8 69.65 right 159 | narn:732243 freight tracks=1 day=2 night=2 trains=assumed mph=20 speed=derived op=CBNS | 65.28 lights unknown",
+            "70.25 70.8 right 2062 | narn:732243 freight tracks=1 day=2 night=2 trains=assumed mph=20 speed=derived op=CBNS | 70.44 passive unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -20407,7 +20459,24 @@
             "province": "Nova Scotia",
             "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            "0.2 0.75 left 2062 | narn:732243 freight tracks=1 day=2 night=2 trains=assumed mph=20 speed=derived op=CBNS | 0.56 passive unknown",
+            "1 6.15 left 166 | narn:732243 freight tracks=1 day=2 night=2 trains=assumed mph=20 speed=derived op=CBNS | 5.73 lights unknown",
+            "6.3 8 right 457 | narn:732224 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS",
+            "10.3 11 right 667 | narn:732226 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS",
+            "15.55 16.3 left 1727 | narn:732188 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS",
+            "20.85 21.85 right 2073 | narn:732186 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS | 21.77 lights unknown",
+            "23.7 25.05 right 1112 | narn:730921 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS | 24.28 passive unknown",
+            "25.35 26.3 right 1423 | narn:730921 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS | 25.87 lights unknown",
+            "31 31.6 right 1443 | narn:730921 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS",
+            "41.9 46 right 756 | narn:730924 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS | 42.55 lights unknown; 43.63 lights unknown; 45.36 lights unknown",
+            "63.2 63.75 right 2504 | narn:730922 freight tracks=1 day=1 night=1 trains=assumed mph=10 speed=derived op=CBNS | 63.62 passive unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -26365,7 +26434,14 @@
             "province": "Nova Scotia",
             "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            "50.9 51.45 left 692 | narn:731475 freight tracks=1 day=3 night=3 trains=assumed mph=55 speed=derived op=CN"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -28375,7 +28451,18 @@
             "province": "Nova Scotia",
             "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            "4.1 6.45 left 2348 | narn:731692 freight tracks=1 day=5 night=5 trains=assumed mph=75 speed=derived op=CN | 5.23 gates unknown",
+            "7.3 11.1 left 1993 | narn:731692 freight tracks=1 day=5 night=5 trains=assumed mph=75 speed=derived op=CN | 8.07 lights unknown; 8.98 lights unknown; 10.57 gates unknown",
+            "13.45 14.15 left 2340 | narn:731474 freight tracks=1 day=5 night=5 trains=assumed mph=75 speed=derived op=CN",
+            "19.25 21.8 left 978 | narn:731474 freight tracks=1 day=5 night=5 trains=assumed mph=75 speed=derived op=CN",
+            "59.35 59.9 right 658 | narn:731750 freight tracks=2 day=5 night=5 trains=assumed mph=65 speed=derived op=CN | 59.88 lights unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -29564,7 +29651,26 @@
             "province": "Nova Scotia",
             "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 35.82,
+              "id": "tc:7282",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 92.0,
+              "road": "George St.",
+              "line": "narn:732163 freight tracks=1 day=2 night=2 trains=assumed mph=10 speed=read op=CBNS",
+              "matched": "name GEORGE ST, the road the leg's archived line follows here for 95 m (road_followed); Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "34.6 35.55 right 1677 | narn:732115 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CBNS"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."

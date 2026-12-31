@@ -821,3 +821,18 @@ fn the_western_canada_misses_block() {
         assert!(blocks(rail(a, b), "tc:32795"), "{a}:{b}");
     }
 }
+
+/// Batch 8. Highway 101 crosses CN's Kapuskasing line at grade with
+/// flashing lights west of Timmins; Transport Canada estimates 20.86
+/// trains a day.
+#[test]
+fn batch_8_highway_101_cn_crossing_blocks() {
+    let r = rail("chapleau_on_ca", "timmins_on_ca");
+    let c = r
+        .crossings
+        .iter()
+        .find(|c| c.id == "tc:13813")
+        .expect("tc:13813");
+    assert!((c.at_mi - 59.64).abs() < 0.2, "{c:?}");
+    assert!(c.line.trains_day + c.line.trains_night > 10.0, "{c:?}");
+}
