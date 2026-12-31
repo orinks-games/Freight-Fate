@@ -26,6 +26,7 @@ mod states_driving_county_key_canada;
 mod states_driving_logbook;
 mod states_driving_menus_support;
 mod states_driving_rest_logbook;
+mod states_driving_trains;
 mod states_main_menu_support;
 mod states_online_support;
 mod states_readouts;

@@ -7558,7 +7558,7 @@ msgstr ""
 msgid "distribution"
 msgstr ""
 
-#: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/models/jobs/catalog.rs
+#: crates/ff-core/src/data/world_constants.rs crates/ff-core/src/models/jobs/catalog.rs crates/ff-core/src/sim/trains/train.rs
 msgid "intermodal"
 msgstr ""
 
@@ -11518,7 +11518,7 @@ msgid ""
 "waiting.{moved}"
 msgstr ""
 
-#: crates/ff-core/src/models/carriers.rs crates/ff-core/src/models/start_options.rs crates/ff-core/src/radio.rs crates/freight-fate/src/states/city/extras.rs
+#: crates/ff-core/src/models/carriers.rs crates/ff-core/src/models/start_options.rs crates/ff-core/src/radio.rs crates/ff-core/src/sim/trains/train.rs
 msgid "local"
 msgstr ""
 
@@ -17023,7 +17023,7 @@ msgstr ""
 msgid "creeping"
 msgstr ""
 
-#: crates/ff-core/src/sim/arrival_gate.rs
+#: crates/ff-core/src/sim/arrival_gate.rs crates/ff-core/src/sim/trains/approach.rs
 msgid "stopped"
 msgstr ""
 
@@ -18445,7 +18445,7 @@ msgstr ""
 msgid "{lane_part}, crossing the {side} lane line."
 msgstr ""
 
-#: crates/ff-core/src/sim/lane_change_assist.rs crates/ff-core/src/sim/turbo.rs crates/ff-core/src/touch/recognizer.rs
+#: crates/ff-core/src/sim/lane_change_assist.rs crates/ff-core/src/sim/trains/signal.rs crates/ff-core/src/sim/trains/sim.rs crates/ff-core/src/sim/turbo.rs
 msgid "idle"
 msgstr ""
 
@@ -18501,7 +18501,7 @@ msgstr ""
 msgid "running"
 msgstr ""
 
-#: crates/ff-core/src/sim/livestock/limit.rs crates/ff-core/src/sim/outside.rs crates/freight-fate/src/states/driving_rest_states/fuel_pump.rs
+#: crates/ff-core/src/sim/livestock/limit.rs crates/ff-core/src/sim/outside.rs crates/ff-core/src/sim/trains/staged.rs crates/freight-fate/src/states/driving_rest_states/fuel_pump.rs
 msgid "over"
 msgstr ""
 
@@ -18696,7 +18696,7 @@ msgstr ""
 msgid "latched"
 msgstr ""
 
-#: crates/ff-core/src/sim/pedal_latch.rs
+#: crates/ff-core/src/sim/pedal_latch.rs crates/ff-core/src/sim/trains/approach.rs
 msgid "released"
 msgstr ""
 
@@ -19919,7 +19919,7 @@ msgstr ""
 msgid "following"
 msgstr ""
 
-#: crates/ff-core/src/sim/traffic_manager/beside.rs crates/ff-core/src/sim/traffic_manager.rs crates/ff-core/src/sim/trip_models.rs
+#: crates/ff-core/src/sim/traffic_manager/beside.rs crates/ff-core/src/sim/traffic_manager.rs crates/ff-core/src/sim/trains/train.rs crates/ff-core/src/sim/trip_models.rs
 msgid "passing"
 msgstr ""
 
@@ -20017,6 +20017,106 @@ msgstr ""
 msgid "heavy traffic"
 msgstr ""
 
+#: crates/ff-core/src/sim/trains/approach.rs crates/ff-core/src/sim/trains/train.rs crates/ff-core/src/sim/trip/limits.rs
+msgid "approaching"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/approach.rs
+msgid "ran"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/signal.rs crates/ff-core/src/sim/trains/sim.rs
+msgid "warning"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/signal.rs
+msgid "occupied"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/signal.rs crates/ff-core/src/sim/trains/sim.rs
+msgid "clearing"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/signal.rs
+msgid "told to stop"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/signal.rs
+msgid "caught on the rails"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/signal.rs
+msgid "ran the signal"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/signal.rs
+msgid "cited for the signal"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/signal.rs
+msgid "hit by the train"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/sim.rs
+msgid "no train"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/sim.rs
+msgid "train stops the truck"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/sim.rs
+msgid "train behind: no room to stop"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/sim.rs
+msgid "train behind: a stop within ten minutes"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/sim.rs
+msgid "train behind: a vehicle between"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/sim.rs
+msgid "train behind: enforcement near"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/sim.rs crates/ff-core/src/sim/trains/staged.rs
+msgid "crossing"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/sim.rs crates/ff-core/src/sim/trains/staged.rs
+msgid "beside"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/staged.rs crates/freight-fate/src/states/driving_rest_states/fuel_pump.rs
+msgid "under"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/train.rs
+msgid "scheduled"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/train.rs
+msgid "departing"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/train.rs
+msgid "gone"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/train.rs
+msgid "unit"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/train.rs
+msgid "mixed"
+msgstr ""
+
+#: crates/ff-core/src/sim/trains/train.rs
+msgid "passenger"
+msgstr ""
+
 #: crates/ff-core/src/sim/transmission.rs
 msgid "Transmission is in automatic mode"
 msgstr ""
@@ -20078,6 +20178,10 @@ msgstr ""
 
 #: crates/ff-core/src/sim/trip.rs
 msgid "border booth"
+msgstr ""
+
+#: crates/ff-core/src/sim/trip.rs
+msgid "railroad crossing"
 msgstr ""
 
 #: crates/ff-core/src/sim/trip.rs
@@ -20266,10 +20370,6 @@ msgstr ""
 #. placeholders: {reason}, {speed_value}
 #: crates/ff-core/src/sim/trip/limits.rs
 msgid "End of {reason} zone. Speed limit {speed_value}."
-msgstr ""
-
-#: crates/ff-core/src/sim/trip/limits.rs
-msgid "approaching"
 msgstr ""
 
 #: crates/ff-core/src/sim/trip/limits.rs
@@ -21418,6 +21518,38 @@ msgstr ""
 
 #: crates/ff-core/src/sim/trip_traffic.rs
 msgid "milepost (\\d+(?:\\.\\d+)?) and (\\d+(?:\\.\\d+)?)"
+msgstr ""
+
+#: crates/ff-core/src/sim/trip_trains.rs
+msgid "this drive has no railway: stage one with start_at's rail"
+msgstr ""
+
+#: crates/ff-core/src/sim/trip_trains.rs
+msgid "The next railway the truck reaches draws a train."
+msgstr ""
+
+#: crates/ff-core/src/sim/trip_trains.rs
+msgid "no crossing ahead on this drive"
+msgstr ""
+
+#. placeholders: {at_mi}, {ahead_ft}
+#: crates/ff-core/src/sim/trip_trains.rs
+msgid ""
+"A train is due at the crossing at mile {at_mi}, {ahead_ft} feet ahead."
+msgstr ""
+
+#: crates/ff-core/src/sim/trip_trains.rs
+msgid "signal must be idle, warning, occupied or clearing"
+msgstr ""
+
+#. placeholders: {name}
+#: crates/ff-core/src/sim/trip_trains.rs
+msgid "The crossing's signal is {name}."
+msgstr ""
+
+#. placeholders: {other}
+#: crates/ff-core/src/sim/trip_trains.rs
+msgid "train action {other} must be due, place or signal"
 msgstr ""
 
 #: crates/ff-core/src/sim/truck_parking.rs
@@ -45974,10 +46106,6 @@ msgstr ""
 msgid "less than 0.1 {unit}s"
 msgstr ""
 
-#: crates/freight-fate/src/states/driving_rest_states/fuel_pump.rs
-msgid "under"
-msgstr ""
-
 #. placeholders: {label}, {pounds}, {side}
 #: crates/freight-fate/src/states/driving_rest_states/fuel_pump.rs
 msgid "{label}: {pounds} pounds {side} the gross-weight limit"
@@ -49565,6 +49693,70 @@ msgstr ""
 #: crates/freight-fate/src/states/driving_team/stop_work.rs
 msgid ""
 "{co_driver_name} was pulled in for an inspection at {place}. {outcome}"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_trains.rs
+msgid "railway"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_trains.rs
+msgid "railroad"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_trains.rs
+msgid "Train at the crossing."
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_trains.rs
+msgid "Train coming. Clear the crossing."
+msgstr ""
+
+#. placeholders: {rail_word}
+#: crates/freight-fate/src/states/driving_trains.rs
+msgid "a {rail_word} crossing signal"
+msgstr ""
+
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/driving_trains.rs
+msgid "The train hit the truck."
+msgstr ""
+
+#. placeholders: {damage}
+#: crates/freight-fate/src/states/driving_trains.rs
+msgid "The train hit the truck. Total damage {damage} percent."
+msgstr ""
+
+#. placeholders: {rail_word}
+#: crates/freight-fate/src/states/driving_trains.rs
+msgid "Waiting at a {rail_word} crossing."
+msgstr ""
+
+#. placeholders: {id}, {consist}, {phase}, {speed_mph}, {length_ft}, {distance_ft}
+#: crates/freight-fate/src/states/driving_trains.rs
+msgid ""
+"{id} {consist} {phase} at {speed_mph} mph, {length_ft} ft long, "
+"{distance_ft} ft away"
+msgstr ""
+
+#. placeholders: {kind}, {id}, {at_mi}
+#: crates/freight-fate/src/states/driving_trains.rs
+msgid "{kind} {id} at mile {at_mi}"
+msgstr ""
+
+#. placeholders: {approach}, {as_deref}, {crossing_signal}, {activation}, {join}, {next}, {sources}, {last_draw}, {else}, {as_deref2}
+#: crates/freight-fate/src/states/driving_trains.rs
+msgid ""
+"{approach} (crossing {as_deref} {crossing_signal}, {activation}, trains "
+"[{join}], next {next}, sources {sources}, last draw {last_draw}, sounds "
+"{else}, signal place {as_deref2})"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_trains.rs
+msgid "audible"
+msgstr ""
+
+#: crates/freight-fate/src/states/driving_trains.rs
+msgid "not audible, calls spoken"
 msgstr ""
 
 #: crates/freight-fate/src/states/driving_turns.rs
@@ -53693,6 +53885,15 @@ msgstr ""
 
 #: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
 msgid "Birds by day, insects at night, and the rivers you pass."
+msgstr ""
+
+#. placeholders: {pct}
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
+msgid "Trains volume: {pct} percent"
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu/settings_items/audio.rs
+msgid "Trains and crossing bells."
 msgstr ""
 
 #. placeholders: {pct}

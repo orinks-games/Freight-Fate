@@ -298,6 +298,9 @@ pub struct DrivingObservation {
     /// What the driver has been told about the no engine brake zone ahead
     /// or under the truck.
     pub jake_zone: &'static str,
+    /// The trains' three machines and the next railway record ahead
+    /// (`ff_core::sim::trains`), one line.
+    pub trains: String,
     /// What a double tap at the wheel answers right now.
     pub road_offer: crate::touch::RoadOffer,
     /// The clutch a touch shift works in a manual truck.
@@ -995,6 +998,25 @@ impl PlayerInputFrame<'_> {
         ))
     }
 
+    /// The agent server's `train` tool: act on the drive's trains.
+    pub fn stage_train(
+        &mut self,
+        action: &str,
+        signal: Option<&str>,
+        wait_s: Option<f64>,
+    ) -> Result<String, String> {
+        let state = self
+            .app
+            .state()
+            .ok_or_else(|| "not at the wheel: no screen is up".to_string())?;
+        let mut state = state.borrow_mut();
+        let drive = state
+            .as_any_mut()
+            .downcast_mut::<crate::states::driving::DrivingState>()
+            .ok_or_else(|| "not at the wheel (a menu or stop screen is up)".to_string())?;
+        drive.trip.stage_train(action, signal, wait_s)
+    }
+
     /// The agent server's `weather` tool, and `start_at`'s `weather` field:
     /// force the simulated sky (or free it with `None`) on every drive
     /// staged from here on, and on the drive under way when there is one,
@@ -1594,6 +1616,7 @@ impl App {
                 .destination_arrival_ahead(&self.ctx)
                 .map(|arrival| (arrival.key(), arrival.at_mi())),
             jake_zone: drive.jake_zone_notice.key(),
+            trains: drive.trains_status_line(),
             road_offer: drive.road_offer(&self.ctx),
             touch_clutch: drive.touch_clutch,
             co_driver: drive.team.as_ref().map(|team| {

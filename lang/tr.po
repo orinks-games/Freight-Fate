@@ -17514,6 +17514,81 @@ msgstr "Trafik birikiyor."
 msgid "heavy traffic"
 msgstr "yoğun trafik"
 
+msgid "approaching"
+msgstr "yaklaşırken"
+
+msgid "ran"
+msgstr ""
+
+msgid "warning"
+msgstr ""
+
+msgid "occupied"
+msgstr ""
+
+msgid "clearing"
+msgstr ""
+
+msgid "told to stop"
+msgstr ""
+
+msgid "caught on the rails"
+msgstr ""
+
+msgid "ran the signal"
+msgstr ""
+
+msgid "cited for the signal"
+msgstr ""
+
+msgid "hit by the train"
+msgstr ""
+
+msgid "no train"
+msgstr ""
+
+msgid "train stops the truck"
+msgstr ""
+
+msgid "train behind: no room to stop"
+msgstr ""
+
+msgid "train behind: a stop within ten minutes"
+msgstr ""
+
+msgid "train behind: a vehicle between"
+msgstr ""
+
+msgid "train behind: enforcement near"
+msgstr ""
+
+msgid "crossing"
+msgstr ""
+
+msgid "beside"
+msgstr ""
+
+msgid "under"
+msgstr "altında"
+
+msgid "scheduled"
+msgstr ""
+
+msgid "departing"
+msgstr ""
+
+msgid "gone"
+msgstr ""
+
+msgid "unit"
+msgstr ""
+
+msgid "mixed"
+msgstr ""
+
+msgid "passenger"
+msgstr ""
+
 msgid "Transmission is in automatic mode"
 msgstr "Şanzıman otomatik modda"
 
@@ -17561,6 +17636,9 @@ msgstr "kantar hatırlatması"
 
 msgid "border booth"
 msgstr "sınır kulübesi"
+
+msgid "railroad crossing"
+msgstr ""
 
 msgid "customs booth stop"
 msgstr "gümrük kulübesi durağı"
@@ -17713,9 +17791,6 @@ msgstr "{reason} bölgesi bitti."
 #. placeholders: {reason}, {speed_value}
 msgid "End of {reason} zone. Speed limit {speed_value}."
 msgstr "{reason} bölgesi bitti. Hız sınırı {speed_value}."
-
-msgid "approaching"
-msgstr "yaklaşırken"
 
 msgid "leaving"
 msgstr "çıkarken"
@@ -18633,6 +18708,31 @@ msgstr "Etkilenen şeritler: {lanes}."
 
 msgid "milepost (\\d+(?:\\.\\d+)?) and (\\d+(?:\\.\\d+)?)"
 msgstr "milepost (\\d+(?:\\.\\d+)?) and (\\d+(?:\\.\\d+)?)"
+
+msgid "this drive has no railway: stage one with start_at's rail"
+msgstr ""
+
+msgid "The next railway the truck reaches draws a train."
+msgstr ""
+
+msgid "no crossing ahead on this drive"
+msgstr ""
+
+#. placeholders: {at_mi}, {ahead_ft}
+msgid ""
+"A train is due at the crossing at mile {at_mi}, {ahead_ft} feet ahead."
+msgstr ""
+
+msgid "signal must be idle, warning, occupied or clearing"
+msgstr ""
+
+#. placeholders: {name}
+msgid "The crossing's signal is {name}."
+msgstr ""
+
+#. placeholders: {other}
+msgid "train action {other} must be due, place or signal"
+msgstr ""
 
 msgid "ohio"
 msgstr "ohio"
@@ -40410,9 +40510,6 @@ msgstr ""
 msgid "less than 0.1 {unit}s"
 msgstr ""
 
-msgid "under"
-msgstr "altında"
-
 #. placeholders: {label}, {pounds}, {side}
 msgid "{label}: {pounds} pounds {side} the gross-weight limit"
 msgstr "{label}: toplam ağırlık sınırının {pounds} pound {side}"
@@ -43716,6 +43813,57 @@ msgstr "{co_driver_name}, {place} konumunda denetime alındı."
 msgid ""
 "{co_driver_name} was pulled in for an inspection at {place}. {outcome}"
 msgstr "{co_driver_name}, {place} konumunda denetime alındı. {outcome}"
+
+msgid "railway"
+msgstr ""
+
+msgid "railroad"
+msgstr ""
+
+msgid "Train at the crossing."
+msgstr ""
+
+msgid "Train coming. Clear the crossing."
+msgstr ""
+
+#. placeholders: {rail_word}
+msgid "a {rail_word} crossing signal"
+msgstr ""
+
+#. one sentence of a longer line
+msgid "The train hit the truck."
+msgstr ""
+
+#. placeholders: {damage}
+msgid "The train hit the truck. Total damage {damage} percent."
+msgstr ""
+
+#. placeholders: {rail_word}
+msgid "Waiting at a {rail_word} crossing."
+msgstr ""
+
+#. placeholders: {id}, {consist}, {phase}, {speed_mph}, {length_ft}, {distance_ft}
+msgid ""
+"{id} {consist} {phase} at {speed_mph} mph, {length_ft} ft long, "
+"{distance_ft} ft away"
+msgstr ""
+
+#. placeholders: {kind}, {id}, {at_mi}
+msgid "{kind} {id} at mile {at_mi}"
+msgstr ""
+
+#. placeholders: {approach}, {as_deref}, {crossing_signal}, {activation}, {join}, {next}, {sources}, {last_draw}, {else}, {as_deref2}
+msgid ""
+"{approach} (crossing {as_deref} {crossing_signal}, {activation}, trains "
+"[{join}], next {next}, sources {sources}, last draw {last_draw}, sounds "
+"{else}, signal place {as_deref2})"
+msgstr ""
+
+msgid "audible"
+msgstr ""
+
+msgid "not audible, calls spoken"
+msgstr ""
 
 msgid "advice"
 msgstr "tavsiye"
@@ -47599,6 +47747,13 @@ msgstr "Dış sesler ses düzeyi: yüzde {pct}"
 
 msgid "Birds by day, insects at night, and the rivers you pass."
 msgstr "Gündüz kuşlar, gece böcekler ve yanından geçtiğiniz nehirler."
+
+#. placeholders: {pct}
+msgid "Trains volume: {pct} percent"
+msgstr ""
+
+msgid "Trains and crossing bells."
+msgstr ""
 
 #. placeholders: {pct}
 msgid "Road noise volume: {pct} percent"

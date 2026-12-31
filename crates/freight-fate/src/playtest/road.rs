@@ -47,6 +47,7 @@ pub mod border;
 pub mod destination;
 pub mod lanes;
 pub mod pavement;
+pub mod rail;
 pub mod river;
 pub mod state_line;
 
@@ -228,6 +229,8 @@ pub struct RoadOptions {
     pub ferry_to: Option<String>,
     /// With `ferry_to`: book the sailing whose check-in has just closed.
     pub ferry_late: bool,
+    /// A hand-made railway on the staged trip (`road::rail`).
+    pub rail: Option<rail::RailStage>,
 }
 
 impl Default for RoadOptions {
@@ -273,6 +276,7 @@ impl Default for RoadOptions {
             unit: None,
             ferry_to: None,
             ferry_late: false,
+            rail: None,
             sandbox: true,
         }
     }
@@ -627,6 +631,12 @@ pub fn find_feature(
                 destination,
             )),
             "river" => hits.extend(self::river::river_hits(&mut trip, origin, destination)),
+            "rail_crossing" | "rail_beside" | "rail_bridge" => hits.extend(self::rail::rail_hits(
+                &mut trip,
+                origin,
+                destination,
+                feature,
+            )),
             "bridge" => hits.extend(self::pavement::bridge_hits(&mut trip, origin, destination)),
             "jointed" => hits.extend(self::pavement::jointed_hits(&mut trip, origin, destination)),
             "border" => hits.extend(self::border::border_hits(&mut trip, origin, destination)),
@@ -1556,6 +1566,19 @@ pub fn build_driving(ctx: &mut GameContext, hit: &Hit, opts: &RoadOptions) -> (D
         post.notice = 1.0;
         driving.trip.posts.push(post);
     }
+    // A rail feature with no stage asked for gets a gated crossing with a
+    // train due, so `--playtest-road --find rail_crossing` meets one.
+    let default_rail = rail::is_rail_feature(&opts.feature).then(|| rail::RailStage {
+        feature: opts.feature.clone(),
+        ahead_mi: None,
+        warning: ff_core::sim::trains::route::Warning::Gates,
+        train_due: true,
+        devices: Vec::new(),
+        against: false,
+    });
+    if let Some(stage) = opts.rail.as_ref().or(default_rail.as_ref()) {
+        self::rail::stage(&mut driving.trip, stage, hit, start_mi);
+    }
     if let Some(name) = &opts.weather {
         if let Some(kind) = weather_kind(name) {
             driving.weather_mut().current = kind;
@@ -1767,7 +1790,10 @@ pub fn plan(opts: &RoadOptions) -> RoadPlan {
     // A typo used to reach the search, match nothing, and come back as
     // "Nothing matched. Try another route" -- which reads as a road without
     // the feature rather than a name the tool does not have.
-    if opts.feature != "all" && !FEATURES.contains(&opts.feature.as_str()) {
+    if opts.feature != "all"
+        && !FEATURES.contains(&opts.feature.as_str())
+        && !rail::is_rail_feature(&opts.feature)
+    {
         println!(
             "Unknown --find {:?}. Choose one of: all, {}.",
             opts.feature,

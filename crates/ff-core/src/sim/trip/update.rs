@@ -369,6 +369,7 @@ impl Trip {
         self.check_roadside_callouts();
         self.check_bridges();
         self.check_rivers(dt);
+        self.check_trains(dt);
         self.check_tolls();
         self.check_cities();
         self.check_timezone();
