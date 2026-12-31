@@ -1332,7 +1332,27 @@
             "province": "Manitoba",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 111.67,
+              "id": "tc:31008",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 101.5,
+              "road": "Tch 101 - Perimeter Hwy",
+              "line": "narn:711796 freight tracks=1 day=0.3 night=0.3 trains=assumed mph=25 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 10 m from the row and 12 m from the leg's line, is on PTH 101/Perimeter Highway, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is Tch 101 - Perimeter Hwy, the leg is on HWY-6; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "118.9 120.3 left 937 | narn:710706 freight tracks=3 day=8 night=8 trains=assumed mph=60 speed=derived op=CN | 119.25 passive unknown; 119.25 passive unknown; 119.58 passive unknown; 119.64 gates unknown; 120.02 lights unknown",
+            "120.35 121 right 300 | narn:710337 freight tracks=1 day=8 night=8 trains=assumed mph=60 speed=derived op=CN"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -2219,7 +2239,50 @@
             "province": "Manitoba",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 47.96,
+              "id": "tc:25593",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 83.5,
+              "road": "Highway 5 / Highway 5",
+              "line": "narn:707808 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=30 speed=read op=CPKC",
+              "matched": "bare number HWY-5; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 88.7,
+              "id": "tc:6156",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 162.6,
+              "road": "Hwy 5 / Hwy 5",
+              "line": "narn:712349 freight tracks=1 day=1.43 night=1.43 trains=assumed mph=40 speed=read op=CN",
+              "matched": "bare number HWY-5; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 116.86,
+              "id": "tc:6172",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 48.1,
+              "road": "Highway 5 / Highway 5",
+              "line": "narn:712343 freight tracks=1 day=1.43 night=1.43 trains=assumed mph=60 speed=read op=CN",
+              "matched": "bare number HWY-5; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed); position derived from the OpenStreetMap level crossing 51 m from the record and 5 m from the leg's line: the leg's line crosses the map's track 7 m from the node, at 45 degrees, since the federal track is drawn off here"
+            }
+          ],
+          "beside": [
+            "0 0.65 left 1803 | narn:708165 freight tracks=2 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC",
+            "48 52.2 right 519 | narn:715030 freight tracks=1 day=2 night=1 trains=assumed mph=25 speed=assumed op=CPKC",
+            "84.35 84.95 right 454 | narn:712352 freight tracks=2 day=1.43 night=1.43 trains=assumed mph=40 speed=derived op=CN | 84.36 passive unknown",
+            "87.05 88.65 right 1306 | narn:712349 freight tracks=1 day=1.43 night=1.43 trains=assumed mph=40 speed=derived op=CN",
+            "88.7 90.35 left 1353 | narn:712349 freight tracks=1 day=1.43 night=1.43 trains=assumed mph=40 speed=derived op=CN | 89.93 passive unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "route_via": [
         {
@@ -2793,7 +2856,84 @@
             "province": "Manitoba",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 28.19,
+              "id": "tc:2430",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 65.7,
+              "road": "Tch 1 East Bound",
+              "line": "narn:708366 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=read op=CN",
+              "matched": "by the map: its level crossing, 7 m from the row and 2 m from the leg's line, is on PTH 1/Trans-Canada Highway; road_text_disagrees: no text: the row's road is Tch 1 East Bound, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 77.59,
+              "id": "tc:20250",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 130.2,
+              "road": "Pth 1A",
+              "line": "narn:708677 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 1 m from the row and 11 m from the leg's line, is on PTH 1A/Saskatchewan Avenue West; road_text_disagrees: no text: the row's road is Pth 1A, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 79.58,
+              "id": "tc:13174",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.0,
+              "road": "Third Street East",
+              "line": "narn:708668 freight tracks=3 day=15.85 night=15.85 trains=assumed mph=30 speed=read op=CN",
+              "matched": "by the map: its level crossing, 13 m from the row and 2 m from the leg's line, is on /3rd Street North East; road_text_disagrees: no text: the row's road is Third Street East, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 79.66,
+              "id": "tc:20245",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 85.0,
+              "road": "3 St NE",
+              "line": "narn:708712 freight tracks=3 day=7.5 night=7.5 trains=assumed mph=50 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 7 m from the row and 2 m from the leg's line, is on /3rd Street North East; road_text_disagrees: no text: the row's road is 3 St NE, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 80.56,
+              "id": "tc:49370",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 90.1,
+              "road": "Berkley Ave",
+              "line": "narn:708734 freight tracks=1 day=0.05 night=0.05 trains=assumed mph=10 speed=read op=CPKC",
+              "matched": "name BERKLEY AVE, the road the leg's archived line follows here for 130 m (road_followed); Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 80.85,
+              "id": "tc:35700",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 89.3,
+              "road": "Phillip Street",
+              "line": "narn:708735 freight tracks=1 day=0.05 night=0.05 trains=assumed mph=10 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 4 m from the row and 0 m from the leg's line, is on /Phillips Street, the road the leg's archived line follows here for 120 m (road_followed); road_text_disagrees: no text: the row's road is Phillip Street, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "0 0.6 left 1795 | narn:708165 freight tracks=2 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC",
+            "10.55 12.85 right 1406 | narn:704399 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 10.91 passive unknown",
+            "14.2 17.15 right 1921 | narn:707806 freight tracks=1 day=11 night=11 trains=assumed mph=60 speed=derived op=CPKC",
+            "41.1 43.05 right 808 | narn:708389 freight tracks=1 day=5 night=5 trains=assumed mph=55 speed=derived op=CPKC | 41.93 gates unknown; 42.44 passive unknown",
+            "44.05 50.45 right 209 | narn:708389 freight tracks=1 day=5 night=5 trains=assumed mph=55 speed=derived op=CPKC | 45.44 passive unknown; 46.21 passive unknown; 47.41 passive unknown; 48.29 passive unknown; 49.3 gates unknown; 49.75 gates unknown; 50.3 gates unknown",
+            "50.95 57.05 right 1134 | narn:708543 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 51.51 passive unknown; 52.52 passive unknown; 53.54 passive unknown; 54.55 passive unknown; 55.57 gates unknown; 56.56 passive unknown; 57.05 gates unknown",
+            "57.45 77.8 left 1696 | narn:708634 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=80 speed=derived op=CN | 57.82 gates unknown; 58.84 passive unknown; 59.85 passive unknown; 60.87 passive unknown; 61.9 passive unknown; 62.91 passive unknown; 63.93 lights unknown; 64.95 passive unknown; 65.96 passive unknown; 66.98 gates unknown; 68 gates unknown; 71.04 gates unknown; 72.06 passive unknown; 73.08 passive unknown; 74.11 passive unknown; 75.12 passive unknown; 76.2 gates unknown; 77.68 gates unknown",
+            "77.85 79.25 left 1583 | narn:708668 freight tracks=2 day=15.85 night=15.85 trains=assumed mph=30 speed=derived op=CN | 78.04 lights unknown; 78.61 gates unknown; 78.61 gates unknown",
+            "80.15 80.65 right 2332 | narn:763685 freight tracks=2 day=7.5 night=7.5 trains=assumed mph=50 speed=derived op=CPKC | 80.46 passive unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
       "rerouted": true,
@@ -4307,8 +4447,27 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 51.38,
+              "id": "tc:25951",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 48.0,
+              "road": "Pth 1",
+              "line": "narn:707271 freight tracks=1 day=1 night=1 trains=assumed mph=30 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 5 m from the row and 1 m from the leg's line, is on PTH 1/Trans-Canada Highway; road_text_disagrees: no text: the row's road is Pth 1, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
           "beside": [
-            "78.2 98.5 left 519 | narn:701716 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 80.46 passive unknown; 81.08 passive unknown; 81.54 lights unknown; 82.77 passive unknown; 84.02 passive unknown; 85.3 passive unknown; 86.49 passive unknown; 87.65 passive unknown; 88.95 gates unknown; 89.6 gates unknown; 89.8 gates unknown; 89.98 lights unknown; 90.51 gates unknown; 91.55 gates unknown; 93.12 passive unknown; 94.48 passive unknown; 95.21 passive unknown; 97 passive unknown; 97.94 gates unknown",
+            "0 0.6 left 1795 | narn:708165 freight tracks=2 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC",
+            "11.85 12.5 left 2410 | narn:707738 freight tracks=2 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 12.21 passive unknown",
+            "18.6 27.3 left 285 | narn:707884 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 19.1 gates unknown; 19.37 gates unknown; 20.31 passive unknown; 21.09 passive unknown; 22.71 passive unknown; 24.02 passive unknown; 25.35 passive unknown; 26.45 passive unknown",
+            "28.65 34.8 left 1602 | narn:707747 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 28.82 passive unknown; 29.82 passive unknown; 30.83 passive unknown; 31.86 passive unknown; 32.87 passive unknown; 34.76 passive unknown",
+            "36.3 47.5 left 657 | narn:707223 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 37.07 passive unknown; 38.09 passive unknown; 39.14 lights unknown; 40.18 passive unknown; 41.24 passive unknown; 43.51 passive unknown; 44.56 passive unknown; 46.97 gates unknown",
+            "50.75 66.95 left 397 | narn:707269 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 51.25 passive unknown; 52.31 gates unknown; 53.86 passive unknown; 55.12 passive unknown; 56.51 gates unknown; 57.55 passive unknown; 58.72 lights unknown; 60.02 passive unknown; 61.12 passive unknown; 62.21 passive unknown; 64.31 passive unknown; 65.65 passive unknown; 66.94 gates unknown",
+            "68.3 73.05 left 426 | narn:707281 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 68.65 passive unknown; 69.86 passive unknown; 71.13 passive unknown; 72.22 passive unknown",
+            "73.6 98.5 left 435 | narn:701716 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 74.67 gates unknown; 75.83 passive unknown; 77.04 passive unknown; 78.18 passive unknown; 80.46 passive unknown; 81.08 passive unknown; 81.54 lights unknown; 82.77 passive unknown; 84.02 passive unknown; 85.3 passive unknown; 86.49 passive unknown; 87.65 passive unknown; 88.95 gates unknown; 89.6 gates unknown; 89.8 gates unknown; 89.98 lights unknown; 90.51 gates unknown; 91.55 gates unknown; 93.12 passive unknown; 94.48 passive unknown; 95.21 passive unknown; 97 passive unknown; 97.94 gates unknown",
             "100.05 118.5 left 533 | narn:701706 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 101.36 passive unknown; 102.08 passive unknown; 105.24 passive unknown; 105.59 gates unknown; 105.85 gates unknown; 106.54 passive unknown; 108.69 passive unknown; 109.79 passive unknown; 110.96 passive unknown; 112.08 passive unknown; 113.14 passive unknown; 114.28 passive unknown; 115.28 passive unknown; 117.38 passive unknown; 118.41 passive unknown",
             "119.8 135.1 left 372 | narn:706569 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 120.05 gates unknown; 120.74 gates unknown; 121.8 passive unknown; 122.91 passive unknown; 124.01 passive unknown; 125.04 passive unknown; 126.56 passive unknown; 127.12 passive unknown; 128.23 passive unknown; 129.25 passive unknown; 130.26 passive unknown; 131.28 passive unknown; 132.29 passive unknown; 133.25 gates unknown",
             "135.95 149.45 right 192 | narn:705133 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 137.55 passive unknown; 138.56 passive unknown; 139.59 passive unknown; 140.62 passive unknown; 141.64 passive unknown; 142.68 passive unknown; 143.7 passive unknown; 145.76 passive unknown; 147.8 passive unknown; 148.81 passive unknown",
@@ -4317,7 +4476,7 @@
             "194.95 210.9 right 221 | narn:705791 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 195.4 passive unknown; 196.4 passive unknown; 197.44 passive unknown; 198.43 passive unknown; 199.38 passive unknown; 201.46 passive unknown; 202.54 lights unknown; 203.55 passive unknown; 204.56 passive unknown; 205.61 passive unknown; 206.63 passive unknown; 207.66 passive unknown; 208.69 gates unknown; 209.72 passive unknown",
             "227.2 227.85 right 2177 | narn:705258 freight tracks=2 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -5189,7 +5348,50 @@
             "province": "Manitoba",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 18.16,
+              "id": "tc:6172",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 48.2,
+              "road": "Highway 5 / Highway 5",
+              "line": "narn:712343 freight tracks=1 day=1.43 night=1.43 trains=assumed mph=60 speed=read op=CN",
+              "matched": "bare number HWY-5; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed); position derived from the OpenStreetMap level crossing 51 m from the record and 5 m from the leg's line: the leg's line crosses the map's track 7 m from the node, at 45 degrees, since the federal track is drawn off here"
+            },
+            {
+              "at_mi": 46.31,
+              "id": "tc:6156",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 162.6,
+              "road": "Hwy 5 / Hwy 5",
+              "line": "narn:712349 freight tracks=1 day=1.43 night=1.43 trains=assumed mph=40 speed=read op=CN",
+              "matched": "bare number HWY-5; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 87.03,
+              "id": "tc:25593",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 83.5,
+              "road": "Highway 5 / Highway 5",
+              "line": "narn:707808 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=30 speed=read op=CPKC",
+              "matched": "bare number HWY-5; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "44.65 46.3 right 1365 | narn:712349 freight tracks=1 day=1.43 night=1.43 trains=assumed mph=40 speed=derived op=CN | 45.08 passive unknown",
+            "46.35 48 left 1372 | narn:712349 freight tracks=1 day=1.43 night=1.43 trains=assumed mph=40 speed=derived op=CN",
+            "50.1 50.65 left 444 | narn:712352 freight tracks=2 day=1.43 night=1.43 trains=assumed mph=40 speed=derived op=CN | 50.65 passive unknown",
+            "82.8 87 left 521 | narn:715030 freight tracks=1 day=2 night=1 trains=assumed mph=25 speed=assumed op=CPKC",
+            "134.35 135 right 1803 | narn:708165 freight tracks=2 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "route_via": [
         {
@@ -5789,7 +5991,26 @@
             "province": "Manitoba",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 12.4,
+              "id": "tc:16079",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 93.1,
+              "road": "Highway 10 / Highway 10",
+              "line": "narn:712237 freight tracks=1 day=2.03 night=2.03 trains=assumed mph=40 speed=read op=CN",
+              "matched": "bare number HWY-10; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "0.1 0.6 left 520 | narn:712297 freight tracks=1 day=2.03 night=2.03 trains=assumed mph=15 speed=derived op=CN | 0.28 passive unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -6544,7 +6765,44 @@
             "province": "Manitoba",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.21,
+              "id": "tc:5869",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 105.6,
+              "road": "3Rd Ave East",
+              "line": "narn:707583 freight tracks=1 day=0.43 night=0.43 trains=assumed mph=15 speed=read op=HBRY",
+              "matched": "by the map: its level crossing, 8 m from the row and 1 m from the leg's line, is on PTH 10A/Third Avenue, the road the leg's archived line follows here for 125 m (road_followed); road_text_disagrees: no text: the row's road is 3Rd Ave East, the leg is on HWY-10; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 25.33,
+              "id": "tc:14458",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 48.5,
+              "road": "Hwy 10 / Hwy 10",
+              "line": "narn:707721 freight tracks=1 day=1 night=1 trains=assumed mph=40 speed=read op=KRC",
+              "matched": "bare number HWY-10; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "25.6 27.35 right 506 | narn:707721 freight tracks=1 day=1 night=1 trains=assumed mph=40 speed=derived op=KRC",
+            "27.45 28.35 right 2242 | narn:707723 freight tracks=1 day=0.43 night=0.43 trains=assumed mph=30 speed=derived op=HBRY",
+            "29.4 39.95 right 255 | narn:707340 freight tracks=1 day=0.43 night=0.43 trains=assumed mph=25 speed=derived op=HBRY | 29.68 lights unknown; 30.61 lights unknown",
+            "40.2 51.15 right 187 | narn:763073 freight tracks=1 day=0.43 night=0.43 trains=assumed mph=30 speed=derived op=HBRY | 42.58 passive unknown; 50.47 passive unknown",
+            "56.7 64.1 right 1753 | narn:763072 freight tracks=1 day=0.43 night=0.43 trains=assumed mph=30 speed=derived op=HBRY | 63.85 passive unknown",
+            "65.15 72.4 right 111 | narn:763072 freight tracks=1 day=0.43 night=0.43 trains=assumed mph=30 speed=derived op=HBRY | 67.59 passive unknown",
+            "74.3 74.8 right 359 | narn:763072 freight tracks=1 day=0.43 night=0.43 trains=assumed mph=30 speed=derived op=HBRY",
+            "74.85 75.8 left 773 | narn:763072 freight tracks=1 day=0.43 night=0.43 trains=assumed mph=30 speed=derived op=HBRY",
+            "85.6 86.3 left 105 | narn:763834 freight tracks=1 day=1.43 night=1.43 trains=assumed mph=15 speed=derived op=HBRY | 85.85 gates unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -7756,7 +8014,26 @@
             "province": "Manitoba",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 106.33,
+              "id": "tc:17336",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 132.7,
+              "road": "Pth 6",
+              "line": "narn:712502 freight tracks=1 day=1.43 night=1.43 trains=assumed mph=40 speed=read op=HBRY",
+              "matched": "by the map: its level crossing, 26 m from the row and 10 m from the leg's line, is on PTH 6/Provincial Trunk Highway 6; road_text_disagrees: no text: the row's road is Pth 6, the leg is on HWY-6; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "116.4 133.45 right 259 | narn:712502 freight tracks=1 day=1.43 night=1.43 trains=assumed mph=40 speed=derived op=HBRY | 126.8 lights unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -8363,7 +8640,83 @@
             "province": "Manitoba",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.15,
+              "id": "tc:35700",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 89.3,
+              "road": "Phillip Street",
+              "line": "narn:708735 freight tracks=1 day=0.05 night=0.05 trains=assumed mph=10 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 4 m from the row and 0 m from the leg's line, is on /Phillips Street, the road the leg's archived line follows here for 120 m (road_followed); road_text_disagrees: no text: the row's road is Phillip Street, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 0.44,
+              "id": "tc:49370",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 90.1,
+              "road": "Berkley Ave",
+              "line": "narn:708734 freight tracks=1 day=0.05 night=0.05 trains=assumed mph=10 speed=read op=CPKC",
+              "matched": "name BERKLEY AVE, the road the leg's archived line follows here for 130 m (road_followed); Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 1.34,
+              "id": "tc:20245",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 84.8,
+              "road": "3 St NE",
+              "line": "narn:708712 freight tracks=3 day=7.5 night=7.5 trains=assumed mph=50 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 7 m from the row and 0 m from the leg's line, is on /3rd Street North East, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is 3 St NE, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 1.42,
+              "id": "tc:13174",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 89.0,
+              "road": "Third Street East",
+              "line": "narn:708668 freight tracks=3 day=15.85 night=15.85 trains=assumed mph=30 speed=read op=CN",
+              "matched": "by the map: its level crossing, 13 m from the row and 0 m from the leg's line, is on /3rd Street North East, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is Third Street East, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 3.4,
+              "id": "tc:20250",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 126.3,
+              "road": "Pth 1A",
+              "line": "narn:708677 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 1 m from the row and 1 m from the leg's line, is on PTH 1A/Saskatchewan Avenue West, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is Pth 1A, the leg is on ST-240, HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 52.74,
+              "id": "tc:2430",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 65.5,
+              "road": "Tch 1 East Bound",
+              "line": "narn:708366 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=read op=CN",
+              "matched": "by the map: its level crossing, 7 m from the row and 15 m from the leg's line, is on PTH 1/Trans-Canada Highway; road_text_disagrees: no text: the row's road is Tch 1 East Bound, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "0.35 0.85 left 2332 | narn:763685 freight tracks=2 day=7.5 night=7.5 trains=assumed mph=50 speed=derived op=CPKC | 0.54 passive unknown",
+            "1.75 23.55 right 1568 | narn:708634 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=80 speed=derived op=CN | 2.39 gates unknown; 2.39 gates unknown; 2.96 lights unknown; 3.3 gates unknown; 4.38 passive unknown; 4.8 gates unknown; 4.81 gates unknown; 5.83 passive unknown; 5.83 passive unknown; 6.84 passive unknown; 6.85 gates unknown; 7.87 passive unknown; 7.87 passive unknown; 8.89 passive unknown; 8.89 passive unknown; 9.91 gates unknown; 9.91 gates unknown; 10.96 passive unknown; 11.94 passive unknown; 12.95 gates unknown; 12.96 passive unknown; 13.98 gates unknown; 13.98 passive unknown; 14.99 passive unknown; 15 passive unknown; 16.01 passive unknown; 16.02 passive unknown; 17.03 lights unknown; 17.04 lights unknown; 18.05 passive unknown; 18.05 passive unknown; 19.06 passive unknown; 19.07 passive unknown; 20.09 passive unknown; 20.1 passive unknown; 21.11 passive unknown; 21.11 passive unknown; 22.12 passive unknown; 23.09 gates unknown",
+            "24 29.85 left 1221 | narn:708543 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 24.41 passive unknown; 25.39 gates unknown; 26.41 passive unknown; 27.42 passive unknown; 28.44 passive unknown; 29.45 passive unknown",
+            "30.65 36.8 left 460 | narn:708389 freight tracks=1 day=5 night=5 trains=assumed mph=55 speed=derived op=CPKC | 30.67 gates unknown; 31.22 gates unknown; 31.67 gates unknown; 32.67 passive unknown; 33.57 passive unknown; 34.78 passive unknown; 35.54 passive unknown",
+            "37.8 39.75 left 1021 | narn:708389 freight tracks=1 day=5 night=5 trains=assumed mph=55 speed=derived op=CPKC | 38.49 passive unknown; 38.99 gates unknown",
+            "64.1 66.55 left 1941 | narn:707806 freight tracks=1 day=11 night=11 trains=assumed mph=60 speed=derived op=CPKC",
+            "68.25 70.35 left 1567 | narn:704399 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC | 70.04 passive unknown",
+            "80.4 81 right 1795 | narn:708165 freight tracks=2 day=5 night=5 trains=assumed mph=60 speed=derived op=CPKC"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
       "rerouted": true,
@@ -9485,7 +9838,88 @@
             "province": "Manitoba",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.15,
+              "id": "tc:35700",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 89.3,
+              "road": "Phillip Street",
+              "line": "narn:708735 freight tracks=1 day=0.05 night=0.05 trains=assumed mph=10 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 4 m from the row and 0 m from the leg's line, is on /Phillips Street, the road the leg's archived line follows here for 120 m (road_followed); road_text_disagrees: no text: the row's road is Phillip Street, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 1.27,
+              "id": "tc:20242",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 65.4,
+              "road": "Stephens Ave",
+              "line": "narn:763685 freight tracks=4 day=7.5 night=7.5 trains=assumed mph=50 speed=read op=CPKC",
+              "matched": "name STEPHENS AVE, the road the leg's archived line follows here for 130 m (road_followed); Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 1.46,
+              "id": "tc:13169",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 56.1,
+              "road": "Stephens Avenue",
+              "line": "narn:708668 freight tracks=3 day=15.85 night=15.85 trains=assumed mph=30 speed=read op=CN",
+              "matched": "name STEPHENS AVE, the road the leg's archived line follows here for 205 m (road_followed); Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 41.32,
+              "id": "tc:22288",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 107.4,
+              "road": "Pth 1",
+              "line": "narn:708972 freight tracks=1 day=1 night=1 trains=assumed mph=30 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 5 m from the row and 3 m from the leg's line, is on PTH 1;PR 334/Portage Avenue; road_text_disagrees: no text: the row's road is Pth 1, the leg is on ST-334, HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 50.86,
+              "id": "tc:2548",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 30.3,
+              "road": "Hwy 100 / Hwy 100",
+              "line": "narn:709064 freight tracks=1 day=0.25 night=0.25 trains=assumed mph=10 speed=read op=CEMR",
+              "matched": "by the map: its level crossing, 13 m from the row and 1 m from the leg's line, is on PTH 100/Perimeter Highway; road_text_disagrees: no text: the row's road is Hwy 100 / Hwy 100, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 56.06,
+              "id": "tc:24229",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 108.6,
+              "road": "Pth 100",
+              "line": "narn:709124 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 7 m from the row and 1 m from the leg's line, is on PTH 100/Perimeter Highway; road_text_disagrees: no text: the row's road is Pth 100, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 64.69,
+              "id": "tc:21530",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 99.6,
+              "road": "Pth 100",
+              "line": "narn:709102 freight tracks=1 day=2 night=2 trains=assumed mph=40 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 7 m from the row and 13 m from the leg's line, is on PTH 100/Perimeter Highway; road_text_disagrees: no text: the row's road is Pth 100, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "2.7 3.7 right 1469 | narn:708667 freight tracks=2 day=15.85 night=15.85 trains=assumed mph=60 speed=derived op=CN | 3.24 gates unknown",
+            "18.35 28.35 right 1789 | narn:708854 freight tracks=2 day=15.85 night=15.85 trains=assumed mph=80 speed=derived op=CN | 19.03 passive unknown; 20.06 passive unknown; 21.13 gates unknown; 22.2 passive unknown; 23.28 passive unknown; 24.35 passive unknown; 25.42 gates unknown; 26.49 gates unknown; 27.62 passive unknown",
+            "68.75 71 right 443 | narn:710337 freight tracks=1 day=8 night=8 trains=assumed mph=60 speed=derived op=CN | 70.22 lights unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
       "rerouted": true,
@@ -11320,6 +11754,86 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.15,
+              "id": "tc:35700",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 89.4,
+              "road": "Phillip Street",
+              "line": "narn:708735 freight tracks=1 day=0.05 night=0.05 trains=assumed mph=10 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 4 m from the row and 0 m from the leg's line, is on /Phillips Street, the road the leg's archived line follows here for 120 m (road_followed); road_text_disagrees: no text: the row's road is Phillip Street, the leg is on HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 0.44,
+              "id": "tc:49370",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 90.0,
+              "road": "Berkley Ave",
+              "line": "narn:708734 freight tracks=1 day=0.05 night=0.05 trains=assumed mph=10 speed=read op=CPKC",
+              "matched": "name BERKLEY AVE, the road the leg's archived line follows here for 130 m (road_followed); Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 1.35,
+              "id": "tc:20245",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 84.9,
+              "road": "3 St NE",
+              "line": "narn:708712 freight tracks=3 day=7.5 night=7.5 trains=assumed mph=50 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 7 m from the row and 0 m from the leg's line, is on /3rd Street North East, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is 3 St NE, the leg is on HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 1.42,
+              "id": "tc:13174",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 89.2,
+              "road": "Third Street East",
+              "line": "narn:708668 freight tracks=3 day=15.85 night=15.85 trains=assumed mph=30 speed=read op=CN",
+              "matched": "by the map: its level crossing, 13 m from the row and 0 m from the leg's line, is on /3rd Street North East, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is Third Street East, the leg is on HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 3.4,
+              "id": "tc:20250",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 125.8,
+              "road": "Pth 1A",
+              "line": "narn:708677 freight tracks=1 day=5 night=5 trains=assumed mph=60 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 1 m from the row and 1 m from the leg's line, is on PTH 1A/Saskatchewan Avenue West, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is Pth 1A, the leg is on ST-240, HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 10.16,
+              "id": "tc:13185",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 90.9,
+              "road": "Hwy 16 / Hwy 16",
+              "line": "narn:708634 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=80 speed=read op=CN",
+              "matched": "bare number HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 39.67,
+              "id": "tc:6096",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 72.8,
+              "road": "Hwy 16 / Hwy 16",
+              "line": "narn:708552 freight tracks=1 day=1.43 night=1.43 trains=assumed mph=30 speed=read op=CN",
+              "matched": "bare number HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 174.78,
+              "id": "tc:19434",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 27.6,
+              "road": "Pth 16",
+              "line": "narn:704363 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 5 m from the row and 1 m from the leg's line, is on PTH 16/Yellowhead Highway; road_text_disagrees: no text: the row's road is Pth 16, the leg is on HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
               "at_mi": 201.11,
               "id": "tc:8982",
               "warning": "lights",
@@ -11351,11 +11865,23 @@
             }
           ],
           "beside": [
-            "175.75 201.2 right 156 | narn:712231 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CPKC | 176.9 passive unknown; 179.17 lights unknown; 180.33 passive unknown; 181.5 passive unknown; 182.64 passive unknown; 183.43 passive unknown; 183.84 passive unknown; 184.47 passive unknown; 184.98 lights unknown; 185.34 lights unknown; 185.53 lights unknown; 186.14 passive unknown; 187.2 passive unknown; 188.15 passive unknown; 189.42 passive unknown; 190.53 passive unknown; 192.94 passive unknown; 193.88 passive unknown; 194.25 passive unknown; 194.65 lights unknown; 195.02 passive unknown; 196.08 passive unknown; 197.11 passive unknown; 200.81 passive unknown",
+            "0.35 0.85 left 2331 | narn:763685 freight tracks=2 day=7.5 night=7.5 trains=assumed mph=50 speed=derived op=CPKC | 0.54 passive unknown",
+            "1.75 9.9 right 1169 | narn:708634 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=80 speed=derived op=CN | 2.4 gates unknown; 2.4 gates unknown; 2.96 lights unknown; 3.31 gates unknown; 4.39 passive unknown; 4.81 gates unknown; 4.82 gates unknown; 5.84 passive unknown; 5.84 passive unknown; 6.85 passive unknown; 6.86 gates unknown; 7.89 passive unknown; 7.89 passive unknown; 8.91 passive unknown; 8.91 passive unknown; 9.87 gates unknown",
+            "15.15 21.9 right 161 | narn:708660 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CPKC | 15.54 lights unknown; 16.13 passive unknown; 16.97 passive unknown; 17.49 passive unknown; 20.28 passive unknown; 21.37 passive unknown; 21.75 passive unknown",
+            "22.3 23.15 right 1887 | narn:708581 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CPKC | 22.57 lights unknown",
+            "23.65 39.2 right 123 | narn:712757 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CPKC | 25.12 passive unknown; 26.66 passive unknown; 27.41 lights unknown; 28.58 passive unknown; 29.72 passive unknown; 30.86 passive unknown; 31.88 passive unknown; 34.02 passive unknown; 35.14 passive unknown; 36.25 passive unknown; 37.36 passive unknown; 38.42 passive unknown",
+            "41.35 41.85 right 1080 | narn:708551 freight tracks=1 day=1.43 night=1.43 trains=assumed mph=10 speed=derived op=CN | 41.77 passive unknown",
+            "86.9 99.3 left 138 | narn:707772 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CPKC | 86.97 passive unknown; 87.98 passive unknown; 88.7 passive unknown; 90.32 passive unknown; 91.4 lights unknown; 92.05 lights unknown; 92.57 passive unknown; 93.66 passive unknown; 94.02 passive unknown; 94.77 passive unknown; 95.88 passive unknown; 98.13 passive unknown",
+            "100.75 109.6 left 126 | narn:712253 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CPKC | 100.8 lights unknown; 101.82 passive unknown; 104.16 passive unknown; 105.24 gates unknown; 106.33 passive unknown; 107.42 passive unknown; 108.5 passive unknown; 109.52 lights unknown",
+            "111.35 118.5 left 124 | narn:712240 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CPKC | 113.24 passive unknown; 114.27 passive unknown; 116.42 passive unknown; 117.22 passive unknown; 118.48 passive unknown",
+            "119.55 133.4 left 127 | narn:763826 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CPKC | 119.85 lights unknown; 120.87 gates unknown; 121.92 passive unknown; 122.98 passive unknown; 124.16 passive unknown; 125.27 passive unknown; 126.32 passive unknown; 127.37 passive unknown; 128.42 passive unknown; 129.44 passive unknown; 130.47 passive unknown; 132.52 passive unknown",
+            "146 154.85 left 141 | narn:701018 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CPKC | 146.08 lights unknown; 147.33 passive unknown; 148.48 passive unknown; 149.3 passive unknown; 149.73 passive unknown; 150.93 passive unknown; 152.15 passive unknown; 153.88 lights unknown",
+            "173.5 174.75 left 1466 | narn:704363 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CPKC | 174.55 passive unknown",
+            "174.8 201.2 right 157 | narn:712231 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CPKC | 175.71 passive unknown; 176.9 passive unknown; 179.17 lights unknown; 180.33 passive unknown; 181.5 passive unknown; 182.64 passive unknown; 183.43 passive unknown; 183.84 passive unknown; 184.47 passive unknown; 184.98 lights unknown; 185.34 lights unknown; 185.53 lights unknown; 186.14 passive unknown; 187.2 passive unknown; 188.15 passive unknown; 189.42 passive unknown; 190.53 passive unknown; 192.94 passive unknown; 193.88 passive unknown; 194.25 passive unknown; 194.65 lights unknown; 195.02 passive unknown; 196.08 passive unknown; 197.11 passive unknown; 200.81 passive unknown",
             "201.25 202.15 right 1769 | narn:706924 freight tracks=1 day=2 night=2 trains=assumed mph=40 speed=derived op=CPKC",
             "202.55 226.95 right 140 | narn:706914 freight tracks=1 day=2 night=2 trains=assumed mph=40 speed=derived op=CPKC | 202.89 passive unknown; 203.79 passive unknown; 206.15 passive unknown; 207.79 passive unknown; 209.12 passive unknown; 210.27 passive unknown; 210.59 lights unknown; 210.96 passive unknown; 211.6 lights unknown; 212.47 passive unknown; 213.74 passive unknown; 215.05 passive unknown; 216.44 passive unknown; 219.17 passive unknown; 219.44 passive unknown; 220.65 passive unknown; 220.92 passive unknown; 222.06 passive unknown; 222.4 passive unknown; 223.41 passive unknown; 224.07 passive unknown; 224.66 passive unknown; 225.54 passive unknown; 226.33 passive unknown; 226.87 passive unknown"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -11900,7 +12426,26 @@
             "province": "Manitoba",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 93.57,
+              "id": "tc:16079",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 93.1,
+              "road": "Highway 10 / Highway 10",
+              "line": "narn:712237 freight tracks=1 day=2.03 night=2.03 trains=assumed mph=40 speed=read op=CN",
+              "matched": "bare number HWY-10; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "105.4 105.9 right 520 | narn:712297 freight tracks=1 day=2.03 night=2.03 trains=assumed mph=15 speed=derived op=CN | 105.72 passive unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -12440,7 +12985,38 @@
             "province": "Manitoba",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 3.67,
+              "id": "tc:5644",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 18.7,
+              "road": "Hwy 10 / Hwy 10",
+              "line": "narn:763698 freight tracks=1 day=0.12 night=0.12 trains=assumed mph=15 speed=read op=CN",
+              "matched": "bare number HWY-10; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 120.69,
+              "id": "tc:16313",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 39.3,
+              "road": "Highway 10 / Highway 10",
+              "line": "narn:707445 freight tracks=1 day=1.03 night=1.03 trains=assumed mph=40 speed=read op=CN",
+              "matched": "bare number HWY-10; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "2.15 3.65 left 1286 | narn:763698 freight tracks=1 day=0.12 night=0.12 trains=assumed mph=15 speed=derived op=CN",
+            "3.7 5.2 right 1325 | narn:763698 freight tracks=1 day=0.12 night=0.12 trains=assumed mph=15 speed=derived op=CN",
+            "120.95 140.9 right 182 | narn:707445 freight tracks=1 day=1.03 night=1.03 trains=assumed mph=40 speed=derived op=CN | 136.89 passive unknown; 139.69 passive unknown; 140.84 gates unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -13098,7 +13674,44 @@
             "province": "Manitoba",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 61.66,
+              "id": "tc:14458",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 48.5,
+              "road": "Hwy 10 / Hwy 10",
+              "line": "narn:707721 freight tracks=1 day=1 night=1 trains=assumed mph=40 speed=read op=KRC",
+              "matched": "bare number HWY-10; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 85.79,
+              "id": "tc:5869",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 105.6,
+              "road": "3Rd Ave East",
+              "line": "narn:707583 freight tracks=1 day=0.43 night=0.43 trains=assumed mph=15 speed=read op=HBRY",
+              "matched": "by the map: its level crossing, 8 m from the row and 1 m from the leg's line, is on PTH 10A/Third Avenue, the road the leg's archived line follows here for 125 m (road_followed); road_text_disagrees: no text: the row's road is 3Rd Ave East, the leg is on HWY-10; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "0.7 1.4 right 96 | narn:763834 freight tracks=1 day=1.43 night=1.43 trains=assumed mph=15 speed=derived op=HBRY | 1.14 gates unknown",
+            "11.2 12.15 right 767 | narn:763072 freight tracks=1 day=0.43 night=0.43 trains=assumed mph=30 speed=derived op=HBRY",
+            "12.2 12.7 left 373 | narn:763072 freight tracks=1 day=0.43 night=0.43 trains=assumed mph=30 speed=derived op=HBRY",
+            "14.6 21.85 left 111 | narn:763072 freight tracks=1 day=0.43 night=0.43 trains=assumed mph=30 speed=derived op=HBRY | 19.4 passive unknown",
+            "22.85 30.2 left 1764 | narn:763072 freight tracks=1 day=0.43 night=0.43 trains=assumed mph=30 speed=derived op=HBRY | 23.13 passive unknown",
+            "35.8 46.8 left 191 | narn:763073 freight tracks=1 day=0.43 night=0.43 trains=assumed mph=30 speed=derived op=HBRY | 36.48 passive unknown; 44.41 passive unknown",
+            "47.05 57.6 left 275 | narn:707340 freight tracks=1 day=0.43 night=0.43 trains=assumed mph=25 speed=derived op=HBRY | 56.38 lights unknown; 57.3 lights unknown",
+            "58.65 59.55 left 2213 | narn:707723 freight tracks=1 day=0.43 night=0.43 trains=assumed mph=30 speed=derived op=HBRY",
+            "59.65 61.4 left 508 | narn:707721 freight tracks=1 day=1 night=1 trains=assumed mph=40 speed=derived op=KRC"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -13652,7 +14265,38 @@
             "province": "Manitoba",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 20.31,
+              "id": "tc:16313",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 39.3,
+              "road": "Highway 10 / Highway 10",
+              "line": "narn:707445 freight tracks=1 day=1.03 night=1.03 trains=assumed mph=40 speed=read op=CN",
+              "matched": "bare number HWY-10; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 137.35,
+              "id": "tc:5644",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 18.7,
+              "road": "Hwy 10 / Hwy 10",
+              "line": "narn:763698 freight tracks=1 day=0.12 night=0.12 trains=assumed mph=15 speed=read op=CN",
+              "matched": "bare number HWY-10; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "0.1 20.05 left 181 | narn:707445 freight tracks=1 day=1.03 night=1.03 trains=assumed mph=40 speed=derived op=CN | 0.16 gates unknown; 1.31 passive unknown; 4.11 passive unknown",
+            "135.8 137.35 left 1352 | narn:763698 freight tracks=1 day=0.12 night=0.12 trains=assumed mph=15 speed=derived op=CN",
+            "137.4 138.9 right 1338 | narn:763698 freight tracks=1 day=0.12 night=0.12 trains=assumed mph=15 speed=derived op=CN"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -14403,7 +15047,26 @@
             "province": "Manitoba",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 97.71,
+              "id": "tc:17336",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 132.8,
+              "road": "Pth 6",
+              "line": "narn:712502 freight tracks=1 day=1.43 night=1.43 trains=assumed mph=40 speed=read op=HBRY",
+              "matched": "by the map: its level crossing, 26 m from the row and 10 m from the leg's line, is on PTH 6/Provincial Trunk Highway 6; road_text_disagrees: no text: the row's road is Pth 6, the leg is on HWY-6; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "70.6 87.65 left 259 | narn:712502 freight tracks=1 day=1.43 night=1.43 trains=assumed mph=40 speed=derived op=HBRY | 77.26 lights unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -15257,7 +15920,27 @@
             "province": "Manitoba",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 9.9,
+              "id": "tc:31008",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 101.4,
+              "road": "Tch 101 - Perimeter Hwy",
+              "line": "narn:711796 freight tracks=1 day=0.3 night=0.3 trains=assumed mph=25 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 10 m from the row and 1 m from the leg's line, is on PTH 101/Perimeter Highway; road_text_disagrees: no text: the row's road is Tch 101 - Perimeter Hwy, the leg is on HWY-6; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "0 0.75 left 300 | narn:710337 freight tracks=1 day=8 night=8 trains=assumed mph=60 speed=derived op=CN",
+            "0.9 2.2 right 937 | narn:710706 freight tracks=3 day=8 night=8 trains=assumed mph=60 speed=derived op=CN | 1.05 lights unknown; 1.49 passive unknown; 1.81 passive unknown; 1.81 passive unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -17271,6 +17954,26 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 5.99,
+              "id": "tc:21530",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 99.4,
+              "road": "Pth 100",
+              "line": "narn:709102 freight tracks=1 day=2 night=2 trains=assumed mph=40 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 7 m from the row and 1 m from the leg's line, is on PTH 100/Perimeter Highway; road_text_disagrees: no text: the row's road is Pth 100, the leg is on I-29, HWY-75; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 44.77,
+              "id": "tc:8804",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 153.1,
+              "road": "Hwy 75 / Hwy 75",
+              "line": "narn:708429 freight tracks=1 day=0.55 night=0.55 trains=assumed mph=25 speed=read op=CN",
+              "matched": "bare number HWY-75; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
               "at_mi": 146.96,
               "id": "fra:081297E",
               "warning": "lights",
@@ -17286,12 +17989,18 @@
             "126.41 fra:697419L under 91.6 narn:520360 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived op=NPR"
           ],
           "beside": [
+            "0 2.35 left 378 | narn:710337 freight tracks=1 day=8 night=8 trains=assumed mph=60 speed=derived op=CN | 0.87 lights unknown",
+            "11.15 21.15 right 193 | narn:709073 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CN | 11.58 lights unknown; 11.77 lights unknown; 12.89 passive unknown; 13.11 passive unknown; 13.58 passive unknown; 14.34 passive unknown; 15.35 lights unknown; 16.5 passive unknown; 17.2 passive unknown; 18.19 passive unknown",
+            "28.5 32.4 right 1329 | narn:709125 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CN | 29.86 passive unknown; 31 passive unknown; 31.55 passive unknown",
+            "32.65 34.25 right 1070 | narn:709125 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CN | 33.31 passive unknown",
+            "41.95 44.75 right 1482 | narn:709125 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CN | 43.68 passive unknown; 43.74 gates unknown",
+            "44.8 68.95 left 398 | narn:708892 freight tracks=1 day=0.55 night=0.55 trains=assumed mph=25 speed=derived op=CN | 45.83 passive unknown; 46.87 passive unknown; 47.92 passive unknown; 49.22 passive unknown; 50.02 lights unknown; 50.99 passive unknown; 53.28 passive unknown; 54.31 passive unknown; 55.35 passive unknown; 56.39 passive unknown; 57.41 passive unknown; 59.55 lights unknown; 59.71 lights unknown; 60.77 passive unknown; 61.86 passive unknown; 62.95 passive unknown; 64.05 passive unknown; 65.15 passive unknown; 66.23 passive unknown; 67.27 passive unknown; 68.48 passive unknown; 68.91 passive unknown",
             "82.25 89.45 left 359 | narn:302843 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=BNSF | 83.61 passive sounded; 86.92 passive sounded; 88.97 passive sounded",
             "92.55 102.6 left 780 | narn:318326 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=derived op=BNSF | 93.17 passive sounded; 94.21 passive sounded; 96.15 passive sounded; 100.09 gates sounded; 100.47 passive sounded; 100.75 passive sounded; 100.83 passive sounded; 100.92 passive sounded; 101 passive sounded; 101.26 passive sounded",
             "135.1 142.15 right 158 | narn:303217 freight tracks=1 day=1 night=1 trains=derived mph=40 speed=derived op=BNSF | 135.3 passive sounded; 135.6 passive sounded; 140.74 gates sounded; 141.05 passive sounded",
             "142.55 144.35 right 285 | narn:303217 freight tracks=1 day=1 night=1 trains=derived mph=40 speed=derived op=BNSF | 143.33 passive sounded; 144.22 passive sounded"
           ],
-          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
         }
       },
@@ -18586,7 +19295,21 @@
             "province": "Ontario",
             "source": "Read: Statistics Canada 2021 Census census divisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Division (CD) Boundaries - 2021, read 2026-12-09; British Columbia's names as the Province's ABMS Regional Districts layer gives them, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A division no sign names is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "beside": [
+            "0 2.35 left 381 | narn:710337 freight tracks=1 day=8 night=8 trains=assumed mph=60 speed=derived op=CN | 0.87 lights unknown",
+            "3.2 3.7 left 394 | narn:710337 freight tracks=1 day=8 night=8 trains=assumed mph=60 speed=derived op=CN",
+            "4.15 6.5 right 436 | narn:709055 freight tracks=2 day=8 night=8 trains=assumed mph=60 speed=derived op=CN | 6.09 gates unknown",
+            "6.7 20.95 right 142 | narn:711819 freight tracks=1 day=8 night=8 trains=assumed mph=60 speed=derived op=CN | 8.52 gates unknown; 9.7 passive unknown; 11.04 passive unknown; 12.23 gates unknown; 13.39 passive unknown; 14.68 gates unknown; 15.82 passive unknown; 17.08 passive unknown; 17.79 passive unknown; 18.84 passive unknown; 19.54 gates unknown",
+            "60.05 61.1 left 1359 | narn:763892 freight tracks=1 day=2 night=1 trains=assumed mph=25 speed=assumed op=GWWD",
+            "61.15 62.15 right 1327 | narn:763892 freight tracks=1 day=2 night=1 trains=assumed mph=25 speed=assumed op=GWWD",
+            "67.35 69.25 right 797 | narn:763889 freight tracks=1 day=2 night=1 trains=assumed mph=25 speed=assumed op=GWWD",
+            "74.4 77.4 right 1574 | narn:711608 freight tracks=1 day=2 night=1 trains=assumed mph=25 speed=assumed op=GWWD"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "rerouted": true,
       "lanes_source": "Derived from corridor.lane_segments (OpenStreetMap lanes tags on the road the archived route follows): lanes is the mile-weighted median of the lanes on the driver's side over the read miles only (oneway: the tagged count; two-way: the smaller tagged side, else half the total, at least 1); divided is true when more than half the read miles are oneway carriageways. Gaps with no lanes tag are left out. A road stored both ways is judged on both legs' read miles together: one divided value for both, and the pooled lanes where a leg's own reading covers under half of it."
@@ -19661,7 +20384,67 @@
             "province": "Manitoba",
             "source": "Read: Statistics Canada 2021 Census census subdivisions (Open Government Licence - Canada), the copy Esri Canada republishes as Canadian Census Subdivision (CSD) Boundaries - 2021, read 2026-12-22; Ontario's single-tier names from the Ministry of Municipal Affairs and Housing's List of Ontario municipalities, read 2026-12-22. The line is placed where the archived route geometry, sampled every 0.1 mi, crosses the boundary (bisection between samples). A reserve or unorganized area is kept with spoken false."
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 5.95,
+              "id": "tc:21530",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 99.4,
+              "road": "Pth 100",
+              "line": "narn:709102 freight tracks=1 day=2 night=2 trains=assumed mph=40 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 7 m from the row and 12 m from the leg's line, is on PTH 100/Perimeter Highway; road_text_disagrees: no text: the row's road is Pth 100, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 14.53,
+              "id": "tc:24229",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 108.6,
+              "road": "Pth 100",
+              "line": "narn:709124 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 7 m from the row and 12 m from the leg's line, is on PTH 100/Perimeter Highway; road_text_disagrees: no text: the row's road is Pth 100, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 19.69,
+              "id": "tc:2548",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 30.3,
+              "road": "Hwy 100 / Hwy 100",
+              "line": "narn:709064 freight tracks=1 day=0.25 night=0.25 trains=assumed mph=10 speed=read op=CEMR",
+              "matched": "by the map: its level crossing, 13 m from the row and 15 m from the leg's line, is on PTH 100/Perimeter Highway; road_text_disagrees: no text: the row's road is Hwy 100 / Hwy 100, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 29.59,
+              "id": "tc:22288",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 105.2,
+              "road": "Pth 1",
+              "line": "narn:708972 freight tracks=1 day=1 night=1 trains=assumed mph=30 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 5 m from the row and 14 m from the leg's line, is on PTH 1;PR 334/Portage Avenue; road_text_disagrees: no text: the row's road is Pth 1, the leg is on ST-334, HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 68.08,
+              "id": "tc:20241",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 59.5,
+              "road": "Road 34 West",
+              "line": "narn:708669 freight tracks=2 day=7.5 night=7.5 trains=assumed mph=60 speed=read op=CPKC",
+              "matched": "by the map: its level crossing, 9 m from the row and 8 m from the leg's line, is on /West Naird Road, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is Road 34 West, the leg is on HWY-1; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            }
+          ],
+          "beside": [
+            "0 2.35 left 395 | narn:710337 freight tracks=1 day=8 night=8 trains=assumed mph=60 speed=derived op=CN | 0.86 lights unknown",
+            "43.25 52.35 left 1842 | narn:708854 freight tracks=2 day=15.85 night=15.85 trains=assumed mph=80 speed=derived op=CN | 44.32 gates unknown; 45.39 gates unknown; 46.45 passive unknown; 47.52 passive unknown; 48.59 passive unknown; 49.65 gates unknown; 50.72 passive unknown; 51.74 passive unknown"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
       "rerouted": true,
