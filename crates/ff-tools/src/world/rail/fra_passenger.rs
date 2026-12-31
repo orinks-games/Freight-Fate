@@ -7,7 +7,7 @@
 //! trains and 173 passenger trains a day. Only the rows the export keeps are
 //! asked for, and only the fields used.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use serde_json::Value as J;
 
@@ -62,6 +62,49 @@ pub fn fetch(ids: &[String], refresh: bool) -> Result<HashMap<String, f64>> {
         }
     }
     Ok(best.into_iter().map(|(k, (_, n))| (k, n)).collect())
+}
+
+/// The fields that say what trains a row's track carries.
+pub const SERVICE_FIELDS: &str =
+    "crossingid,revisiondate,typeoftrainservice1,typeoftrainservice2,typeoftrainservice3,typeoftrainservice4";
+
+/// The crossings whose newest inventory revision states Freight among its
+/// types of train service (director, 2026-12-30, batch 5 review: freight
+/// evidence for a railroad that also runs tourist trains). READ.
+pub fn freight_service(ids: &[String], refresh: bool) -> Result<HashSet<String>> {
+    let client = Client::service(NAME, DATASET, "rail-fra", refresh);
+    let mut ids: Vec<&String> = ids.iter().collect();
+    ids.sort();
+    ids.dedup();
+    let mut best: HashMap<String, (String, bool)> = HashMap::new();
+    for chunk in ids.chunks(BATCH) {
+        let list = chunk
+            .iter()
+            .map(|id| format!("'{}'", id.replace('\'', "")))
+            .collect::<Vec<_>>()
+            .join(",");
+        let rows = client.query(&[
+            ("$select", SERVICE_FIELDS.to_string()),
+            ("$where", format!("crossingid in({list})")),
+            ("$limit", "50000".to_string()),
+        ])?;
+        let rows = rows
+            .as_array()
+            .ok_or_else(|| format!("{NAME}: the answer is not a list of rows"))?;
+        for r in rows {
+            let id = text(r, "crossingid");
+            let date = text(r, "revisiondate");
+            let freight = (1..=4).any(|i| text(r, &format!("typeoftrainservice{i}")) == "Freight");
+            if best.get(&id).is_none_or(|(d, _)| date > *d) {
+                best.insert(id, (date, freight));
+            }
+        }
+    }
+    Ok(best
+        .into_iter()
+        .filter(|(_, (_, f))| *f)
+        .map(|(k, _)| k)
+        .collect())
 }
 
 /// The dataset's own date of its newest rows, from its metadata.

@@ -8,7 +8,9 @@
 //! * [`matching`] and [`roads`] are the rule that decides which records a
 //!   leg takes; [`layer`] runs it over the map (`cargo tools rail-layer`).
 
+pub mod across;
 mod beside;
+mod carriageway;
 pub mod codes;
 pub mod counts;
 pub mod export;
@@ -19,6 +21,7 @@ pub mod fra_passenger;
 pub mod geom;
 pub mod layer;
 pub mod layer_values;
+mod leg_road;
 pub mod line_facts;
 pub mod loco_copy;
 mod loco_report;

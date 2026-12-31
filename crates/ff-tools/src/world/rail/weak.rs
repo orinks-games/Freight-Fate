@@ -7,18 +7,21 @@
 //!   only through the 0.2-mile slack across a gap in its way list is not a
 //!   text match.
 //! - By the map: the leg's line passes a level crossing node within
-//!   [`ON_CARRIAGEWAY_M`]; that node lies on a road way carrying the leg's
-//!   ref or name at that mile, never a frontage or service way; and a
-//!   counted national inventory row at grade lies within [`MAP_ROW_NODE_M`]
-//!   of the node. The row's road text then does not matter; where it
-//!   disagrees, `matched` names the disagreement.
+//!   [`MAP_NODE_LINE_M`]; that node lies on a road way carrying the leg's
+//!   ref or name at that mile, never a frontage or service way, or on the
+//!   way the leg's line follows across the track there, a frontage road
+//!   or a ramp too (`across.rs`, `road_holds_node`); and a counted national
+//!   inventory row at grade lies within [`MAP_ROW_NODE_M`] of the node. The
+//!   row's road text then does not matter; where it disagrees, `matched`
+//!   names the disagreement.
 //!
 //! Everything else holds either way: the leg's line crosses the track, the
 //! line carries trains, the motorway rule.
 
+use super::across::AcrossPlace;
 use super::geom::{dist, Plane};
 use super::matching::{CrossingOut, LegRail};
-use super::osm_state::{carries_trains, NodeWays, ON_CARRIAGEWAY_M};
+use super::osm_state::{carries_trains, NodeWays};
 use super::roads::{
     is_frontage, parse_refs, parse_refs_ca, road_matches_in, way_matches_in, RoadAt, RoadMatch,
     RouteRef,
@@ -27,6 +30,13 @@ use super::roads::{
 /// The reviewer's reach (2026-12-30): a row this close to a level
 /// crossing node is that crossing's row.
 pub const MAP_ROW_NODE_M: f64 = 15.0;
+
+/// The map's level crossing node lies this close to the leg's line
+/// (director, 2026-12-30, the reviewer's batch 5 findings: the follow's
+/// own bound, [`super::follow::NODE_LINE_M`], was 30 m here). At Westbank
+/// the surface road's node lay 16 and 24 m off the two legs' line on the
+/// expressway above it.
+pub const MAP_NODE_LINE_M: f64 = super::follow::NODE_LINE_M;
 
 /// A crossing kept for the map's test.
 #[derive(Debug, Clone, PartialEq)]
@@ -167,8 +177,17 @@ pub fn follow_m(leg: &[(f64, f64)], way: &[(f64, f64)], node: (f64, f64)) -> f64
     one(&a, way).max(one(&b, leg))
 }
 
+fn label(r: &[String; 2]) -> String {
+    format!("{}/{}", r[0], r[1])
+}
+
 /// The map's test for one crossing (module docs).
-pub fn map_test(c: &CrossingOut, leg: &RoadAt, nodes: &[NodeWays]) -> MapTest {
+pub fn map_test(
+    c: &CrossingOut,
+    leg: &RoadAt,
+    nodes: &[NodeWays],
+    across: &[AcrossPlace],
+) -> MapTest {
     use super::osm_state::{node_fit_m, NODE_FIT_TOL_M};
     let canadian = c.id.starts_with("tc:");
     let row = c.line.probe;
@@ -186,7 +205,7 @@ pub fn map_test(c: &CrossingOut, leg: &RoadAt, nodes: &[NodeWays]) -> MapTest {
             continue;
         }
         let line_m = line_off(&plane, &c.near_road, at);
-        if line_m > ON_CARRIAGEWAY_M {
+        if line_m > MAP_NODE_LINE_M {
             why = format!(
                 "the map's level crossing {row_m:.0} m from the row lies {line_m:.0} m off the \
                  leg's line"
@@ -230,7 +249,7 @@ pub fn map_test(c: &CrossingOut, leg: &RoadAt, nodes: &[NodeWays]) -> MapTest {
             why = format!("the map's track through its level crossing is {screen}");
             continue;
         }
-        let mut found: Option<(usize, &'static str, f64)> = None;
+        let mut found: Option<(String, &'static str, f64)> = None;
         for (ri, r) in n.roads.iter().enumerate() {
             if is_frontage(&r[0]) || is_frontage(&r[1]) {
                 // Measured for comparison with the variant guard only.
@@ -256,11 +275,11 @@ pub fn map_test(c: &CrossingOut, leg: &RoadAt, nodes: &[NodeWays]) -> MapTest {
                         .rsplit_once("; followed ")
                         .and_then(|(_, l)| l.trim_end_matches(" m").parse::<f64>().ok())
                         .unwrap_or(0.0);
-                    found = Some((ri, "road_followed", len));
+                    found = Some((label(r), "road_followed", len));
                     break;
                 }
                 _ => {
-                    found = Some((ri, "road", 0.0));
+                    found = Some((label(r), "road", 0.0));
                     break;
                 }
             }
@@ -287,7 +306,7 @@ pub fn map_test(c: &CrossingOut, leg: &RoadAt, nodes: &[NodeWays]) -> MapTest {
                     );
                 }
                 if line_m <= VARIANT_NODE_M && found.is_none() {
-                    found = Some((ri, "variant", f));
+                    found = Some((label(r), "variant", f));
                 }
                 continue;
             }
@@ -303,10 +322,21 @@ pub fn map_test(c: &CrossingOut, leg: &RoadAt, nodes: &[NodeWays]) -> MapTest {
                 )
                 .matched();
             if slack && found.is_none() {
-                found = Some((ri, "name_by_slack", 0.0));
+                found = Some((label(r), "name_by_slack", 0.0));
             }
         }
-        let Some((ri, kind, follow)) = found else {
+        // The way the leg's line follows across the track holds the node
+        // itself: that way is the leg's road here (director, 2026-12-30).
+        if found.is_none() {
+            if let Some(p) = super::across::place_at(across, at, 1.0).filter(|p| {
+                p.decide() == super::across::Decision::AtGrade && p.line_m <= MAP_NODE_LINE_M
+            }) {
+                if let Some(w) = p.node_way() {
+                    found = Some((label(&w.road), "road_holds_node", w.len_m));
+                }
+            }
+        }
+        let Some((way, kind, follow)) = found else {
             let names: Vec<String> = n
                 .roads
                 .iter()
@@ -324,7 +354,6 @@ pub fn map_test(c: &CrossingOut, leg: &RoadAt, nodes: &[NodeWays]) -> MapTest {
             (Some(a), Some(b)) => a + t * (b - a),
             _ => c.at_mi,
         };
-        let r = &n.roads[ri];
         let better = match &best {
             Some(MapTest::Yes { row_m: b, .. }) => row_m < *b,
             _ => true,
@@ -333,7 +362,7 @@ pub fn map_test(c: &CrossingOut, leg: &RoadAt, nodes: &[NodeWays]) -> MapTest {
             best = Some(MapTest::Yes {
                 row_m,
                 line_m,
-                way: format!("{}/{}", r[0], r[1]),
+                way,
                 kind,
                 mile,
                 follow_m: follow,
@@ -348,6 +377,7 @@ pub fn map_test(c: &CrossingOut, leg: &RoadAt, nodes: &[NodeWays]) -> MapTest {
 pub fn settle(
     leg: &str,
     result: &mut LegRail,
+    across: &[AcrossPlace],
     road_at: &dyn Fn(f64) -> Option<RoadAt>,
     nodes_of: &dyn Fn((f64, f64)) -> Vec<NodeWays>,
 ) {
@@ -367,7 +397,7 @@ pub fn settle(
             }
             continue;
         };
-        let test = road_at(c.at_mi).map(|at| map_test(c, &at, &nodes));
+        let test = road_at(c.at_mi).map(|at| map_test(c, &at, &nodes, across));
         let row = result
             .rows
             .iter_mut()
@@ -393,6 +423,10 @@ pub fn settle(
                     "road_followed" => format!(
                         ", the road the leg's archived line follows here for {follow_m:.0} m \
                          (road_followed)"
+                    ),
+                    "road_holds_node" => format!(
+                        ", the way the leg's archived line follows across the track for \
+                         {follow_m:.0} m, which holds the level crossing (road_holds_node)"
                     ),
                     "name_by_slack" => {
                         ", the name the leg carries here only across a gap in its way list \

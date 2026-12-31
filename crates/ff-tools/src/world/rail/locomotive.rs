@@ -515,6 +515,7 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
                 traffic_confidence: (s.activity.basis == "evidence")
                     .then(|| s.activity.confidence.clone())
                     .flatten(),
+                freight_stated: false,
                 heritage: (s.activity.traffic == "heritage")
                     .then(|| "locomotive_traffic_heritage".to_string()),
             };
@@ -720,6 +721,7 @@ pub fn read_locomotive(dir: &Path) -> Result<(Export, Report)> {
                 confidence,
                 licence: licence.clone(),
                 may_block: false,
+                freight_service: false,
                 note,
                 map: None,
             });

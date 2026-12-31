@@ -3469,6 +3469,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 54.22,
+              "id": "fra:586210J",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 96.4,
+              "road": "US-130 / US HWY 130",
+              "line": "ovs:659789a1-4528-462b-a38b-0daea0cfd80e freight tracks=1 day=0 night=0 trains=read mph=10 speed=read traffic_confidence=high",
+              "matched": "ref US-130, and the map's level crossing ovc:6b3489cc-589e-44c3-96a8-1ff0d8ccf108 by way 28657619"
+            }
+          ],
           "separations": [
             "3.6 ovx:27042a5e-0481-425b-8c46-e812f78d0a7d:d442f4cf-e7c7-41ca-9079-0a560a324d08 over 121.7 ovs:27042a5e-0481-425b-8c46-e812f78d0a7d freight tracks=1 day=1 night=0 trains=assumed mph=10 speed=read",
             "30.28 ovx:9bb4119d-43f8-4a7a-b150-2f01b4880c5e:b7c3dd87-7671-4584-a56a-4588ca0f406d under 58.2 ovs:9bb4119d-43f8-4a7a-b150-2f01b4880c5e:1 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=read",
@@ -40560,6 +40572,17 @@
               "road": "ST-47 / DELSEA DRIVE",
               "line": "ovs:2d15abd0-0889-4a1c-9b68-12b572f51136 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read traffic_confidence=high",
               "matched": "ref ST-47, the road the leg's archived line follows here for 205 m (road_followed), and the map's level crossing ovc:e1be7b62-ed86-4437-ac7f-7cd147572bf3 by ref ST-47, the road the leg's archived line follows here for 205 m (road_followed)"
+            },
+            {
+              "at_mi": 34.11,
+              "id": "fra:586210J",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 96.4,
+              "road": "US-130 / US HWY 130",
+              "line": "ovs:659789a1-4528-462b-a38b-0daea0cfd80e freight tracks=1 day=0 night=0 trains=read mph=10 speed=read traffic_confidence=high",
+              "matched": "ref US-130, and the map's level crossing ovc:6b3489cc-589e-44c3-96a8-1ff0d8ccf108 by ref US-130",
+              "conflict": "motorway_at_grade"
             }
           ],
           "separations": [

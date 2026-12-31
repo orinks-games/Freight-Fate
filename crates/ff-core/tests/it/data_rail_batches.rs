@@ -365,7 +365,9 @@ fn freight_on_tourist_marked_track_keeps_blocking() {
 /// A bridge that names another road says nothing about a crossing at
 /// grade beside it: Hyannis Road in Barnstable (fra:536713R) blocks
 /// although a farm road passes under the track 44 m off. Tulsa's
-/// fra:413357G stays a conflict, since its separation names the leg's road.
+/// fra:413357G blocks since the batch 5 review: the leg's line follows
+/// East 2nd Street through the level crossing node itself and no separated
+/// way, so the separation naming the leg's road says nothing about it.
 #[test]
 fn a_bridge_on_another_road_leaves_the_crossing_standing() {
     for b in ["boston_ma_us", "newport_ri_us", "providence_ri_us"] {
@@ -377,7 +379,11 @@ fn a_bridge_on_another_road_leaves_the_crossing_standing() {
         );
     }
     let r = rail("tulsa_ok_us", "bartlesville_ok_us");
-    assert!(trains_at(r, "fra:413357G").is_none(), "{:?}", r.crossings);
+    assert!(
+        trains_at(r, "fra:413357G").unwrap_or(0.0) > 0.0,
+        "{:?}",
+        r.crossings
+    );
 }
 
 /// Stops sit at the crossing (director, 2026-12-30): at the map's level
@@ -526,4 +532,93 @@ fn batch_5_bnsf_beside_us287_north_of_stratford() {
         .find(|b| b.from_mi < 1.0 && b.to_mi > 24.0 && b.line.operator == "BNSF")
         .unwrap_or_else(|| panic!("{:?}", r.beside));
     assert!(b.line.trains_day + b.line.trains_night > 0.0);
+}
+
+/// Batch 5 review. Both legs into New Orleans ride the elevated Westbank
+/// Expressway over the New Orleans Gulf Coast track; the level crossing is
+/// on LA 23, the surface road under it, 16 and 24 m from the line.
+#[test]
+fn batch_5_westbank_expressway_rides_over_the_track() {
+    for (a, b) in [
+        ("houma_la_us", "new_orleans_la_us"),
+        ("venice_la_us", "new_orleans_la_us"),
+    ] {
+        let r = rail(a, b);
+        assert!(
+            !r.crossings.iter().any(|c| c.id == "fra:928816A"),
+            "{a} to {b}"
+        );
+    }
+}
+
+/// Batch 5 review. Where the leg's line follows the way through the level
+/// crossing node itself, that way is the leg's road: a frontage road, a
+/// ramp or a town street.
+#[test]
+fn batch_5_crossings_on_the_way_through_the_node_block() {
+    for (a, b, id, mile) in [
+        ("corpus_christi_tx_us", "laredo_tx_us", "fra:793756P", 17.40),
+        (
+            "corpus_christi_tx_us",
+            "mcallen_tx_us",
+            "fra:793756P",
+            17.34,
+        ),
+        ("fort_smith_ar_us", "texarkana_ar_us", "fra:434553W", 7.74),
+        ("gulfport_ms_us", "hammond_la_us", "fra:300192X", 92.95),
+    ] {
+        let r = rail(a, b);
+        let c = r
+            .crossings
+            .iter()
+            .find(|c| c.id == id)
+            .unwrap_or_else(|| panic!("{a} to {b}: {id}"));
+        assert!((c.at_mi - mile).abs() < 0.2, "{c:?}");
+        assert!(c.line.trains_day + c.line.trains_night > 0.0, "{c:?}");
+    }
+}
+
+/// The leg's way list is the second source (director, 2026-12-30): where
+/// it names a way separated from the track, the truck is not stopped,
+/// whatever road the archived line follows. New Orleans to Houston's line
+/// runs on South Boulevard in Baton Rouge, under the I-10 bridge its list
+/// names (a route fault), and Austin to San Antonio's list names the I-35
+/// bridge over the Central Subdivision beside the frontage road.
+#[test]
+fn a_separated_way_in_the_way_list_never_stops_the_truck() {
+    for (a, b, id) in [
+        ("new_orleans_la_us", "houston_tx_us", "fra:302924P"),
+        ("new_orleans_la_us", "houston_tx_us", "fra:762590C"),
+        ("austin_tx_us", "san_antonio_tx_us", "fra:765743N"),
+    ] {
+        let r = rail(a, b);
+        assert!(!r.crossings.iter().any(|c| c.id == id), "{a} to {b}: {id}");
+    }
+}
+
+/// A place of both kinds blocks only where the way list holds the way
+/// through the node and no separated way, and the way through the node is
+/// the nearer. Beaumont to Houston follows the I-10 frontage road 1.1 m
+/// off and the freeway bridge 13.3 m off, but its list names another way
+/// there, so nothing blocks.
+#[test]
+fn a_place_of_both_kinds_without_the_way_list_blocks_nothing() {
+    let r = rail("beaumont_tx_us", "houston_tx_us");
+    assert!(!r.crossings.iter().any(|c| c.id == "fra:762590C"));
+}
+
+/// Batch 5 review. The Arkansas and Missouri runs excursions and freight;
+/// its US 412 row at Springdale states Freight service and counts 2 trains
+/// a night.
+#[test]
+fn batch_5_springdale_us_412_blocks() {
+    let r = rail("fayetteville_ar_us", "harrison_ar_us");
+    let c = r
+        .crossings
+        .iter()
+        .find(|c| c.id == "fra:667177L")
+        .expect("fra:667177L");
+    assert!((c.at_mi - 7.77).abs() < 0.2, "{c:?}");
+    assert_eq!(c.line.trains_day + c.line.trains_night, 2.0);
+    assert_eq!(c.line.operator, "AM");
 }

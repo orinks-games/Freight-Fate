@@ -18090,6 +18090,16 @@
               "road": "US 54 / PINE STREET",
               "line": "narn:373726 freight tracks=1 day=2 night=1 trains=read mph=40 speed=read op=CPKC",
               "matched": "ref US-54"
+            },
+            {
+              "at_mi": 90.8,
+              "id": "fra:480635B",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 89.9,
+              "road": "CR H / ROAD H",
+              "line": "narn:358021 freight tracks=1 day=3 night=4 trains=read mph=50 speed=read op=NS",
+              "matched": "by the map: its level crossing, 2 m from the row and 12 m from the leg's line, is on MO H/, the way the leg's archived line follows across the track for 205 m, which holds the level crossing (road_holds_node); road_text_disagrees: no text: the row's road is CR H / ROAD H, the leg is on US-54"
             }
           ],
           "separations": [

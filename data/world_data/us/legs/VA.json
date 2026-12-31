@@ -870,7 +870,8 @@
               "angle_deg": 169.2,
               "road": "US 11E / COMMONWEALTH AVENUE",
               "line": "narn:390522 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=NS",
-              "matched": "ref US-11 E, the road the leg's archived line follows here for 205 m (road_followed)"
+              "matched": "ref US-11 E, the road the leg's archived line follows here for 205 m (road_followed)",
+              "conflict": "motorway_at_grade"
             }
           ],
           "separations": [
@@ -3502,6 +3503,16 @@
         ],
         "rail": {
           "crossings": [
+            {
+              "at_mi": 88.17,
+              "id": "fra:346248U",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 84.6,
+              "road": "KY-15 / HIGHWAY 15",
+              "line": "narn:478050 freight tracks=1 day=0 night=0 trains=read mph=25 speed=read op=CSXT",
+              "matched": "ref ST-15"
+            },
             {
               "at_mi": 101.92,
               "id": "fra:346314E",
@@ -88618,6 +88629,16 @@
               "road": "US 50 / PICCADILLY ST",
               "line": "narn:390768 freight tracks=1 day=3 night=1 trains=read mph=20 speed=read op=CSXT",
               "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on VA 7/East Piccadilly Street, the road the leg's archived line follows here for 105 m (road_followed); road_text_disagrees: no text: the row's road is US 50 / PICCADILLY ST, the leg is on I-81, ST-7"
+            },
+            {
+              "at_mi": 1.26,
+              "id": "fra:139443A",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 95.4,
+              "road": "LS / BROOKE RD",
+              "line": "narn:392292 freight tracks=1 day=2 night=0 trains=read mph=25 speed=read op=CSXT",
+              "matched": "by the map: its level crossing, 7 m from the row and 0 m from the leg's line, is on SR 1322/Brooke Road, the way the leg's archived line follows across the track for 35 m, which holds the level crossing (road_holds_node); road_text_disagrees: no text: the row's road is LS / BROOKE RD, the leg is on I-81, US-11, ST-783"
             }
           ],
           "separations": [

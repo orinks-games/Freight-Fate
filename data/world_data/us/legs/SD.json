@@ -14973,6 +14973,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 0.89,
+              "id": "fra:386030J",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 49.4,
+              "road": "Local Street / 3rd Avenue",
+              "line": "narn:305608 freight tracks=1 day=1 night=1 trains=read mph=20 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 1 m from the row and 0 m from the leg's line, is on /West 3rd Avenue, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is Local Street / 3rd Avenue, the leg is on I-90, ST-37"
+            },
+            {
               "at_mi": 1.1,
               "id": "fra:386036A",
               "warning": "lights",

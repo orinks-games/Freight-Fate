@@ -4448,14 +4448,14 @@
           ],
           "separations": [
             "0.16 fra:536709B over 80.5 narn:374837 shared tracks=1 day=6 night=2 trains=derived mph=30 speed=derived passenger=6 passenger_kind=read op=MC",
-            "21.13 fra:536675J under 91.4 narn:375038 out_of_use tracks=1 day=3 night=3 trains=read mph=30 speed=read passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=tourist_passenger_only op=MC",
-            "32.98 fra:536734J under 106.8 narn:374859 out_of_use tracks=1 day=3 night=3 trains=read mph=55 speed=read passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=tourist_passenger_only op=MC",
+            "21.13 fra:536675J under 91.4 narn:375038 passenger_only tracks=1 day=3 night=3 trains=read mph=30 speed=read passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared op=MC",
+            "32.98 fra:536734J under 106.8 narn:374859 passenger_only tracks=1 day=3 night=3 trains=read mph=55 speed=read passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared op=MC",
             "46.57 fra:537324N under 69.5 narn:537106 shared tracks=1 day=22 night=12 trains=read mph=45 speed=read passenger=32 passenger_kind=read op=MC"
           ],
           "beside": [
             "9.25 10.1 right 2327 | narn:374827 shared tracks=1 day=6 night=2 trains=derived mph=30 speed=derived passenger=6 passenger_kind=read op=MC | 9.86 gates sounded",
-            "17.15 19.35 right 139 | narn:375038 out_of_use tracks=1 day=3 night=3 trains=derived mph=30 speed=derived passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=tourist_passenger_only op=MC",
-            "19.75 20.85 right 791 | narn:375038 out_of_use tracks=1 day=3 night=3 trains=derived mph=30 speed=derived passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared conflict=tourist_passenger_only op=MC"
+            "17.15 19.35 right 139 | narn:375038 passenger_only tracks=1 day=3 night=3 trains=derived mph=30 speed=derived passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared op=MC",
+            "19.75 20.85 right 791 | narn:375038 passenger_only tracks=1 day=3 night=3 trains=derived mph=30 speed=derived passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared op=MC"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AL,US-AR,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NY,US-OH,US-OK,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-VA,US-VT,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"

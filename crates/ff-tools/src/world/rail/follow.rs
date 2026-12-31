@@ -90,6 +90,7 @@ pub type Measured = BTreeMap<[String; 2], (f64, f64)>;
 pub struct RoadIndex {
     roads: Vec<NearRoad>,
     cells: HashMap<(i32, i32), Vec<(u32, u32)>>,
+    by_id: HashMap<i64, u32>,
 }
 
 const CELL_DEG: f64 = 0.002;
@@ -105,10 +106,9 @@ impl RoadIndex {
     pub fn new(roads: Vec<NearRoad>) -> Self {
         let mut cells: HashMap<(i32, i32), Vec<(u32, u32)>> = HashMap::new();
         for (i, r) in roads.iter().enumerate() {
-            if NEVER.contains(&r.highway.as_str())
-                || is_frontage(&r.road[0])
-                || is_frontage(&r.road[1])
-            {
+            // Frontage ways are indexed for `across.rs`; the follow itself
+            // skips them (`under`).
+            if NEVER.contains(&r.highway.as_str()) {
                 continue;
             }
             for j in 1..r.pts.len() {
@@ -121,14 +121,42 @@ impl RoadIndex {
                 }
             }
         }
-        Self { roads, cells }
+        let by_id = roads
+            .iter()
+            .enumerate()
+            .map(|(i, r)| (r.id, i as u32))
+            .collect();
+        Self {
+            roads,
+            cells,
+            by_id,
+        }
+    }
+
+    /// The way with this OpenStreetMap id, where the cut holds it.
+    pub fn by_id(&self, id: i64) -> Option<u32> {
+        self.by_id.get(&id).copied()
     }
 
     /// The road a point of the line follows, heading `h` degrees in
     /// `plane`: the nearest way piece within [`LINE_M`] that runs with it.
     fn under(&self, plane: &Plane, at: (f64, f64), h: f64) -> Option<(&[String; 2], f64)> {
+        self.with_line(plane, at, h)
+            .into_iter()
+            .filter(|(i, _)| {
+                let r = &self.roads[*i as usize];
+                !is_frontage(&r.road[0]) && !is_frontage(&r.road[1])
+            })
+            .min_by(|a, b| a.1.total_cmp(&b.1))
+            .map(|(i, d)| (&self.roads[i as usize].road, d))
+    }
+
+    /// Every way, frontage roads included, with a piece within [`LINE_M`]
+    /// of a point of the line that runs with it: the way's index and its
+    /// nearest piece's distance.
+    pub fn with_line(&self, plane: &Plane, at: (f64, f64), h: f64) -> Vec<(u32, f64)> {
         let p = plane.xy(at.0, at.1);
-        let mut best: Option<(f64, u32)> = None;
+        let mut best: HashMap<u32, f64> = HashMap::new();
         let (cy, cx) = cell(at.0, at.1);
         let near = (cy - 1..=cy + 1).flat_map(|y| (cx - 1..=cx + 1).map(move |x| (y, x)));
         for &(i, j) in near.flat_map(|k| self.cells.get(&k).into_iter().flatten()) {
@@ -138,16 +166,24 @@ impl RoadIndex {
             let d = super::geom::nearest_on(&[a, b], p).0;
             let turn = (heading(a, b) - h).rem_euclid(180.0);
             let turn = turn.min(180.0 - turn);
-            if d <= LINE_M && turn <= PARALLEL_DEG && best.is_none_or(|(bd, _)| d < bd) {
-                best = Some((d, i));
+            if d <= LINE_M && turn <= PARALLEL_DEG {
+                let e = best.entry(i).or_insert(f64::INFINITY);
+                *e = e.min(d);
             }
         }
-        best.map(|(d, i)| (&self.roads[i as usize].road, d))
+        let mut out: Vec<(u32, f64)> = best.into_iter().collect();
+        out.sort_by_key(|a| a.0);
+        out
+    }
+
+    /// The way at index `i`.
+    pub fn road(&self, i: u32) -> &NearRoad {
+        &self.roads[i as usize]
     }
 }
 
 /// The point of the route at mile `mi`, and its heading in `plane`.
-fn at_mile(route: &Route, plane: &Plane, mi: f64) -> Option<((f64, f64), f64)> {
+pub fn at_mile(route: &Route, plane: &Plane, mi: f64) -> Option<((f64, f64), f64)> {
     let i = route
         .cum_mi
         .partition_point(|&m| m < mi)
@@ -266,6 +302,9 @@ mod tests {
             road: [r.into(), n.into()],
             highway: hw.into(),
             pts: pts.to_vec(),
+            id: 0,
+            nodes: Vec::new(),
+            level: String::new(),
         }
     }
 

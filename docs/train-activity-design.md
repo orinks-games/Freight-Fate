@@ -285,7 +285,16 @@ came out with every leg unchanged.
   which runs Steamtown trips (8 trains against 4 passenger on a piece). A
   piece that states no passenger figure says nothing of the split: the
   Durango and Silverton's rows count 4 to 8 through trains and no
-  passenger figure.
+  passenger figure. A federal row at grade whose newest inventory
+  revision states Freight among its types of train service is freight
+  evidence too, on a piece with no tourist mark (director, 2026-12-30,
+  batch 5 review). On a piece of its own, such a row means the piece is
+  not tourist only, whatever its passenger figure. The Arkansas and
+  Missouri runs excursions and freight, and its US 412 row at Springdale
+  (fra:667177L, 2 trains a night) now blocks. Great Smoky Mountains,
+  Knoxville and Holston River and CTSR keep their trains the same way;
+  Conway Scenic and the Durango and Silverton state only Tourist/Other
+  and stay silent.
 - A federal row whose position lies on another state's line, more than
   50 km from every kept line of its own state, contradicts itself and is
   left out (`rows_off_their_state` in the manifest). In the 2026-10-09
@@ -347,6 +356,40 @@ came out with every leg unchanged.
   left out when names are compared, so Marion's separations on State
   Street still hold its N State Street rows as conflicts.
 
+- The way the leg's line follows across the track (director, 2026-12-30,
+  batch 5 review, `across.rs`). At every level crossing node within 30 m
+  of the line, the ways the line follows within 15 m, where it crosses
+  that node's track, are read from the cut. Each holds the node, holds
+  another level crossing node, or crosses the track with no node shared
+  (a bridge, a tunnel, a layer, or nothing said). A crossing never blocks
+  where every such way is separated from the track, or where the line
+  follows ways of both kinds; the record is kept as the conflict
+  `followed_way_separated` or `followed_way_both`. Where the line follows
+  the way through the row's own node, within 15 m of the line, that way
+  is the leg's road there, a frontage road or a ramp too, but never a
+  service way or a path. The map test's node bound from the line is 15 m.
+  At Westbank (fra:928816A) both legs ride the expressway bridge over the
+  track, and the level crossing is on LA 23 below it.
+- The leg's way list is the second source (director, 2026-12-30). The
+  game names the road from the list, so a truck it calls I-10 is never
+  stopped. Where a way of the list at the crossing's mile crosses the
+  node's track separated, nothing blocks: the conflict
+  `way_list_separated`. A place of both kinds blocks only where the list
+  holds the way through the node and no separated way, and the way
+  through the node is the nearer to the line; no threshold. On a
+  motorway the road is the list's alone: a road only the line follows
+  does not make the node's road the leg's. A gap in the list vetoes
+  nothing. The list's way ids come from the legs' own map date, so a way
+  split or renumbered since then reads as not listed.
+- Route faults, where the way list and the archived line disagree at a
+  crossing, left off and left for the leg's route to fix: New Orleans to
+  Houston at Baton Rouge (fra:302924P, South Boulevard under I-10) and
+  at the I-10 frontage (fra:762590C); Austin to San Antonio (fra:765743N,
+  the I-35 frontage under the bridge its list names); Laredo to San
+  Antonio (fra:764341D); Muskogee to Fort Smith (fra:434513Y); Abingdon
+  to Bristol (fra:734414E); Birmingham to Gadsden (fra:725330K);
+  Shreveport to Ruston (fra:302549S); Vicksburg to Jackson
+  (fra:310027P).
 - Values derived along a whole line (a line's train count from the
   median of its rows, its passenger count, its speed) take in every row
   on the line that a written region holds. Writing a new region can

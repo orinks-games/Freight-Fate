@@ -14987,7 +14987,7 @@
         },
         "rail": {
           "separations": [
-            "1.1 fra:667202S over 150.6 narn:431686 out_of_use tracks=1 day=0 night=2 trains=read mph=25 speed=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=AM"
+            "1.1 fra:667202S over 150.6 narn:431686 freight tracks=1 day=0 night=2 trains=read mph=25 speed=read traffic_conflict=narn_shared op=AM"
           ],
           "beside": [
             "26.15 26.9 right 1925 | narn:425784 freight tracks=1 day=2 night=0 trains=derived mph=35 speed=derived op=AM | 26.25 passive sounded"
@@ -16645,8 +16645,20 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 7.77,
+              "id": "fra:667177L",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 125.3,
+              "road": "68 / SH412",
+              "line": "narn:431685 passenger_only tracks=1 day=0 night=2 trains=read mph=20 speed=read passenger=2 passenger_kind=derived traffic_conflict=narn_shared op=AM",
+              "matched": "by the map: its level crossing, 6 m from the row and 4 m from the leg's line, is on US 412/West Robinson Avenue; road_text_disagrees: no text: the row's road is 68 / SH412, the leg is on US-412, US-71 B"
+            }
+          ],
           "beside": [
-            "1.5 2.4 left 2374 | narn:431687 out_of_use tracks=1 day=2.5 night=2.5 trains=derived mph=25 speed=derived passenger=5 passenger_kind=derived split=assumed traffic_conflict=narn_shared conflict=tourist_passenger_only op=AM | 1.74 lights sounded; 2.24 gates sounded; 2.38 gates sounded"
+            "1.5 2.4 left 2374 | narn:431687 passenger_only tracks=1 day=2.5 night=2.5 trains=derived mph=25 speed=derived passenger=5 passenger_kind=derived split=assumed traffic_conflict=narn_shared op=AM | 1.74 lights sounded; 2.24 gates sounded; 2.38 gates sounded"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AL,US-AR,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NY,US-OH,US-OK,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-VA,US-VT,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -18621,7 +18633,7 @@
             }
           ],
           "separations": [
-            "1.13 fra:667202S over 150.7 narn:431686 out_of_use tracks=1 day=0 night=2 trains=read mph=25 speed=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=AM",
+            "1.13 fra:667202S over 150.7 narn:431686 freight tracks=1 day=0 night=2 trains=read mph=25 speed=read traffic_conflict=narn_shared op=AM",
             "77.59 fra:422031P under 94.9 narn:437375 freight tracks=1 day=4 night=4 trains=read mph=50 speed=read op=UP",
             "83.8 fra:797352H under 132.5 narn:437601 freight tracks=1 day=7 night=7 trains=read mph=60 speed=read op=UP",
             "83.84 fra:413604W under 132.6 narn:437387 freight tracks=1 day=11 night=7 trains=read mph=60 speed=read op=UP"
@@ -20388,19 +20400,19 @@
           "separations": [
             "5.33 fra:974967M under 80.2 narn:431190 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=UP",
             "7.24 fra:434430K under 59.6 narn:431534 freight tracks=1 day=12 night=11 trains=read mph=50 speed=read op=UP",
-            "56.9 fra:667202S over 148.4 narn:431686 out_of_use tracks=1 day=0 night=2 trains=read mph=25 speed=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=AM"
+            "56.9 fra:667202S over 148.4 narn:431686 freight tracks=1 day=0 night=2 trains=read mph=25 speed=read traffic_conflict=narn_shared op=AM"
           ],
           "beside": [
             "5.1 6.9 left 1101 | narn:431534 freight tracks=1 day=9 night=9 trains=derived mph=50 speed=derived op=UP | 6.35 gates sounded",
             "12.1 12.95 right 2438 | narn:431534 freight tracks=1 day=9 night=9 trains=derived mph=50 speed=derived op=UP | 12.2 passive sounded",
-            "19.1 19.85 left 1581 | narn:431412 out_of_use tracks=1 day=0 night=2 trains=derived mph=35 speed=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=AM",
-            "20.7 22 right 1432 | narn:431412 out_of_use tracks=1 day=0 night=2 trains=derived mph=35 speed=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=AM",
-            "22.35 23.75 right 2105 | narn:431412 out_of_use tracks=1 day=0 night=2 trains=derived mph=35 speed=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=AM | 22.71 gates sounded; 23.16 passive sounded",
-            "25.7 27.15 right 492 | narn:432282 out_of_use tracks=1 day=0 night=2 trains=derived mph=35 speed=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=AM",
-            "27.65 30.45 left 1778 | narn:432077 out_of_use tracks=1 day=0 night=2 trains=derived mph=35 speed=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=AM | 28.4 passive sounded; 28.61 passive sounded",
+            "19.1 19.85 left 1581 | narn:431412 freight tracks=1 day=0 night=2 trains=derived mph=35 speed=derived traffic_conflict=narn_shared op=AM",
+            "20.7 22 right 1432 | narn:431412 freight tracks=1 day=0 night=2 trains=derived mph=35 speed=derived traffic_conflict=narn_shared op=AM",
+            "22.35 23.75 right 2105 | narn:431412 freight tracks=1 day=0 night=2 trains=derived mph=35 speed=derived traffic_conflict=narn_shared op=AM | 22.71 gates sounded; 23.16 passive sounded",
+            "25.7 27.15 right 492 | narn:432282 freight tracks=1 day=0 night=2 trains=derived mph=35 speed=derived traffic_conflict=narn_shared op=AM",
+            "27.65 30.45 left 1778 | narn:432077 freight tracks=1 day=0 night=2 trains=derived mph=35 speed=derived traffic_conflict=narn_shared op=AM | 28.4 passive sounded; 28.61 passive sounded",
             "42.95 44.8 right 2149 | narn:431565 freight tracks=1 day=0 night=2 trains=derived mph=35 speed=derived op=AM | 43.06 passive sounded",
-            "46.7 48.05 right 1786 | narn:431564 out_of_use tracks=1 day=0 night=2 trains=derived mph=35 speed=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=AM",
-            "53.9 54.5 right 2589 | narn:431564 out_of_use tracks=1 day=0 night=2 trains=derived mph=35 speed=derived traffic_conflict=narn_shared conflict=tourist_passenger_only op=AM"
+            "46.7 48.05 right 1786 | narn:431564 freight tracks=1 day=0 night=2 trains=derived mph=35 speed=derived traffic_conflict=narn_shared op=AM",
+            "53.9 54.5 right 2589 | narn:431564 freight tracks=1 day=0 night=2 trains=derived mph=35 speed=derived traffic_conflict=narn_shared op=AM"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AL,US-AR,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NY,US-OH,US-OK,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-VA,US-VT,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -30862,6 +30874,16 @@
         },
         "rail": {
           "crossings": [
+            {
+              "at_mi": 7.74,
+              "id": "fra:434553W",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 110.9,
+              "road": "I 540 / N RAMP I-540 71 HY",
+              "line": "narn:432967 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=FSR",
+              "matched": "ref I-540"
+            },
             {
               "at_mi": 47.71,
               "id": "fra:864532P",
@@ -53522,7 +53544,7 @@
             "4.4 fra:433850L under 89.9 narn:445974 freight tracks=4 day=32 night=32 trains=read mph=10 speed=read traffic_conflict=narn_shared op=UP",
             "6.56 fra:433816E under 36.2 narn:431514 freight tracks=1 day=5 night=5 trains=read mph=25 speed=read op=UP",
             "13.51 fra:434198K under 134.3 narn:432023 freight tracks=1 day=12 night=11 trains=read mph=50 speed=read op=UP",
-            "151.44 fra:670536D under 87.9 narn:431412 out_of_use tracks=1 day=0 night=2 trains=read mph=35 speed=read traffic_conflict=narn_shared conflict=tourist_passenger_only op=AM",
+            "151.44 fra:670536D under 87.9 narn:431412 freight tracks=1 day=0 night=2 trains=read mph=35 speed=read traffic_conflict=narn_shared op=AM",
             "161.63 fra:434109R under 31.5 narn:437393 freight tracks=1 day=4 night=4 trains=read mph=50 speed=read op=UP",
             "180.03 fra:330679N under 31.1 narn:437774 freight tracks=1 day=8 night=8 trains=read mph=40 speed=read op=CPKC",
             "223.52 fra:413644U under 115.1 narn:436492 freight tracks=1 day=11 night=10 trains=read mph=60 speed=read op=UP"

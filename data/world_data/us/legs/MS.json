@@ -21185,6 +21185,16 @@
               "road": "US49 / 25TH AVENUE/US HWY 4",
               "line": "narn:476832 shared tracks=1 day=4 night=2 trains=read mph=45 speed=read passenger=4 passenger_kind=read op=CSXT",
               "matched": "ref US-49"
+            },
+            {
+              "at_mi": 92.95,
+              "id": "fra:300192X",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 89.6,
+              "road": "CITY STREET / W CHARLES STREET",
+              "line": "narn:434158 shared tracks=1 day=7 night=7 trains=read mph=40 speed=read passenger=2 passenger_kind=read op=CN",
+              "matched": "by the map: its level crossing, 2 m from the row and 0 m from the leg's line, is on /East Charles Street, the way the leg's archived line follows across the track for 30 m, which holds the level crossing (road_holds_node); road_text_disagrees: no text: the row's road is CITY STREET / W CHARLES STREET, the leg is on I-12"
             }
           ],
           "separations": [
@@ -41859,7 +41869,7 @@
               "angle_deg": 104.3,
               "road": "CITY / SO STATE ST",
               "line": "narn:456726 freight tracks=1 day=4 night=4 trains=read mph=20 speed=read op=CN",
-              "matched": "by the map: its level crossing, 6 m from the row and 16 m from the leg's line, is on US 51/South State Street, the road the leg's archived line follows here for 140 m (road_followed); road_text_disagrees: no text: the row's road is CITY / SO STATE ST, the leg is on US-49, US-51"
+              "matched": "by the map: its level crossing, 9 m from the row and 1 m from the leg's line, is on US 51/South State Street, the road the leg's archived line follows here for 140 m (road_followed); road_text_disagrees: no text: the row's road is CITY / SO STATE ST, the leg is on US-49, US-51"
             }
           ],
           "separations": [
@@ -44285,7 +44295,7 @@
               "angle_deg": 104.5,
               "road": "CITY / SO STATE ST",
               "line": "narn:456726 freight tracks=1 day=4 night=4 trains=read mph=20 speed=read op=CN",
-              "matched": "by the map: its level crossing, 6 m from the row and 16 m from the leg's line, is on US 51/South State Street, the road the leg's archived line follows here for 140 m (road_followed); road_text_disagrees: no text: the row's road is CITY / SO STATE ST, the leg is on I-20, US-51"
+              "matched": "by the map: its level crossing, 9 m from the row and 1 m from the leg's line, is on US 51/South State Street, the road the leg's archived line follows here for 140 m (road_followed); road_text_disagrees: no text: the row's road is CITY / SO STATE ST, the leg is on I-20, US-51"
             }
           ],
           "separations": [
@@ -49332,7 +49342,7 @@
               "angle_deg": 104.0,
               "road": "CITY / SO STATE ST",
               "line": "narn:456726 freight tracks=1 day=4 night=4 trains=read mph=20 speed=read op=CN",
-              "matched": "by the map: its level crossing, 6 m from the row and 16 m from the leg's line, is on US 51/South State Street; road_text_disagrees: no text: the row's road is CITY / SO STATE ST, the leg is on I-55, US-51"
+              "matched": "by the map: its level crossing, 9 m from the row and 1 m from the leg's line, is on US 51/South State Street; road_text_disagrees: no text: the row's road is CITY / SO STATE ST, the leg is on I-55, US-51"
             }
           ],
           "separations": [
@@ -56966,7 +56976,7 @@
               "angle_deg": 104.6,
               "road": "CITY / SO STATE ST",
               "line": "narn:456726 freight tracks=1 day=4 night=4 trains=read mph=20 speed=read op=CN",
-              "matched": "by the map: its level crossing, 6 m from the row and 16 m from the leg's line, is on US 51/South State Street, the road the leg's archived line follows here for 140 m (road_followed); road_text_disagrees: no text: the row's road is CITY / SO STATE ST, the leg is on I-20, US-51"
+              "matched": "by the map: its level crossing, 9 m from the row and 1 m from the leg's line, is on US 51/South State Street, the road the leg's archived line follows here for 140 m (road_followed); road_text_disagrees: no text: the row's road is CITY / SO STATE ST, the leg is on I-20, US-51"
             }
           ],
           "separations": [
@@ -77734,7 +77744,8 @@
               "angle_deg": 104.5,
               "road": "CITY / SO STATE ST",
               "line": "narn:456726 freight tracks=1 day=4 night=4 trains=read mph=20 speed=read op=CN",
-              "matched": "by the map: its level crossing, 6 m from the row and 1 m from the leg's line, is on US 51/South State Street, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is CITY / SO STATE ST, the leg is on I-20, US-49, US-51"
+              "matched": "by the map: its level crossing, 6 m from the row and 1 m from the leg's line, is on US 51/South State Street, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is CITY / SO STATE ST, the leg is on I-20, US-49, US-51",
+              "conflict": "motorway_at_grade"
             },
             {
               "at_mi": 44.06,
