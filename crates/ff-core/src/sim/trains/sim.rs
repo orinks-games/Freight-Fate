@@ -23,6 +23,7 @@ use super::scene::{
 use super::scene::{Source, SourceKind};
 use super::schedule::{self, Plan};
 use super::signal::{Activation, ActivationEvent, CrossingSignal, SignalEvent};
+use super::signal_place::{self, SignalSource};
 use super::train::{self, Consist, Track, Train, TrainPhase, FPS_PER_MPH, FT_PER_MI, HEARING_FT};
 
 mod crossing;
@@ -116,6 +117,9 @@ pub struct CrossingState {
     /// Whether the truck was told to stop for this activation or caught on
     /// the rails by it.
     pub activation: Activation,
+    /// What the signal sounds from for this pass: chosen when the signal
+    /// comes on, kept until it goes off (`signal_place`).
+    pub signal_source: Option<SignalSource>,
 }
 
 /// No train reaches a truck on the crossing sooner than this many real
@@ -625,7 +629,13 @@ impl RailSim {
             if !self.crossings[i].signal.active() {
                 self.crossings[i].active_s = 0.0;
                 self.crossings[i].collided = false;
+                self.crossings[i].signal_source = None;
                 self.activation_event(i, ActivationEvent::SignalOff);
+            } else if self.crossings[i].signal_source.is_none() {
+                // The pass's device, chosen once as the signal comes on.
+                let record = &self.rail.crossings[i];
+                let track_ahead_ft = (record.at_mi - input.position_mi) * FT_PER_MI;
+                self.crossings[i].signal_source = Some(signal_place::pick(record, track_ahead_ft));
             }
         }
     }
@@ -655,11 +665,15 @@ impl RailSim {
         for (i, record) in self.rail.crossings.iter().enumerate() {
             let ahead = (record.at_mi - pos) * FT_PER_MI;
             let state = &mut self.crossings[i];
+            // The pass's device, or the crossing centre, labelled an
+            // approximation, where no device is mapped (`signal_place`).
+            let source = state
+                .signal_source
+                .unwrap_or_else(|| signal_place::pick(record, ahead));
+            let (along_ft, right_ft) = signal_place::offsets(record, source);
             let place = Place {
-                ahead_ft: ahead,
-                // Assumed: the signal mast stands at the roadside, on the
-                // right.
-                right_ft: 12.0,
+                ahead_ft: ahead + along_ft,
+                right_ft,
                 up_ft: 0.0,
                 closing_mph: truck_mph,
                 cover: Cover::Open,
@@ -766,8 +780,28 @@ impl RailSim {
             .approach_crossing
             .and_then(|i| self.crossings.get(i))
             .map_or("idle", |c| c.activation.name());
+        // The crossing the truck is approaching, or the next one ahead.
+        let place_of = self.approach_crossing.or_else(|| {
+            self.rail
+                .crossings
+                .iter()
+                .position(|c| c.at_mi >= position_mi)
+        });
+        let signal_place = place_of.map(|i| {
+            let record = &self.rail.crossings[i];
+            let ahead = (record.at_mi - position_mi) * FT_PER_MI;
+            let source = self.crossings[i]
+                .signal_source
+                .unwrap_or_else(|| signal_place::pick(record, ahead));
+            format!(
+                "{} {}",
+                record.id,
+                signal_place::describe(record, source, ahead)
+            )
+        });
         RailStatus {
             activation,
+            signal_place,
             approach: self.approach.name(),
             crossing_signal: signal,
             crossing_id: self
@@ -865,6 +899,10 @@ pub struct RailStatus {
     /// Whether the truck was told to stop for the crossing's activation or
     /// caught on the rails by it.
     pub activation: &'static str,
+    /// The approach crossing's (or the next one's) signal place: the
+    /// crossing id, how the place is known, the device and where the signal
+    /// sounds from.
+    pub signal_place: Option<String>,
     pub approach: &'static str,
     pub crossing_signal: &'static str,
     pub crossing_id: Option<String>,

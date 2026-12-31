@@ -36,6 +36,7 @@ fn crossing(at_mi: f64, id: &str, warning: Warning, horn: Horn) -> RouteCrossing
         horn,
         line: busy_line(),
         angle_deg: 90.0,
+        devices: Vec::new(),
     }
 }
 

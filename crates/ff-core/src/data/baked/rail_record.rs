@@ -9,7 +9,8 @@ use crate::data::rail::{
     horn_from, horn_name, line_text, parse_line, warning_from, warning_name, LegRail,
 };
 use crate::sim::trains::route::{
-    LineFacts, RouteBeside, RouteCrossing, RouteRail, RouteSeparation, SideCrossing,
+    DeviceKind, LineFacts, RouteBeside, RouteCrossing, RouteRail, RouteSeparation, SideCrossing,
+    WarningDevice,
 };
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -20,6 +21,50 @@ pub struct BakedRailCrossing {
     pub horn: String,
     pub line: String,
     pub angle_deg: f64,
+    /// The crossing's mapped warning devices (format 30).
+    pub devices: Vec<BakedDevice>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct BakedDevice {
+    pub kind: String,
+    pub lat: f64,
+    pub lon: f64,
+    pub source: String,
+    pub read_on: String,
+    pub along_ft: f64,
+    pub right_ft: Option<f64>,
+    pub derived: String,
+}
+
+impl From<&WarningDevice> for BakedDevice {
+    fn from(d: &WarningDevice) -> Self {
+        BakedDevice {
+            kind: d.kind.name().into(),
+            lat: d.lat,
+            lon: d.lon,
+            source: d.source.clone(),
+            read_on: d.read_on.clone(),
+            along_ft: d.along_ft,
+            right_ft: d.right_ft,
+            derived: d.derived.clone(),
+        }
+    }
+}
+
+impl From<BakedDevice> for WarningDevice {
+    fn from(d: BakedDevice) -> Self {
+        WarningDevice {
+            kind: DeviceKind::from_name(&d.kind).unwrap_or_default(),
+            lat: d.lat,
+            lon: d.lon,
+            source: d.source,
+            read_on: d.read_on,
+            along_ft: d.along_ft,
+            right_ft: d.right_ft,
+            derived: d.derived,
+        }
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -78,6 +123,7 @@ impl From<&LegRail> for BakedRail {
                     horn: horn_name(c.horn).into(),
                     line: line_text(&c.line),
                     angle_deg: c.angle_deg,
+                    devices: c.devices.iter().map(BakedDevice::from).collect(),
                 })
                 .collect(),
             separations: r
@@ -133,6 +179,7 @@ impl From<BakedRail> for LegRail {
                         horn: horn_from(&c.horn).unwrap_or_default(),
                         line: line_back(&c.line),
                         angle_deg: c.angle_deg,
+                        devices: c.devices.into_iter().map(WarningDevice::from).collect(),
                     })
                     .collect(),
                 separations: b
@@ -170,5 +217,47 @@ impl From<BakedRail> for LegRail {
             screened: b.screened as usize,
             passenger: b.passenger.into_iter().collect(),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::sim::trains::route::Warning;
+
+    /// A crossing's devices come back from the container as they went in,
+    /// and a crossing with none comes back with none.
+    #[test]
+    fn devices_round_trip_through_the_container() {
+        let device = WarningDevice {
+            kind: DeviceKind::Gate,
+            lat: 39.84,
+            lon: -96.65,
+            source: "osm:node/1".into(),
+            read_on: "2026-12-31".into(),
+            along_ft: -30.0,
+            right_ft: None,
+            derived: "derived".into(),
+        };
+        let crossing = |devices| RouteCrossing {
+            at_mi: 3.0,
+            id: "x".into(),
+            warning: Warning::Gates,
+            line: parse_line("s freight tracks=1 day=1 night=1 trains=read mph=10 speed=read")
+                .unwrap()
+                .unwrap(),
+            angle_deg: 90.0,
+            devices,
+            ..Default::default()
+        };
+        let leg = LegRail {
+            rail: RouteRail {
+                crossings: vec![crossing(vec![device]), crossing(Vec::new())],
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        let back = LegRail::from(BakedRail::from(&leg));
+        assert_eq!(back, leg);
     }
 }

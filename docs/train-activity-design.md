@@ -486,6 +486,38 @@ transition test table. The agent server's `status` reports each state. A
 A crossing with crossbucks only has no bell. The train's horn is its
 warning.
 
+### Where the signal sounds from
+
+A crossing record may list its warning devices. Each device has its
+position as the source gives it, its kind (gate, lights, bell, or signal
+when the source says no more), the source and the day it was read. It
+also has two numbers derived from the position and the road: how far
+along the road it stands from the track, and how far to the right of the
+leg's direction. A negative number is the left. A device farther than
+50 m from its crossing contradicts its own record and is screened at
+load.
+
+- **No mapped device.** The signal sounds from the crossing itself, on
+  the road at the track. This is labelled "approximate: crossing
+  centre". It is never put on the right, the left or a random side.
+- **A mapped device with its side.** The signal sounds from the device.
+  A trip that drives the leg the other way turns the numbers: past the
+  track becomes short of it, and right becomes left.
+- **A mapped device with no side,** such as a gate node drawn on the
+  road's centre line. The distance along the road is used, on the road's
+  centre. The label says the side is unknown.
+- **Several devices.** The scene carries one signal per crossing. The
+  device nearest the cab is chosen when the signal comes on, and the
+  signal stays there until it goes off. A device with its side is chosen
+  over one without.
+
+The device moves the bell and the gates' sounds only. The call, the stop,
+the hold, the citation and the hit are the same with or without one. A
+crossing beside the route, a bridge and a stretch beside the road keep
+their places. The agent server's status line names the crossing, the
+label, the device's source and position, and where the signal sounds
+from.
+
 ### The train
 
 | From | Event | To |

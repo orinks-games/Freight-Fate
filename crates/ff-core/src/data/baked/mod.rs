@@ -170,7 +170,9 @@ pub const MAGIC: &[u8; 8] = b"FFDATA\0\0";
 ///
 /// 29: a leg's railways carry the passenger trains a day of each line that
 /// says (`passenger`).
-pub const FORMAT_VERSION: u32 = 29;
+///
+/// 30: a grade crossing carries its mapped warning devices (`devices`).
+pub const FORMAT_VERSION: u32 = 30;
 
 const HEADER_LEN: usize = 32;
 
