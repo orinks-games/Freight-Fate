@@ -90,6 +90,10 @@ pub struct CrossingOut {
     pub near_road: Vec<(f64, f64)>,
     /// The leg's mile at each point of `near_road`.
     pub near_road_mi: Vec<f64>,
+    /// The record's own federal or Canadian track, `(lat, lon)`: a node
+    /// the stop rule links to the row must lie on it (`weak.rs`). Not
+    /// stored.
+    pub track_line: Vec<(f64, f64)>,
 }
 
 #[derive(Debug, Clone, PartialEq)]

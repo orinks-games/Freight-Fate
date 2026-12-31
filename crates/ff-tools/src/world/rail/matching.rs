@@ -395,6 +395,7 @@ pub fn match_leg_with(
                             .map(|k| plane.latlon(road.xy[k].0, road.xy[k].1))
                             .collect(),
                         near_road_mi: span.map(|k| road.route.cum_mi[k]).collect(),
+                        track_line: seg.line.iter().map(|q| (q[0], q[1])).collect(),
                     });
                     continue;
                 }
@@ -658,6 +659,7 @@ pub fn match_leg_with(
                             .map(|i| plane.latlon(road.xy[i].0, road.xy[i].1))
                             .collect(),
                         near_road_mi: near_span.map(|i| road.route.cum_mi[i]).collect(),
+                        track_line: seg.line.iter().map(|q| (q[0], q[1])).collect(),
                     });
                 }
                 Position::RailOver | Position::RailUnder => {

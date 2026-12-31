@@ -30,6 +30,10 @@ use super::roads::{
 /// The reviewer's reach (2026-12-30): a row this close to a level
 /// crossing node is that crossing's row.
 pub const MAP_ROW_NODE_M: f64 = 15.0;
+/// The farthest a linked node may lie from the row's own track: the
+/// reviewer measured every real link 0 to 12 m from its own track, and
+/// the false one at Childress 106 m (review of a00ea350).
+pub const LINKED_TRACK_M: f64 = 15.0;
 
 /// The map's level crossing node lies this close to the leg's line
 /// (director, 2026-12-30, the reviewer's batch 5 findings: the follow's
@@ -181,6 +185,141 @@ fn label(r: &[String; 2]) -> String {
     format!("{}/{}", r[0], r[1])
 }
 
+/// The words of a road's text that name it: route numbers without leading
+/// zeros, ordinals as figures, and names, leaving out words any road
+/// carries (street, county, southbound, frontage). `US0084` gives `84`,
+/// `NINTH ST` gives `9TH`, `Buffalo Street` gives `BUFFALO`.
+pub fn name_words(text: &str) -> Vec<String> {
+    const COMMON: &[&str] = &[
+        "US",
+        "SR",
+        "SH",
+        "ST",
+        "STREET",
+        "AVE",
+        "AVENUE",
+        "RD",
+        "ROAD",
+        "DR",
+        "DRIVE",
+        "BLVD",
+        "BOULEVARD",
+        "HWY",
+        "HIGHWAY",
+        "CITY",
+        "CTY",
+        "COUNTY",
+        "CO",
+        "CR",
+        "LS",
+        "LOCAL",
+        "PUBLIC",
+        "N",
+        "S",
+        "E",
+        "W",
+        "NE",
+        "NW",
+        "SE",
+        "SW",
+        "NORTH",
+        "SOUTH",
+        "EAST",
+        "WEST",
+        "NORTHEAST",
+        "NORTHWEST",
+        "SOUTHEAST",
+        "SOUTHWEST",
+        "NORTHBOUND",
+        "SOUTHBOUND",
+        "EASTBOUND",
+        "WESTBOUND",
+        "FRONTAGE",
+        "SERVICE",
+        "ACCESS",
+        "LN",
+        "LANE",
+        "WAY",
+        "PKWY",
+        "PARKWAY",
+        "THE",
+        "OF",
+        "AND",
+        "TH",
+        "TBD",
+        "NOT",
+        "YET",
+        "REPORTED",
+        "BY",
+        "STATE",
+        "ILL",
+        "IH",
+        "I",
+        "SH",
+        "FM",
+        "RR",
+        "TRAIL",
+        "PL",
+        "PLACE",
+        "CT",
+        "COURT",
+    ];
+    const ORDINALS: &[(&str, &str)] = &[
+        ("FIRST", "1ST"),
+        ("SECOND", "2ND"),
+        ("THIRD", "3RD"),
+        ("FOURTH", "4TH"),
+        ("FIFTH", "5TH"),
+        ("SIXTH", "6TH"),
+        ("SEVENTH", "7TH"),
+        ("EIGHTH", "8TH"),
+        ("NINTH", "9TH"),
+        ("TENTH", "10TH"),
+    ];
+    let mut out = Vec::new();
+    for raw in text
+        .to_uppercase()
+        .split(|c: char| !c.is_ascii_alphanumeric())
+    {
+        if raw.is_empty() {
+            continue;
+        }
+        // A route number glued to its letters, `US0084` or `ILL146`.
+        let digits_at = raw.find(|c: char| c.is_ascii_digit());
+        let is_ordinal = raw.ends_with("ST")
+            || raw.ends_with("ND")
+            || raw.ends_with("RD")
+            || raw.ends_with("TH");
+        let pieces: Vec<String> = match digits_at {
+            Some(0) if is_ordinal => vec![raw.to_string()],
+            Some(0) => vec![raw.trim_start_matches('0').to_string()],
+            Some(k) if raw[k..].chars().all(|c| c.is_ascii_digit()) => {
+                vec![
+                    raw[..k].to_string(),
+                    raw[k..].trim_start_matches('0').to_string(),
+                ]
+            }
+            _ => vec![raw.to_string()],
+        };
+        for w in pieces {
+            let w = ORDINALS
+                .iter()
+                .find(|(a, _)| *a == w)
+                .map_or(w.clone(), |(_, b)| b.to_string());
+            if w.is_empty()
+                || COMMON.contains(&w.as_str())
+                || (w.len() < 3 && !w.chars().all(|c| c.is_ascii_digit()))
+            {
+                continue;
+            }
+            out.push(w);
+        }
+    }
+    out.sort();
+    out.dedup();
+    out
+}
+
 /// The map's test for one crossing (module docs).
 pub fn map_test(
     c: &CrossingOut,
@@ -206,8 +345,51 @@ pub fn map_test(
         // node the stop rule links to the row: the one the line crosses
         // (director, 2026-12-31, Madison fra:391714S, whose nearest node is
         // on the other carriageway).
-        if row_m > MAP_ROW_NODE_M && linked != Some(at) {
-            continue;
+        if row_m > MAP_ROW_NODE_M {
+            if linked != Some(at) {
+                continue;
+            }
+            // A linked node must lie on the row's own track and on a road
+            // the row names (director, 2026-12-31, review of a00ea350):
+            // Childress, fra:276675P, linked a node on a spur 106 m off the
+            // BNSF main; Elkhart, fra:522662S, a node on South Main Street
+            // for the Middlebury Street row; Clovis, fra:900281W, a node on
+            // an unnamed frontage road under the US 84 bridge.
+            let track: Vec<(f64, f64)> = c.track_line.iter().map(|q| plane.xy(q.0, q.1)).collect();
+            let on_track =
+                !track.is_empty() && super::geom::nearest_on(&track, node).0 <= LINKED_TRACK_M;
+            let row_ref = c.weak.as_ref().map_or("", |w| w.row_ref.as_str());
+            let row_name = c.weak.as_ref().map_or("", |w| w.row_name.as_str());
+            let row_words = name_words(&format!("{row_ref} {row_name}"));
+            let named = n.roads.iter().any(|r| {
+                let mut way = RoadAt::default();
+                way.add_name(&r[1]);
+                way.add_ref_text(&r[0]);
+                road_matches_in(&way, row_ref, row_name, canadian).matched() || {
+                    let node_words = name_words(&format!("{} {}", r[0], r[1]));
+                    node_words.iter().any(|w| row_words.contains(w))
+                            // Two routes glued in the inventory: `SH7159` for
+                            // US 71 and US 59 (Fort Smith, fra:671732N).
+                            || row_words.iter().any(|w| {
+                                w.len() == 4
+                                    && w.chars().all(|c| c.is_ascii_digit())
+                                    && node_words.iter().any(|n| *n == w[..2])
+                                    && node_words.iter().any(|n| *n == w[2..])
+                            })
+                }
+            });
+            if !on_track || !named {
+                why = format!(
+                    "the map's level crossing the stop rule links, {row_m:.0} m from the row, \
+                     {}",
+                    if on_track {
+                        "is on no road the row names"
+                    } else {
+                        "is off the row's own track"
+                    }
+                );
+                continue;
+            }
         }
         let line_m = line_off(&plane, &c.near_road, at);
         if line_m > MAP_NODE_LINE_M {
@@ -515,6 +697,22 @@ pub fn settle(
 
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn name_words_keep_the_words_that_name_a_road() {
+        assert_eq!(
+            super::name_words("US0084 / US0084 SOUTHBOUND FRONTAGE"),
+            vec!["84"]
+        );
+        assert_eq!(super::name_words("ST / NINTH ST"), vec!["9TH"]);
+        assert_eq!(super::name_words("/9th Street"), vec!["9TH"]);
+        assert_eq!(super::name_words("city street / BUFFALO"), vec!["BUFFALO"]);
+        assert_eq!(super::name_words("ILL146 / MAIN ST"), vec!["146", "MAIN"]);
+        assert!(super::name_words("CITY ST / MIDDLEBURY STREET")
+            .iter()
+            .all(|w| !super::name_words("/South Main Street").contains(w)));
+    }
+
     use super::*;
 
     /// Pierre: "US Route 14B" is a variant of the leg's US 14, so it is no

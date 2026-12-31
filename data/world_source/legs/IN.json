@@ -16546,13 +16546,13 @@
           "crossings": [
             {
               "at_mi": 67.53,
-              "id": "fra:522662S",
+              "id": "fra:522506F",
               "warning": "gates",
               "horn": "sounded",
               "angle_deg": 132.7,
-              "road": "CITY ST / MIDDLEBURY STREET",
-              "line": "narn:497877 passenger_only tracks=1 day=2 night=2 trains=read mph=30 speed=read passenger=4 passenger_kind=read split=assumed traffic_conflict=narn_shared op=NS",
-              "matched": "by the map: its level crossing, 30 m from the row and 0 m from the leg's line, is on /South Main Street, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is CITY ST / MIDDLEBURY STREET, the leg is on US-33"
+              "road": "LS / MAIN STREET",
+              "line": "narn:497877 shared tracks=4 day=30 night=34 trains=read mph=30 speed=read passenger=4 passenger_kind=read op=NS",
+              "matched": "by the map: its level crossing, 34 m from the row and 0 m from the leg's line, is on /South Main Street, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is LS / MAIN STREET, the leg is on US-33"
             }
           ],
           "separations": [
