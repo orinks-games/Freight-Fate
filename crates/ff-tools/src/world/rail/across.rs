@@ -70,12 +70,16 @@ pub enum Meets {
     /// The way crosses the track on a `layer` other than the ground.
     Layer,
     /// The way crosses the track with no node shared and no tag saying why.
+    /// It says nothing (director, 2026-12-31, Terrace tc:14496): the map
+    /// often leaves a level crossing unjoined, the Yellowhead Highway there
+    /// misses the Skeena Subdivision's level crossing node by 21 m. Only a
+    /// tagged way is separated.
     NoSharedNode,
 }
 
 impl Meets {
     pub fn separated(self) -> bool {
-        !matches!(self, Meets::Node | Meets::OtherNode)
+        matches!(self, Meets::Bridge | Meets::Tunnel | Meets::Layer)
     }
 
     pub fn name(self) -> &'static str {
@@ -108,6 +112,9 @@ pub enum Across {
 impl Across {
     /// The verdict once one more followed way is weighed.
     pub fn next(self, way: Meets) -> Self {
+        if way == Meets::NoSharedNode {
+            return self;
+        }
         match (self, way.separated()) {
             (Across::Unknown | Across::AtGrade, false) => Across::AtGrade,
             (Across::Unknown | Across::Separated, true) => Across::Separated,
@@ -573,17 +580,18 @@ mod tests {
             (Unknown, Bridge, Separated),
             (Unknown, Tunnel, Separated),
             (Unknown, Layer, Separated),
-            (Unknown, NoSharedNode, Separated),
+            (Unknown, NoSharedNode, Unknown),
             (AtGrade, Node, AtGrade),
             (AtGrade, OtherNode, AtGrade),
             (AtGrade, Bridge, Both),
-            (AtGrade, NoSharedNode, Both),
+            (AtGrade, NoSharedNode, AtGrade),
             (Separated, Bridge, Separated),
             (Separated, NoSharedNode, Separated),
             (Separated, Node, Both),
             (Separated, OtherNode, Both),
             (Both, Node, Both),
             (Both, Bridge, Both),
+            (Both, NoSharedNode, Both),
         ];
         for (from, way, to) in table {
             assert_eq!(from.next(way), to, "{from:?} + {way:?}");

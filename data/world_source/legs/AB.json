@@ -16676,18 +16676,6 @@
           }
         ],
         "rail": {
-          "crossings": [
-            {
-              "at_mi": 1.79,
-              "id": "tc:5272",
-              "warning": "gates",
-              "horn": "sounded",
-              "angle_deg": 34.2,
-              "road": "82 Street N 113 Avenue",
-              "line": "narn:712600 freight tracks=4 day=51.5 night=51.5 trains=assumed mph=30 speed=read op=CN",
-              "matched": "by the map: its level crossing, 4 m from the row and 0 m from the leg's line, is on /82 Street NW, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is 82 Street N 113 Avenue, the leg is on HWY-16; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
-            }
-          ],
           "beside": [
             "0.4 1.35 left 1090 | narn:712600 freight tracks=1 day=51.5 night=51.5 trains=assumed mph=30 speed=derived op=CN | 0.99 gates unknown",
             "3.95 4.55 left 1898 | narn:718775 freight tracks=2 day=13.93 night=13.93 trains=assumed mph=20 speed=derived op=CN | 4.22 gates unknown",
@@ -20564,6 +20552,16 @@
               "road": "Highway 44 / Highway 44",
               "line": "narn:727238 freight tracks=1 day=2 night=2 trains=assumed mph=30 speed=read op=CN",
               "matched": "bare number HWY-44; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
+            {
+              "at_mi": 38.74,
+              "id": "tc:32795",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 138.6,
+              "road": "Hwy 794 Near Alcomdale / Hwy 794 Near Alcomdale",
+              "line": "narn:727243 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=35 speed=read op=CN",
+              "matched": "bare number HWY-44; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
             }
           ],
           "beside": [
@@ -22069,16 +22067,6 @@
         ],
         "rail": {
           "crossings": [
-            {
-              "at_mi": 1.79,
-              "id": "tc:5272",
-              "warning": "gates",
-              "horn": "sounded",
-              "angle_deg": 33.8,
-              "road": "82 Street N 113 Avenue",
-              "line": "narn:712600 freight tracks=4 day=51.5 night=51.5 trains=assumed mph=30 speed=read op=CN",
-              "matched": "by the map: its level crossing, 4 m from the row and 0 m from the leg's line, is on /82 Street NW, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is 82 Street N 113 Avenue, the leg is on HWY-28 A, HWY-63; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
-            },
             {
               "at_mi": 48.46,
               "id": "tc:600505",
@@ -47952,7 +47940,7 @@
               "horn": "sounded",
               "angle_deg": 127.0,
               "road": "Hwy 4 Sb - Remove / Hwy 4 Sb - Remove",
-              "line": "narn:723366 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=15 speed=read op=CPKC",
+              "line": "narn:723366 out_of_use tracks=1 day=0.5 night=0.5 trains=assumed mph=15 speed=read conflict=tc_marked_remove op=CPKC",
               "matched": "bare number HWY-4; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
             },
             {
@@ -61837,6 +61825,16 @@
         ],
         "rail": {
           "crossings": [
+            {
+              "at_mi": 113.79,
+              "id": "tc:32795",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 138.7,
+              "road": "Hwy 794 Near Alcomdale / Hwy 794 Near Alcomdale",
+              "line": "narn:727243 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=35 speed=read op=CN",
+              "matched": "bare number HWY-44; Transport Canada Grade Crossings Inventory, 2023 update (read); horn assumed sounded; trains a day split evenly between day and night (assumed)"
+            },
             {
               "at_mi": 130.05,
               "id": "tc:14305",

@@ -308,7 +308,7 @@ pub fn name_words(text: &str) -> Vec<String> {
                 .map_or(w.clone(), |(_, b)| b.to_string());
             if w.is_empty()
                 || COMMON.contains(&w.as_str())
-                || (w.len() < 3 && !w.chars().all(|c| c.is_ascii_digit()))
+                || (w.len() < 3 && !w.starts_with(|c: char| c.is_ascii_digit()))
             {
                 continue;
             }
@@ -705,6 +705,8 @@ mod tests {
             vec!["84"]
         );
         assert_eq!(super::name_words("ST / NINTH ST"), vec!["9TH"]);
+        // A route number with a letter: Portage la Prairie, tc:13168.
+        assert_eq!(super::name_words("Hwy 1A"), vec!["1A"]);
         assert_eq!(super::name_words("/9th Street"), vec!["9TH"]);
         assert_eq!(super::name_words("city street / BUFFALO"), vec!["BUFFALO"]);
         assert_eq!(super::name_words("ILL146 / MAIN ST"), vec!["146", "MAIN"]);

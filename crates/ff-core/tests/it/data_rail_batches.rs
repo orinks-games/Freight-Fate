@@ -770,3 +770,54 @@ fn batch_7_trans_canada_in_the_rockies_never_blocks() {
         );
     }
 }
+
+fn blocks(r: &RouteRail, id: &str) -> bool {
+    r.crossings
+        .iter()
+        .any(|c| c.id == id && c.line.trains_day + c.line.trains_night > 0.0)
+}
+
+/// Review of c1751db7. Edmonton's 82 Street crossing is on the Capital
+/// Line light rail: the simulation runs no train there.
+#[test]
+fn a_light_rail_crossing_never_blocks() {
+    for to in ["lloydminster_ab_ca", "wandering_river_ab_ca"] {
+        assert!(!blocks(rail("edmonton_ab_ca", to), "tc:5272"), "{to}");
+    }
+}
+
+/// Transport Canada marks both Milk River rows on Highway 4 "Remove".
+#[test]
+fn a_crossing_transport_canada_marks_remove_never_blocks() {
+    for (a, b) in [
+        ("lethbridge_ab_ca", "shelby_mt_us"),
+        ("shelby_mt_us", "lethbridge_ab_ca"),
+    ] {
+        let r = rail(a, b);
+        assert!(!blocks(r, "tc:51126") && !blocks(r, "tc:51127"), "{a}:{b}");
+    }
+}
+
+/// Three real crossings the review found missing: PTH 1A at Portage la
+/// Prairie (a route number with a letter), the Yellowhead at Terrace (the
+/// map leaves the crossing unjoined), Highway 44 at Alcomdale (Transport
+/// Canada's row names its old number, 794).
+#[test]
+fn the_western_canada_misses_block() {
+    assert!(blocks(
+        rail("portage_la_prairie_mb_ca", "winnipeg_mb_ca"),
+        "tc:13168"
+    ));
+    for (a, b) in [
+        ("terrace_bc_ca", "prince_rupert_bc_ca"),
+        ("prince_rupert_bc_ca", "terrace_bc_ca"),
+    ] {
+        assert!(blocks(rail(a, b), "tc:14496"), "{a}:{b}");
+    }
+    for (a, b) in [
+        ("edmonton_ab_ca", "slave_lake_ab_ca"),
+        ("slave_lake_ab_ca", "edmonton_ab_ca"),
+    ] {
+        assert!(blocks(rail(a, b), "tc:32795"), "{a}:{b}");
+    }
+}

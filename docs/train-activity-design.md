@@ -410,6 +410,36 @@ came out with every leg unchanged.
   lies over the node); Laredo to San Antonio (fra:764341D); Muskogee to
   Fort Smith (fra:434513Y). Baton Rouge (fra:302924P) stays off by the
   motorway rule: I-10 lies within 150 m of its node.
+- Only a tagged way is separated (director, 2026-12-31). A way the line
+  follows that crosses the track with no shared node, and no `bridge`,
+  `tunnel` or `layer` tag, says nothing: the map often leaves a level
+  crossing unjoined. At Terrace (tc:14496) the Yellowhead Highway misses
+  the Skeena Subdivision's level crossing node by 21 m, and Transport
+  Canada lists the crossing at grade.
+- City track runs no simulated trains (director, 2026-12-31). The
+  simulation has no light rail vehicle, so a record whose track the map
+  tags `railway=light_rail`, `tram` or `subway` is stored with the
+  conflict `light_rail` and never blocks. A main-line track within reach
+  wins where the two share a corridor. The rule reads a crossing's own
+  place only: a separation or a stretch beside the road is read at one
+  point of a line that can run on for miles, and CN's line beside the
+  Yellowhead out of Edmonton is read where the Capital Line runs with it. Edmonton's 82 Street crossing
+  (tc:5272, 103 trains a day) is on the Capital Line, with no CN track.
+- A Transport Canada row whose own `Location` marks it for removal ("Hwy
+  4 Sb - Remove", "Removed", "duplicate to be removed") is stored out of
+  use with the conflict `tc_marked_remove`. At Milk River (tc:51126,
+  tc:51127) no newer source shows trains on the spur.
+- A Transport Canada row may name a route by its old number. Alberta's
+  Highway 44 between Highway 16 and Westlock was Secondary Highway 794
+  until 1999, and the Alcomdale row (tc:32795) still says "Hwy 794". The
+  layer reads such a row by the current number, from a table of
+  renumberings, each with its source (`FORMER_ROUTES`).
+- Known and left as they are: the Alaska Railroad's counts on the Parks
+  Highway (fra:868343G, fra:868348R) are read from FRA, 16 and 4 trains
+  with 5 passenger trains, and look high for a line with one Denali Star
+  each way in summer; they are kept as read, marked here as suspect.
+  Stockton's East Fremont Street second track (fra:856731W) is a known
+  miss, 9 m from the stored fra:842785L at the same place.
 - Values derived along a whole line (a line's train count from the
   median of its rows, its passenger count, its speed) take in every row
   on the line that a written region holds. Writing a new region can
