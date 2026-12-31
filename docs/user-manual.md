@@ -48,8 +48,6 @@ Start at the [main menu](#main-menu), then follow [your first delivery](#quick-s
 
 After choosing your driving assistance, you'll reach the main menu. Choose New career to create your first driver, or explore the help, sounds, settings, and online screens before starting.
 
-The menu sounds like a dispatch office when you first start. It follows the career you have open, or the newest one you can load. During the day, company drivers hear the office and owner-operators hear the truck yard. After dark, both hear a truck stop.
-
 ### New career
 
 Enter your driver's name, then choose your home country, region and city. Career start lists the carriers that hire there, followed by the owner-operator option. The [first-delivery walkthrough](#quick-start) explains these choices and takes you through finding your first load at the terminal.
