@@ -413,7 +413,7 @@ impl RestStopState {
             format!(
                 "{} {billing} It is {}. {}",
                 if no_lift {
-                    "No lift while the last stimulant lasts."
+                    "No extra lift until the last stimulant wears off."
                 } else {
                     &buff.purchased
                 },

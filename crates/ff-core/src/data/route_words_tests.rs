@@ -192,3 +192,33 @@ fn departure_guidance_uses_the_local_end_of_an_itinerary() {
         );
     }
 }
+
+#[test]
+fn numbered_street_changes_the_voice_only() {
+    use crate::data::world_models::Leg;
+    let leg = Leg::local(
+        "medford_or_us",
+        0.5,
+        "E 4th St",
+        "Turn left onto E 4th St.",
+        15.0,
+    );
+    assert_eq!(leg.spoken_highway(), "East Fourth Street");
+    assert_eq!(leg.spoken_local_cue(), "Turn left onto East Fourth Street.");
+    assert_eq!(leg.highway, "E 4th St");
+    assert_eq!(leg.local_cue, "Turn left onto E 4th St.");
+    assert_eq!(
+        numbered_street("W 3rd St").as_deref(),
+        Some("West Third Street")
+    );
+    for label in [
+        "E Street",
+        "St George",
+        "E 4th St (OR 99)",
+        "US-4",
+        "E 4 St",
+        "W 1st St NE",
+    ] {
+        assert_eq!(numbered_street(label), None);
+    }
+}

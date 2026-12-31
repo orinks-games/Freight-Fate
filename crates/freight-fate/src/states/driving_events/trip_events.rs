@@ -684,7 +684,7 @@ impl DrivingState {
             .data
             .cue
             .as_ref()
-            .map(|cue| cue.near_text.clone())
+            .map(|cue| cue.crossing_history_entry())
             .unwrap_or_else(|| event.text().to_string());
         if let Some(profile) = ctx.profile.as_mut() {
             add_unique_stat(profile, "states_crossed", &state);
@@ -1145,7 +1145,7 @@ impl DrivingState {
     /// "announced at least twice before the turn. Necessary?").
     ///
     /// And the route's call AT the turn, when the turn's own call already
-    /// said "now": the street chain's briefing ends "Then turn left now onto
+    /// said "now": the street chain's briefing ends "Turn left now onto
     /// North 1st Street", and "Turn left onto North 1st Street" followed it
     /// straight away (agent drive, exit 286A, 2026-09-23).
     fn corner_already_called(&self, event: &TripEvent) -> bool {

@@ -1,18 +1,19 @@
 # Freight Fate on Android
 
-The Android game is the desktop game, as on iPhone. The same Rust states and
-menus run under SDL2's Android backend, and speech goes through Prism to
-Android's text to speech. The screen is one full-screen touch area with the
-iPhone's gestures: every gesture, threshold and setting in
-[the iPhone guide](../ios/README.md#gestures) works the same way here, at the
-wheel and in menus, and game controllers work as they do on the desktop.
-Android 8.0 or newer is needed.
+Freight Fate requires Android 8.0 or newer. You can use the whole screen
+for gestures. At the wheel and in menus, the gestures, thresholds and
+settings match [the iPhone guide](../ios/README.md#gestures). Game
+controllers work as they do on the desktop.
+
+Like the iPhone version, the Android game uses the desktop game's Rust
+states and menus. SDL2 runs them through its Android backend. Prism sends
+speech to Android's text-to-speech engine.
 
 ## TalkBack
 
-TalkBack takes every touch for itself while it is on, and Android gives an
-app no way to let touches through to it the way VoiceOver's direct touch
-does. So the game's gestures need TalkBack suspended while you play:
+Suspend TalkBack to use the game's gestures. While TalkBack is on, it
+receives every touch. Android has no equivalent of VoiceOver's Direct Touch
+to pass those gestures through to the game.
 
 - When the game comes to the front with TalkBack on, TalkBack says "Suspend
   TalkBack to play Freight Fate."

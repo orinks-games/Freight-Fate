@@ -248,7 +248,7 @@ impl Menu for MainMenuState {
             MenuItem::new("New career", |_s: &mut Self, ctx| {
                 ctx.push_state(NameEntryState::new())
             })
-            .help("Start a fresh career."),
+            .help("Name your driver and choose where to start."),
         );
         items.push(
             MenuItem::new("Achievements", |_s: &mut Self, ctx| {

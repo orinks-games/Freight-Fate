@@ -349,7 +349,7 @@ fn st_louis_to_memphis_crosses_into_tennessee_on_i_40() {
         .collect();
     assert_eq!(
         into_tennessee,
-        vec!["Crossing into Tennessee near Tennessee-Arkansas line on I-40.".to_string()]
+        vec!["Crossing into Tennessee on I-40.".to_string()]
     );
 }
 

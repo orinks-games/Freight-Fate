@@ -337,8 +337,7 @@ fn owner_operator_browse_by_region_personal_road_trip_burns_zero_hos_and_gates_d
         PersonalTravelState::RestRequiredBeforeDispatch
     );
     assert!(
-        arrival_summary
-            .contains("Take a sleep or time off here before opening the dispatch board."),
+        arrival_summary.contains("Sleep or take time off here before opening the dispatch board."),
         "{arrival_summary}"
     );
 

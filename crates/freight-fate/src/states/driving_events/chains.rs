@@ -156,7 +156,7 @@ impl DrivingState {
         if first.local_cue.is_empty() {
             format!("Start on {}", first.spoken_highway())
         } else {
-            first.local_cue.trim_end_matches('.').to_string()
+            first.spoken_local_cue().trim_end_matches('.').to_string()
         }
     }
 
@@ -287,12 +287,18 @@ impl DrivingState {
             let ahead = corner.at_mi - self.trip.position_mi;
             if ahead > 0.0 && ahead <= self.turn_window_mi() {
                 let call = self.turn_approach_text(ctx, &corner, ahead);
-                first_corner = format!(" Then {}", lower_first(&call));
+                let immediate = ahead <= crate::states::driving_turns::TURN_NOW_MI;
+                if immediate {
+                    first_corner.push(' ');
+                    first_corner.push_str(&call);
+                } else {
+                    first_corner = format!(" Then {}", lower_first(&call));
+                }
                 self.turn_advised.insert(corner.key.clone());
                 self.pace_clock_for_turn(&corner, ahead);
                 // Spoken inside this line, so its chime goes with it.
                 self.chime_corner(ctx, &corner);
-                if ahead <= crate::states::driving_turns::TURN_NOW_MI {
+                if immediate {
                     self.turn_called_now.insert(corner.key.clone());
                 }
             }
@@ -472,12 +478,7 @@ impl DrivingState {
         // departure that clears it.
         self.clear_stop_pause();
         if announce {
-            let first = &route.legs[0];
-            let street = if first.local_cue.is_empty() {
-                format!("Start on {}", first.spoken_highway())
-            } else {
-                first.local_cue.trim_end_matches('.').to_string()
-            };
+            let street = Self::start_street_text(&route);
             let distance = self.trip.distance_text(route.miles());
             let closing = match departure_closing {
                 Some((Some(target), _)) => format!("{distance} to the junction for {target}."),

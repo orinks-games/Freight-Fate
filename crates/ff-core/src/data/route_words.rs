@@ -466,11 +466,41 @@ pub fn spoken_leg_highway(state: &str, same_province: bool, highway: &str) -> St
         .join(" / ")
 }
 
+/// A complete compass + numbered street label. Leave signs, names with
+/// initials, and other uses of St (including Saint) alone.
+pub(crate) fn numbered_street(road: &str) -> Option<String> {
+    let (direction, number) = road.strip_suffix(" St")?.split_once(' ')?;
+    let direction = match direction {
+        "E" => "East",
+        "W" => "West",
+        "N" => "North",
+        "S" => "South",
+        _ => return None,
+    };
+    let ordinal = match number {
+        "1st" => "First",
+        "2nd" => "Second",
+        "3rd" => "Third",
+        "4th" => "Fourth",
+        "5th" => "Fifth",
+        "6th" => "Sixth",
+        "7th" => "Seventh",
+        "8th" => "Eighth",
+        "9th" => "Ninth",
+        "10th" => "Tenth",
+        _ => return None,
+    };
+    Some(format!("{direction} {ordinal} Street"))
+}
+
 /// A leg's road (`road`, its highway or street name) as the GPS says it on
 /// a leg from city key `from_city` to `to_city`: a highway name through
 /// [`spoken_leg_highway`], a street label with refs in parentheses through
 /// [`street_label`]. The stored name stays as read; it is the leg's identity.
 pub fn spoken_road(from_city: &str, to_city: &str, road: &str) -> String {
+    if let Some(street) = numbered_street(road) {
+        return street;
+    }
     let Some((state, country)) = city_key_state_country(from_city) else {
         return road.to_string();
     };

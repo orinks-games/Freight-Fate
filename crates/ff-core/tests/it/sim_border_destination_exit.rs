@@ -63,7 +63,10 @@ fn i5_names_vancouver_at_the_columbia_river_in_both_directions() {
         ("portland_or_us", "seattle_wa_us", "Washington"),
     ] {
         let trip = trip_on(start, end);
-        let expected = format!("Crossing into {state} near Vancouver, Washington.");
+        let expected = match state {
+            "Washington" => "Crossing into Washington near Vancouver.",
+            _ => "Crossing into Oregon near Vancouver, Washington.",
+        };
         assert!(
             trip.navigation_cues
                 .iter()

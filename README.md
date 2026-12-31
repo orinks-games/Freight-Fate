@@ -1,8 +1,9 @@
 # Freight Fate
 
 Freight Fate is an audio trucking game for blind and visually impaired
-players. You haul freight between more than 600 American cities, plan for
-fuel, tolls, weather, rest and deadlines, and build a driving career.
+players. Build a trucking career across the United States and Canada,
+with more than 600 cities in the US alone. Plan fuel and rest stops
+around delivery deadlines, budget for tolls and allow for bad weather.
 
 Speech works with NVDA, JAWS, SAPI, VoiceOver, Speech Dispatcher and other
 screen readers and voices, and with a braille display through NVDA or JAWS.
@@ -11,11 +12,11 @@ everything the game says, for sighted players and helpers.
 
 ## Features
 
-- **Career.** Take loads from shippers in each metro, drive
-  empty to the pickup, and deliver to the receiver for money and experience.
-  Climb 30 career levels, earn certificates and endorsements that open new
-  cargo, and buy in as a leased-on owner-operator once you have the level
-  and the money.
+- **Career.** Take loads from shippers in each metro. Drive empty to the
+  pickup and deliver to the receiver for money and experience. Across 40
+  career levels, earn certificates and endorsements to haul new kinds of cargo.
+  Once you have the level and the money, you can buy in as a leased-on
+  owner-operator.
 - **Freight markets.** Each city is a freight market with its own ports,
   rail and intermodal ramps, air cargo areas, parcel hubs, distribution
   centers, cold storage, food processors, farms and grain elevators, plants,
@@ -24,9 +25,10 @@ everything the game says, for sighted players and helpers.
 - **Driving.** A Class 8 truck with 450 horsepower and ten gears, manual
   with a clutch or automatic. Air brakes, the parking brake, the engine
   brake, grades, stalls, brake fade and fuel economy are all simulated.
-- **Company driver or owner-operator.** A company carrier supplies the truck
-  and pays its costs, and each carrier has its own wages, freight and
-  deadlines. A leased-on owner-operator owns the truck and pays its bills.
+- **Company driver or owner-operator.** If you're a company driver, your
+  carrier supplies the truck and pays its bills. Wages,
+  freight and deadlines vary by carrier. As a leased-on owner-operator,
+  you own the truck and pay its bills.
   Owner-operators can add reefer, flatbed and bulk trailer programs, and at
   the end of the career run their own authority with their own trailers.
 - **Trucks and upgrades.** Owner-operators can buy a heavy hauler with more
@@ -72,8 +74,8 @@ everything the game says, for sighted players and helpers.
 ## Download and play
 
 1. Open [Freight Fate releases](https://github.com/orinks-games/Freight-Fate/releases).
-2. Choose the latest numbered stable release. Stable is recommended for most
-   players. To test what comes next, choose the newest prerelease instead.
+2. We recommend the latest numbered stable release for most players.
+   To test what comes next, choose the newest prerelease instead.
    Its dated tag looks like `1.9-tester-20260829`, spoken as "1 point 9 tester,
    August 29, 2026." To get later prereleases as updates, set Update channel
    to beta under Settings, Updates. A career saved in a tester build may not
