@@ -787,12 +787,17 @@ impl RailSim {
                 .iter()
                 .position(|c| c.at_mi >= position_mi)
         });
+        // The device the pass uses while the signal is on. With no signal
+        // on, none is chosen, so none is named; a crossing with no device
+        // always sounds from its centre.
         let signal_place = place_of.map(|i| {
             let record = &self.rail.crossings[i];
             let ahead = (record.at_mi - position_mi) * FT_PER_MI;
-            let source = self.crossings[i]
-                .signal_source
-                .unwrap_or_else(|| signal_place::pick(record, ahead));
+            let source = match self.crossings[i].signal_source {
+                Some(source) => source,
+                None if record.devices.is_empty() => SignalSource::Centre,
+                None => return signal_place::describe_idle(record),
+            };
             format!(
                 "{} {}",
                 record.id,

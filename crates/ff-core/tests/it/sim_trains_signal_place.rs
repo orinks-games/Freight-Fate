@@ -258,7 +258,9 @@ fn two_devices_and_the_bell_never_jumps_during_a_pass() {
     b.signal_on();
     b.mph = 15.0;
     let mut frames = 0;
-    while b.track_ahead_ft() > -200.0 {
+    // To 30 ft past the track, the rear still on the crossing: by then the
+    // other device is the nearer.
+    while b.track_ahead_ft() > -30.0 {
         b.step();
         frames += 1;
         assert!(b.sim.crossings[0].signal.active());
@@ -270,6 +272,9 @@ fn two_devices_and_the_bell_never_jumps_during_a_pass() {
             assert!(close(place.ahead_ft, b.track_ahead_ft() - 30.0));
         }
     }
+    // The status names the pass's device while the signal is on.
+    let line = b.place_line();
+    assert!(line.contains("osm:node/near"), "{line}");
     // The signal goes off; the next train's pass, with the cab past the
     // track, chooses the device past it.
     b.mph = 0.0;
@@ -278,10 +283,18 @@ fn two_devices_and_the_bell_never_jumps_during_a_pass() {
     b.sim.force_signal(0, CrossingSignal::Idle);
     b.step();
     assert_eq!(b.sim.crossings[0].signal_source, None);
+    // With no signal on, the status names no device.
+    let line = b.place_line();
+    assert_eq!(line, "test:gated 2 mapped devices, no signal on");
     b.signal_on();
     b.step();
     let place = b.bell().expect("the bell sounds");
     assert!(close(place.right_ft, -14.0), "{place:?}");
+    assert!(
+        b.place_line().contains("osm:node/far"),
+        "{}",
+        b.place_line()
+    );
 }
 
 /// Devices move the signal and nothing else: the calls, the stop, the

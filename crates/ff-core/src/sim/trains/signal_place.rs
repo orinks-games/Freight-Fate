@@ -122,6 +122,16 @@ pub fn describe(crossing: &RouteCrossing, source: SignalSource, track_ahead_ft: 
     }
 }
 
+/// The status line for a crossing with mapped devices and no signal on:
+/// no device is chosen, so none is named.
+pub fn describe_idle(crossing: &RouteCrossing) -> String {
+    format!(
+        "{} {} mapped devices, no signal on",
+        crossing.id,
+        crossing.devices.len()
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
