@@ -8,6 +8,7 @@
 //! a browser. It is not a general Markdown engine.
 
 use regex::{Captures, Regex};
+use std::collections::HashSet;
 
 use crate::util::py_strip;
 
@@ -74,9 +75,27 @@ fn split_row(row: &str) -> Vec<String> {
     row.split('|').map(|c| py_strip(c).to_string()).collect()
 }
 
+/// Match the manual's Markdown fragments, including repeated section names.
+fn heading_id(title: &str, used: &mut HashSet<String>) -> String {
+    let mut base = title.trim().to_lowercase();
+    base.retain(|c| c.is_alphanumeric() || matches!(c, ' ' | '_' | '-'));
+    base = base.replace(' ', "-");
+    if base.is_empty() {
+        base.push_str("section");
+    }
+    let mut id = base.clone();
+    let mut suffix = 0;
+    while !used.insert(id.clone()) {
+        suffix += 1;
+        id = format!("{base}-{suffix}");
+    }
+    id
+}
+
 /// Render the Markdown body (no surrounding HTML document).
 pub fn render_body(md_text: &str) -> String {
     let p = Patterns::new();
+    let mut ids = HashSet::new();
     let lines: Vec<&str> = md_text.split('\n').collect();
     let mut out: Vec<String> = Vec::new();
     let mut para: Vec<String> = Vec::new();
@@ -97,7 +116,11 @@ pub fn render_body(md_text: &str) -> String {
         if let Some(h) = p.heading.captures(stripped) {
             flush(&mut para, &mut out);
             let level = h[1].len();
-            out.push(format!("<h{level}>{}</h{level}>", p.inline(&h[2])));
+            let id = heading_id(&h[2], &mut ids);
+            out.push(format!(
+                "<h{level} id=\"{id}\">{}</h{level}>",
+                p.inline(&h[2])
+            ));
             i += 1;
         } else if is_table_start(i) {
             flush(&mut para, &mut out);
@@ -176,12 +199,38 @@ mod tests {
     use super::*;
 
     #[test]
+    fn heading_ids_handle_punctuation_repeats_and_existing_suffixes() {
+        let html = render_body("## Road & stops!\n### Road  stops-1\n## Road & stops!\n## !!!");
+        for id in ["road--stops", "road--stops-1", "road--stops-2", "section"] {
+            assert!(html.contains(&format!("id=\"{id}\"")), "{html}");
+        }
+    }
+
+    #[test]
+    fn every_player_manual_fragment_has_one_target() {
+        let path = crate::util::repo_root().join("docs/user-manual.md");
+        let md = std::fs::read_to_string(path).unwrap();
+        let html = markdown_to_html(&md, "Freight Fate Player Manual");
+        let mut ids = HashSet::new();
+        for id in Regex::new(r#" id="([^"]+)""#).unwrap().captures_iter(&html) {
+            assert!(ids.insert(id[1].to_owned()), "duplicate id {}", &id[1]);
+        }
+        let links = Regex::new(r##" href="#([^"]+)""##).unwrap();
+        for link in links.captures_iter(&html) {
+            assert!(ids.contains(&link[1]), "missing target {}", &link[1]);
+        }
+        for id in ["controller-controls", "railroad-crossings", "quick-start"] {
+            assert!(html.contains(&format!("href=\"#{id}\"")));
+        }
+    }
+
+    #[test]
     fn renders_the_manual_subset() {
         let md = "# Title\n\nSome **bold** and `code` and [a link](x.html?a=1&b=\"2\").\nmore\n\n\
                   - one\n- two\n\n1. first\n2. second\n\n| Key | Does |\n| --- | --- |\n| F1 | Help <now> |\n";
         assert_eq!(
             render_body(md),
-            "<h1>Title</h1>\n<p>Some <strong>bold</strong> and <code>code</code> and \
+            "<h1 id=\"title\">Title</h1>\n<p>Some <strong>bold</strong> and <code>code</code> and \
              <a href=\"x.html?a=1&amp;amp;b=&quot;2&quot;\">a link</a>. more</p>\n\
              <ul>\n<li>one</li>\n<li>two</li>\n</ul>\n<ol>\n<li>first</li>\n<li>second</li>\n</ol>\n\
              <table>\n<thead><tr>\n<th>Key</th>\n<th>Does</th>\n</tr></thead>\n<tbody>\n\

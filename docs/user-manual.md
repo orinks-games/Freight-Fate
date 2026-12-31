@@ -2,7 +2,7 @@
 
 Freight Fate is an audio game for blind and visually impaired players. You haul freight across the United States, Alaska and Canada and build a trucking career. Plan where to refuel, rest and service your truck so you can deliver each load on time and undamaged. Driving assistance can steer and brake for you while you learn the sounds and controls, and you can turn it down later.
 
-Start at the [main menu](#main-menu), then follow [your first delivery](#quick-start). The [driving controls](#driving-controls) list every key. In the game, How to play is a shorter guide that names your current keys.
+Start at the [main menu](#main-menu), then follow [your first delivery](#quick-start). See [Driving controls](#driving-controls) for keyboard shortcuts and [Controller controls](#controller-controls) for buttons, sticks and triggers. In the game, How to play is a shorter guide that names your current keys.
 
 ## Contents
 
@@ -17,6 +17,7 @@ Start at the [main menu](#main-menu), then follow [your first delivery](#quick-s
 - [Alaska and Canada](#alaska-and-canada)
 - [Crossing the border](#crossing-the-border)
 - [Driving controls](#driving-controls)
+- [Controller controls](#controller-controls)
 - [Truck behavior](#truck-behavior)
 - [Truck damage and being out of service](#truck-damage-and-being-out-of-service)
 - [Mountain driving](#mountain-driving)
@@ -74,7 +75,9 @@ Open Learn game sounds from the main or pause menu. Choose a category, move to a
 
 Practice keys and buttons tells you what each key or controller button does while driving, without sending it to the game. Press a key, a button, a trigger or a stick and you'll hear its name and its command, such as "E: Engine on or off" or "Right bumper plus X: Posted speed limit." The answers follow your own assignments from Settings, Gameplay, Controls.
 
-Shift F1 opens practice from any screen, including during a drive; on a controller, hold Back and press Start. The drive waits while you practice. It is also on the main menu and the pause menu. Press Escape twice, or Start twice, to leave.
+On a touch screen without a keyboard, choose Practice gestures to try a gesture and hear what it does without moving the truck. With the default gestures, flick down with two fingers twice to leave.
+
+Shift F1 opens practice from any screen, including during a drive; on a controller, hold Back and press Start. The drive waits while you practice. It is also on the main menu and the pause menu. To leave, press Escape or Start twice within two seconds.
 
 ### Settings
 
@@ -136,23 +139,7 @@ Sixty-nine carriers hire drivers, thirteen of them in Canada. Career start tells
 
 In Alaska, Chatanika Freight Lines hires as a regional out of Anchorage and Fairbanks, with longer runs out of Alaska and back as your level rises, and Knik Arm Cartage as a local around Anchorage.
 
-Your carrier affects the work dispatch offers and how you're paid. Four carriers have their own pay rules:
-
-#### Northstar Freight Lines
-
-Northstar is a national carrier with steady wages and no freight specialty.
-
-#### Great Lakes Training Transport
-
-Great Lakes is a national training fleet. It has more short training loads, better stop pay on short loads, and slightly more forgiving deadlines while you learn to plan a trip. Once you reach level 4 with full dispatch trust, Business status lets you move to a carrier that hires where you live.
-
-#### Prairie Link Regional
-
-Prairie Link keeps more of its work within the same region and emphasizes grain and bulk freight. Its per-mile floor is higher, while stop pay is lower, so consider how much of a job's pay comes from its miles and how much comes from its stops.
-
-#### Summit Value Logistics
-
-Summit is a national with more long-haul and high-value lanes. It pays a better percentage and on-time bonus, with a smaller guarantee. Your earnings depend more on the load's revenue and an on-time arrival.
+Your carrier affects the work dispatch offers and how you're paid. If you start in the training fleet, you can change carriers once you reach level 4 and have full dispatch trust. Finish your current load and settle any pay advance, then open Business status to check for openings.
 
 #### Your starting money and home terminal
 
@@ -673,11 +660,15 @@ For a manual shift, hold either Shift key, or the left bumper, as the clutch bef
 
 You can use the keyboard alongside a controller. The button names here follow an Xbox layout. In menus, move with the D-pad, select with A, and go back with B. Back reads help; at the wheel, it stops driving speech if something is speaking and reads help otherwise. Start pauses.
 
-Drive with the right trigger for acceleration and the left trigger for braking. Full left-trigger travel applies emergency braking. The left stick steers; with lane keeping on full, push it left or right to change one lane, and let it come back to the center before the next. To change automatic direction, stop fully and use a fresh hold. Left bumper is the clutch, and right bumper opens the second control layer. Controller help names your current button assignments.
+Drive with the right trigger for acceleration and the left trigger for braking. Full left-trigger travel applies emergency braking. The left stick steers; with lane keeping on full, push it left or right to change one lane, and let it come back to the center before the next.
+
+To reverse in an automatic, stop completely, release the left trigger, then press and hold it again. To drive forward again, stop completely, release the right trigger, then press and hold it again. If Toggle pedals is on, stop and choose Reverse or Shift up under Driving commands, Gears and engine brake.
+
+Hold the left bumper to use the clutch. Hold the right bumper to use the second layer of buttons. Controller help names your current button assignments.
 
 Most driving commands have a button. For the rest, such as the grade, the lane check, and the road ahead, hold the right bumper and press Start, then choose Driving commands. The list names every command; choosing one runs it and returns you to the road.
 
-To check what a button does, hold Back and press Start for key and button practice. Press any button, trigger or stick to hear its command. Start twice returns to the drive.
+To check what a button does, hold Back and press Start for key and button practice. Press any button, trigger or stick to hear its command. Release Back, then press Start twice within two seconds to return to the drive.
 
 Inside How to play, D-pad Left and Right change pages, while Up and Down let you read a little at a time. A reads the whole page, Back stops speech, and B returns.
 
