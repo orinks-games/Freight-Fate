@@ -35,6 +35,7 @@ fn quiet_crossing() -> RouteRail {
                 ..Default::default()
             },
             angle_deg: 90.0,
+            devices: Vec::new(),
         }],
         ..Default::default()
     }

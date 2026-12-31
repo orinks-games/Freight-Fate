@@ -54,6 +54,7 @@ pub fn staged_rail(feature: &str, at_mi: f64, warning: Warning) -> Option<RouteR
                 horn: Horn::Sounded,
                 line: staged_line("crossing"),
                 angle_deg: 90.0,
+                devices: Vec::new(),
             }],
             ..Default::default()
         },

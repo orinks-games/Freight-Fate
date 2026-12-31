@@ -44,12 +44,64 @@ use serde_json::Value;
 
 use crate::data::world_models::DataError;
 use crate::sim::trains::route::{
-    Horn, Kind, LineFacts, RouteBeside, RouteCrossing, RouteRail, RouteSeparation, SideCrossing,
-    Traffic, Warning,
+    DeviceKind, Horn, Kind, LineFacts, RouteBeside, RouteCrossing, RouteRail, RouteSeparation,
+    SideCrossing, Traffic, Warning, WarningDevice,
 };
 
 /// How far past the leg's ends a record may sit: the projection rounds.
 const END_SLACK_MI: f64 = 0.02;
+
+/// The farthest a warning device may stand from its crossing, in feet: the
+/// 50 m radius the map census searches (director, brief 05). A device
+/// farther than its own search radius contradicts the record it belongs
+/// to, and is screened.
+pub const DEVICE_RADIUS_FT: f64 = 50.0 / 0.3048;
+
+/// A crossing's `devices`, read strictly: a malformed device fails the
+/// load like any bad record; a device farther than [`DEVICE_RADIUS_FT`]
+/// from its crossing is screened and counted.
+fn parse_devices(c: &Value, screened: &mut usize) -> Result<Vec<WarningDevice>, String> {
+    let Some(list) = c.get("devices") else {
+        return Ok(Vec::new());
+    };
+    let list = list.as_array().ok_or("devices must be a list")?;
+    let mut out = Vec::new();
+    for d in list {
+        let kind = DeviceKind::from_name(s(d, "kind"))
+            .ok_or_else(|| format!("device kind {:?}", s(d, "kind")))?;
+        let (Some(lat), Some(lon), Some(along_ft)) = (f(d, "lat"), f(d, "lon"), f(d, "along_ft"))
+        else {
+            return Err("a device needs lat, lon and along_ft".into());
+        };
+        let right_ft = match d.get("right_ft") {
+            None | Some(Value::Null) => None,
+            Some(v) => Some(
+                v.as_f64()
+                    .filter(|x| x.is_finite())
+                    .ok_or("device right_ft must be a number or null")?,
+            ),
+        };
+        let source = s(d, "source");
+        if source.is_empty() {
+            return Err("a device needs its source".into());
+        }
+        if along_ft.hypot(right_ft.unwrap_or(0.0)) > DEVICE_RADIUS_FT {
+            *screened += 1;
+            continue;
+        }
+        out.push(WarningDevice {
+            kind,
+            lat,
+            lon,
+            source: source.to_string(),
+            read_on: s(d, "read").to_string(),
+            along_ft,
+            right_ft,
+            derived: s(d, "derived").to_string(),
+        });
+    }
+    Ok(out)
+}
 
 /// A leg's whole layer, native frame.
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -294,6 +346,8 @@ pub fn parse_rail(
             out.screened += 1;
             continue;
         }
+        let devices = parse_devices(&c, &mut out.screened)
+            .map_err(|e| err(format!("crossing {}: {e}", s(&c, "id"))))?;
         out.rail.crossings.push(RouteCrossing {
             at_mi: at_mi.clamp(0.0, leg_miles),
             id: s(&c, "id").to_string(),
@@ -303,6 +357,7 @@ pub fn parse_rail(
                 .ok_or_else(|| err(format!("horn {:?}", s(&c, "horn"))))?,
             line,
             angle_deg: f(&c, "angle_deg").unwrap_or(90.0),
+            devices,
         });
     }
     for c in list("separations") {
@@ -426,7 +481,9 @@ pub fn parse_rail(
 /// The leg's railways for a trip heading `forward` (from the leg's `a`
 /// city), starting at route mile `start`: miles moved to the route and
 /// sides turned for a reverse trip. The angle needs no turn: a skewed
-/// crossing looks the same from either way along the road.
+/// crossing looks the same from either way along the road. A crossing's
+/// devices turn with the trip: on a reverse trip, past the track becomes
+/// short of it, and right becomes left.
 pub fn for_direction(rail: &RouteRail, leg_miles: f64, forward: bool, start: f64) -> RouteRail {
     let at = |m: f64| start + if forward { m } else { leg_miles - m };
     let mut out = RouteRail {
@@ -435,6 +492,11 @@ pub fn for_direction(rail: &RouteRail, leg_miles: f64, forward: bool, start: f64
             .iter()
             .map(|c| RouteCrossing {
                 at_mi: at(c.at_mi),
+                devices: if forward {
+                    c.devices.clone()
+                } else {
+                    c.devices.iter().map(WarningDevice::reversed).collect()
+                },
                 ..c.clone()
             })
             .collect(),
@@ -547,6 +609,40 @@ mod tests {
         let fwd = for_direction(&r, 100.0, true, 5.0);
         assert_eq!(fwd.crossings[0].at_mi, 15.0);
         assert_eq!(fwd.crossings[0].angle_deg, 80.0);
+    }
+
+    /// A crossing written before devices existed reads as it did, with no
+    /// device; one with devices reads them, and a device farther from its
+    /// crossing than the census radius is screened.
+    #[test]
+    fn a_crossing_reads_its_devices_and_an_old_one_reads_none() {
+        let old = parse_rail(Some(&raw()), 100.0, "a", "b").unwrap();
+        assert!(old.rail.crossings[0].devices.is_empty());
+        let mut v = raw();
+        v["crossings"][0]["devices"] = json!([
+            {"kind": "lights", "lat": 39.84, "lon": -96.65, "source": "osm:node/1",
+             "read": "2026-12-31", "along_ft": -28.5, "right_ft": 13.0,
+             "derived": "derived: projected on the leg's way through the crossing node"},
+            {"kind": "gate", "lat": 39.84, "lon": -96.65, "source": "osm:node/2",
+             "read": "2026-12-31", "along_ft": -40.0, "right_ft": null, "derived": "derived"},
+            {"kind": "bell", "lat": 39.85, "lon": -96.65, "source": "osm:node/3",
+             "read": "2026-12-31", "along_ft": 400.0, "right_ft": 10.0, "derived": "derived"}
+        ]);
+        let r = parse_rail(Some(&v), 100.0, "a", "b").unwrap();
+        let d = &r.rail.crossings[0].devices;
+        assert_eq!(d.len(), 2, "the bell 400 ft off is screened");
+        assert_eq!(r.screened, old.screened + 1);
+        assert_eq!(d[0].kind, DeviceKind::Lights);
+        assert_eq!(d[0].right_ft, Some(13.0));
+        assert_eq!(d[0].source, "osm:node/1");
+        assert_eq!(d[1].right_ft, None, "a centre-line gate has no side");
+        // Malformed: an unknown kind, or no source.
+        let mut bad = v.clone();
+        bad["crossings"][0]["devices"][0]["kind"] = json!("mast");
+        assert!(parse_rail(Some(&bad), 100.0, "a", "b").is_err());
+        let mut bad = v;
+        bad["crossings"][0]["devices"][0]["source"] = json!("");
+        assert!(parse_rail(Some(&bad), 100.0, "a", "b").is_err());
     }
 
     #[test]

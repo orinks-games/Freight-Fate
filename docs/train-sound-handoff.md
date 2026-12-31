@@ -99,7 +99,7 @@ it has stopped. `(owner, kind)` names one voice from step to step.
 | `Horn` | The lead locomotive | 1 | 7,920 ft |
 | `LocoBell` | The lead locomotive | 1 | 1,320 ft |
 | `Cars` | The point of the train nearest the cab | The train's speed as a share of 70 mph | 2,640 ft |
-| `CrossingBell` | The signal mast | 1 | 1,000 ft |
+| `CrossingBell` | The crossing's signal (see below) | 1 | 1,000 ft |
 
 - The horn is listed for one blast at a time and is absent in the gaps.
   Play the horn's release when it leaves the scene. The simulation times
@@ -108,6 +108,17 @@ it has stopped. `(owner, kind)` names one voice from step to step.
   crossing. There is no horn in a quiet zone.
 - The distances are assumed values, set once in `SourceKind::hearing_ft`.
   The sound side may fade a source out sooner.
+- The crossing bell and the gate one-shots stand where the crossing's
+  signal is. A crossing with a mapped warning device sounds from that
+  device: its `right_ft` may be positive, zero or negative, and its
+  `ahead_ft` may put it short of the track or past it. A crossing with no
+  mapped device sounds from the crossing itself: `right_ft` is 0, and
+  `ahead_ft` is the distance to the track. That place is an
+  approximation. Before 2026-12-31 every crossing bell stood 12 ft to the
+  right. The types did not change, and the interface is still version 1.
+- One crossing has one bell source. With several mapped devices, the
+  simulation picks the one nearest the cab when the signal comes on, and
+  the bell stays there until the signal goes off.
 - Each source has a `place`: the three distances, `closing_mph` (positive
   while the source and the cab close), `cover` (`Open`, `Town`, `Below`),
   and `on_bridge` (the track is on a bridge over the road here).

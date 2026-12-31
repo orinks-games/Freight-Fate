@@ -95,6 +95,60 @@ pub struct RouteCrossing {
     /// The angle of the track to the road in degrees, 90 for square. A
     /// train's bearing from the cab follows from it.
     pub angle_deg: f64,
+    /// The crossing's warning devices that have a position of their own,
+    /// where a source maps one. Empty for most crossings: the signal then
+    /// sounds from the crossing itself (`signal_place`).
+    pub devices: Vec<WarningDevice>,
+}
+
+/// What a warning device is, as its source names it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum DeviceKind {
+    /// A gate arm.
+    Gate,
+    /// Flashing lights.
+    Lights,
+    /// A bell.
+    Bell,
+    /// A signal the source does not describe further.
+    #[default]
+    Signal,
+}
+
+/// One warning device at a crossing, with its own position. The latitude
+/// and longitude are read from the source. The two offsets are derived from
+/// them and the road (`derived` names how), in the frame of the record's
+/// leg or route: along the road from the track, positive past it, and to the
+/// right of the direction of travel, negative to the left.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct WarningDevice {
+    pub kind: DeviceKind,
+    pub lat: f64,
+    pub lon: f64,
+    /// The source and its element, such as `osm:node/123`.
+    pub source: String,
+    /// The day the source was read, `YYYY-MM-DD`.
+    pub read_on: String,
+    /// Feet along the road from the track, positive past it.
+    pub along_ft: f64,
+    /// Feet to the right of the direction of travel, negative to the left.
+    /// `None` where the side is not known, such as a gate node drawn on the
+    /// road's centre line.
+    pub right_ft: Option<f64>,
+    /// How the offsets were derived: the input and the method.
+    pub derived: String,
+}
+
+impl WarningDevice {
+    /// The same device seen driving the road the other way: past becomes
+    /// before, and right becomes left.
+    pub fn reversed(&self) -> Self {
+        WarningDevice {
+            along_ft: -self.along_ft,
+            right_ft: self.right_ft.map(|r| -r),
+            ..self.clone()
+        }
+    }
 }
 
 /// The track passes over or under the road. Never blocks.

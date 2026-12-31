@@ -241,7 +241,7 @@ impl DrivingState {
             format!("{} {} at mile {:.2}", n.kind, n.id, n.at_mi)
         });
         format!(
-            "{} (crossing {} {}, {}, trains [{}], next {next}, sources {}, last draw {}, sounds {})",
+            "{} (crossing {} {}, {}, trains [{}], next {next}, sources {}, last draw {}, sounds {}, signal place {})",
             status.approach,
             status.crossing_id.as_deref().unwrap_or("none"),
             status.crossing_signal,
@@ -253,7 +253,8 @@ impl DrivingState {
                 "audible"
             } else {
                 "not audible, calls spoken"
-            }
+            },
+            status.signal_place.as_deref().unwrap_or("none")
         )
     }
 }

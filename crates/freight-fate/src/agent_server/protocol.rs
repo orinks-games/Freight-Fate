@@ -596,7 +596,7 @@ fn tools_list() -> Value {
                 "lead_mi": {"type": "number", "description": "miles before the feature to start, default the finder's own"},
                 "speed_mph": {"type": "number", "minimum": 0, "maximum": 85, "description": "initial rolling speed in mph, default 62; ignored at a parked departure"},
                 "weather": {"type": "string", "description": "force the simulated sky for this and later drives: snow, ice, cloudy, clear, rain, heavy_rain, thunderstorm, fog or wind; free unlocks it"},
-                "rail": {"type": "object", "description": "a hand-made railway on the staged trip. Fields: kind (rail_crossing, rail_beside, rail_bridge), ahead_mi (number), warning (gates, lights, passive), train_due (boolean)"},
+                "rail": {"type": "object", "description": "a hand-made railway on the staged trip. Fields: kind (rail_crossing, rail_beside, rail_bridge), ahead_mi (number), warning (gates, lights, passive), train_due (boolean), devices (a crossing's warning devices: each kind gate/lights/bell/signal, along_ft past the track, right_ft or null for side unknown, optional lat, lon, source), against (boolean: drive the crossing against its record's direction, which turns the devices)"},
             }),
             &["feature"],
         ),

@@ -1573,6 +1573,8 @@ pub fn build_driving(ctx: &mut GameContext, hit: &Hit, opts: &RoadOptions) -> (D
         ahead_mi: None,
         warning: ff_core::sim::trains::route::Warning::Gates,
         train_due: true,
+        devices: Vec::new(),
+        against: false,
     });
     if let Some(stage) = opts.rail.as_ref().or(default_rail.as_ref()) {
         self::rail::stage(&mut driving.trip, stage, hit, start_mi);

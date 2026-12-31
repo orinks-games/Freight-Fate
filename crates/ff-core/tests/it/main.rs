@@ -117,6 +117,7 @@ mod sim_traffic_bubble;
 mod sim_traffic_manager;
 mod sim_trains;
 mod sim_trains_activation;
+mod sim_trains_signal_place;
 mod sim_trip_cues;
 mod sim_trip_properties;
 mod sim_trip_resume;

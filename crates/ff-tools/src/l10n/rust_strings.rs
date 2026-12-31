@@ -78,6 +78,9 @@ const SKIP_PATH_PARTS: &[&str] = &[
     "/online_journal.rs", "/sim/road_tally.rs",
     // The drivers-board duty machine: state names for the agent server.
     "/online_duty",
+    // Where a crossing's signal sounds from: data keys and the agent
+    // server's status line, never spoken.
+    "/sim/trains/signal_place",
     // Load-time map screens: record fields and patterns, never spoken.
     "/data/stop_bounds",
     // The sign-law table: jurisdiction names and statute citations, never spoken.
