@@ -17,7 +17,7 @@ use super::{Achievement, AchievementCategory};
 /// sha256 over every category and achievement field, as the generator
 /// computed it from the Python catalog (see `catalog_digest` in the
 /// tests for the exact framing).
-pub const CATALOG_DIGEST: &str = "12c6f8f0edd34f5ee9340bd855c1454bf7d05cd763301f1c97dbd2540117f156";
+pub const CATALOG_DIGEST: &str = "44f12243fd1328f503d3c4b699154ed3e0b9981dfe8b2b8d8fd56280b2cb3b0e";
 
 /// What a locked, hidden achievement speaks in place of its real name and
 /// description. Keeps a hidden badge's surprise -- the joke, the calendar
@@ -70,7 +70,7 @@ pub const CATEGORIES: [AchievementCategory; 7] = [
 
 /// Every badge, in the Python catalog's order (the achievements menu and
 /// the cloud validator's allow-list both walk it in this order).
-pub static ACHIEVEMENTS: [Achievement; 217] = [
+pub static ACHIEVEMENTS: [Achievement; 220] = [
     Achievement {
         id: "first_dispatch",
         name: "Breaker, Breaker",
@@ -1805,6 +1805,30 @@ pub static ACHIEVEMENTS: [Achievement; 217] = [
         description: "A load delivered in every province on the map.",
         category: "places",
         inspiration: "Woody Guthrie - This Land Is Your Land",
+        hidden: false,
+    },
+    Achievement {
+        id: "cold_summit",
+        name: "Cold on the Mountain",
+        description: "Deliver a refrigerated load over mountain terrain solo, on time, with no cargo damage or speeding tickets.",
+        category: "road",
+        inspiration: "Doc Watson - Cold Rain and Snow",
+        hidden: false,
+    },
+    Achievement {
+        id: "farm_to_table",
+        name: "Set the Table",
+        description: "Deliver grain, fresh food and liquid food products. Each load must be solo and on time with no cargo damage or speeding tickets.",
+        category: "career",
+        inspiration: "Hank Williams - Hey, Good Lookin'",
+        hidden: false,
+    },
+    Achievement {
+        id: "prairie_triangle",
+        name: "Prairie Triangle",
+        description: "Deliver to Fargo, Winnipeg and Saskatoon. Each load must be solo and on time with no cargo damage or speeding tickets.",
+        category: "places",
+        inspiration: "The Tragically Hip - Wheat Kings",
         hidden: false,
     },
 ];

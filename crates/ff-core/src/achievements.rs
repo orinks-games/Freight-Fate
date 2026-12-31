@@ -1,6 +1,6 @@
 //! Persistent player achievements and notification helpers.
 //!
-//! Port of `freight_fate/achievements.py`. The 173-badge catalog itself lives
+//! Port of `freight_fate/achievements.py`. The badge catalog itself lives
 //! in [`catalog`], generated string-for-string from the Python source; this
 //! file is the API around it: categories, the hidden-badge menu text, the
 //! award, and the small stat helpers every trigger site counts with.
@@ -19,6 +19,7 @@ use crate::pyfmt::py_str_float;
 use crate::speech_text::{achievement_unlocked, SpokenMessage};
 
 pub mod career_two;
+pub mod careful;
 pub mod catalog;
 pub mod sort;
 

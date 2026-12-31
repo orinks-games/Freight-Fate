@@ -775,3 +775,49 @@ fn test_ban_state_list_is_the_scenic_america_four() {
     assert!(BAN.contains(&"AK"));
     assert!(BAN.contains(&"HI"));
 }
+
+#[test]
+fn city_stories_are_reachable_once_and_only_on_the_approach() {
+    use ff_core::data::billboards::{SignAnchor, CITY_STORIES, SIGN_APPROACH_MI};
+    use ff_core::sim::trip_models::BILLBOARD_MIN_GAP_MI;
+    let mut heard = HashSet::new();
+    for (from, to) in [
+        ("ashern_mb_ca", "winnipeg_mb_ca"),
+        ("regina_sk_ca", "saskatoon_sk_ca"),
+        ("peterborough_on_ca", "ottawa_on_ca"),
+        ("twin_falls_id_us", "boise_id_us"),
+        ("jamestown_nd_us", "fargo_nd_us"),
+        ("norfolk_ne_us", "omaha_ne_us"),
+    ] {
+        let mut local = HashSet::new();
+        for seed in 1..=120 {
+            let trip = make_trip_with(world(), from, to, TripOptions::seeded(seed));
+            let mut seen = HashSet::new();
+            let mut last = None;
+            for board in &trip.billboards {
+                assert!(seen.insert(&board.spoken));
+                if let Some(previous) = last {
+                    assert!(board.at_mi - previous >= BILLBOARD_MIN_GAP_MI);
+                }
+                last = Some(board.at_mi);
+                let Some(sign) = CITY_STORIES.iter().find(|s| board.spoken.ends_with(s.text))
+                else {
+                    continue;
+                };
+                let SignAnchor::Approaching { cities, .. } = sign.anchor else {
+                    panic!("missing city")
+                };
+                assert_eq!(cities, &[to]);
+                let ahead = trip.total_miles() - board.at_mi;
+                assert!(ahead > 0.0 && ahead <= SIGN_APPROACH_MI);
+                heard.insert(sign.text);
+                local.insert(sign.text);
+            }
+            if local.len() == 4 {
+                break;
+            }
+        }
+        assert_eq!(local.len(), 4, "{to}: {local:?}");
+    }
+    assert_eq!(heard.len(), CITY_STORIES.len());
+}

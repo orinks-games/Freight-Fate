@@ -4,6 +4,7 @@
 
 use chrono::{Datelike, Local};
 use ff_core::achievements::career_two::{drive_end_badges, CattleDelivery, DriveEnd};
+use ff_core::achievements::careful::{careful_badges, Delivery};
 use ff_core::achievements::{add_unique_stat, increment_stat, reset_stat};
 use ff_core::data::regions::REGIONS;
 use ff_core::models::border_freight::yard_drop_line;
@@ -670,6 +671,19 @@ pub(crate) fn award_arrival_achievements(
         game_hours,
     };
     for badge in drive_end_badges(profile_mut_of(ctx), world, &end) {
+        push(&mut ids, badge);
+    }
+
+    let delivery = Delivery {
+        cargo: job.cargo,
+        destination: &dest,
+        mountain: route.legs.iter().any(|leg| leg.terrain == "mountain"),
+        on_time,
+        team_miles: state.team_miles,
+        cargo_damage_pct: d.trip.truck.cargo_damage_pct,
+        speeding_tickets,
+    };
+    for badge in careful_badges(profile_mut_of(ctx), delivery) {
         push(&mut ids, badge);
     }
 

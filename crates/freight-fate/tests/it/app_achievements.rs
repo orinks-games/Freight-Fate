@@ -1111,3 +1111,72 @@ fn test_a_run_with_no_fuel_burned_claims_no_mileage() {
     ArrivalState::new(&mut app.ctx, &mut driving);
     assert!(!earned(&app, "thrifty_run"));
 }
+
+#[test]
+fn careful_portfolios_survive_settlement_and_reload_with_retired_badges() {
+    let mut app = TestApp::new();
+    let mut profile = Profile::named_in("Pantry", "Chicago");
+    profile.achievements.push("first_pickup".into());
+    let path = profile.path();
+    app.ctx.profile = Some(profile);
+    let held = ["refrigerated", "tank"];
+    // Draw actual unlocked offers. Stage the driver at each pickup, skipping
+    // intervening travel. Only settlement may advance these portfolios.
+    for (origin, goal, cargo, seed, milestone) in [
+        ("denver_co_us", "", "food", 6, &["cold_summit"][..]),
+        ("omaha_ne_us", "", "grain", 3, &[]),
+        ("jamestown_nd_us", "fargo_nd_us", "parcel", 1, &[]),
+        ("thunder_bay_on_ca", "winnipeg_mb_ca", "food", 1, &[]),
+        (
+            "winnipeg_mb_ca",
+            "saskatoon_sk_ca",
+            "liquid_food",
+            1,
+            &["farm_to_table", "prairie_triangle"],
+        ),
+    ] {
+        let carrier = origin.ends_with("_ca").then_some("longspur_transport");
+        let job = JobBoard::new(app.ctx.world, Some(seed), None)
+            .offers(
+                origin,
+                &held,
+                OfferOptions {
+                    level: 35,
+                    carrier_key: carrier,
+                    destination_goal: goal,
+                    ..OfferOptions::default()
+                },
+            )
+            .into_iter()
+            .find(|j| {
+                j.cargo.key == cargo
+                    && (goal.is_empty() || j.destination == goal)
+                    && j.locked_reason(&held, 35, None, false).is_empty()
+            })
+            .expect("seeded dispatch offers the qualifying load");
+        // Miss the final condition, earn it, then settle another qualifying
+        // load to prove that a reload cannot create a second award.
+        for tickets in [1, 0, 0] {
+            let profile = app.ctx.profile.as_mut().unwrap();
+            profile.current_city = origin.into();
+            profile.carrier_key = carrier.unwrap_or("northstar").into();
+            let mut driving = a_finished_delivery(&mut app, job.clone());
+            driving.speeding_tickets = tickets;
+            ArrivalState::new(&mut app.ctx, &mut driving);
+            let profile = Profile::load(&path).unwrap();
+            assert!(profile.achievements.iter().any(|id| id == "first_pickup"));
+            for &id in milestone {
+                assert_eq!(
+                    profile
+                        .achievements
+                        .iter()
+                        .filter(|a| a.as_str() == id)
+                        .count(),
+                    usize::from(tickets == 0),
+                    "{id}, {origin}, tickets {tickets}"
+                );
+            }
+            app.ctx.profile = Some(profile);
+        }
+    }
+}
