@@ -25,6 +25,7 @@ Start at the [main menu](#main-menu), then follow [your first delivery](#quick-s
 - [Winter driving](#winter-driving)
 - [Traffic and sharing the road](#traffic-and-sharing-the-road)
 - [Road events, weather, and rest stops](#road-events-weather-and-rest-stops)
+- [Railroad crossings](#railroad-crossings)
 - [Enforcement, your record, and your CDL](#enforcement-your-record-and-your-cdl)
 - [When you owe money](#when-you-owe-money)
 - [Hours of service](#hours-of-service)
@@ -64,6 +65,8 @@ Online has the public driver lists, account-wide achievements, your orinks.net a
 ### How to play
 
 Open How to play for the built-in guide. You can read a whole page or read a little at a time, using the controls explained under [How to play controls](#how-to-play-controls).
+
+On a phone or tablet, How to play describes your touch gestures. Open Driving gestures to hear the controls you use on the road. With the default gestures, tap once to hear your speed, gear and speed-control mode. Tap with three fingers to open Driving commands.
 
 ### Learn game sounds
 
@@ -600,7 +603,7 @@ A control marked Driving commands has no controller button. Hold the right bumpe
 | --- | --- | --- |
 | Up arrow, hold | Right trigger, as far as you press it | Throttle. |
 | Down arrow, hold | Left trigger, as far as you press it | Brake. To select reverse: stop fully, release the key, then press and hold it again for a moment. A quick tap, or a brake held through the stop, just brakes. The same press-and-hold on the Up arrow brings forward gear back. |
-| Down arrow, tap then press and hold | Not on the controller | Latch the brake so it stays applied hands-free. A click and a spoken confirmation mark the catch after about half a second of holding. Press Down arrow once to take it back; the accelerator releases it instantly. The throttle key never latches. Turn the gesture off under Settings, Driving assistance, Latching brake. |
+| Down arrow, tap then press and hold | Not on the controller | Latch the brake so it stays applied hands-free. A click and a spoken confirmation mark the catch after about half a second of holding. Press Down arrow once to take it back; the accelerator releases it instantly. With Toggle pedals off, the throttle key never latches. Turn the gesture off under Settings, Driving assistance, Latching brake. |
 | B, hold | Left trigger, all the way down | Emergency brake. |
 | E | Right bumper plus A | Start the engine. Stop the engine only below 5 miles per hour. |
 | P | Right bumper plus Y | Release or set the parking brake. Set it above a crawl and the spring brakes slam on: a screech, a hard stop, and permanent flat spots ground into the tires, worse the faster you were going. It is not a brake pedal. |
@@ -868,6 +871,16 @@ When the game says Brake now, respond promptly. Some hazards need your speed bel
 ## Road events, weather, and rest stops
 
 The GPS announces state lines, towns, route changes, work zones, tolls, and useful stops. Listen for lane closures and the approach to your planned exit.
+
+### Railroad crossings
+
+If the crossing is clear, keep driving. When a train approaches, you may hear a horn or a crossing bell. In Standard speech, listen for “Train at the crossing.” In Quiet or Urgent only, you may hear just the bell or horn. The road view shows crossing signs and, where fitted, flashing lights and gates.
+
+Stop before the tracks. If you're already on the tracks, keep moving. You may hear “Train coming. Clear the crossing.” If you're waiting, listen for the green light sound before you pull away. The crossing bell stops when the crossing clears.
+
+Cruise, speed keeper or All assists can brake for you at an active crossing. Otherwise, brake yourself. With speed control armed, the truck pulls away when the crossing clears. Without it, press the accelerator to move again.
+
+To hear the horns, bells, gates and passing freight cars before your first trip, open Learn game sounds from the main menu.
 
 ### Construction and exits
 
@@ -1269,7 +1282,9 @@ Speed keeper covers the slower parts of a trip: local limits, corners, and queue
 
 Predictive cruise checks about a mile and a half ahead for hills. Curve callouts are optional, and U and D still answer when those callouts are off.
 
-Latching brake is on by default, for the keyboard brake; the left trigger doesn't latch. Tap the brake, then press and hold it again for half a second. A click and spoken confirmation tell you it's latched, so you can release the key. Press the brake again or accelerate to take it back. The throttle never latches. Presets don't change this setting or the cue volumes.
+If you prefer to tap a pedal instead of holding it, turn on **Toggle pedals** under Driving assistance. Press and release the accelerator or brake to keep it on. Press it again to release it, or press the other pedal to switch. A full pull of the controller's brake trigger still applies the emergency brake. To change direction, stop and open Driving commands, then Gears and engine brake. Choose Reverse or Shift up.
+
+Toggle pedals replaces Latching brake while it's on. Latching brake is on by default, for the keyboard brake; the left trigger doesn't latch. Tap the brake, then press and hold it again for half a second. A click and spoken confirmation tell you it's latched, so you can release the key. Press the brake again or accelerate to take it back. With this setting alone, the throttle never latches. Presets don't change this setting or the cue volumes.
 
 ### Settings reference
 
@@ -1407,9 +1422,7 @@ choose Stable releases, Beta or Alpha. Stable receives finished releases.
 Beta receives betas and newer stable releases. Alpha receives only alphas
 until you change channels.
 
-If a beta replaced your soundscape alpha, select Alpha and choose **Check
-for updates**. You can install the next alpha that's newer than your copy.
-Changing channels never installs an older build.
+After changing channels, choose **Check for updates**. You can install a newer build on that channel. Changing channels never installs an older build.
 
 AG Now, the App Store and TestFlight manage updates for their own copies.
 
@@ -1427,6 +1440,7 @@ You can browse public driver information without sharing your own. Connect an ac
 | Your profile | Read your public driver profile as other players hear it. Requires a connected account and Profile sharing. |
 | Set up orinks.net account | Connect an existing account using your browser. The [account and backup guide](#online-sharing-and-cloud-backups) explains setup. |
 | Open my driver setup page | Open orinks.net to change your driver name, manage profile sharing, or sign out other computers. If the browser can't open, the game copies or reads the address for you. |
+| Delete account | Choose Open account deletion page to continue in your browser. Confirming there permanently deletes your orinks.net account and its online data, including cloud backups. Careers saved on your device stay there. |
 | Profile sharing | Choose whether to share your driver profile, activity, achievements, and road journal. |
 | Back up saves to your orinks.net account | Keep private backups after saving, for recovery or play on another computer. |
 | Restore a cloud backup | Choose a backed-up career to restore, or use Back up this career now to upload your current save. |
@@ -1526,6 +1540,8 @@ Open Achievements from the main menu and choose a saved career. While you play, 
 The first row, Sort, sets the order of the categories below it and of the entries inside them: earned first, newest first, locked first, A to Z, or the original order. Use Left and Right, or Enter, to change it; the game remembers your choice. Earned first is the default. Each category opens on its own Sort row, which changes that category alone until you leave the achievements. Account achievements under Online sort the same way.
 
 2.0 adds achievements for deliveries in Alaska, the whole Alaska Highway, clearing customs, a restart, a week of loads for one carrier, moving up from the training fleet, cattle, and the Laredo yards. Others come from Canada: a first Canadian delivery, deliveries in Alberta, Saskatoon, Sudbury on a Saturday night and Quebec in winter, a load out of Nova Scotia, deliveries on both coasts, and a delivery in every province on the map. Seven more mark levels 35 and 40, 300 and 500 deliveries, and a quarter, half and full million miles. One more is hidden.
+
+Four more achievements cover refrigerated freight in the mountains, three kinds of food shipments, deliveries to Fargo, Winnipeg and Saskatoon, and a team run where your co-driver earns a share.
 
 Earned entries include their descriptions. Locked entries don't give you the same detail, and hidden achievements keep their names secret until earned. You can browse them between trips without starting or changing a career.
 
