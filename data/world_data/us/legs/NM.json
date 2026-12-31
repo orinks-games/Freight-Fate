@@ -35537,6 +35537,16 @@
               "road": "US0070 / US0070 / US0084",
               "line": "narn:439651 freight tracks=3 day=33 night=32 trains=read mph=30 speed=read op=BNSF",
               "matched": "ref US-70"
+            },
+            {
+              "at_mi": 93.15,
+              "id": "fra:900281W",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 138.9,
+              "road": "US0084 / US0084 SOUTHBOUND FRONTAGE",
+              "line": "narn:524938 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=LBWR",
+              "matched": "by the map: its level crossing, 16 m from the row and 10 m from the leg's line, is on /, the way the leg's archived line follows across the track for 205 m, which holds the level crossing (road_holds_node); road_text_disagrees: no text: the row's road is US0084 / US0084 SOUTHBOUND FRONTAGE, the leg is on US-84"
             }
           ],
           "beside": [

@@ -179,6 +179,13 @@ pub struct AcrossPlace {
     /// where the list has a gap.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub list: Vec<ListedWay>,
+    /// The length of the piece of the leg's line that crosses the track,
+    /// in metres: a drawn line or a chord.
+    #[serde(default)]
+    pub piece_m: f64,
+    /// The leg's line points within [`HIT_REACH_M`] of the node.
+    #[serde(default)]
+    pub points: u32,
 }
 
 impl AcrossPlace {
@@ -321,6 +328,7 @@ fn read_place(
     let miles = &route.cum_mi[lo..hi];
     // Where the line crosses the node's tracks, nearest the node.
     let mut hit: Option<(f64, f64)> = None;
+    let mut piece_m = 0.0;
     for t in &tracks {
         for j in 1..t.len() {
             for i in 1..line.len() {
@@ -333,6 +341,7 @@ fn read_place(
                     let mi = miles[i - 1] + u * (miles[i] - miles[i - 1]);
                     if d <= HIT_REACH_M && hit.is_none_or(|h| d < h.0) {
                         hit = Some((d, mi));
+                        piece_m = dist(line[i - 1], line[i]);
                     }
                 }
             }
@@ -400,17 +409,30 @@ fn read_place(
     }
     // The leg's way list at the crossing's mile, and how each of its ways
     // meets the node's track.
+    // A listed way is evidence here only where it lies at the crossing
+    // itself, within the reach of the node (director, 2026-12-31): the
+    // list is a lanes summary, one way per run of equal lanes, and a run
+    // can name one way for 60 miles. Elsewhere the list is a gap.
     let mut list: Vec<ListedWay> = leg_ways
         .iter()
         .filter(|w| w.0 <= hit_mi && hit_mi <= w.1)
-        .map(|w| ListedWay {
-            way: w.2,
-            meets: index.by_id(w.2).and_then(meets_of),
+        .filter_map(|w| {
+            let i = index.by_id(w.2)?;
+            index.lies_within(i, at, HIT_REACH_M).then(|| ListedWay {
+                way: w.2,
+                meets: meets_of(i),
+            })
         })
         .collect();
     list.sort_by_key(|l| l.way);
     list.dedup();
+    let points = line
+        .iter()
+        .filter(|p| dist(**p, node) <= HIT_REACH_M)
+        .count() as u32;
     Some(AcrossPlace {
+        piece_m: round(piece_m, 10.0),
+        points,
         node: [at.0, at.1],
         mi: round(hit_mi, 100.0),
         line_m: round(line_m, 10.0),
@@ -522,10 +544,13 @@ pub fn describe(p: &AcrossPlace) -> String {
         .map(|l| format!("w{} {}", l.way, l.meets.map_or("-", Meets::name)))
         .collect();
     format!(
-        "{:?} at mile {:.2}, node {:.1} m from the line: {} | list [{}] node way listed {} | {:?}",
+        "{:?} at mile {:.2}, node {:.1} m from the line, piece {:.0} m, {} points: {} | list [{}] \
+         node way listed {} | {:?}",
         p.across,
         p.mi,
         p.line_m,
+        p.piece_m,
+        p.points,
         ways.join("; "),
         list.join(", "),
         p.node_way_listed(),
@@ -578,6 +603,8 @@ mod tests {
 
     fn place(across: Across, ways: Vec<AcrossWay>, list: &[(i64, Option<Meets>)]) -> AcrossPlace {
         AcrossPlace {
+            piece_m: 10.0,
+            points: 5,
             node: [0.0, 0.0],
             mi: 1.0,
             line_m: 1.0,

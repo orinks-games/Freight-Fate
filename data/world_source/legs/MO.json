@@ -4570,6 +4570,16 @@
               "matched": "ref ST-146"
             },
             {
+              "at_mi": 26.19,
+              "id": "fra:299030V",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 81.0,
+              "road": "ILL146 / MAIN ST",
+              "line": "narn:367325 shared tracks=1 day=7 night=7 trains=read mph=50 speed=read passenger=2 passenger_kind=read op=CN",
+              "matched": "by the map: its level crossing, 31 m from the row and 0 m from the leg's line, is on IL 146/Broad Street, the road the leg's archived line follows here for 145 m (road_followed); road_text_disagrees: no text: the row's road is ILL146 / MAIN ST, the leg is on ST-141, ST-146"
+            },
+            {
               "at_mi": 57.35,
               "id": "fra:167650U",
               "warning": "gates",
@@ -6735,6 +6745,16 @@
               "road": "ILL146 / IL 146",
               "line": "narn:360686 freight tracks=2 day=40 night=40 trains=read mph=70 speed=read op=UP",
               "matched": "ref ST-146"
+            },
+            {
+              "at_mi": 26.02,
+              "id": "fra:299030V",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 80.9,
+              "road": "ILL146 / MAIN ST",
+              "line": "narn:367325 shared tracks=1 day=7 night=7 trains=read mph=50 speed=read passenger=2 passenger_kind=read op=CN",
+              "matched": "by the map: its level crossing, 31 m from the row and 0 m from the leg's line, is on IL 146/Broad Street, the road the leg's archived line follows here for 145 m (road_followed); road_text_disagrees: no text: the row's road is ILL146 / MAIN ST, the leg is on I-57, ST-146"
             },
             {
               "at_mi": 98.69,
@@ -77047,6 +77067,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 108.86,
+              "id": "fra:664172S",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 31.9,
+              "road": "Not Yet Reported by State / NATIONAL-DIVISION",
+              "line": "narn:368667 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=BNSF",
+              "matched": "by the map: its level crossing, 40 m from the row and 0 m from the leg's line, is on /North National Avenue; road_text_disagrees: no text: the row's road is Not Yet Reported by State / NATIONAL-DIVISION, the leg is on I-44"
+            }
+          ],
           "separations": [
             "12.61 fra:664612F under 76.6 narn:358687 freight tracks=1 day=1 night=0 trains=read mph=40 speed=read op=BNSF",
             "68.11 fra:673201Y over 123 narn:370000 freight tracks=1 day=1 night=0 trains=read mph=50 speed=read op=BNSF",

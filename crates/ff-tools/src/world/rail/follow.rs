@@ -180,6 +180,64 @@ impl RoadIndex {
     pub fn road(&self, i: u32) -> &NearRoad {
         &self.roads[i as usize]
     }
+
+    /// A smaller index of only the ways with this `highway` tag.
+    pub fn only_highway(&self, highway: &str) -> Self {
+        Self::new(
+            self.roads
+                .iter()
+                .filter(|r| r.highway == highway)
+                .cloned()
+                .collect(),
+        )
+    }
+
+    /// A smaller index of only the ways `keep` holds.
+    pub fn only(&self, keep: &dyn Fn(i64) -> bool) -> Self {
+        Self::new(self.roads.iter().filter(|r| keep(r.id)).cloned().collect())
+    }
+
+    /// The indexed ways within `m` metres of `at`, as indices.
+    pub fn near(&self, at: (f64, f64), m: f64) -> Vec<u32> {
+        let (cy, cx) = cell(at.0, at.1);
+        let mut seen: Vec<u32> = Vec::new();
+        for y in cy - 1..=cy + 1 {
+            for x in cx - 3..=cx + 3 {
+                for &(i, _) in self.cells.get(&(y, x)).into_iter().flatten() {
+                    seen.push(i);
+                }
+            }
+        }
+        seen.sort_unstable();
+        seen.dedup();
+        seen.retain(|&i| self.lies_within(i, at, m));
+        seen
+    }
+
+    /// Whether way `i` itself lies within `m` metres of `at`.
+    pub fn lies_within(&self, i: u32, at: (f64, f64), m: f64) -> bool {
+        let plane = Plane::around(&[at]);
+        let here = plane.xy(at.0, at.1);
+        let pts: Vec<(f64, f64)> = self.roads[i as usize]
+            .pts
+            .iter()
+            .map(|q| plane.xy(q.0, q.1))
+            .collect();
+        !pts.is_empty() && super::geom::nearest_on(&pts, here).0 <= m
+    }
+
+    /// The ids of the indexed ways that lie within `m` metres of `at`
+    /// (at most about 200 m: the cells around it).
+    pub fn ways_near(&self, at: (f64, f64), m: f64) -> Vec<i64> {
+        let mut ids: Vec<i64> = self
+            .near(at, m)
+            .into_iter()
+            .map(|i| self.roads[i as usize].id)
+            .collect();
+        ids.sort_unstable();
+        ids.dedup();
+        ids
+    }
 }
 
 /// The point of the route at mile `mi`, and its heading in `plane`.

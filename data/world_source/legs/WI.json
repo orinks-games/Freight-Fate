@@ -29409,6 +29409,16 @@
         "rail": {
           "crossings": [
             {
+              "at_mi": 1.68,
+              "id": "fra:180097T",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 102.0,
+              "road": "ST / NINTH ST",
+              "line": "narn:509406 freight tracks=1 day=2 night=2 trains=read mph=49 speed=read op=CN",
+              "matched": "by the map: its level crossing, 18 m from the row and 0 m from the leg's line, is on /9th Street, the road the leg's archived line follows here for 165 m (road_followed); road_text_disagrees: no text: the row's road is ST / NINTH ST, the leg is on US-151, ST-32"
+            },
+            {
               "at_mi": 87.52,
               "id": "fra:387621R",
               "warning": "lights",
@@ -48651,6 +48661,16 @@
               "road": "USH-151 / NORTH SHORE DRIVE",
               "line": "narn:518774 freight tracks=1 day=2 night=2 trains=read mph=10 speed=read op=WSOR",
               "matched": "ref US-151"
+            },
+            {
+              "at_mi": 2.83,
+              "id": "fra:391714S",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 159.6,
+              "road": "LS / JOHN NOLEN DRIVE /  OLIN ROAD",
+              "line": "narn:508108 freight tracks=1 day=2 night=2 trains=read mph=20 speed=read op=WSOR",
+              "matched": "by the map: its level crossing, 39 m from the row and 0 m from the leg's line, is on /John Nolen Drive; road_text_disagrees: no text: the row's road is LS / JOHN NOLEN DRIVE /  OLIN ROAD, the leg is on I-90"
             }
           ],
           "separations": [
@@ -72967,6 +72987,16 @@
               "road": "76-STH / JACKSON ST",
               "line": "narn:508805 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=CN",
               "matched": "name JACKSON ST, the road the leg's archived line follows here for 205 m (road_followed)"
+            },
+            {
+              "at_mi": 48.51,
+              "id": "fra:180097T",
+              "warning": "gates",
+              "horn": "quiet_zone",
+              "angle_deg": 101.5,
+              "road": "ST / NINTH ST",
+              "line": "narn:509406 freight tracks=1 day=2 night=2 trains=read mph=49 speed=read op=CN",
+              "matched": "by the map: its level crossing, 18 m from the row and 0 m from the leg's line, is on /9th Street, the road the leg's archived line follows here for 135 m (road_followed); road_text_disagrees: no text: the row's road is ST / NINTH ST, the leg is on I-41, ST-32"
             }
           ],
           "separations": [

@@ -187,6 +187,7 @@ pub fn map_test(
     leg: &RoadAt,
     nodes: &[NodeWays],
     across: &[AcrossPlace],
+    linked: Option<(f64, f64)>,
 ) -> MapTest {
     use super::osm_state::{node_fit_m, NODE_FIT_TOL_M};
     let canadian = c.id.starts_with("tc:");
@@ -201,7 +202,11 @@ pub fn map_test(
         let at = (n.at[0], n.at[1]);
         let node = plane.xy(at.0, at.1);
         let row_m = metres(&plane, row, at);
-        if row_m > MAP_ROW_NODE_M {
+        // The row's node is the one within the bound of the row, or the
+        // node the stop rule links to the row: the one the line crosses
+        // (director, 2026-12-31, Madison fra:391714S, whose nearest node is
+        // on the other carriageway).
+        if row_m > MAP_ROW_NODE_M && linked != Some(at) {
             continue;
         }
         let line_m = line_off(&plane, &c.near_road, at);
@@ -372,6 +377,9 @@ pub fn map_test(
     best.unwrap_or(MapTest::No(why))
 }
 
+/// The node the stop rule links to a crossing at a mile, from its nodes.
+pub type OwnNode<'a> = dyn Fn(f64, &[NodeWays]) -> Option<(f64, f64)> + 'a;
+
 /// Settle every crossing kept for the map's test on one leg, and print the
 /// row-to-node distance of every crossing that blocks.
 pub fn settle(
@@ -380,6 +388,7 @@ pub fn settle(
     across: &[AcrossPlace],
     road_at: &dyn Fn(f64) -> Option<RoadAt>,
     nodes_of: &dyn Fn((f64, f64)) -> Vec<NodeWays>,
+    own_node: &OwnNode<'_>,
 ) {
     let mut drop: Vec<String> = Vec::new();
     for c in result.crossings.iter_mut() {
@@ -397,7 +406,8 @@ pub fn settle(
             }
             continue;
         };
-        let test = road_at(c.at_mi).map(|at| map_test(c, &at, &nodes, across));
+        let linked = own_node(c.at_mi, &nodes);
+        let test = road_at(c.at_mi).map(|at| map_test(c, &at, &nodes, across, linked));
         let row = result
             .rows
             .iter_mut()

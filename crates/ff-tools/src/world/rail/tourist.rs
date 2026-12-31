@@ -22,6 +22,19 @@
 //! and Missouri runs excursions and freight, and US 412 at Springdale,
 //! fra:667177L, counts 2 trains a night on a quiet piece).
 //!
+//! Such a row is evidence only on the railroad's own line, a main or
+//! branch piece, not on an industry spur or in a yard (director,
+//! 2026-12-31, after the review of cface055: read from the figures). The
+//! Cumbres and Toltec's one such row, East 2nd Avenue in Antonito
+//! (fra:253849U), lies on a 450 m industrial piece and counts 0 trains;
+//! its four rows on the line count 2 trains a day, all passenger trains,
+//! and state no Freight service. The railroad is a heritage line whose
+//! freight cars are kept "for display and use in nostalgic railtours"
+//! (<https://en.wikipedia.org/wiki/Cumbres_and_Toltec_Scenic_Railroad>,
+//! read 2026-12-31), so it stays quiet. The Great Smoky Mountains
+//! Railroad's 75 rows stating Freight all lie on its branch pieces and
+//! count 0 trains, as 97 of its 147 rows do, so a count is not asked for.
+//!
 //! Evidence of freight counts only from a piece that carries no tourist
 //! mark (director, 2026-12-30, batch 3): Conway Scenic's one such piece,
 //! 3 trains against 2 passenger, is itself marked tourist and derived, so
@@ -30,7 +43,13 @@
 
 use std::collections::BTreeMap;
 
-use super::export::{Confidence, Export, Segment};
+use super::export::{Confidence, Crossing, Export, Segment, Usage};
+
+/// A federal row stating Freight service on a main or branch piece:
+/// freight evidence (module docs).
+fn states_freight(c: &Crossing, on: Option<&Segment>) -> bool {
+    c.freight_service && on.is_some_and(|s| matches!(s.usage, Usage::Main | Usage::Branch))
+}
 
 /// The tourist mark.
 fn marked(s: &Segment) -> bool {
@@ -65,10 +84,12 @@ pub fn tourist_only(s: &Segment) -> bool {
 /// `tourist_passenger_only`. Returns `(operator, pieces marked)` for each
 /// railroad touched, and the railroads left alone.
 pub fn spread(export: &mut Export) -> (Vec<(String, usize)>, Vec<String>) {
+    let by_id: BTreeMap<&str, &Segment> =
+        export.segments.iter().map(|s| (s.id.as_str(), s)).collect();
     let stating: std::collections::BTreeSet<String> = export
         .crossings
         .iter()
-        .filter(|c| c.freight_service)
+        .filter(|c| states_freight(c, by_id.get(c.segment.as_str()).copied()))
         .map(|c| c.segment.clone())
         .collect();
     for s in export.segments.iter_mut() {
@@ -89,8 +110,12 @@ pub fn spread(export: &mut Export) -> (Vec<(String, usize)>, Vec<String>) {
     let pieces_by_id: BTreeMap<&str, &Segment> =
         export.segments.iter().map(|s| (s.id.as_str(), s)).collect();
     let mut stated: BTreeMap<String, usize> = BTreeMap::new();
-    for c in export.crossings.iter().filter(|c| c.freight_service) {
-        if let Some(s) = pieces_by_id.get(c.segment.as_str()).filter(|s| !marked(s)) {
+    for c in export.crossings.iter() {
+        let on = pieces_by_id.get(c.segment.as_str()).copied();
+        if !states_freight(c, on) {
+            continue;
+        }
+        if let Some(s) = on.filter(|s| !marked(s)) {
             if let Some(op) = &s.operator {
                 *stated.entry(op.clone()).or_default() += 1;
             }

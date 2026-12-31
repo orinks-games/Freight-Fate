@@ -381,15 +381,35 @@ came out with every leg unchanged.
   does not make the node's road the leg's. A gap in the list vetoes
   nothing. The list's way ids come from the legs' own map date, so a way
   split or renumbered since then reads as not listed.
+- The way list is a lanes summary: one way id per run of equal lanes,
+  and a run can name one way for 60 miles (Shreveport to Ruston, 9.5 to
+  68.9, one I-20 way). So a listed way speaks for the road at a crossing
+  only where it lies at the crossing, within 150 m of the node (director,
+  2026-12-31). Elsewhere the list is a gap there. For the motorway rule
+  a listed motorway also lies at the crossing where another way of the
+  same motorway does, by route number, since a freeway's ways are split
+  and renumbered (El Paso to Van Horn, fra:741614F, Missouri Avenue under
+  I-10). This put back Vicksburg to Jackson (fra:310027P, US 51 South
+  State Street) and Shreveport to Ruston (fra:302549S, Trenton Street).
+- The map's test takes the row's node within 15 m of the row, or the
+  node the stop rule links to it: the one nearest where the line crosses
+  the track, within 30 m of the line (director, 2026-12-31: Madison to
+  Chicago, fra:391714S, whose nearest node is on the other carriageway).
+- A chord, a long straight piece of the archived line, can pass a level
+  crossing by chance (Baton Rouge, a 3.4 km piece across the river). The
+  piece's length was measured on the reviewer's labels: real crossings
+  lie on pieces of 4 to 504 m, chords on pieces of 649 to 3,446 m. The
+  bound does not separate the map, though: 133 blocking rows matched by
+  the road the line follows lie on pieces over 575 m, most on straight
+  rural highways drawn with few points (Hereford to Plainview,
+  fra:275914J, on a 24 km piece of TX 194). No chord rule is applied.
 - Route faults, where the way list and the archived line disagree at a
   crossing, left off and left for the leg's route to fix: New Orleans to
-  Houston at Baton Rouge (fra:302924P, South Boulevard under I-10) and
-  at the I-10 frontage (fra:762590C); Austin to San Antonio (fra:765743N,
-  the I-35 frontage under the bridge its list names); Laredo to San
-  Antonio (fra:764341D); Muskogee to Fort Smith (fra:434513Y); Abingdon
-  to Bristol (fra:734414E); Birmingham to Gadsden (fra:725330K);
-  Shreveport to Ruston (fra:302549S); Vicksburg to Jackson
-  (fra:310027P).
+  Houston at the I-10 frontage (fra:762590C); Austin to San Antonio
+  (fra:765743N, the I-35 frontage under the bridge its list names, which
+  lies over the node); Laredo to San Antonio (fra:764341D); Muskogee to
+  Fort Smith (fra:434513Y). Baton Rouge (fra:302924P) stays off by the
+  motorway rule: I-10 lies within 150 m of its node.
 - Values derived along a whole line (a line's train count from the
   median of its rows, its passenger count, its speed) take in every row
   on the line that a written region holds. Writing a new region can

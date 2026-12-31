@@ -60,6 +60,25 @@ pub struct Reading {
     pub heritage: Option<String>,
 }
 
+/// The route numbers of a `ref` tag, compared without spaces, hyphens or
+/// case: `I 10;US 180` gives `I10` and `US180`.
+pub fn motorway_ref(reference: &str) -> Vec<String> {
+    reference
+        .split(';')
+        .map(|r| {
+            r.chars()
+                .filter(|c| c.is_alphanumeric())
+                .collect::<String>()
+                .to_uppercase()
+        })
+        .filter(|r| !r.is_empty())
+        .collect()
+}
+
+/// How near a crossing's node a listed way must lie to speak for the
+/// leg's road there: the reach of the track run `across.rs` reads.
+pub const LISTED_AT_M: f64 = 150.0;
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Readings {
     pub source: String,
@@ -96,6 +115,20 @@ pub struct Readings {
     /// cut's `crossroads.osm.pbf` only.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub level_node_roads: BTreeMap<String, Vec<[String; 2]>>,
+    /// The same rows to the ways of any leg's way list that lie within
+    /// [`LISTED_AT_M`] of one of those nodes: where the list is evidence
+    /// at the crossing (director, 2026-12-31, the motorway rule). Read
+    /// from a planet cut's `roads-near.osm.pbf`.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub level_node_listed: BTreeMap<String, Vec<i64>>,
+    /// The same rows to the route numbers of the motorway ways within
+    /// [`LISTED_AT_M`] of those nodes, by [`motorway_ref`]: a listed
+    /// motorway lies at the crossing where its own way does, or another
+    /// way of the same motorway does (the list's way ids come from the
+    /// legs' own map date, and a freeway's ways are split and renumbered:
+    /// El Paso to Van Horn, fra:741614F, under I-10).
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub level_node_motorways: BTreeMap<String, Vec<String>>,
     /// The same rows to each of those level crossing nodes, its place and
     /// the `[ref, name]` of the road ways through it: the map's own word on
     /// which road crosses there (director, 2026-12-30, the road rule's map
