@@ -267,6 +267,16 @@ pub const POP_CULTURE_BILLBOARDS: &[&str] = &[
     "Drive-in movies, weekends only. Two features for one ticket.",
 ];
 
+/// Fictional ads with book and game references. No implied real-world setting.
+pub const BOOKISH_BILLBOARDS: &[&str] = &[
+    "School of Magic. Send letters by owl. Send the new cauldrons by truck.",
+    "Grain Guild Trailer Sales. Inventory full? Level up to a second trailer.",
+    "Bureau of Memories. Now hiring one apprentice. Must remember snow in color.",
+    "Side Quest Hardware. Lost a sword in a haystack? We rent magnets.",
+    "Midnight Corn Maze. The walls move at dusk. Our runners are working on a map.",
+    "District Bakery. Bread for the arena. A little extra for the resistance.",
+];
+
 // The truck-wreck attorney genre -- a real interstate staple, and gently meta in
 // a trucking sim. Big Jim is invented.
 pub const ATTORNEY_BILLBOARDS: &[&str] = &[
@@ -851,6 +861,7 @@ static ROADSIDE: Lazy<Vec<&'static str>> = Lazy::new(|| {
         TRAVEL_PLAZA_BILLBOARDS,
         POP_CULTURE_BILLBOARDS,
         META_BILLBOARDS,
+        BOOKISH_BILLBOARDS,
     ]
     .into_iter()
     .flatten()
@@ -913,44 +924,38 @@ pub const PLACED_ODDITIES: &[CorridorSign] = &[
     ),
 ];
 
-/// Original travel notes, followed by three fictional boards per approach.
+/// Original travel notes, followed by two fictional boards per approach.
 /// These join the regional draw without adding any extra speech slots.
 pub const CITY_STORIES: &[CorridorSign] = &[
     // https://www.theforks.com/about/the-forks
     approaching("People have met at Winnipeg's Forks for over six thousand years. Two rivers meet there too.", &["winnipeg_mb_ca"]),
-    approaching("Winnipeg Mitten Exchange. Bring a left. Take a right.", &["winnipeg_mb_ca"]),
+    approaching("Winnipeg Mitten Exchange. Bring a left mitten. Take home a right.", &["winnipeg_mb_ca"]),
     approaching("Two Rivers Pierogi Cart. Our cargo comes in little potato parcels.", &["winnipeg_mb_ca"]),
-    approaching("Winnipeg School of Magic. Send letters by owl. Send the new cauldrons by truck.", &["winnipeg_mb_ca"]),
 
     // https://collections.remaimodern.org/collections/9162/the-picasso-collection
     approaching("Linoleum belongs on the floor? Saskatoon's Remai Modern collects prints Picasso made with it.", &["saskatoon_sk_ca"]),
     approaching("Saskatoon Pie Patrol. Purple tongue? We know where you've been.", &["saskatoon_sk_ca"]),
     approaching("Prairie Quilt Repair. We'll put another winter in that blanket.", &["saskatoon_sk_ca"]),
-    approaching("Saskatoon Grain Guild. Inventory full of wheat? Level up to a second trailer.", &["saskatoon_sk_ca"]),
 
     // https://parks.canada.ca/lhn-nhs/on/rideau/histoire-history/histoire-decluse-lock-history/ottawa
-    approaching("A staircase for boats. Eight locks in a row lift the Rideau Canal out of the Ottawa River.", &["ottawa_on_ca"]),
+    approaching("A staircase for boats. Eight locks lift them from the Ottawa River to the Rideau Canal.", &["ottawa_on_ca"]),
     approaching("Ottawa Rubber Stamps. Approved while you wait for approval.", &["ottawa_on_ca"]),
     approaching("Canal Bank Bindery. We mend cookbooks, gravy stains and all.", &["ottawa_on_ca"]),
-    approaching("Ottawa Bureau of Memories. Now hiring one apprentice. Must remember snow in colour.", &["ottawa_on_ca"]),
 
     // https://basquemuseum.eus/visit/admissionshours/
     approaching("Boise's Basque Museum has a whole boarding house, restored and ready to tell its story.", &["boise_id_us"]),
     approaching("Boise Boot Hospital. We make house calls for heels.", &["boise_id_us"]),
     approaching("Spud and Sons. Idaho potatoes by the sack. Sacks by the truckload.", &["boise_id_us"]),
-    approaching("Boise Quest Board. Lost sword in haystack. Reward, one slightly used magnet.", &["boise_id_us"]),
 
     // https://fargotheatre.org/event/holiday-pipes-organ-concert-series-2/
     approaching("Fargo Theatre has pipes. The Mighty Wurlitzer is a pipe organ in a movie house.", &["fargo_nd_us"]),
     approaching("Flatland Hat Works of Fargo. Chin straps sewn on before the wind votes.", &["fargo_nd_us"]),
     approaching("Fargo Thermos Repair. Still hot by the last fence post.", &["fargo_nd_us"]),
-    approaching("Fargo Corn Maze. The walls move at dusk. Our runners are working on a map.", &["fargo_nd_us"]),
 
     // https://durhammuseum.org/
     approaching("Omaha's Union Station has a sweet souvenir of the passenger years. The Durham Museum's soda fountain.", &["omaha_ne_us"]),
     approaching("Omaha Night Shift Bakery. Your supper is somebody's breakfast.", &["omaha_ne_us"]),
     approaching("Stockyard Tailors of Omaha. A good suit with room to climb into the cab.", &["omaha_ne_us"]),
-    approaching("District Grain in Omaha. The arena ordered bread. The rebels got the truck.", &["omaha_ne_us"]),
 ];
 
 /// State-gated genre signs that are true on any interstate inside those
@@ -1017,6 +1022,7 @@ mod tests {
             TRAVEL_PLAZA_BILLBOARDS,
             POP_CULTURE_BILLBOARDS,
             META_BILLBOARDS,
+            BOOKISH_BILLBOARDS,
             SONG_TRIBUTE_BILLBOARDS,
             BIG_BUCKS_BILLBOARDS,
         ]
@@ -1050,17 +1056,27 @@ mod tests {
     }
 
     #[test]
-    fn city_stories_are_short_and_unique_across_pools() {
+    fn city_stories_and_bookish_ads_are_unique_and_in_their_own_pools() {
         let lines = all_lines();
-        for story in CITY_STORIES {
-            assert!(story.text.chars().count() <= 105);
+        let anywhere = roadside_billboards();
+        assert_eq!(anywhere.len(), 160);
+        assert_eq!(regional_genre_signs().len(), 42);
+        assert_eq!(CITY_STORIES.len(), 18);
+        assert_eq!(BOOKISH_BILLBOARDS.len(), 6);
+        for text in CITY_STORIES
+            .iter()
+            .map(|s| s.text)
+            .chain(BOOKISH_BILLBOARDS.iter().copied())
+        {
+            assert!(text.chars().count() <= 105);
             assert_eq!(
                 lines
                     .iter()
-                    .filter(|line| line.eq_ignore_ascii_case(story.text))
+                    .filter(|line| line.eq_ignore_ascii_case(text))
                     .count(),
                 1
             );
+            assert_eq!(anywhere.contains(&text), BOOKISH_BILLBOARDS.contains(&text));
         }
     }
 

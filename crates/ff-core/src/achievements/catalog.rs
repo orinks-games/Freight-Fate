@@ -5,19 +5,19 @@
 //! pins the content against accidental edits -- update it deliberately with
 //! each catalog change, then regenerate the invariants export.
 //!
-//! Copy note (from the Python source): each badge has a specific
-//! inspiration, but player-facing text uses song-title-level allusions and
-//! broad themes only. Do not quote lyrics or recognizable lines, and never
-//! put the artist's name in the name or description. A song title may
-//! appear when it is simply a place or plain phrase (Jackson, Abilene); do
-//! not show the source field in the in-game menu.
+//! Choose a song from any genre or country that meaningfully fits what
+//! earns the badge. Credit only the artist and title in `inspiration`.
+//! Keep player-facing allusions to titles and broad themes. Never quote
+//! lyrics or recognizable lines or name the artist in the badge title or
+//! description. Use a song title only if it doubles as a place name or
+//! plain phrase (Jackson, Abilene). Keep the source field out of the menu.
 
 use super::{Achievement, AchievementCategory};
 
 /// sha256 over every category and achievement field, as the generator
 /// computed it from the Python catalog (see `catalog_digest` in the
 /// tests for the exact framing).
-pub const CATALOG_DIGEST: &str = "44f12243fd1328f503d3c4b699154ed3e0b9981dfe8b2b8d8fd56280b2cb3b0e";
+pub const CATALOG_DIGEST: &str = "bc8fa1c1a1dd6f1823943f331e7f98a8ba7f41c5fe7dbdc6814ae91d86c32f3b";
 
 /// What a locked, hidden achievement speaks in place of its real name and
 /// description. Keeps a hidden badge's surprise -- the joke, the calendar
@@ -70,7 +70,7 @@ pub const CATEGORIES: [AchievementCategory; 7] = [
 
 /// Every badge, in the Python catalog's order (the achievements menu and
 /// the cloud validator's allow-list both walk it in this order).
-pub static ACHIEVEMENTS: [Achievement; 220] = [
+pub static ACHIEVEMENTS: [Achievement; 221] = [
     Achievement {
         id: "first_dispatch",
         name: "Breaker, Breaker",
@@ -1812,7 +1812,7 @@ pub static ACHIEVEMENTS: [Achievement; 220] = [
         name: "Cold on the Mountain",
         description: "Deliver a refrigerated load over mountain terrain solo, on time, with no cargo damage or speeding tickets.",
         category: "road",
-        inspiration: "Doc Watson - Cold Rain and Snow",
+        inspiration: "Dillard Chandler - Cold Rain and Snow",
         hidden: false,
     },
     Achievement {
@@ -1829,6 +1829,14 @@ pub static ACHIEVEMENTS: [Achievement; 220] = [
         description: "Deliver to Fargo, Winnipeg and Saskatoon. Each load must be solo and on time with no cargo damage or speeding tickets.",
         category: "places",
         inspiration: "The Tragically Hip - Wheat Kings",
+        hidden: false,
+    },
+    Achievement {
+        id: "share_the_wheel",
+        name: "Share the Wheel",
+        description: "Deliver a team load on time with no cargo damage or speeding tickets. Your co-driver must earn a share.",
+        category: "road",
+        inspiration: "Rob Base & DJ EZ Rock - It Takes Two",
         hidden: false,
     },
 ];

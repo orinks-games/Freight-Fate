@@ -1114,11 +1114,18 @@ fn test_a_run_with_no_fuel_burned_claims_no_mileage() {
 
 #[test]
 fn careful_portfolios_survive_settlement_and_reload_with_retired_badges() {
+    use ff_core::models::co_driver::{co_driver, PairingReason};
+    use freight_fate::states::driving_team::TeamDrive;
+
     let mut app = TestApp::new();
+    let journal_path = app.data_dir.path().join("careful-journal.json");
+    app.ctx.services.journal = offline_journal(&journal_path);
     let mut profile = Profile::named_in("Pantry", "Chicago");
     profile.achievements.push("first_pickup".into());
     let path = profile.path();
-    app.ctx.profile = Some(profile);
+    // A career from before these lists existed must start with no progress.
+    profile.save().unwrap();
+    app.ctx.profile = Some(Profile::load(&path).unwrap());
     let held = ["refrigerated", "tank"];
     // Draw actual unlocked offers. Stage the driver at each pickup, skipping
     // intervening travel. Only settlement may advance these portfolios.
@@ -1154,17 +1161,48 @@ fn careful_portfolios_survive_settlement_and_reload_with_retired_badges() {
                     && j.locked_reason(&held, 35, None, false).is_empty()
             })
             .expect("seeded dispatch offers the qualifying load");
-        // Miss the final condition, earn it, then settle another qualifying
-        // load to prove that a reload cannot create a second award.
-        for tickets in [1, 0, 0] {
+        // Fail each condition independently before the first clean settlement.
+        // A short stint still counts as help even below the payroll threshold.
+        for attempt in [
+            "short team",
+            "team",
+            "late",
+            "damaged",
+            "ticket",
+            "clean",
+            "repeat",
+        ] {
             let profile = app.ctx.profile.as_mut().unwrap();
+            let previous = ["careful_table", "careful_prairie"]
+                .map(|key| profile.achievement_stats.get(key).cloned());
             profile.current_city = origin.into();
             profile.carrier_key = carrier.unwrap_or("northstar").into();
             let mut driving = a_finished_delivery(&mut app, job.clone());
-            driving.speeding_tickets = tickets;
+            match attempt {
+                "short team" | "team" => {
+                    let mut team =
+                        TeamDrive::new(co_driver("lou").unwrap(), PairingReason::Meridian);
+                    team.co_driver_mi = if attempt == "short team" { 0.25 } else { 10.0 };
+                    driving.team = Some(team);
+                }
+                "late" => driving.trip.game_minutes = job.deadline_game_h * 60.0 + 1.0,
+                "damaged" => driving.trip.truck.cargo_damage_pct = 0.01,
+                "ticket" => driving.speeding_tickets = 1,
+                "clean" => driving.trip.game_minutes = job.deadline_game_h * 60.0,
+                "repeat" => (),
+                _ => unreachable!(),
+            }
             ArrivalState::new(&mut app.ctx, &mut driving);
             let profile = Profile::load(&path).unwrap();
             assert!(profile.achievements.iter().any(|id| id == "first_pickup"));
+            if attempt != "clean" {
+                assert_eq!(
+                    previous,
+                    ["careful_table", "careful_prairie"]
+                        .map(|key| profile.achievement_stats.get(key).cloned()),
+                    "{origin} {attempt}"
+                );
+            }
             for &id in milestone {
                 assert_eq!(
                     profile
@@ -1172,11 +1210,136 @@ fn careful_portfolios_survive_settlement_and_reload_with_retired_badges() {
                         .iter()
                         .filter(|a| a.as_str() == id)
                         .count(),
-                    usize::from(tickets == 0),
-                    "{id}, {origin}, tickets {tickets}"
+                    usize::from(matches!(attempt, "clean" | "repeat")),
+                    "{id}, {origin}, {attempt}"
                 );
             }
             app.ctx.profile = Some(profile);
         }
     }
+    let queued = offline_journal(&journal_path).items();
+    let ledger = freight_fate::account_achievements::AccountAchievements::load(
+        &app.data_dir.path().join("data"),
+    );
+    for id in ["cold_summit", "farm_to_table", "prairie_triangle"] {
+        assert!(ledger.earned_at(id).is_some(), "{id}");
+        let entries: Vec<_> = queued
+            .iter()
+            .filter(|item| item.payload["achievementKey"] == id)
+            .collect();
+        assert_eq!(entries.len(), 1, "{id}");
+        let badge = achievement_by_id(id).unwrap();
+        assert_eq!(entries[0].payload["name"], badge.name);
+        assert_eq!(entries[0].payload["description"], badge.description);
+    }
+}
+
+#[test]
+fn share_the_wheel_requires_a_paid_clean_team_delivery() {
+    use ff_core::models::co_driver::{co_driver, PairingReason};
+    use freight_fate::states::driving_team::{TeamDrive, TeamMode};
+    let mut app = TestApp::new();
+    let path = app.data_dir.path().join("team-journal.json");
+    app.ctx.services.journal = offline_journal(&path);
+    app.ctx.profile = Some(Profile::named_in("Relay", "Chicago"));
+    let job = an_unlocked_job(&app, 0);
+    for (miles, late, damage, tickets, newly_earned) in [
+        (0.0, false, 0.0, 0, false),
+        (0.25, false, 0.0, 0, false),
+        (10.0, true, 0.0, 0, false),
+        (10.0, false, 0.01, 0, false),
+        (10.0, false, 0.0, 1, false),
+        (10.0, false, 0.0, 0, true),
+        (10.0, false, 0.0, 0, false),
+    ] {
+        let profile = app.ctx.profile.as_mut().unwrap();
+        let save = profile.path();
+        profile.current_city.clone_from(&job.origin);
+        let had = earned(&app, "share_the_wheel");
+        let mut d = a_finished_delivery(&mut app, job.clone());
+        d.team = Some(TeamDrive::new(
+            co_driver("lou").unwrap(),
+            PairingReason::Meridian,
+        ));
+        d.hand_wheel_to_co_driver(&mut app.ctx, TeamMode::SleepThrough);
+        d.trip.last_moved_mi = miles;
+        d.update_team_hours(&mut app.ctx, 10.0);
+        assert!(d.take_wheel_back(&mut app.ctx).is_some());
+        if late {
+            d.trip.game_minutes = job.deadline_game_h * 60.0 + 1.0;
+        }
+        d.trip.truck.cargo_damage_pct = damage;
+        d.speeding_tickets = tickets;
+        let arrival = ArrivalState::new(&mut app.ctx, &mut d);
+        assert_eq!(
+            arrival.summary_parts.join(" ").contains("Share the Wheel"),
+            newly_earned
+        );
+        let restored = Profile::load(&save).unwrap();
+        assert_eq!(
+            restored
+                .achievements
+                .iter()
+                .filter(|id| *id == "share_the_wheel")
+                .count(),
+            usize::from(had || newly_earned)
+        );
+        app.ctx.profile = Some(restored);
+    }
+    assert!(app
+        .ctx
+        .account_achievements
+        .earned_at("share_the_wheel")
+        .is_some());
+    assert_eq!(
+        offline_journal(&path)
+            .items()
+            .iter()
+            .filter(|item| item.payload["achievementKey"] == "share_the_wheel")
+            .count(),
+        1
+    );
+}
+
+#[test]
+#[cfg_attr(
+    not(feature = "slow-tests"),
+    ignore = "drives a refrigerated mountain delivery"
+)]
+fn cold_summit_is_read_at_the_end_of_a_mountain_drive() {
+    use freight_fate::playtest::harness::{PlaytestHarness, RouteSetup};
+    let mut harness = PlaytestHarness::new();
+    harness.start_route(
+        "denver_co_us",
+        "silverthorne_co_us",
+        RouteSetup {
+            cargo: "food".into(),
+            ..RouteSetup::seeded(6)
+        },
+    );
+    let result = harness.drive_delivery_to_completion();
+    assert_eq!(result.deliveries, 1);
+    assert_eq!(result.remaining_miles, 0.0);
+    let text = harness.read_settlement_lines().transcript_text();
+    assert!(text.contains("Cold on the Mountain"), "{text}");
+}
+
+#[test]
+fn share_the_wheel_excludes_a_team_load_that_pays_nothing() {
+    use ff_core::models::business::INDEPENDENT_AUTHORITY;
+    use freight_fate::states::driving_team::TeamMode;
+    let mut app = TestApp::new();
+    let mut profile = Profile::named_in("No Pay", "Chicago");
+    profile.business_status = INDEPENDENT_AUTHORITY.into();
+    app.ctx.profile = Some(profile);
+    let mut job = an_unlocked_job(&app, 0);
+    job.pay = 0.0;
+    let mut d = a_finished_delivery(&mut app, job);
+    d.hand_wheel_to_co_driver(&mut app.ctx, TeamMode::SleepThrough);
+    d.trip.last_moved_mi = 10.0;
+    d.update_team_hours(&mut app.ctx, 10.0);
+    assert!(d.take_wheel_back(&mut app.ctx).is_some());
+    let arrival = ArrivalState::new(&mut app.ctx, &mut d);
+    assert!(arrival.team_note.is_some());
+    assert!(!earned(&app, "share_the_wheel"));
 }

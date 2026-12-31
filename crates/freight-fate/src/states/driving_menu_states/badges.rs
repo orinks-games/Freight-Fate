@@ -679,7 +679,8 @@ pub(crate) fn award_arrival_achievements(
         destination: &dest,
         mountain: route.legs.iter().any(|leg| leg.terrain == "mountain"),
         on_time,
-        team_miles: state.team_miles,
+        // Payroll ignores very short stints. Solo credit requires all the miles.
+        team_miles: d.team.as_ref().map_or(0.0, |team| team.co_driver_mi),
         cargo_damage_pct: d.trip.truck.cargo_damage_pct,
         speeding_tickets,
     };
@@ -692,6 +693,13 @@ pub(crate) fn award_arrival_achievements(
     // their own.
     if state.team_miles > 0.0 {
         ids.retain(|id| !DRIVER_FEATS.contains(&id.as_str()));
+        if state.team_share_paid
+            && on_time
+            && d.trip.truck.cargo_damage_pct == 0.0
+            && speeding_tickets == 0
+        {
+            push(&mut ids, "share_the_wheel");
+        }
         if let Some(badge) = d
             .team
             .as_ref()
