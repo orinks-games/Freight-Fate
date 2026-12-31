@@ -409,13 +409,29 @@ came out with every leg unchanged.
   (fra:765743N, the I-35 frontage under the bridge its list names, which
   lies over the node); Laredo to San Antonio (fra:764341D); Muskogee to
   Fort Smith (fra:434513Y). Baton Rouge (fra:302924P) stays off by the
-  motorway rule: I-10 lies within 150 m of its node.
-- Only a tagged way is separated (director, 2026-12-31). A way the line
+  motorway rule: I-10 lies within 150 m of its node. Kapuskasing's city
+  point lies on the mill's private road, 580 m south of Highway 11, so
+  the four legs from it start across the yard track (tc:7566); the
+  private-way rule keeps that crossing from stopping the truck.
+- An unjoined way says nothing (director, 2026-12-31). A way the line
   follows that crosses the track with no shared node, and no `bridge`,
-  `tunnel` or `layer` tag, says nothing: the map often leaves a level
-  crossing unjoined. At Terrace (tc:14496) the Yellowhead Highway misses
-  the Skeena Subdivision's level crossing node by 21 m, and Transport
-  Canada lists the crossing at grade.
+  `tunnel` or `layer` tag, says nothing where it crosses within 30 m of
+  a level crossing node on that track (the reach of a place): the map
+  often leaves a level crossing unjoined. At Terrace (tc:14496) the
+  Yellowhead Highway misses the Skeena Subdivision's level crossing node
+  by 21 m, and Transport Canada lists the crossing at grade. Farther
+  from any node, such a way stays separated.
+- A private way is never the leg's road (director, 2026-12-31). A way
+  the line follows that is tagged `access=private` or `access=no` counts
+  neither as the road the line follows nor as the road through the node,
+  unless `motor_vehicle` or `hgv` opens it (`yes`, `designated`,
+  `destination`). Only the followed way is tested: Dothan's node
+  (fra:733686N) is also on public Museum Avenue, and it blocks.
+- A row that names a ramp ("Off Ramp - Hwy 15") loses its place to a row
+  on the carriageway, unless the leg's line follows a ramp way there
+  (Moncton, tc:49386 and tc:779262).
+- A Transport Canada row with no count takes its line's median of the
+  rows that have one, labelled derived (Huron Central, tc:49129).
 - City track runs no simulated trains (director, 2026-12-31). The
   simulation has no light rail vehicle, so a record whose track the map
   tags `railway=light_rail`, `tram` or `subway` is stored with the

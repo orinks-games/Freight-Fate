@@ -34852,8 +34852,8 @@
         "rail": {
           "beside": [
             "4 5.1 left 1669 | narn:497003 freight tracks=2 day=0 night=0 trains=derived mph=10 speed=derived op=CSXT | 4.16 gates sounded; 4.21 gates sounded; 4.33 gates sounded; 4.47 gates sounded; 4.55 gates sounded; 4.65 gates sounded; 4.69 gates sounded; 4.75 gates sounded",
-            "7.5 8 left 2568 | narn:737831 freight tracks=1 day=1 night=1 trains=assumed mph=15 speed=derived op=ETL",
-            "13.75 14.3 left 2497 | narn:736219 freight tracks=1 day=4.5 night=4.5 trains=assumed mph=35 speed=derived op=CPKC"
+            "7.5 8 left 2568 | narn:737831 freight tracks=1 day=1 night=1 trains=derived mph=15 speed=derived split=assumed op=ETL",
+            "13.75 14.3 left 2497 | narn:736219 freight tracks=1 day=4.5 night=4.5 trains=derived mph=35 speed=derived split=assumed op=CPKC"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"

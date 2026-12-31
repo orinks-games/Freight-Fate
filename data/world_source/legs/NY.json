@@ -39656,8 +39656,8 @@
             "0.45 1.95 left 119 | narn:383166 passenger_only tracks=1 day=3 night=3 trains=derived mph=60 speed=derived passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared op=CSXT",
             "2 3.8 right 61 | narn:383166 passenger_only tracks=1 day=3 night=3 trains=derived mph=60 speed=derived passenger=6 passenger_kind=read split=assumed traffic_conflict=narn_shared op=CSXT",
             "4.15 4.65 right 1988 | narn:383368 passenger_only tracks=1 day=3 night=3 trains=derived mph=60 speed=derived passenger=6 passenger_kind=read traffic_conflict=narn_shared op=CSXT",
-            "27.35 28.1 right 921 | narn:749662 freight tracks=1 day=6 night=6 trains=assumed mph=15 speed=derived op=CN",
-            "28.3 28.85 right 2049 | narn:749661 freight tracks=1 day=6 night=6 trains=assumed mph=40 speed=derived op=CN | 28.69 lights unknown"
+            "27.35 28.1 right 921 | narn:749662 freight tracks=1 day=6 night=6 trains=derived mph=15 speed=derived split=assumed op=CN",
+            "28.3 28.85 right 2049 | narn:749661 freight tracks=1 day=6 night=6 trains=derived mph=40 speed=derived split=assumed op=CN | 28.69 lights unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -100563,8 +100563,8 @@
             "13.24 fra:249147S under 66.9 narn:376409 shared tracks=1 day=2 night=1 trains=read mph=60 speed=read passenger=2 passenger_kind=read op=CPKC"
           ],
           "beside": [
-            "49.75 50.85 left 1193 | narn:758404 freight tracks=1 day=1 night=1 trains=assumed mph=40 speed=derived op=CPKC | 49.81 lights unknown",
-            "53.7 54.85 left 1555 | narn:763619 freight tracks=1 day=1 night=1 trains=assumed mph=40 speed=derived op=CPKC | 53.83 gates unknown"
+            "49.75 50.85 left 1193 | narn:758404 freight tracks=1 day=1 night=1 trains=derived mph=40 speed=derived split=assumed op=CPKC | 49.81 lights unknown",
+            "53.7 54.85 left 1555 | narn:763619 freight tracks=1 day=1 night=1 trains=derived mph=40 speed=derived split=assumed op=CPKC | 53.83 gates unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -131682,7 +131682,7 @@
           "beside": [
             "0.95 1.55 left 2011 | narn:383036 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSXT",
             "2.15 2.9 right 1930 | narn:389585 freight tracks=1 day=0 night=0 trains=derived mph=40 speed=derived op=CSXT",
-            "50.55 57.25 right 228 | narn:751496 freight tracks=2 day=20 night=20 trains=assumed mph=100 speed=derived op=CN | 51.62 gates unknown; 56.43 gates unknown"
+            "50.55 57.25 right 228 | narn:751496 freight tracks=2 day=20 night=20 trains=derived mph=100 speed=derived split=assumed op=CN | 51.62 gates unknown; 56.43 gates unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"

@@ -412,6 +412,33 @@ pub struct NearRoad {
     /// `bridge`, `tunnel` or `layer` where the way's tags lift it off or
     /// sink it under the ground, else empty.
     pub level: String,
+    /// The way's `access`, `motor_vehicle` and `hgv` tags, as
+    /// `key=value` joined by `;`, where any is set (READ).
+    pub access: String,
+}
+
+impl NearRoad {
+    /// The way is closed to the public: `access=private` or `access=no`,
+    /// unless `motor_vehicle` or `hgv` opens it (`yes`, `designated`,
+    /// `destination`). Such a way the leg's line follows is never the
+    /// leg's road (director, 2026-12-31, Kapuskasing tc:7566: the city
+    /// point lies on the mill's private road, which crosses the yard
+    /// track).
+    pub fn private(&self) -> bool {
+        closed(&self.access)
+    }
+}
+
+/// Whether `access` tags written as [`NearRoad::access`] close a way.
+pub fn closed(access: &str) -> bool {
+    let get = |key: &str| {
+        access
+            .split(';')
+            .find_map(|kv| kv.strip_prefix(key).and_then(|v| v.strip_prefix('=')))
+            .unwrap_or_default()
+    };
+    let opens = |v: &str| matches!(v, "yes" | "designated" | "destination");
+    matches!(get("access"), "private" | "no") && !opens(get("motor_vehicle")) && !opens(get("hgv"))
 }
 
 /// Every road way in the cut's `roads-near.osm.pbf`: the ways within a
@@ -461,6 +488,14 @@ pub fn read_near_roads(dir: &Path) -> Result<Option<Vec<NearRoad>>> {
         } else {
             ""
         };
+        let access = ["access", "motor_vehicle", "hgv"]
+            .iter()
+            .filter_map(|k| {
+                let v = tag(k);
+                (!v.is_empty()).then(|| format!("{k}={v}"))
+            })
+            .collect::<Vec<_>>()
+            .join(";");
         if pts.len() >= 2 {
             out.push(NearRoad {
                 road: [tag("ref"), tag("name")],
@@ -469,6 +504,7 @@ pub fn read_near_roads(dir: &Path) -> Result<Option<Vec<NearRoad>>> {
                 id: w.id,
                 nodes: w.refs.clone(),
                 level: level.to_string(),
+                access,
             });
         }
     }
