@@ -1352,7 +1352,10 @@ fn test_progress_summary_mentions_highway() {
     trip.position_mi = 25.0;
     let state_text = trip.progress_summary(true);
     assert!(state_text.contains("Next state line"), "{state_text}");
-    assert!(state_text.contains("Illinois into Indiana"), "{state_text}");
+    assert!(
+        state_text.ends_with("Crossing into Indiana on I-65 south of Hammond."),
+        "{state_text}"
+    );
 }
 
 #[test]
