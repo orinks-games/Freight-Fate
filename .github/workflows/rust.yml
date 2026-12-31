@@ -215,7 +215,7 @@ jobs:
       # pass PRISM_LIB_DIR so build.rs skips CMake/MSVC on a hit.
       - name: Restore prebuilt prism-sys library
         id: prism-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ runner.temp }}/prism-lib
           key: prism-lib-clippy-${{ runner.os }}-${{ steps.rust-setup.outputs.msvc-ver }}-${{ hashFiles('vendor/prism-sys/**', 'rust-toolchain.toml') }}
@@ -253,7 +253,7 @@ jobs:
 
       - name: Save prebuilt prism-sys library
         if: steps.prism-cache.outputs.cache-hit != 'true' && steps.prism-stage.outputs.staged == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ runner.temp }}/prism-lib
           key: prism-lib-clippy-${{ runner.os }}-${{ steps.rust-setup.outputs.msvc-ver }}-${{ hashFiles('vendor/prism-sys/**', 'rust-toolchain.toml') }}
