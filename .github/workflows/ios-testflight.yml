@@ -111,7 +111,7 @@ jobs:
     outputs:
       build: ${{ steps.tag.outputs.build }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           # A push walks its commits for the tags and lists the files they
           # change, which needs commits and trees but no file contents; a
@@ -179,7 +179,7 @@ jobs:
       TESTERS: ${{ github.event_name == 'push' && 'internal' || inputs.testers }}
       HEARKEN_CLI_REV: a28ffe95bc38c4680bc26010d522c79f2794d69d
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Show and guard the commit being built
         shell: bash

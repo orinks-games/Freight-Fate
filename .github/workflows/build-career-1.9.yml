@@ -77,7 +77,7 @@ jobs:
       # came from, not from the branch it is about to build, so a branch
       # cannot change how its own channel is resolved. Only the action is
       # checked out; the career checkout below replaces it.
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         if: github.event_name != 'push'
         with:
           ref: ${{ github.workflow_sha }}
@@ -102,7 +102,7 @@ jobs:
       # tags and commits come down, file contents only for what the tooling
       # builds from and reads. Cloning every past world-data file took over
       # a minute. Git fetches an old file on demand when the notes need one.
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.CAREER_BRANCH }}
           fetch-depth: 0
@@ -278,7 +278,7 @@ jobs:
       CARGO_TERM_COLOR: always
       RUST_BACKTRACE: "1"
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.prepare.outputs.commit_sha }}
 
@@ -365,7 +365,7 @@ jobs:
       # that, and building SDL2 in is what keeps sdl2-compat/SDL3 out.
       CMAKE_POLICY_VERSION_MINIMUM: "3.5"
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.prepare.outputs.commit_sha }}
 
@@ -522,7 +522,7 @@ jobs:
       # CMake 3.22, where this is a no-op, but the image updates.
       CMAKE_POLICY_VERSION_MINIMUM: "3.5"
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.prepare.outputs.commit_sha }}
 
@@ -659,7 +659,7 @@ jobs:
       RUST_BACKTRACE: "1"
       CMAKE_POLICY_VERSION_MINIMUM: "3.5"
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.prepare.outputs.commit_sha }}
 
@@ -790,7 +790,7 @@ jobs:
     steps: &publish_steps
       # History for the release notes, plus what the notes, the translation
       # kit and the version read; blobless and sparse, as in Prepare.
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.prepare.outputs.commit_sha }}
           fetch-depth: 0
@@ -972,7 +972,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.prepare.outputs.commit_sha }}
           sparse-checkout: .github/scripts
