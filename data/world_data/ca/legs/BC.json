@@ -956,7 +956,37 @@
             "lanes": 2,
             "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-11: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           }
-        ]
+        ],
+        "rail": {
+          "crossings": [
+            {
+              "at_mi": 8.41,
+              "id": "fra:084930P",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 150.6,
+              "road": "CO67240 / E BADGER RD",
+              "line": "narn:307019 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read op=BNSF",
+              "matched": "name E BADGER RD, the road the leg's archived line follows here for 160 m (road_followed)"
+            },
+            {
+              "at_mi": 10.55,
+              "id": "fra:396886S",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 101.8,
+              "road": "FAP546 / WA-546",
+              "line": "narn:528600 freight tracks=1 day=0 night=0 trains=read mph=10 speed=read op=BNSF",
+              "matched": "ref ST-546"
+            }
+          ],
+          "beside": [
+            "5.25 8.4 right 186 | narn:307500 freight tracks=2 day=1 night=0 trains=derived mph=10 speed=derived op=BNSF | 5.4 passive sounded; 5.57 passive sounded; 5.58 passive sounded; 5.9 gates sounded; 5.9 lights sounded; 6.28 gates sounded; 7.19 gates sounded",
+            "8.45 9.45 left 1308 | narn:307019 freight tracks=1 day=1 night=0 trains=derived mph=10 speed=derived op=BNSF"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
       "border_crossing": {
@@ -22713,7 +22743,32 @@
             "name": "Bonner County",
             "source": "Derived: the archived route geometry sampled every 0.1 mi against the U.S. Census Bureau TIGER/Line 2021 county boundaries (public domain); a county line is placed by bisection between samples."
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "50.7 fra:915768A under 143.4 narn:300088 freight tracks=1 day=4 night=3 trains=read mph=20 speed=read op=UP",
+            "79.85 fra:662587T under 47 narn:302071 freight tracks=1 day=4 night=3 trains=read mph=25 speed=read op=UP",
+            "80.37 fra:058685V under 42.4 narn:301807 shared tracks=1 day=3 night=2 trains=read mph=50 speed=read passenger=2 passenger_kind=derived op=BNSF",
+            "90.63 fra:662664R under 145.5 narn:323888 freight tracks=1 day=4 night=3 trains=read mph=35 speed=read op=UP",
+            "90.68 fra:065935X under 145.2 narn:302075 shared tracks=1 day=10 night=10 trains=read mph=70 speed=read passenger=2 passenger_kind=read op=BNSF",
+            "103 fra:058713W under 28.8 narn:300750 shared tracks=1 day=12 night=12 trains=read mph=79 speed=read passenger=2 passenger_kind=read op=BNSF",
+            "111.71 fra:662546N over 30.4 narn:318851 freight tracks=1 day=4 night=3 trains=read mph=49 speed=read op=UP",
+            "112.29 fra:058822A over 119.8 narn:300953 freight tracks=1 day=7 night=6 trains=read mph=35 speed=read traffic_conflict=narn_shared op=BNSF"
+          ],
+          "beside": [
+            "50.8 52.8 left 342 | narn:300088 freight tracks=1 day=4 night=3 trains=derived mph=35 speed=derived op=UP | 51.66 passive sounded",
+            "79.05 79.8 left 450 | narn:302071 freight tracks=1 day=4 night=3 trains=derived mph=25 speed=derived op=UP | 79.19 gates sounded",
+            "81.1 83.85 right 1185 | narn:534250 shared tracks=1 day=12 night=11 trains=derived mph=45 speed=derived passenger=2 passenger_kind=read op=BNSF | 82.44 gates sounded",
+            "88.75 90.5 right 308 | narn:323888 freight tracks=1 day=4 night=3 trains=derived mph=35 speed=derived op=UP | 89.12 passive sounded; 89.43 passive sounded; 90.31 passive sounded",
+            "91.1 91.95 left 1262 | narn:302076 shared tracks=1 day=12 night=11 trains=derived mph=70 speed=derived passenger=2 passenger_kind=read op=BNSF | 91.4 passive sounded",
+            "93.4 93.9 left 1398 | narn:302076 shared tracks=1 day=12 night=11 trains=derived mph=70 speed=derived passenger=2 passenger_kind=read op=BNSF",
+            "94.2 103 left 82 | narn:300750 shared tracks=1 day=12 night=12 trains=derived mph=79 speed=derived passenger=2 passenger_kind=read op=BNSF | 94.21 passive sounded; 95.92 passive sounded; 97.21 gates sounded; 101.36 gates sounded",
+            "103.05 108.75 right 616 | narn:534218 shared tracks=1 day=12 night=12 trains=derived mph=79 speed=derived passenger=2 passenger_kind=read op=BNSF | 103.51 lights sounded; 104.42 passive sounded; 105.27 passive sounded; 105.82 passive sounded; 107.28 passive sounded; 108.66 passive sounded",
+            "112.4 113 left 1461 | narn:300962 freight tracks=2 day=12 night=11 trains=derived mph=50 speed=derived op=BNSF"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
       "border_crossing": {
@@ -95701,7 +95756,43 @@
             "lanes": 1,
             "source": "Read: FHWA Highway Performance Monitoring System (HPMS) AADT, national ArcGIS Living Atlas layer hpms_v2_view, AADT for 2020. Sections running the road's way within 120 m of the leg's archived road (a counting station within 150 m covers halfway to the next one) on the leg's own route numbers; median of each 5-mile window, rounded to the nearest 500, lone dips between agreeing neighbours carried across. Lanes each way from the leg's own lane record. Accessed 2026-12-09: https://www.fhwa.dot.gov/policyinformation/hpms.cfm"
           }
-        ]
+        ],
+        "rail": {
+          "separations": [
+            "28.93 fra:096342R under 107 narn:307023 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=read op=CSCD",
+            "49.3 fra:096293W under 30.2 narn:307644 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=read op=CSCD",
+            "78.91 fra:096260J over 36.2 narn:307574 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=read op=CSCD",
+            "80.04 fra:096256U over 162 narn:307595 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=read op=CSCD",
+            "100.88 fra:974705F under 40.4 narn:307721 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=read op=CSCD",
+            "142.67 fra:065822S under 90.5 narn:307922 freight tracks=1 day=6 night=5 trains=derived mph=45 speed=read split=assumed traffic_conflict=narn_shared op=BNSF"
+          ],
+          "beside": [
+            "8 8.8 left 1672 | narn:307966 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD | 8.7 gates sounded",
+            "9.25 28.4 right 124 | narn:306934 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD | 18.2 gates sounded; 24.21 gates sounded; 24.7 gates sounded",
+            "40.45 41.55 left 2361 | narn:307594 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD | 40.62 passive sounded",
+            "42.2 44.8 left 2361 | narn:307594 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD",
+            "48.1 49.2 left 1009 | narn:307644 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD",
+            "49.65 59.7 right 267 | narn:306784 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD | 52.3 lights sounded",
+            "59.75 60.55 left 69 | narn:306784 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD",
+            "60.6 62.2 right 628 | narn:307183 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD | 61 lights sounded",
+            "62.5 66.15 right 2129 | narn:307183 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD",
+            "69.1 70.7 right 2204 | narn:307012 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD",
+            "74.7 76.75 right 1408 | narn:307012 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD",
+            "77.05 78.8 left 439 | narn:307574 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD | 78.17 passive sounded",
+            "79.05 80 right 476 | narn:307574 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD | 79.36 gates sounded",
+            "80.05 84.55 left 110 | narn:307595 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD | 80.48 passive sounded",
+            "84.6 88.2 left 407 | narn:307838 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD | 85.57 lights sounded; 85.85 gates sounded",
+            "90.05 97.25 left 321 | narn:307721 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD | 90.68 passive sounded; 93.43 lights sounded",
+            "97.75 100.8 left 691 | narn:307721 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD",
+            "101.6 104.3 right 84 | narn:307721 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD",
+            "104.85 112.75 right 1581 | narn:306377 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD | 105.79 gates sounded; 105.96 gates sounded; 106.95 passive sounded; 111.04 passive sounded",
+            "121.7 122.95 right 2160 | narn:306313 freight tracks=1 day=0 night=0 trains=derived mph=25 speed=derived op=CSCD | 122.4 passive sounded",
+            "141.25 142.35 right 1662 | narn:323749 shared tracks=1 day=3 night=3 trains=derived mph=35 speed=derived passenger=2 passenger_kind=read op=BNSF",
+            "142.95 143.9 right 913 | narn:323749 shared tracks=1 day=3 night=3 trains=derived mph=35 speed=derived passenger=2 passenger_kind=read op=BNSF"
+          ],
+          "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-SK,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
+          "source": "rail-layer; see meta rail_layer_bake.source"
+        }
       },
       "source": "Career 2.0 western Canada corridor (canada-network.md corridor 1), first pass built 2026-11-22 with cargo tools over the OpenStreetMap planet file of 2026-11-16.",
       "border_crossing": {
