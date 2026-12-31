@@ -1773,6 +1773,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 87.75,
+              "id": "fra:757851P",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 66.3,
+              "road": "US 167 / EVALGELINE THRUWAY",
+              "line": "narn:434860 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=LDRR",
+              "matched": "by the map: its level crossing, 34 m from the row and 0 m from the leg's line, is on LA 182/Northwest Evangeline Thruway; road_text_disagrees: no text: the row's road is US 167 / EVALGELINE THRUWAY, the leg is on I-49, ST-182"
+            }
+          ],
           "separations": [
             "2.62 fra:973931B under 27 narn:433805 freight tracks=1 day=5 night=4 trains=derived mph=10 speed=read op=UP",
             "5.38 fra:440216U under 111.1 narn:433047 freight tracks=1 day=6 night=6 trains=read mph=60 speed=read op=UP",
@@ -4490,8 +4502,7 @@
               "angle_deg": 114.2,
               "road": "US 165 / HIGHWAY 165",
               "line": "narn:435170 out_of_use tracks=1 day=0 night=0 trains=read mph=10 speed=read conflict=osm_way_13415433_railway_abandoned op=UP",
-              "matched": "ref US-165",
-              "conflict": "motorway_at_grade"
+              "matched": "ref US-165"
             }
           ],
           "separations": [
@@ -7590,6 +7601,16 @@
         ],
         "rail": {
           "crossings": [
+            {
+              "at_mi": 47.31,
+              "id": "fra:295934A",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 93.4,
+              "road": "LA 167 / LA 167",
+              "line": "narn:435233 freight tracks=1 day=1 night=0 trains=read mph=10 speed=read op=LAS",
+              "matched": "by the map: its level crossing, 16 m from the row and 0 m from the leg's line, is on US 167/; road_text_disagrees: no text: the row's road is LA 167 / LA 167, the leg is on US-167"
+            },
             {
               "at_mi": 74.81,
               "id": "fra:597860V",
@@ -29566,6 +29587,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.3,
+              "id": "fra:757851P",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 67.6,
+              "road": "US 167 / EVALGELINE THRUWAY",
+              "line": "narn:434860 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=LDRR",
+              "matched": "by the map: its level crossing, 25 m from the row and 0 m from the leg's line, is on LA 182/Northeast Evangeline Thruway; road_text_disagrees: no text: the row's road is US 167 / EVALGELINE THRUWAY, the leg is on I-10, US-90, ST-182"
+            }
+          ],
           "separations": [
             "0.45 fra:767761T over 90 narn:435046 shared tracks=1 day=3 night=2 trains=read mph=25 speed=read passenger=2 passenger_kind=read op=BNSF",
             "39.16 fra:447059C under 60.5 narn:435257 freight tracks=2 day=8 night=7 trains=read mph=60 speed=derived op=UP",
@@ -35919,6 +35952,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 1.3,
+              "id": "fra:757851P",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 67.6,
+              "road": "US 167 / EVALGELINE THRUWAY",
+              "line": "narn:434860 freight tracks=1 day=1 night=1 trains=read mph=10 speed=read op=LDRR",
+              "matched": "by the map: its level crossing, 25 m from the row and 0 m from the leg's line, is on LA 182/Northeast Evangeline Thruway; road_text_disagrees: no text: the row's road is US 167 / EVALGELINE THRUWAY, the leg is on I-10, US-90, ST-182"
+            }
+          ],
           "separations": [
             "0.45 fra:767761T over 90 narn:435046 shared tracks=1 day=3 night=2 trains=read mph=25 speed=read passenger=2 passenger_kind=read op=BNSF",
             "38.65 fra:447059C under 60.4 narn:435257 freight tracks=2 day=8 night=7 trains=read mph=60 speed=derived op=UP",
@@ -62500,8 +62545,7 @@
               "angle_deg": 90.0,
               "road": "US 167 / TRENTON STREET",
               "line": "narn:446970 freight tracks=1 day=7 night=6 trains=read mph=59 speed=read op=CPKC",
-              "matched": "ref US-167, the road the leg's archived line follows here for 105 m (road_followed)",
-              "conflict": "motorway_at_grade"
+              "matched": "ref US-167, the road the leg's archived line follows here for 105 m (road_followed)"
             }
           ],
           "separations": [

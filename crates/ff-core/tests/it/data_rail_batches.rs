@@ -622,3 +622,54 @@ fn batch_5_springdale_us_412_blocks() {
     assert_eq!(c.line.trains_day + c.line.trains_night, 2.0);
     assert_eq!(c.line.operator, "AM");
 }
+
+/// Review of cface055. A listed way speaks for the leg's road only where
+/// it lies at the crossing: Vicksburg to Jackson's lane run names the
+/// I-20 bridge for two miles, but the line runs on US 51, South State
+/// Street, across the CN, and the truck stops there.
+#[test]
+fn a_way_list_run_that_does_not_reach_the_crossing_says_nothing() {
+    let r = rail("vicksburg_ms_us", "jackson_ms_us");
+    let c = r
+        .crossings
+        .iter()
+        .find(|c| c.id == "fra:310027P")
+        .expect("fra:310027P");
+    assert!(c.line.trains_day + c.line.trains_night > 0.0, "{c:?}");
+}
+
+/// Review of cface055. Madison to Chicago crosses the track on John Nolen
+/// Drive at the node the line runs over, not at the row's own node on the
+/// other carriageway, 19 m off.
+#[test]
+fn the_node_the_line_crosses_is_the_rows_node() {
+    let r = rail("madison_wi_us", "chicago_il_us");
+    let c = r
+        .crossings
+        .iter()
+        .find(|c| c.id == "fra:391714S")
+        .expect("fra:391714S");
+    assert!((c.at_mi - 2.83).abs() < 0.1, "{c:?}");
+}
+
+/// I-10 passes over Missouri Avenue in El Paso. The leg's lane run names
+/// another way of I-10 there, so the motorway reads by its route number:
+/// the row that names I-10 never stops the truck on the freeway.
+#[test]
+fn a_freeway_over_a_street_crossing_never_stops_the_truck() {
+    let r = rail("el_paso_tx_us", "van_horn_tx_us");
+    assert!(!r.crossings.iter().any(|c| c.id == "fra:741614F"));
+}
+
+/// The Cumbres and Toltec runs heritage passenger trains: its one row that
+/// states Freight lies on a spur in Antonito, so US 285 there never stops
+/// the truck for it.
+#[test]
+fn the_cumbres_and_toltec_never_blocks() {
+    let r = rail("alamosa_co_us", "santa_fe_nm_us");
+    assert!(r
+        .crossings
+        .iter()
+        .filter(|c| c.id == "fra:844975W" || c.line.operator == "CTSR")
+        .all(|c| c.line.trains_day + c.line.trains_night == 0.0));
+}

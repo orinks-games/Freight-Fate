@@ -49930,6 +49930,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 44.83,
+              "id": "fra:185240T",
+              "warning": "gates",
+              "horn": "sounded",
+              "angle_deg": 120.7,
+              "road": "TH 52 / USTH 52",
+              "line": "narn:518103 freight tracks=1 day=2 night=0 trains=read mph=10 speed=read op=CVRC",
+              "matched": "by the map: its level crossing, 16 m from the row and 11 m from the leg's line, is on US 52/Senator Jim Metzen Memorial Highway; road_text_disagrees: no text: the row's road is TH 52 / USTH 52, the leg is on US-52"
+            }
+          ],
           "separations": [
             "61.65 fra:920236G under 87.7 narn:517838 freight tracks=1 day=3 night=2 trains=derived mph=10 speed=read op=UP",
             "64.93 fra:876419F under 73.1 narn:512395 freight tracks=1 day=3 night=2 trains=read mph=40 speed=read op=UP",

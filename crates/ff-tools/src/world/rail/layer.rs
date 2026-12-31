@@ -441,7 +441,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
         results.insert(id.clone(), match_leg_with(&index, &route, &at, across));
         routes.insert(id, route);
     }
-    drop(near_index);
+    // The listed ways alone, to tell where the list lies at a crossing.
+    let motorway_index = near_index.as_ref().map(|i| i.only_highway("motorway"));
+    let near_index = near_index.map(|i| i.only(&|w| tags.contains_key(&w)));
     // The second source for whether trains run: OpenStreetMap's railway
     // tag where each record's track was looked at.
     let mut readings = match &cut {
@@ -502,6 +504,32 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 roads.sort();
                 roads.dedup();
                 readings.level_node_roads.insert(k.clone(), roads);
+                if let Some(index) = &near_index {
+                    let mut listed: Vec<i64> = near
+                        .iter()
+                        .filter_map(|n| c.node(*n))
+                        .flat_map(|at| index.ways_near(at, osm_state::LISTED_AT_M))
+                        .filter(|w| tags.contains_key(w))
+                        .collect();
+                    listed.sort_unstable();
+                    listed.dedup();
+                    if !listed.is_empty() {
+                        readings.level_node_listed.insert(k.clone(), listed);
+                    }
+                }
+                if let Some(index) = &motorway_index {
+                    let mut refs: Vec<String> = near
+                        .iter()
+                        .filter_map(|n| c.node(*n))
+                        .flat_map(|at| index.near(at, osm_state::LISTED_AT_M))
+                        .flat_map(|i| osm_state::motorway_ref(&index.road(i).road[0]))
+                        .collect();
+                    refs.sort();
+                    refs.dedup();
+                    if !refs.is_empty() {
+                        readings.level_node_motorways.insert(k.clone(), refs);
+                    }
+                }
                 let reach = osm_state::NODE_WAY_REACH_M;
                 let mut ways: Vec<osm_state::NodeWays> = near
                     .iter()
@@ -617,6 +645,11 @@ pub fn main(argv: &[String]) -> Result<i32> {
                     .cloned()
                     .unwrap_or_default()
             },
+            &|mi, nodes| {
+                routes
+                    .get(&id)
+                    .and_then(|r| super::stops::own_node(r, mi, nodes))
+            },
         );
         // The motorway rule (director, 2026-12-30): where the leg's way is
         // a motorway, a crossing blocks only if its level crossing node lies
@@ -664,9 +697,29 @@ pub fn main(argv: &[String]) -> Result<i32> {
                     );
                 }
             }
+            // A listed way speaks for the road only where it lies at the
+            // crossing (director, 2026-12-31): the list is one way per run
+            // of equal lanes, so elsewhere it is a gap.
+            let at_crossing = readings
+                .level_node_listed
+                .get(&osm_state::key(c.line.probe))
+                .map_or(&[][..], |w| &w[..]);
+            let near_motorways = readings
+                .level_node_motorways
+                .get(&osm_state::key(c.line.probe))
+                .map_or(&[][..], |w| &w[..]);
+            let here_way = |w: i64| {
+                at_crossing.contains(&w)
+                    || tags.get(&w).is_some_and(|t| {
+                        t.highway == "motorway"
+                            && osm_state::motorway_ref(&t.reference)
+                                .iter()
+                                .any(|r| near_motorways.contains(r))
+                    })
+            };
             let motorway = marked
                 .iter()
-                .any(|w| w.3 && w.0 <= c.at_mi && c.at_mi <= w.1);
+                .any(|w| w.3 && w.0 <= c.at_mi && c.at_mi <= w.1 && here_way(w.2));
             if !motorway {
                 continue;
             }
@@ -676,7 +729,9 @@ pub fn main(argv: &[String]) -> Result<i32> {
             // the node's road the leg's (Baton Rouge, fra:302924P, South
             // Boulevard under the I-10 bridge).
             let listed = leg_roads.get(&id).map(|(hw, ways, cps, canada, _)| {
-                road_at(hw, ways, cps, &tags, canada, &[], c.at_mi)
+                let here: Vec<(f64, f64, i64)> =
+                    ways.iter().filter(|w| here_way(w.2)).copied().collect();
+                road_at(hw, &here, cps, &tags, canada, &[], c.at_mi)
             });
             let shared = listed.as_ref().is_some_and(|at| {
                 node_roads.iter().any(|r| {

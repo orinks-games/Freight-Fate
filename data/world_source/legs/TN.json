@@ -2823,6 +2823,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 24.85,
+              "id": "fra:841441U",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 118.6,
+              "road": "city street / BUFFALO",
+              "line": "narn:482005 freight tracks=1 day=2 night=0 trains=read mph=5 speed=read op=ETRY",
+              "matched": "by the map: its level crossing, 55 m from the row and 0 m from the leg's line, is on /Buffalo Street, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is city street / BUFFALO, the leg is on US-11 E"
+            }
+          ],
           "separations": [
             "24.13 fra:734494A under 82.4 narn:484193 freight tracks=1 day=3 night=4 trains=read mph=60 speed=read op=NS"
           ],
@@ -27798,6 +27810,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 5.49,
+              "id": "fra:349044T",
+              "warning": "lights",
+              "horn": "sounded",
+              "angle_deg": 32.1,
+              "road": "SR 42 / MAIN ST",
+              "line": "narn:458643 freight tracks=1 day=1 night=0 trains=read mph=20 speed=read op=NERR",
+              "matched": "by the map: its level crossing, 21 m from the row and 0 m from the leg's line, is on /East Main Street, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is SR 42 / MAIN ST, the leg is on ST-111"
+            }
+          ],
           "separations": [
             "92.92 fra:841784B under 131.2 narn:477470 freight tracks=2 day=16 night=15 trains=read mph=60 speed=read op=NS",
             "93.32 fra:946078J under 64.9 narn:478905 freight tracks=1 day=0 night=0 trains=derived mph=10 speed=read op=NS",
@@ -49380,6 +49404,18 @@
           }
         },
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.16,
+              "id": "fra:841441U",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 65.4,
+              "road": "city street / BUFFALO",
+              "line": "narn:482005 freight tracks=1 day=2 night=0 trains=read mph=5 speed=read op=ETRY",
+              "matched": "by the map: its level crossing, 55 m from the row and 0 m from the leg's line, is on /Buffalo Street, the road the leg's archived line follows here for 110 m (road_followed); road_text_disagrees: no text: the row's road is city street / BUFFALO, the leg is on I-26"
+            }
+          ],
           "separations": [
             "0.65 fra:900481F under 99.6 narn:482012 freight tracks=1 day=6 night=6 trains=read mph=10 speed=read op=ETRY",
             "1.66 fra:900480Y under 59.8 narn:482013 freight tracks=1 day=6 night=6 trains=read mph=10 speed=read op=ETRY",
@@ -50649,6 +50685,16 @@
         ],
         "rail": {
           "crossings": [
+            {
+              "at_mi": 0.16,
+              "id": "fra:841441U",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 65.2,
+              "road": "city street / BUFFALO",
+              "line": "narn:482005 freight tracks=1 day=2 night=0 trains=read mph=5 speed=read op=ETRY",
+              "matched": "by the map: its level crossing, 55 m from the row and 0 m from the leg's line, is on /Buffalo Street, the road the leg's archived line follows here for 110 m (road_followed); road_text_disagrees: no text: the row's road is city street / BUFFALO, the leg is on US-23"
+            },
             {
               "at_mi": 0.78,
               "id": "fra:908517N",
@@ -54370,6 +54416,18 @@
           }
         ],
         "rail": {
+          "crossings": [
+            {
+              "at_mi": 0.15,
+              "id": "fra:841441U",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 65.3,
+              "road": "city street / BUFFALO",
+              "line": "narn:482005 freight tracks=1 day=2 night=0 trains=read mph=5 speed=read op=ETRY",
+              "matched": "by the map: its level crossing, 55 m from the row and 0 m from the leg's line, is on /Buffalo Street, the road the leg's archived line follows here for 110 m (road_followed); road_text_disagrees: no text: the row's road is city street / BUFFALO, the leg is on US-421"
+            }
+          ],
           "separations": [
             "0.65 fra:900481F under 99.5 narn:482012 freight tracks=1 day=6 night=6 trains=read mph=10 speed=read op=ETRY",
             "1.91 fra:244053Y over 116.2 narn:482013 freight tracks=1 day=6 night=6 trains=read mph=10 speed=read op=ETRY",
@@ -57516,6 +57574,16 @@
         },
         "rail": {
           "crossings": [
+            {
+              "at_mi": 0.15,
+              "id": "fra:841441U",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 65.1,
+              "road": "city street / BUFFALO",
+              "line": "narn:482005 freight tracks=1 day=2 night=0 trains=read mph=5 speed=read op=ETRY",
+              "matched": "by the map: its level crossing, 55 m from the row and 0 m from the leg's line, is on /Buffalo Street, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is city street / BUFFALO, the leg is on I-81"
+            },
             {
               "at_mi": 0.45,
               "id": "fra:731183N",
@@ -97068,6 +97136,16 @@
               "road": "SR-91 / W MAIN ST",
               "line": "narn:482104 freight tracks=1 day=3 night=5 trains=read mph=60 speed=read op=NS",
               "matched": "ref ST-91"
+            },
+            {
+              "at_mi": 60.84,
+              "id": "fra:841441U",
+              "warning": "passive",
+              "horn": "sounded",
+              "angle_deg": 118.8,
+              "road": "city street / BUFFALO",
+              "line": "narn:482005 freight tracks=1 day=2 night=0 trains=read mph=5 speed=read op=ETRY",
+              "matched": "by the map: its level crossing, 55 m from the row and 0 m from the leg's line, is on /Buffalo Street, the road the leg's archived line follows here for 205 m (road_followed); road_text_disagrees: no text: the row's road is city street / BUFFALO, the leg is on US-11 E, ST-91"
             }
           ],
           "separations": [
