@@ -11,6 +11,8 @@
 use ff_core::speech_pacing::SpeechCategory;
 use freight_fate::app::testing::TestApp;
 use freight_fate::app::SayEvent;
+use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
+use freight_fate::states::driving::DrivingState;
 use hearken::speech::EventPriority;
 
 const COLLISION: &str = "Collision! Damage 14 percent. Cruise off.";
@@ -201,7 +203,6 @@ fn load(app: &mut TestApp) {
 fn gps_maneuver_beats_or_interrupts_cargo_on_both_voice_types() {
     use ff_core::sim::trip_models::{NavigationCue, TripEvent, TripEventData, TripEventKind};
     use ff_core::speech_text::SpokenMessage;
-    use freight_fate::playtest::harness::{PlaytestHarness, StartDelivery};
     for reporting in [false, true] {
         for rate in [13., 6.5] {
             for after in [false, true] {
@@ -393,4 +394,116 @@ fn busy_report_outlasts_the_estimate_and_quiet_retires_cargo() {
             if busy { 2 } else { 1 }
         );
     }
+}
+
+/// Let the actual hazard deadline hit the truck. Keep impact speed and
+/// fragility fixed so two different jobs can produce identical cargo speech.
+fn impact(h: &mut PlaytestHarness) {
+    h.with_drive(|d, ctx| {
+        ctx.settings.automatic_emergency_braking = false;
+        d.tutorial = None;
+        d.trip.truck.cargo_fragility = 1.6;
+        d.trip.truck.velocity_mps = 30.;
+        d.hazard_deadline = Some(0.01);
+        let before = d.trip.truck.damage_pct;
+        d.update_hazard(ctx, 0.02);
+        assert!(d.trip.truck.damage_pct > before);
+        d.update_cargo_condition(ctx, 0.02);
+        // Staying on the same rung must not generate a second report.
+        d.update_cargo_condition(ctx, 0.02);
+    });
+}
+
+#[test]
+fn identical_damage_is_news_on_the_next_load() {
+    let mut h = PlaytestHarness::new();
+    let clock = h.app.fake_pacer_clock();
+    h.start_delivery(StartDelivery::named("Two loads"));
+    h.app.ctx.settings.sapi_events = true;
+    let mut reports = Vec::new();
+    for delivery in 0..2 {
+        if delivery == 1 {
+            h.app
+                .ctx
+                .event_pacer
+                .note_spoken("Still active", Some("other"));
+            h.settle_delivery_after_segment();
+            h.select_menu_item_starting("Continue to ");
+            h.depart_from_terminal(StartDelivery::default());
+            assert!(h
+                .app
+                .ctx
+                .event_pacer
+                .is_repeat("Still active", Some("other"), false, None));
+        }
+        assert_eq!(
+            h.app
+                .ctx
+                .profile
+                .as_ref()
+                .expect("career")
+                .career
+                .deliveries,
+            delivery
+        );
+        assert_eq!(h.read_drive(|d| d.trip.truck.cargo_damage_pct), 0.);
+        h.clear_speech();
+        clock.advance(500.);
+        impact(&mut h);
+        for _ in 0..3 {
+            clock.advance(40.);
+            h.app.ctx.update_event_voice_report();
+        }
+        let lines = h.app.event_lines();
+        assert_eq!(lines.len(), 2, "delivery {delivery}: {lines:?}");
+        assert!(lines[0].starts_with("Collision!"));
+        assert!(lines[1].contains("shifted hard"));
+        reports.push(lines[1].clone());
+    }
+    assert_eq!(reports[0], reports[1]);
+
+    // Neither returning to the wheel nor restoring this same load is a
+    // new delivery. Get past the short text-only repeat window first.
+    clock.advance(500.);
+    h.with_drive(|d, ctx| {
+        ctx.pause_event_speech();
+        ctx.resume_event_speech();
+        d.enter_drive(ctx);
+        assert!(ctx
+            .event_pacer
+            .is_repeat(&reports[1], Some("cargo_condition"), false, None));
+        let saved = d.snapshot(ctx);
+        let mut resumed = DrivingState::from_snapshot(ctx, &saved).expect("resume delivery");
+        resumed.enter_drive(ctx);
+        assert_eq!(resumed.cargo_cue_at, d.cargo_cue_at);
+        assert!(ctx
+            .event_pacer
+            .is_repeat(&reports[1], Some("cargo_condition"), false, None));
+    });
+}
+
+#[test]
+fn another_impact_replaces_the_interrupted_condition_on_the_same_load() {
+    let mut h = PlaytestHarness::new();
+    let clock = h.app.fake_pacer_clock();
+    h.start_delivery(StartDelivery::named("Same load"));
+    h.app.ctx.settings.sapi_events = true;
+    h.clear_speech();
+    clock.advance(500.);
+    impact(&mut h);
+    clock.advance(4.);
+    h.app.ctx.update_event_voice_report();
+    clock.advance(1.);
+    impact(&mut h);
+    for _ in 0..3 {
+        clock.advance(40.);
+        h.app.ctx.update_event_voice_report();
+    }
+    let lines = h.app.event_lines();
+    assert_eq!(lines.len(), 4, "{lines:?}");
+    assert!(lines[0].starts_with("Collision!"));
+    assert!(lines[1].contains("damaged, 32 percent"));
+    assert!(lines[2].starts_with("Collision!"));
+    assert!(lines[3].contains("ruined, 64 percent"));
+    assert_eq!(h.app.ctx.held_event_count(), 0);
 }

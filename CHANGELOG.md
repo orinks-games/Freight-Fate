@@ -230,7 +230,7 @@
 ### Fixed
 
 - **Holding Right now steers into an open exit lane even during a right bend.**
-- **After a collision, you hear the damage total before a waiting turn.** If an urgent direction interrupts the cargo report, the report starts over.
+- **After a collision, you hear the damage total before a waiting turn.** If an urgent direction interrupts the cargo report, the report starts over. You also hear damage to a new load even if it matches the last load’s damage.
 - **Changing lanes in time avoids a sudden lane closure even when the next lane opens after the warning.** (#1135)
 - **Scrolling the message log while driving now interrupts the previous line, and Control silences speech when no screen reader is running.**
 - **The engine no longer revs back up during the last automatic downshift of a hard stop.**
