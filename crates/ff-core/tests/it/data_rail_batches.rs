@@ -652,6 +652,28 @@ fn the_node_the_line_crosses_is_the_rows_node() {
     assert!((c.at_mi - 2.83).abs() < 0.1, "{c:?}");
 }
 
+/// Review of a00ea350. A node linked to a row by the stop rule must lie
+/// on the row's own track and on a road the row names. Clovis to Lubbock:
+/// US 84 bridges the track, and the line's chord passes a frontage road's
+/// node. Childress: the node is on a spur 106 m off the BNSF main.
+/// Elkhart: the line drives South Main Street, so the Main Street row
+/// blocks and the Middlebury Street row does not.
+#[test]
+fn a_linked_node_must_be_on_the_rows_track_and_road() {
+    let r = rail("clovis_nm_us", "lubbock_tx_us");
+    assert!(!r.crossings.iter().any(|c| c.id == "fra:900281W"));
+    let r = rail("childress_tx_us", "clarendon_tx_us");
+    assert!(!r.crossings.iter().any(|c| c.id == "fra:276675P"));
+    let r = rail("fort_wayne_in_us", "elkhart_in_us");
+    assert!(!r.crossings.iter().any(|c| c.id == "fra:522662S"));
+    let c = r
+        .crossings
+        .iter()
+        .find(|c| c.id == "fra:522506F")
+        .expect("fra:522506F");
+    assert!(c.line.trains_day + c.line.trains_night > 0.0, "{c:?}");
+}
+
 /// I-10 passes over Missouri Avenue in El Paso. The leg's lane run names
 /// another way of I-10 there, so the motorway reads by its route number:
 /// the row that names I-10 never stops the truck on the freeway.

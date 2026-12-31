@@ -358,6 +358,7 @@ mod tests {
             cross_at: (0.0, 0.0),
             near_road: Vec::new(),
             near_road_mi: Vec::new(),
+            track_line: Vec::new(),
         }
     }
 
