@@ -173,7 +173,7 @@ fn stopped_crossing_matches_sound_in_both_directions() {
             if dir > 0. {
                 match tick {
                     1 => frame(&sim, "idle", false),
-                    16 => {
+                    18 => {
                         assert_eq!(down, 0.5);
                         frame(&sim, "warning", false)
                     }
@@ -192,8 +192,11 @@ fn stopped_crossing_matches_sound_in_both_directions() {
             }
             sim.scene.take_events();
         }
-        use CrossingSignal::*;
-        assert_eq!(phases, [Idle, Warning, Occupied, Clearing, Idle]);
+        use CrossingSignal::{Clearing, Idle, Occupied};
+        assert_eq!(
+            phases,
+            [Idle, CrossingSignal::Warning, Occupied, Clearing, Idle]
+        );
     }
 }
 
@@ -386,4 +389,25 @@ fn muted_drive_capture_leaves_warning_and_audio_intact() {
     }
     assert!(saw);
     assert_eq!(rig.said("Train at the crossing."), 1);
+}
+
+#[test]
+fn narrow_parallel_offsets_stay_off_both_carriageways() {
+    let geom = Geom::new(&screens::showcase().lanes);
+    for left in [true, false] {
+        let mut sim = staged("rail_beside", Warning::Passive);
+        sim.rail.beside[0].offset_ft = 7.;
+        sim.rail.beside[0].left = left;
+        for item in capture(&sim, 10.) {
+            let Item::Bed { a, b, .. } = item else {
+                panic!("unexpected device beside road")
+            };
+            let u = track_origin(&geom, a, b) + a.r;
+            assert!(if left {
+                u + 5. < geom.left_outer()
+            } else {
+                u - 5. > geom.right_outer()
+            });
+        }
+    }
 }

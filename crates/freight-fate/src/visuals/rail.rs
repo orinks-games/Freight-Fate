@@ -54,7 +54,20 @@ pub(super) enum Item {
     Bridge(f32),
 }
 impl Item {
-    pub(super) fn depth(&self) -> f32 {
+    // Paint after the band containing the nearest corner. Otherwise the next
+    // strip of ground erases half a diagonal sleeper. Approach masts sit
+    // in front of the car crossing their line of sight, even at a skew.
+    pub(super) fn paint_at(&self) -> f32 {
+        match *self {
+            Self::Bed { a, b, .. } => a.s.min(b.s) - 5.,
+            Self::Car { a, b, .. } => a.s.min(b.s) - 5.1,
+            Self::Mast { s, .. } => s - 48.,
+            Self::Bridge(s) => s - 20.,
+            Self::Stop(s) => s - 1.,
+        }
+    }
+
+    fn depth(&self) -> f32 {
         match *self {
             Self::Bed { a, b, .. } => (a.s + b.s) * 0.5,
             Self::Car { a, b, .. } => a.s.min(b.s) - 0.1,
@@ -99,14 +112,14 @@ pub(super) fn capture(sim: &RailSim, pos: f64) -> Vec<Item> {
             500.,
         );
         let state = sim.crossings.get(i).copied().unwrap_or_default();
-        // No mechanical angle is exported. Use six seconds each way from the
-        // gate events, including the entire simulated clearing interval.
-        let t = (state.in_state_s / CLEAR_S).clamp(0., 1.) as f32;
+        // No mechanical angle is exported. Lower for the seven seconds in
+        // train-sound-manifest.json. Rise by the end of simulated clearing.
+        let progress = |seconds: f64| (state.in_state_s / seconds).clamp(0., 1.) as f32;
         let down = match state.signal {
             CrossingSignal::Idle => 0.,
-            CrossingSignal::Warning => t,
+            CrossingSignal::Warning => progress(7.),
             CrossingSignal::Occupied => 1.,
-            CrossingSignal::Clearing => 1. - t,
+            CrossingSignal::Clearing => 1. - progress(CLEAR_S),
         };
         let flash = (state.signal.active() && c.warning != Warning::Passive)
             .then_some(state.active_s % 1. < 0.5);
@@ -249,6 +262,21 @@ fn centre(g: &Geom) -> f32 {
     (g.left_outer() + g.right_outer()) * 0.5
 }
 
+// Some median parallel offsets are smaller than the rendered road's
+// half width. Keep the entire ten-foot body off the pavement in that
+// case, with the same lateral correction for sleepers, cars and props.
+fn track_origin(g: &Geom, a: Point, b: Point) -> f32 {
+    let origin = centre(g);
+    if a.r != b.r || a.r == 0. {
+        return origin;
+    }
+    if a.r < 0. {
+        origin.min(g.left_outer() - 6. - a.r)
+    } else {
+        origin.max(g.right_outer() + 6. - a.r)
+    }
+}
+
 pub(super) fn intersects(items: &[Item], g: &Geom, prop: Prop) -> bool {
     items.iter().any(|item| {
         let Item::Bed { a, b, .. } = *item else {
@@ -257,7 +285,7 @@ pub(super) fn intersects(items: &[Item], g: &Geom, prop: Prop) -> bool {
         if (prop.s - a.s).abs() > 44. {
             return false;
         }
-        let (x, y) = (prop.s - a.s, prop.u - centre(g) - a.r);
+        let (x, y) = (prop.s - a.s, prop.u - track_origin(g, a, b) - a.r);
         let (ds, dr) = (b.s - a.s, b.r - a.r);
         let t = ((x * ds + y * dr) / (ds * ds + dr * dr).max(0.01)).clamp(0., 1.);
         (x - t * ds).hypot(y - t * dr) < 18.
@@ -358,19 +386,20 @@ pub(super) fn draw(p: &mut Painter, f: &RoadFrame, item: &Item) {
             if warning != Warning::Gates {
                 return;
             }
-            let angle = (1. - down) * 1.48;
-            let reach = (g.left_edge() - u).abs().min(48.);
+            let (sin, cos) = ((1. - down) * std::f32::consts::FRAC_PI_2).sin_cos();
+            let reach = ((g.left_edge() - u).abs() - 3.4).clamp(5., 48.);
             let dir = if left { 1. } else { -1. };
             let arm = |i: i32| {
                 let r = i as f32 * reach / 12.;
-                at(dir * (1. + r * angle.cos()), 4. + r * angle.sin())
+                at(dir * (3.4 + r * cos), 4. + r * sin)
             };
-            p.line(arm(0), arm(12), k * 1.15, lit(DARK));
+            p.line(at(0., 4.), arm(0), k * 0.8, lit(STEEL));
+            p.line(arm(0), arm(12), k * 1.4, lit(DARK));
             for i in 0..12 {
                 p.line(
                     arm(i),
                     arm(i + 1),
-                    k * 0.83,
+                    k * 1.08,
                     reflective(if i % 2 == 0 { RED } else { WHITE }),
                 );
             }
@@ -386,7 +415,7 @@ pub(super) fn draw(p: &mut Painter, f: &RoadFrame, item: &Item) {
                 f.cam
                     .project(
                         a.s + ds * t - dr * r / len,
-                        centre(g) + a.r + dr * t + ds * r / len,
+                        track_origin(g, a, b) + a.r + dr * t + ds * r / len,
                         height,
                     )
                     .map(|v| (v.0, v.1))
@@ -456,12 +485,12 @@ fn car(p: &mut Painter, f: &RoadFrame, a: Point, b: Point, h: f32, index: u32, k
         f.cam
             .project(
                 v.s - dr * r / len,
-                centre(&f.geom) + v.r + ds * r / len,
+                track_origin(&f.geom, a, b) + v.r + ds * r / len,
                 h + height,
             )
             .map(|v| (v.0, v.1))
     };
-    let side = if dr * (a.s + 157.) - ds * (centre(&f.geom) + a.r - f.truck_u) > 0. {
+    let side = if dr * (a.s + 157.) - ds * (track_origin(&f.geom, a, b) + a.r - f.truck_u) > 0. {
         5.
     } else {
         -5.
@@ -483,7 +512,13 @@ fn car(p: &mut Painter, f: &RoadFrame, a: Point, b: Point, h: f32, index: u32, k
         pts: [tl, tr, br, bl],
         dist: z,
     };
-    let lit = |c| f.light.lit(c, z);
+    // Let the truck's low beams catch the broad side of a nearby car.
+    let lit = |c: Rgba| {
+        let beam = (1. - (z - 150.).max(0.) / 200.).max(0.) * f.light.night * 0.26;
+        f.light
+            .lit(c, z)
+            .mix(f.light.lamp(c, z), beam * (1. - f.light.fog_amount(z)))
+    };
     let loco = index < train::row(kind).locos;
     let passenger = kind == Consist::Passenger;
     let paint = if loco {

@@ -264,7 +264,7 @@ pub fn draw(p: &mut Painter, text: &mut Text, f: &RoadFrame) {
         objs.push((prop.s, Obj::Prop(prop)));
     }
     for item in &view.rail {
-        objs.push((item.depth(), Obj::Rail(item)));
+        objs.push((item.paint_at(), Obj::Rail(item)));
     }
     for sign in &view.signs {
         objs.push((sign.ahead_ft, Obj::Sign(sign)));
