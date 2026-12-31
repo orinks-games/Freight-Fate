@@ -628,6 +628,23 @@ pub fn main(argv: &[String]) -> Result<i32> {
                 }),
             }
         }
+        for c in &result.crossings {
+            if c.line.conflict.as_deref() != Some("tc_marked_remove") {
+                continue;
+            }
+            if let Some(row) = result
+                .rows
+                .iter_mut()
+                .find(|r| r.id == c.id && r.verdict == "crossing")
+            {
+                row.verdict = "conflict";
+                row.reason = format!(
+                    "tc_marked_remove: Transport Canada's own Location marks the row for \
+                     removal, so it is stored out of use ({})",
+                    row.reason
+                );
+            }
+        }
         let across = leg_across.get(&id).map_or(&[][..], |p| &p[..]);
         super::weak::settle(
             &id,

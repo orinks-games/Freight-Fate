@@ -266,10 +266,20 @@ pub fn match_leg_with(
             let cdot = (c.region == "US-CO").then(|| {
                 super::roads::cdot_segment_ref(c.road.reference.as_deref().unwrap_or_default())
             });
+            let renamed = |t: &str| {
+                canadian
+                    .then(|| super::roads::current_route(&c.region, t))
+                    .flatten()
+            };
+            let ref_now = renamed(c.road.reference.as_deref().unwrap_or_default());
+            let name_now = renamed(c.road.name.as_deref().unwrap_or_default());
             let (r_ref, r_name) = (
                 cdot.as_deref()
+                    .or(ref_now.as_deref())
                     .unwrap_or(c.road.reference.as_deref().unwrap_or_default()),
-                c.road.name.as_deref().unwrap_or_default(),
+                name_now
+                    .as_deref()
+                    .unwrap_or(c.road.name.as_deref().unwrap_or_default()),
             );
             let fit = if !is_separation {
                 RoadFit::Unnamed

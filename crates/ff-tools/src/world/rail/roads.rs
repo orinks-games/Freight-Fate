@@ -135,6 +135,34 @@ pub fn cdot_segment_ref(text: &str) -> String {
     re.replace_all(text, "$1").into_owned()
 }
 
+/// Provincial routes renumbered since a Transport Canada row was written:
+/// `(region, former number, current number, source)`. READ from each
+/// source.
+pub const FORMER_ROUTES: &[(&str, &str, &str, &str)] = &[(
+    "CA-AB",
+    "794",
+    "44",
+    "Alberta Highway 44: \"The stretch between Highway 16 and Westlock was formerly \
+     Secondary Highway 794\", upgraded to Highway 44 in 1999 \
+     (https://en.wikipedia.org/wiki/Alberta_Highway_44, read 2026-12-31)",
+)];
+
+/// A Transport Canada row's road text with a former route number written
+/// as the current one (Alcomdale, tc:32795, "Hwy 794 Near Alcomdale" on
+/// Highway 44), or `None` where it names none.
+pub fn current_route(region: &str, text: &str) -> Option<String> {
+    let mut out = text.to_string();
+    let mut changed = false;
+    for (_, old, new, _) in FORMER_ROUTES.iter().filter(|f| f.0 == region) {
+        let re = regex::Regex::new(&format!(r"\b{old}\b")).expect("a route number");
+        if re.is_match(&out) {
+            out = re.replace_all(&out, *new).into_owned();
+            changed = true;
+        }
+    }
+    changed.then_some(out)
+}
+
 /// Split into upper-case words, breaking between letters and digits
 /// ("US77" is "US", "77"; "US-83N-23" is "US", "83", "N", "23").
 fn words(text: &str) -> Vec<String> {
