@@ -11,15 +11,15 @@
 //! Held chatter keeps the pacer's 3-second budget; a route line waits up
 //! to 8 seconds; a queued critical line is never dropped and goes after 6
 //! seconds even if the voice never falls quiet, and so does a route line
-//! marked to keep (an exit countdown). Interrupting lines, lines
-//! waiting on a delivery receipt, and every line while the voice cannot
-//! report go straight to the voice, exactly as before.
+//! marked to keep (an exit countdown). Interrupting lines and lines
+//! waiting on a delivery receipt go straight to the voice. Without reports we
+//! use the projection only for the queue around a cargo report.
 
 use ff_core::message_log::MessageCategory;
 
 use crate::speech::{Cut, EventPriority, Protect, Valid};
 
-use super::{Backlog, GameContext, TRANSCRIPT_TARGET};
+use super::{Backlog, GameContext, SpeechCategory, TRANSCRIPT_TARGET};
 
 /// How long an `Important` line may wait before its moment has passed.
 /// Longer than chatter's budget, so a road instruction outlasts a readout
@@ -52,6 +52,8 @@ pub(crate) struct VoiceWatch {
     /// frame from then on: an info readout on the main channel must count
     /// as speech even when no road line is playing.
     answers_for: Option<bool>,
+    /// Only while a keyed load report has the road voice to itself.
+    pub(super) active_cargo: Option<String>,
     /// When the latest report was taken, on the pacer's clock.
     seen_at: f64,
     /// When the last main-channel line went to a voice shared with the
@@ -89,6 +91,14 @@ pub(crate) struct EventLine {
     pub group: Option<&'static str>,
 }
 
+impl EventLine {
+    pub(super) fn precedes_cargo(&self, category: Option<SpeechCategory>) -> bool {
+        self.priority == EventPriority::Critical
+            || (self.priority == EventPriority::Important
+                && category == Some(SpeechCategory::Navigation))
+    }
+}
+
 /// A line held for a quiet voice, and when it was raised.
 pub(crate) struct HeldEvent {
     line: EventLine,
@@ -99,18 +109,70 @@ pub(crate) struct HeldEvent {
 }
 
 impl GameContext {
-    /// Whether this line waits for the voice instead of going now.
+    fn cargo_index(&self) -> Option<usize> {
+        self.held_events
+            .iter()
+            .position(|h| h.line.key.as_deref() == Some("cargo_condition"))
+    }
+
+    /// Never infer quiet from elapsed time over a live busy report.
+    pub(super) fn road_busy(&mut self) -> bool {
+        if self.event_pacer.voice_reporting() {
+            !self.road_voice_quiet()
+        } else {
+            self.event_pacer.busy()
+        }
+    }
+
+    pub(super) fn cargo_playing(&mut self) -> bool {
+        self.voice_watch.active_cargo.is_some() && self.road_busy()
+    }
+
+    /// Keep cargo out of an opaque backend queue where a later turn
+    /// could neither pass it nor interrupt it safely. Keep ordinary lines
+    /// behind it here too, so interrupting cargo cannot purge them.
     pub(super) fn should_hold_event(&mut self, line: &EventLine) -> bool {
-        !line.interrupt
-            && !line.receipt
-            && self.event_pacer.voice_reporting()
-            && (!self.held_events.is_empty() || !self.road_voice_quiet())
+        if line.interrupt || line.receipt {
+            return false;
+        }
+        if self.event_pacer.voice_reporting() {
+            return !self.held_events.is_empty() || !self.road_voice_quiet();
+        }
+        self.cargo_index().is_some()
+            || self.cargo_playing()
+            || (line.key.as_deref() == Some("cargo_condition") && self.event_pacer.busy())
+    }
+
+    /// A turn or emergency cut the load report. Reuse its key so a newer
+    /// condition can replace it, and don't add a second review entry.
+    pub(super) fn restore_cargo(&mut self, text: String) {
+        if self.cargo_index().is_some() {
+            return;
+        }
+        self.note_handed_back(&text);
+        let raised_at = self.event_pacer.now();
+        self.held_events.push_front(HeldEvent {
+            raised_at,
+            readout_s: 0.0,
+            line: EventLine {
+                text,
+                priority: EventPriority::Important,
+                interrupt: false,
+                protect: Protect::Yes,
+                valid: None,
+                key: Some("cargo_condition".into()),
+                receipt: false,
+                review: false,
+                keep: false,
+                group: None,
+            },
+        });
     }
 
     /// Queue a line for the quiet voice. A newer line about the same
     /// condition (the same key or group) replaces the older one, and the
     /// same words already waiting are not held twice.
-    pub(super) fn hold_event(&mut self, line: EventLine) {
+    pub(super) fn hold_event(&mut self, line: EventLine, category: Option<SpeechCategory>) {
         if self
             .held_events
             .iter()
@@ -128,30 +190,47 @@ impl GameContext {
         }
         log::info!(target: TRANSCRIPT_TARGET, "[hold] {}", line.text);
         let raised_at = self.event_pacer.now();
-        self.held_events.push_back(HeldEvent {
-            line,
-            raised_at,
-            readout_s: 0.0,
-        });
+        // While a collision is speaking, a long load report would
+        // outlast a turn's eight-second wait. Put an actionable direction
+        // before the report, keeping the displaced report for the driver.
+        // Advance notices and ordinary status lines keep their places.
+        let index = if line.precedes_cargo(category) {
+            self.cargo_index().unwrap_or(self.held_events.len())
+        } else {
+            self.held_events.len()
+        };
+        self.held_events.insert(
+            index,
+            HeldEvent {
+                line,
+                raised_at,
+                readout_s: 0.0,
+            },
+        );
     }
 
     /// Per-frame: speak the next held line once the voice is quiet.
     ///
-    /// A voice that has stopped reporting gets everything still held, in
-    /// order, the way lines went before holding existed.
+    /// Without reports, drain as before except around a load report.
+    /// There, use projected idle in place of reported quiet so a later
+    /// maneuver can still pass cargo without cutting the damage total.
     pub(super) fn release_held_event(&mut self) {
         if self.held_events.is_empty() {
             return;
         }
-        if !self.event_pacer.voice_reporting() {
+        if self.event_pacer.voice_reporting() {
+            self.drop_stale_held();
+        } else if self.cargo_index().is_some() || self.cargo_playing() {
+            self.held_events
+                .retain(|h| h.line.valid.as_ref().is_none_or(|valid| valid()));
+        } else {
             while let Some(held) = self.held_events.pop_front() {
                 self.deliver_event(held.line, Backlog::FlushIfStale);
             }
             return;
         }
-        self.drop_stale_held();
         self.release_overdue_critical();
-        if !self.road_voice_quiet() {
+        if self.road_busy() {
             return;
         }
         if let Some(index) = self.next_held_index() {
@@ -177,7 +256,10 @@ impl GameContext {
             let waited = now - held.raised_at - held.readout_s;
             let untrue = held.line.valid.as_ref().is_some_and(|valid| !valid());
             let stale = match held.line.priority {
-                _ if held.line.keep => false,
+                // A load condition remains true until the next one
+                // replaces it. Unlike a countdown it needn't force its
+                // way into the voice after six seconds.
+                _ if held.line.keep || held.line.key.as_deref() == Some("cargo_condition") => false,
                 EventPriority::Ambient => waited > ambient_budget,
                 EventPriority::Important => waited > HELD_IMPORTANT_MAX_S,
                 EventPriority::Critical => false,
@@ -282,6 +364,9 @@ impl GameContext {
                 self.event_pacer.observe_voice(report.speaking, age);
             }
         }
+        if !self.cargo_playing() {
+            self.voice_watch.active_cargo = None;
+        }
         self.note_voice_reporting();
         self.excuse_readout_time();
         self.release_held_event();
@@ -312,6 +397,7 @@ impl GameContext {
     /// 2026-11-03: a held line went out the instant Clock was pressed).
     pub(super) fn note_main_said(&mut self) {
         if self.event_voice_shares_main() {
+            self.voice_watch.active_cargo = None;
             self.voice_watch.main_said_at = self.event_pacer.now();
             self.voice_watch.readout_playing = true;
         }
@@ -354,18 +440,21 @@ impl GameContext {
         if group.is_some_and(|group| self.holds_group(group)) {
             return;
         }
-        self.hold_event(EventLine {
-            text,
-            priority,
-            interrupt: false,
-            protect: Protect::Yes,
-            valid: None,
-            key: None,
-            receipt: false,
-            review: false,
-            keep,
-            group,
-        });
+        self.hold_event(
+            EventLine {
+                text,
+                priority,
+                interrupt: false,
+                protect: Protect::Yes,
+                valid: None,
+                key: None,
+                receipt: false,
+                review: false,
+                keep,
+                group,
+            },
+            None,
+        );
     }
 
     /// Remember a kept line handed to the voice (see `hand_back_after_readout`).
