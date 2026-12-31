@@ -1352,7 +1352,10 @@ fn test_progress_summary_mentions_highway() {
     trip.position_mi = 25.0;
     let state_text = trip.progress_summary(true);
     assert!(state_text.contains("Next state line"), "{state_text}");
-    assert!(state_text.contains("Illinois into Indiana"), "{state_text}");
+    assert!(
+        state_text.ends_with("Crossing into Indiana on I-65 south of Hammond."),
+        "{state_text}"
+    );
 }
 
 #[test]
@@ -1383,7 +1386,7 @@ fn test_gps_state_crossing_and_rest_stop_cues_deduplicate() {
     let crossing = trip.update(0.0);
     assert_eq!(
         messages_of(&crossing, TripEventKind::StateCrossing),
-        vec!["Crossing into Indiana near the I-65 state line south of Hammond."]
+        vec!["Crossing into Indiana on I-65 south of Hammond."]
     );
     let again = trip.update(0.0);
     assert!(messages_of(&again, TripEventKind::StateCrossing).is_empty());

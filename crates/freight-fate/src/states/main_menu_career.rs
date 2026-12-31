@@ -42,6 +42,9 @@ pub fn region_menu_name(region: &str) -> String {
     }
 }
 
+pub(super) const TERMINAL_HINT: &str =
+    "Your truck may start at a carrier terminal in another city.";
+
 /// Choose among the carriers that hire in the picked home city.
 ///
 /// The last step of a new career: country, region, then home city, then
@@ -119,6 +122,14 @@ impl CareerStartState {
         // then moves the truck to that carrier terminal.
         let mut profile = Profile::named_in(&name, &self.home_city);
         apply_start_option(&mut profile, option);
+        // Use the actual assignment, including a lease or a start without a terminal.
+        let location = if profile.home_city != profile.current_city {
+            let home = ctx.world.spoken_city(&profile.home_city, None);
+            let city = ctx.world.spoken_city(&profile.current_city, Some(true));
+            format!("Your home is {home}. Your truck starts in {city}. ")
+        } else {
+            String::new()
+        };
         if let Err(e) = profile.save() {
             log::error!("Could not save the profile: {e}");
         }
@@ -141,7 +152,7 @@ impl CareerStartState {
         // harmless because the welcome repeats it; cutting the orinks.net offer
         // left the player being asked a question they never heard. Both states
         // built here queue their announcement behind this line.
-        let message = first_day_orientation_message(ctx, &loaded_over);
+        let message = first_day_orientation_message(ctx, &(loaded_over + &location));
         ctx.say(&message);
         let next = first_state_after_career_creation(ctx);
         ctx.push_shared(next);
@@ -179,7 +190,9 @@ impl Menu for CareerStartState {
         } else {
             "carriers hire"
         };
-        ctx.say(&format!("Career start. {count} {noun} in {place}."));
+        ctx.say(&format!(
+            "Career start. Your home is {place}. {count} {noun} here."
+        ));
         let current = self.current_text(ctx);
         ctx.say_with(current, Say::queued().review(false));
     }
@@ -612,7 +625,8 @@ impl Menu for HomeCityState {
 
     fn announce_entry(&mut self, ctx: &mut GameContext) {
         let region = region_menu_name(&self.region);
-        ctx.say(&format!("{region} home cities."));
+        let heading = format!("{region} home cities.");
+        ctx.say(&[heading.as_str(), TERMINAL_HINT].join(" "));
         let current = self.current_text(ctx);
         ctx.say_with(current, Say::queued().review(false));
     }
@@ -639,8 +653,13 @@ impl Menu for HomeCityState {
             };
             let k = key.clone();
             items.push(
-                MenuItem::new(label, move |s: &mut Self, ctx| s.pick(ctx, &k))
-                    .help(format!("Home in {place}. {count} {noun} here.")),
+                MenuItem::new(label, move |s: &mut Self, ctx| s.pick(ctx, &k)).help(
+                    [
+                        format!("Home in {place}. {count} {noun} here."),
+                        TERMINAL_HINT.to_string(),
+                    ]
+                    .join(" "),
+                ),
             );
         }
         items

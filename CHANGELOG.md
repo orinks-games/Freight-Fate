@@ -6,10 +6,10 @@
 
 - **1.9 careers carry over on your first 2.0 start, and the originals stay playable in 1.9.** Continue picks the one you played last.
 - **1.9 careers the game had set aside carry over too, when they can be recovered.** Their original files stay untouched.
-- **Carried 1.9 Prairie Link drivers now choose a carrier at the terminal.** Stay with Prairie Link or pick another; money, level, trucks and record stay.
-- **Carried 1.9 careers keep the home city their first delivery left from.**
+- **Prairie Link drivers from 1.9 choose a carrier at the terminal.** Stay or switch and keep your money, level, trucks and record.
+- **In careers copied from 1.9, your home city is where you started your first delivery.**
 - **2.0 careers have their own cloud backups, such as Road Star (Career 2).** A 1.9 backup restored in 2.0 becomes a 2.0 career.
-- **A 1.9 Units choice of imperial becomes Automatic in 2.0.** A choice of metric stays metric.
+- **If you used imperial units in 1.9, Units switches to Automatic in 2.0.** Metric stays metric.
 
 ### Highlights
 
@@ -28,7 +28,7 @@
 - **Company drivers can go home between loads,** and any driver can ask dispatch for a destination and take time off there.
 - **Dispatch offers two-load tours, next-morning pickups and loads across the border.**
 - **Live cattle, turnpike doubles and Mexico freight through Laredo are new work.**
-- **The career ladder goes to level 40, with 33 new achievements.**
+- **The career ladder goes to level 40, with 37 new achievements.**
 - **The truck keeps driving while the Tab status menu or the Radio app is open.**
 - **Every Freight Fate radio station is its own download,** and the game download is about 114 megabytes smaller.
 
@@ -43,6 +43,8 @@
 ### Added
 
 - **You now encounter railroad crossings on regular trips.** Stop for passing trains.
+- **Look for 24 new billboards.** Six fictional ads can appear anywhere. The other 18 are local to six cities.
+- **Earn four new achievements** for mountain hauls, food deliveries, a prairie tour and team driving.
 - **Each truck draws on one of eight diesel sounds.** Work trucks have a rougher idle, while highway sleepers sound smoother under load.
 - **Cab switches and knobs sound different from truck to truck.** A sleeper’s bunk softens the reflections you hear in a day cab.
 - **Alt+V cycles through Driver’s seat, Hood and Outside chase.** On a controller, open Pause, Driving commands, Truck, then Cycle audio view.
@@ -138,6 +140,9 @@
 
 ### Changed
 
+- **How to play now walks you through the career choices in order and explains when fatigue returns after coffee.**
+- **When your truck starts at a terminal outside your home city, the first-day briefing names both cities.**
+- **The GPS gives shorter state and province crossing calls.** It says “Turn left now” for an immediate turn and reads “E 4th St” as “East Fourth Street”.
 - **Hood and Outside chase mute driving speech and dashboard cues.** Use Alt+V to cycle back to the driver’s seat.
 - **Engine sound defaults to Truck-specific.** You can still choose Recorded Mack or Classic in Audio settings.
 - **Listening mode starts on Headphones.** In Audio settings, switch to Speakers or Mono and try Test listening mode.
@@ -189,7 +194,7 @@
 - **Learn game sounds now teaches the blind spot chirp, cruise following, curve assistance slowing and the windshield frost and fog sounds.** Windshield is a new group.
 - **The game opens orinks.net pages in your language.** Activation, driver setup and problem report pages follow your language setting.
 - **The manual now covers hours of service, going home and time off in Career 2.0.**
-- **2.0's roads, loads, achievements, ferries, home time and border lines are translated in all eleven languages.**
+- **2.0's roads, loads, achievements, ferries, home time and border lines are translated in all eleven languages.** So are the new engine sound, listening mode, voice pan and sleeper berth lines.
 
 ### Improved
 
@@ -230,7 +235,7 @@
 ### Fixed
 
 - **Holding Right now steers into an open exit lane even during a right bend.**
-- **A road call right after a collision no longer cuts off the collision report.** You hear the damage total in full, then the load's condition.
+- **After a collision, you hear the damage total before a waiting turn.** If an urgent direction interrupts the cargo report, the report starts over. You also hear damage to a new load even if it matches the last load’s damage.
 - **Changing lanes in time avoids a sudden lane closure even when the next lane opens after the warning.** (#1135)
 - **Scrolling the message log while driving now interrupts the previous line, and Control silences speech when no screen reader is running.**
 - **The engine no longer revs back up during the last automatic downshift of a hard stop.**

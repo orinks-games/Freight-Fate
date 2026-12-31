@@ -13,6 +13,56 @@ const HOURS_LINE: &str =
     "Canadian hours rules: 13 hours of driving and 14 on duty in a 16-hour work day.";
 const CUTTER: &str = "Lights behind you. Signal and stop on the shoulder.";
 
+#[test]
+fn a_repeat_crossing_keeps_the_old_history_and_the_new_readout() {
+    use ff_core::achievements::{add_unique_stat, list_stat};
+    use ff_core::sim::trip_models::{TripEvent, TripEventData, TripEventKind};
+    use ff_core::speech_text::SpokenMessage;
+
+    let mut harness = PlaytestHarness::new();
+    harness.start_route(
+        "indianapolis_in_us",
+        "nashville_tn_us",
+        RouteSetup::seeded(2202).cities(&["indianapolis_in_us", "nashville_tn_us"]),
+    );
+    harness.with_drive(|drive, ctx| {
+        let cue = drive
+            .trip
+            .navigation_cues
+            .iter()
+            .find(|cue| cue.key.ends_with(":Kentucky"))
+            .unwrap()
+            .clone();
+        let old = "Crossing into Kentucky near Indiana-Kentucky line on I-65.";
+        let spoken = "Crossing into Kentucky on I-65.";
+        assert_eq!(cue.near_text, spoken);
+        // The welcome sign reads the name between these two delimiters.
+        assert_eq!(
+            cue.text,
+            "crossing from Indiana into Kentucky near Indiana-Kentucky line on I-65"
+        );
+        drive.trip.position_mi = cue.at_mi - 0.1;
+        for imperial in [true, false] {
+            let line = drive.trip.next_navigation_context(imperial);
+            assert!(line.ends_with(spoken), "{line}");
+        }
+        add_unique_stat(ctx.profile.as_mut().unwrap(), "states_crossed", old);
+        let event = TripEvent {
+            kind: TripEventKind::StateCrossing,
+            message: SpokenMessage::new(spoken),
+            data: TripEventData {
+                cue: Some(cue),
+                ..TripEventData::default()
+            },
+        };
+        drive.handle_trip_event(ctx, &event);
+        assert_eq!(
+            list_stat(ctx.profile.as_mut().unwrap(), "states_crossed"),
+            vec![old]
+        );
+    });
+}
+
 fn a_drive() -> PlaytestHarness {
     let mut harness = PlaytestHarness::new();
     harness.start_route(

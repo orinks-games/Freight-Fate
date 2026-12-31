@@ -407,6 +407,14 @@ cleanup](https://doc.rust-lang.org/book/ch21-03-graceful-shutdown-and-cleanup.ht
 - Git hooks: `git config core.hooksPath .githooks` once per clone (cargo fmt
   and the world index check on commit, the changelog gate on push).
 
+### Career backup catalog
+
+After every map, town or achievement change, regenerate the export with
+`cargo run --locked -p ff-core --bin ff-invariants -- crates/ff-core/tests/profile_integrity_invariants.json`.
+Repeat with `--check` appended and commit any changed output. Pair that exact
+Career 2.0 export with the website's `data/freight-fate-profile-invariants-career-2.json`
+before rollout. Keep the 1.9 export separate.
+
 ### Translations
 
 - Spoken text is translated at the speech boundary (`ff_core::l10n`, wired in

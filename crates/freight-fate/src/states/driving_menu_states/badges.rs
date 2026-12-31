@@ -4,6 +4,7 @@
 
 use chrono::{Datelike, Local};
 use ff_core::achievements::career_two::{drive_end_badges, CattleDelivery, DriveEnd};
+use ff_core::achievements::careful::{careful_badges, Delivery};
 use ff_core::achievements::{add_unique_stat, increment_stat, reset_stat};
 use ff_core::data::regions::REGIONS;
 use ff_core::models::border_freight::yard_drop_line;
@@ -673,11 +674,32 @@ pub(crate) fn award_arrival_achievements(
         push(&mut ids, badge);
     }
 
+    let delivery = Delivery {
+        cargo: job.cargo,
+        destination: &dest,
+        mountain: route.legs.iter().any(|leg| leg.terrain == "mountain"),
+        on_time,
+        // Payroll ignores very short stints. Solo credit requires all the miles.
+        team_miles: d.team.as_ref().map_or(0.0, |team| team.co_driver_mi),
+        cargo_damage_pct: d.trip.truck.cargo_damage_pct,
+        speeding_tickets,
+    };
+    for badge in careful_badges(profile_mut_of(ctx), delivery) {
+        push(&mut ids, badge);
+    }
+
     // A team load: the badges for driving the haul yourself are not earned
     // on miles someone else drove, and a surprise co-driver has a badge of
     // their own.
     if state.team_miles > 0.0 {
         ids.retain(|id| !DRIVER_FEATS.contains(&id.as_str()));
+        if state.team_share_paid
+            && on_time
+            && d.trip.truck.cargo_damage_pct == 0.0
+            && speeding_tickets == 0
+        {
+            push(&mut ids, "share_the_wheel");
+        }
         if let Some(badge) = d
             .team
             .as_ref()

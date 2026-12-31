@@ -1007,7 +1007,10 @@ impl Trip {
             spoken_distance(to_distance(ahead, imperial), distance_unit(imperial, false));
         match cue.kind.as_str() {
             "rest_stop" => format!("Next stop in {ahead_text}: {}.", cue.text),
-            "state_crossing" => format!("Next state line in {ahead_text}: {}.", cue.text),
+            "state_crossing" => {
+                let text = cue.near_text.trim_end_matches('.');
+                format!("Next state line in {ahead_text}: {text}.")
+            }
             "maneuver" | "onramp" => format!("Next maneuver in {ahead_text}: {}.", cue.text),
             "checkpoint" => format!("Next place in {ahead_text}: {}.", cue.text),
             "interchange" => format!("Next exit in {ahead_text}: {}.", cue.text),

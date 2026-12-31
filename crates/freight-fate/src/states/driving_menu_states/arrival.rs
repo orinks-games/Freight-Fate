@@ -80,6 +80,8 @@ pub struct ArrivalState {
     pub terminal: ParkedAt,
     /// Miles the co-driver drove on this load; 0 when the player drove it.
     pub(crate) team_miles: f64,
+    /// A team load with no net pay can still log miles but pays no share.
+    pub(crate) team_share_paid: bool,
     /// The road journal's line for a team load.
     pub team_note: Option<String>,
     /// The settlement row for the co-driver's share of the pay.
@@ -132,6 +134,7 @@ impl ArrivalState {
             summary_lines: Vec::new(),
             terminal,
             team_miles: 0.0,
+            team_share_paid: false,
             team_note: None,
             team_line: None,
         };

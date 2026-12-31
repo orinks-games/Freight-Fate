@@ -312,6 +312,11 @@ impl DrivingState {
             return;
         }
         self.entered_once = true;
+        // The event voice outlives a delivery. A new load can take exactly
+        // the same damage as the last one, even down to the spoken percent.
+        if !self.resumed && self.phase == DRIVE_PHASE_DELIVERY && self.trip.truck.cargo_kg > 0.0 {
+            ctx.reset_event_condition("cargo_condition");
+        }
         // A resumed or staged drive starts with every crossing idle, where
         // the truck now is.
         self.reset_trains();

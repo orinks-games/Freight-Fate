@@ -102,7 +102,7 @@ fn assert_state_line_is_authoritative(
         if expected_crossings > 0 {
             let boundary = record
                 .iter()
-                .position(|line| line.contains(&format!("Crossing into {state} near ")))
+                .position(|line| line.contains(&format!("Crossing into {state} on ")))
                 .unwrap_or_else(|| panic!("the mapped boundary was never announced: {record:?}"));
             assert!(boundary < passing, "{record:?}");
             // And it is the SURVEYED wording that reached the player, not a
@@ -110,7 +110,7 @@ fn assert_state_line_is_authoritative(
             assert!(
                 result
                     .transcript_text()
-                    .contains(&format!("Crossing into {state} near ")),
+                    .contains(&format!("Crossing into {state} on ")),
                 "{}",
                 result.transcript_text()
             );

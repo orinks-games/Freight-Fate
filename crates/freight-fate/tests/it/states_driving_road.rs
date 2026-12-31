@@ -1282,6 +1282,7 @@ fn test_the_cargo_rungs_each_warn_once_and_the_highest_wins() {
 fn test_the_coaching_tail_only_rides_the_first_report() {
     let mut app = TestApp::new();
     let mut drive = a_drive(&mut app, "Wrench");
+    let clock = app.fake_pacer_clock();
     app.clear_speech();
 
     drive.trip.truck.cargo_damage_pct = 15.0; // exception
@@ -1295,11 +1296,13 @@ fn test_the_coaching_tail_only_rides_the_first_report() {
     app.clear_speech();
     drive.trip.truck.cargo_damage_pct = 70.0; // straight to refused
     drive.update_cargo_condition(&mut app.ctx, 1.0 / 60.0);
-    // The escalation itself, picked out of the channel: the interrupting
-    // report cut the first one mid-sentence, and the pacer hands a cut line
-    // back to finish rather than dropping it -- so the exception line (tail
-    // and all) is legitimately in the channel again behind this one.
+    // A second report waits for the current one to finish. Drive the
+    // app's speech frame so the escalation reaches the voice.
+    assert_eq!(app.ctx.held_event_count(), 1);
+    clock.advance(30.0);
+    app.ctx.update_event_voice_report();
     let lines = app.event_lines();
+    assert_eq!(lines.len(), 1, "{lines:?}");
     let escalation = lines
         .iter()
         .find(|line| line.contains("The dock will refuse"))

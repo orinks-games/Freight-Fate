@@ -136,7 +136,7 @@ impl ArrivalState {
         ctx.save_profile();
         let summary_head = if job.personal_road_trip {
             format!(
-                "Reached {} in {} hours. It is {}. Parked {}. Take a sleep or time off here \
+                "Reached {} in {} hours. It is {}. Parked {}. Sleep or take time off here \
                  before opening the dispatch board. Fuel {} percent.",
                 job.spoken_destination(),
                 fmt_f(hours, 1),

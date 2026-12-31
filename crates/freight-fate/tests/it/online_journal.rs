@@ -465,3 +465,56 @@ fn test_one_sender_at_a_time_even_when_several_events_ask_at_once() {
         "events were posted more than once"
     );
 }
+
+#[test]
+fn newer_achievements_retry_after_a_catalog_update() {
+    use ff_core::achievements::achievement_by_id;
+    let dir = tempfile::tempdir().unwrap();
+    let path = dir.path().join("outbox.json");
+    let old: SharedTransport = Arc::new(ClosureTransport(
+        |_u: &str, payload: Option<&Value>, _h: &[(String, String)], _m: Option<&str>| {
+            if payload.unwrap()["achievementKey"] == "first_delivery" {
+                Ok(json!({"ok":true}))
+            } else {
+                Err(NetError::http_json(
+                    422,
+                    &json!({"error":"invalid_achievement"}),
+                ))
+            }
+        },
+    ));
+    let outbox = JournalOutbox::with(Some(identity()), true, &path, old, Arc::new(|| 100.0));
+    for id in [
+        "first_delivery",
+        "cold_summit",
+        "farm_to_table",
+        "prairie_triangle",
+        "share_the_wheel",
+    ] {
+        let badge = achievement_by_id(id).unwrap();
+        assert!(queue_achievement(
+            &outbox,
+            id,
+            badge.name,
+            badge.description,
+            123
+        ));
+    }
+    assert_eq!(outbox.flush(), 1);
+    let pending = outbox.items();
+    assert_eq!(pending.len(), 4);
+    assert!(pending
+        .iter()
+        .all(|row| row.attempts == 1 && row.next_attempt_at > 100.0));
+    let due = pending[0].next_attempt_at;
+    let restored = JournalOutbox::with(
+        Some(identity()),
+        true,
+        &path,
+        ok_transport(),
+        Arc::new(move || due),
+    );
+    assert_eq!(restored.flush(), 4);
+    assert_eq!(restored.flush(), 0);
+    assert!(restored.items().is_empty());
+}

@@ -3,11 +3,11 @@
 //! plus the per-tick checks that walk those schedules (the placement half of
 //! `trip.py`).
 
+use super::crossing_words::crossing_call;
 use crate::data::billboard_law::{board_law, jurisdiction, BoardLaw};
 use crate::data::billboards::{corridor_signs, random_billboard, regional_genre_signs, SignAnchor};
 use crate::data::curves::{bend_bank, route_curves, superelevation_at, RouteCurve};
 use crate::data::national_network::city_key_state_country;
-use crate::data::place_article::with_article;
 use crate::data::world_models::{Leg, RouteCheckpoint};
 use crate::pyfmt::{fmt_f, py_str_float};
 use crate::pyrandom::PyRandom;
@@ -210,7 +210,7 @@ impl Trip {
                     let raw = if leg.local_cue.is_empty() {
                         format!("Start on {}.", leg.spoken_highway())
                     } else {
-                        leg.local_cue.clone()
+                        leg.spoken_local_cue()
                     };
                     let text = raw.trim_end_matches('.').to_string();
                     let direction = cue_direction(&text);
@@ -232,7 +232,7 @@ impl Trip {
                     let raw = if leg.local_cue.is_empty() {
                         format!("Turn onto {}.", leg.spoken_highway())
                     } else {
-                        leg.local_cue.clone()
+                        leg.spoken_local_cue()
                     };
                     let text = raw.trim_end_matches('.').to_string();
                     cues.push(
@@ -310,27 +310,13 @@ impl Trip {
                 } else {
                     (&crossing.from_state, &crossing.state)
                 };
-                // A line with no cited place gets the short call; it plays
-                // over the crossing sound.
                 let place = crossing.place.trim();
-                let (label, spoken) = if place.is_empty() {
-                    // Worded as the time-zone line's first sentence, so it
-                    // shares that translation.
-                    let name = with_article(into_state);
-                    (
-                        format!("crossing from {from_state} into {into_state}"),
-                        format!("Crossing into {name}."),
-                    )
+                let label = if place.is_empty() {
+                    format!("crossing from {from_state} into {into_state}")
                 } else {
-                    // `name`, not `into_state`: the catalog translates this
-                    // hole, so "the Northwest Territories" reads in each
-                    // language's own grammar.
-                    let name = with_article(into_state);
-                    (
-                        format!("crossing from {from_state} into {into_state} near {place}"),
-                        format!("Crossing into {name} near {place}."),
-                    )
+                    format!("crossing from {from_state} into {into_state} near {place}")
                 };
+                let spoken = crossing_call(leg, crossing, into_state);
                 cues.push(NavigationCue::new(
                     &format!("state:{i}:{}:{into_state}", py_str_float(crossing.at_mi)),
                     "state_crossing",

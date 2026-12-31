@@ -766,3 +766,65 @@ fn test_the_construction_warning_does_not_shout_brake_now_from_eight_miles() {
         "{message}"
     );
 }
+
+#[test]
+fn new_billboards_respect_the_switch_and_yield_to_navigation_and_hazards() {
+    use ff_core::data::billboards::{BOOKISH_BILLBOARDS, CITY_STORIES};
+    for (enabled, text) in [(true, BOOKISH_BILLBOARDS[0]), (false, CITY_STORIES[0].text)] {
+        let mut app = TestApp::new();
+        let mut d = a_drive(&mut app);
+        app.ctx.settings.chatter_billboards = enabled;
+        app.clear_speech();
+        d.handle_trip_event(
+            &mut app.ctx,
+            &event(
+                TripEventKind::Billboard,
+                &format!("Billboard: {text}"),
+                TripEventData {
+                    category: Some("billboard".into()),
+                    ..Default::default()
+                },
+            ),
+        );
+        assert_eq!(app.event_calls().len(), usize::from(enabled));
+        // An actionable maneuver is Important. An untyped "exit ahead"
+        // hint is ambient and may legitimately age out behind other chatter.
+        let turn = "Take exit 12.";
+        let gps = event(
+            TripEventKind::GpsCue,
+            turn,
+            TripEventData {
+                cue: Some(NavigationCue::new("exit:12", "maneuver", 1.0, turn, "")),
+                ..Default::default()
+            },
+        );
+        assert_eq!(d.event_priority(&gps), EventPriority::Important);
+        d.handle_trip_event(&mut app.ctx, &gps);
+        let calls = app.event_calls();
+        assert!(
+            calls.iter().any(|(line, _)| line.contains(turn)),
+            "{calls:?}"
+        );
+        d.handle_trip_event(
+            &mut app.ctx,
+            &event(
+                TripEventKind::Hazard,
+                "Brake now! Debris.",
+                TripEventData::default(),
+            ),
+        );
+        let calls = app.event_calls();
+        assert!(
+            calls.contains(&("Brake now! Debris.".into(), true)),
+            "{calls:?}"
+        );
+        assert_eq!(
+            calls
+                .iter()
+                .filter(|(line, _)| line.starts_with("Billboard:"))
+                .count(),
+            usize::from(enabled),
+            "{calls:?}"
+        );
+    }
+}

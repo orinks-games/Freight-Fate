@@ -1,14 +1,15 @@
 # Freight Fate on iPhone and iPad
 
-The iOS game is the desktop game. The same Rust states and menus run under
-SDL2's UIKit backend, and speech goes through Prism, which talks to VoiceOver
-when it is running and to the system voice (AVSpeech) when it is not. The
-screen is one full-screen touch area. Each screen has a touch mode (a menu,
-a name field, the wheel, or Practice gestures) that decides what a gesture
-does there: menus move the way VoiceOver does and their gestures press the
-keys the desktop game reads, at the wheel they run driving commands directly, and game controllers
-work exactly as they do on the desktop. The wheel is any drive, a Driving
-School lesson included.
+You can use the whole screen for gestures. What a gesture does depends on
+whether you're in a menu, in a name field, at the wheel or in Practice
+gestures. Menus follow VoiceOver navigation. At the wheel, including in
+Driving School, gestures run driving commands directly. Game controllers
+work as they do on the desktop.
+
+The iOS game runs the desktop game's Rust states and menus through SDL2's
+UIKit backend. Menu gestures send the same key presses the desktop game
+reads. Prism sends speech to VoiceOver when it's running and to the system
+voice (AVSpeech) otherwise.
 
 ## Gestures
 

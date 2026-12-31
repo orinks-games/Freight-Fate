@@ -808,7 +808,7 @@ impl GameContext {
             }
             return;
         }
-        let line = EventLine {
+        let mut line = EventLine {
             text,
             priority,
             interrupt,
@@ -824,8 +824,13 @@ impl GameContext {
             keep,
             group,
         };
+        // Promote only urgent calls competing with a lone load report.
+        // Never cut the collision, a readout or another direction.
+        if !receipt && line.precedes_cargo(category) && self.cargo_playing() {
+            line.interrupt = true;
+        }
         if self.should_hold_event(&line) {
-            self.hold_event(line);
+            self.hold_event(line, category);
             return;
         }
         self.deliver_event(line, Backlog::FlushIfStale);
@@ -847,6 +852,14 @@ impl GameContext {
             group,
         } = line;
         let key = key.as_deref();
+        let cargo_cut = if interrupt && self.cargo_playing() {
+            self.voice_watch.active_cargo.take()
+        } else {
+            None
+        };
+        self.voice_watch.active_cargo =
+            (key == Some("cargo_condition") && !interrupt && !self.road_busy())
+                .then(|| text.clone());
         self.note_road_line_delivered();
         transcript!("[event] {}", text);
         if keep {
@@ -915,6 +928,14 @@ impl GameContext {
         }
         self.engage_speech_duck();
         self.log_mostly_heard_cut();
+        if let Some(cargo) = cargo_cut {
+            // Keep the maneuver itself in the pacer's protection slot.
+            // Do not queue a second copy from the normal cut hand-back.
+            if cut.as_ref().is_some_and(|c| c.0 == cargo) {
+                cut = None;
+            }
+            self.restore_cargo(cargo);
+        }
         if let Some(cut) = cut {
             self.requeue_cut_event(cut);
         }

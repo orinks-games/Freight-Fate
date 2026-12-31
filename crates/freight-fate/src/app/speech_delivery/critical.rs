@@ -49,6 +49,7 @@ impl GameContext {
     /// The voice was purged: whatever critical line it held is gone, or is
     /// handed back and noted again on its way back in.
     pub(super) fn forget_critical_in_voice(&mut self) {
+        self.voice_watch.active_cargo = None;
         self.critical_in_voice_until = 0.0;
     }
 }

@@ -1155,7 +1155,11 @@ fn test_off_the_ramp_carries_the_first_corner_and_hands_speed_control_back() {
     // And the pause is gone: the next frame may hand the streets to the
     // keeper without waiting on a driver who is off the brake.
     assert!(!d.speed_control_paused_at_stop);
-    // "Then turn left now onto North 1st Street" said it: the route's own
+    assert!(
+        !message.contains("Then turn left now") && !message.contains("Then turn right now"),
+        "{message}"
+    );
+    // "Turn left now onto North 1st Street" said it: the route's own
     // call at the corner is not said again on top (agent drive, exit 286A,
     // 2026-09-23).
     if message.contains(" now onto ") {

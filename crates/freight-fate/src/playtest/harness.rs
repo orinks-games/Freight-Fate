@@ -699,8 +699,7 @@ impl PlaytestHarness {
     /// screen that grows a row does not silently move what the harness
     /// presses.
     pub fn start_delivery(&mut self, setup: StartDelivery) -> PlaytestResult {
-        use crate::states::city::{CityMenuState, JobBoardState, RouteSelectState};
-        use crate::states::city_pickup::PickupFacilityState;
+        use crate::states::city::CityMenuState;
         use crate::states::main_menu::MainMenuState;
 
         self.app.push_state(MainMenuState::new());
@@ -725,6 +724,14 @@ impl PlaytestHarness {
             self.state_is::<CityMenuState>(),
             "the new-career flow did not land at the terminal"
         );
+        self.depart_from_terminal(setup)
+    }
+
+    /// Take another job through dispatch and pickup in the current career.
+    pub fn depart_from_terminal(&mut self, setup: StartDelivery) -> PlaytestResult {
+        use crate::states::city::{JobBoardState, RouteSelectState};
+        use crate::states::city_pickup::PickupFacilityState;
+
         if let Some(configure) = setup.configure_profile {
             let profile = self
                 .app
