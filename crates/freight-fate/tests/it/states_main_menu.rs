@@ -932,7 +932,10 @@ fn test_milwaukee_pick_with_northstar_starts_at_the_chicago_terminal() {
         "{briefing}"
     );
     assert!(!briefing.contains("Milwaukee service area"), "{briefing}");
-    assert!(!briefing.to_lowercase().contains("home"), "{briefing}");
+    assert!(
+        briefing.contains("Your home is Milwaukee. Your truck starts in Chicago, Illinois."),
+        "{briefing}"
+    );
 }
 
 #[test]
@@ -984,6 +987,10 @@ fn test_owner_operator_briefing_names_the_lease_terminal() {
         .iter()
         .find(|line| line.contains("First-day briefing"))
         .expect("the briefing was spoken");
+    assert!(
+        briefing.contains("Your home is Milwaukee. Your truck starts in Chicago, Illinois."),
+        "{briefing}"
+    );
     assert!(
         briefing.contains("Lease orientation and your truck are at "),
         "{briefing}"
@@ -1062,6 +1069,7 @@ fn test_a_hire_in_the_terminal_city_hears_no_travel_line() {
         "Northstar Freight Lines",
     );
     assert!(!briefing.contains("paid your travel"), "{briefing}");
+    assert!(!briefing.contains("Your truck starts in"), "{briefing}");
     assert_eq!(app.ctx.profile.as_ref().unwrap().home_city, "chicago_il_us");
 }
 
@@ -1097,9 +1105,9 @@ fn test_carrier_counts_name_distinct_carriers_not_start_rows() {
     app.clear_speech();
     app.push_state(picker);
     assert!(
-        app.main_lines()
-            .iter()
-            .any(|l| l.starts_with("Career start. 11 carriers hire in Milwaukee")),
+        app.main_lines().iter().any(|l| l.starts_with(
+            "Career start. Your home is Milwaukee, Wisconsin. 11 carriers hire here."
+        )),
         "{:?}",
         app.main_lines()
     );

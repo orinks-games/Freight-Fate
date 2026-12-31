@@ -206,7 +206,8 @@ fn test_calgary_is_its_own_row_and_its_help_keeps_the_province() {
     select::<HomeTerminalState>(&mut app, "Alberta");
     assert!(is::<HomeCityState>(&app));
     assert!(
-        app.main_lines().iter().any(|l| l == "Alberta home cities."),
+        app.main_lines().iter().any(|l| l
+            == "Alberta home cities. Your truck may start at a carrier terminal in another city."),
         "{:?}",
         app.main_lines()
     );
@@ -232,4 +233,34 @@ fn test_a_new_career_in_whitehorse_walks_country_territory_city_carrier() {
     key(&mut app, Key::Return);
     let profile = app.ctx.profile.clone().expect("a career was created");
     assert_eq!(profile.home_city, "whitehorse_yt_ca");
+}
+
+#[test]
+fn starting_a_job_out_of_town_keeps_the_picked_home() {
+    let mut app = TestApp::new();
+    let home = "atlantic_city_nj_us";
+    let region = app.ctx.world.cities[home].region.clone();
+    let picker = HomeCityState::new(&app.ctx, "Shore", &region, &[home.to_string()]);
+    app.push_state(picker);
+    assert!(help_of::<HomeCityState>(&app).contains("carrier terminal in another city"));
+    select::<HomeCityState>(&mut app, "Atlantic City");
+    assert!(app
+        .main_lines()
+        .iter()
+        .any(|line| line.contains("Your home is Atlantic City, New Jersey.")));
+    assert!(labels::<CareerStartState>(&app)
+        .iter()
+        .any(|line| line.contains("Truck starts at Androscoggin Freight Hartford terminal.")));
+    app.clear_speech();
+    select::<CareerStartState>(&mut app, "Androscoggin Freight");
+    let lines = app.main_lines();
+    assert!(
+        lines.iter().any(|line| line
+            .contains("Your home is Atlantic City. Your truck starts in Hartford, Connecticut.")),
+        "{lines:?}"
+    );
+    let profile = app.ctx.profile.as_ref().unwrap();
+    assert_eq!(profile.home_city, home);
+    assert_eq!(profile.home_terminal_city, "hartford_ct_us");
+    assert_eq!(profile.current_city, "hartford_ct_us");
 }

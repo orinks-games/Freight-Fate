@@ -55556,6 +55556,10 @@ msgid "No command"
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Your truck may start at a carrier terminal in another city."
+msgstr ""
+
+#: crates/freight-fate/src/states/main_menu_career.rs
 msgid "Career start"
 msgstr ""
 
@@ -55600,6 +55604,23 @@ msgid ""
 "name. Escape goes back to change it."
 msgstr ""
 
+#. placeholders: {home}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Your home is {home}."
+msgstr ""
+
+#. placeholders: {home}, {city}
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Your home is {home}. Your truck starts in {city}. "
+msgstr ""
+
+#. placeholders: {city}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Your truck starts in {city}."
+msgstr ""
+
 #. placeholders: {name}
 #: crates/freight-fate/src/states/main_menu_career.rs
 msgid "Loaded over existing driver named {name}. "
@@ -55618,9 +55639,21 @@ msgstr ""
 msgid "Career start."
 msgstr ""
 
-#. placeholders: {count}, {noun}, {place}
+#. placeholders: {place}, {count}, {noun}
 #: crates/freight-fate/src/states/main_menu_career.rs
-msgid "Career start. {count} {noun} in {place}."
+msgid "Career start. Your home is {place}. {count} {noun} here."
+msgstr ""
+
+#. placeholders: {place}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "Your home is {place}."
+msgstr ""
+
+#. placeholders: {count}, {noun}
+#. one sentence of a longer line
+#: crates/freight-fate/src/states/main_menu_career.rs
+msgid "{count} {noun} here."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_career.rs
@@ -55834,12 +55867,6 @@ msgstr ""
 #. placeholders: {place}, {count}, {noun}
 #: crates/freight-fate/src/states/main_menu_career.rs
 msgid "Home in {place}. {count} {noun} here."
-msgstr ""
-
-#. placeholders: {count}, {noun}
-#. one sentence of a longer line
-#: crates/freight-fate/src/states/main_menu_career.rs
-msgid "{count} {noun} here."
 msgstr ""
 
 #: crates/freight-fate/src/states/main_menu_help.rs

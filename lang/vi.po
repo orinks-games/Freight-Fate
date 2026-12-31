@@ -50103,6 +50103,10 @@ msgstr "Di chuyển xuống"
 msgid "No command"
 msgstr "Không có lệnh"
 
+msgid "Your truck may start at a carrier terminal in another city."
+msgstr ""
+"Xe của bạn có thể xuất phát từ bến của hãng vận tải ở một thành phố khác."
+
 msgid "Career start"
 msgstr "Bắt đầu sự nghiệp"
 
@@ -50148,6 +50152,20 @@ msgstr ""
 "vẫn được giữ nguyên, nên sự nghiệp này cần một tên tài xế khác. Nhấn Escape "
 "để quay lại đổi tên."
 
+#. placeholders: {home}
+#. one sentence of a longer line
+msgid "Your home is {home}."
+msgstr "Bạn sống ở {home}."
+
+#. placeholders: {home}, {city}
+msgid "Your home is {home}. Your truck starts in {city}. "
+msgstr "Bạn sống ở {home}. Xe của bạn xuất phát từ {city}. "
+
+#. placeholders: {city}
+#. one sentence of a longer line
+msgid "Your truck starts in {city}."
+msgstr "Xe của bạn xuất phát từ {city}."
+
 #. placeholders: {name}
 msgid "Loaded over existing driver named {name}. "
 msgstr "Đã ghi đè lên tài xế có sẵn tên {name}. "
@@ -50162,9 +50180,19 @@ msgstr "hãng vận tải đang tuyển"
 msgid "Career start."
 msgstr "Bắt đầu sự nghiệp."
 
-#. placeholders: {count}, {noun}, {place}
-msgid "Career start. {count} {noun} in {place}."
-msgstr "Bắt đầu sự nghiệp. {count} {noun} tại {place}."
+#. placeholders: {place}, {count}, {noun}
+msgid "Career start. Your home is {place}. {count} {noun} here."
+msgstr "Bắt đầu sự nghiệp. Bạn sống ở {place}. Ở đây có {count} {noun}."
+
+#. placeholders: {place}
+#. one sentence of a longer line
+msgid "Your home is {place}."
+msgstr "Bạn sống ở {place}."
+
+#. placeholders: {count}, {noun}
+#. one sentence of a longer line
+msgid "{count} {noun} here."
+msgstr "Ở đây có {count} {noun}."
 
 msgid "Home country"
 msgstr "Quốc gia gốc"
@@ -50355,11 +50383,6 @@ msgstr "Thành phố gốc: {place}."
 #. placeholders: {place}, {count}, {noun}
 msgid "Home in {place}. {count} {noun} here."
 msgstr "Thành phố gốc: {place}. Ở đây có {count} {noun}."
-
-#. placeholders: {count}, {noun}
-#. one sentence of a longer line
-msgid "{count} {noun} here."
-msgstr "Ở đây có {count} {noun}."
 
 msgid "Main menu"
 msgstr "Menu chính"
@@ -58971,6 +58994,9 @@ msgstr "Còn {distance_text} tới cổng cơ sở."
 #. Numbered exit with a ramp length and the control at its end.
 msgid "Exit {exit}. {ramp} of ramp, {ending}."
 msgstr "Lối ra {exit}. Đường dẫn dài {ramp}, {ending}."
+
+#~ msgid "Career start. {count} {noun} in {place}."
+#~ msgstr "Bắt đầu sự nghiệp. {count} {noun} tại {place}."
 
 #~ msgid ""
 #~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."

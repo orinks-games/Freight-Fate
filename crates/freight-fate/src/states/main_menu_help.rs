@@ -36,6 +36,7 @@ pub static HELP_PAGES: &[(&str, &[&str])] = &[
         "Your first delivery",
         &[
             "Choose New career and enter a name. Pick your home country, region and city, then choose your career start.",
+            super::main_menu_career::TERMINAL_HINT,
             "A company driver uses carrier equipment. An owner-operator owns the truck and pays its operating costs. Both begin at level one.",
             "Read the first-day briefing at the terminal, then open dispatch and accept a load.",
             "Drive empty to the shipper. Stop at the gate, check in, and load or hook the trailer.",

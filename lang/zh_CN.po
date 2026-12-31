@@ -45224,6 +45224,9 @@ msgstr "下移"
 msgid "No command"
 msgstr "无命令"
 
+msgid "Your truck may start at a carrier terminal in another city."
+msgstr "你的卡车可能从另一座城市的承运公司场站出发。"
+
 msgid "Career start"
 msgstr "职业生涯起步"
 
@@ -45265,6 +45268,20 @@ msgstr ""
 "已经有一段名为{name}的职业生涯，来自Freight "
 "Fate的早期版本。那个存档会保持原样，所以这段职业生涯需要换一个司机名字。按Escape返回去修改。"
 
+#. placeholders: {home}
+#. one sentence of a longer line
+msgid "Your home is {home}."
+msgstr "你的家在{home}。"
+
+#. placeholders: {home}, {city}
+msgid "Your home is {home}. Your truck starts in {city}. "
+msgstr "你的家在{home}。你的卡车从{city}出发。 "
+
+#. placeholders: {city}
+#. one sentence of a longer line
+msgid "Your truck starts in {city}."
+msgstr "你的卡车从{city}出发。"
+
 #. placeholders: {name}
 msgid "Loaded over existing driver named {name}. "
 msgstr "已覆盖载入名为{name}的现有司机。 "
@@ -45279,9 +45296,19 @@ msgstr "家承运商在招人"
 msgid "Career start."
 msgstr "职业生涯起步。"
 
-#. placeholders: {count}, {noun}, {place}
-msgid "Career start. {count} {noun} in {place}."
-msgstr "职业生涯起步。{place}有{count}{noun}。"
+#. placeholders: {place}, {count}, {noun}
+msgid "Career start. Your home is {place}. {count} {noun} here."
+msgstr "职业生涯起步。你的家在{place}。这里有{count}{noun}。"
+
+#. placeholders: {place}
+#. one sentence of a longer line
+msgid "Your home is {place}."
+msgstr "你的家在{place}。"
+
+#. placeholders: {count}, {noun}
+#. one sentence of a longer line
+msgid "{count} {noun} here."
+msgstr "这里有{count}{noun}。"
 
 msgid "Home country"
 msgstr "所在国家"
@@ -45453,11 +45480,6 @@ msgstr "起始城市：{place}。"
 #. placeholders: {place}, {count}, {noun}
 msgid "Home in {place}. {count} {noun} here."
 msgstr "起始城市：{place}。这里有{count}{noun}。"
-
-#. placeholders: {count}, {noun}
-#. one sentence of a longer line
-msgid "{count} {noun} here."
-msgstr "这里有{count}{noun}。"
 
 msgid "Main menu"
 msgstr "主菜单"
@@ -52847,6 +52869,9 @@ msgstr "离厂区大门还有{distance_text}。"
 #. Numbered exit with a ramp length and the control at its end.
 msgid "Exit {exit}. {ramp} of ramp, {ending}."
 msgstr "{exit}号出口。匝道长{ramp}，{ending}。"
+
+#~ msgid "Career start. {count} {noun} in {place}."
+#~ msgstr "职业生涯起步。{place}有{count}{noun}。"
 
 #~ msgid ""
 #~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."

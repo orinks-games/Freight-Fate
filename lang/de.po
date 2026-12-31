@@ -50803,6 +50803,11 @@ msgstr "Nach unten"
 msgid "No command"
 msgstr "Kein Befehl"
 
+msgid "Your truck may start at a carrier terminal in another city."
+msgstr ""
+"Dein Lkw startet möglicherweise an einem Firmenterminal in einer anderen "
+"Stadt."
+
 msgid "Career start"
 msgstr "Karrierestart"
 
@@ -50852,6 +50857,20 @@ msgstr ""
 "Freight Fate. Dieser Spielstand bleibt, wie er ist, also braucht diese "
 "Karriere einen anderen Fahrernamen. Escape geht zurück, um ihn zu ändern."
 
+#. placeholders: {home}
+#. one sentence of a longer line
+msgid "Your home is {home}."
+msgstr "Du wohnst in {home}."
+
+#. placeholders: {home}, {city}
+msgid "Your home is {home}. Your truck starts in {city}. "
+msgstr "Du wohnst in {home}. Dein Lkw startet in {city}. "
+
+#. placeholders: {city}
+#. one sentence of a longer line
+msgid "Your truck starts in {city}."
+msgstr "Dein Lkw startet in {city}."
+
 #. placeholders: {name}
 msgid "Loaded over existing driver named {name}. "
 msgstr "Über den bestehenden Fahrer namens {name} geladen. "
@@ -50866,9 +50885,19 @@ msgstr "Speditionen stellen ein"
 msgid "Career start."
 msgstr "Karrierestart."
 
-#. placeholders: {count}, {noun}, {place}
-msgid "Career start. {count} {noun} in {place}."
-msgstr "Karrierestart in {place}. {count} {noun}."
+#. placeholders: {place}, {count}, {noun}
+msgid "Career start. Your home is {place}. {count} {noun} here."
+msgstr "Karrierestart. Du wohnst in {place}. Hier: {count} {noun}."
+
+#. placeholders: {place}
+#. one sentence of a longer line
+msgid "Your home is {place}."
+msgstr "Du wohnst in {place}."
+
+#. placeholders: {count}, {noun}
+#. one sentence of a longer line
+msgid "{count} {noun} here."
+msgstr "Hier: {count} {noun}."
 
 msgid "Home country"
 msgstr "Heimatland"
@@ -51064,11 +51093,6 @@ msgstr "Heimat: {place}."
 #. placeholders: {place}, {count}, {noun}
 msgid "Home in {place}. {count} {noun} here."
 msgstr "Heimat: {place}. Hier: {count} {noun}."
-
-#. placeholders: {count}, {noun}
-#. one sentence of a longer line
-msgid "{count} {noun} here."
-msgstr "Hier: {count} {noun}."
 
 msgid "Main menu"
 msgstr "Hauptmenü"
@@ -59860,6 +59884,9 @@ msgstr "{distance_text} bis zum Werkstor."
 #. Numbered exit with a ramp length and the control at its end.
 msgid "Exit {exit}. {ramp} of ramp, {ending}."
 msgstr "Ausfahrt {exit}. {ramp} auf der Rampe, {ending}."
+
+#~ msgid "Career start. {count} {noun} in {place}."
+#~ msgstr "Karrierestart in {place}. {count} {noun}."
 
 #~ msgid ""
 #~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."

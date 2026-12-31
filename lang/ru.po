@@ -50730,6 +50730,10 @@ msgstr "Вниз"
 msgid "No command"
 msgstr "Без команды"
 
+msgid "Your truck may start at a carrier terminal in another city."
+msgstr ""
+"Ваш грузовик может ждать вас на терминале перевозчика в другом городе."
+
 msgid "Career start"
 msgstr "Начало карьеры"
 
@@ -50777,6 +50781,20 @@ msgstr ""
 "сохранение остаётся как есть, поэтому этой карьере нужно другое имя "
 "водителя. Escape вернёт назад, чтобы его изменить."
 
+#. placeholders: {home}
+#. one sentence of a longer line
+msgid "Your home is {home}."
+msgstr "Ваш родной город — {home}."
+
+#. placeholders: {home}, {city}
+msgid "Your home is {home}. Your truck starts in {city}. "
+msgstr "Ваш родной город — {home}. Грузовик отправляется из города {city}. "
+
+#. placeholders: {city}
+#. one sentence of a longer line
+msgid "Your truck starts in {city}."
+msgstr "Грузовик отправляется из города {city}."
+
 #. placeholders: {name}
 msgid "Loaded over existing driver named {name}. "
 msgstr "Записано поверх существующего водителя с именем {name}. "
@@ -50791,9 +50809,19 @@ msgstr "нанимающие перевозчики"
 msgid "Career start."
 msgstr "Начало карьеры."
 
-#. placeholders: {count}, {noun}, {place}
-msgid "Career start. {count} {noun} in {place}."
-msgstr "Начало карьеры. {place}, {noun}: {count}."
+#. placeholders: {place}, {count}, {noun}
+msgid "Career start. Your home is {place}. {count} {noun} here."
+msgstr "Начало карьеры. Ваш родной город — {place}. Здесь {noun}: {count}."
+
+#. placeholders: {place}
+#. one sentence of a longer line
+msgid "Your home is {place}."
+msgstr "Ваш родной город — {place}."
+
+#. placeholders: {count}, {noun}
+#. one sentence of a longer line
+msgid "{count} {noun} here."
+msgstr "Здесь {noun}: {count}."
 
 msgid "Home country"
 msgstr "Домашняя страна"
@@ -50999,11 +51027,6 @@ msgstr "Домашний город: {place}."
 #. placeholders: {place}, {count}, {noun}
 msgid "Home in {place}. {count} {noun} here."
 msgstr "Домашний город: {place}. Здесь {noun}: {count}."
-
-#. placeholders: {count}, {noun}
-#. one sentence of a longer line
-msgid "{count} {noun} here."
-msgstr "Здесь {noun}: {count}."
 
 msgid "Main menu"
 msgstr "Главное меню"
@@ -59763,6 +59786,9 @@ msgstr "До ворот {distance_text}."
 #. Numbered exit with a ramp length and the control at its end.
 msgid "Exit {exit}. {ramp} of ramp, {ending}."
 msgstr "Съезд {exit}. Длина съезда — {ramp}, {ending}."
+
+#~ msgid "Career start. {count} {noun} in {place}."
+#~ msgstr "Начало карьеры. {place}, {noun}: {count}."
 
 #~ msgid ""
 #~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."

@@ -50637,6 +50637,10 @@ msgstr "W dół"
 msgid "No command"
 msgstr "Brak polecenia"
 
+msgid "Your truck may start at a carrier terminal in another city."
+msgstr ""
+"Ciężarówka może czekać na ciebie w terminalu przewoźnika w innym mieście."
+
 msgid "Career start"
 msgstr "Start kariery"
 
@@ -50684,6 +50688,21 @@ msgstr ""
 "Tamten zapis zostaje bez zmian, więc ta kariera potrzebuje innego imienia "
 "kierowcy. Escape wraca, żeby to zmienić."
 
+#. placeholders: {home}
+#. one sentence of a longer line
+msgid "Your home is {home}."
+msgstr "Twoje miejsce zamieszkania to {home}."
+
+#. placeholders: {home}, {city}
+msgid "Your home is {home}. Your truck starts in {city}. "
+msgstr ""
+"Twoje miejsce zamieszkania to {home}. Ciężarówka rusza z miasta {city}. "
+
+#. placeholders: {city}
+#. one sentence of a longer line
+msgid "Your truck starts in {city}."
+msgstr "Ciężarówka rusza z miasta {city}."
+
 #. placeholders: {name}
 msgid "Loaded over existing driver named {name}. "
 msgstr "Wczytano w miejsce istniejącego kierowcy o imieniu {name}. "
@@ -50698,9 +50717,20 @@ msgstr "rekrutujący przewoźnicy"
 msgid "Career start."
 msgstr "Start kariery."
 
-#. placeholders: {count}, {noun}, {place}
-msgid "Career start. {count} {noun} in {place}."
-msgstr "Start kariery. {place}, {noun}: {count}."
+#. placeholders: {place}, {count}, {noun}
+msgid "Career start. Your home is {place}. {count} {noun} here."
+msgstr ""
+"Start kariery. Twoje miejsce zamieszkania to {place}. Tutaj {noun}: {count}."
+
+#. placeholders: {place}
+#. one sentence of a longer line
+msgid "Your home is {place}."
+msgstr "Twoje miejsce zamieszkania to {place}."
+
+#. placeholders: {count}, {noun}
+#. one sentence of a longer line
+msgid "{count} {noun} here."
+msgstr "Tutaj {noun}: {count}."
 
 msgid "Home country"
 msgstr "Kraj zamieszkania"
@@ -50910,11 +50940,6 @@ msgstr "Miasto zamieszkania: {place}."
 #. placeholders: {place}, {count}, {noun}
 msgid "Home in {place}. {count} {noun} here."
 msgstr "Miasto zamieszkania: {place}. Tutaj {noun}: {count}."
-
-#. placeholders: {count}, {noun}
-#. one sentence of a longer line
-msgid "{count} {noun} here."
-msgstr "Tutaj {noun}: {count}."
 
 msgid "Main menu"
 msgstr "Menu główne"
@@ -59666,6 +59691,9 @@ msgstr "Do bramy zakładu: {distance_text}."
 #. Numbered exit with a ramp length and the control at its end.
 msgid "Exit {exit}. {ramp} of ramp, {ending}."
 msgstr "Zjazd {exit}. {ramp} łącznicy, {ending}."
+
+#~ msgid "Career start. {count} {noun} in {place}."
+#~ msgstr "Start kariery. {place}, {noun}: {count}."
 
 #~ msgid ""
 #~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."

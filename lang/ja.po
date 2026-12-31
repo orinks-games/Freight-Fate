@@ -45810,6 +45810,9 @@ msgstr "下に移動"
 msgid "No command"
 msgstr "操作なし"
 
+msgid "Your truck may start at a carrier terminal in another city."
+msgstr "トラックの出発地は別の都市にある運送会社のターミナルになることがあります。"
+
 msgid "Career start"
 msgstr "キャリアの始め方"
 
@@ -45854,6 +45857,20 @@ msgstr ""
 "Fateの以前のバージョンに、{name}という名前のキャリアがすでにあります。そのセーブはそのまま残すので、このキャリアには別のドライバー名が必要です"
 "。Escape で戻って変えられます。"
 
+#. placeholders: {home}
+#. one sentence of a longer line
+msgid "Your home is {home}."
+msgstr "自宅は{home}にあります。"
+
+#. placeholders: {home}, {city}
+msgid "Your home is {home}. Your truck starts in {city}. "
+msgstr "自宅は{home}にあります。トラックは{city}から出発します。 "
+
+#. placeholders: {city}
+#. one sentence of a longer line
+msgid "Your truck starts in {city}."
+msgstr "トラックは{city}から出発します。"
+
 #. placeholders: {name}
 msgid "Loaded over existing driver named {name}. "
 msgstr "既存の{name}というドライバーに上書きして読み込みました。 "
@@ -45868,9 +45885,19 @@ msgstr "社の運送会社が採用中"
 msgid "Career start."
 msgstr "キャリアの始め方。"
 
-#. placeholders: {count}, {noun}, {place}
-msgid "Career start. {count} {noun} in {place}."
-msgstr "キャリアの開始。{place}で{count}{noun}。"
+#. placeholders: {place}, {count}, {noun}
+msgid "Career start. Your home is {place}. {count} {noun} here."
+msgstr "キャリアの始め方。自宅は{place}にあります。ここに{count}{noun}。"
+
+#. placeholders: {place}
+#. one sentence of a longer line
+msgid "Your home is {place}."
+msgstr "自宅は{place}にあります。"
+
+#. placeholders: {count}, {noun}
+#. one sentence of a longer line
+msgid "{count} {noun} here."
+msgstr "ここに{count}{noun}。"
 
 msgid "Home country"
 msgstr "拠点の国"
@@ -46046,11 +46073,6 @@ msgstr "本拠地は{place}。"
 #. placeholders: {place}, {count}, {noun}
 msgid "Home in {place}. {count} {noun} here."
 msgstr "本拠地は{place}。ここに{count}{noun}。"
-
-#. placeholders: {count}, {noun}
-#. one sentence of a longer line
-msgid "{count} {noun} here."
-msgstr "ここに{count}{noun}。"
 
 msgid "Main menu"
 msgstr "メインメニュー"
@@ -53754,6 +53776,9 @@ msgstr "施設のゲートまで{distance_text}です。"
 #. Numbered exit with a ramp length and the control at its end.
 msgid "Exit {exit}. {ramp} of ramp, {ending}."
 msgstr "{exit}番出口。ランプは{ramp}、{ending}。"
+
+#~ msgid "Career start. {count} {noun} in {place}."
+#~ msgstr "キャリアの開始。{place}で{count}{noun}。"
 
 #~ msgid ""
 #~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."

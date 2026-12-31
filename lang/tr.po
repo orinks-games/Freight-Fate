@@ -49505,6 +49505,10 @@ msgstr "Aşağı git"
 msgid "No command"
 msgstr "Komut yok"
 
+msgid "Your truck may start at a carrier terminal in another city."
+msgstr ""
+"Kamyonunuz başka bir şehirdeki nakliye şirketi terminalinden yola çıkabilir."
+
 msgid "Career start"
 msgstr "Kariyer başlangıcı"
 
@@ -49552,6 +49556,20 @@ msgstr ""
 "kayıt olduğu gibi kalır, bu yüzden bu kariyer için farklı bir şoför adı "
 "gerekir. Değiştirmek için Escape geri döner."
 
+#. placeholders: {home}
+#. one sentence of a longer line
+msgid "Your home is {home}."
+msgstr "Yaşadığınız şehir {home}."
+
+#. placeholders: {home}, {city}
+msgid "Your home is {home}. Your truck starts in {city}. "
+msgstr "Yaşadığınız şehir {home}. Kamyonunuzun yola çıktığı şehir {city}. "
+
+#. placeholders: {city}
+#. one sentence of a longer line
+msgid "Your truck starts in {city}."
+msgstr "Kamyonunuzun yola çıktığı şehir {city}."
+
 #. placeholders: {name}
 msgid "Loaded over existing driver named {name}. "
 msgstr "Aynı adlı mevcut şoförün üzerine yüklendi: {name}. "
@@ -49566,9 +49584,20 @@ msgstr "taşıyıcı firma işe alıyor"
 msgid "Career start."
 msgstr "Kariyer başlangıcı."
 
-#. placeholders: {count}, {noun}, {place}
-msgid "Career start. {count} {noun} in {place}."
-msgstr "Kariyer başlangıcı. {place}: {count} {noun}."
+#. placeholders: {place}, {count}, {noun}
+msgid "Career start. Your home is {place}. {count} {noun} here."
+msgstr ""
+"Kariyer başlangıcı. Yaşadığınız şehir {place}. Burada {count} {noun}."
+
+#. placeholders: {place}
+#. one sentence of a longer line
+msgid "Your home is {place}."
+msgstr "Yaşadığınız şehir {place}."
+
+#. placeholders: {count}, {noun}
+#. one sentence of a longer line
+msgid "{count} {noun} here."
+msgstr "Burada {count} {noun}."
 
 msgid "Home country"
 msgstr "Ev ülkesi"
@@ -49758,11 +49787,6 @@ msgstr "Ev şehri: {place}."
 #. placeholders: {place}, {count}, {noun}
 msgid "Home in {place}. {count} {noun} here."
 msgstr "Ev şehri: {place}. Burada {count} {noun}."
-
-#. placeholders: {count}, {noun}
-#. one sentence of a longer line
-msgid "{count} {noun} here."
-msgstr "Burada {count} {noun}."
 
 msgid "Main menu"
 msgstr "Ana menü"
@@ -58354,6 +58378,9 @@ msgstr "Tesis kapısına {distance_text}."
 #. Numbered exit with a ramp length and the control at its end.
 msgid "Exit {exit}. {ramp} of ramp, {ending}."
 msgstr "{exit} numaralı çıkış. Rampa uzunluğu {ramp}, {ending}."
+
+#~ msgid "Career start. {count} {noun} in {place}."
+#~ msgstr "Kariyer başlangıcı. {place}: {count} {noun}."
 
 #~ msgid ""
 #~ "{locked} Open Garage, Trailers to lease support or buy a matching trailer."

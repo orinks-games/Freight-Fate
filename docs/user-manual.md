@@ -123,6 +123,8 @@ Home cities are in the lower 48 states, Alaska and Canada. Alaska is its own reg
 
 ### Choosing your carrier and home terminal
 
+Your home city is where you live. Your truck starts at your carrier's nearest terminal, which may be in another city. For example, if you live in Atlantic City, New Jersey, and choose Androscoggin Freight, you pick up your truck in Hartford, Connecticut. Check the starting terminal on the carrier's row before you choose.
+
 Sixty-nine carriers hire drivers, thirteen of them in Canada. Career start tells you how many hire in your home city. You'll hear local carriers first, then regional and national carriers. Each group starts with the nearest terminal. The owner-operator option comes last. Each row says the carrier's kind, what freight it leans toward, its longest loads, and the terminal where your truck starts. Press F1 on a row for more.
 
 | Kind | Where it hires | What it hauls |
