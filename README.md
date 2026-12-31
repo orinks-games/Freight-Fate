@@ -13,8 +13,8 @@ everything the game says, for sighted players and helpers.
 ## Features
 
 - **Career.** Take loads from shippers in each metro. Drive empty to the
-  pickup and deliver to the receiver for money and experience. Over 40
-  levels, earn certificates and endorsements to haul new kinds of cargo.
+  pickup and deliver to the receiver for money and experience. Across 40
+  career levels, earn certificates and endorsements to haul new kinds of cargo.
   Once you have the level and the money, you can buy in as a leased-on
   owner-operator.
 - **Freight markets.** Each city is a freight market with its own ports,
