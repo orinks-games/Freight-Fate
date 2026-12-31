@@ -557,7 +557,6 @@ fn batch_5_westbank_expressway_rides_over_the_track() {
 #[test]
 fn batch_5_crossings_on_the_way_through_the_node_block() {
     for (a, b, id, mile) in [
-        ("austin_tx_us", "san_antonio_tx_us", "fra:765743N", 0.56),
         ("corpus_christi_tx_us", "laredo_tx_us", "fra:793756P", 17.40),
         (
             "corpus_christi_tx_us",
@@ -577,6 +576,35 @@ fn batch_5_crossings_on_the_way_through_the_node_block() {
         assert!((c.at_mi - mile).abs() < 0.2, "{c:?}");
         assert!(c.line.trains_day + c.line.trains_night > 0.0, "{c:?}");
     }
+}
+
+/// The leg's way list is the second source (director, 2026-12-30): where
+/// it names a way separated from the track, the truck is not stopped,
+/// whatever road the archived line follows. New Orleans to Houston's line
+/// runs on South Boulevard in Baton Rouge, under the I-10 bridge its list
+/// names (a route fault), and Austin to San Antonio's list names the I-35
+/// bridge over the Central Subdivision beside the frontage road.
+#[test]
+fn a_separated_way_in_the_way_list_never_stops_the_truck() {
+    for (a, b, id) in [
+        ("new_orleans_la_us", "houston_tx_us", "fra:302924P"),
+        ("new_orleans_la_us", "houston_tx_us", "fra:762590C"),
+        ("austin_tx_us", "san_antonio_tx_us", "fra:765743N"),
+    ] {
+        let r = rail(a, b);
+        assert!(!r.crossings.iter().any(|c| c.id == id), "{a} to {b}: {id}");
+    }
+}
+
+/// A place of both kinds blocks only where the way list holds the way
+/// through the node and no separated way, and the way through the node is
+/// the nearer. Beaumont to Houston follows the I-10 frontage road 1.1 m
+/// off and the freeway bridge 13.3 m off, but its list names another way
+/// there, so nothing blocks.
+#[test]
+fn a_place_of_both_kinds_without_the_way_list_blocks_nothing() {
+    let r = rail("beaumont_tx_us", "houston_tx_us");
+    assert!(!r.crossings.iter().any(|c| c.id == "fra:762590C"));
 }
 
 /// Batch 5 review. The Arkansas and Missouri runs excursions and freight;

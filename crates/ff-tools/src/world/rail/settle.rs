@@ -258,13 +258,14 @@ pub fn names_same_road(a: &str, b: &str) -> bool {
 /// The place where the leg's line follows, within
 /// [`super::follow::NODE_LINE_M`], the way through this row's own level
 /// crossing node (within [`super::weak::MAP_ROW_NODE_M`] of the row), and
-/// no way it follows there is separated from the track.
+/// the place decides at grade with the leg's way list
+/// ([`super::across::AcrossPlace::decide`]).
 pub fn node_way_place<'a>(
     across: &'a [super::across::AcrossPlace],
     c: &CrossingOut,
 ) -> Option<&'a super::across::AcrossPlace> {
     super::across::place_at(across, c.line.probe, super::weak::MAP_ROW_NODE_M).filter(|p| {
-        p.across == super::across::Across::AtGrade
+        p.decide() == super::across::Decision::AtGrade
             && p.line_m <= super::follow::NODE_LINE_M
             && p.node_way().is_some()
     })

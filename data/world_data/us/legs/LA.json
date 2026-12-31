@@ -51176,7 +51176,8 @@
               "angle_deg": 85.1,
               "road": "RD / SOUTH BLVD",
               "line": "narn:434838 freight tracks=1 day=5 night=5 trains=read mph=20 speed=read op=CN",
-              "matched": "name S BLVD, the road the leg's archived line follows here for 110 m (road_followed)"
+              "matched": "name S BLVD, the road the leg's archived line follows here for 110 m (road_followed)",
+              "conflict": "motorway_at_grade"
             },
             {
               "at_mi": 210.2,
@@ -62499,7 +62500,8 @@
               "angle_deg": 90.0,
               "road": "US 167 / TRENTON STREET",
               "line": "narn:446970 freight tracks=1 day=7 night=6 trains=read mph=59 speed=read op=CPKC",
-              "matched": "ref US-167, the road the leg's archived line follows here for 105 m (road_followed)"
+              "matched": "ref US-167, the road the leg's archived line follows here for 105 m (road_followed)",
+              "conflict": "motorway_at_grade"
             }
           ],
           "separations": [

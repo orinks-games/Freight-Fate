@@ -117,7 +117,8 @@ impl Across {
         }
     }
 
-    /// The conflict a blocking record here is kept as, if any.
+    /// The conflict a blocking record here is kept as, if any, before the
+    /// leg's way list is weighed ([`AcrossPlace::decide`]).
     pub fn conflict(self) -> Option<&'static str> {
         match self {
             Across::Separated => Some("followed_way_separated"),
@@ -127,9 +128,32 @@ impl Across {
     }
 }
 
+/// What a place lets a crossing do, once the leg's way list is weighed as
+/// the second source (director, 2026-12-30, on 40a1b385).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Decision {
+    /// No followed way reaches the track: the other rules decide.
+    Open,
+    /// The road the leg drives meets the track at grade here.
+    AtGrade,
+    /// Nothing blocks here; the record is kept as this conflict.
+    Conflict(&'static str),
+}
+
+/// One way of the leg's way list at the place's mile, and how it meets
+/// the track, where the cut holds it and it reaches the track.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ListedWay {
+    pub way: i64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub meets: Option<Meets>,
+}
+
 /// One way the line follows across the track.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct AcrossWay {
+    /// The OpenStreetMap way.
+    pub way: i64,
     /// `[ref, name]`.
     pub road: [String; 2],
     pub highway: String,
@@ -151,12 +175,65 @@ pub struct AcrossPlace {
     pub line_m: f64,
     pub across: Across,
     pub ways: Vec<AcrossWay>,
+    /// The leg's way list at `mi`, the ways covering that mile; empty
+    /// where the list has a gap.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub list: Vec<ListedWay>,
 }
 
 impl AcrossPlace {
     /// The way through the node itself, where the line follows one.
     pub fn node_way(&self) -> Option<&AcrossWay> {
         self.ways.iter().find(|w| w.meets == Meets::Node)
+    }
+
+    fn listed(&self, way: i64) -> bool {
+        self.list.iter().any(|l| l.way == way)
+    }
+
+    /// Whether the way through the node is in the leg's way list here:
+    /// `yes`, `no`, or `gap` where the list is silent.
+    pub fn node_way_listed(&self) -> &'static str {
+        match self.node_way() {
+            _ if self.list.is_empty() => "gap",
+            Some(w) if self.listed(w.way) => "yes",
+            _ => "no",
+        }
+    }
+
+    /// A way of the leg's way list here crosses the track separated: the
+    /// game calls the road by that way, so the truck is not stopped.
+    pub fn list_separated(&self) -> Option<&ListedWay> {
+        self.list
+            .iter()
+            .find(|l| l.meets.is_some_and(Meets::separated))
+    }
+
+    /// At a place of both kinds, the way at grade is the leg's road only
+    /// where three things hold: the way through the node is in the leg's
+    /// way list, no separated way the line follows there is, and the way
+    /// through the node is the nearer to the line. No threshold.
+    pub fn both_agree(&self) -> bool {
+        let Some(node) = self.node_way() else {
+            return false;
+        };
+        let separated: Vec<&AcrossWay> = self.ways.iter().filter(|w| w.meets.separated()).collect();
+        self.listed(node.way)
+            && separated.iter().all(|w| !self.listed(w.way))
+            && separated.iter().all(|w| node.mean_m < w.mean_m)
+    }
+
+    /// The place's decision (module docs).
+    pub fn decide(&self) -> Decision {
+        if self.list_separated().is_some() {
+            return Decision::Conflict("way_list_separated");
+        }
+        match self.across {
+            Across::Unknown => Decision::Open,
+            Across::AtGrade => Decision::AtGrade,
+            Across::Both if self.both_agree() => Decision::AtGrade,
+            other => Decision::Conflict(other.conflict().unwrap_or("followed_way_both")),
+        }
     }
 }
 
@@ -198,10 +275,10 @@ fn round(x: f64, k: f64) -> f64 {
 /// Every level crossing node within [`PLACE_LINE_M`] of the leg's line and
 /// how the ways the line follows meet its track. Places no followed way
 /// reaches are left out.
-pub fn read(route: &Route, cut: &Cut, index: &RoadIndex) -> Acrosses {
+pub fn read(route: &Route, cut: &Cut, index: &RoadIndex, ways: &[(f64, f64, i64)]) -> Acrosses {
     let mut out = Acrosses::new();
     for (_, line_m, n) in super::follow::places(route, cut, PLACE_LINE_M) {
-        if let Some(p) = read_place(route, cut, index, n, line_m) {
+        if let Some(p) = read_place(route, cut, index, ways, n, line_m) {
             out.push(p);
         }
     }
@@ -218,6 +295,7 @@ fn read_place(
     route: &Route,
     cut: &Cut,
     index: &RoadIndex,
+    leg_ways: &[(f64, f64, i64)],
     n: i64,
     line_m: f64,
 ) -> Option<AcrossPlace> {
@@ -275,9 +353,7 @@ fn read_place(
         .into_iter()
         .filter(|&o| o != n)
         .collect();
-    let mut ways = Vec::new();
-    let mut across = Across::Unknown;
-    for i in under {
+    let meets_on = |i: u32, tracks: &[Vec<(f64, f64)>]| {
         let r = index.road(i);
         let pts: Vec<(f64, f64)> = r.pts.iter().map(|q| plane.xy(q.0, q.1)).collect();
         let crosses = tracks.iter().any(|t| {
@@ -285,23 +361,33 @@ fn read_place(
                 (1..pts.len()).any(|k| seg_intersect(pts[k - 1], pts[k], t[j - 1], t[j]).is_some())
             })
         });
-        let meets = if r.nodes.contains(&n) {
-            Meets::Node
+        if r.nodes.contains(&n) {
+            Some(Meets::Node)
         } else if r.nodes.iter().any(|x| others.contains(x)) {
-            Meets::OtherNode
+            Some(Meets::OtherNode)
         } else if !crosses {
-            continue;
+            None
         } else {
-            match r.level.as_str() {
+            Some(match r.level.as_str() {
                 "bridge" => Meets::Bridge,
                 "tunnel" => Meets::Tunnel,
                 "layer" => Meets::Layer,
                 _ => Meets::NoSharedNode,
-            }
+            })
+        }
+    };
+    let meets_of = |i: u32| meets_on(i, &tracks);
+    let mut ways = Vec::new();
+    let mut across = Across::Unknown;
+    for i in under {
+        let r = index.road(i);
+        let Some(meets) = meets_of(i) else {
+            continue;
         };
         let (mean_m, len_m) = follow_of(route, &plane, index, hit_mi, i);
         across = across.next(meets);
         ways.push(AcrossWay {
+            way: r.id,
             road: r.road.clone(),
             highway: r.highway.clone(),
             meets,
@@ -312,12 +398,25 @@ fn read_place(
     if across == Across::Unknown {
         return None;
     }
+    // The leg's way list at the crossing's mile, and how each of its ways
+    // meets the node's track.
+    let mut list: Vec<ListedWay> = leg_ways
+        .iter()
+        .filter(|w| w.0 <= hit_mi && hit_mi <= w.1)
+        .map(|w| ListedWay {
+            way: w.2,
+            meets: index.by_id(w.2).and_then(meets_of),
+        })
+        .collect();
+    list.sort_by_key(|l| l.way);
+    list.dedup();
     Some(AcrossPlace {
         node: [at.0, at.1],
         mi: round(hit_mi, 100.0),
         line_m: round(line_m, 10.0),
         across,
         ways,
+        list,
     })
 }
 
@@ -343,6 +442,62 @@ fn follow_of(route: &Route, plane: &Plane, index: &RoadIndex, at_mi: f64, i: u32
     (if n > 0 { sum / f64::from(n) } else { 0.0 }, len)
 }
 
+/// The separation rule (director, 2026-12-30, the reviewer's batch 5
+/// findings, and the way list as second source on 40a1b385): a crossing
+/// never blocks where its place decides a conflict. Kept, named, screened
+/// at load.
+pub fn screen(id: &str, result: &mut super::matching::LegRail, across: &[AcrossPlace]) {
+    for c in result.crossings.iter_mut() {
+        if c.conflict.is_some() || !super::osm_state::carries_trains(&c.line) {
+            continue;
+        }
+        let picked = place_of(across, c.line.probe, c.at_mi);
+        if std::env::var_os("RAIL_ACROSS_TRACE").is_some() {
+            println!(
+                "ACROSSPICK\t{id}\t{}\t{:.2}\t{}",
+                c.id,
+                c.at_mi,
+                picked.map_or("none".into(), describe)
+            );
+        }
+        let Some(p) = picked else {
+            continue;
+        };
+        let Decision::Conflict(name) = p.decide() else {
+            continue;
+        };
+        println!(
+            "  {id}: crossing {} at mile {:.2}: {name}: {}",
+            c.id,
+            c.at_mi,
+            describe(p)
+        );
+        c.conflict = Some(name.into());
+        if let Some(row) = result.rows.iter_mut().find(|r| r.id == c.id) {
+            let ways: Vec<String> = p
+                .ways
+                .iter()
+                .map(|w| format!("{}/{} ({})", w.road[0], w.road[1], w.meets.name()))
+                .collect();
+            row.verdict = "conflict";
+            row.reason = format!(
+                "{name}: the leg's line crosses the track on [{}]{}",
+                ways.join("; "),
+                match name {
+                    "way_list_separated" => {
+                        ", and the leg's way list names a way separated from it there"
+                    }
+                    "followed_way_both" => {
+                        ", ways both at grade and separated from it, and the way list does \
+                         not settle which; nothing blocks"
+                    }
+                    _ => ", separated from it by the map",
+                }
+            );
+        }
+    }
+}
+
 /// For the reports: a place and its ways on one line.
 pub fn describe(p: &AcrossPlace) -> String {
     let ways: Vec<String> = p
@@ -350,9 +505,10 @@ pub fn describe(p: &AcrossPlace) -> String {
         .iter()
         .map(|w| {
             format!(
-                "{}/{} {} {} mean {:.1} m over {:.0} m",
+                "{}/{} w{} {} {} mean {:.1} m over {:.0} m",
                 w.road[0],
                 w.road[1],
+                w.way,
                 w.highway,
                 w.meets.name(),
                 w.mean_m,
@@ -360,12 +516,20 @@ pub fn describe(p: &AcrossPlace) -> String {
             )
         })
         .collect();
+    let list: Vec<String> = p
+        .list
+        .iter()
+        .map(|l| format!("w{} {}", l.way, l.meets.map_or("-", Meets::name)))
+        .collect();
     format!(
-        "{:?} at mile {:.2}, node {:.1} m from the line: {}",
+        "{:?} at mile {:.2}, node {:.1} m from the line: {} | list [{}] node way listed {} | {:?}",
         p.across,
         p.mi,
         p.line_m,
-        ways.join("; ")
+        ways.join("; "),
+        list.join(", "),
+        p.node_way_listed(),
+        p.decide()
     )
 }
 
@@ -399,6 +563,68 @@ mod tests {
         for (from, way, to) in table {
             assert_eq!(from.next(way), to, "{from:?} + {way:?}");
         }
+    }
+
+    fn way(id: i64, meets: Meets, mean_m: f64) -> AcrossWay {
+        AcrossWay {
+            way: id,
+            road: [String::new(), String::new()],
+            highway: "secondary".into(),
+            meets,
+            mean_m,
+            len_m: 100.0,
+        }
+    }
+
+    fn place(across: Across, ways: Vec<AcrossWay>, list: &[(i64, Option<Meets>)]) -> AcrossPlace {
+        AcrossPlace {
+            node: [0.0, 0.0],
+            mi: 1.0,
+            line_m: 1.0,
+            across,
+            ways,
+            list: list
+                .iter()
+                .map(|&(way, meets)| ListedWay { way, meets })
+                .collect(),
+        }
+    }
+
+    /// I-10 frontage at Beaumont (fra:762590C): the frontage road through
+    /// the node is listed and nearer than the freeway bridge.
+    #[test]
+    fn both_kinds_block_only_where_the_way_list_agrees() {
+        let ways = || vec![way(1, Node, 1.1), way(2, Bridge, 13.3)];
+        let agree = place(Both, ways(), &[(1, Some(Node))]);
+        assert_eq!(agree.decide(), Decision::AtGrade);
+        // The list holds the bridge: the truck is on the freeway.
+        let bridge = place(Both, ways(), &[(2, Some(Bridge))]);
+        assert_eq!(bridge.decide(), Decision::Conflict("way_list_separated"));
+        // The list holds both ways at that mile: no agreement.
+        let both = place(Both, ways(), &[(1, Some(Node)), (2, None)]);
+        assert_eq!(both.decide(), Decision::Conflict("followed_way_both"));
+        // A gap in the list: no agreement.
+        let gap = place(Both, ways(), &[]);
+        assert_eq!(gap.decide(), Decision::Conflict("followed_way_both"));
+        // The bridge is nearer the line.
+        let far = place(
+            Both,
+            vec![way(1, Node, 12.2), way(2, Bridge, 1.9)],
+            &[(1, None)],
+        );
+        assert_eq!(far.decide(), Decision::Conflict("followed_way_both"));
+    }
+
+    /// Baton Rouge (fra:302924P): the line follows South Boulevard
+    /// through the node, but the list names the I-10 bridge.
+    #[test]
+    fn a_separated_way_in_the_list_vetoes_the_way_through_the_node() {
+        let p = place(AtGrade, vec![way(1, Node, 1.0)], &[(9, Some(Bridge))]);
+        assert_eq!(p.decide(), Decision::Conflict("way_list_separated"));
+        assert_eq!(p.node_way_listed(), "no");
+        let gap = place(AtGrade, vec![way(1, Node, 1.0)], &[]);
+        assert_eq!(gap.decide(), Decision::AtGrade);
+        assert_eq!(gap.node_way_listed(), "gap");
     }
 
     #[test]

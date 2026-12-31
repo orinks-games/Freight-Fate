@@ -329,7 +329,7 @@ pub fn map_test(
         // itself: that way is the leg's road here (director, 2026-12-30).
         if found.is_none() {
             if let Some(p) = super::across::place_at(across, at, 1.0).filter(|p| {
-                p.across == super::across::Across::AtGrade && p.line_m <= MAP_NODE_LINE_M
+                p.decide() == super::across::Decision::AtGrade && p.line_m <= MAP_NODE_LINE_M
             }) {
                 if let Some(w) = p.node_way() {
                     found = Some((label(&w.road), "road_holds_node", w.len_m));

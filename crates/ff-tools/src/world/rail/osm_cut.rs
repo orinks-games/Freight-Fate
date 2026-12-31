@@ -404,8 +404,10 @@ pub struct NearRoad {
     pub road: [String; 2],
     pub highway: String,
     pub pts: Vec<(f64, f64)>,
-    /// The way's node ids, so a reader can tell whether it holds a level
-    /// crossing node (`across.rs`).
+    /// The way's id and node ids, so a reader can tell whether it holds a
+    /// level crossing node and whether it is in a leg's way list
+    /// (`across.rs`).
+    pub id: i64,
     pub nodes: Vec<i64>,
     /// `bridge`, `tunnel` or `layer` where the way's tags lift it off or
     /// sink it under the ground, else empty.
@@ -464,6 +466,7 @@ pub fn read_near_roads(dir: &Path) -> Result<Option<Vec<NearRoad>>> {
                 road: [tag("ref"), tag("name")],
                 highway,
                 pts,
+                id: w.id,
                 nodes: w.refs.clone(),
                 level: level.to_string(),
             });

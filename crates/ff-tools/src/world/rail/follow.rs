@@ -90,6 +90,7 @@ pub type Measured = BTreeMap<[String; 2], (f64, f64)>;
 pub struct RoadIndex {
     roads: Vec<NearRoad>,
     cells: HashMap<(i32, i32), Vec<(u32, u32)>>,
+    by_id: HashMap<i64, u32>,
 }
 
 const CELL_DEG: f64 = 0.002;
@@ -120,7 +121,21 @@ impl RoadIndex {
                 }
             }
         }
-        Self { roads, cells }
+        let by_id = roads
+            .iter()
+            .enumerate()
+            .map(|(i, r)| (r.id, i as u32))
+            .collect();
+        Self {
+            roads,
+            cells,
+            by_id,
+        }
+    }
+
+    /// The way with this OpenStreetMap id, where the cut holds it.
+    pub fn by_id(&self, id: i64) -> Option<u32> {
+        self.by_id.get(&id).copied()
     }
 
     /// The road a point of the line follows, heading `h` degrees in
@@ -287,6 +302,7 @@ mod tests {
             road: [r.into(), n.into()],
             highway: hw.into(),
             pts: pts.to_vec(),
+            id: 0,
             nodes: Vec::new(),
             level: String::new(),
         }

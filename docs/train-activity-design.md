@@ -370,10 +370,26 @@ came out with every leg unchanged.
   service way or a path. The map test's node bound from the line is 15 m.
   At Westbank (fra:928816A) both legs ride the expressway bridge over the
   track, and the level crossing is on LA 23 below it.
-- A route fault the layer leaves alone: New Orleans to Houston's line
-  runs on South Boulevard in Baton Rouge, under the I-10 bridge its way
-  list names, so fra:302924P blocks there by the rule above. The fix is
-  the leg's route, not the rail layer.
+- The leg's way list is the second source (director, 2026-12-30). The
+  game names the road from the list, so a truck it calls I-10 is never
+  stopped. Where a way of the list at the crossing's mile crosses the
+  node's track separated, nothing blocks: the conflict
+  `way_list_separated`. A place of both kinds blocks only where the list
+  holds the way through the node and no separated way, and the way
+  through the node is the nearer to the line; no threshold. On a
+  motorway the road is the list's alone: a road only the line follows
+  does not make the node's road the leg's. A gap in the list vetoes
+  nothing. The list's way ids come from the legs' own map date, so a way
+  split or renumbered since then reads as not listed.
+- Route faults, where the way list and the archived line disagree at a
+  crossing, left off and left for the leg's route to fix: New Orleans to
+  Houston at Baton Rouge (fra:302924P, South Boulevard under I-10) and
+  at the I-10 frontage (fra:762590C); Austin to San Antonio (fra:765743N,
+  the I-35 frontage under the bridge its list names); Laredo to San
+  Antonio (fra:764341D); Muskogee to Fort Smith (fra:434513Y); Abingdon
+  to Bristol (fra:734414E); Birmingham to Gadsden (fra:725330K);
+  Shreveport to Ruston (fra:302549S); Vicksburg to Jackson
+  (fra:310027P).
 - Values derived along a whole line (a line's train count from the
   median of its rows, its passenger count, its speed) take in every row
   on the line that a written region holds. Writing a new region can
