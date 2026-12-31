@@ -50,6 +50,7 @@ pub fn showcase() -> DriveView {
         .collect();
     DriveView {
         position_ft: 52_800.0,
+        rail: Vec::new(),
         road: RoadAhead { curvature, grade },
         lanes: LaneLook {
             count: 2,

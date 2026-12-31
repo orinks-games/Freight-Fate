@@ -269,6 +269,7 @@ pub struct DriveView {
     /// The truck's place on the route in feet: anchors painted lines and
     /// roadside scenery so they stay put as the truck passes them.
     pub position_ft: f64,
+    pub(super) rail: Vec<super::rail::Item>,
     pub road: RoadAhead,
     pub lanes: LaneLook,
     pub traffic: Vec<TrafficView>,
@@ -405,6 +406,7 @@ impl DriveView {
         };
         DriveView {
             position_ft: pos * FT_PER_MI,
+            rail: super::rail::capture(&trip.trains.sim, pos),
             road,
             lanes,
             traffic,

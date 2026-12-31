@@ -27,6 +27,7 @@ pub mod draw;
 mod fit_tests;
 mod hud;
 mod palette;
+mod rail;
 mod road;
 pub mod scene;
 pub mod scene_drive;
