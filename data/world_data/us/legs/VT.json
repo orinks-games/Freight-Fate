@@ -12588,7 +12588,7 @@
           ],
           "beside": [
             "20.8 23.25 left 515 | narn:377011 passenger_only tracks=1 day=0 night=2 trains=derived mph=59 speed=derived passenger=2 passenger_kind=derived traffic_conflict=narn_shared op=NECR",
-            "69.3 70.95 right 1540 | narn:758284 freight tracks=1 day=2 night=2 trains=assumed mph=20 speed=derived op=CPKC | 70.48 lights unknown; 70.55 lights unknown; 70.58 lights unknown; 70.64 lights unknown; 70.68 lights unknown; 70.76 lights unknown; 70.82 lights unknown"
+            "69.3 70.95 right 1540 | narn:758284 freight tracks=1 day=2 night=2 trains=derived mph=20 speed=derived split=assumed op=CPKC | 70.48 lights unknown; 70.55 lights unknown; 70.58 lights unknown; 70.64 lights unknown; 70.68 lights unknown; 70.76 lights unknown; 70.82 lights unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -28812,7 +28812,7 @@
             "2.65 6 right 1767 | narn:376725 freight tracks=1 day=0 night=0 trains=derived mph=30 speed=derived op=VTR | 3.16 passive sounded; 3.72 lights sounded; 5.36 passive sounded; 5.8 lights sounded",
             "8.25 9.05 right 1744 | narn:376768 freight tracks=1 day=0 night=0 trains=derived mph=30 speed=derived op=VTR | 8.39 lights sounded",
             "28.7 34.15 right 1282 | narn:376796 freight tracks=1 day=1 night=0 trains=derived mph=30 speed=derived op=VTR | 31.1 passive sounded; 32.77 lights sounded; 32.98 lights sounded; 33 lights sounded; 33.88 passive sounded",
-            "86.1 90 left 68 | narn:759132 freight tracks=1 day=3 night=3 trains=assumed mph=40 speed=derived op=SLQ"
+            "86.1 90 left 68 | narn:759132 freight tracks=1 day=3 night=3 trains=derived mph=40 speed=derived split=assumed op=SLQ"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"

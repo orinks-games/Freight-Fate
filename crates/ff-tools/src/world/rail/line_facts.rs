@@ -36,10 +36,18 @@ pub fn line_facts(seg: &Segment, at: Option<&Crossing>) -> LineOut {
     let own = at
         .and_then(|c| c.trains_per_day.as_ref())
         .is_some_and(|t| t.day.is_some() || t.night.is_some());
-    let (mut day, mut night, trains_kind) = match counts {
+    let (mut day, mut night, mut trains_kind) = match counts {
         Some(t) => (t.day.unwrap_or(0.0), t.night.unwrap_or(0.0), t.kind),
         None => (dd, dn, Confidence::Assumed),
     };
+    // A Transport Canada row with no count of its own takes its line's
+    // median of the rows that have one: DERIVED, its day and night split
+    // assumed (director, 2026-12-31, Huron Central tc:49129).
+    let tc_median =
+        !own && counts.is_some_and(|t| t.source.contains("median of the Transport Canada"));
+    if tc_median {
+        trains_kind = Confidence::Derived;
+    }
     // Passenger trains are kept apart from through trains: the row's own
     // figure where it states one, else the line's.
     let pass = at
@@ -68,7 +76,9 @@ pub fn line_facts(seg: &Segment, at: Option<&Crossing>) -> LineOut {
     // guide, Part II Item 1.A), so the total is at least the passenger
     // figure; its day and night split is then assumed. Never where the
     // count was set to 0 above: a crossing decides its own verdict.
-    let mut split_kind = counts.and_then(|t| t.split_kind);
+    let mut split_kind = counts
+        .and_then(|t| t.split_kind)
+        .or(tc_median.then_some(Confidence::Assumed));
     if let Some(p) = passenger.filter(|p| !zeroed && *p > day + night) {
         day = p / 2.0;
         night = p / 2.0;

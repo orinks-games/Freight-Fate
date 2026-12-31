@@ -836,3 +836,40 @@ fn batch_8_highway_101_cn_crossing_blocks() {
     assert!((c.at_mi - 59.64).abs() < 0.2, "{c:?}");
     assert!(c.line.trains_day + c.line.trains_night > 10.0, "{c:?}");
 }
+
+/// Review of 02303b36. Kapuskasing's city point lies on the mill's
+/// private road, which crosses the yard track: a private way the leg
+/// follows is never the leg's road, so no leg stops there.
+#[test]
+fn a_private_road_never_makes_a_crossing_block() {
+    for (a, b) in [
+        ("kapuskasing_on_ca", "hearst_on_ca"),
+        ("hearst_on_ca", "kapuskasing_on_ca"),
+        ("kapuskasing_on_ca", "cochrane_on_ca"),
+        ("cochrane_on_ca", "kapuskasing_on_ca"),
+    ] {
+        assert!(!blocks(rail(a, b), "tc:7566"), "{a}:{b}");
+    }
+}
+
+/// Dothan's crossing node is also on public Museum Avenue: the private
+/// rule tests only the way the leg follows, so it keeps blocking.
+#[test]
+fn a_public_road_through_the_node_keeps_blocking() {
+    assert!(blocks(rail("dothan_al_us", "albany_ga_us"), "fra:733686N"));
+    assert!(blocks(
+        rail("valdosta_ga_us", "dothan_al_us"),
+        "fra:733686N"
+    ));
+}
+
+/// Moncton: the legs to Prince Edward Island name the carriageway row,
+/// not the off-ramp row at the same place.
+#[test]
+fn the_carriageway_row_wins_over_a_ramp_row() {
+    for to in ["charlottetown_pe_ca", "summerside_pe_ca"] {
+        let r = rail("moncton_nb_ca", to);
+        assert!(blocks(r, "tc:779262"), "{to}");
+        assert!(!r.crossings.iter().any(|c| c.id == "tc:49386"), "{to}");
+    }
+}

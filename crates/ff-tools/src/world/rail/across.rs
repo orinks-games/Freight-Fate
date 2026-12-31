@@ -70,16 +70,22 @@ pub enum Meets {
     /// The way crosses the track on a `layer` other than the ground.
     Layer,
     /// The way crosses the track with no node shared and no tag saying why.
-    /// It says nothing (director, 2026-12-31, Terrace tc:14496): the map
-    /// often leaves a level crossing unjoined, the Yellowhead Highway there
-    /// misses the Skeena Subdivision's level crossing node by 21 m. Only a
-    /// tagged way is separated.
+    /// More than [`PLACE_LINE_M`] from any level crossing node on that
+    /// track, it stays separated.
     NoSharedNode,
+    /// The same within [`PLACE_LINE_M`] of a level crossing node on that
+    /// track: it says nothing (director, 2026-12-31, Terrace tc:14496, where
+    /// the Yellowhead Highway misses the Skeena Subdivision's level
+    /// crossing node by 21 m). The map often leaves a crossing unjoined.
+    Unjoined,
 }
 
 impl Meets {
     pub fn separated(self) -> bool {
-        matches!(self, Meets::Bridge | Meets::Tunnel | Meets::Layer)
+        matches!(
+            self,
+            Meets::Bridge | Meets::Tunnel | Meets::Layer | Meets::NoSharedNode
+        )
     }
 
     pub fn name(self) -> &'static str {
@@ -90,6 +96,7 @@ impl Meets {
             Meets::Tunnel => "tunnel",
             Meets::Layer => "layer",
             Meets::NoSharedNode => "no_shared_node",
+            Meets::Unjoined => "unjoined",
         }
     }
 }
@@ -112,7 +119,7 @@ pub enum Across {
 impl Across {
     /// The verdict once one more followed way is weighed.
     pub fn next(self, way: Meets) -> Self {
-        if way == Meets::NoSharedNode {
+        if way == Meets::Unjoined {
             return self;
         }
         match (self, way.separated()) {
@@ -169,6 +176,19 @@ pub struct AcrossWay {
     /// the line follows it, within [`REACH_M`] of the crossing of the track.
     pub mean_m: f64,
     pub len_m: f64,
+    /// For a way with no shared node: metres from where it crosses the
+    /// track to the nearest level crossing node on it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cross_m: Option<f64>,
+    /// The way's access tags where they close it (`NearRoad::access`).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub access: String,
+}
+
+impl AcrossWay {
+    pub fn private(&self) -> bool {
+        super::osm_cut::closed(&self.access)
+    }
 }
 
 /// One level crossing node the leg's line passes.
@@ -369,27 +389,50 @@ fn read_place(
         .into_iter()
         .filter(|&o| o != n)
         .collect();
+    let other_xy: Vec<(f64, f64)> = others
+        .iter()
+        .filter_map(|&o| cut.node(o))
+        .map(|q| plane.xy(q.0, q.1))
+        .collect();
     let meets_on = |i: u32, tracks: &[Vec<(f64, f64)>]| {
         let r = index.road(i);
         let pts: Vec<(f64, f64)> = r.pts.iter().map(|q| plane.xy(q.0, q.1)).collect();
-        let crosses = tracks.iter().any(|t| {
-            (1..t.len()).any(|j| {
-                (1..pts.len()).any(|k| seg_intersect(pts[k - 1], pts[k], t[j - 1], t[j]).is_some())
-            })
-        });
+        // Where the way crosses the track, and how far that is from the
+        // nearest level crossing node on it.
+        let mut cross_m: Option<f64> = None;
+        for t in tracks {
+            for j in 1..t.len() {
+                for k in 1..pts.len() {
+                    if let Some((u, _)) = seg_intersect(pts[k - 1], pts[k], t[j - 1], t[j]) {
+                        let xy = (
+                            pts[k - 1].0 + u * (pts[k].0 - pts[k - 1].0),
+                            pts[k - 1].1 + u * (pts[k].1 - pts[k - 1].1),
+                        );
+                        let d = std::iter::once(node)
+                            .chain(other_xy.iter().copied())
+                            .map(|q| dist(q, xy))
+                            .fold(f64::INFINITY, f64::min);
+                        cross_m = Some(cross_m.map_or(d, |c: f64| c.min(d)));
+                    }
+                }
+            }
+        }
         if r.nodes.contains(&n) {
-            Some(Meets::Node)
+            Some((Meets::Node, None))
         } else if r.nodes.iter().any(|x| others.contains(x)) {
-            Some(Meets::OtherNode)
-        } else if !crosses {
-            None
+            Some((Meets::OtherNode, None))
         } else {
-            Some(match r.level.as_str() {
-                "bridge" => Meets::Bridge,
-                "tunnel" => Meets::Tunnel,
-                "layer" => Meets::Layer,
-                _ => Meets::NoSharedNode,
-            })
+            let d = cross_m?;
+            Some((
+                match r.level.as_str() {
+                    "bridge" => Meets::Bridge,
+                    "tunnel" => Meets::Tunnel,
+                    "layer" => Meets::Layer,
+                    _ if d <= PLACE_LINE_M => Meets::Unjoined,
+                    _ => Meets::NoSharedNode,
+                },
+                Some(round(d, 10.0)),
+            ))
         }
     };
     let meets_of = |i: u32| meets_on(i, &tracks);
@@ -397,7 +440,7 @@ fn read_place(
     let mut across = Across::Unknown;
     for i in under {
         let r = index.road(i);
-        let Some(meets) = meets_of(i) else {
+        let Some((meets, cross_m)) = meets_of(i) else {
             continue;
         };
         let (mean_m, len_m) = follow_of(route, &plane, index, hit_mi, i);
@@ -409,6 +452,12 @@ fn read_place(
             meets,
             mean_m: round(mean_m, 10.0),
             len_m,
+            cross_m: cross_m.filter(|_| !matches!(meets, Meets::Node | Meets::OtherNode)),
+            access: if r.private() {
+                r.access.clone()
+            } else {
+                String::new()
+            },
         });
     }
     if across == Across::Unknown {
@@ -427,7 +476,7 @@ fn read_place(
             let i = index.by_id(w.2)?;
             index.lies_within(i, at, HIT_REACH_M).then(|| ListedWay {
                 way: w.2,
-                meets: meets_of(i),
+                meets: meets_of(i).map(|m| m.0),
             })
         })
         .collect();
@@ -534,12 +583,19 @@ pub fn describe(p: &AcrossPlace) -> String {
         .iter()
         .map(|w| {
             format!(
-                "{}/{} w{} {} {} mean {:.1} m over {:.0} m",
+                "{}/{} w{} {} {}{}{} mean {:.1} m over {:.0} m",
                 w.road[0],
                 w.road[1],
                 w.way,
                 w.highway,
                 w.meets.name(),
+                w.cross_m
+                    .map_or(String::new(), |d| format!(" {d:.1} m from a node")),
+                if w.access.is_empty() {
+                    String::new()
+                } else {
+                    format!(" {}", w.access)
+                },
                 w.mean_m,
                 w.len_m
             )
@@ -580,18 +636,21 @@ mod tests {
             (Unknown, Bridge, Separated),
             (Unknown, Tunnel, Separated),
             (Unknown, Layer, Separated),
-            (Unknown, NoSharedNode, Unknown),
+            (Unknown, NoSharedNode, Separated),
+            (Unknown, Unjoined, Unknown),
             (AtGrade, Node, AtGrade),
             (AtGrade, OtherNode, AtGrade),
             (AtGrade, Bridge, Both),
-            (AtGrade, NoSharedNode, AtGrade),
+            (AtGrade, NoSharedNode, Both),
+            (AtGrade, Unjoined, AtGrade),
+            (Separated, Unjoined, Separated),
             (Separated, Bridge, Separated),
             (Separated, NoSharedNode, Separated),
             (Separated, Node, Both),
             (Separated, OtherNode, Both),
             (Both, Node, Both),
             (Both, Bridge, Both),
-            (Both, NoSharedNode, Both),
+            (Both, Unjoined, Both),
         ];
         for (from, way, to) in table {
             assert_eq!(from.next(way), to, "{from:?} + {way:?}");
@@ -606,6 +665,8 @@ mod tests {
             meets,
             mean_m,
             len_m: 100.0,
+            cross_m: None,
+            access: String::new(),
         }
     }
 

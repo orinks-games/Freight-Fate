@@ -1210,11 +1210,11 @@
         ],
         "rail": {
           "beside": [
-            "20.45 23.85 left 307 | narn:764107 freight tracks=1 day=8.5 night=8.5 trains=assumed mph=55 speed=derived op=CPKC | 21.13 passive unknown; 21.97 passive unknown; 23.83 passive unknown",
-            "25.35 26.4 left 1933 | narn:764109 freight tracks=1 day=8.5 night=8.5 trains=assumed mph=55 speed=derived op=CPKC | 25.72 passive unknown",
-            "95.7 96.75 left 1395 | narn:724518 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=40 speed=derived op=CN | 96.69 passive unknown",
-            "110.25 111.5 right 319 | narn:725962 freight tracks=1 day=6 night=6 trains=assumed mph=30 speed=derived op=CPKC",
-            "112.3 112.85 left 2241 | narn:724628 freight tracks=2 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC"
+            "20.45 23.85 left 307 | narn:764107 freight tracks=1 day=8.5 night=8.5 trains=derived mph=55 speed=derived split=assumed op=CPKC | 21.13 passive unknown; 21.97 passive unknown; 23.83 passive unknown",
+            "25.35 26.4 left 1933 | narn:764109 freight tracks=1 day=8.5 night=8.5 trains=derived mph=55 speed=derived split=assumed op=CPKC | 25.72 passive unknown",
+            "95.7 96.75 left 1395 | narn:724518 freight tracks=1 day=1.5 night=1.5 trains=derived mph=40 speed=derived split=assumed op=CN | 96.69 passive unknown",
+            "110.25 111.5 right 319 | narn:725962 freight tracks=1 day=6 night=6 trains=derived mph=30 speed=derived split=assumed op=CPKC",
+            "112.3 112.85 left 2241 | narn:724628 freight tracks=2 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -1811,9 +1811,9 @@
         ],
         "rail": {
           "beside": [
-            "42.35 50.35 right 812 | narn:723067 freight tracks=1 day=8.5 night=8.5 trains=assumed mph=50 speed=derived op=CPKC | 44.73 gates unknown",
-            "52.4 66.1 right 271 | narn:723687 freight tracks=1 day=8.5 night=8.5 trains=assumed mph=60 speed=derived op=CPKC | 53.49 passive unknown; 55.92 passive unknown; 57.28 passive unknown; 58.43 passive unknown; 60.65 lights unknown; 61.84 gates unknown; 63.06 gates unknown; 63.96 passive unknown; 64.27 gates unknown; 64.8 gates unknown",
-            "70.65 72 right 526 | narn:763254 freight tracks=1 day=8.5 night=8.5 trains=assumed mph=55 speed=derived op=CPKC | 72 passive unknown"
+            "42.35 50.35 right 812 | narn:723067 freight tracks=1 day=8.5 night=8.5 trains=derived mph=50 speed=derived split=assumed op=CPKC | 44.73 gates unknown",
+            "52.4 66.1 right 271 | narn:723687 freight tracks=1 day=8.5 night=8.5 trains=derived mph=60 speed=derived split=assumed op=CPKC | 53.49 passive unknown; 55.92 passive unknown; 57.28 passive unknown; 58.43 passive unknown; 60.65 lights unknown; 61.84 gates unknown; 63.06 gates unknown; 63.96 passive unknown; 64.27 gates unknown; 64.8 gates unknown",
+            "70.65 72 right 526 | narn:763254 freight tracks=1 day=8.5 night=8.5 trains=derived mph=55 speed=derived split=assumed op=CPKC | 72 passive unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -3187,11 +3187,11 @@
         ],
         "rail": {
           "beside": [
-            "0.6 1.25 right 2141 | narn:724628 freight tracks=2 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC",
-            "2.3 3.6 left 458 | narn:725962 freight tracks=1 day=6 night=6 trains=assumed mph=30 speed=derived op=CPKC",
-            "17 18.1 right 1304 | narn:724518 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=40 speed=derived op=CN | 17.11 passive unknown",
-            "87.45 88.65 right 1855 | narn:764109 freight tracks=1 day=8.5 night=8.5 trains=assumed mph=55 speed=derived op=CPKC | 88.18 passive unknown",
-            "90.1 93.45 right 171 | narn:764107 freight tracks=1 day=8.5 night=8.5 trains=assumed mph=55 speed=derived op=CPKC | 91.93 passive unknown; 92.77 passive unknown"
+            "0.6 1.25 right 2141 | narn:724628 freight tracks=2 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "2.3 3.6 left 458 | narn:725962 freight tracks=1 day=6 night=6 trains=derived mph=30 speed=derived split=assumed op=CPKC",
+            "17 18.1 right 1304 | narn:724518 freight tracks=1 day=1.5 night=1.5 trains=derived mph=40 speed=derived split=assumed op=CN | 17.11 passive unknown",
+            "87.45 88.65 right 1855 | narn:764109 freight tracks=1 day=8.5 night=8.5 trains=derived mph=55 speed=derived split=assumed op=CPKC | 88.18 passive unknown",
+            "90.1 93.45 right 171 | narn:764107 freight tracks=1 day=8.5 night=8.5 trains=derived mph=55 speed=derived split=assumed op=CPKC | 91.93 passive unknown; 92.77 passive unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -6937,41 +6937,41 @@
             }
           ],
           "beside": [
-            "6.05 7 left 1615 | narn:718584 freight tracks=1 day=9 night=9 trains=assumed mph=30 speed=derived op=CPKC | 6.09 lights unknown",
-            "40.2 44.95 right 1698 | narn:724333 freight tracks=1 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC | 44.64 passive unknown",
-            "47.2 48.3 right 1750 | narn:724334 freight tracks=1 day=12 night=12 trains=assumed mph=50 speed=derived op=CPKC",
-            "52.15 53.1 right 1676 | narn:724346 freight tracks=1 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC",
-            "56.45 57.1 right 1750 | narn:724335 freight tracks=1 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC",
-            "63.75 69.65 left 1008 | narn:723996 freight tracks=1 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC | 64.36 gates unknown; 64.71 gates unknown; 65.08 gates unknown; 65.47 gates unknown",
-            "70.35 70.9 left 2414 | narn:723996 freight tracks=1 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC",
-            "72.55 77.85 left 244 | narn:723996 freight tracks=1 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC",
-            "78.45 79.4 left 2294 | narn:724034 freight tracks=1 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC",
-            "80.9 82.8 left 1778 | narn:723995 freight tracks=1 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC",
-            "83.3 83.9 right 1666 | narn:723995 freight tracks=1 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC",
-            "90.35 91.3 right 2357 | narn:723997 freight tracks=1 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC",
-            "91.55 94.35 right 1569 | narn:723985 freight tracks=1 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC",
-            "95.6 97.9 right 1332 | narn:723985 freight tracks=1 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC | 97.56 gates unknown",
-            "100.3 100.9 right 2598 | narn:731347 freight tracks=1 day=9 night=9 trains=assumed mph=50 speed=derived op=CPKC",
-            "101.4 110.6 right 1572 | narn:723984 freight tracks=1 day=12 night=12 trains=assumed mph=40 speed=derived op=CPKC",
-            "110.85 111.95 right 839 | narn:723984 freight tracks=1 day=12 night=12 trains=assumed mph=40 speed=derived op=CPKC",
-            "112 113.45 left 506 | narn:723984 freight tracks=1 day=12 night=12 trains=assumed mph=40 speed=derived op=CPKC | 112.43 passive unknown",
-            "113.7 116.6 left 709 | narn:731346 freight tracks=2 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC | 113.99 passive unknown",
-            "116.75 118.9 right 235 | narn:731346 freight tracks=2 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC",
-            "119.25 122.55 left 409 | narn:722512 freight tracks=1 day=9 night=9 trains=assumed mph=25 speed=derived op=CPKC | 121.31 lights unknown",
-            "122.85 124.95 left 274 | narn:722512 freight tracks=1 day=9 night=9 trains=assumed mph=25 speed=derived op=CPKC",
-            "126.05 126.8 left 267 | narn:722449 freight tracks=1 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC",
-            "127.05 128.75 left 1432 | narn:722449 freight tracks=1 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC",
-            "129 131.15 left 1027 | narn:722196 freight tracks=1 day=13 night=13 trains=assumed mph=35 speed=derived op=CPKC | 129.51 gates unknown",
-            "132.35 135.05 right 1934 | narn:722191 freight tracks=1 day=13 night=13 trains=assumed mph=35 speed=derived op=CPKC",
-            "135.25 143.8 right 825 | narn:722415 freight tracks=1 day=13 night=13 trains=assumed mph=35 speed=derived op=CPKC",
-            "144.15 145.3 right 460 | narn:722415 freight tracks=1 day=13 night=13 trains=assumed mph=35 speed=derived op=CPKC",
-            "145.6 148.9 left 300 | narn:722401 freight tracks=1 day=9 night=9 trains=assumed mph=30 speed=derived op=CPKC | 148.07 lights unknown",
-            "149.2 150 left 648 | narn:722401 freight tracks=1 day=9 night=9 trains=assumed mph=30 speed=derived op=CPKC",
-            "150.25 151.6 left 1492 | narn:722363 freight tracks=1 day=13 night=13 trains=assumed mph=35 speed=derived op=CPKC",
-            "151.9 155.15 left 1643 | narn:722402 freight tracks=1 day=13 night=13 trains=assumed mph=35 speed=derived op=CPKC",
-            "155.65 157.8 right 364 | narn:722406 freight tracks=1 day=13 night=13 trains=assumed mph=35 speed=derived op=CPKC",
-            "157.85 163.2 left 701 | narn:722201 freight tracks=1 day=13 night=13 trains=assumed mph=35 speed=derived op=CPKC",
-            "163.45 164.4 left 1176 | narn:722210 freight tracks=2 day=13 night=13 trains=assumed mph=35 speed=derived op=CPKC"
+            "6.05 7 left 1615 | narn:718584 freight tracks=1 day=9 night=9 trains=derived mph=30 speed=derived split=assumed op=CPKC | 6.09 lights unknown",
+            "40.2 44.95 right 1698 | narn:724333 freight tracks=1 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC | 44.64 passive unknown",
+            "47.2 48.3 right 1750 | narn:724334 freight tracks=1 day=12 night=12 trains=derived mph=50 speed=derived split=assumed op=CPKC",
+            "52.15 53.1 right 1676 | narn:724346 freight tracks=1 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "56.45 57.1 right 1750 | narn:724335 freight tracks=1 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "63.75 69.65 left 1008 | narn:723996 freight tracks=1 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC | 64.36 gates unknown; 64.71 gates unknown; 65.08 gates unknown; 65.47 gates unknown",
+            "70.35 70.9 left 2414 | narn:723996 freight tracks=1 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "72.55 77.85 left 244 | narn:723996 freight tracks=1 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "78.45 79.4 left 2294 | narn:724034 freight tracks=1 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "80.9 82.8 left 1778 | narn:723995 freight tracks=1 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "83.3 83.9 right 1666 | narn:723995 freight tracks=1 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "90.35 91.3 right 2357 | narn:723997 freight tracks=1 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "91.55 94.35 right 1569 | narn:723985 freight tracks=1 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "95.6 97.9 right 1332 | narn:723985 freight tracks=1 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC | 97.56 gates unknown",
+            "100.3 100.9 right 2598 | narn:731347 freight tracks=1 day=9 night=9 trains=derived mph=50 speed=derived split=assumed op=CPKC",
+            "101.4 110.6 right 1572 | narn:723984 freight tracks=1 day=12 night=12 trains=derived mph=40 speed=derived split=assumed op=CPKC",
+            "110.85 111.95 right 839 | narn:723984 freight tracks=1 day=12 night=12 trains=derived mph=40 speed=derived split=assumed op=CPKC",
+            "112 113.45 left 506 | narn:723984 freight tracks=1 day=12 night=12 trains=derived mph=40 speed=derived split=assumed op=CPKC | 112.43 passive unknown",
+            "113.7 116.6 left 709 | narn:731346 freight tracks=2 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC | 113.99 passive unknown",
+            "116.75 118.9 right 235 | narn:731346 freight tracks=2 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "119.25 122.55 left 409 | narn:722512 freight tracks=1 day=9 night=9 trains=derived mph=25 speed=derived split=assumed op=CPKC | 121.31 lights unknown",
+            "122.85 124.95 left 274 | narn:722512 freight tracks=1 day=9 night=9 trains=derived mph=25 speed=derived split=assumed op=CPKC",
+            "126.05 126.8 left 267 | narn:722449 freight tracks=1 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "127.05 128.75 left 1432 | narn:722449 freight tracks=1 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "129 131.15 left 1027 | narn:722196 freight tracks=1 day=13 night=13 trains=derived mph=35 speed=derived split=assumed op=CPKC | 129.51 gates unknown",
+            "132.35 135.05 right 1934 | narn:722191 freight tracks=1 day=13 night=13 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "135.25 143.8 right 825 | narn:722415 freight tracks=1 day=13 night=13 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "144.15 145.3 right 460 | narn:722415 freight tracks=1 day=13 night=13 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "145.6 148.9 left 300 | narn:722401 freight tracks=1 day=9 night=9 trains=derived mph=30 speed=derived split=assumed op=CPKC | 148.07 lights unknown",
+            "149.2 150 left 648 | narn:722401 freight tracks=1 day=9 night=9 trains=derived mph=30 speed=derived split=assumed op=CPKC",
+            "150.25 151.6 left 1492 | narn:722363 freight tracks=1 day=13 night=13 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "151.9 155.15 left 1643 | narn:722402 freight tracks=1 day=13 night=13 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "155.65 157.8 right 364 | narn:722406 freight tracks=1 day=13 night=13 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "157.85 163.2 left 701 | narn:722201 freight tracks=1 day=13 night=13 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "163.45 164.4 left 1176 | narn:722210 freight tracks=2 day=13 night=13 trains=derived mph=35 speed=derived split=assumed op=CPKC"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -8924,12 +8924,12 @@
             }
           ],
           "beside": [
-            "0.6 1.25 right 2140 | narn:724628 freight tracks=2 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC",
-            "2.3 3.6 left 454 | narn:725962 freight tracks=1 day=6 night=6 trains=assumed mph=30 speed=derived op=CPKC",
-            "17 18.15 right 1338 | narn:724518 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=40 speed=derived op=CN | 17.14 passive unknown",
-            "37.05 37.55 left 2124 | narn:726061 freight tracks=1 day=2 night=2 trains=assumed mph=40 speed=derived op=CN | 37.39 passive unknown",
-            "43.25 44.1 left 2294 | narn:726169 freight tracks=1 day=2 night=2 trains=assumed mph=15 speed=derived op=CN | 43.97 passive unknown",
-            "45.15 48.1 left 1462 | narn:724331 freight tracks=1 day=2 night=2 trains=assumed mph=40 speed=derived op=CN | 46.77 passive unknown; 47.53 passive unknown"
+            "0.6 1.25 right 2140 | narn:724628 freight tracks=2 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "2.3 3.6 left 454 | narn:725962 freight tracks=1 day=6 night=6 trains=derived mph=30 speed=derived split=assumed op=CPKC",
+            "17 18.15 right 1338 | narn:724518 freight tracks=1 day=1.5 night=1.5 trains=derived mph=40 speed=derived split=assumed op=CN | 17.14 passive unknown",
+            "37.05 37.55 left 2124 | narn:726061 freight tracks=1 day=2 night=2 trains=derived mph=40 speed=derived split=assumed op=CN | 37.39 passive unknown",
+            "43.25 44.1 left 2294 | narn:726169 freight tracks=1 day=2 night=2 trains=derived mph=15 speed=derived split=assumed op=CN | 43.97 passive unknown",
+            "45.15 48.1 left 1462 | narn:724331 freight tracks=1 day=2 night=2 trains=derived mph=40 speed=derived split=assumed op=CN | 46.77 passive unknown; 47.53 passive unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -11271,16 +11271,16 @@
             }
           ],
           "beside": [
-            "0.6 1.15 right 2118 | narn:724628 freight tracks=2 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC",
-            "3.95 4.45 right 2330 | narn:723605 freight tracks=1 day=2 night=2 trains=assumed mph=15 speed=derived op=CN",
-            "31.05 31.95 right 353 | narn:724524 freight tracks=1 day=4 night=4 trains=assumed mph=40 speed=derived op=CPKC",
-            "32 32.75 right 1376 | narn:724300 freight tracks=2 day=1.5 night=1.5 trains=assumed mph=45 speed=derived op=CPKC | 32.36 gates unknown",
-            "104.7 106.1 right 1147 | narn:723045 freight tracks=1 day=4 night=4 trains=assumed mph=45 speed=derived op=CPKC",
-            "107.95 115.15 left 271 | narn:723027 freight tracks=1 day=4 night=4 trains=assumed mph=45 speed=derived op=CPKC | 110.51 passive unknown; 111.15 passive unknown; 112.59 passive unknown; 114.55 passive unknown; 115.14 passive unknown",
-            "125.8 126.65 left 2091 | narn:723077 freight tracks=1 day=4 night=4 trains=assumed mph=45 speed=derived op=CPKC | 125.84 passive unknown",
-            "127 132.95 left 510 | narn:731294 freight tracks=1 day=4 night=4 trains=assumed mph=25 speed=derived op=CPKC | 130.86 passive unknown; 131.12 lights unknown",
-            "136.55 137.1 left 206 | narn:723244 freight tracks=1 day=3 night=3 trains=assumed mph=40 speed=derived op=CPKC",
-            "137.45 138.55 left 145 | narn:723168 freight tracks=1 day=3 night=3 trains=assumed mph=40 speed=derived op=CPKC"
+            "0.6 1.15 right 2118 | narn:724628 freight tracks=2 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "3.95 4.45 right 2330 | narn:723605 freight tracks=1 day=2 night=2 trains=derived mph=15 speed=derived split=assumed op=CN",
+            "31.05 31.95 right 353 | narn:724524 freight tracks=1 day=4 night=4 trains=derived mph=40 speed=derived split=assumed op=CPKC",
+            "32 32.75 right 1376 | narn:724300 freight tracks=2 day=1.5 night=1.5 trains=derived mph=45 speed=derived split=assumed op=CPKC | 32.36 gates unknown",
+            "104.7 106.1 right 1147 | narn:723045 freight tracks=1 day=4 night=4 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "107.95 115.15 left 271 | narn:723027 freight tracks=1 day=4 night=4 trains=derived mph=45 speed=derived split=assumed op=CPKC | 110.51 passive unknown; 111.15 passive unknown; 112.59 passive unknown; 114.55 passive unknown; 115.14 passive unknown",
+            "125.8 126.65 left 2091 | narn:723077 freight tracks=1 day=4 night=4 trains=derived mph=45 speed=derived split=assumed op=CPKC | 125.84 passive unknown",
+            "127 132.95 left 510 | narn:731294 freight tracks=1 day=4 night=4 trains=derived mph=25 speed=derived split=assumed op=CPKC | 130.86 passive unknown; 131.12 lights unknown",
+            "136.55 137.1 left 206 | narn:723244 freight tracks=1 day=3 night=3 trains=derived mph=40 speed=derived split=assumed op=CPKC",
+            "137.45 138.55 left 145 | narn:723168 freight tracks=1 day=3 night=3 trains=derived mph=40 speed=derived split=assumed op=CPKC"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -13247,14 +13247,14 @@
         ],
         "rail": {
           "beside": [
-            "0.6 1.25 right 2122 | narn:724628 freight tracks=2 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC",
-            "2.3 9.5 left 645 | narn:764001 freight tracks=1 day=6 night=6 trains=assumed mph=45 speed=derived op=CPKC | 3.78 gates unknown; 5.42 lights unknown; 5.69 lights unknown; 6.22 gates unknown",
-            "12.95 19.05 left 1477 | narn:726021 freight tracks=1 day=6 night=6 trains=assumed mph=45 speed=derived op=CPKC | 14.72 gates unknown; 16.74 passive unknown; 18.77 gates unknown",
-            "33.5 35.2 left 2279 | narn:764083 freight tracks=1 day=6 night=6 trains=assumed mph=45 speed=derived op=CPKC",
-            "62.45 64.75 left 1676 | narn:718665 freight tracks=1 day=6 night=6 trains=assumed mph=45 speed=derived op=CPKC | 62.52 passive unknown",
-            "66.75 69.45 left 367 | narn:726310 freight tracks=1 day=6 night=6 trains=assumed mph=45 speed=derived op=CPKC",
-            "69.9 70.4 left 2213 | narn:726309 freight tracks=1 day=6 night=6 trains=assumed mph=45 speed=derived op=CPKC",
-            "73.1 74.05 left 1624 | narn:726307 freight tracks=1 day=10 night=10 trains=assumed mph=45 speed=derived op=CPKC | 73.11 lights unknown"
+            "0.6 1.25 right 2122 | narn:724628 freight tracks=2 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "2.3 9.5 left 645 | narn:764001 freight tracks=1 day=6 night=6 trains=derived mph=45 speed=derived split=assumed op=CPKC | 3.78 gates unknown; 5.42 lights unknown; 5.69 lights unknown; 6.22 gates unknown",
+            "12.95 19.05 left 1477 | narn:726021 freight tracks=1 day=6 night=6 trains=derived mph=45 speed=derived split=assumed op=CPKC | 14.72 gates unknown; 16.74 passive unknown; 18.77 gates unknown",
+            "33.5 35.2 left 2279 | narn:764083 freight tracks=1 day=6 night=6 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "62.45 64.75 left 1676 | narn:718665 freight tracks=1 day=6 night=6 trains=derived mph=45 speed=derived split=assumed op=CPKC | 62.52 passive unknown",
+            "66.75 69.45 left 367 | narn:726310 freight tracks=1 day=6 night=6 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "69.9 70.4 left 2213 | narn:726309 freight tracks=1 day=6 night=6 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "73.1 74.05 left 1624 | narn:726307 freight tracks=1 day=10 night=10 trains=derived mph=45 speed=derived split=assumed op=CPKC | 73.11 lights unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -15211,13 +15211,13 @@
         ],
         "rail": {
           "beside": [
-            "3.05 8.3 right 862 | narn:727416 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 5.65 passive unknown; 5.72 passive unknown; 5.73 passive unknown; 5.94 passive unknown; 5.94 passive unknown; 6.02 gates unknown; 6.6 passive unknown; 6.91 passive unknown; 7.12 passive unknown; 7.24 passive unknown; 7.31 lights unknown; 7.38 passive unknown; 7.52 passive unknown; 8.11 passive unknown; 8.14 passive unknown",
-            "8.35 9.4 left 1528 | narn:728173 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 8.57 passive unknown",
-            "51 52.85 left 2263 | narn:726118 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN",
-            "54.1 57.65 left 972 | narn:726118 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 56.23 gates unknown",
-            "64.7 74.3 right 385 | narn:720735 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=70 speed=derived op=CN | 65.62 passive unknown; 69.7 gates unknown; 71.26 lights unknown; 71.77 passive unknown; 72.8 passive unknown; 73.8 passive unknown",
-            "74.8 81.9 right 408 | narn:723981 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=70 speed=derived op=CN | 75.13 gates unknown; 75.94 passive unknown; 77.96 gates unknown; 80.02 lights unknown; 81.68 gates unknown",
-            "82.3 85.95 right 327 | narn:723981 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=70 speed=derived op=CN | 85.25 gates unknown"
+            "3.05 8.3 right 862 | narn:727416 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 5.65 passive unknown; 5.72 passive unknown; 5.73 passive unknown; 5.94 passive unknown; 5.94 passive unknown; 6.02 gates unknown; 6.6 passive unknown; 6.91 passive unknown; 7.12 passive unknown; 7.24 passive unknown; 7.31 lights unknown; 7.38 passive unknown; 7.52 passive unknown; 8.11 passive unknown; 8.14 passive unknown",
+            "8.35 9.4 left 1528 | narn:728173 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 8.57 passive unknown",
+            "51 52.85 left 2263 | narn:726118 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN",
+            "54.1 57.65 left 972 | narn:726118 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 56.23 gates unknown",
+            "64.7 74.3 right 385 | narn:720735 freight tracks=1 day=13.93 night=13.93 trains=derived mph=70 speed=derived split=assumed op=CN | 65.62 passive unknown; 69.7 gates unknown; 71.26 lights unknown; 71.77 passive unknown; 72.8 passive unknown; 73.8 passive unknown",
+            "74.8 81.9 right 408 | narn:723981 freight tracks=1 day=13.93 night=13.93 trains=derived mph=70 speed=derived split=assumed op=CN | 75.13 gates unknown; 75.94 passive unknown; 77.96 gates unknown; 80.02 lights unknown; 81.68 gates unknown",
+            "82.3 85.95 right 327 | narn:723981 freight tracks=1 day=13.93 night=13.93 trains=derived mph=70 speed=derived split=assumed op=CN | 85.25 gates unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -16677,23 +16677,23 @@
         ],
         "rail": {
           "beside": [
-            "0.4 1.35 left 1090 | narn:712600 freight tracks=1 day=51.5 night=51.5 trains=assumed mph=30 speed=derived op=CN | 0.99 gates unknown",
-            "3.95 4.55 left 1898 | narn:718775 freight tracks=2 day=13.93 night=13.93 trains=assumed mph=20 speed=derived op=CN | 4.22 gates unknown",
-            "4.9 8.15 left 526 | narn:728714 freight tracks=2 day=13.93 night=13.93 trains=assumed mph=20 speed=derived op=CN",
-            "11.15 11.95 left 1817 | narn:723966 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 11.61 gates unknown",
-            "51.95 59.75 left 226 | narn:729763 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 52.27 passive unknown; 53.51 passive unknown; 54.67 passive unknown; 55.89 passive unknown; 56.96 gates unknown; 58.05 passive unknown",
-            "66.3 66.9 left 492 | narn:729767 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN",
-            "67.85 80.05 left 235 | narn:729767 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 68.1 passive unknown; 69.11 passive unknown; 70.19 passive unknown; 71.39 passive unknown; 72.52 passive unknown; 72.8 lights unknown; 73 passive unknown; 74.03 passive unknown; 75.19 passive unknown; 76.27 lights unknown; 77.29 passive unknown; 78.36 passive unknown",
-            "80.65 84.45 left 2095 | narn:730641 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=25 speed=derived op=CN | 80.84 passive unknown; 81.22 passive unknown",
-            "89.45 90.4 left 1992 | narn:730983 freight tracks=2 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 90.09 passive unknown",
-            "91.8 95.2 left 364 | narn:729494 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 93.82 passive unknown",
-            "98 103.15 left 577 | narn:729494 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 98.31 passive unknown; 100.34 passive unknown; 101.49 passive unknown",
-            "105.45 109.25 left 547 | narn:729494 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 105.55 lights unknown; 106.55 passive unknown; 107.55 passive unknown; 108.67 passive unknown",
-            "110 112.3 left 1203 | narn:729494 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 110.81 passive unknown",
-            "120.45 121.65 left 1522 | narn:731109 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 121 passive unknown",
-            "125.2 127.85 left 857 | narn:731051 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=30 speed=derived op=CN",
-            "137.05 148.7 left 689 | narn:731188 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=30 speed=derived op=CN | 138.28 passive unknown; 139.29 passive unknown; 140.26 passive unknown; 140.51 passive unknown; 141.3 lights unknown; 143.66 passive unknown; 144.82 passive unknown; 145.41 passive unknown; 146.03 passive unknown; 147.23 passive unknown; 148.29 passive unknown",
-            "149.65 154.35 left 1459 | narn:731049 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=30 speed=derived op=CN | 150.6 passive unknown; 151.62 gates unknown; 152.63 passive unknown; 153.64 gates unknown"
+            "0.4 1.35 left 1090 | narn:712600 freight tracks=1 day=51.5 night=51.5 trains=derived mph=30 speed=derived split=assumed op=CN | 0.99 gates unknown",
+            "3.95 4.55 left 1898 | narn:718775 freight tracks=2 day=13.93 night=13.93 trains=derived mph=20 speed=derived split=assumed op=CN | 4.22 gates unknown",
+            "4.9 8.15 left 526 | narn:728714 freight tracks=2 day=13.93 night=13.93 trains=derived mph=20 speed=derived split=assumed op=CN",
+            "11.15 11.95 left 1817 | narn:723966 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 11.61 gates unknown",
+            "51.95 59.75 left 226 | narn:729763 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 52.27 passive unknown; 53.51 passive unknown; 54.67 passive unknown; 55.89 passive unknown; 56.96 gates unknown; 58.05 passive unknown",
+            "66.3 66.9 left 492 | narn:729767 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN",
+            "67.85 80.05 left 235 | narn:729767 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 68.1 passive unknown; 69.11 passive unknown; 70.19 passive unknown; 71.39 passive unknown; 72.52 passive unknown; 72.8 lights unknown; 73 passive unknown; 74.03 passive unknown; 75.19 passive unknown; 76.27 lights unknown; 77.29 passive unknown; 78.36 passive unknown",
+            "80.65 84.45 left 2095 | narn:730641 freight tracks=1 day=2.5 night=2.5 trains=derived mph=25 speed=derived split=assumed op=CN | 80.84 passive unknown; 81.22 passive unknown",
+            "89.45 90.4 left 1992 | narn:730983 freight tracks=2 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 90.09 passive unknown",
+            "91.8 95.2 left 364 | narn:729494 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 93.82 passive unknown",
+            "98 103.15 left 577 | narn:729494 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 98.31 passive unknown; 100.34 passive unknown; 101.49 passive unknown",
+            "105.45 109.25 left 547 | narn:729494 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 105.55 lights unknown; 106.55 passive unknown; 107.55 passive unknown; 108.67 passive unknown",
+            "110 112.3 left 1203 | narn:729494 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 110.81 passive unknown",
+            "120.45 121.65 left 1522 | narn:731109 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 121 passive unknown",
+            "125.2 127.85 left 857 | narn:731051 freight tracks=1 day=2.5 night=2.5 trains=derived mph=30 speed=derived split=assumed op=CN",
+            "137.05 148.7 left 689 | narn:731188 freight tracks=1 day=2.5 night=2.5 trains=derived mph=30 speed=derived split=assumed op=CN | 138.28 passive unknown; 139.29 passive unknown; 140.26 passive unknown; 140.51 passive unknown; 141.3 lights unknown; 143.66 passive unknown; 144.82 passive unknown; 145.41 passive unknown; 146.03 passive unknown; 147.23 passive unknown; 148.29 passive unknown",
+            "149.65 154.35 left 1459 | narn:731049 freight tracks=1 day=2.5 night=2.5 trains=derived mph=30 speed=derived split=assumed op=CN | 150.6 passive unknown; 151.62 gates unknown; 152.63 passive unknown; 153.64 gates unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -18907,15 +18907,15 @@
             }
           ],
           "beside": [
-            "3 5.1 right 1342 | narn:764008 freight tracks=1 day=3.5 night=3.5 trains=assumed mph=35 speed=derived op=CPKC | 3.02 lights unknown; 3.09 gates unknown; 4.55 lights unknown",
-            "5.5 9.85 left 985 | narn:727184 freight tracks=1 day=3.5 night=3.5 trains=assumed mph=45 speed=derived op=CPKC | 6 gates unknown; 6.05 gates unknown; 6.91 gates unknown; 8.38 gates unknown",
-            "10.15 16.85 left 926 | narn:726985 freight tracks=1 day=4.5 night=4.5 trains=assumed mph=55 speed=derived op=CPKC | 10.43 gates unknown; 15.63 passive unknown; 15.74 passive unknown; 16.37 gates unknown; 16.82 passive unknown",
-            "17.95 20.6 left 1672 | narn:727103 freight tracks=1 day=3.5 night=3.5 trains=assumed mph=35 speed=derived op=CPKC | 20.36 gates unknown",
-            "87.15 91.35 left 272 | narn:727048 freight tracks=1 day=6 night=6 trains=assumed mph=55 speed=derived op=CPKC",
-            "99.05 99.75 right 1378 | narn:723983 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CPKC | 99.14 passive unknown; 99.31 passive unknown",
-            "103.75 104.3 left 733 | narn:726493 freight tracks=1 day=6.5 night=6.5 trains=assumed mph=35 speed=derived op=CPKC",
-            "108.35 109.75 left 1854 | narn:726457 freight tracks=1 day=3.5 night=3.5 trains=assumed mph=35 speed=derived op=CPKC",
-            "110.15 114.05 right 247 | narn:728167 freight tracks=1 day=6 night=6 trains=assumed mph=45 speed=derived op=CPKC"
+            "3 5.1 right 1342 | narn:764008 freight tracks=1 day=3.5 night=3.5 trains=derived mph=35 speed=derived split=assumed op=CPKC | 3.02 lights unknown; 3.09 gates unknown; 4.55 lights unknown",
+            "5.5 9.85 left 985 | narn:727184 freight tracks=1 day=3.5 night=3.5 trains=derived mph=45 speed=derived split=assumed op=CPKC | 6 gates unknown; 6.05 gates unknown; 6.91 gates unknown; 8.38 gates unknown",
+            "10.15 16.85 left 926 | narn:726985 freight tracks=1 day=4.5 night=4.5 trains=derived mph=55 speed=derived split=assumed op=CPKC | 10.43 gates unknown; 15.63 passive unknown; 15.74 passive unknown; 16.37 gates unknown; 16.82 passive unknown",
+            "17.95 20.6 left 1672 | narn:727103 freight tracks=1 day=3.5 night=3.5 trains=derived mph=35 speed=derived split=assumed op=CPKC | 20.36 gates unknown",
+            "87.15 91.35 left 272 | narn:727048 freight tracks=1 day=6 night=6 trains=derived mph=55 speed=derived split=assumed op=CPKC",
+            "99.05 99.75 right 1378 | narn:723983 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived split=assumed op=CPKC | 99.14 passive unknown; 99.31 passive unknown",
+            "103.75 104.3 left 733 | narn:726493 freight tracks=1 day=6.5 night=6.5 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "108.35 109.75 left 1854 | narn:726457 freight tracks=1 day=3.5 night=3.5 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "110.15 114.05 right 247 | narn:728167 freight tracks=1 day=6 night=6 trains=derived mph=45 speed=derived split=assumed op=CPKC"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -20565,12 +20565,12 @@
             }
           ],
           "beside": [
-            "3 8.3 right 862 | narn:727416 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 5.63 passive unknown; 5.7 passive unknown; 5.71 passive unknown; 5.92 passive unknown; 5.92 passive unknown; 6 gates unknown; 6.58 passive unknown; 6.88 passive unknown; 7.1 passive unknown; 7.21 passive unknown; 7.29 lights unknown; 7.35 passive unknown; 7.5 passive unknown; 8.08 passive unknown; 8.11 passive unknown",
-            "8.35 9.4 left 1412 | narn:728173 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 8.5 passive unknown; 8.55 passive unknown",
-            "51.2 53.85 left 521 | narn:727266 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=35 speed=derived op=CN | 52.32 passive unknown; 53.57 passive unknown",
-            "57 61.1 left 131 | narn:727265 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=35 speed=derived op=CN | 58.46 passive unknown; 59.51 passive unknown; 60.47 passive unknown",
-            "82.8 87.95 left 129 | narn:723886 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=35 speed=derived op=CN | 82.9 passive unknown; 84.15 passive unknown; 85.34 passive unknown; 85.68 passive unknown; 86.77 passive unknown; 87.11 lights unknown; 87.79 lights unknown",
-            "149.75 150.4 right 772 | narn:729305 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=derived op=CN"
+            "3 8.3 right 862 | narn:727416 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 5.63 passive unknown; 5.7 passive unknown; 5.71 passive unknown; 5.92 passive unknown; 5.92 passive unknown; 6 gates unknown; 6.58 passive unknown; 6.88 passive unknown; 7.1 passive unknown; 7.21 passive unknown; 7.29 lights unknown; 7.35 passive unknown; 7.5 passive unknown; 8.08 passive unknown; 8.11 passive unknown",
+            "8.35 9.4 left 1412 | narn:728173 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 8.5 passive unknown; 8.55 passive unknown",
+            "51.2 53.85 left 521 | narn:727266 freight tracks=1 day=1.5 night=1.5 trains=derived mph=35 speed=derived split=assumed op=CN | 52.32 passive unknown; 53.57 passive unknown",
+            "57 61.1 left 131 | narn:727265 freight tracks=1 day=1.5 night=1.5 trains=derived mph=35 speed=derived split=assumed op=CN | 58.46 passive unknown; 59.51 passive unknown; 60.47 passive unknown",
+            "82.8 87.95 left 129 | narn:723886 freight tracks=1 day=1.5 night=1.5 trains=derived mph=35 speed=derived split=assumed op=CN | 82.9 passive unknown; 84.15 passive unknown; 85.34 passive unknown; 85.68 passive unknown; 86.77 passive unknown; 87.11 lights unknown; 87.79 lights unknown",
+            "149.75 150.4 right 772 | narn:729305 freight tracks=1 day=1.5 night=1.5 trains=derived mph=25 speed=derived split=assumed op=CN"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -22099,16 +22099,16 @@
             }
           ],
           "beside": [
-            "0.4 1.35 left 1079 | narn:712600 freight tracks=1 day=51.5 night=51.5 trains=assumed mph=30 speed=derived op=CN | 0.99 gates unknown",
-            "3.95 4.55 left 1898 | narn:718775 freight tracks=2 day=13.93 night=13.93 trains=assumed mph=20 speed=derived op=CN | 4.22 gates unknown",
-            "4.9 8.15 left 526 | narn:728714 freight tracks=2 day=13.93 night=13.93 trains=assumed mph=20 speed=derived op=CN",
-            "14.05 15.05 right 1910 | narn:728774 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CN",
-            "28.45 29.2 left 2028 | narn:729132 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CN | 28.93 lights unknown; 29.17 passive unknown",
-            "32 32.5 right 2491 | narn:729131 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CN",
-            "46.6 52.65 right 128 | narn:730632 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CN | 46.92 passive unknown; 48.44 passive unknown; 50.51 passive unknown",
-            "66.5 71.65 left 199 | narn:723970 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN | 66.59 passive unknown; 66.72 passive unknown; 68.17 passive unknown; 69.33 passive unknown; 69.76 passive unknown; 71.53 passive unknown",
-            "74.55 77.5 left 1529 | narn:723970 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN | 74.87 passive unknown",
-            "97.6 98.35 right 422 | narn:731216 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN | 97.68 lights unknown; 98.28 lights unknown"
+            "0.4 1.35 left 1079 | narn:712600 freight tracks=1 day=51.5 night=51.5 trains=derived mph=30 speed=derived split=assumed op=CN | 0.99 gates unknown",
+            "3.95 4.55 left 1898 | narn:718775 freight tracks=2 day=13.93 night=13.93 trains=derived mph=20 speed=derived split=assumed op=CN | 4.22 gates unknown",
+            "4.9 8.15 left 526 | narn:728714 freight tracks=2 day=13.93 night=13.93 trains=derived mph=20 speed=derived split=assumed op=CN",
+            "14.05 15.05 right 1910 | narn:728774 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "28.45 29.2 left 2028 | narn:729132 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived split=assumed op=CN | 28.93 lights unknown; 29.17 passive unknown",
+            "32 32.5 right 2491 | narn:729131 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "46.6 52.65 right 128 | narn:730632 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived split=assumed op=CN | 46.92 passive unknown; 48.44 passive unknown; 50.51 passive unknown",
+            "66.5 71.65 left 199 | narn:723970 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN | 66.59 passive unknown; 66.72 passive unknown; 68.17 passive unknown; 69.33 passive unknown; 69.76 passive unknown; 71.53 passive unknown",
+            "74.55 77.5 left 1529 | narn:723970 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN | 74.87 passive unknown",
+            "97.6 98.35 right 422 | narn:731216 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN | 97.68 lights unknown; 98.28 lights unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -23854,13 +23854,13 @@
         ],
         "rail": {
           "beside": [
-            "3.05 8.15 right 864 | narn:727416 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 5.65 passive unknown; 5.72 passive unknown; 5.73 passive unknown; 5.94 passive unknown; 5.94 passive unknown; 6.02 gates unknown; 6.6 passive unknown; 6.9 passive unknown; 7.12 passive unknown; 7.24 passive unknown; 7.31 lights unknown; 7.38 passive unknown; 7.52 passive unknown; 8.11 passive unknown; 8.14 passive unknown",
-            "8.55 9.4 left 1759 | narn:728173 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 8.57 passive unknown",
-            "44.6 55.8 left 256 | narn:720736 freight tracks=1 day=2 night=2 trains=assumed mph=30 speed=derived op=CN | 44.61 passive unknown; 46.71 passive unknown; 47.95 passive unknown; 49.06 passive unknown; 50.22 passive unknown; 51.65 passive unknown; 52.72 passive unknown; 55.77 passive unknown",
-            "56.2 72.15 left 287 | narn:720736 freight tracks=1 day=2 night=2 trains=assumed mph=30 speed=derived op=CN | 56.47 passive unknown; 57.48 passive unknown; 58.43 passive unknown; 59.55 passive unknown; 60.63 passive unknown; 61.79 passive unknown; 62.84 passive unknown; 63.11 passive unknown; 64.19 passive unknown; 65.03 passive unknown; 66.15 passive unknown; 68.44 passive unknown; 69.69 passive unknown; 71.27 passive unknown",
-            "77.2 78.2 left 1918 | narn:726119 freight tracks=1 day=2 night=2 trains=assumed mph=20 speed=derived op=CN | 77.26 passive unknown; 77.75 passive unknown",
-            "79.7 80.9 right 2186 | narn:726121 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN | 79.77 passive unknown; 80.35 passive unknown",
-            "86.6 91.2 right 1173 | narn:723979 freight tracks=1 day=2 night=2 trains=assumed mph=30 speed=derived op=CN | 87.94 passive unknown; 89.35 passive unknown; 90.42 lights unknown; 90.96 passive unknown"
+            "3.05 8.15 right 864 | narn:727416 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 5.65 passive unknown; 5.72 passive unknown; 5.73 passive unknown; 5.94 passive unknown; 5.94 passive unknown; 6.02 gates unknown; 6.6 passive unknown; 6.9 passive unknown; 7.12 passive unknown; 7.24 passive unknown; 7.31 lights unknown; 7.38 passive unknown; 7.52 passive unknown; 8.11 passive unknown; 8.14 passive unknown",
+            "8.55 9.4 left 1759 | narn:728173 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 8.57 passive unknown",
+            "44.6 55.8 left 256 | narn:720736 freight tracks=1 day=2 night=2 trains=derived mph=30 speed=derived split=assumed op=CN | 44.61 passive unknown; 46.71 passive unknown; 47.95 passive unknown; 49.06 passive unknown; 50.22 passive unknown; 51.65 passive unknown; 52.72 passive unknown; 55.77 passive unknown",
+            "56.2 72.15 left 287 | narn:720736 freight tracks=1 day=2 night=2 trains=derived mph=30 speed=derived split=assumed op=CN | 56.47 passive unknown; 57.48 passive unknown; 58.43 passive unknown; 59.55 passive unknown; 60.63 passive unknown; 61.79 passive unknown; 62.84 passive unknown; 63.11 passive unknown; 64.19 passive unknown; 65.03 passive unknown; 66.15 passive unknown; 68.44 passive unknown; 69.69 passive unknown; 71.27 passive unknown",
+            "77.2 78.2 left 1918 | narn:726119 freight tracks=1 day=2 night=2 trains=derived mph=20 speed=derived split=assumed op=CN | 77.26 passive unknown; 77.75 passive unknown",
+            "79.7 80.9 right 2186 | narn:726121 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN | 79.77 passive unknown; 80.35 passive unknown",
+            "86.6 91.2 right 1173 | narn:723979 freight tracks=1 day=2 night=2 trains=derived mph=30 speed=derived split=assumed op=CN | 87.94 passive unknown; 89.35 passive unknown; 90.42 lights unknown; 90.96 passive unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -25742,13 +25742,13 @@
         ],
         "rail": {
           "beside": [
-            "39.6 41.95 left 1812 | narn:723981 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=70 speed=derived op=CN",
-            "43.95 49.9 left 1481 | narn:723981 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=70 speed=derived op=CN | 44.54 lights unknown; 46.77 gates unknown; 48.78 passive unknown; 49.6 gates unknown",
-            "50.4 60 left 479 | narn:720735 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=70 speed=derived op=CN | 50.91 passive unknown; 51.92 passive unknown; 52.95 passive unknown; 53.46 lights unknown; 55.02 gates unknown; 59.11 passive unknown",
-            "67.05 70.75 right 953 | narn:726118 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 68.51 gates unknown",
-            "71.85 73.85 right 2160 | narn:726118 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN",
-            "115.35 116.45 right 1453 | narn:728173 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 116.23 passive unknown",
-            "116.5 122.3 left 925 | narn:727416 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 116.66 passive unknown; 116.69 passive unknown; 117.28 passive unknown; 117.43 passive unknown; 117.49 lights unknown; 117.57 passive unknown; 117.69 passive unknown; 117.9 passive unknown; 118.21 passive unknown; 118.79 gates unknown; 118.87 passive unknown; 119.08 passive unknown; 119.09 passive unknown; 119.16 passive unknown"
+            "39.6 41.95 left 1812 | narn:723981 freight tracks=1 day=13.93 night=13.93 trains=derived mph=70 speed=derived split=assumed op=CN",
+            "43.95 49.9 left 1481 | narn:723981 freight tracks=1 day=13.93 night=13.93 trains=derived mph=70 speed=derived split=assumed op=CN | 44.54 lights unknown; 46.77 gates unknown; 48.78 passive unknown; 49.6 gates unknown",
+            "50.4 60 left 479 | narn:720735 freight tracks=1 day=13.93 night=13.93 trains=derived mph=70 speed=derived split=assumed op=CN | 50.91 passive unknown; 51.92 passive unknown; 52.95 passive unknown; 53.46 lights unknown; 55.02 gates unknown; 59.11 passive unknown",
+            "67.05 70.75 right 953 | narn:726118 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 68.51 gates unknown",
+            "71.85 73.85 right 2160 | narn:726118 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN",
+            "115.35 116.45 right 1453 | narn:728173 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 116.23 passive unknown",
+            "116.5 122.3 left 925 | narn:727416 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 116.66 passive unknown; 116.69 passive unknown; 117.28 passive unknown; 117.43 passive unknown; 117.49 lights unknown; 117.57 passive unknown; 117.69 passive unknown; 117.9 passive unknown; 118.21 passive unknown; 118.79 gates unknown; 118.87 passive unknown; 119.08 passive unknown; 119.09 passive unknown; 119.16 passive unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -26512,16 +26512,16 @@
             }
           ],
           "beside": [
-            "1.25 1.85 right 1046 | narn:724060 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=70 speed=derived op=CN",
-            "2.35 5.75 left 1364 | narn:724131 freight tracks=2 day=13.93 night=13.93 trains=assumed mph=70 speed=derived op=CN | 3.5 gates unknown; 4.39 gates unknown",
-            "17.05 19.7 left 793 | narn:724112 freight tracks=2 day=13.93 night=13.93 trains=assumed mph=70 speed=derived op=CN | 17.08 gates unknown; 18.81 passive unknown",
-            "21.6 22.7 left 566 | narn:724114 freight tracks=2 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN",
-            "23.5 24.2 left 2129 | narn:724092 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=55 speed=derived op=CN",
-            "24.55 28.8 left 977 | narn:724092 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=55 speed=derived op=CN",
-            "29.4 36.05 left 1222 | narn:724106 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=70 speed=derived op=CN | 32.17 passive unknown",
-            "36.2 38.2 right 756 | narn:724094 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN",
-            "44.6 53.1 right 1132 | narn:722534 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 45.85 lights unknown",
-            "54.6 55.1 left 2088 | narn:722534 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN"
+            "1.25 1.85 right 1046 | narn:724060 freight tracks=1 day=13.93 night=13.93 trains=derived mph=70 speed=derived split=assumed op=CN",
+            "2.35 5.75 left 1364 | narn:724131 freight tracks=2 day=13.93 night=13.93 trains=derived mph=70 speed=derived split=assumed op=CN | 3.5 gates unknown; 4.39 gates unknown",
+            "17.05 19.7 left 793 | narn:724112 freight tracks=2 day=13.93 night=13.93 trains=derived mph=70 speed=derived split=assumed op=CN | 17.08 gates unknown; 18.81 passive unknown",
+            "21.6 22.7 left 566 | narn:724114 freight tracks=2 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN",
+            "23.5 24.2 left 2129 | narn:724092 freight tracks=1 day=13.93 night=13.93 trains=derived mph=55 speed=derived split=assumed op=CN",
+            "24.55 28.8 left 977 | narn:724092 freight tracks=1 day=13.93 night=13.93 trains=derived mph=55 speed=derived split=assumed op=CN",
+            "29.4 36.05 left 1222 | narn:724106 freight tracks=1 day=13.93 night=13.93 trains=derived mph=70 speed=derived split=assumed op=CN | 32.17 passive unknown",
+            "36.2 38.2 right 756 | narn:724094 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN",
+            "44.6 53.1 right 1132 | narn:722534 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 45.85 lights unknown",
+            "54.6 55.1 left 2088 | narn:722534 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -28399,9 +28399,9 @@
             }
           ],
           "beside": [
-            "1.05 2 left 1787 | narn:722703 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN",
-            "15.65 16.45 left 375 | narn:722680 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN | 15.7 passive unknown",
-            "23.15 36.55 left 164 | narn:722681 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN | 24.24 passive unknown; 27.25 passive unknown; 28.39 passive unknown; 28.95 passive unknown; 30.82 lights unknown; 31.43 passive unknown; 32.04 passive unknown; 32.6 passive unknown; 33.25 passive unknown"
+            "1.05 2 left 1787 | narn:722703 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "15.65 16.45 left 375 | narn:722680 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN | 15.7 passive unknown",
+            "23.15 36.55 left 164 | narn:722681 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN | 24.24 passive unknown; 27.25 passive unknown; 28.39 passive unknown; 28.95 passive unknown; 30.82 lights unknown; 31.43 passive unknown; 32.04 passive unknown; 32.6 passive unknown; 33.25 passive unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -29419,12 +29419,12 @@
             }
           ],
           "beside": [
-            "4.5 5.7 right 1131 | narn:722786 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN | 4.5 lights unknown; 5.5 passive unknown",
-            "5.9 9.45 right 1025 | narn:731311 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN | 6.01 passive unknown; 6.59 passive unknown; 6.76 passive unknown; 7.52 lights unknown; 8.5 passive unknown; 9.08 passive unknown",
-            "11.05 14.1 left 357 | narn:722696 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN | 12.62 lights unknown",
-            "14.3 14.85 left 1363 | narn:722828 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN",
-            "18 27.1 left 241 | narn:722697 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN | 19.11 passive unknown; 19.48 passive unknown; 20.49 passive unknown; 22.07 passive unknown; 22.55 passive unknown; 24.54 passive unknown",
-            "109.95 113.3 left 233 | narn:722896 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN | 109.96 lights unknown; 111.02 passive unknown; 112.16 passive unknown; 113.19 passive unknown"
+            "4.5 5.7 right 1131 | narn:722786 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN | 4.5 lights unknown; 5.5 passive unknown",
+            "5.9 9.45 right 1025 | narn:731311 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN | 6.01 passive unknown; 6.59 passive unknown; 6.76 passive unknown; 7.52 lights unknown; 8.5 passive unknown; 9.08 passive unknown",
+            "11.05 14.1 left 357 | narn:722696 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN | 12.62 lights unknown",
+            "14.3 14.85 left 1363 | narn:722828 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "18 27.1 left 241 | narn:722697 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN | 19.11 passive unknown; 19.48 passive unknown; 20.49 passive unknown; 22.07 passive unknown; 22.55 passive unknown; 24.54 passive unknown",
+            "109.95 113.3 left 233 | narn:722896 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN | 109.96 lights unknown; 111.02 passive unknown; 112.16 passive unknown; 113.19 passive unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -31277,7 +31277,7 @@
             }
           ],
           "beside": [
-            "1.05 1.95 left 1719 | narn:722703 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN"
+            "1.05 1.95 left 1719 | narn:722703 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -33078,12 +33078,12 @@
             }
           ],
           "beside": [
-            "86.45 89.35 right 1431 | narn:724331 freight tracks=1 day=2 night=2 trains=assumed mph=40 speed=derived op=CN | 87.02 passive unknown; 87.78 passive unknown",
-            "90.35 91.3 right 2223 | narn:726169 freight tracks=1 day=2 night=2 trains=assumed mph=15 speed=derived op=CN | 90.51 passive unknown",
-            "96.95 97.45 right 2127 | narn:726061 freight tracks=1 day=2 night=2 trains=assumed mph=40 speed=derived op=CN | 97.11 passive unknown",
-            "115.75 116.8 left 1406 | narn:724518 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=40 speed=derived op=CN | 116.73 passive unknown",
-            "130.25 131.5 right 316 | narn:725962 freight tracks=1 day=6 night=6 trains=assumed mph=30 speed=derived op=CPKC",
-            "132.3 132.85 left 2235 | narn:724628 freight tracks=2 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC"
+            "86.45 89.35 right 1431 | narn:724331 freight tracks=1 day=2 night=2 trains=derived mph=40 speed=derived split=assumed op=CN | 87.02 passive unknown; 87.78 passive unknown",
+            "90.35 91.3 right 2223 | narn:726169 freight tracks=1 day=2 night=2 trains=derived mph=15 speed=derived split=assumed op=CN | 90.51 passive unknown",
+            "96.95 97.45 right 2127 | narn:726061 freight tracks=1 day=2 night=2 trains=derived mph=40 speed=derived split=assumed op=CN | 97.11 passive unknown",
+            "115.75 116.8 left 1406 | narn:724518 freight tracks=1 day=1.5 night=1.5 trains=derived mph=40 speed=derived split=assumed op=CN | 116.73 passive unknown",
+            "130.25 131.5 right 316 | narn:725962 freight tracks=1 day=6 night=6 trains=derived mph=30 speed=derived split=assumed op=CPKC",
+            "132.3 132.85 left 2235 | narn:724628 freight tracks=2 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -33987,10 +33987,10 @@
             }
           ],
           "beside": [
-            "75.85 76.35 right 2153 | narn:730989 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=40 speed=derived op=CN",
-            "76.6 82.8 right 1520 | narn:730989 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=40 speed=derived op=CN | 76.9 passive unknown; 78.74 passive unknown; 79.58 passive unknown; 80.58 passive unknown; 81.67 passive unknown; 82.65 passive unknown",
-            "88.95 90.2 right 1144 | narn:701818 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=40 speed=derived op=CN | 89.6 passive unknown",
-            "94.75 95.95 left 1984 | narn:701818 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=40 speed=derived op=CN"
+            "75.85 76.35 right 2153 | narn:730989 freight tracks=1 day=1.5 night=1.5 trains=derived mph=40 speed=derived split=assumed op=CN",
+            "76.6 82.8 right 1520 | narn:730989 freight tracks=1 day=1.5 night=1.5 trains=derived mph=40 speed=derived split=assumed op=CN | 76.9 passive unknown; 78.74 passive unknown; 79.58 passive unknown; 80.58 passive unknown; 81.67 passive unknown; 82.65 passive unknown",
+            "88.95 90.2 right 1144 | narn:701818 freight tracks=1 day=1.5 night=1.5 trains=derived mph=40 speed=derived split=assumed op=CN | 89.6 passive unknown",
+            "94.75 95.95 left 1984 | narn:701818 freight tracks=1 day=1.5 night=1.5 trains=derived mph=40 speed=derived split=assumed op=CN"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -34791,19 +34791,19 @@
             }
           ],
           "beside": [
-            "0.8 20.45 right 581 | narn:722530 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN | 1.18 passive unknown; 3.81 passive unknown; 4.13 passive unknown; 7.79 passive unknown; 10.01 passive unknown",
-            "27.15 41.2 right 687 | narn:722530 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN",
-            "50.25 67.75 right 501 | narn:764042 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN",
-            "67.8 88.75 left 498 | narn:764042 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN",
-            "88.95 123.7 left 393 | narn:764042 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN",
-            "125.85 129.8 left 353 | narn:700012 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN",
-            "130.15 132.9 left 370 | narn:700012 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN",
-            "135.8 151.25 left 675 | narn:700012 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN",
-            "155.3 164.7 left 1111 | narn:700012 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN",
-            "166.4 171.45 left 1325 | narn:700012 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN | 171.42 lights unknown",
-            "181.2 186.1 left 1499 | narn:700017 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN",
-            "187.2 188.55 left 1368 | narn:700017 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN",
-            "188.95 192 left 1566 | narn:700024 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN"
+            "0.8 20.45 right 581 | narn:722530 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN | 1.18 passive unknown; 3.81 passive unknown; 4.13 passive unknown; 7.79 passive unknown; 10.01 passive unknown",
+            "27.15 41.2 right 687 | narn:722530 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "50.25 67.75 right 501 | narn:764042 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "67.8 88.75 left 498 | narn:764042 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "88.95 123.7 left 393 | narn:764042 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "125.85 129.8 left 353 | narn:700012 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "130.15 132.9 left 370 | narn:700012 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "135.8 151.25 left 675 | narn:700012 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "155.3 164.7 left 1111 | narn:700012 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "166.4 171.45 left 1325 | narn:700012 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN | 171.42 lights unknown",
+            "181.2 186.1 left 1499 | narn:700017 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "187.2 188.55 left 1368 | narn:700017 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "188.95 192 left 1566 | narn:700024 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -35826,9 +35826,9 @@
             }
           ],
           "beside": [
-            "0.8 6.35 left 1688 | narn:729348 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN | 3.61 passive unknown",
-            "49.5 50.05 right 2409 | narn:722529 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN | 49.96 passive unknown",
-            "108.75 110.6 right 1877 | narn:731312 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN | 109.78 passive unknown"
+            "0.8 6.35 left 1688 | narn:729348 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN | 3.61 passive unknown",
+            "49.5 50.05 right 2409 | narn:722529 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN | 49.96 passive unknown",
+            "108.75 110.6 right 1877 | narn:731312 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN | 109.78 passive unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -36561,16 +36561,16 @@
             }
           ],
           "beside": [
-            "0.9 1.45 right 2119 | narn:722534 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN",
-            "2.95 11.3 left 1236 | narn:722534 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 10.25 lights unknown",
-            "17.95 19.95 left 878 | narn:724094 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN",
-            "20.2 26.8 right 958 | narn:724106 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=70 speed=derived op=CN | 24.05 passive unknown",
-            "27.4 29.3 right 771 | narn:724107 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=55 speed=derived op=CN",
-            "29.6 31.7 right 1029 | narn:724092 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=55 speed=derived op=CN",
-            "32.1 32.85 right 2054 | narn:724092 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=55 speed=derived op=CN",
-            "33.6 39.9 right 382 | narn:724112 freight tracks=2 day=13.93 night=13.93 trains=assumed mph=70 speed=derived op=CN | 38.1 passive unknown; 39.83 gates unknown",
-            "51.1 54.75 right 621 | narn:724131 freight tracks=2 day=13.93 night=13.93 trains=assumed mph=70 speed=derived op=CN | 52.62 gates unknown; 53.54 gates unknown",
-            "55.1 55.8 left 1099 | narn:724060 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=70 speed=derived op=CN"
+            "0.9 1.45 right 2119 | narn:722534 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN",
+            "2.95 11.3 left 1236 | narn:722534 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 10.25 lights unknown",
+            "17.95 19.95 left 878 | narn:724094 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN",
+            "20.2 26.8 right 958 | narn:724106 freight tracks=1 day=13.93 night=13.93 trains=derived mph=70 speed=derived split=assumed op=CN | 24.05 passive unknown",
+            "27.4 29.3 right 771 | narn:724107 freight tracks=1 day=13.93 night=13.93 trains=derived mph=55 speed=derived split=assumed op=CN",
+            "29.6 31.7 right 1029 | narn:724092 freight tracks=1 day=13.93 night=13.93 trains=derived mph=55 speed=derived split=assumed op=CN",
+            "32.1 32.85 right 2054 | narn:724092 freight tracks=1 day=13.93 night=13.93 trains=derived mph=55 speed=derived split=assumed op=CN",
+            "33.6 39.9 right 382 | narn:724112 freight tracks=2 day=13.93 night=13.93 trains=derived mph=70 speed=derived split=assumed op=CN | 38.1 passive unknown; 39.83 gates unknown",
+            "51.1 54.75 right 621 | narn:724131 freight tracks=2 day=13.93 night=13.93 trains=derived mph=70 speed=derived split=assumed op=CN | 52.62 gates unknown; 53.54 gates unknown",
+            "55.1 55.8 left 1099 | narn:724060 freight tracks=1 day=13.93 night=13.93 trains=derived mph=70 speed=derived split=assumed op=CN"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -37435,11 +37435,11 @@
         ],
         "rail": {
           "beside": [
-            "0 0.7 left 1167 | narn:722534 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN",
-            "2.55 4.85 right 765 | narn:722655 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN",
-            "38.25 46.8 right 294 | narn:722579 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN",
-            "47 48.7 right 335 | narn:722579 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN",
-            "49.05 50 left 374 | narn:722607 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN"
+            "0 0.7 left 1167 | narn:722534 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN",
+            "2.55 4.85 right 765 | narn:722655 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN",
+            "38.25 46.8 right 294 | narn:722579 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN",
+            "47 48.7 right 335 | narn:722579 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN",
+            "49.05 50 left 374 | narn:722607 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -38281,9 +38281,9 @@
         ],
         "rail": {
           "beside": [
-            "0 0.95 right 330 | narn:722607 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN",
-            "1.25 11.8 left 322 | narn:722579 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN",
-            "45.3 47.55 left 777 | narn:722655 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN"
+            "0 0.95 right 330 | narn:722607 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN",
+            "1.25 11.8 left 322 | narn:722579 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN",
+            "45.3 47.55 left 777 | narn:722655 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -39620,15 +39620,15 @@
         ],
         "rail": {
           "beside": [
-            "0.05 1.15 left 354 | narn:722592 freight tracks=1 day=12.93 night=12.93 trains=assumed mph=50 speed=derived op=CN | 0.6 gates unknown",
-            "2.05 16.6 right 442 | narn:722585 freight tracks=2 day=17.43 night=17.43 trains=assumed mph=65 speed=derived op=CN | 8.39 passive unknown",
-            "18.35 19.65 right 1257 | narn:721355 freight tracks=2 day=12.93 night=12.93 trains=assumed mph=50 speed=derived op=CN",
-            "20.05 21.15 right 2207 | narn:721355 freight tracks=2 day=12.93 night=12.93 trains=assumed mph=50 speed=derived op=CN",
-            "21.5 22.2 right 2390 | narn:721355 freight tracks=2 day=12.93 night=12.93 trains=assumed mph=50 speed=derived op=CN",
-            "22.6 37.15 right 560 | narn:721357 freight tracks=2 day=12.93 night=12.93 trains=assumed mph=50 speed=derived op=CN",
-            "37.2 53.25 left 837 | narn:721392 freight tracks=1 day=10.43 night=10.43 trains=assumed mph=65 speed=derived op=CN",
-            "59.65 60.2 left 2346 | narn:721400 freight tracks=1 day=10.43 night=10.43 trains=assumed mph=65 speed=derived op=CN",
-            "61.45 64.4 left 984 | narn:721394 freight tracks=1 day=10.43 night=10.43 trains=assumed mph=35 speed=derived op=CN"
+            "0.05 1.15 left 354 | narn:722592 freight tracks=1 day=12.93 night=12.93 trains=derived mph=50 speed=derived split=assumed op=CN | 0.6 gates unknown",
+            "2.05 16.6 right 442 | narn:722585 freight tracks=2 day=17.43 night=17.43 trains=derived mph=65 speed=derived split=assumed op=CN | 8.39 passive unknown",
+            "18.35 19.65 right 1257 | narn:721355 freight tracks=2 day=12.93 night=12.93 trains=derived mph=50 speed=derived split=assumed op=CN",
+            "20.05 21.15 right 2207 | narn:721355 freight tracks=2 day=12.93 night=12.93 trains=derived mph=50 speed=derived split=assumed op=CN",
+            "21.5 22.2 right 2390 | narn:721355 freight tracks=2 day=12.93 night=12.93 trains=derived mph=50 speed=derived split=assumed op=CN",
+            "22.6 37.15 right 560 | narn:721357 freight tracks=2 day=12.93 night=12.93 trains=derived mph=50 speed=derived split=assumed op=CN",
+            "37.2 53.25 left 837 | narn:721392 freight tracks=1 day=10.43 night=10.43 trains=derived mph=65 speed=derived split=assumed op=CN",
+            "59.65 60.2 left 2346 | narn:721400 freight tracks=1 day=10.43 night=10.43 trains=derived mph=65 speed=derived split=assumed op=CN",
+            "61.45 64.4 left 984 | narn:721394 freight tracks=1 day=10.43 night=10.43 trains=derived mph=35 speed=derived split=assumed op=CN"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -40781,19 +40781,19 @@
         ],
         "rail": {
           "beside": [
-            "0.05 1.15 left 355 | narn:722592 freight tracks=1 day=12.93 night=12.93 trains=assumed mph=50 speed=derived op=CN | 0.6 gates unknown",
-            "2.05 16.65 right 435 | narn:722585 freight tracks=2 day=17.43 night=17.43 trains=assumed mph=65 speed=derived op=CN | 8.41 passive unknown",
-            "17.7 19.65 right 1229 | narn:721355 freight tracks=2 day=12.93 night=12.93 trains=assumed mph=50 speed=derived op=CN",
-            "20.1 21.2 right 2197 | narn:721355 freight tracks=2 day=12.93 night=12.93 trains=assumed mph=50 speed=derived op=CN",
-            "21.55 22.25 right 2397 | narn:721355 freight tracks=2 day=12.93 night=12.93 trains=assumed mph=50 speed=derived op=CN",
-            "22.6 23.2 right 2303 | narn:721355 freight tracks=2 day=12.93 night=12.93 trains=assumed mph=50 speed=derived op=CN",
-            "23.5 37.25 right 473 | narn:721357 freight tracks=2 day=12.93 night=12.93 trains=assumed mph=50 speed=derived op=CN",
-            "37.3 53.35 left 837 | narn:721392 freight tracks=1 day=10.43 night=10.43 trains=assumed mph=65 speed=derived op=CN",
-            "59.8 60.35 left 2302 | narn:721400 freight tracks=1 day=10.43 night=10.43 trains=assumed mph=65 speed=derived op=CN",
-            "61.6 64.5 left 979 | narn:721394 freight tracks=1 day=10.43 night=10.43 trains=assumed mph=35 speed=derived op=CN",
-            "66.3 69.55 left 1720 | narn:721372 freight tracks=1 day=12.93 night=12.93 trains=assumed mph=55 speed=derived op=CN",
-            "69.6 70.2 right 1572 | narn:721371 freight tracks=1 day=10.43 night=10.43 trains=assumed mph=65 speed=derived op=CN",
-            "70.25 76.35 left 1364 | narn:721372 freight tracks=1 day=12.93 night=12.93 trains=assumed mph=55 speed=derived op=CN"
+            "0.05 1.15 left 355 | narn:722592 freight tracks=1 day=12.93 night=12.93 trains=derived mph=50 speed=derived split=assumed op=CN | 0.6 gates unknown",
+            "2.05 16.65 right 435 | narn:722585 freight tracks=2 day=17.43 night=17.43 trains=derived mph=65 speed=derived split=assumed op=CN | 8.41 passive unknown",
+            "17.7 19.65 right 1229 | narn:721355 freight tracks=2 day=12.93 night=12.93 trains=derived mph=50 speed=derived split=assumed op=CN",
+            "20.1 21.2 right 2197 | narn:721355 freight tracks=2 day=12.93 night=12.93 trains=derived mph=50 speed=derived split=assumed op=CN",
+            "21.55 22.25 right 2397 | narn:721355 freight tracks=2 day=12.93 night=12.93 trains=derived mph=50 speed=derived split=assumed op=CN",
+            "22.6 23.2 right 2303 | narn:721355 freight tracks=2 day=12.93 night=12.93 trains=derived mph=50 speed=derived split=assumed op=CN",
+            "23.5 37.25 right 473 | narn:721357 freight tracks=2 day=12.93 night=12.93 trains=derived mph=50 speed=derived split=assumed op=CN",
+            "37.3 53.35 left 837 | narn:721392 freight tracks=1 day=10.43 night=10.43 trains=derived mph=65 speed=derived split=assumed op=CN",
+            "59.8 60.35 left 2302 | narn:721400 freight tracks=1 day=10.43 night=10.43 trains=derived mph=65 speed=derived split=assumed op=CN",
+            "61.6 64.5 left 979 | narn:721394 freight tracks=1 day=10.43 night=10.43 trains=derived mph=35 speed=derived split=assumed op=CN",
+            "66.3 69.55 left 1720 | narn:721372 freight tracks=1 day=12.93 night=12.93 trains=derived mph=55 speed=derived split=assumed op=CN",
+            "69.6 70.2 right 1572 | narn:721371 freight tracks=1 day=10.43 night=10.43 trains=derived mph=65 speed=derived split=assumed op=CN",
+            "70.25 76.35 left 1364 | narn:721372 freight tracks=1 day=12.93 night=12.93 trains=derived mph=55 speed=derived split=assumed op=CN"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -43156,14 +43156,14 @@
             }
           ],
           "beside": [
-            "0.1 1.45 right 116 | narn:723168 freight tracks=1 day=3 night=3 trains=assumed mph=40 speed=derived op=CPKC | 0.25 lights unknown; 0.25 gates unknown; 0.25 lights unknown; 0.35 gates unknown; 0.36 passive unknown; 0.36 gates unknown",
-            "1.95 2.45 right 172 | narn:723244 freight tracks=1 day=3 night=3 trains=assumed mph=40 speed=derived op=CPKC",
-            "6.1 12.2 right 419 | narn:731294 freight tracks=1 day=4 night=4 trains=assumed mph=25 speed=derived op=CPKC | 7.93 lights unknown; 8.2 passive unknown; 12.1 passive unknown",
-            "12.4 13.4 right 1950 | narn:723077 freight tracks=1 day=4 night=4 trains=assumed mph=45 speed=derived op=CPKC | 13.25 passive unknown",
-            "23.85 31.2 right 82 | narn:723027 freight tracks=1 day=4 night=4 trains=assumed mph=45 speed=derived op=CPKC | 24.05 passive unknown; 24.64 passive unknown; 26.61 passive unknown; 28.05 passive unknown; 28.69 passive unknown",
-            "32.9 34.25 left 1284 | narn:723045 freight tracks=1 day=4 night=4 trains=assumed mph=45 speed=derived op=CPKC",
-            "106.6 107.25 left 1481 | narn:724300 freight tracks=2 day=1.5 night=1.5 trains=assumed mph=45 speed=derived op=CPKC | 106.91 gates unknown",
-            "107.35 108.25 left 459 | narn:724524 freight tracks=1 day=4 night=4 trains=assumed mph=40 speed=derived op=CPKC"
+            "0.1 1.45 right 116 | narn:723168 freight tracks=1 day=3 night=3 trains=derived mph=40 speed=derived split=assumed op=CPKC | 0.25 lights unknown; 0.25 gates unknown; 0.25 lights unknown; 0.35 gates unknown; 0.36 passive unknown; 0.36 gates unknown",
+            "1.95 2.45 right 172 | narn:723244 freight tracks=1 day=3 night=3 trains=derived mph=40 speed=derived split=assumed op=CPKC",
+            "6.1 12.2 right 419 | narn:731294 freight tracks=1 day=4 night=4 trains=derived mph=25 speed=derived split=assumed op=CPKC | 7.93 lights unknown; 8.2 passive unknown; 12.1 passive unknown",
+            "12.4 13.4 right 1950 | narn:723077 freight tracks=1 day=4 night=4 trains=derived mph=45 speed=derived split=assumed op=CPKC | 13.25 passive unknown",
+            "23.85 31.2 right 82 | narn:723027 freight tracks=1 day=4 night=4 trains=derived mph=45 speed=derived split=assumed op=CPKC | 24.05 passive unknown; 24.64 passive unknown; 26.61 passive unknown; 28.05 passive unknown; 28.69 passive unknown",
+            "32.9 34.25 left 1284 | narn:723045 freight tracks=1 day=4 night=4 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "106.6 107.25 left 1481 | narn:724300 freight tracks=2 day=1.5 night=1.5 trains=derived mph=45 speed=derived split=assumed op=CPKC | 106.91 gates unknown",
+            "107.35 108.25 left 459 | narn:724524 freight tracks=1 day=4 night=4 trains=derived mph=40 speed=derived split=assumed op=CPKC"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -45853,39 +45853,39 @@
             }
           ],
           "beside": [
-            "0.1 1.45 right 116 | narn:723168 freight tracks=1 day=3 night=3 trains=assumed mph=40 speed=derived op=CPKC | 0.25 lights unknown; 0.25 gates unknown; 0.25 lights unknown; 0.35 passive unknown; 0.35 gates unknown; 0.35 gates unknown",
-            "1.95 2.45 right 175 | narn:723244 freight tracks=1 day=3 night=3 trains=assumed mph=40 speed=derived op=CPKC",
-            "6.1 13.4 right 480 | narn:731294 freight tracks=1 day=4 night=4 trains=assumed mph=25 speed=derived op=CPKC | 7.91 lights unknown; 8.18 passive unknown; 12.08 passive unknown; 13.22 passive unknown",
-            "23.8 31.15 right 83 | narn:723027 freight tracks=1 day=4 night=4 trains=assumed mph=45 speed=derived op=CPKC | 24 passive unknown; 24.59 passive unknown; 26.56 passive unknown; 28 passive unknown; 28.64 passive unknown",
-            "32.85 41.1 left 439 | narn:723014 freight tracks=1 day=4 night=4 trains=assumed mph=45 speed=derived op=CPKC | 35.1 lights unknown; 36.16 passive unknown; 37.46 passive unknown; 38.86 passive unknown",
-            "44.15 44.8 left 877 | narn:723014 freight tracks=1 day=4 night=4 trains=assumed mph=45 speed=derived op=CPKC",
-            "45.05 46.05 left 1988 | narn:723014 freight tracks=1 day=4 night=4 trains=assumed mph=45 speed=derived op=CPKC",
-            "50.4 57.25 left 1004 | narn:722964 freight tracks=1 day=3.5 night=3.5 trains=assumed mph=45 speed=derived op=CPKC | 51.69 passive unknown; 52.2 lights unknown; 52.94 passive unknown; 56.38 passive unknown",
-            "57.7 67.2 right 250 | narn:722966 freight tracks=1 day=3.5 night=3.5 trains=assumed mph=45 speed=derived op=CPKC | 59.44 lights unknown; 60.49 passive unknown; 61.58 lights unknown; 64.26 passive unknown",
-            "67.4 70.2 right 1076 | narn:722971 freight tracks=1 day=3.5 night=3.5 trains=assumed mph=45 speed=derived op=CPKC | 67.98 lights unknown; 69.31 passive unknown",
-            "71 81.1 left 995 | narn:722967 freight tracks=1 day=3.5 night=3.5 trains=assumed mph=40 speed=derived op=CPKC | 71.32 passive unknown; 72.5 lights unknown; 74.81 lights unknown; 78.26 gates unknown",
-            "81.35 87.05 left 237 | narn:722963 freight tracks=1 day=4 night=4 trains=assumed mph=40 speed=derived op=CPKC | 81.45 passive unknown; 83.74 lights unknown; 85.71 lights unknown",
-            "87.25 88.2 left 1828 | narn:722963 freight tracks=1 day=4 night=4 trains=assumed mph=40 speed=derived op=CPKC | 87.43 lights unknown; 88.01 lights unknown",
-            "88.45 91.3 left 729 | narn:722889 freight tracks=1 day=4 night=4 trains=assumed mph=45 speed=derived op=CPKC | 88.72 passive unknown; 90.78 gates unknown",
-            "91.5 92.7 left 816 | narn:722943 freight tracks=1 day=4 night=4 trains=assumed mph=35 speed=derived op=CPKC | 91.85 lights unknown",
-            "92.95 95.5 left 1219 | narn:722943 freight tracks=1 day=4 night=4 trains=assumed mph=35 speed=derived op=CPKC | 94.96 lights unknown",
-            "95.55 99.6 right 1654 | narn:731349 freight tracks=1 day=4 night=4 trains=assumed mph=45 speed=derived op=CPKC",
-            "99.95 104.7 left 311 | narn:722179 freight tracks=1 day=7.5 night=7.5 trains=assumed mph=35 speed=derived op=CPKC",
-            "105.6 111.05 right 240 | narn:722138 freight tracks=1 day=7.5 night=7.5 trains=assumed mph=35 speed=derived op=CPKC",
-            "111.3 112.15 right 1015 | narn:720891 freight tracks=1 day=4 night=4 trains=assumed mph=40 speed=derived op=CPKC",
-            "112.75 117.5 right 687 | narn:720885 freight tracks=1 day=7 night=7 trains=assumed mph=40 speed=derived op=CPKC",
-            "117.75 123.5 left 282 | narn:720885 freight tracks=1 day=7 night=7 trains=assumed mph=40 speed=derived op=CPKC",
-            "124.05 125.35 left 2540 | narn:722142 freight tracks=1 day=7.5 night=7.5 trains=assumed mph=40 speed=derived op=CPKC",
-            "126.2 129.15 left 1821 | narn:722142 freight tracks=1 day=7.5 night=7.5 trains=assumed mph=40 speed=derived op=CPKC",
-            "130.45 131.55 left 1960 | narn:722159 freight tracks=1 day=7.5 night=7.5 trains=assumed mph=35 speed=derived op=CPKC | 130.62 gates unknown; 131.15 gates unknown",
-            "135.5 142.95 left 1923 | narn:722159 freight tracks=1 day=7.5 night=7.5 trains=assumed mph=35 speed=derived op=CPKC | 135.63 passive unknown; 140.05 lights unknown",
-            "143.15 146.9 left 786 | narn:722141 freight tracks=1 day=7.5 night=7.5 trains=assumed mph=35 speed=derived op=CPKC",
-            "148.1 149.55 left 424 | narn:722158 freight tracks=1 day=7.5 night=7.5 trains=assumed mph=35 speed=derived op=CPKC",
-            "151.35 159.15 right 280 | narn:722152 freight tracks=1 day=7.5 night=7.5 trains=assumed mph=35 speed=derived op=CPKC | 154.17 passive unknown; 158.27 lights unknown",
-            "159.4 162.05 left 968 | narn:721851 freight tracks=1 day=7.5 night=7.5 trains=assumed mph=35 speed=derived op=CPKC | 159.81 passive unknown",
-            "167.05 168.65 left 1198 | narn:722088 freight tracks=1 day=7 night=7 trains=assumed mph=40 speed=derived op=CPKC",
-            "172.2 174 right 2321 | narn:722088 freight tracks=1 day=7 night=7 trains=assumed mph=40 speed=derived op=CPKC",
-            "188.95 190.95 right 507 | narn:720863 freight tracks=1 day=7.5 night=7.5 trains=assumed mph=35 speed=derived op=CPKC | 189.27 gates unknown; 190.32 gates unknown; 190.58 lights unknown"
+            "0.1 1.45 right 116 | narn:723168 freight tracks=1 day=3 night=3 trains=derived mph=40 speed=derived split=assumed op=CPKC | 0.25 lights unknown; 0.25 gates unknown; 0.25 lights unknown; 0.35 passive unknown; 0.35 gates unknown; 0.35 gates unknown",
+            "1.95 2.45 right 175 | narn:723244 freight tracks=1 day=3 night=3 trains=derived mph=40 speed=derived split=assumed op=CPKC",
+            "6.1 13.4 right 480 | narn:731294 freight tracks=1 day=4 night=4 trains=derived mph=25 speed=derived split=assumed op=CPKC | 7.91 lights unknown; 8.18 passive unknown; 12.08 passive unknown; 13.22 passive unknown",
+            "23.8 31.15 right 83 | narn:723027 freight tracks=1 day=4 night=4 trains=derived mph=45 speed=derived split=assumed op=CPKC | 24 passive unknown; 24.59 passive unknown; 26.56 passive unknown; 28 passive unknown; 28.64 passive unknown",
+            "32.85 41.1 left 439 | narn:723014 freight tracks=1 day=4 night=4 trains=derived mph=45 speed=derived split=assumed op=CPKC | 35.1 lights unknown; 36.16 passive unknown; 37.46 passive unknown; 38.86 passive unknown",
+            "44.15 44.8 left 877 | narn:723014 freight tracks=1 day=4 night=4 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "45.05 46.05 left 1988 | narn:723014 freight tracks=1 day=4 night=4 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "50.4 57.25 left 1004 | narn:722964 freight tracks=1 day=3.5 night=3.5 trains=derived mph=45 speed=derived split=assumed op=CPKC | 51.69 passive unknown; 52.2 lights unknown; 52.94 passive unknown; 56.38 passive unknown",
+            "57.7 67.2 right 250 | narn:722966 freight tracks=1 day=3.5 night=3.5 trains=derived mph=45 speed=derived split=assumed op=CPKC | 59.44 lights unknown; 60.49 passive unknown; 61.58 lights unknown; 64.26 passive unknown",
+            "67.4 70.2 right 1076 | narn:722971 freight tracks=1 day=3.5 night=3.5 trains=derived mph=45 speed=derived split=assumed op=CPKC | 67.98 lights unknown; 69.31 passive unknown",
+            "71 81.1 left 995 | narn:722967 freight tracks=1 day=3.5 night=3.5 trains=derived mph=40 speed=derived split=assumed op=CPKC | 71.32 passive unknown; 72.5 lights unknown; 74.81 lights unknown; 78.26 gates unknown",
+            "81.35 87.05 left 237 | narn:722963 freight tracks=1 day=4 night=4 trains=derived mph=40 speed=derived split=assumed op=CPKC | 81.45 passive unknown; 83.74 lights unknown; 85.71 lights unknown",
+            "87.25 88.2 left 1828 | narn:722963 freight tracks=1 day=4 night=4 trains=derived mph=40 speed=derived split=assumed op=CPKC | 87.43 lights unknown; 88.01 lights unknown",
+            "88.45 91.3 left 729 | narn:722889 freight tracks=1 day=4 night=4 trains=derived mph=45 speed=derived split=assumed op=CPKC | 88.72 passive unknown; 90.78 gates unknown",
+            "91.5 92.7 left 816 | narn:722943 freight tracks=1 day=4 night=4 trains=derived mph=35 speed=derived split=assumed op=CPKC | 91.85 lights unknown",
+            "92.95 95.5 left 1219 | narn:722943 freight tracks=1 day=4 night=4 trains=derived mph=35 speed=derived split=assumed op=CPKC | 94.96 lights unknown",
+            "95.55 99.6 right 1654 | narn:731349 freight tracks=1 day=4 night=4 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "99.95 104.7 left 311 | narn:722179 freight tracks=1 day=7.5 night=7.5 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "105.6 111.05 right 240 | narn:722138 freight tracks=1 day=7.5 night=7.5 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "111.3 112.15 right 1015 | narn:720891 freight tracks=1 day=4 night=4 trains=derived mph=40 speed=derived split=assumed op=CPKC",
+            "112.75 117.5 right 687 | narn:720885 freight tracks=1 day=7 night=7 trains=derived mph=40 speed=derived split=assumed op=CPKC",
+            "117.75 123.5 left 282 | narn:720885 freight tracks=1 day=7 night=7 trains=derived mph=40 speed=derived split=assumed op=CPKC",
+            "124.05 125.35 left 2540 | narn:722142 freight tracks=1 day=7.5 night=7.5 trains=derived mph=40 speed=derived split=assumed op=CPKC",
+            "126.2 129.15 left 1821 | narn:722142 freight tracks=1 day=7.5 night=7.5 trains=derived mph=40 speed=derived split=assumed op=CPKC",
+            "130.45 131.55 left 1960 | narn:722159 freight tracks=1 day=7.5 night=7.5 trains=derived mph=35 speed=derived split=assumed op=CPKC | 130.62 gates unknown; 131.15 gates unknown",
+            "135.5 142.95 left 1923 | narn:722159 freight tracks=1 day=7.5 night=7.5 trains=derived mph=35 speed=derived split=assumed op=CPKC | 135.63 passive unknown; 140.05 lights unknown",
+            "143.15 146.9 left 786 | narn:722141 freight tracks=1 day=7.5 night=7.5 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "148.1 149.55 left 424 | narn:722158 freight tracks=1 day=7.5 night=7.5 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "151.35 159.15 right 280 | narn:722152 freight tracks=1 day=7.5 night=7.5 trains=derived mph=35 speed=derived split=assumed op=CPKC | 154.17 passive unknown; 158.27 lights unknown",
+            "159.4 162.05 left 968 | narn:721851 freight tracks=1 day=7.5 night=7.5 trains=derived mph=35 speed=derived split=assumed op=CPKC | 159.81 passive unknown",
+            "167.05 168.65 left 1198 | narn:722088 freight tracks=1 day=7 night=7 trains=derived mph=40 speed=derived split=assumed op=CPKC",
+            "172.2 174 right 2321 | narn:722088 freight tracks=1 day=7 night=7 trains=derived mph=40 speed=derived split=assumed op=CPKC",
+            "188.95 190.95 right 507 | narn:720863 freight tracks=1 day=7.5 night=7.5 trains=derived mph=35 speed=derived split=assumed op=CPKC | 189.27 gates unknown; 190.32 gates unknown; 190.58 lights unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -46764,11 +46764,11 @@
             }
           ],
           "beside": [
-            "0.45 40.35 left 219 | narn:723069 freight tracks=1 day=3 night=3 trains=assumed mph=40 speed=derived op=CPKC | 0.54 gates unknown; 0.7 passive unknown; 0.85 gates unknown; 1.17 lights unknown; 1.27 gates unknown; 2.29 gates unknown; 3.31 passive unknown; 4.38 gates unknown; 5.41 passive unknown; 6.43 passive unknown; 7.45 gates unknown; 8.47 gates unknown; 9.16 lights unknown; 9.49 passive unknown; 10.5 passive unknown; 11.55 passive unknown; 12.61 passive unknown; 13.32 passive unknown; 14.78 passive unknown; 15.29 passive unknown; 16.79 gates unknown; 17.79 passive unknown; 18.8 passive unknown; 19.81 passive unknown; 20.81 passive unknown; 21.82 passive unknown; 22.82 passive unknown; 23.83 passive unknown; 24.96 gates unknown; 27.16 passive unknown; 28.2 passive unknown; 29.26 gates unknown; 30.3 gates unknown; 30.39 gates unknown; 30.89 gates unknown; 31.34 gates unknown; 32.4 gates unknown; 33.44 passive unknown; 34.49 passive unknown; 35.54 passive unknown; 36.59 gates unknown; 37.63 passive unknown; 38.67 lights unknown; 39.67 passive unknown",
-            "40.9 68.05 left 183 | narn:723527 freight tracks=1 day=3 night=3 trains=assumed mph=40 speed=derived op=CPKC | 41.68 passive unknown; 42.18 passive unknown; 42.7 passive unknown; 43.7 passive unknown; 44.72 passive unknown; 45.73 passive unknown; 46.77 passive unknown; 47.79 passive unknown; 48.79 passive unknown; 49.79 passive unknown; 50.49 passive unknown; 51.03 passive unknown; 51.83 gates unknown; 52.84 gates unknown; 54.85 passive unknown; 55.85 passive unknown; 56.86 passive unknown; 57.87 passive unknown; 58.67 passive unknown; 59.89 passive unknown; 61.05 passive unknown; 62.17 lights unknown; 63.48 passive unknown; 64.65 passive unknown; 65.8 gates unknown; 66.23 gates unknown; 66.75 gates unknown; 67.34 passive unknown",
-            "78.45 80.65 left 2053 | narn:723068 freight tracks=1 day=3 night=3 trains=assumed mph=40 speed=derived op=CPKC | 78.46 passive unknown; 79.47 passive unknown; 80.48 passive unknown",
-            "86.1 88.2 right 1829 | narn:723692 freight tracks=1 day=5 night=5 trains=assumed mph=40 speed=derived op=CPKC | 87.57 gates unknown",
-            "103.35 104 right 604 | narn:763254 freight tracks=1 day=8.5 night=8.5 trains=assumed mph=55 speed=derived op=CPKC | 104 passive unknown"
+            "0.45 40.35 left 219 | narn:723069 freight tracks=1 day=3 night=3 trains=derived mph=40 speed=derived split=assumed op=CPKC | 0.54 gates unknown; 0.7 passive unknown; 0.85 gates unknown; 1.17 lights unknown; 1.27 gates unknown; 2.29 gates unknown; 3.31 passive unknown; 4.38 gates unknown; 5.41 passive unknown; 6.43 passive unknown; 7.45 gates unknown; 8.47 gates unknown; 9.16 lights unknown; 9.49 passive unknown; 10.5 passive unknown; 11.55 passive unknown; 12.61 passive unknown; 13.32 passive unknown; 14.78 passive unknown; 15.29 passive unknown; 16.79 gates unknown; 17.79 passive unknown; 18.8 passive unknown; 19.81 passive unknown; 20.81 passive unknown; 21.82 passive unknown; 22.82 passive unknown; 23.83 passive unknown; 24.96 gates unknown; 27.16 passive unknown; 28.2 passive unknown; 29.26 gates unknown; 30.3 gates unknown; 30.39 gates unknown; 30.89 gates unknown; 31.34 gates unknown; 32.4 gates unknown; 33.44 passive unknown; 34.49 passive unknown; 35.54 passive unknown; 36.59 gates unknown; 37.63 passive unknown; 38.67 lights unknown; 39.67 passive unknown",
+            "40.9 68.05 left 183 | narn:723527 freight tracks=1 day=3 night=3 trains=derived mph=40 speed=derived split=assumed op=CPKC | 41.68 passive unknown; 42.18 passive unknown; 42.7 passive unknown; 43.7 passive unknown; 44.72 passive unknown; 45.73 passive unknown; 46.77 passive unknown; 47.79 passive unknown; 48.79 passive unknown; 49.79 passive unknown; 50.49 passive unknown; 51.03 passive unknown; 51.83 gates unknown; 52.84 gates unknown; 54.85 passive unknown; 55.85 passive unknown; 56.86 passive unknown; 57.87 passive unknown; 58.67 passive unknown; 59.89 passive unknown; 61.05 passive unknown; 62.17 lights unknown; 63.48 passive unknown; 64.65 passive unknown; 65.8 gates unknown; 66.23 gates unknown; 66.75 gates unknown; 67.34 passive unknown",
+            "78.45 80.65 left 2053 | narn:723068 freight tracks=1 day=3 night=3 trains=derived mph=40 speed=derived split=assumed op=CPKC | 78.46 passive unknown; 79.47 passive unknown; 80.48 passive unknown",
+            "86.1 88.2 right 1829 | narn:723692 freight tracks=1 day=5 night=5 trains=derived mph=40 speed=derived split=assumed op=CPKC | 87.57 gates unknown",
+            "103.35 104 right 604 | narn:763254 freight tracks=1 day=8.5 night=8.5 trains=derived mph=55 speed=derived split=assumed op=CPKC | 104 passive unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -47967,15 +47967,15 @@
             "100.72 fra:088065N under 92.5 narn:322626 shared tracks=1 day=5 night=5 trains=read mph=45 speed=read passenger=2 passenger_kind=read traffic_conflict=narn_freight op=BNSF"
           ],
           "beside": [
-            "0.1 1.05 right 399 | narn:723310 freight tracks=1 day=3 night=3 trains=assumed mph=40 speed=derived op=CPKC | 0.3 gates unknown; 0.35 gates unknown; 0.52 lights unknown; 0.61 passive unknown; 0.78 passive unknown; 0.83 lights unknown; 0.89 passive unknown",
-            "4.8 29.95 right 171 | narn:723341 freight tracks=1 day=1 night=1 trains=assumed mph=35 speed=derived op=CPKC | 5.75 lights unknown; 7.47 passive unknown; 10.11 passive unknown; 11.6 lights unknown; 13.14 passive unknown; 14.54 passive unknown; 16.07 passive unknown; 17.17 passive unknown; 18.72 passive unknown; 19.95 lights unknown; 20.96 passive unknown; 23.31 passive unknown; 24.43 lights unknown; 25.89 passive unknown; 27.24 passive unknown; 28.56 passive unknown",
-            "39 39.75 right 1189 | narn:723341 freight tracks=1 day=1 night=1 trains=assumed mph=35 speed=derived op=CPKC",
-            "40.15 41.55 right 1566 | narn:723341 freight tracks=1 day=1 night=1 trains=assumed mph=35 speed=derived op=CPKC | 41.03 passive unknown",
-            "41.9 48.3 right 128 | narn:723071 freight tracks=1 day=1 night=1 trains=assumed mph=35 speed=derived op=CPKC | 43.56 passive unknown; 46 passive unknown; 47.55 passive unknown",
-            "48.55 49.5 right 1886 | narn:723364 freight tracks=1 day=1 night=1 trains=assumed mph=35 speed=derived op=CPKC",
-            "50 57.9 right 173 | narn:721230 freight tracks=1 day=1 night=1 trains=assumed mph=35 speed=derived op=CPKC | 52.55 passive unknown; 55.35 passive unknown; 57.7 passive unknown",
-            "58.4 59.9 right 2320 | narn:721230 freight tracks=1 day=1 night=1 trains=assumed mph=35 speed=derived op=CPKC",
-            "63.85 65.8 left 630 | narn:721232 freight tracks=1 day=1 night=1 trains=assumed mph=10 speed=derived op=CPKC | 64.83 passive unknown; 65.4 passive unknown; 65.55 passive sounded",
+            "0.1 1.05 right 399 | narn:723310 freight tracks=1 day=3 night=3 trains=derived mph=40 speed=derived split=assumed op=CPKC | 0.3 gates unknown; 0.35 gates unknown; 0.52 lights unknown; 0.61 passive unknown; 0.78 passive unknown; 0.83 lights unknown; 0.89 passive unknown",
+            "4.8 29.95 right 171 | narn:723341 freight tracks=1 day=1 night=1 trains=derived mph=35 speed=derived split=assumed op=CPKC | 5.75 lights unknown; 7.47 passive unknown; 10.11 passive unknown; 11.6 lights unknown; 13.14 passive unknown; 14.54 passive unknown; 16.07 passive unknown; 17.17 passive unknown; 18.72 passive unknown; 19.95 lights unknown; 20.96 passive unknown; 23.31 passive unknown; 24.43 lights unknown; 25.89 passive unknown; 27.24 passive unknown; 28.56 passive unknown",
+            "39 39.75 right 1189 | narn:723341 freight tracks=1 day=1 night=1 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "40.15 41.55 right 1566 | narn:723341 freight tracks=1 day=1 night=1 trains=derived mph=35 speed=derived split=assumed op=CPKC | 41.03 passive unknown",
+            "41.9 48.3 right 128 | narn:723071 freight tracks=1 day=1 night=1 trains=derived mph=35 speed=derived split=assumed op=CPKC | 43.56 passive unknown; 46 passive unknown; 47.55 passive unknown",
+            "48.55 49.5 right 1886 | narn:723364 freight tracks=1 day=1 night=1 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "50 57.9 right 173 | narn:721230 freight tracks=1 day=1 night=1 trains=derived mph=35 speed=derived split=assumed op=CPKC | 52.55 passive unknown; 55.35 passive unknown; 57.7 passive unknown",
+            "58.4 59.9 right 2320 | narn:721230 freight tracks=1 day=1 night=1 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "63.85 65.8 left 630 | narn:721232 freight tracks=1 day=1 night=1 trains=derived mph=10 speed=derived split=assumed op=CPKC | 64.83 passive unknown; 65.4 passive unknown; 65.55 passive sounded",
             "68.9 73.3 left 1186 | narn:302705 freight tracks=1 day=1 night=1 trains=derived mph=40 speed=derived op=BNSF | 69.69 passive sounded"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
@@ -49465,23 +49465,23 @@
         ],
         "rail": {
           "beside": [
-            "0.65 5.45 right 1400 | narn:731049 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=30 speed=derived op=CN | 1.34 gates unknown; 2.35 passive unknown; 3.36 gates unknown; 4.38 passive unknown; 5.4 lights unknown",
-            "6.2 17.95 right 604 | narn:731188 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=30 speed=derived op=CN | 6.69 passive unknown; 7.74 passive unknown; 8.95 passive unknown; 9.56 passive unknown; 10.15 passive unknown; 11.32 passive unknown; 13.68 lights unknown; 14.46 passive unknown; 14.71 passive unknown; 15.7 passive unknown; 16.71 passive unknown",
-            "27.1 29.75 right 781 | narn:731051 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=30 speed=derived op=CN",
-            "33.3 34.55 right 1493 | narn:731109 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 33.98 passive unknown",
-            "42.65 45 right 1176 | narn:729494 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 44.17 passive unknown",
-            "45.75 49.65 right 437 | narn:729494 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 46.32 passive unknown; 47.43 passive unknown; 48.45 passive unknown; 49.44 lights unknown",
-            "51.75 57 right 461 | narn:729494 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 53.51 passive unknown; 54.63 passive unknown; 56.69 passive unknown",
-            "59.8 63.15 right 261 | narn:729494 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 61.15 passive unknown",
-            "64.45 65.6 right 1969 | narn:730983 freight tracks=2 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 64.9 passive unknown",
-            "70.7 74.3 right 1920 | narn:730641 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=25 speed=derived op=CN | 73.75 passive unknown; 74.14 passive unknown",
-            "74.95 87.1 right 115 | narn:729767 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 76.63 passive unknown; 77.7 passive unknown; 78.71 lights unknown; 79.79 passive unknown; 80.95 passive unknown; 81.97 passive unknown; 82.17 lights unknown; 82.45 passive unknown; 83.58 passive unknown; 84.78 passive unknown; 85.87 passive unknown; 86.89 passive unknown",
-            "88.1 88.7 right 368 | narn:729767 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN",
-            "95.2 103.05 right 100 | narn:729763 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 96.93 passive unknown; 98 gates unknown; 99.08 passive unknown; 100.29 passive unknown; 101.46 passive unknown; 102.71 passive unknown",
-            "143 143.85 right 1765 | narn:723966 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 143.37 gates unknown",
-            "146.85 150.05 right 379 | narn:728714 freight tracks=2 day=13.93 night=13.93 trains=assumed mph=20 speed=derived op=CN | 147.26 lights unknown; 147.29 lights unknown; 147.31 gates unknown",
-            "150.35 150.95 right 1845 | narn:718775 freight tracks=2 day=13.93 night=13.93 trains=assumed mph=20 speed=derived op=CN | 150.71 gates unknown",
-            "153.65 154.6 right 1075 | narn:712600 freight tracks=1 day=51.5 night=51.5 trains=assumed mph=30 speed=derived op=CN | 154.02 gates unknown"
+            "0.65 5.45 right 1400 | narn:731049 freight tracks=1 day=2.5 night=2.5 trains=derived mph=30 speed=derived split=assumed op=CN | 1.34 gates unknown; 2.35 passive unknown; 3.36 gates unknown; 4.38 passive unknown; 5.4 lights unknown",
+            "6.2 17.95 right 604 | narn:731188 freight tracks=1 day=2.5 night=2.5 trains=derived mph=30 speed=derived split=assumed op=CN | 6.69 passive unknown; 7.74 passive unknown; 8.95 passive unknown; 9.56 passive unknown; 10.15 passive unknown; 11.32 passive unknown; 13.68 lights unknown; 14.46 passive unknown; 14.71 passive unknown; 15.7 passive unknown; 16.71 passive unknown",
+            "27.1 29.75 right 781 | narn:731051 freight tracks=1 day=2.5 night=2.5 trains=derived mph=30 speed=derived split=assumed op=CN",
+            "33.3 34.55 right 1493 | narn:731109 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 33.98 passive unknown",
+            "42.65 45 right 1176 | narn:729494 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 44.17 passive unknown",
+            "45.75 49.65 right 437 | narn:729494 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 46.32 passive unknown; 47.43 passive unknown; 48.45 passive unknown; 49.44 lights unknown",
+            "51.75 57 right 461 | narn:729494 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 53.51 passive unknown; 54.63 passive unknown; 56.69 passive unknown",
+            "59.8 63.15 right 261 | narn:729494 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 61.15 passive unknown",
+            "64.45 65.6 right 1969 | narn:730983 freight tracks=2 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 64.9 passive unknown",
+            "70.7 74.3 right 1920 | narn:730641 freight tracks=1 day=2.5 night=2.5 trains=derived mph=25 speed=derived split=assumed op=CN | 73.75 passive unknown; 74.14 passive unknown",
+            "74.95 87.1 right 115 | narn:729767 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 76.63 passive unknown; 77.7 passive unknown; 78.71 lights unknown; 79.79 passive unknown; 80.95 passive unknown; 81.97 passive unknown; 82.17 lights unknown; 82.45 passive unknown; 83.58 passive unknown; 84.78 passive unknown; 85.87 passive unknown; 86.89 passive unknown",
+            "88.1 88.7 right 368 | narn:729767 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN",
+            "95.2 103.05 right 100 | narn:729763 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 96.93 passive unknown; 98 gates unknown; 99.08 passive unknown; 100.29 passive unknown; 101.46 passive unknown; 102.71 passive unknown",
+            "143 143.85 right 1765 | narn:723966 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 143.37 gates unknown",
+            "146.85 150.05 right 379 | narn:728714 freight tracks=2 day=13.93 night=13.93 trains=derived mph=20 speed=derived split=assumed op=CN | 147.26 lights unknown; 147.29 lights unknown; 147.31 gates unknown",
+            "150.35 150.95 right 1845 | narn:718775 freight tracks=2 day=13.93 night=13.93 trains=derived mph=20 speed=derived split=assumed op=CN | 150.71 gates unknown",
+            "153.65 154.6 right 1075 | narn:712600 freight tracks=1 day=51.5 night=51.5 trains=derived mph=30 speed=derived split=assumed op=CN | 154.02 gates unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -50067,12 +50067,12 @@
             }
           ],
           "beside": [
-            "1.25 3.3 left 1891 | narn:702009 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=derived op=CN | 1.47 gates unknown; 1.56 gates unknown; 1.68 gates unknown; 2.57 lights unknown",
-            "3.8 12.5 right 149 | narn:702000 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 5.93 passive unknown; 7.11 lights unknown; 7.49 passive unknown; 8.28 passive unknown; 9.71 passive unknown; 10.74 passive unknown",
-            "12.9 29.2 right 158 | narn:701983 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 12.96 lights unknown; 14.37 passive unknown; 15.63 passive unknown; 16.83 passive unknown; 17.94 passive unknown; 19.26 gates unknown; 20.48 passive unknown; 22.21 gates unknown; 23.07 lights unknown; 24.2 passive unknown; 26.16 passive unknown; 27.17 passive unknown; 28.19 lights unknown; 29.2 passive unknown",
-            "37.2 37.7 right 1921 | narn:763751 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 37.24 passive unknown",
-            "37.9 67.55 right 189 | narn:701812 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 38.09 passive unknown; 39.07 passive unknown; 40.27 passive unknown; 41.37 passive unknown; 42.41 passive unknown; 43.64 passive unknown; 44.46 passive unknown; 45.63 passive unknown; 46.74 passive unknown; 49.14 passive unknown; 50.24 passive unknown; 51.26 passive unknown; 52.47 gates unknown; 53.46 passive unknown; 54.62 passive unknown; 55.67 passive unknown; 56.75 passive unknown; 59.02 passive unknown; 60.13 passive unknown; 61.24 passive unknown; 62.36 passive unknown; 63.46 passive unknown; 65.59 passive unknown; 66.65 passive unknown; 66.92 passive unknown",
-            "67.9 74.5 right 204 | narn:762971 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=40 speed=derived op=CN | 68.05 passive unknown; 69.17 passive unknown; 70.23 passive unknown; 71.44 passive unknown; 72.61 passive unknown; 73.71 passive unknown"
+            "1.25 3.3 left 1891 | narn:702009 freight tracks=1 day=1.5 night=1.5 trains=derived mph=25 speed=derived split=assumed op=CN | 1.47 gates unknown; 1.56 gates unknown; 1.68 gates unknown; 2.57 lights unknown",
+            "3.8 12.5 right 149 | narn:702000 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 5.93 passive unknown; 7.11 lights unknown; 7.49 passive unknown; 8.28 passive unknown; 9.71 passive unknown; 10.74 passive unknown",
+            "12.9 29.2 right 158 | narn:701983 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 12.96 lights unknown; 14.37 passive unknown; 15.63 passive unknown; 16.83 passive unknown; 17.94 passive unknown; 19.26 gates unknown; 20.48 passive unknown; 22.21 gates unknown; 23.07 lights unknown; 24.2 passive unknown; 26.16 passive unknown; 27.17 passive unknown; 28.19 lights unknown; 29.2 passive unknown",
+            "37.2 37.7 right 1921 | narn:763751 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 37.24 passive unknown",
+            "37.9 67.55 right 189 | narn:701812 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 38.09 passive unknown; 39.07 passive unknown; 40.27 passive unknown; 41.37 passive unknown; 42.41 passive unknown; 43.64 passive unknown; 44.46 passive unknown; 45.63 passive unknown; 46.74 passive unknown; 49.14 passive unknown; 50.24 passive unknown; 51.26 passive unknown; 52.47 gates unknown; 53.46 passive unknown; 54.62 passive unknown; 55.67 passive unknown; 56.75 passive unknown; 59.02 passive unknown; 60.13 passive unknown; 61.24 passive unknown; 62.36 passive unknown; 63.46 passive unknown; 65.59 passive unknown; 66.65 passive unknown; 66.92 passive unknown",
+            "67.9 74.5 right 204 | narn:762971 freight tracks=1 day=2.5 night=2.5 trains=derived mph=40 speed=derived split=assumed op=CN | 68.05 passive unknown; 69.17 passive unknown; 70.23 passive unknown; 71.44 passive unknown; 72.61 passive unknown; 73.71 passive unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -50648,9 +50648,9 @@
         ],
         "rail": {
           "beside": [
-            "0 1.35 left 561 | narn:763254 freight tracks=1 day=8.5 night=8.5 trains=assumed mph=55 speed=derived op=CPKC | 0 passive unknown",
-            "5.75 19.55 left 392 | narn:723687 freight tracks=1 day=8.5 night=8.5 trains=assumed mph=60 speed=derived op=CPKC | 7.08 gates unknown; 7.6 gates unknown; 7.92 passive unknown; 8.82 gates unknown; 10.04 gates unknown; 11.23 lights unknown; 13.47 passive unknown; 14.62 passive unknown; 15.98 passive unknown; 18.42 passive unknown",
-            "21.7 29.45 left 956 | narn:723067 freight tracks=1 day=8.5 night=8.5 trains=assumed mph=50 speed=derived op=CPKC | 27.21 gates unknown"
+            "0 1.35 left 561 | narn:763254 freight tracks=1 day=8.5 night=8.5 trains=derived mph=55 speed=derived split=assumed op=CPKC | 0 passive unknown",
+            "5.75 19.55 left 392 | narn:723687 freight tracks=1 day=8.5 night=8.5 trains=derived mph=60 speed=derived split=assumed op=CPKC | 7.08 gates unknown; 7.6 gates unknown; 7.92 passive unknown; 8.82 gates unknown; 10.04 gates unknown; 11.23 lights unknown; 13.47 passive unknown; 14.62 passive unknown; 15.98 passive unknown; 18.42 passive unknown",
+            "21.7 29.45 left 956 | narn:723067 freight tracks=1 day=8.5 night=8.5 trains=derived mph=50 speed=derived split=assumed op=CPKC | 27.21 gates unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -51499,11 +51499,11 @@
             }
           ],
           "beside": [
-            "0.75 1.75 right 324 | narn:723747 freight tracks=1 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC",
-            "16.7 18.8 left 1832 | narn:723692 freight tracks=1 day=5 night=5 trains=assumed mph=40 speed=derived op=CPKC | 17.34 gates unknown",
-            "24.25 26.5 right 2062 | narn:723068 freight tracks=1 day=3 night=3 trains=assumed mph=40 speed=derived op=CPKC | 24.43 passive unknown; 25.44 passive unknown; 26.45 passive unknown",
-            "36.9 64.05 right 187 | narn:723527 freight tracks=1 day=3 night=3 trains=assumed mph=40 speed=derived op=CPKC | 37.59 passive unknown; 38.18 gates unknown; 38.7 gates unknown; 39.13 gates unknown; 40.29 passive unknown; 41.46 passive unknown; 42.77 lights unknown; 43.89 passive unknown; 45.05 passive unknown; 46.27 passive unknown; 47.07 passive unknown; 48.08 passive unknown; 49.09 passive unknown; 50.09 passive unknown; 52.11 gates unknown; 53.12 gates unknown; 53.92 passive unknown; 54.46 passive unknown; 55.16 passive unknown; 56.16 passive unknown; 57.17 passive unknown; 58.19 passive unknown; 59.22 passive unknown; 60.24 passive unknown; 61.26 passive unknown; 62.26 passive unknown; 62.78 passive unknown; 63.28 passive unknown",
-            "64.6 104.55 right 146 | narn:723069 freight tracks=1 day=3 night=3 trains=assumed mph=40 speed=derived op=CPKC | 65.3 passive unknown; 66.3 lights unknown; 67.33 passive unknown; 68.38 gates unknown; 69.43 passive unknown; 70.48 passive unknown; 71.53 passive unknown; 72.58 gates unknown; 73.63 gates unknown; 74.09 gates unknown; 74.58 gates unknown; 74.68 gates unknown; 75.72 gates unknown; 76.78 passive unknown; 77.82 passive unknown; 80.03 gates unknown; 81.14 passive unknown; 82.16 passive unknown; 83.17 passive unknown; 84.17 passive unknown; 85.18 passive unknown; 86.18 passive unknown; 87.19 passive unknown; 88.2 gates unknown; 89.7 passive unknown; 90.22 passive unknown; 91.68 passive unknown; 92.39 passive unknown; 93.46 passive unknown; 94.5 passive unknown; 95.51 passive unknown; 95.84 lights unknown; 96.54 gates unknown; 97.56 gates unknown; 98.58 passive unknown; 99.6 passive unknown; 100.63 gates unknown; 101.7 passive unknown; 102.72 gates unknown; 103.76 gates unknown; 103.78 passive unknown; 103.85 lights unknown; 104.16 gates unknown; 104.32 passive unknown; 104.47 gates unknown"
+            "0.75 1.75 right 324 | narn:723747 freight tracks=1 day=10.5 night=10.5 trains=derived mph=55 speed=derived split=assumed op=CPKC",
+            "16.7 18.8 left 1832 | narn:723692 freight tracks=1 day=5 night=5 trains=derived mph=40 speed=derived split=assumed op=CPKC | 17.34 gates unknown",
+            "24.25 26.5 right 2062 | narn:723068 freight tracks=1 day=3 night=3 trains=derived mph=40 speed=derived split=assumed op=CPKC | 24.43 passive unknown; 25.44 passive unknown; 26.45 passive unknown",
+            "36.9 64.05 right 187 | narn:723527 freight tracks=1 day=3 night=3 trains=derived mph=40 speed=derived split=assumed op=CPKC | 37.59 passive unknown; 38.18 gates unknown; 38.7 gates unknown; 39.13 gates unknown; 40.29 passive unknown; 41.46 passive unknown; 42.77 lights unknown; 43.89 passive unknown; 45.05 passive unknown; 46.27 passive unknown; 47.07 passive unknown; 48.08 passive unknown; 49.09 passive unknown; 50.09 passive unknown; 52.11 gates unknown; 53.12 gates unknown; 53.92 passive unknown; 54.46 passive unknown; 55.16 passive unknown; 56.16 passive unknown; 57.17 passive unknown; 58.19 passive unknown; 59.22 passive unknown; 60.24 passive unknown; 61.26 passive unknown; 62.26 passive unknown; 62.78 passive unknown; 63.28 passive unknown",
+            "64.6 104.55 right 146 | narn:723069 freight tracks=1 day=3 night=3 trains=derived mph=40 speed=derived split=assumed op=CPKC | 65.3 passive unknown; 66.3 lights unknown; 67.33 passive unknown; 68.38 gates unknown; 69.43 passive unknown; 70.48 passive unknown; 71.53 passive unknown; 72.58 gates unknown; 73.63 gates unknown; 74.09 gates unknown; 74.58 gates unknown; 74.68 gates unknown; 75.72 gates unknown; 76.78 passive unknown; 77.82 passive unknown; 80.03 gates unknown; 81.14 passive unknown; 82.16 passive unknown; 83.17 passive unknown; 84.17 passive unknown; 85.18 passive unknown; 86.18 passive unknown; 87.19 passive unknown; 88.2 gates unknown; 89.7 passive unknown; 90.22 passive unknown; 91.68 passive unknown; 92.39 passive unknown; 93.46 passive unknown; 94.5 passive unknown; 95.51 passive unknown; 95.84 lights unknown; 96.54 gates unknown; 97.56 gates unknown; 98.58 passive unknown; 99.6 passive unknown; 100.63 gates unknown; 101.7 passive unknown; 102.72 gates unknown; 103.76 gates unknown; 103.78 passive unknown; 103.85 lights unknown; 104.16 gates unknown; 104.32 passive unknown; 104.47 gates unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -52618,15 +52618,15 @@
             }
           ],
           "beside": [
-            "0.45 1.85 right 725 | narn:723747 freight tracks=1 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC | 0.68 passive unknown; 0.71 passive unknown; 0.79 lights unknown",
-            "11.2 31.35 left 350 | narn:723875 freight tracks=1 day=11 night=11 trains=assumed mph=55 speed=derived op=CPKC | 14.18 passive unknown; 15.32 passive unknown; 17.35 passive unknown; 18.42 passive unknown; 24.08 gates unknown; 27.87 passive unknown; 29.12 passive unknown; 30.27 passive unknown",
-            "34.85 37.25 left 1024 | narn:723880 freight tracks=1 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC | 35.53 passive unknown; 36.71 passive unknown",
-            "77.8 81.25 right 408 | narn:700086 freight tracks=1 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC",
-            "82 85.65 right 828 | narn:700086 freight tracks=1 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC",
-            "86.65 87.3 right 2401 | narn:700186 freight tracks=1 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC | 87.28 passive unknown",
-            "90 92.85 right 660 | narn:700186 freight tracks=1 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC | 91.86 lights unknown",
-            "101.55 120.1 right 1121 | narn:700359 freight tracks=1 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC | 101.96 passive unknown; 104.23 gates unknown; 105.96 passive unknown; 106.63 gates unknown; 107.97 passive unknown; 109.28 passive unknown; 110.45 passive unknown; 112.61 gates unknown; 115.71 passive unknown; 117.09 passive unknown; 118.07 passive unknown; 119.27 passive unknown",
-            "131.45 140.15 right 1143 | narn:700406 freight tracks=2 day=10.5 night=10.5 trains=assumed mph=55 speed=derived op=CPKC | 132.45 passive unknown; 133.68 passive unknown; 137.17 gates unknown; 139.21 gates unknown"
+            "0.45 1.85 right 725 | narn:723747 freight tracks=1 day=10.5 night=10.5 trains=derived mph=55 speed=derived split=assumed op=CPKC | 0.68 passive unknown; 0.71 passive unknown; 0.79 lights unknown",
+            "11.2 31.35 left 350 | narn:723875 freight tracks=1 day=11 night=11 trains=derived mph=55 speed=derived split=assumed op=CPKC | 14.18 passive unknown; 15.32 passive unknown; 17.35 passive unknown; 18.42 passive unknown; 24.08 gates unknown; 27.87 passive unknown; 29.12 passive unknown; 30.27 passive unknown",
+            "34.85 37.25 left 1024 | narn:723880 freight tracks=1 day=10.5 night=10.5 trains=derived mph=55 speed=derived split=assumed op=CPKC | 35.53 passive unknown; 36.71 passive unknown",
+            "77.8 81.25 right 408 | narn:700086 freight tracks=1 day=10.5 night=10.5 trains=derived mph=55 speed=derived split=assumed op=CPKC",
+            "82 85.65 right 828 | narn:700086 freight tracks=1 day=10.5 night=10.5 trains=derived mph=55 speed=derived split=assumed op=CPKC",
+            "86.65 87.3 right 2401 | narn:700186 freight tracks=1 day=10.5 night=10.5 trains=derived mph=55 speed=derived split=assumed op=CPKC | 87.28 passive unknown",
+            "90 92.85 right 660 | narn:700186 freight tracks=1 day=10.5 night=10.5 trains=derived mph=55 speed=derived split=assumed op=CPKC | 91.86 lights unknown",
+            "101.55 120.1 right 1121 | narn:700359 freight tracks=1 day=10.5 night=10.5 trains=derived mph=55 speed=derived split=assumed op=CPKC | 101.96 passive unknown; 104.23 gates unknown; 105.96 passive unknown; 106.63 gates unknown; 107.97 passive unknown; 109.28 passive unknown; 110.45 passive unknown; 112.61 gates unknown; 115.71 passive unknown; 117.09 passive unknown; 118.07 passive unknown; 119.27 passive unknown",
+            "131.45 140.15 right 1143 | narn:700406 freight tracks=2 day=10.5 night=10.5 trains=derived mph=55 speed=derived split=assumed op=CPKC | 132.45 passive unknown; 133.68 passive unknown; 137.17 gates unknown; 139.21 gates unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -53656,11 +53656,11 @@
             }
           ],
           "beside": [
-            "6.7 10.05 right 233 | narn:722896 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN | 6.81 passive unknown; 7.84 passive unknown; 8.97 passive unknown; 10.04 lights unknown",
-            "92.85 101.95 right 235 | narn:722697 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN | 95.44 passive unknown; 97.43 passive unknown; 97.91 passive unknown; 99.49 passive unknown; 100.49 passive unknown; 100.87 passive unknown",
-            "105.15 108.9 right 421 | narn:722696 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN | 107.36 lights unknown",
-            "110.55 114.1 left 1126 | narn:731311 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN | 110.9 passive unknown; 111.5 passive unknown; 112.48 lights unknown; 113.23 passive unknown; 113.4 passive unknown; 113.98 passive unknown",
-            "114.3 115.45 left 1192 | narn:722786 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN | 114.49 passive unknown"
+            "6.7 10.05 right 233 | narn:722896 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN | 6.81 passive unknown; 7.84 passive unknown; 8.97 passive unknown; 10.04 lights unknown",
+            "92.85 101.95 right 235 | narn:722697 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN | 95.44 passive unknown; 97.43 passive unknown; 97.91 passive unknown; 99.49 passive unknown; 100.49 passive unknown; 100.87 passive unknown",
+            "105.15 108.9 right 421 | narn:722696 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN | 107.36 lights unknown",
+            "110.55 114.1 left 1126 | narn:731311 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN | 110.9 passive unknown; 111.5 passive unknown; 112.48 lights unknown; 113.23 passive unknown; 113.4 passive unknown; 113.98 passive unknown",
+            "114.3 115.45 left 1192 | narn:722786 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN | 114.49 passive unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -54716,9 +54716,9 @@
             }
           ],
           "beside": [
-            "68.4 70.25 left 1869 | narn:731312 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN | 69.22 passive unknown",
-            "128.95 129.5 left 2409 | narn:722529 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN | 129.04 passive unknown",
-            "172.65 178.2 right 1683 | narn:729348 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN | 175.39 passive unknown"
+            "68.4 70.25 left 1869 | narn:731312 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN | 69.22 passive unknown",
+            "128.95 129.5 left 2409 | narn:722529 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN | 129.04 passive unknown",
+            "172.65 178.2 right 1683 | narn:729348 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN | 175.39 passive unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -56032,20 +56032,20 @@
             }
           ],
           "beside": [
-            "3.6 4.6 right 1004 | narn:729218 freight tracks=1 day=2 night=2 trains=assumed mph=15 speed=derived op=CN | 4.36 lights unknown",
-            "5.4 6.95 right 278 | narn:729212 freight tracks=1 day=2 night=2 trains=assumed mph=15 speed=derived op=CN | 6.82 passive unknown",
-            "45.55 53 left 130 | narn:729195 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=10 speed=derived op=CN | 45.98 passive unknown; 46.99 passive unknown; 47.99 passive unknown; 48.31 passive unknown; 49.01 passive unknown; 50.04 passive unknown; 51.06 passive unknown",
-            "53.3 54.35 right 772 | narn:729166 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=10 speed=derived op=CN | 53.7 passive unknown",
-            "56.65 72.55 right 91 | narn:729140 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=30 speed=derived op=CN | 58.11 passive unknown; 58.46 passive unknown; 60.32 passive unknown; 62.57 passive unknown; 62.89 passive unknown; 64.77 passive unknown; 69.17 passive unknown; 71.36 passive unknown",
-            "79.8 83.1 left 1388 | narn:729147 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=30 speed=derived op=CN | 80.64 passive unknown; 81.65 passive unknown; 82.64 passive unknown",
-            "83.4 108.05 right 128 | narn:729340 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=30 speed=derived op=CN | 83.74 lights unknown; 84.72 lights unknown; 86.84 passive unknown; 87.86 passive unknown; 88.87 passive unknown; 89.89 passive unknown; 90.91 passive unknown; 91.99 passive unknown; 94.02 passive unknown; 101.15 passive unknown; 102.16 passive unknown; 104.23 passive unknown; 105.31 passive unknown; 106.39 passive unknown",
-            "109.8 115.55 left 1670 | narn:729340 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=30 speed=derived op=CN | 112.71 lights unknown",
-            "115.9 119.55 left 1714 | narn:729346 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=derived op=CN",
-            "120.55 121.6 left 2368 | narn:731313 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=derived op=CN | 121.12 passive unknown",
-            "123.6 124.35 left 2413 | narn:731313 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=derived op=CN",
-            "140.65 144.2 left 1960 | narn:729297 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=derived op=CN | 141.8 passive unknown; 142.93 lights unknown",
-            "146.75 155.95 left 732 | narn:729297 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=derived op=CN | 147.1 passive unknown; 151.18 passive unknown; 153.41 passive unknown; 154.63 passive unknown; 155.82 passive unknown",
-            "163.65 164.15 left 1436 | narn:729301 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=derived op=CN"
+            "3.6 4.6 right 1004 | narn:729218 freight tracks=1 day=2 night=2 trains=derived mph=15 speed=derived split=assumed op=CN | 4.36 lights unknown",
+            "5.4 6.95 right 278 | narn:729212 freight tracks=1 day=2 night=2 trains=derived mph=15 speed=derived split=assumed op=CN | 6.82 passive unknown",
+            "45.55 53 left 130 | narn:729195 freight tracks=1 day=0.5 night=0.5 trains=derived mph=10 speed=derived split=assumed op=CN | 45.98 passive unknown; 46.99 passive unknown; 47.99 passive unknown; 48.31 passive unknown; 49.01 passive unknown; 50.04 passive unknown; 51.06 passive unknown",
+            "53.3 54.35 right 772 | narn:729166 freight tracks=1 day=0.5 night=0.5 trains=derived mph=10 speed=derived split=assumed op=CN | 53.7 passive unknown",
+            "56.65 72.55 right 91 | narn:729140 freight tracks=1 day=1.5 night=1.5 trains=derived mph=30 speed=derived split=assumed op=CN | 58.11 passive unknown; 58.46 passive unknown; 60.32 passive unknown; 62.57 passive unknown; 62.89 passive unknown; 64.77 passive unknown; 69.17 passive unknown; 71.36 passive unknown",
+            "79.8 83.1 left 1388 | narn:729147 freight tracks=1 day=1.5 night=1.5 trains=derived mph=30 speed=derived split=assumed op=CN | 80.64 passive unknown; 81.65 passive unknown; 82.64 passive unknown",
+            "83.4 108.05 right 128 | narn:729340 freight tracks=1 day=1.5 night=1.5 trains=derived mph=30 speed=derived split=assumed op=CN | 83.74 lights unknown; 84.72 lights unknown; 86.84 passive unknown; 87.86 passive unknown; 88.87 passive unknown; 89.89 passive unknown; 90.91 passive unknown; 91.99 passive unknown; 94.02 passive unknown; 101.15 passive unknown; 102.16 passive unknown; 104.23 passive unknown; 105.31 passive unknown; 106.39 passive unknown",
+            "109.8 115.55 left 1670 | narn:729340 freight tracks=1 day=1.5 night=1.5 trains=derived mph=30 speed=derived split=assumed op=CN | 112.71 lights unknown",
+            "115.9 119.55 left 1714 | narn:729346 freight tracks=1 day=1.5 night=1.5 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "120.55 121.6 left 2368 | narn:731313 freight tracks=1 day=1.5 night=1.5 trains=derived mph=25 speed=derived split=assumed op=CN | 121.12 passive unknown",
+            "123.6 124.35 left 2413 | narn:731313 freight tracks=1 day=1.5 night=1.5 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "140.65 144.2 left 1960 | narn:729297 freight tracks=1 day=1.5 night=1.5 trains=derived mph=25 speed=derived split=assumed op=CN | 141.8 passive unknown; 142.93 lights unknown",
+            "146.75 155.95 left 732 | narn:729297 freight tracks=1 day=1.5 night=1.5 trains=derived mph=25 speed=derived split=assumed op=CN | 147.1 passive unknown; 151.18 passive unknown; 153.41 passive unknown; 154.63 passive unknown; 155.82 passive unknown",
+            "163.65 164.15 left 1436 | narn:729301 freight tracks=1 day=1.5 night=1.5 trains=derived mph=25 speed=derived split=assumed op=CN"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -57961,14 +57961,14 @@
         ],
         "rail": {
           "beside": [
-            "13.55 14.5 right 1581 | narn:726307 freight tracks=1 day=10 night=10 trains=assumed mph=45 speed=derived op=CPKC | 14.49 lights unknown",
-            "17.15 17.7 right 2185 | narn:726309 freight tracks=1 day=6 night=6 trains=assumed mph=45 speed=derived op=CPKC",
-            "18.15 20.8 right 300 | narn:726310 freight tracks=1 day=6 night=6 trains=assumed mph=45 speed=derived op=CPKC",
-            "22.75 25.1 right 1657 | narn:718665 freight tracks=1 day=6 night=6 trains=assumed mph=45 speed=derived op=CPKC | 25 passive unknown",
-            "52.05 53.8 right 2195 | narn:764083 freight tracks=1 day=6 night=6 trains=assumed mph=45 speed=derived op=CPKC",
-            "68.05 74.35 right 1412 | narn:726025 freight tracks=1 day=6 night=6 trains=assumed mph=45 speed=derived op=CPKC | 68.35 gates unknown; 70.37 passive unknown; 72.37 gates unknown",
-            "77.45 84.55 right 573 | narn:764001 freight tracks=1 day=6 night=6 trains=assumed mph=45 speed=derived op=CPKC | 80.8 gates unknown; 81.33 lights unknown; 81.6 lights unknown; 83.21 gates unknown",
-            "85.3 85.85 left 2232 | narn:724628 freight tracks=2 day=9 night=9 trains=assumed mph=45 speed=derived op=CPKC"
+            "13.55 14.5 right 1581 | narn:726307 freight tracks=1 day=10 night=10 trains=derived mph=45 speed=derived split=assumed op=CPKC | 14.49 lights unknown",
+            "17.15 17.7 right 2185 | narn:726309 freight tracks=1 day=6 night=6 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "18.15 20.8 right 300 | narn:726310 freight tracks=1 day=6 night=6 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "22.75 25.1 right 1657 | narn:718665 freight tracks=1 day=6 night=6 trains=derived mph=45 speed=derived split=assumed op=CPKC | 25 passive unknown",
+            "52.05 53.8 right 2195 | narn:764083 freight tracks=1 day=6 night=6 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "68.05 74.35 right 1412 | narn:726025 freight tracks=1 day=6 night=6 trains=derived mph=45 speed=derived split=assumed op=CPKC | 68.35 gates unknown; 70.37 passive unknown; 72.37 gates unknown",
+            "77.45 84.55 right 573 | narn:764001 freight tracks=1 day=6 night=6 trains=derived mph=45 speed=derived split=assumed op=CPKC | 80.8 gates unknown; 81.33 lights unknown; 81.6 lights unknown; 83.21 gates unknown",
+            "85.3 85.85 left 2232 | narn:724628 freight tracks=2 day=9 night=9 trains=derived mph=45 speed=derived split=assumed op=CPKC"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -60221,15 +60221,15 @@
         ],
         "rail": {
           "beside": [
-            "1 2.35 left 126 | narn:726291 freight tracks=1 day=7.5 night=7.5 trains=assumed mph=45 speed=derived op=CPKC",
-            "2.6 6.3 left 372 | narn:728167 freight tracks=1 day=6 night=6 trains=assumed mph=45 speed=derived op=CPKC",
-            "6.75 8.25 right 1838 | narn:726457 freight tracks=1 day=3.5 night=3.5 trains=assumed mph=35 speed=derived op=CPKC",
-            "12.2 12.75 right 656 | narn:726493 freight tracks=1 day=6.5 night=6.5 trains=assumed mph=35 speed=derived op=CPKC",
-            "16.75 17.45 left 1473 | narn:723983 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CPKC | 17.2 passive unknown; 17.37 passive unknown",
-            "25.2 29.4 right 128 | narn:727048 freight tracks=1 day=6 night=6 trains=assumed mph=55 speed=derived op=CPKC",
-            "79.65 82.6 right 1378 | narn:727103 freight tracks=1 day=3.5 night=3.5 trains=assumed mph=35 speed=derived op=CPKC | 79.82 gates unknown",
-            "83.25 95.5 right 335 | narn:726985 freight tracks=1 day=4.5 night=4.5 trains=assumed mph=55 speed=derived op=CPKC | 83.38 passive unknown; 83.78 gates unknown; 84.43 passive unknown; 84.53 passive unknown; 89.75 gates unknown; 90.28 gates unknown; 91.82 gates unknown; 93.27 gates unknown; 94.13 gates unknown; 94.18 gates unknown; 94.68 gates unknown",
-            "95.85 97.15 left 1568 | narn:764008 freight tracks=1 day=3.5 night=3.5 trains=assumed mph=35 speed=derived op=CPKC | 97.07 gates unknown; 97.14 lights unknown"
+            "1 2.35 left 126 | narn:726291 freight tracks=1 day=7.5 night=7.5 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "2.6 6.3 left 372 | narn:728167 freight tracks=1 day=6 night=6 trains=derived mph=45 speed=derived split=assumed op=CPKC",
+            "6.75 8.25 right 1838 | narn:726457 freight tracks=1 day=3.5 night=3.5 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "12.2 12.75 right 656 | narn:726493 freight tracks=1 day=6.5 night=6.5 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "16.75 17.45 left 1473 | narn:723983 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived split=assumed op=CPKC | 17.2 passive unknown; 17.37 passive unknown",
+            "25.2 29.4 right 128 | narn:727048 freight tracks=1 day=6 night=6 trains=derived mph=55 speed=derived split=assumed op=CPKC",
+            "79.65 82.6 right 1378 | narn:727103 freight tracks=1 day=3.5 night=3.5 trains=derived mph=35 speed=derived split=assumed op=CPKC | 79.82 gates unknown",
+            "83.25 95.5 right 335 | narn:726985 freight tracks=1 day=4.5 night=4.5 trains=derived mph=55 speed=derived split=assumed op=CPKC | 83.38 passive unknown; 83.78 gates unknown; 84.43 passive unknown; 84.53 passive unknown; 89.75 gates unknown; 90.28 gates unknown; 91.82 gates unknown; 93.27 gates unknown; 94.13 gates unknown; 94.18 gates unknown; 94.68 gates unknown",
+            "95.85 97.15 left 1568 | narn:764008 freight tracks=1 day=3.5 night=3.5 trains=derived mph=35 speed=derived split=assumed op=CPKC | 97.07 gates unknown; 97.14 lights unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -61855,12 +61855,12 @@
             }
           ],
           "beside": [
-            "1.6 2.25 left 762 | narn:729305 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=derived op=CN",
-            "64.4 69.55 right 117 | narn:723886 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=35 speed=derived op=CN | 64.55 lights unknown; 65.23 lights unknown; 65.57 passive unknown; 66.67 passive unknown; 67.01 passive unknown; 68.2 passive unknown; 69.45 passive unknown",
-            "91.35 95.45 right 131 | narn:727265 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=35 speed=derived op=CN | 91.96 passive unknown; 92.92 passive unknown; 93.98 passive unknown",
-            "98.6 101.25 right 427 | narn:727266 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=35 speed=derived op=CN | 98.88 passive unknown; 100.14 passive unknown",
-            "143.4 144.45 right 1484 | narn:728173 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 144.24 passive unknown",
-            "144.5 150.3 left 922 | narn:727416 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 144.51 passive unknown; 144.67 passive unknown; 144.7 passive unknown; 145.29 passive unknown; 145.43 passive unknown; 145.5 lights unknown; 145.58 passive unknown; 145.7 passive unknown; 145.91 passive unknown; 146.23 passive unknown; 146.8 gates unknown; 146.88 passive unknown; 147.09 passive unknown; 147.1 passive unknown; 147.17 passive unknown"
+            "1.6 2.25 left 762 | narn:729305 freight tracks=1 day=1.5 night=1.5 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "64.4 69.55 right 117 | narn:723886 freight tracks=1 day=1.5 night=1.5 trains=derived mph=35 speed=derived split=assumed op=CN | 64.55 lights unknown; 65.23 lights unknown; 65.57 passive unknown; 66.67 passive unknown; 67.01 passive unknown; 68.2 passive unknown; 69.45 passive unknown",
+            "91.35 95.45 right 131 | narn:727265 freight tracks=1 day=1.5 night=1.5 trains=derived mph=35 speed=derived split=assumed op=CN | 91.96 passive unknown; 92.92 passive unknown; 93.98 passive unknown",
+            "98.6 101.25 right 427 | narn:727266 freight tracks=1 day=1.5 night=1.5 trains=derived mph=35 speed=derived split=assumed op=CN | 98.88 passive unknown; 100.14 passive unknown",
+            "143.4 144.45 right 1484 | narn:728173 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 144.24 passive unknown",
+            "144.5 150.3 left 922 | narn:727416 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 144.51 passive unknown; 144.67 passive unknown; 144.7 passive unknown; 145.29 passive unknown; 145.43 passive unknown; 145.5 lights unknown; 145.58 passive unknown; 145.7 passive unknown; 145.91 passive unknown; 146.23 passive unknown; 146.8 gates unknown; 146.88 passive unknown; 147.09 passive unknown; 147.1 passive unknown; 147.17 passive unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -63133,20 +63133,20 @@
             }
           ],
           "beside": [
-            "1.85 2.35 right 1436 | narn:729301 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=derived op=CN",
-            "10.05 19.25 right 732 | narn:729297 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=derived op=CN | 10.18 passive unknown; 11.37 passive unknown; 12.59 passive unknown; 14.82 passive unknown; 18.9 passive unknown",
-            "21.8 25.35 right 1927 | narn:729297 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=derived op=CN | 23.07 lights unknown; 24.2 passive unknown",
-            "41.75 42.45 right 2406 | narn:731313 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=derived op=CN",
-            "44.4 45.45 right 2353 | narn:731313 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=derived op=CN | 44.89 passive unknown",
-            "46.45 50.05 right 1717 | narn:729346 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=25 speed=derived op=CN",
-            "50.55 56.2 right 1687 | narn:729340 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=30 speed=derived op=CN | 53.29 lights unknown",
-            "57.95 82.6 left 128 | narn:729340 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=30 speed=derived op=CN | 59.62 passive unknown; 60.7 passive unknown; 61.78 passive unknown; 63.85 passive unknown; 64.86 passive unknown; 71.98 passive unknown; 74.01 passive unknown; 75.09 passive unknown; 76.11 passive unknown; 77.13 passive unknown; 78.15 passive unknown; 79.16 passive unknown; 81.28 lights unknown; 82.27 lights unknown",
-            "82.9 86.2 right 1401 | narn:729147 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=30 speed=derived op=CN | 83.35 passive unknown; 84.35 passive unknown; 85.36 passive unknown",
-            "93.45 109.35 left 91 | narn:729140 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=30 speed=derived op=CN | 94.64 passive unknown; 96.83 passive unknown; 101.23 passive unknown; 103.11 passive unknown; 103.43 passive unknown; 105.68 passive unknown; 107.54 passive unknown; 107.89 passive unknown",
-            "111.05 112.7 left 1130 | narn:728088 freight tracks=1 day=1.5 night=1.5 trains=assumed mph=30 speed=derived op=CN | 112.3 passive unknown",
-            "113 120.45 right 130 | narn:729195 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=10 speed=derived op=CN | 114.94 passive unknown; 115.96 passive unknown; 116.99 passive unknown; 117.69 passive unknown; 118.01 passive unknown; 119.01 passive unknown; 120.02 passive unknown",
-            "159 160.6 left 313 | narn:729212 freight tracks=1 day=2 night=2 trains=assumed mph=15 speed=derived op=CN | 159.18 passive unknown; 160.53 lights unknown",
-            "161.4 162.4 left 1036 | narn:729218 freight tracks=1 day=2 night=2 trains=assumed mph=15 speed=derived op=CN | 161.64 lights unknown"
+            "1.85 2.35 right 1436 | narn:729301 freight tracks=1 day=1.5 night=1.5 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "10.05 19.25 right 732 | narn:729297 freight tracks=1 day=1.5 night=1.5 trains=derived mph=25 speed=derived split=assumed op=CN | 10.18 passive unknown; 11.37 passive unknown; 12.59 passive unknown; 14.82 passive unknown; 18.9 passive unknown",
+            "21.8 25.35 right 1927 | narn:729297 freight tracks=1 day=1.5 night=1.5 trains=derived mph=25 speed=derived split=assumed op=CN | 23.07 lights unknown; 24.2 passive unknown",
+            "41.75 42.45 right 2406 | narn:731313 freight tracks=1 day=1.5 night=1.5 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "44.4 45.45 right 2353 | narn:731313 freight tracks=1 day=1.5 night=1.5 trains=derived mph=25 speed=derived split=assumed op=CN | 44.89 passive unknown",
+            "46.45 50.05 right 1717 | narn:729346 freight tracks=1 day=1.5 night=1.5 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "50.55 56.2 right 1687 | narn:729340 freight tracks=1 day=1.5 night=1.5 trains=derived mph=30 speed=derived split=assumed op=CN | 53.29 lights unknown",
+            "57.95 82.6 left 128 | narn:729340 freight tracks=1 day=1.5 night=1.5 trains=derived mph=30 speed=derived split=assumed op=CN | 59.62 passive unknown; 60.7 passive unknown; 61.78 passive unknown; 63.85 passive unknown; 64.86 passive unknown; 71.98 passive unknown; 74.01 passive unknown; 75.09 passive unknown; 76.11 passive unknown; 77.13 passive unknown; 78.15 passive unknown; 79.16 passive unknown; 81.28 lights unknown; 82.27 lights unknown",
+            "82.9 86.2 right 1401 | narn:729147 freight tracks=1 day=1.5 night=1.5 trains=derived mph=30 speed=derived split=assumed op=CN | 83.35 passive unknown; 84.35 passive unknown; 85.36 passive unknown",
+            "93.45 109.35 left 91 | narn:729140 freight tracks=1 day=1.5 night=1.5 trains=derived mph=30 speed=derived split=assumed op=CN | 94.64 passive unknown; 96.83 passive unknown; 101.23 passive unknown; 103.11 passive unknown; 103.43 passive unknown; 105.68 passive unknown; 107.54 passive unknown; 107.89 passive unknown",
+            "111.05 112.7 left 1130 | narn:728088 freight tracks=1 day=1.5 night=1.5 trains=derived mph=30 speed=derived split=assumed op=CN | 112.3 passive unknown",
+            "113 120.45 right 130 | narn:729195 freight tracks=1 day=0.5 night=0.5 trains=derived mph=10 speed=derived split=assumed op=CN | 114.94 passive unknown; 115.96 passive unknown; 116.99 passive unknown; 117.69 passive unknown; 118.01 passive unknown; 119.01 passive unknown; 120.02 passive unknown",
+            "159 160.6 left 313 | narn:729212 freight tracks=1 day=2 night=2 trains=derived mph=15 speed=derived split=assumed op=CN | 159.18 passive unknown; 160.53 lights unknown",
+            "161.4 162.4 left 1036 | narn:729218 freight tracks=1 day=2 night=2 trains=derived mph=15 speed=derived split=assumed op=CN | 161.64 lights unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -64389,15 +64389,15 @@
             }
           ],
           "beside": [
-            "51.5 52.25 left 414 | narn:731216 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN | 51.55 lights unknown; 52.15 lights unknown",
-            "72.3 75.25 right 1517 | narn:723970 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN | 74.92 passive unknown",
-            "78.1 83.3 right 226 | narn:723970 freight tracks=1 day=0.5 night=0.5 trains=assumed mph=25 speed=derived op=CN | 78.25 passive unknown; 80.01 passive unknown; 80.45 passive unknown; 81.61 passive unknown; 83.05 passive unknown; 83.18 passive unknown",
-            "97.1 103.1 left 151 | narn:730632 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CN | 99.22 passive unknown; 101.28 passive unknown; 102.81 passive unknown",
-            "120.45 121.25 right 1917 | narn:729132 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CN | 120.52 passive unknown; 120.76 lights unknown",
-            "134.6 135.35 left 2189 | narn:728774 freight tracks=1 day=1 night=1 trains=assumed mph=25 speed=derived op=CN",
-            "136.85 139.65 left 1001 | narn:728267 freight tracks=1 day=2.5 night=2.5 trains=assumed mph=50 speed=derived op=CN | 137.47 gates unknown; 139.29 gates unknown",
-            "139.7 140.3 left 1076 | narn:718772 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=20 speed=derived op=CN | 139.77 gates unknown",
-            "142.65 143.6 right 1060 | narn:712600 freight tracks=1 day=51.5 night=51.5 trains=assumed mph=30 speed=derived op=CN | 143.03 gates unknown"
+            "51.5 52.25 left 414 | narn:731216 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN | 51.55 lights unknown; 52.15 lights unknown",
+            "72.3 75.25 right 1517 | narn:723970 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN | 74.92 passive unknown",
+            "78.1 83.3 right 226 | narn:723970 freight tracks=1 day=0.5 night=0.5 trains=derived mph=25 speed=derived split=assumed op=CN | 78.25 passive unknown; 80.01 passive unknown; 80.45 passive unknown; 81.61 passive unknown; 83.05 passive unknown; 83.18 passive unknown",
+            "97.1 103.1 left 151 | narn:730632 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived split=assumed op=CN | 99.22 passive unknown; 101.28 passive unknown; 102.81 passive unknown",
+            "120.45 121.25 right 1917 | narn:729132 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived split=assumed op=CN | 120.52 passive unknown; 120.76 lights unknown",
+            "134.6 135.35 left 2189 | narn:728774 freight tracks=1 day=1 night=1 trains=derived mph=25 speed=derived split=assumed op=CN",
+            "136.85 139.65 left 1001 | narn:728267 freight tracks=1 day=2.5 night=2.5 trains=derived mph=50 speed=derived split=assumed op=CN | 137.47 gates unknown; 139.29 gates unknown",
+            "139.7 140.3 left 1076 | narn:718772 freight tracks=1 day=13.93 night=13.93 trains=derived mph=20 speed=derived split=assumed op=CN | 139.77 gates unknown",
+            "142.65 143.6 right 1060 | narn:712600 freight tracks=1 day=51.5 night=51.5 trains=derived mph=30 speed=derived split=assumed op=CN | 143.03 gates unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -66994,13 +66994,13 @@
         ],
         "rail": {
           "beside": [
-            "21.85 26.25 left 1254 | narn:723979 freight tracks=1 day=2 night=2 trains=assumed mph=30 speed=derived op=CN | 22 passive unknown; 22.54 lights unknown; 23.6 passive unknown; 25.01 passive unknown",
-            "32.05 33.2 left 2237 | narn:726121 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN | 32.59 passive unknown",
-            "34.7 35.55 right 1715 | narn:726119 freight tracks=1 day=2 night=2 trains=assumed mph=20 speed=derived op=CN | 35.18 passive unknown",
-            "40.8 56.75 right 148 | narn:720736 freight tracks=1 day=2 night=2 trains=assumed mph=30 speed=derived op=CN | 41.63 passive unknown; 43.23 passive unknown; 44.47 passive unknown; 46.75 passive unknown; 47.88 passive unknown; 48.71 passive unknown; 49.77 passive unknown; 50.06 passive unknown; 51.11 passive unknown; 52.28 passive unknown; 53.35 passive unknown; 54.47 passive unknown; 55.42 passive unknown; 56.43 passive unknown",
-            "57.1 68.3 right 116 | narn:720736 freight tracks=1 day=2 night=2 trains=assumed mph=30 speed=derived op=CN | 57.12 passive unknown; 60.17 passive unknown; 61.23 passive unknown; 62.65 passive unknown; 63.81 passive unknown; 64.92 passive unknown; 66.16 passive unknown; 68.26 passive unknown",
-            "103.4 104.45 right 1552 | narn:728173 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 104.27 passive unknown",
-            "104.5 110.3 left 922 | narn:727416 freight tracks=1 day=13.93 night=13.93 trains=assumed mph=60 speed=derived op=CN | 104.53 passive unknown; 104.7 passive unknown; 104.73 passive unknown; 105.32 passive unknown; 105.46 passive unknown; 105.52 lights unknown; 105.6 passive unknown; 105.72 passive unknown; 105.93 passive unknown; 106.24 passive unknown; 106.81 gates unknown; 106.9 passive unknown; 107.1 passive unknown; 107.12 passive unknown; 107.18 passive unknown"
+            "21.85 26.25 left 1254 | narn:723979 freight tracks=1 day=2 night=2 trains=derived mph=30 speed=derived split=assumed op=CN | 22 passive unknown; 22.54 lights unknown; 23.6 passive unknown; 25.01 passive unknown",
+            "32.05 33.2 left 2237 | narn:726121 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN | 32.59 passive unknown",
+            "34.7 35.55 right 1715 | narn:726119 freight tracks=1 day=2 night=2 trains=derived mph=20 speed=derived split=assumed op=CN | 35.18 passive unknown",
+            "40.8 56.75 right 148 | narn:720736 freight tracks=1 day=2 night=2 trains=derived mph=30 speed=derived split=assumed op=CN | 41.63 passive unknown; 43.23 passive unknown; 44.47 passive unknown; 46.75 passive unknown; 47.88 passive unknown; 48.71 passive unknown; 49.77 passive unknown; 50.06 passive unknown; 51.11 passive unknown; 52.28 passive unknown; 53.35 passive unknown; 54.47 passive unknown; 55.42 passive unknown; 56.43 passive unknown",
+            "57.1 68.3 right 116 | narn:720736 freight tracks=1 day=2 night=2 trains=derived mph=30 speed=derived split=assumed op=CN | 57.12 passive unknown; 60.17 passive unknown; 61.23 passive unknown; 62.65 passive unknown; 63.81 passive unknown; 64.92 passive unknown; 66.16 passive unknown; 68.26 passive unknown",
+            "103.4 104.45 right 1552 | narn:728173 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 104.27 passive unknown",
+            "104.5 110.3 left 922 | narn:727416 freight tracks=1 day=13.93 night=13.93 trains=derived mph=60 speed=derived split=assumed op=CN | 104.53 passive unknown; 104.7 passive unknown; 104.73 passive unknown; 105.32 passive unknown; 105.46 passive unknown; 105.52 lights unknown; 105.6 passive unknown; 105.72 passive unknown; 105.93 passive unknown; 106.24 passive unknown; 106.81 gates unknown; 106.9 passive unknown; 107.1 passive unknown; 107.12 passive unknown; 107.18 passive unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"
@@ -68950,7 +68950,7 @@
             }
           ],
           "beside": [
-            "176 176.95 right 1784 | narn:722703 freight tracks=1 day=2 night=2 trains=assumed mph=25 speed=derived op=CN"
+            "176 176.95 right 1784 | narn:722703 freight tracks=1 day=2 night=2 trains=derived mph=25 speed=derived split=assumed op=CN"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"

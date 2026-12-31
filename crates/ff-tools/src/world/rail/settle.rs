@@ -201,6 +201,20 @@ pub fn place_rank(c: &CrossingOut, rows: &[super::matching::Row]) -> (bool, bool
     )
 }
 
+/// A row that names a ramp ("Off Ramp - Hwy 15") where the leg's line
+/// follows no ramp way: the place it matched is named by a row on the
+/// carriageway there instead (director, 2026-12-31, Moncton tc:49386
+/// against tc:779262).
+pub fn ramp_off_its_ramp(c: &CrossingOut, across: &[super::across::AcrossPlace]) -> bool {
+    let ramp = c
+        .road
+        .to_uppercase()
+        .split(|ch: char| !ch.is_ascii_alphanumeric())
+        .any(|w| w == "RAMP");
+    ramp && !super::across::place_at(across, c.line.probe, super::osm_state::NODE_AT_RECORD_M)
+        .is_some_and(|p| p.ways.iter().any(|w| w.highway.ends_with("_link")))
+}
+
 /// A record's road is a path for bikes or people on foot ("BKWY / LAKE
 /// MONONA BIKEWAY").
 pub fn is_path(road: &str) -> bool {
@@ -284,9 +298,44 @@ pub fn resolve_same_place(out: &mut LegRail, across: &[super::across::AcrossPlac
     for c in std::mem::take(&mut out.crossings) {
         // Two rows left for the map's test are both kept: the test decides,
         // and `weak::settle` settles the place among those that pass.
-        let reason = if let Some(k) = kept.iter().find(|k| {
+        let same = kept.iter().position(|k| {
             (k.at_mi - c.at_mi).abs() < SAME_PLACE_MI && !(k.weak.is_some() && c.weak.is_some())
+        });
+        // The ramp row matched the place; the carriageway row on its track
+        // names it, and the ramp row is left off.
+        if let Some(i) = same.filter(|&i| {
+            let k = &kept[i];
+            ramp_off_its_ramp(k, across)
+                && !ramp_off_its_ramp(&c, across)
+                && !c.other_carriageway
+                && k.weak.is_none()
+                && c.line.track == k.line.track
+                && c.line.day + c.line.night > 0.0
         }) {
+            let ramp = kept[i].clone();
+            let mut named = c;
+            named.at_mi = ramp.at_mi;
+            named.weak = None;
+            named.matched = format!(
+                "the carriageway's row at the place the ramp row {} matched ({})",
+                ramp.id, ramp.matched
+            );
+            for row in out.rows.iter_mut() {
+                if row.id == ramp.id && row.verdict == "crossing" {
+                    row.verdict = "left off";
+                    row.reason = format!(
+                        "same place as {}: a ramp row where the leg follows no ramp",
+                        named.id
+                    );
+                } else if row.id == named.id {
+                    row.verdict = "crossing";
+                    row.reason = named.matched.clone();
+                }
+            }
+            kept[i] = named;
+            continue;
+        }
+        let reason = if let Some(k) = same.map(|i| &kept[i]) {
             Some(format!("same place as {}", k.id))
         } else {
             // A separation whose which-on-top is assumed proves nothing

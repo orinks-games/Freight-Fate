@@ -145,7 +145,7 @@ impl RoadIndex {
             .into_iter()
             .filter(|(i, _)| {
                 let r = &self.roads[*i as usize];
-                !is_frontage(&r.road[0]) && !is_frontage(&r.road[1])
+                !is_frontage(&r.road[0]) && !is_frontage(&r.road[1]) && !r.private()
             })
             .min_by(|a, b| a.1.total_cmp(&b.1))
             .map(|(i, d)| (&self.roads[i as usize].road, d))
@@ -363,7 +363,19 @@ mod tests {
             id: 0,
             nodes: Vec::new(),
             level: String::new(),
+            access: String::new(),
         }
+    }
+
+    #[test]
+    fn a_private_way_is_closed_unless_trucks_may_use_it() {
+        use super::super::osm_cut::closed;
+        assert!(closed("access=private"));
+        assert!(closed("access=no"));
+        assert!(!closed("access=private;hgv=destination"));
+        assert!(!closed("access=no;motor_vehicle=yes"));
+        assert!(!closed("access=permissive"));
+        assert!(!closed(""));
     }
 
     /// A leg driving north on IL 251 through a junction with a cross

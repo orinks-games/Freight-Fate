@@ -72593,15 +72593,15 @@
           ],
           "beside": [
             "27.55 32.15 right 1054 | narn:302705 freight tracks=1 day=1 night=1 trains=derived mph=40 speed=derived op=BNSF | 31.38 passive sounded",
-            "35.35 37.15 right 441 | narn:721232 freight tracks=1 day=1 night=1 trains=assumed mph=10 speed=derived op=CPKC | 35.5 passive sounded; 35.6 passive unknown; 36.21 passive unknown",
-            "41.15 42.35 left 2387 | narn:721230 freight tracks=1 day=1 night=1 trains=assumed mph=35 speed=derived op=CPKC",
-            "43.1 51 left 297 | narn:721230 freight tracks=1 day=1 night=1 trains=assumed mph=35 speed=derived op=CPKC | 43.25 passive unknown; 45.6 passive unknown; 48.42 passive unknown",
-            "51.45 52.45 left 1926 | narn:723364 freight tracks=1 day=1 night=1 trains=assumed mph=35 speed=derived op=CPKC",
-            "52.7 59.05 left 260 | narn:723071 freight tracks=1 day=1 night=1 trains=assumed mph=35 speed=derived op=CPKC | 53.42 passive unknown; 54.96 passive unknown; 57.41 passive unknown",
-            "59.4 60.85 left 1741 | narn:723341 freight tracks=1 day=1 night=1 trains=assumed mph=35 speed=derived op=CPKC | 59.95 passive unknown",
-            "61.35 61.95 left 1313 | narn:723341 freight tracks=1 day=1 night=1 trains=assumed mph=35 speed=derived op=CPKC",
-            "71 96.25 left 285 | narn:723341 freight tracks=1 day=1 night=1 trains=assumed mph=35 speed=derived op=CPKC | 72.44 passive unknown; 73.76 passive unknown; 75.12 passive unknown; 76.57 lights unknown; 77.7 passive unknown; 80.03 passive unknown; 81.07 lights unknown; 82.29 passive unknown; 83.84 passive unknown; 84.95 passive unknown; 86.47 passive unknown; 87.88 passive unknown; 89.42 lights unknown; 90.91 passive unknown; 93.55 passive unknown; 95.28 lights unknown",
-            "99.8 100.55 right 531 | narn:723310 freight tracks=1 day=3 night=3 trains=assumed mph=40 speed=derived op=CPKC | 99.86 lights unknown; 100.16 gates unknown; 100.31 passive unknown; 100.47 gates unknown"
+            "35.35 37.15 right 441 | narn:721232 freight tracks=1 day=1 night=1 trains=derived mph=10 speed=derived split=assumed op=CPKC | 35.5 passive sounded; 35.6 passive unknown; 36.21 passive unknown",
+            "41.15 42.35 left 2387 | narn:721230 freight tracks=1 day=1 night=1 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "43.1 51 left 297 | narn:721230 freight tracks=1 day=1 night=1 trains=derived mph=35 speed=derived split=assumed op=CPKC | 43.25 passive unknown; 45.6 passive unknown; 48.42 passive unknown",
+            "51.45 52.45 left 1926 | narn:723364 freight tracks=1 day=1 night=1 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "52.7 59.05 left 260 | narn:723071 freight tracks=1 day=1 night=1 trains=derived mph=35 speed=derived split=assumed op=CPKC | 53.42 passive unknown; 54.96 passive unknown; 57.41 passive unknown",
+            "59.4 60.85 left 1741 | narn:723341 freight tracks=1 day=1 night=1 trains=derived mph=35 speed=derived split=assumed op=CPKC | 59.95 passive unknown",
+            "61.35 61.95 left 1313 | narn:723341 freight tracks=1 day=1 night=1 trains=derived mph=35 speed=derived split=assumed op=CPKC",
+            "71 96.25 left 285 | narn:723341 freight tracks=1 day=1 night=1 trains=derived mph=35 speed=derived split=assumed op=CPKC | 72.44 passive unknown; 73.76 passive unknown; 75.12 passive unknown; 76.57 lights unknown; 77.7 passive unknown; 80.03 passive unknown; 81.07 lights unknown; 82.29 passive unknown; 83.84 passive unknown; 84.95 passive unknown; 86.47 passive unknown; 87.88 passive unknown; 89.42 lights unknown; 90.91 passive unknown; 93.55 passive unknown; 95.28 lights unknown",
+            "99.8 100.55 right 531 | narn:723310 freight tracks=1 day=3 night=3 trains=derived mph=40 speed=derived split=assumed op=CPKC | 99.86 lights unknown; 100.16 gates unknown; 100.31 passive unknown; 100.47 gates unknown"
           ],
           "export": "N39_W075,N39_W076,N40_W075,N40_W076,N38_W076,N39_W077,N40_W074,N40_W077,N41_W075,N41_W076,CA-AB,CA-BC,CA-MB,CA-NB,CA-NS,CA-NT,CA-ON,CA-PE,CA-QC,CA-SK,CA-YT,US-AK,US-AL,US-AR,US-AZ,US-CA,US-CO,US-CT,US-DC,US-DE,US-FL,US-GA,US-IA,US-ID,US-IL,US-IN,US-KS,US-KY,US-LA,US-MA,US-MD,US-ME,US-MI,US-MN,US-MO,US-MS,US-MT,US-NC,US-ND,US-NE,US-NH,US-NJ,US-NM,US-NV,US-NY,US-OH,US-OK,US-OR,US-PA,US-RI,US-SC,US-SD,US-TN,US-TX,US-UT,US-VA,US-VT,US-WA,US-WI,US-WV,US-WY",
           "source": "rail-layer; see meta rail_layer_bake.source"

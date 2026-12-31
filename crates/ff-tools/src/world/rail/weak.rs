@@ -518,7 +518,7 @@ pub fn map_test(
             if let Some(p) = super::across::place_at(across, at, 1.0).filter(|p| {
                 p.decide() == super::across::Decision::AtGrade && p.line_m <= MAP_NODE_LINE_M
             }) {
-                if let Some(w) = p.node_way() {
+                if let Some(w) = p.node_way().filter(|w| !w.private()) {
                     found = Some((label(&w.road), "road_holds_node", w.len_m));
                 }
             }
