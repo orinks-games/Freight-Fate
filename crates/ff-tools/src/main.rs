@@ -168,15 +168,27 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "prepare-hearken-snapshot",
+        "stage and verify local inputs for a Hearken snapshot",
+        release::prepare_hearken_snapshot,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "verify-hearken-snapshot",
+        "check an extracted Windows snapshot against the reviewed packs",
+        release::verify_hearken_snapshot,
+    ),
+    #[cfg(feature = "world")]
+    (
         "prepare-hearken-alpha",
-        "stage and verify the local audio alpha inputs for hearken release",
-        release::prepare_hearken_alpha,
+        "legacy alias for prepare-hearken-snapshot",
+        release::prepare_hearken_snapshot,
     ),
     #[cfg(feature = "world")]
     (
         "verify-hearken-alpha",
-        "check an extracted Windows soundscape alpha against the reviewed packs",
-        release::verify_hearken_alpha,
+        "legacy alias for verify-hearken-snapshot",
+        release::verify_hearken_snapshot,
     ),
     (
         "fetch-sounds-pack",

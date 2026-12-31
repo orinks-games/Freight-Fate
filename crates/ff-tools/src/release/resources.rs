@@ -104,7 +104,7 @@ pub(super) fn stage_mobile_effects(repo: &Path, package: &Path, label: &str) -> 
 /// Snapshots ship the reviewed mix unchanged, without loose copies of packed
 /// audio. Stable releases retain their separate licensed recording overlay.
 pub(super) fn stage_effects(repo: &Path, package: &Path, label: &str, lister: &Path) -> Result<()> {
-    // One verified input for desktop, Hearken alpha staging, Android and iOS.
+    // One verified input for desktop, Hearken snapshot staging, Android and iOS.
     packs::ensure_effects_pack(&repo.join(SOURCE_ASSETS))?;
     stage_from_files(repo, package, label, lister, rust_loose_sound_files(repo)?)
 }
@@ -149,13 +149,16 @@ fn packed_audio(relative: &Path, packed: &HashSet<String>) -> bool {
 /// Prepare the local inputs for Hearken's release hook. No network,
 /// executable build, signing or archiving happens in this step.
 #[cfg(feature = "world")]
-pub fn prepare_hearken_alpha(args: &[String]) -> Result<i32> {
+pub fn prepare_hearken_snapshot(args: &[String]) -> Result<i32> {
     let [label] = args else {
-        return Err("usage: prepare-hearken-alpha alpha-YYYYMMDDhhmmss".into());
+        return Err("usage: prepare-hearken-snapshot <snapshot label>".into());
     };
-    let stamp = label.strip_prefix("alpha-").unwrap_or_default();
-    if stamp.len() != 14 || !stamp.bytes().all(|c| c.is_ascii_digit()) {
-        return Err("expected an alpha-YYYYMMDDhhmmss build label".into());
+    let alpha = label
+        .strip_prefix("alpha-")
+        .is_some_and(|stamp| stamp.len() == 14 && stamp.bytes().all(|c| c.is_ascii_digit()));
+    let beta = label.starts_with("2.0-tester-") && is_snapshot_label(label);
+    if !alpha && !beta {
+        return Err("expected alpha-YYYYMMDDhhmmss or 2.0-tester-YYYYMMDD".into());
     }
     let repo = util::repo_root();
     check_local_music(&repo.join(SOURCE_ASSETS))?;
@@ -182,7 +185,7 @@ pub fn prepare_hearken_alpha(args: &[String]) -> Result<i32> {
     Ok(0)
 }
 
-/// Local alpha packaging never downloads or replaces a builder's music.
+/// Local snapshot packaging never downloads or replaces a builder's music.
 #[cfg(feature = "world")]
 fn check_local_music(folder: &Path) -> Result<()> {
     let file = folder.join("music.pak");
@@ -198,16 +201,17 @@ fn check_local_music(folder: &Path) -> Result<()> {
 /// Run the same payload checks as the regular builder on the extracted
 /// Windows ZIP. Inspection is read-only and does not execute the game.
 #[cfg(feature = "world")]
-pub fn verify_hearken_alpha(args: &[String]) -> Result<i32> {
+pub fn verify_hearken_snapshot(args: &[String]) -> Result<i32> {
     let [dir] = args else {
-        return Err("usage: verify-hearken-alpha <extracted Windows alpha folder>".into());
+        return Err("usage: verify-hearken-snapshot <extracted Windows snapshot folder>".into());
     };
     let root = Path::new(dir);
     super::verify_rust_payload(root, "win32", Path::new(""))?;
     let info = util::read_text(&root.join("build_info.json"))?;
     let info: serde_json::Value = serde_json::from_str(&info).map_err(|e| e.to_string())?;
-    if info["channel"] != "alpha" {
-        return Err("Expected an alpha build".into());
+    let tag = info["tag"].as_str().unwrap_or_default();
+    if !is_snapshot_label(tag) || info["channel"] != super::updates::channel_of(tag) {
+        return Err("Expected a snapshot with a matching channel".into());
     }
     let package = root.join("freight_fate");
     check_local_music(&package)?;
@@ -221,11 +225,14 @@ pub fn verify_hearken_alpha(args: &[String]) -> Result<i32> {
     for path in util::walk_all(&package.join(LOOSE_SOUND_TREE)) {
         if let Ok(relative) = path.strip_prefix(&package) {
             if packed_audio(relative, &packed) {
-                return Err(format!("Duplicate sound in alpha: {}", relative.display()));
+                return Err(format!(
+                    "Duplicate sound in snapshot: {}",
+                    relative.display()
+                ));
             }
         }
     }
-    println!("Verified the Windows alpha payload, reviewed soundscape and local music.");
+    println!("Verified the Windows snapshot, reviewed soundscape and local music.");
     Ok(0)
 }
 
