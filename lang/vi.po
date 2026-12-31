@@ -18098,6 +18098,26 @@ msgstr ""
 msgid "customs booth stop"
 msgstr "dừng tại trạm hải quan"
 
+#. placeholders: {name}
+msgid "Crossing into {name}."
+msgstr "Đang vào địa phận {name}."
+
+#. placeholders: {name}, {highway}
+msgid "Crossing into {name} on {highway}."
+msgstr "Đang vào địa phận {name} trên {highway}."
+
+#. placeholders: {name}, {place}
+msgid "Crossing into {name} at {place}."
+msgstr "Đang vào địa phận {name} tại {place}."
+
+#. placeholders: {name}, {place}
+msgid "Crossing into {name} near {place}."
+msgstr "Đang vào địa phận {name} gần {place}."
+
+#. placeholders: {name}, {river}, {town}
+msgid "Crossing into {name} at the {river} near {town}."
+msgstr "Đang vào địa phận {name} tại {river}, gần {town}."
+
 #. placeholders: {speed_value}, {ahead_text}
 msgid "Speed limit drops to {speed_value} in {ahead_text}."
 msgstr "Giới hạn tốc độ giảm xuống {speed_value} sau {ahead_text} nữa."
@@ -18453,17 +18473,9 @@ msgstr "giữ làn phải để đi {shield}"
 msgid "crossing from {from_state} into {into_state}"
 msgstr "qua biên giới từ {from_state} sang {into_state}"
 
-#. placeholders: {name}
-msgid "Crossing into {name}."
-msgstr "Sang múi giờ {name}."
-
 #. placeholders: {from_state}, {into_state}, {place}
 msgid "crossing from {from_state} into {into_state} near {place}"
 msgstr "sang bang từ {from_state} vào {into_state} gần {place}"
-
-#. placeholders: {name}, {place}
-msgid "Crossing into {name} near {place}."
-msgstr "Đang vào địa phận {name} gần {place}."
 
 msgid "checkpoint"
 msgstr "trạm kiểm soát"

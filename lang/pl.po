@@ -18001,6 +18001,26 @@ msgstr ""
 msgid "customs booth stop"
 msgstr "postój przy stanowisku celnym"
 
+#. placeholders: {name}
+msgid "Crossing into {name}."
+msgstr "Wjeżdżasz do {name}."
+
+#. placeholders: {name}, {highway}
+msgid "Crossing into {name} on {highway}."
+msgstr "Wjazd do {name} drogą {highway}."
+
+#. placeholders: {name}, {place}
+msgid "Crossing into {name} at {place}."
+msgstr "Wjazd do {name} przy {place}."
+
+#. placeholders: {name}, {place}
+msgid "Crossing into {name} near {place}."
+msgstr "Wjazd do {name} w pobliżu {place}."
+
+#. placeholders: {name}, {river}, {town}
+msgid "Crossing into {name} at the {river} near {town}."
+msgstr "Wjazd do {name} nad rzeką {river} w pobliżu {town}."
+
 #. placeholders: {speed_value}, {ahead_text}
 msgid "Speed limit drops to {speed_value} in {ahead_text}."
 msgstr "Za {ahead_text} ograniczenie prędkości spada do {speed_value}."
@@ -18354,17 +18374,9 @@ msgstr "trzymaj się prawej na {shield}"
 msgid "crossing from {from_state} into {into_state}"
 msgstr "przekroczenie granicy z {from_state} do {into_state}"
 
-#. placeholders: {name}
-msgid "Crossing into {name}."
-msgstr "Wjeżdżasz do {name}."
-
 #. placeholders: {from_state}, {into_state}, {place}
 msgid "crossing from {from_state} into {into_state} near {place}"
 msgstr "przejazd z {from_state} do {into_state} w pobliżu {place}"
-
-#. placeholders: {name}, {place}
-msgid "Crossing into {name} near {place}."
-msgstr "Wjazd do {name} w pobliżu {place}."
 
 msgid "checkpoint"
 msgstr "punkt kontrolny"

@@ -16235,6 +16235,26 @@ msgstr ""
 msgid "customs booth stop"
 msgstr "海关检查亭停车"
 
+#. placeholders: {name}
+msgid "Crossing into {name}."
+msgstr "进入{name}。"
+
+#. placeholders: {name}, {highway}
+msgid "Crossing into {name} on {highway}."
+msgstr "沿{highway}进入{name}。"
+
+#. placeholders: {name}, {place}
+msgid "Crossing into {name} at {place}."
+msgstr "在{place}进入{name}。"
+
+#. placeholders: {name}, {place}
+msgid "Crossing into {name} near {place}."
+msgstr "在{place}附近进入{name}。"
+
+#. placeholders: {name}, {river}, {town}
+msgid "Crossing into {name} at the {river} near {town}."
+msgstr "在{town}附近的{river}进入{name}。"
+
 #. placeholders: {speed_value}, {ahead_text}
 msgid "Speed limit drops to {speed_value} in {ahead_text}."
 msgstr "{ahead_text}后限速降至{speed_value}。"
@@ -16586,17 +16606,9 @@ msgstr "靠右走{shield}"
 msgid "crossing from {from_state} into {into_state}"
 msgstr "从{from_state}进入{into_state}的过境"
 
-#. placeholders: {name}
-msgid "Crossing into {name}."
-msgstr "进入{name}。"
-
 #. placeholders: {from_state}, {into_state}, {place}
 msgid "crossing from {from_state} into {into_state} near {place}"
 msgstr "在{place}附近从{from_state}进入{into_state}"
-
-#. placeholders: {name}, {place}
-msgid "Crossing into {name} near {place}."
-msgstr "在{place}附近进入{name}。"
 
 msgid "checkpoint"
 msgstr "检查点"

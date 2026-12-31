@@ -16417,6 +16417,26 @@ msgstr ""
 msgid "customs booth stop"
 msgstr "税関の検問所での停車"
 
+#. placeholders: {name}
+msgid "Crossing into {name}."
+msgstr "{name}に入ります。"
+
+#. placeholders: {name}, {highway}
+msgid "Crossing into {name} on {highway}."
+msgstr "{highway}で{name}に入ります。"
+
+#. placeholders: {name}, {place}
+msgid "Crossing into {name} at {place}."
+msgstr "{place}で{name}に入ります。"
+
+#. placeholders: {name}, {place}
+msgid "Crossing into {name} near {place}."
+msgstr "{place}付近で{name}に入ります。"
+
+#. placeholders: {name}, {river}, {town}
+msgid "Crossing into {name} at the {river} near {town}."
+msgstr "{town}付近の{river}で{name}に入ります。"
+
 #. placeholders: {speed_value}, {ahead_text}
 msgid "Speed limit drops to {speed_value} in {ahead_text}."
 msgstr "{ahead_text}先で、制限速度が{speed_value}に下がります。"
@@ -16768,17 +16788,9 @@ msgstr "右寄りに進み、{shield}へ"
 msgid "crossing from {from_state} into {into_state}"
 msgstr "{from_state}から{into_state}への国境越え"
 
-#. placeholders: {name}
-msgid "Crossing into {name}."
-msgstr "{name}に入ります。"
-
 #. placeholders: {from_state}, {into_state}, {place}
 msgid "crossing from {from_state} into {into_state} near {place}"
 msgstr "{place}付近で{from_state}から{into_state}に入ります"
-
-#. placeholders: {name}, {place}
-msgid "Crossing into {name} near {place}."
-msgstr "{place}付近で{name}に入ります。"
 
 msgid "checkpoint"
 msgstr "チェックポイント"

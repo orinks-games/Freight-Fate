@@ -17643,6 +17643,26 @@ msgstr ""
 msgid "customs booth stop"
 msgstr "gümrük kulübesi durağı"
 
+#. placeholders: {name}
+msgid "Crossing into {name}."
+msgstr "{name} sınırını geçiyorsunuz."
+
+#. placeholders: {name}, {highway}
+msgid "Crossing into {name} on {highway}."
+msgstr "{highway} üzerinden {name} sınırını geçiyorsunuz."
+
+#. placeholders: {name}, {place}
+msgid "Crossing into {name} at {place}."
+msgstr "{place} noktasında {name} sınırını geçiyorsunuz."
+
+#. placeholders: {name}, {place}
+msgid "Crossing into {name} near {place}."
+msgstr "{place} yakınında {name} eyaletine giriyorsunuz."
+
+#. placeholders: {name}, {river}, {town}
+msgid "Crossing into {name} at the {river} near {town}."
+msgstr "{town} yakınlarında {river} üzerinden {name} sınırını geçiyorsunuz."
+
 #. placeholders: {speed_value}, {ahead_text}
 msgid "Speed limit drops to {speed_value} in {ahead_text}."
 msgstr "Hız sınırı {ahead_text} sonra {speed_value} olacak."
@@ -17995,18 +18015,10 @@ msgstr "{shield} için sağda kalın"
 msgid "crossing from {from_state} into {into_state}"
 msgstr "{from_state} - {into_state} geçişi"
 
-#. placeholders: {name}
-msgid "Crossing into {name}."
-msgstr "{name} sınırını geçiyorsunuz."
-
 #. placeholders: {from_state}, {into_state}, {place}
 msgid "crossing from {from_state} into {into_state} near {place}"
 msgstr ""
 "{place} yakınında {from_state} eyaletinden {into_state} eyaletine geçiş"
-
-#. placeholders: {name}, {place}
-msgid "Crossing into {name} near {place}."
-msgstr "{place} yakınında {name} eyaletine giriyorsunuz."
 
 msgid "checkpoint"
 msgstr "kontrol noktası"

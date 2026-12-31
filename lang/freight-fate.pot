@@ -20188,6 +20188,31 @@ msgstr ""
 msgid "customs booth stop"
 msgstr ""
 
+#. placeholders: {name}
+#: crates/ff-core/src/sim/trip/crossing_words.rs
+msgid "Crossing into {name}."
+msgstr ""
+
+#. placeholders: {name}, {highway}
+#: crates/ff-core/src/sim/trip/crossing_words.rs
+msgid "Crossing into {name} on {highway}."
+msgstr ""
+
+#. placeholders: {name}, {place}
+#: crates/ff-core/src/sim/trip/crossing_words.rs
+msgid "Crossing into {name} at {place}."
+msgstr ""
+
+#. placeholders: {name}, {place}
+#: crates/ff-core/src/sim/trip/crossing_words.rs
+msgid "Crossing into {name} near {place}."
+msgstr ""
+
+#. placeholders: {name}, {river}, {town}
+#: crates/ff-core/src/sim/trip/crossing_words.rs
+msgid "Crossing into {name} at the {river} near {town}."
+msgstr ""
+
 #. placeholders: {speed_value}, {ahead_text}
 #: crates/ff-core/src/sim/trip/limits.rs
 msgid "Speed limit drops to {speed_value} in {ahead_text}."
@@ -20629,19 +20654,9 @@ msgstr ""
 msgid "crossing from {from_state} into {into_state}"
 msgstr ""
 
-#. placeholders: {name}
-#: crates/ff-core/src/sim/trip/placement.rs
-msgid "Crossing into {name}."
-msgstr ""
-
 #. placeholders: {from_state}, {into_state}, {place}
 #: crates/ff-core/src/sim/trip/placement.rs
 msgid "crossing from {from_state} into {into_state} near {place}"
-msgstr ""
-
-#. placeholders: {name}, {place}
-#: crates/ff-core/src/sim/trip/placement.rs
-msgid "Crossing into {name} near {place}."
 msgstr ""
 
 #: crates/ff-core/src/sim/trip/placement.rs crates/ff-core/src/sim/trip_models.rs

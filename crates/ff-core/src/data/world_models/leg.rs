@@ -202,6 +202,14 @@ impl Leg {
         crate::data::route_words::spoken_road(&self.a, &self.b, &self.highway)
     }
 
+    /// Keep the maneuver and its spoken street in step without renaming the leg.
+    pub fn spoken_local_cue(&self) -> String {
+        match crate::data::route_words::numbered_street(&self.highway) {
+            Some(street) => self.local_cue.replace(&self.highway, &street),
+            None => self.local_cue.clone(),
+        }
+    }
+
     /// A corridor can list successive roads in either order. Only override
     /// known itineraries, preserving shared shields and named highway aliases.
     /// The yard chain ends at a city anchor, sometimes short of the signed road.

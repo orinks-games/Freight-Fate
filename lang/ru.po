@@ -17928,6 +17928,26 @@ msgstr ""
 msgid "customs booth stop"
 msgstr "остановка у таможенного поста"
 
+#. placeholders: {name}
+msgid "Crossing into {name}."
+msgstr "Въезжаем в {name}."
+
+#. placeholders: {name}, {highway}
+msgid "Crossing into {name} on {highway}."
+msgstr "Въезжаем в {name} по трассе {highway}."
+
+#. placeholders: {name}, {place}
+msgid "Crossing into {name} at {place}."
+msgstr "Въезжаем в {name} у {place}."
+
+#. placeholders: {name}, {place}
+msgid "Crossing into {name} near {place}."
+msgstr "Въезжаем в {name} рядом с {place}."
+
+#. placeholders: {name}, {river}, {town}
+msgid "Crossing into {name} at the {river} near {town}."
+msgstr "Въезжаем в {name} у реки {river} рядом с {town}."
+
 #. placeholders: {speed_value}, {ahead_text}
 msgid "Speed limit drops to {speed_value} in {ahead_text}."
 msgstr "Ограничение скорости снижается до {speed_value} через {ahead_text}."
@@ -18283,17 +18303,9 @@ msgstr "держитесь правее на {shield}"
 msgid "crossing from {from_state} into {into_state}"
 msgstr "пересечение границы из {from_state} в {into_state}"
 
-#. placeholders: {name}
-msgid "Crossing into {name}."
-msgstr "Въезжаем в {name}."
-
 #. placeholders: {from_state}, {into_state}, {place}
 msgid "crossing from {from_state} into {into_state} near {place}"
 msgstr "переезд из {from_state} в {into_state} рядом с {place}"
-
-#. placeholders: {name}, {place}
-msgid "Crossing into {name} near {place}."
-msgstr "Въезжаем в {name} рядом с {place}."
 
 msgid "checkpoint"
 msgstr "контрольная точка"
