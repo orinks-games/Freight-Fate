@@ -636,6 +636,13 @@ mod tests {
         assert_eq!(d[0].right_ft, Some(13.0));
         assert_eq!(d[0].source, "osm:node/1");
         assert_eq!(d[1].right_ft, None, "a centre-line gate has no side");
+        let back = for_direction(&r.rail, 100.0, false, 0.0);
+        let devices = &back.crossings[0].devices;
+        assert_eq!(
+            (devices[0].along_ft, devices[0].right_ft),
+            (28.5, Some(-13.0))
+        );
+        assert_eq!((devices[1].along_ft, devices[1].right_ft), (40.0, None));
         // Malformed: an unknown kind, or no source.
         let mut bad = v.clone();
         bad["crossings"][0]["devices"][0]["kind"] = json!("mast");

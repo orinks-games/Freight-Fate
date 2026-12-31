@@ -19,6 +19,8 @@ data/radio_imported_canada.json text eol=lf
 # Rust exporter's output, which is LF on every platform. A CRLF checkout
 # would make the fixture disagree with the file it is pinning.
 crates/ff-core/tests/profile_integrity_invariants.json text eol=lf
+# The rail export manifest checks the exact JSONL bytes on every platform.
+crates/ff-tools/fixtures/rail-road-export/v1/*.jsonl text eol=lf
 tools/linux_smoke.sh text eol=lf
 
 # vendor/prism-sys is the crates.io package as published, plus the patches

@@ -23166,6 +23166,42 @@ msgid ""
 "you have already turned or changed lanes."
 msgstr ""
 
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Trains"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Train horn"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "A train is warning traffic at a crossing. It may be on a side road."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Crossing bell"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "The crossing signal is active."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Train passing"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Wheels roll past and strike the rail joints."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "Crossing gates"
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog.rs
+msgid "The gate lowers, then rises once the train has cleared."
+msgstr ""
+
 #: crates/ff-core/src/sound_catalog/cab_and_road.rs
 msgid "Windshield"
 msgstr ""
@@ -23261,6 +23297,12 @@ msgstr ""
 
 #: crates/ff-core/src/sound_catalog/cab_and_road.rs
 msgid "Two centered higher taps mark the right side in Mono."
+msgstr ""
+
+#: crates/ff-core/src/sound_catalog/excluded.rs
+msgid ""
+"Alternate speeds, traction, cab filters and impacts in the four train "
+"demonstrations."
 msgstr ""
 
 #: crates/ff-core/src/sound_catalog/excluded.rs
@@ -24850,6 +24892,10 @@ msgstr ""
 #. placeholders: {err}
 #: crates/freight-fate/src/audio/output.rs
 msgid "no sound device ({err})"
+msgstr ""
+
+#: crates/freight-fate/src/audio/trains.rs
+msgid "train"
 msgstr ""
 
 #: crates/freight-fate/src/bindings.rs

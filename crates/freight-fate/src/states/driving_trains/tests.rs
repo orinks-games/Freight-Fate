@@ -40,12 +40,16 @@ fn calls(case: &Case) -> usize {
     rig.drive.trip.set_route_rail(rail);
     rig.drive.trip.trains.sim.force_draw = true;
     rig.prepare(45.0, None);
-    rig.drive.train_sounds_audible = case.audible;
-    rig.step(
-        (120.0 / DT) as usize,
-        DT,
-        Some(&move |rig: &Rig| rig.drive.trip.position_mi > at + 0.05),
-    );
+    // The real hook refreshes this value every frame. Supply the scenario's
+    // output status for each speech decision, including a simulated live
+    // device in tests whose headless audio would otherwise report silence.
+    for _ in 0..(120.0 / DT) as usize {
+        rig.drive.train_sounds_audible = case.audible;
+        rig.step(1, DT, None);
+        if rig.drive.trip.position_mi > at + 0.05 {
+            break;
+        }
+    }
     rig.said(CALL)
 }
 

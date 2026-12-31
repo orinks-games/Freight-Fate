@@ -144,6 +144,7 @@ const EXPECTED_CATEGORIES: &[&str] = &[
     "The load",
     "Windshield",
     "Mono directions",
+    "Trains",
 ];
 
 #[test]
