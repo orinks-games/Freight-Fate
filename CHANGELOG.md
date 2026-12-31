@@ -43,6 +43,7 @@
 ### Added
 
 - **You now encounter railroad crossings on regular trips.** Stop for passing trains.
+- **Six cities have new roadside stories.** Earn four achievements for mountain hauls, food deliveries, a prairie tour and team driving.
 - **Each truck draws on one of eight diesel sounds.** Work trucks have a rougher idle, while highway sleepers sound smoother under load.
 - **Cab switches and knobs sound different from truck to truck.** A sleeper’s bunk softens the reflections you hear in a day cab.
 - **Alt+V cycles through Driver’s seat, Hood and Outside chase.** On a controller, open Pause, Driving commands, Truck, then Cycle audio view.

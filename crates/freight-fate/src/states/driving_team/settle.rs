@@ -44,6 +44,7 @@ impl ArrivalState {
         self.summary_parts.push(line.clone());
         self.team_line = Some(line);
         self.team_miles = team.co_driver_mi;
+        self.team_share_paid = split.co_driver_pay > 0.0;
         self.team_note = Some(format!(
             "Team load: {co_driver_name} drove {} of the miles",
             ff_core::pyfmt::fmt_f(team.co_driver_mi, 0)

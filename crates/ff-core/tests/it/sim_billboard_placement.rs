@@ -775,3 +775,176 @@ fn test_ban_state_list_is_the_scenic_america_four() {
     assert!(BAN.contains(&"AK"));
     assert!(BAN.contains(&"HI"));
 }
+
+#[test]
+fn city_stories_are_reachable_once_and_only_on_the_approach() {
+    use ff_core::data::billboards::{SignAnchor, CITY_STORIES, SIGN_APPROACH_MI};
+    use ff_core::sim::trip_models::BILLBOARD_MIN_GAP_MI;
+    let mut heard = HashSet::new();
+    for (from, to) in [
+        ("ashern_mb_ca", "winnipeg_mb_ca"),
+        ("regina_sk_ca", "saskatoon_sk_ca"),
+        ("peterborough_on_ca", "ottawa_on_ca"),
+        ("twin_falls_id_us", "boise_id_us"),
+        ("jamestown_nd_us", "fargo_nd_us"),
+        ("norfolk_ne_us", "omaha_ne_us"),
+    ] {
+        let mut local = HashSet::new();
+        // Keep the real road fixed and reroll only the sign placement.
+        let mut trip = make_trip_with(world(), from, to, TripOptions::seeded(1));
+        for seed in 1..=120 {
+            trip.seed = Some(seed);
+            let boards = trip.place_billboards();
+            let mut seen = HashSet::new();
+            let mut last = None;
+            for board in &boards {
+                assert!(seen.insert(&board.spoken));
+                if let Some(previous) = last {
+                    assert!(board.at_mi - previous >= BILLBOARD_MIN_GAP_MI);
+                }
+                last = Some(board.at_mi);
+                let Some(sign) = CITY_STORIES.iter().find(|s| board.spoken.ends_with(s.text))
+                else {
+                    continue;
+                };
+                let SignAnchor::Approaching { cities, .. } = sign.anchor else {
+                    panic!("missing city")
+                };
+                assert_eq!(cities, &[to]);
+                let ahead = trip.total_miles() - board.at_mi;
+                assert!(ahead > 0.0 && ahead <= SIGN_APPROACH_MI);
+                heard.insert(sign.text);
+                local.insert(sign.text);
+            }
+            if local.len() == 3 {
+                break;
+            }
+        }
+        assert_eq!(local.len(), 3, "{to}: {local:?}");
+    }
+    assert_eq!(heard.len(), CITY_STORIES.len());
+}
+
+#[test]
+fn bookish_ads_travel_in_both_countries_without_city_stories() {
+    use ff_core::data::billboards::{BOOKISH_BILLBOARDS, CITY_STORIES};
+    use ff_core::sim::trip_models::BILLBOARD_MIN_GAP_MI;
+    for (from, to) in [
+        ("winnipeg_mb_ca", "regina_sk_ca"),
+        ("omaha_ne_us", "chicago_il_us"),
+    ] {
+        let mut heard = HashSet::new();
+        // Keep the real road fixed and reroll only the sign placement.
+        let mut trip = make_trip_with(world(), from, to, TripOptions::seeded(1));
+        for seed in 1..=400 {
+            trip.seed = Some(seed);
+            let boards = trip.place_billboards();
+            let mut seen = HashSet::new();
+            for board in &boards {
+                assert!(seen.insert(&board.spoken));
+                assert!(trip.board_law_at(board.at_mi).allows_pool());
+                let text = board.spoken.strip_prefix("Billboard: ").unwrap();
+                if BOOKISH_BILLBOARDS.contains(&text) {
+                    heard.insert(text.to_owned());
+                }
+                assert!(!CITY_STORIES.iter().any(|s| s.text == text));
+            }
+            assert!(boards
+                .windows(2)
+                .all(|w| w[1].at_mi - w[0].at_mi >= BILLBOARD_MIN_GAP_MI));
+            if heard.len() == BOOKISH_BILLBOARDS.len() {
+                break;
+            }
+        }
+        assert_eq!(heard.len(), BOOKISH_BILLBOARDS.len(), "{from}");
+    }
+}
+
+#[test]
+fn new_signs_translate_inside_the_billboard_announcement_and_awards() {
+    use ff_core::data::billboards::{BOOKISH_BILLBOARDS, CITY_STORIES};
+    use ff_core::l10n::{Catalog, Translator, ENGLISH, LANGUAGES};
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../lang");
+    for code in LANGUAGES
+        .iter()
+        .map(|lang| lang.code)
+        .filter(|&code| code != ENGLISH)
+    {
+        let po = std::fs::read_to_string(root.join(format!("{code}.po"))).unwrap();
+        let translator = Translator::new(Catalog::from_po(code, &po).unwrap());
+        for text in CITY_STORIES
+            .iter()
+            .map(|s| s.text)
+            .chain(BOOKISH_BILLBOARDS.iter().copied())
+        {
+            let translation = translator.translate(text);
+            assert_ne!(translation, text, "{code}");
+            let line = format!("Billboard: {text}");
+            assert!(
+                translator.translate(&line).contains(translation.as_ref()),
+                "{code}: {text}"
+            );
+        }
+        for id in [
+            "cold_summit",
+            "farm_to_table",
+            "prairie_triangle",
+            "share_the_wheel",
+        ] {
+            use ff_core::speech_text::{achievement_announced, achievement_unlocked};
+            let badge = ff_core::achievements::achievement_by_id(id).unwrap();
+            let name = translator.translate(badge.name);
+            let description = translator.translate(badge.description);
+            assert_ne!(name, badge.name, "{code}");
+            assert_ne!(description, badge.description, "{code}");
+            let short = achievement_announced(badge.name);
+            let full = achievement_unlocked(badge.name, badge.description);
+            assert!(
+                translator.translate(&short.normal).contains(name.as_ref()),
+                "{code}: {id}"
+            );
+            let spoken = translator.translate(&full.normal);
+            assert!(
+                spoken.contains(name.as_ref()) && spoken.contains(description.as_ref()),
+                "{code}: {id}: {spoken}"
+            );
+        }
+    }
+}
+
+#[test]
+fn new_billboards_spend_chatter_budget_and_cannot_replay() {
+    use ff_core::data::billboards::{BOOKISH_BILLBOARDS, CITY_STORIES};
+    use ff_core::sim::trip_models::TripEventKind;
+    for (seed, text) in [(6, CITY_STORIES[0].text), (168, BOOKISH_BILLBOARDS[0])] {
+        for quiet in [false, true] {
+            let mut trip = make_trip_with(
+                world(),
+                "ashern_mb_ca",
+                "winnipeg_mb_ca",
+                TripOptions::seeded(seed),
+            );
+            let board = &trip.billboards[0];
+            assert!(board.spoken.ends_with(text), "{}", board.spoken);
+            trip.position_mi = board.at_mi;
+            trip.landmarks.clear();
+            trip.events.clear();
+            if quiet {
+                trip.note_chatter_spoke();
+            }
+            trip.check_roadside_callouts();
+            assert!(!trip.chatter_ready());
+            trip.sitting_s += 120.0;
+            trip.check_roadside_callouts();
+            assert_eq!(
+                trip.events
+                    .iter()
+                    .filter(
+                        |e| e.kind == TripEventKind::Billboard && e.message.normal.ends_with(text)
+                    )
+                    .count(),
+                usize::from(!quiet)
+            );
+        }
+    }
+}

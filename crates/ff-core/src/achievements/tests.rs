@@ -60,7 +60,7 @@ fn catalog_digest() -> String {
 #[test]
 fn the_generated_catalog_matches_the_python_source_digest() {
     assert_eq!(catalog_digest(), CATALOG_DIGEST);
-    assert_eq!(ACHIEVEMENTS.len(), 217);
+    assert_eq!(ACHIEVEMENTS.len(), 221);
     assert_eq!(CATEGORIES.len(), 7);
 }
 
@@ -395,4 +395,68 @@ fn test_retired_badges_are_listed_only_once_earned() {
     assert!(is_listed("first_day", |_| false));
     assert_eq!(listed_total(|_| false), ACHIEVEMENTS.len() - RETIRED.len());
     assert_eq!(listed_total(|_| true), ACHIEVEMENTS.len());
+}
+
+#[test]
+fn careful_loads_require_every_condition_and_distinct_stops_and_cargo() {
+    use super::careful::{careful_badges, Delivery};
+    use crate::models::jobs::CARGO_CATALOG;
+    let mut p = TestProfile::default();
+    let fresh = || Delivery {
+        cargo: &CARGO_CATALOG["food"],
+        destination: "fargo_nd_us",
+        mountain: true,
+        on_time: true,
+        team_miles: 0.0,
+        cargo_damage_pct: 0.0,
+        speeding_tickets: 0,
+    };
+    for bad in [
+        Delivery {
+            on_time: false,
+            ..fresh()
+        },
+        Delivery {
+            team_miles: 0.01,
+            ..fresh()
+        },
+        Delivery {
+            cargo_damage_pct: 0.01,
+            ..fresh()
+        },
+        Delivery {
+            speeding_tickets: 1,
+            ..fresh()
+        },
+    ] {
+        assert!(careful_badges(&mut p, bad).is_empty());
+    }
+    assert!(p.achievement_stats.is_empty());
+    p.achievement_stats.insert(
+        "careful_table".into(),
+        json!(["obsolete", "grain", "grain"]),
+    );
+    for _ in 0..2 {
+        assert_eq!(careful_badges(&mut p, fresh()), ["cold_summit"]);
+    }
+    assert!(careful_badges(
+        &mut p,
+        Delivery {
+            destination: "winnipeg_mb_ca",
+            mountain: false,
+            ..fresh()
+        }
+    )
+    .is_empty());
+    assert_eq!(
+        careful_badges(
+            &mut p,
+            Delivery {
+                cargo: &CARGO_CATALOG["liquid_food"],
+                destination: "saskatoon_sk_ca",
+                ..fresh()
+            }
+        ),
+        ["farm_to_table", "prairie_triangle"]
+    );
 }
