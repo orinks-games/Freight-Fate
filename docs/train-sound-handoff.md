@@ -115,10 +115,18 @@ it has stopped. `(owner, kind)` names one voice from step to step.
   mapped device sounds from the crossing itself: `right_ft` is 0, and
   `ahead_ft` is the distance to the track. That place is an
   approximation. Before 2026-12-31 every crossing bell stood 12 ft to the
-  right. The types did not change, and the interface is still version 1.
+  right. The scene's types did not change, and the interface is still
+  version 1.
+- With no mapped device, the bell stands on the road at the track. Its
+  distance from the cab therefore reaches zero as the truck crosses: the
+  review measured 0.07 ft. Before this change it was never under 12 ft.
+  Floor the distance and the pan for a source this close.
 - One crossing has one bell source. With several mapped devices, the
   simulation picks the one nearest the cab when the signal comes on, and
   the bell stays there until the signal goes off.
+- `RouteCrossing` has a new field, `devices`. Code outside ff-core that
+  builds a `RouteCrossing` field by field must add `devices: Vec::new()`
+  or `..Default::default()`, or it does not compile.
 - Each source has a `place`: the three distances, `closing_mph` (positive
   while the source and the cab close), `cover` (`Open`, `Town`, `Below`),
   and `on_bridge` (the track is on a bridge over the road here).
