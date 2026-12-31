@@ -47,7 +47,7 @@ serde_json = { version = "1", features = ["float_roundtrip"] }
 chrono = { version = "0.4", default-features = false, features = ["std", "clock", "serde"] }
 tempfile = "3"
 sha2 = "0.10"
-hmac = "0.12"
+hmac = "0.13"
 hex = "0.4"
 base64 = "0.22"
 flate2 = "1"
