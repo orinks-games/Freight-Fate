@@ -1,0 +1,339 @@
+{
+  "build_time": "2026-12-30T07:16:25Z",
+  "counts": {
+    "crossings": 21744,
+    "segments": 15579
+  },
+  "coverage": "sample: latitude 39 to 41, longitude -76 to -74, latitude 40 to 41, longitude -99 to -97, and the segments of other squares that its crossings refer to",
+  "credit": "© OpenStreetMap contributors, Overture Maps Foundation",
+  "crossing_kinds_present": [
+    "level",
+    "rail_over",
+    "road_over",
+    "tunnel",
+    "separated_unknown"
+  ],
+  "crossings_by_kind": {
+    "level": 8846,
+    "rail_over": 3865,
+    "road_over": 4100,
+    "separated_unknown": 3527,
+    "tunnel": 1406
+  },
+  "evidence": {
+    "us-conrail": {
+      "claim": "freight",
+      "confidence": "high",
+      "note": "Conrail manages the Shared Asset Areas and handles freight customers' car orders there for CSX and Norfolk Southern.",
+      "source": {
+        "checked": "2026-12-30",
+        "title": "Conrail service",
+        "url": "https://conrail.com/service/"
+      }
+    },
+    "us-csx-network": {
+      "claim": "freight",
+      "confidence": "high",
+      "note": "CSXT has about 20,000 route miles in 26 states, DC, Ontario and Quebec, carrying merchandise, intermodal and coal in 2025.",
+      "source": {
+        "checked": "2026-12-30",
+        "title": "CSX Form 10-K for 2025",
+        "url": "https://s2.q4cdn.com/859568992/files/doc_financials/2025/ar/CSX-12-31-2025-10K.pdf"
+      }
+    },
+    "us-ns-network": {
+      "claim": "freight",
+      "confidence": "high",
+      "note": "The company lists 19,200 route miles in 22 states and DC with connections to industrial sites, warehouses and ports.",
+      "source": {
+        "checked": "2026-12-30",
+        "title": "Norfolk Southern company overview",
+        "url": "https://www.norfolksouthern.com/en/about-us/company-overview"
+      }
+    },
+    "us-nysw": {
+      "claim": "freight",
+      "confidence": "high",
+      "note": "NYSW runs over 400 miles in New York, New Jersey and Pennsylvania hauling freight for more than 85 customers.",
+      "source": {
+        "checked": "2026-12-30",
+        "title": "New York, Susquehanna & Western Railway",
+        "url": "https://nysw.com/"
+      }
+    },
+    "us-omnitrax-railroads": {
+      "claim": "freight",
+      "confidence": "high",
+      "note": "OmniTRAX lists the railroads it operates and their states.",
+      "source": {
+        "checked": "2026-12-30",
+        "title": "OmniTRAX rail transportation",
+        "url": "https://omnitrax.com/rail-transportation/"
+      }
+    },
+    "us-watco-railroads": {
+      "claim": "freight",
+      "confidence": "high",
+      "note": "Watco lists the North American railroads it operates, with their states.",
+      "source": {
+        "checked": "2026-12-30",
+        "title": "Watco Railroads",
+        "url": "https://www.watco.com/service/watco-railroads/"
+      }
+    }
+  },
+  "kept_by_freight_fate": {
+    "checked_by": "cargo tools rail-layer --check",
+    "command": "cargo tools rail-locomotive-copy --from <export>/data/export/ff-rail/v1/sample --squares N39_W075,N39_W076,N40_W075,N40_W076",
+    "note": "The crossing squares the trucking map reads whole, and the segment tiles within one square of them, from Locomotive's export. Each kept record is the export's own line, unchanged; the tiles' counts and digests here are for the trimmed files, and the evidence is cut to the keys the kept records name.",
+    "rows_kept": {
+      "crossings": 10665,
+      "segments": 6804
+    },
+    "rows_read": {
+      "crossings": 19313,
+      "segments": 14629
+    },
+    "rule": "a segment is kept whole when its line comes within 1500 m of a trucking leg (its bridges and tunnels are fractions of the whole line, so it is not cut); a crossing is kept when its point is within 1500 m of one or it names a kept segment, and every segment a kept crossing names is kept",
+    "squares": [
+      "N39_W075",
+      "N39_W076",
+      "N40_W075",
+      "N40_W076"
+    ]
+  },
+  "licence": "ODbL-1.0",
+  "licence_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "schema": "ff-rail-export",
+  "schema_version": "1.3.0",
+  "segment_tolerance_m": 3.0,
+  "sources": [
+    {
+      "date": "2026-12-16",
+      "licence": "ODbL-1.0",
+      "name": "Overture Maps transportation segments",
+      "url": "https://overturemaps.org",
+      "version": "2026-12-16.0"
+    },
+    {
+      "date": "2026-12-21",
+      "licence": "ODbL-1.0",
+      "name": "OpenStreetMap planet",
+      "url": "https://osm-planet-eu-central-1.s3.dualstack.eu-central-1.amazonaws.com/planet/pbf/2026/planet-261221.osm.pbf",
+      "version": "planet-261221.osm.pbf"
+    },
+    {
+      "date": "2022-05-09",
+      "licence": "public domain",
+      "name": "Natural Earth admin 0 countries 1:10m",
+      "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6",
+      "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_0_countries.zip",
+      "version": "5.1.1"
+    }
+  ],
+  "tile_size_deg": 1,
+  "tiles": [
+    {
+      "bbox": [
+        -74.99978,
+        39.01167,
+        -74.1201,
+        39.99991
+      ],
+      "bytes": 38571,
+      "kind": "crossings",
+      "path": "crossings/N39_W075.jsonl.gz",
+      "records": 389,
+      "sha256": "1706cfe8816b315603a7aa8cd44a9500106ef4b8c51086f074f2a3c4e4f94d65",
+      "tile": "N39_W075"
+    },
+    {
+      "bbox": [
+        -75.99971,
+        39.00413,
+        -75.00121,
+        39.99999
+      ],
+      "bytes": 392957,
+      "kind": "crossings",
+      "path": "crossings/N39_W076.jsonl.gz",
+      "records": 4094,
+      "sha256": "1655c40889c06d468aa046af10ca8547bf4cdba59e089af8f9dff04ec7db58ca",
+      "tile": "N39_W076"
+    },
+    {
+      "bbox": [
+        -74.99955,
+        40.0036,
+        -74.0,
+        40.99959
+      ],
+      "bytes": 371295,
+      "kind": "crossings",
+      "path": "crossings/N40_W075.jsonl.gz",
+      "records": 4087,
+      "sha256": "0ae7c038ce38fbb75315ae9a14b4b12f3e0dda4d586e18301981eb4431c6e0f6",
+      "tile": "N40_W075"
+    },
+    {
+      "bbox": [
+        -75.99919,
+        40.00003,
+        -75.00028,
+        40.99939
+      ],
+      "bytes": 197945,
+      "kind": "crossings",
+      "path": "crossings/N40_W076.jsonl.gz",
+      "records": 2095,
+      "sha256": "b77395f878de9dc8a91f7ce810c66080702aa0e1c82a2b7c317f74acc8f157e6",
+      "tile": "N40_W076"
+    },
+    {
+      "bbox": [
+        -75.09262,
+        38.96068,
+        -74.1201,
+        40.01203
+      ],
+      "bytes": 14044,
+      "kind": "segments",
+      "path": "segments/N39_W075.jsonl.gz",
+      "records": 173,
+      "sha256": "511196d52539dc38044284a4e65ef5d7d3942f4f7b4575599c7fdc9b7b4d9d0d",
+      "tile": "N39_W075"
+    },
+    {
+      "bbox": [
+        -76.09405,
+        38.92847,
+        -74.95501,
+        40.00685
+      ],
+      "bytes": 224900,
+      "kind": "segments",
+      "path": "segments/N39_W076.jsonl.gz",
+      "records": 2950,
+      "sha256": "f11fd25ad4f58c02e700bffc1057595138a0507852598e1127c7445fda8e90b7",
+      "tile": "N39_W076"
+    },
+    {
+      "bbox": [
+        -75.0188,
+        40.00183,
+        -73.99049,
+        41.01524
+      ],
+      "bytes": 205877,
+      "kind": "segments",
+      "path": "segments/N40_W075.jsonl.gz",
+      "records": 2587,
+      "sha256": "13cb51ecf29d8f3727dbe361f89de862a8a31e3d661827930bad7460c7543bfa",
+      "tile": "N40_W075"
+    },
+    {
+      "bbox": [
+        -76.11532,
+        39.99417,
+        -74.89702,
+        41.06529
+      ],
+      "bytes": 109819,
+      "kind": "segments",
+      "path": "segments/N40_W076.jsonl.gz",
+      "records": 1047,
+      "sha256": "2abbacb0032c044d3b0c0b1c63fd62026adcb3c0130cba254f92a7b0775c2ab4",
+      "tile": "N40_W076"
+    },
+    {
+      "bbox": [
+        -75.882,
+        38.63923,
+        -75.57621,
+        38.97418
+      ],
+      "bytes": 575,
+      "kind": "segments",
+      "partial": true,
+      "path": "segments/N38_W076.jsonl.gz",
+      "records": 2,
+      "sha256": "2e6ce6cc24b5eba36f0f1e13e1a8010e5d491b5dd740a15de70ee802b991a3bf",
+      "tile": "N38_W076"
+    },
+    {
+      "bbox": [
+        -76.07396,
+        39.56943,
+        -75.95745,
+        39.99928
+      ],
+      "bytes": 2112,
+      "kind": "segments",
+      "partial": true,
+      "path": "segments/N39_W077.jsonl.gz",
+      "records": 21,
+      "sha256": "89d44b563bbdd8a2d34d65fc99504f54909843567371592f840bab24bc7c8b6a",
+      "tile": "N39_W077"
+    },
+    {
+      "bbox": [
+        -74.01247,
+        40.26607,
+        -73.93644,
+        40.9775
+      ],
+      "bytes": 453,
+      "kind": "segments",
+      "partial": true,
+      "path": "segments/N40_W074.jsonl.gz",
+      "records": 2,
+      "sha256": "aed011d582ba9a20c42d2d3603c9609e162acc11be726ebff70985a2ae0f4e96",
+      "tile": "N40_W074"
+    },
+    {
+      "bbox": [
+        -76.74123,
+        39.99921,
+        -75.9454,
+        40.97182
+      ],
+      "bytes": 4527,
+      "kind": "segments",
+      "partial": true,
+      "path": "segments/N40_W077.jsonl.gz",
+      "records": 14,
+      "sha256": "a6a9c52c7bdea7b36f32bd40510240c3d1d811ced76763ea8cf6c7c540fb8637",
+      "tile": "N40_W077"
+    },
+    {
+      "bbox": [
+        -74.34566,
+        40.95082,
+        -74.02222,
+        41.07985
+      ],
+      "bytes": 1462,
+      "kind": "segments",
+      "partial": true,
+      "path": "segments/N41_W075.jsonl.gz",
+      "records": 4,
+      "sha256": "958e6e11dc1de63a41319b07df372bb8a96c6b3ab0d1300d6bce13fd54cfeb7d",
+      "tile": "N41_W075"
+    },
+    {
+      "bbox": [
+        -75.62885,
+        40.99441,
+        -75.18121,
+        41.41532
+      ],
+      "bytes": 3197,
+      "kind": "segments",
+      "partial": true,
+      "path": "segments/N41_W076.jsonl.gz",
+      "records": 4,
+      "sha256": "5539dc41eaa420182790af6a379f1ae11d5df83e73343107f72ee6a01dabb702",
+      "tile": "N41_W076"
+    }
+  ]
+}

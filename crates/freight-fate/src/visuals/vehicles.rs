@@ -29,7 +29,7 @@ impl BoxPaint {
 /// The face of a box toward the camera, for placing details on it.
 pub struct Face {
     /// Top-left, top-right, bottom-right, bottom-left on screen.
-    pts: [(f32, f32); 4],
+    pub(super) pts: [(f32, f32); 4],
     pub dist: f32,
 }
 

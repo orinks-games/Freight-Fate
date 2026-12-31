@@ -14,6 +14,7 @@
 //! core crate: `cargo run -p ff-tools --no-default-features -- <command>`.
 
 mod agent_script;
+mod check_screen_names;
 mod check_test_targets;
 mod cli;
 mod http;
@@ -119,6 +120,11 @@ const COMMANDS: &[(&str, &str, Command)] = &[
         check_test_targets::main,
     ),
     (
+        "screen-names",
+        "check that every game screen has a unique *State name and non-empty static title",
+        check_screen_names::main,
+    ),
+    (
         "l10n-extract",
         "rebuild lang/freight-fate.pot and every language file (--check: fail if stale)",
         l10n::extract::main,
@@ -162,20 +168,37 @@ const COMMANDS: &[(&str, &str, Command)] = &[
     ),
     #[cfg(feature = "world")]
     (
+        "prepare-hearken-snapshot",
+        "stage and verify local inputs for a Hearken snapshot",
+        release::prepare_hearken_snapshot,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "verify-hearken-snapshot",
+        "check an extracted Windows snapshot against the reviewed packs",
+        release::verify_hearken_snapshot,
+    ),
+    #[cfg(feature = "world")]
+    (
         "prepare-hearken-alpha",
-        "stage and verify the local audio alpha inputs for hearken release",
-        release::prepare_hearken_alpha,
+        "legacy alias for prepare-hearken-snapshot",
+        release::prepare_hearken_snapshot,
     ),
     #[cfg(feature = "world")]
     (
         "verify-hearken-alpha",
-        "check an extracted Windows soundscape alpha against the reviewed packs",
-        release::verify_hearken_alpha,
+        "legacy alias for verify-hearken-snapshot",
+        release::verify_hearken_snapshot,
     ),
     (
         "fetch-sounds-pack",
         "fetch and verify the pinned sound effects for source builds and tests",
         release::packs::fetch_effects,
+    ),
+    (
+        "fetch-music-pack",
+        "fetch and verify the pinned music pack for source builds and tests",
+        release::packs::fetch_music,
     ),
     #[cfg(feature = "world")]
     (
@@ -284,6 +307,24 @@ const COMMANDS: &[(&str, &str, Command)] = &[
         "osm-water",
         "place every river, lake, reservoir and bay each leg crosses, named by its kind",
         world::layers::water::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "rail-layer",
+        "attach the railways each leg meets (crossings, bridges over and under, track beside) from a rail export",
+        world::rail::layer::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "rail-locomotive-copy",
+        "store the squares of Locomotive's rail export the map uses, trimmed to the legs",
+        world::rail::loco_copy::main,
+    ),
+    #[cfg(feature = "world")]
+    (
+        "rail-export-sample",
+        "build a small real rail export for some states from the federal crossing and rail line layers",
+        world::rail::sample::main,
     ),
     #[cfg(feature = "world")]
     (

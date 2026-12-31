@@ -104,6 +104,15 @@ fn run(args: &Args) -> Result<(), String> {
             "{} named bridges on {} legs; {} bridge records screened out",
             report.bridges, report.bridge_legs, report.bridges_screened
         );
+        println!(
+            "railways on {} legs: {} crossings at grade, {} separations, {} stretches beside the \
+             road; {} rail records screened out",
+            report.rail_legs,
+            report.rail_crossings,
+            report.rail_separations,
+            report.rail_beside,
+            report.rail_screened
+        );
     }
     Ok(())
 }

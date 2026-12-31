@@ -13,6 +13,7 @@
 
 ### Highlights
 
+- **Learn game sounds now plays train horns, crossing bells, gates and passing freight cars.**
 - **You hear the diesel work harder uphill even at a steady speed.** The engine and turbo respond to your gear, throttle and load.
 - **Press Alt+V to listen from the driver’s seat, over the hood or behind the truck.**
 - **Choose Headphones, Speakers or Mono in Audio settings.** Headphones is the default.
@@ -41,9 +42,11 @@
 
 ### Added
 
+- **You now encounter railroad crossings on regular trips.** Stop for passing trains.
 - **Each truck draws on one of eight diesel sounds.** Work trucks have a rougher idle, while highway sleepers sound smoother under load.
 - **Cab switches and knobs sound different from truck to truck.** A sleeper’s bunk softens the reflections you hear in a day cab.
 - **Alt+V cycles through Driver’s seat, Hood and Outside chase.** On a controller, open Pause, Driving commands, Truck, then Cycle audio view.
+- **The road view shows passing trains and crossing signs.** Watch the lights flash and the gates lower at equipped crossings.
 - **The terminal now tells you how far away your requested destination is.**
 - **How to play and the manual now credit OpenStreetMap for the map data.** It is the last line of How to play's first page.
 
@@ -226,9 +229,8 @@
 
 ### Fixed
 
-- **After a collision, you hear the damage total and urgent turns before the full cargo report.**
 - **Holding Right now steers into an open exit lane even during a right bend.**
-- **A road call right after a collision no longer cuts off the collision report.** You hear the damage total in full, then the load's condition.
+- **After a collision, you hear the damage total before a waiting turn.** If an urgent direction interrupts the cargo report, the report starts over.
 - **Changing lanes in time avoids a sudden lane closure even when the next lane opens after the warning.** (#1135)
 - **Scrolling the message log while driving now interrupts the previous line, and Control silences speech when no screen reader is running.**
 - **The engine no longer revs back up during the last automatic downshift of a hard stop.**
