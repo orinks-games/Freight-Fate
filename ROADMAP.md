@@ -53,6 +53,12 @@ bookmarks usable.
 
 - [x] (Found along the way) A touch gesture for the radio (owner ask, 2026-12-03): a three-finger hold at the wheel switches the radio on or off. It is a Touch gestures slot like the others, so it can be moved. Still needs a phone: that a three-finger hold never sounds the horn first, and that a quick three-finger tap still opens the command list.
 - [x] (Found along the way) How to play and the first-day briefing teach the current touch controls for fuel, the posted speed limit, and radio power.
+- [x] (Found along the way) `sounds.pak` had grown to 104 MB and sat in
+      memory whole. It now opens like `music.pak`, with every sound under
+      256 KB (552 of 717) unpacked into memory so a cue never waits on the
+      disk; engine loops, weather and ambience are read from the file as
+      they start. Title screen on Windows, headless: 153 to 69 MB; the break
+      battery's peak: 277 to 181 MB.
 - [x] (Found along the way) The random sudden lane closure is retired from the hazard draw (owner, 2026-12-29: "It feels quite weird and out of place."). Roadwork lane closures, road closures, stopped traffic, debris and animals are unchanged. The catalog row stays, marked `retired`, so it can still be staged by name and nothing that names it breaks. Its share of the draw (`hazard_draw_slots`) yields no hazard, so the other hazards come exactly as often as before.
 - [x] (Found along the way) Every touch gesture remappable, the fixed ones and the menu gestures included (owner ask, 2026-12-03). Planned in four steps (gestures a player makes up were asked for and dropped the same day):
   - [x] Step 1: every tap, flick and turn at the wheel is a row of one binding table (`bindings/touch/table.rs`), and Touch gestures, Driving gestures lists them in five groups by fingers. Double tap, the lane flicks, the two-finger tap and flicks, the engine turns, the three-finger tap and side flicks joined the 19 that could already move. Seven new commands carry what they did: the road's answer, Stop speech, Driving help, Previous and Next message, Start and Stop the engine. The cruise-on rule, the co-driver rule and the stop-only-when-stopped rule follow the command. A gesture on a radio tuning, volume or category command did nothing; it works now. Not yet tried on a phone.

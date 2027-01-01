@@ -8,11 +8,12 @@
 //! drag the whole music library with it. Each pack is a
 //! deflated zip XOR-masked with a fixed key, so renaming one does not turn it
 //! back into an openable archive; this deters casual editing, nothing more.
-//! `sounds.pak` is read into memory at startup, because a gameplay cue must
-//! never wait on the disk. `music.pak` is not: it is opened as a
-//! [`StreamedPack`] (see [`streamed`]) and each track is read from its own
-//! offset when it starts, so the several hundred megabytes of music stay on
-//! disk instead of in the game's memory for the whole session.
+//! Both packs are opened as a [`StreamedPack`] (see [`streamed`]) and read
+//! from the file entry by entry. A gameplay cue must never wait on the disk,
+//! so every sound of `sounds.pak` under [`KEEP_UNDER_BYTES`] is unpacked into
+//! memory at startup. The engine loops, the beds and the music are read from
+//! their own offsets when they start, and stay on disk instead of in the
+//! game's memory for the whole session.
 //! In a source checkout `assets/sounds.pak` is an ordinary committed file,
 //! `assets/music.pak` is downloaded by `cargo tools build-release`, and the
 //! radio station packs by `cargo tools fetch-radio-packs`. Tests can explicitly disable the default packs and exercise the loose-file
@@ -59,6 +60,10 @@ use zip::{CompressionMethod, DateTime, ZipArchive, ZipWriter};
 
 pub const PACK_MAGIC: &[u8; 6] = b"FFPK1\0";
 pub const DEFAULT_PACK_NAME: &str = "sounds.pak";
+/// Sounds of `sounds.pak` smaller than this are kept in memory, unpacked: the
+/// menu sounds, alerts and other short cues. What is over it is engine loops,
+/// weather and ambience, four fifths of the pack's bytes.
+pub const KEEP_UNDER_BYTES: u64 = 256 * 1024;
 pub const DEFAULT_MUSIC_PACK_NAME: &str = "music.pak";
 
 /// The first bytes of a Git LFS pointer file.
@@ -381,8 +386,8 @@ impl SoundPack {
 /// as a key the pack never carried, so the caller's existing loose-file
 /// fallback takes it from there.
 pub struct CombinedPack {
-    sounds: Option<Arc<SoundPack>>,
-    music: Option<MusicSide>,
+    sounds: Option<PackSide>,
+    music: Option<PackSide>,
     /// The radio station packs' slots (see [`CombinedPack::with_optional`]).
     stations: Vec<Arc<PackSlot>>,
     /// Whether a station pack is a download, so its `music/` names go to
@@ -390,16 +395,17 @@ pub struct CombinedPack {
     is_download: fn(crate::radio_packs::RadioPack) -> bool,
 }
 
-/// Where the music side of a [`CombinedPack`] reads from. The shipped
-/// `music.pak` is [`MusicSide::Streamed`]: about 380 MB that used to sit in
+/// Where one side of a [`CombinedPack`] reads from. The shipped
+/// `music.pak` is [`PackSide::Streamed`]: about 380 MB that used to sit in
 /// memory for the whole session (a quarter of an 8 GB Mac's free memory, for
-/// one track playing at a time) now stays on disk until a track starts.
-enum MusicSide {
+/// one track playing at a time) now stays on disk until a track starts. The
+/// shipped `sounds.pak` is streamed too, with its short sounds kept.
+enum PackSide {
     Memory(Arc<SoundPack>),
     Streamed(Arc<StreamedPack>),
 }
 
-impl MusicSide {
+impl PackSide {
     fn names(&self) -> Vec<String> {
         match self {
             Self::Memory(pack) => pack.names(),
@@ -425,22 +431,22 @@ impl MusicSide {
 impl CombinedPack {
     pub fn new(sounds: Option<Arc<SoundPack>>, music: Option<Arc<SoundPack>>) -> Self {
         Self {
-            sounds,
-            music: music.map(MusicSide::Memory),
+            sounds: sounds.map(PackSide::Memory),
+            music: music.map(PackSide::Memory),
             stations: Vec::new(),
             is_download: crate::radio_packs::RadioPack::is_download,
         }
     }
 
-    /// The shipped arrangement: sounds in memory, music read from its file
-    /// one track at a time.
-    pub fn with_streamed_music(
-        sounds: Option<Arc<SoundPack>>,
+    /// The shipped arrangement: both packs read from their files one entry at
+    /// a time, past what each keeps in memory.
+    pub fn with_streamed_packs(
+        sounds: Option<Arc<StreamedPack>>,
         music: Option<Arc<StreamedPack>>,
     ) -> Self {
         Self {
-            sounds,
-            music: music.map(MusicSide::Streamed),
+            sounds: sounds.map(PackSide::Streamed),
+            music: music.map(PackSide::Streamed),
             stations: Vec::new(),
             is_download: crate::radio_packs::RadioPack::is_download,
         }
@@ -448,7 +454,7 @@ impl CombinedPack {
 
     /// Whether the music side reads from its file rather than memory.
     pub fn music_is_streamed(&self) -> bool {
-        matches!(self.music, Some(MusicSide::Streamed(_)))
+        matches!(self.music, Some(PackSide::Streamed(_)))
     }
 
     /// Route a station pack's names to `slot`, which may be empty: `rap/`
@@ -526,10 +532,12 @@ impl CombinedPack {
     }
 }
 
-/// Read-and-unmask one pack file, or None when it is absent/unreadable.
-fn load_one_pack(path: &Path, label: &str) -> Option<Arc<SoundPack>> {
+/// Open one pack file for reading entry by entry, or None when it is
+/// absent/unreadable. Entries under `keep_under` bytes are unpacked into
+/// memory now; 0 reads only the zip directory.
+fn stream_one_pack(path: &Path, label: &str, keep_under: u64) -> Option<Arc<StreamedPack>> {
     if !path.exists() {
-        // Once per process: the loader reads the packs a single time. A
+        // Once per process: the loader opens the packs a single time. A
         // source run without music.pak (it is builder-local) says so here.
         log::info!(
             "No {label} pack at {}; its sounds come from loose files, if any",
@@ -537,44 +545,14 @@ fn load_one_pack(path: &Path, label: &str) -> Option<Arc<SoundPack>> {
         );
         return None;
     }
-    match SoundPack::open(path) {
+    match StreamedPack::open_keeping(path, keep_under) {
         Ok(pack) => {
             log::info!(
-                "{} pack loaded: {} ({} entries)",
+                "{} pack opened: {} ({} entries, {} in memory, the rest read from disk as they play)",
                 capitalize(label),
                 path.display(),
-                pack.names.len()
-            );
-            Some(Arc::new(pack))
-        }
-        Err(err) => {
-            log::warn!(
-                "Unreadable {label} pack at {}; reading loose sound files instead ({err})",
-                path.display()
-            );
-            None
-        }
-    }
-}
-
-/// Open one pack file for reading entry by entry (only its zip directory is
-/// read now), or None when it is absent/unreadable. Logs exactly like
-/// [`load_one_pack`], so a missing or broken music pack reads the same.
-fn stream_one_pack(path: &Path, label: &str) -> Option<Arc<StreamedPack>> {
-    if !path.exists() {
-        log::info!(
-            "No {label} pack at {}; its sounds come from loose files, if any",
-            path.display()
-        );
-        return None;
-    }
-    match StreamedPack::open(path) {
-        Ok(pack) => {
-            log::info!(
-                "{} pack opened: {} ({} entries, read from disk as they play)",
-                capitalize(label),
-                path.display(),
-                pack.len()
+                pack.len(),
+                pack.kept()
             );
             Some(Arc::new(pack))
         }
@@ -648,17 +626,17 @@ impl PackLoader {
             .is_some()
     }
 
-    /// Read and unmask the sounds pack and open the music pack. Caller holds
-    /// the lock.
+    /// Open both packs and unpack the sounds pack's short sounds. Caller
+    /// holds the lock.
     fn load_locked(&self, state: &mut Option<Option<Arc<CombinedPack>>>) {
         if state.is_some() {
             return; // someone else finished this while we waited for the lock
         }
         self.loads.fetch_add(1, Ordering::SeqCst);
-        let sounds = load_one_pack(&self.sounds_path, "sound");
-        let music = stream_one_pack(&self.music_path, "music");
+        let sounds = stream_one_pack(&self.sounds_path, "sound", KEEP_UNDER_BYTES);
+        let music = stream_one_pack(&self.music_path, "music", 0);
         let combined = if sounds.is_some() || music.is_some() {
-            let mut combined = CombinedPack::with_streamed_music(sounds, music);
+            let mut combined = CombinedPack::with_streamed_packs(sounds, music);
             // The slots ride along with the shipped packs; they are usually
             // empty here and filled once a station pack is found installed.
             for slot in &self.stations {
@@ -673,8 +651,8 @@ impl PackLoader {
 
     /// Start loading the packs on a background thread.
     ///
-    /// The sounds pack gets read fully into memory and XOR unmasked; the
-    /// music pack only has its zip directory read (see the module docs).
+    /// The sounds pack has its short sounds read and unpacked; the music pack
+    /// only has its zip directory read (see the module docs).
     /// Read synchronously, that lands on whichever sound plays first
     /// (typically a main-menu sound), stalling it. Called as early as
     /// possible in app construction, this overlaps the reads with the rest
@@ -698,6 +676,9 @@ impl PackLoader {
             .spawn(move || {
                 let mut state = loader.state.lock().unwrap_or_else(|e| e.into_inner());
                 loader.load_locked(&mut state);
+                drop(state);
+                // Nothing waits for this: the packs are already usable.
+                streamed::read_ahead(&loader.sounds_path);
             });
         if let Err(err) = spawned {
             // No thread to be had: the first open() pays for the read instead.
