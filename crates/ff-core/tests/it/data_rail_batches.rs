@@ -389,17 +389,15 @@ fn a_bridge_on_another_road_leaves_the_crossing_standing() {
 /// Stops sit at the crossing (director, 2026-12-30): at the map's level
 /// crossing node on the same pass of the line. Vincennes to Evansville's
 /// US 41 crossing (fra:539796S) moves to its node at mile 48.12; Presque
-/// Isle (fra:051068D), which the Madawaska to Bangor line passes twice,
-/// keeps one stop on its first pass; Kalamazoo (fra:544052V) stays at the
-/// East Kalamazoo Avenue node.
+/// Isle (fra:051068D) keeps one stop on US 1 (the Madawaska to Bangor line
+/// passed it twice until its 2027-01-01 re-route off Riverside Drive);
+/// Kalamazoo (fra:544052V) stays at the East Kalamazoo Avenue node.
 #[test]
 fn stops_sit_at_the_crossing_node() {
     for (a, b, id, mi) in [
         ("vincennes_in_us", "evansville_in_us", "fra:539796S", 48.12),
-        ("madawaska_me_us", "bangor_me_us", "fra:051068D", 58.97),
+        ("madawaska_me_us", "bangor_me_us", "fra:051068D", 58.83),
         ("jackson_mi_us", "kalamazoo_mi_us", "fra:544052V", 65.14),
-        // The first pass the truck meets, not the return pass at 23.31.
-        ("topeka_ks_us", "lawrence_ks_us", "fra:813842U", 18.97),
     ] {
         let r = rail(a, b);
         let at: Vec<f64> = r

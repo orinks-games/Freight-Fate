@@ -131,6 +131,11 @@ pub fn carry_layer(rows: &[Value], old: &Line, new: &Line) -> (Vec<Value>, Carri
             };
             match placed {
                 Some(mile) => {
+                    // A point record that also spans the road (a water
+                    // crossing's `to_mi`) moves its far end with it.
+                    if let Some(to) = row.get("to_mi").and_then(Value::as_f64) {
+                        set(&mut row, "to_mi", to + (mile - at));
+                    }
                     set(&mut row, "at_mi", mile);
                     true
                 }
@@ -244,6 +249,22 @@ mod tests {
         assert!(
             last > 13.0,
             "the last mile moves with the longer road: {last}"
+        );
+    }
+
+    #[test]
+    fn a_crossing_span_moves_its_far_end_with_its_mile() {
+        let (old_c, new_c) = roads();
+        let old = Line::new(&old_c, 13.8);
+        let raw = shape::cumulative_m(&new_c);
+        let new = Line::new(&new_c, (raw[raw.len() - 1] / M_PER_MI).round());
+        let rows = vec![obj(&[("at_mi", 13.0), ("to_mi", 13.3)])];
+        let (kept, _) = carry_layer(&rows, &old, &new);
+        let mile = |k: &str| kept[0].get(k).and_then(Value::as_f64).unwrap_or(f64::NAN);
+        assert!(mile("at_mi") > 13.0, "{kept:?}");
+        assert!(
+            (mile("to_mi") - mile("at_mi") - 0.3).abs() < 0.11,
+            "the span keeps its length: {kept:?}"
         );
     }
 

@@ -59,6 +59,7 @@ mod data_place_names;
 mod data_rail;
 mod data_rail_batches;
 mod data_regions;
+mod data_route_doubling_back;
 mod data_service_plazas;
 mod data_south_central;
 mod data_south_jersey;
