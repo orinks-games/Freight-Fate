@@ -1,7 +1,8 @@
 //! A pack read from disk one entry at a time.
 //!
 //! `music.pak` and the radio station packs are hundreds of megabytes of Ogg
-//! Opus, so unlike `sounds.pak` they are never read into memory. Opening a
+//! Opus, so they are never read into memory; `sounds.pak` is about 100 MB and
+//! keeps only its short sounds there ([`StreamedPack::open_keeping`]). Opening a
 //! [`StreamedPack`] reads only the zip directory at the file's end. Each
 //! clip is read and unmasked from its own offset when it is played, so a
 //! 15-minute Channel 3000 programme costs its own few megabytes for as long
@@ -14,7 +15,7 @@
 //! mask is a pure function of the byte offset, which is what lets a reader
 //! unmask any slice of the file without the bytes before it.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::fs::File;
 use std::io::{self, BufReader, Read, Seek, SeekFrom};
 use std::path::Path;
@@ -37,6 +38,8 @@ impl MaskedFile {
     /// Read-ahead per system call. A track is read start to finish in one
     /// go, so a larger buffer means fewer calls for the same bytes.
     const READ_AHEAD: usize = 256 * 1024;
+    /// The same for a pack whose short entries are unpacked one by one.
+    const SHORT_READ_AHEAD: usize = 16 * 1024;
 }
 
 impl Read for MaskedFile {
@@ -84,30 +87,56 @@ pub struct StreamedPack {
     /// Entry names in archive order, and the same names for lookups.
     names: Vec<String>,
     name_set: HashSet<String>,
+    /// Entries unpacked when the pack was opened, by name.
+    kept: HashMap<String, Vec<u8>>,
 }
 
 impl StreamedPack {
     /// Open `path`: check the magic, then read the zip directory only.
     pub fn open(path: &Path) -> Result<Self, PackError> {
+        Self::open_keeping(path, 0)
+    }
+
+    /// Like [`Self::open`], and unpack every entry smaller than `keep_under`
+    /// bytes into memory, so reading one never touches the disk again.
+    pub fn open_keeping(path: &Path, keep_under: u64) -> Result<Self, PackError> {
         let mut file = File::open(path)?;
         let mut magic = [0u8; PACK_MAGIC.len()];
         if file.read_exact(&mut magic).is_err() || &magic != PACK_MAGIC {
             return Err(PackError::NotAPack(path.to_path_buf()));
         }
+        // Each seek to an entry drops what was read ahead, so a pack that
+        // unpacks hundreds of short entries reads less at a time.
+        let read_ahead = if keep_under > 0 {
+            MaskedFile::SHORT_READ_AHEAD
+        } else {
+            MaskedFile::READ_AHEAD
+        };
         let masked = MaskedFile {
-            inner: BufReader::with_capacity(MaskedFile::READ_AHEAD, file),
+            inner: BufReader::with_capacity(read_ahead, file),
             pos: 0,
         };
-        let archive = super::archive::open_pack_archive(masked)?;
+        let mut archive = super::archive::open_pack_archive(masked)?;
         let names = archive
             .file_names()
             .map(|name| name.map(|name| name.into_owned()))
             .collect::<Result<Vec<String>, _>>()?;
         let name_set = names.iter().cloned().collect();
+        let mut kept = HashMap::new();
+        if keep_under > 0 {
+            for (index, name) in names.iter().enumerate() {
+                // A damaged entry is left out here, and reported by the read
+                // that asks for it.
+                if let Ok(Some(data)) = unpack_if_short(&mut archive, index, keep_under) {
+                    kept.insert(name.clone(), data);
+                }
+            }
+        }
         Ok(Self {
             archive: Mutex::new(archive),
             names,
             name_set,
+            kept,
         })
     }
 
@@ -127,9 +156,17 @@ impl StreamedPack {
         self.names.is_empty()
     }
 
+    /// How many entries are held unpacked in memory.
+    pub fn kept(&self) -> usize {
+        self.kept.len()
+    }
+
     /// One entry's bytes, or `None` when the pack lacks it or it is
     /// damaged (that clip is lost, not the pack).
     pub fn read(&self, name: &str) -> Option<Vec<u8>> {
+        if let Some(data) = self.kept.get(name) {
+            return Some(data.clone());
+        }
         if !self.has(name) {
             return None;
         }
@@ -150,6 +187,33 @@ impl StreamedPack {
             }
         }
     }
+}
+
+/// The entry at `index`, unpacked, when it is smaller than `keep_under`.
+fn unpack_if_short(
+    archive: &mut ZipArchive<MaskedFile>,
+    index: usize,
+    keep_under: u64,
+) -> Result<Option<Vec<u8>>, PackError> {
+    let mut entry = archive.by_index(index)?;
+    if entry.size() >= keep_under {
+        return Ok(None);
+    }
+    let mut data = Vec::with_capacity(entry.size() as usize);
+    entry.read_to_end(&mut data)?;
+    Ok(Some(data))
+}
+
+/// Read `path` once and keep nothing, so the operating system holds the file
+/// in its own cache and the first engine loop or weather bed does not wait
+/// for a slow disk. That cache is memory the system takes back whenever
+/// another program needs it. A failure costs nothing but the head start.
+pub(super) fn read_ahead(path: &Path) {
+    let Ok(mut file) = File::open(path) else {
+        return;
+    };
+    let mut buf = vec![0u8; 1024 * 1024];
+    while matches!(file.read(&mut buf), Ok(n) if n > 0) {}
 }
 
 #[cfg(test)]
@@ -188,6 +252,45 @@ mod tests {
         assert!(pack.read("c3k/not_there.opus").is_none());
         // Out of order, and twice: every read seeks to its own entry.
         assert_eq!(pack.read("c3k/day_weigh_in_01.opus").unwrap(), long);
+    }
+
+    #[test]
+    fn short_entries_stay_in_memory_and_long_ones_on_disk() {
+        let tmp = tempfile::tempdir().unwrap();
+        let (path, long) = fixture_pack(tmp.path());
+        let pack = StreamedPack::open_keeping(&path, 1_000).unwrap();
+        assert_eq!((pack.len(), pack.kept()), (2, 1));
+        assert_eq!(pack.read("c3k/day_weigh_in_01.opus").unwrap(), long);
+        // Spoil the file under the open pack: the short entry no longer
+        // needs it, and the long one is read from it every time.
+        let bytes = std::fs::metadata(&path).unwrap().len() as usize;
+        std::fs::write(&path, vec![0u8; bytes]).unwrap();
+        assert_eq!(pack.read("c3k/id_channel3000_01.opus").unwrap(), b"ident");
+        assert!(pack.read("c3k/day_weigh_in_01.opus").is_none());
+        // An entry of exactly the cut's size is not short.
+        let (path, _) = fixture_pack(tmp.path());
+        let cut = b"ident".len() as u64;
+        assert_eq!(StreamedPack::open_keeping(&path, cut).unwrap().kept(), 0);
+        assert_eq!(StreamedPack::open(&path).unwrap().kept(), 0);
+    }
+
+    #[test]
+    fn the_loader_serves_short_and_long_sounds_alike() {
+        let tmp = tempfile::tempdir().unwrap();
+        let src = tmp.path().join("sounds_src");
+        std::fs::create_dir_all(src.join("ui")).unwrap();
+        let bed: Vec<u8> = (0..super::super::KEEP_UNDER_BYTES as u32 + 10)
+            .map(|i| (i.wrapping_mul(2_654_435_761) >> 24) as u8)
+            .collect();
+        std::fs::write(src.join("ui").join("menu_select.ogg"), b"menu select").unwrap();
+        std::fs::write(src.join("bed.ogg"), &bed).unwrap();
+        let out = write_pack(&src, &tmp.path().join("sounds.pak"), None, None).unwrap();
+        let loader = std::sync::Arc::new(PackLoader::new(&out, tmp.path().join("no_music.pak")));
+        loader.prefetch();
+        let pack = loader.open().unwrap();
+        assert_eq!(pack.read("ui/menu_select.ogg").unwrap(), b"menu select");
+        assert_eq!(pack.read("bed.ogg").unwrap(), bed);
+        assert!(pack.has("bed.ogg") && !pack.has("gone.ogg"));
     }
 
     #[test]

@@ -198,6 +198,7 @@
 
 ### Improved
 
+- **The game uses about 80 megabytes less memory.** Engine, weather and ambience sounds are read from disk as they play.
 - **Pavement seams thump more softly at highway speeds so you can hear the engine and passing traffic.**
 - **The starter cranks, the diesel catches and the engine settles into idle.** Each truck family also has its own shutdown.
 - **The original driver yawn is back when you’re tired and in Learn game sounds.**
