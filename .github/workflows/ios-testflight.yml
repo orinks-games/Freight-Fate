@@ -177,9 +177,11 @@ jobs:
       # for the Internal group.
       UPLOAD: ${{ github.event_name == 'push' && 'true' || inputs.upload }}
       TESTERS: ${{ github.event_name == 'push' && 'internal' || inputs.testers }}
-      HEARKEN_CLI_REV: a28ffe95bc38c4680bc26010d522c79f2794d69d
+      HEARKEN_CLI_REV: 24007ac069e0d902363b31a4221c214a9b74341f
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: 3ada18d8e87dc7d5d59b0c45dc9f0198b470c73f
 
       - name: Show and guard the commit being built
         shell: bash
@@ -187,6 +189,9 @@ jobs:
           ALLOW_OTHER_REF: ${{ inputs.allow_other_ref }}
         run: |
           set -euo pipefail
+          test "$TESTERS" = internal
+          test "$(git rev-parse HEAD)" = 3ada18d8e87dc7d5d59b0c45dc9f0198b470c73f
+          echo "Game source $(git rev-parse HEAD), Hearken CLI $HEARKEN_CLI_REV"
           echo "Building ${GITHUB_REF_NAME} at ${GITHUB_SHA}"
           echo "### Building ${GITHUB_REF_NAME} at \`${GITHUB_SHA}\`" >> "$GITHUB_STEP_SUMMARY"
           if [ "$GITHUB_REF_NAME" != "dev" ] && [ "$ALLOW_OTHER_REF" != "true" ]; then
@@ -207,7 +212,7 @@ jobs:
           TESTERS: ${{ env.TESTERS == 'internal' && 'internal' || 'friends' }}
         run: |
           set -euo pipefail
-          COMMIT_SUBJECT="$(git log -1 --format=%s "$GITHUB_SHA")" \
+          COMMIT_SUBJECT="$(git log -1 --format=%s HEAD)" \
             node .github/scripts/what-to-test.cjs write
 
       - name: Select Xcode 27 or later and verify the iOS SDK
@@ -311,13 +316,9 @@ jobs:
         run: |
           set -euo pipefail
           "$FF_TOOLS" ios-signing check-app --bundle-id "$BUNDLE_ID"
-          if [ -n "$BUILD_NUMBER_INPUT" ]; then
-            build_number="$BUILD_NUMBER_INPUT"
-            echo "Build number set by hand: $build_number"
-          else
-            build_number="$("$FF_TOOLS" ios-signing next-build --bundle-id "$BUNDLE_ID" \
-              --run-number "${{ github.run_number }}")"
-          fi
+          test -z "$BUILD_NUMBER_INPUT"
+          build_number="$("$FF_TOOLS" ios-signing next-build --bundle-id "$BUNDLE_ID" --run-number 0)"
+          test "$build_number" = 249 || { echo "::error::Expected 248 as the last Apple build. Stopping."; exit 1; }
           echo "BUILD_NUMBER=$build_number" >> "$GITHUB_ENV"
           echo "Build number: $build_number"
           echo "Build number \`$build_number\`" >> "$GITHUB_STEP_SUMMARY"
@@ -383,6 +384,15 @@ jobs:
           else
             extra_flags+=(--whats-new-file="$note_file")
           fi
+          test "$groups" = internal
+          test "$("$FF_TOOLS" ios-signing next-build --bundle-id "$BUNDLE_ID" --run-number 0)" = 249
+          unpack="$(mktemp -d "$RUNNER_TEMP/verify-ipa.XXXXXX")"
+          ditto -x -k build/ios/FreightFate.ipa "$unpack"
+          app="$unpack/Payload/FreightFate.app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          test "$(plutil -extract CFBundleIdentifier raw -o - "$app/Info.plist")" = "$BUNDLE_ID"
+          test "$(plutil -extract CFBundleVersion raw -o - "$app/Info.plist")" = 249
+          echo "Verified signed IPA for $BUNDLE_ID build 249."
           hearken ios-distribute \
             --ipa=build/ios/FreightFate.ipa \
             --bundle-id="$BUNDLE_ID" \
