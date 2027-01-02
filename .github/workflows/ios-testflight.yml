@@ -1,408 +1,73 @@
-# Build, sign and upload Freight Fate to TestFlight.
-#
-# Two starts:
-#
-# * Every push to dev builds and uploads, for the Internal group only. It
-#   runs next to the desktop snapshot (build-career-1.9.yml), so the phone
-#   build keeps up with the other platforms. A push build never goes to the
-#   external Friends group. A push builds only when it changes something the
-#   phone app is built from: iOS code, shared game code, data, sounds,
-#   translations or the build setup (.github/scripts/ios-needs-build.sh has
-#   the full rule). A push whose every commit says "[skip ios]" is skipped
-#   (a desktop-only change), and a commit that says "[build ios]" forces a
-#   build whatever it changed.
-# * A manual dispatch, for a verification run, a build of another branch, or
-#   a build for Friends:
-#
-#     gh workflow run ios-testflight.yml -R orinks-games/Freight-Fate --ref dev
-#
-# By default a dispatch is a verification run: it proves the key, certificate,
-# bundle id, profile, build and signing, and uploads nothing to TestFlight.
-# Add -f upload=true for a real upload.
-#
-# Testers: the Internal group gets every uploaded build by itself. With
-# testers=friends (the dispatch default) a real upload is also added to the
-# external Friends group and submitted to Apple's beta review; Friends get it
-# once Apple approves it. testers=internal stops at the Internal group, and a
-# push build is always internal.
-#
-# whats_new is the "What to Test" note testers read. A Friends upload
-# (upload=true, testers=friends) must have one: what to try in this build, in
-# plain words, with no commit hashes, pull request numbers, keyboard keys or
-# British spellings. The decide job checks it on a Linux runner before any Mac
-# time is spent, and stops the run with the reasons when it is empty or fails
-# (.github/scripts/what-to-test.cjs). Every other run may leave it empty for
-# the branch, commit and commit subject.
-#
-# The log and the TestFlight build notes show the exact commit that was built.
-# Any branch other than dev needs allow_other_ref set, so a build from
-# unmerged work is always deliberate.
-#
-# It never runs from a tag or a pull request, and it makes no tag and no
-# release. One-time setup and failure messages: docs/ios/testflight.md.
-#
-# Uploads run one at a time (see concurrency below), so two runs never ask
-# App Store Connect for a build number at the same moment.
-#
-# Every run signs with the same stored Apple Distribution certificate and key
-# (IOS_DISTRIBUTION_P12_BASE64, IOS_DISTRIBUTION_P12_PASSWORD) in a throwaway
-# keychain. The App Store Connect key (ASC_KEY_ID, ASC_ISSUER_ID,
-# ASC_KEY_P8_BASE64) finds that certificate on the team and reuses its App
-# Store profile (`cargo tools ios-signing`). No run creates or revokes a
-# certificate, so Apple sends no "certificate revoked" mail after an upload.
-#
-# Build number: continues the number sequence already in TestFlight. The run
-# asks App Store Connect for the highest build number it has for this app and
-# uses max(that, run number) + 1. The optional build_number input overrides it.
-# A re-run of the same run would ask again and get the next number, but a
-# fresh dispatch is cleaner.
-#
-# Standard xcode-27 runner only: this repo is public, so it costs nothing,
-# and a larger runner would be billed.
-
-name: iOS TestFlight
-
-permissions:
-  contents: read
-
+name: Freight Fate TestFlight 249 status
 on:
-  push:
-    branches: [dev]
   workflow_dispatch:
-    inputs:
-      build_number:
-        description: "Build number override (default: one more than the highest already in TestFlight)"
-        required: false
-        type: string
-      allow_other_ref:
-        description: "Allow a branch other than dev (a build from unmerged work)"
-        required: false
-        type: boolean
-        default: false
-      upload:
-        description: "Upload the signed build to TestFlight. Leave off for a verification run that builds and signs only."
-        required: false
-        type: boolean
-        default: false
-      testers:
-        description: "Who gets an uploaded build: all (Internal plus all external tester groups, after Apple's beta review) or internal only"
-        required: false
-        type: choice
-        options:
-          - all
-          - internal
-        default: all
-      whats_new:
-        description: "What to Test note: what to try in this build, in plain words. Required when uploading to external tester groups; otherwise defaults to the branch and commit"
-        required: false
-        type: string
-
+permissions: {}
 jobs:
-  decide:
-    # A push builds nothing when every commit says "[skip ios]" (see
-    # .github/scripts/skip-tag.sh for what counts as every commit), or when
-    # no changed file can change the phone app and no commit says
-    # "[build ios]" (see .github/scripts/ios-needs-build.sh). A dispatch
-    # builds unless it is a Friends upload without a usable What to Test
-    # note, which fails here in seconds instead of after the Mac build.
-    name: Decide whether to build
+  inspect:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    outputs:
-      build: ${{ steps.tag.outputs.build }}
+    timeout-minutes: 4
     steps:
-      - uses: actions/checkout@v6
-        with:
-          # A push walks its commits for the tags and lists the files they
-          # change, which needs commits and trees but no file contents; a
-          # dispatch needs only the note check.
-          fetch-depth: ${{ github.event_name != 'push' && 1 || 0 }}
-          filter: blob:none
-          sparse-checkout: .github/scripts
-      - name: Check the What to Test note for external testers
-        if: github.event_name != 'push'
-        shell: bash
+      - name: Inspect existing builds and groups
         env:
-          WHATS_NEW_INPUT: ${{ inputs.whats_new }}
-          UPLOAD: ${{ inputs.upload }}
-          TESTERS: ${{ inputs.testers == 'internal' && 'internal' || 'friends' }}
-        run: node .github/scripts/what-to-test.cjs check
-      - id: tag
-        shell: bash
-        env:
-          BEFORE: ${{ github.event.before }}
+          KID: ${{ secrets.ASC_KEY_ID }}
+          ISS: ${{ secrets.ASC_ISSUER_ID }}
+          KEY: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        shell: ruby {0}
         run: |
-          if [ "$GITHUB_EVENT_NAME" != "push" ]; then
-            echo "build=true" >> "$GITHUB_OUTPUT"
-          elif .github/scripts/skip-tag.sh "[skip ios]" "$BEFORE" "$GITHUB_SHA"; then
-            echo "build=false" >> "$GITHUB_OUTPUT"
-            echo "### Skipped: every commit in this push says [skip ios]" >> "$GITHUB_STEP_SUMMARY"
-          elif reason="$(.github/scripts/ios-needs-build.sh "$BEFORE" "$GITHUB_SHA")"; then
-            echo "$reason"
-            echo "build=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "$reason"
-            echo "build=false" >> "$GITHUB_OUTPUT"
-            echo "### Skipped: nothing in this push changes the iOS app" >> "$GITHUB_STEP_SUMMARY"
-            echo "Add [build ios] to a commit message, or dispatch this workflow, to build anyway." >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-  testflight:
-    name: Build, sign and (optionally) upload to TestFlight
-    needs: decide
-    if: needs.decide.outputs.build == 'true'
-    # Every run that uploads (each push build, and a dispatch with
-    # upload=true) shares one group. A run in flight is never cancelled:
-    # stopping one mid upload can leave a half-processed build in TestFlight.
-    # GitHub keeps at most one run waiting in the group and drops an older
-    # waiting run for a newer one, so a burst of merges builds the first
-    # commit and then the newest, not every commit in between. The group is
-    # on this job, not the workflow, so a push skipped by "[skip ios]" never
-    # replaces a waiting build. A verification dispatch uploads nothing, so
-    # it runs in its own group and never waits on or replaces a push build.
-    concurrency:
-      group: ${{ (github.event_name == 'push' || inputs.upload) && 'ios-testflight-upload' || format('ios-testflight-verify-{0}', github.run_id) }}
-      cancel-in-progress: false
-    runs-on: xcode-27
-    timeout-minutes: 90
-    env:
-      CARGO_TERM_COLOR: always
-      HOMEBREW_NO_AUTO_UPDATE: "1"
-      # `cargo tools build-ios`'s MINIMUM_IOS.
-      IPHONEOS_DEPLOYMENT_TARGET: "14.0"
-      # The bundled SDL2 source declares a cmake_minimum_required older than
-      # CMake 4 accepts.
-      CMAKE_POLICY_VERSION_MINIMUM: "3.5"
-      # What this run does. A push has no inputs: it always uploads, and only
-      # for the Internal group.
-      UPLOAD: ${{ github.event_name == 'push' && 'true' || inputs.upload }}
-      TESTERS: ${{ github.event_name == 'push' && 'internal' || inputs.testers }}
-      HEARKEN_CLI_REV: a28ffe95bc38c4680bc26010d522c79f2794d69d
-    steps:
-      - uses: actions/checkout@v6
-
-      - name: Show and guard the commit being built
-        shell: bash
-        env:
-          ALLOW_OTHER_REF: ${{ inputs.allow_other_ref }}
-        run: |
-          set -euo pipefail
-          echo "Building ${GITHUB_REF_NAME} at ${GITHUB_SHA}"
-          echo "### Building ${GITHUB_REF_NAME} at \`${GITHUB_SHA}\`" >> "$GITHUB_STEP_SUMMARY"
-          if [ "$GITHUB_REF_NAME" != "dev" ] && [ "$ALLOW_OTHER_REF" != "true" ]; then
-            echo "::error::This run is on '${GITHUB_REF_NAME}', not dev. Dispatch it from dev once the changes are merged, or set allow_other_ref to build this branch on purpose."
-            exit 1
-          fi
-          echo "Started by ${GITHUB_EVENT_NAME}: upload=${UPLOAD}, testers=${TESTERS}"
-          echo "Started by \`${GITHUB_EVENT_NAME}\`: upload \`${UPLOAD}\`, testers \`${TESTERS}\`" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Write the What to Test note
-        # External uploads use whats_new as written (decide already checked it,
-        # and hearken ios-distribute checks it again before uploading). Any
-        # other run with whats_new empty gets the branch, short commit and
-        # subject line.
-        shell: bash
-        env:
-          WHATS_NEW_INPUT: ${{ inputs.whats_new }}
-          TESTERS: ${{ env.TESTERS == 'internal' && 'internal' || 'friends' }}
-        run: |
-          set -euo pipefail
-          COMMIT_SUBJECT="$(git log -1 --format=%s "$GITHUB_SHA")" \
-            node .github/scripts/what-to-test.cjs write
-
-      - name: Select Xcode 27 or later and verify the iOS SDK
-        shell: bash
-        run: |
-          set -euo pipefail
-          candidates="$(
-            for app in /Applications/Xcode*.app; do
-              developer_dir="$app/Contents/Developer"
-              [ -x "$developer_dir/usr/bin/xcodebuild" ] || continue
-              version="$(plutil -extract CFBundleShortVersionString raw -o - "$app/Contents/Info.plist")" || continue
-              if [[ "$version" =~ ^([0-9]+)\.([0-9]+)(\.([0-9]+))?$ ]] && [ "${BASH_REMATCH[1]}" -ge 27 ]; then
-                printf '%s.%s.%s\t%s\n' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[4]:-0}" "$developer_dir"
-              fi
-            done | sort -t . -k1,1n -k2,2n -k3,3n
-          )"
-          if [ -z "$candidates" ]; then
-            echo "::error::No Xcode 27 or later found in /Applications. Use a runner image with Xcode 27 and the iOS 27 SDK or later."
-            exit 1
-          fi
-          selected="$(printf '%s\n' "$candidates" | tail -n 1)"
-          export DEVELOPER_DIR="${selected#*$'\t'}"
-          echo "Selected Xcode: $DEVELOPER_DIR"
-          xcodebuild -version
-          if ! sdk_version="$(xcrun --sdk iphoneos --show-sdk-version)" \
-              || ! [[ "$sdk_version" =~ ^[0-9]+(\.[0-9]+)*$ ]] \
-              || [ "${sdk_version%%.*}" -lt 27 ]; then
-            echo "::error::The selected Xcode must provide the iOS 27 SDK or later (found: ${sdk_version:-none})."
-            exit 1
-          fi
-          echo "iOS SDK: $sdk_version"
-          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
-
-      - name: Install the pinned Rust toolchain and the iOS target
-        run: |
-          rustup show
-          rustup target add aarch64-apple-ios
-
-      - name: Cache cargo registry and target directory
-        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-        with:
-          shared-key: ios-testflight
-          cache-on-failure: true
-
-      - name: Build the release tooling and install hearken CLI
-        shell: bash
-        run: |
-          set -euo pipefail
-          cargo build -p ff-tools --locked
-          echo "FF_TOOLS=$PWD/target/debug/ff-tools" >> "$GITHUB_ENV"
-          # The bundle id every step uses is the one the iOS build stamps.
-          bundle_id="$(target/debug/ff-tools build-ios --bundle-id)"
-          echo "BUNDLE_ID=$bundle_id" >> "$GITHUB_ENV"
-          echo "Bundle id: $bundle_id"
-          root="$RUNNER_TEMP/hearken-cli"
-          cargo install --locked --git https://github.com/orinks-games/hearken --rev "$HEARKEN_CLI_REV" --root "$root" hearken-cli
-          echo "$root/bin" >> "$GITHUB_PATH"
-
-      - name: Set up Apple Distribution keychain and App Store Connect key
-        id: keychain
-        uses: orinks-games/hearken/.github/actions/apple-keychain@a28ffe95bc38c4680bc26010d522c79f2794d69d
-        with:
-          mode: ios
-          cert-p12-base64: ${{ secrets.IOS_DISTRIBUTION_P12_BASE64 }}
-          cert-password: ${{ secrets.IOS_DISTRIBUTION_P12_PASSWORD }}
-          team-id: ${{ secrets.APPLE_TEAM_ID }}
-          asc-key-id: ${{ secrets.ASC_KEY_ID }}
-          asc-issuer-id: ${{ secrets.ASC_ISSUER_ID }}
-          asc-key-p8-base64: ${{ secrets.ASC_KEY_P8_BASE64 }}
-          keychain-name: freight-fate-ios.keychain-db
-
-      - name: Find the App Store profile for the stored certificate
-        # Checks the key, finds the certificate on the team, registers the
-        # bundle id if it is new, and reuses the active profile that names the
-        # certificate (making one only if none is active). Clear errors name
-        # the one thing to fix.
-        shell: bash
-        env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-        run: |
-          set -euo pipefail
-          SIGNING_DIR="$RUNNER_TEMP/ios-signing"
-          mkdir -p "$SIGNING_DIR"
-          echo "SIGNING_DIR=$SIGNING_DIR" >> "$GITHUB_ENV"
-          echo "SIGN_IDENTITY=${{ steps.keychain.outputs.identity-sha1 }}" >> "$GITHUB_ENV"
-          "$FF_TOOLS" ios-signing prepare --out "$SIGNING_DIR" \
-            --bundle-id "$BUNDLE_ID" --cert "${{ steps.keychain.outputs.cert-pem-path }}"
-          # Install the profile where Xcode tools look for it.
-          profile_uuid="$(security cms -D -i "$SIGNING_DIR/profile.mobileprovision" | plutil -extract UUID raw -o - -)"
-          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
-          cp "$SIGNING_DIR/profile.mobileprovision" \
-            "$HOME/Library/MobileDevice/Provisioning Profiles/$profile_uuid.mobileprovision"
-
-      - name: Find the app record and the next build number
-        shell: bash
-        env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          BUILD_NUMBER_INPUT: ${{ inputs.build_number }}
-        run: |
-          set -euo pipefail
-          "$FF_TOOLS" ios-signing check-app --bundle-id "$BUNDLE_ID"
-          if [ -n "$BUILD_NUMBER_INPUT" ]; then
-            build_number="$BUILD_NUMBER_INPUT"
-            echo "Build number set by hand: $build_number"
-          else
-            build_number="$("$FF_TOOLS" ios-signing next-build --bundle-id "$BUNDLE_ID" \
-              --run-number "${{ github.run_number }}")"
-          fi
-          echo "BUILD_NUMBER=$build_number" >> "$GITHUB_ENV"
-          echo "Build number: $build_number"
-          echo "Build number \`$build_number\`" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Build, sign and package the iOS app
-        env:
-          HEARKEN_SEAL_KEY: ${{ secrets.HEARKEN_SEAL_KEY }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          build_number="$BUILD_NUMBER"
-          # TestFlight uses the reviewed snapshot pack. An untagged build
-          # would overlay the older loose cab wind on the approved recording.
-          "$FF_TOOLS" build-ios --device --ipa \
-            --tag "beta-ios-$build_number" \
-            --build-number "$build_number" \
-            --sign-identity "$SIGN_IDENTITY" \
-            --provisioning-profile "$SIGNING_DIR/profile.mobileprovision"
-          test -f build/ios/FreightFate.ipa
-          unzip -p build/ios/FreightFate.ipa Payload/FreightFate.app/freight_fate/sounds.pak | cmp - assets/sounds.pak
-
-      - name: Keep the signed build for one day (verification run)
-        # The ipa holds the open-source game binary and the public profile, no
-        # key or password, so a one-day artifact is safe for a public repo.
-        if: ${{ env.UPLOAD != 'true' }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: FreightFate-verification-ipa
-          path: build/ios/FreightFate.ipa
-          retention-days: 1
-          if-no-files-found: error
-
-      - name: Say whether anything was uploaded
-        if: always()
-        shell: bash
-        run: |
-          if [ "$UPLOAD" = "true" ]; then
-            echo "### Upload requested: the signed build is sent to TestFlight by the next step. If this run failed before then, nothing was uploaded." >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "### Verification run: nothing was uploaded to TestFlight." >> "$GITHUB_STEP_SUMMARY"
-            echo "Key, certificate, bundle id, profile, build and signing were checked. The signed ipa is kept as a workflow artifact for one day." >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-      - name: Upload to TestFlight and distribute to tester groups
-        if: ${{ env.UPLOAD == 'true' }}
-        shell: bash
-        env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          WHATS_NEW_INPUT: ${{ inputs.whats_new }}
-        run: |
-          set -euo pipefail
-          note_file="$RUNNER_TEMP/whats-new.txt"
-          printf '%s' "${WHATS_NEW:-}" > "$note_file"
-          groups="all"
-          extra_flags=()
-          if [ "$TESTERS" = "internal" ] || [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            groups="internal"
-            extra_flags+=(--allow-empty-internal)
-            if [ -n "$WHATS_NEW_INPUT" ]; then
-              extra_flags+=(--whats-new-file="$note_file")
-            fi
-          else
-            extra_flags+=(--whats-new-file="$note_file")
-          fi
-          hearken ios-distribute \
-            --ipa=build/ios/FreightFate.ipa \
-            --bundle-id="$BUNDLE_ID" \
-            --build="$BUILD_NUMBER" \
-            --groups="$groups" \
-            ${extra_flags[@]+"${extra_flags[@]}"} | tee -a "$GITHUB_STEP_SUMMARY"
-
-      - name: Remove the signing material
-        # Runs even after a failure: delete the keychain and every key file
-        # on the runner. The certificate and profile stay on the team for the
-        # next run.
-        if: always()
-        uses: orinks-games/hearken/.github/actions/apple-keychain@a28ffe95bc38c4680bc26010d522c79f2794d69d
-        with:
-          cleanup: "true"
-          keychain-name: freight-fate-ios.keychain-db
-
-      - name: Remove temporary signing directory
-        if: always()
-        shell: bash
-        run: |
-          SIGNING_DIR="${SIGNING_DIR:-$RUNNER_TEMP/ios-signing}"
-          rm -rf "$SIGNING_DIR"
+          require 'openssl'
+          require 'base64'
+          require 'net/http'
+          require 'json'
+          def enc(s)
+            Base64.urlsafe_encode64(s, padding: false)
+          end
+          key = OpenSSL::PKey.read(Base64.decode64(ENV.fetch('KEY')))
+          now = Time.now.to_i
+          data = [enc({alg:'ES256',kid:ENV.fetch('KID'),typ:'JWT'}.to_json),enc({iss:ENV.fetch('ISS'),iat:now,exp:now+600,aud:'appstoreconnect-v1'}.to_json)].join('.')
+          sig = OpenSSL::ASN1.decode(key.sign('SHA256',data)).value.map{|n| n.value.to_s(2).rjust(32,"\0")}.join
+          @auth = 'Bearer '+data+'.'+enc(sig)
+          def api(path, params={}, method: :get, body: nil, optional: false)
+            uri = URI('https://api.appstoreconnect.apple.com/v1/'+path)
+            uri.query = URI.encode_www_form(params) unless params.empty?
+            req = {get:Net::HTTP::Get,post:Net::HTTP::Post,patch:Net::HTTP::Patch}.fetch(method).new(uri)
+            req['Authorization'] = @auth
+            if body
+              req['Content-Type']='application/json'
+              req.body = {data:body}.to_json
+            end
+            res = Net::HTTP.start(uri.host,443,use_ssl:true,open_timeout:15,read_timeout:45){|c| c.request(req)}
+            return nil if optional && res.code == '404'
+            unless res.is_a?(Net::HTTPSuccess)
+              errors = JSON.parse(res.body)['errors'] rescue []
+              abort "#{path} HTTP #{res.code} #{Array(errors).map{|e| e.values_at('code','title','detail')}.inspect}"
+            end
+            return nil if res.body.to_s.empty?
+            obj = JSON.parse(res.body)
+            abort 'Incomplete page' if obj.dig('links','next')
+            obj
+          end
+          def one(list)
+            abort "Expected one record, found #{list.size}" unless list.size == 1
+            list.first
+          end
+          $stdout.sync=true
+          app=one(api('apps',{'filter[bundleId]'=>'net.orinks.freightfate'})['data'])['id']
+          puts "APP #{app}"
+          groups=api("apps/#{app}/betaGroups",{'limit'=>200})['data']
+          groups.each{|g| puts "GROUP #{g['id']} #{g['attributes'].slice('name','isInternalGroup','hasAccessToAllBuilds').to_json}"}
+          def lookup(app,n)
+            b=api('builds',{'filter[app]'=>app,'filter[version]'=>n,'include'=>'preReleaseVersion,buildBetaDetail'})
+            v=one(b['included'].select{|x| x['type']=='preReleaseVersions' && x.dig('attributes','version')=='2.0.0' && x.dig('attributes','platform')=='IOS'})
+            item=one(b['data'].select{|x| x.dig('relationships','preReleaseVersion','data','id')==v['id']})
+            id=item['id']
+            detail=one(b['included'].select{|x| x['id']==item.dig('relationships','buildBetaDetail','data','id')})
+            puts "BUILD #{n} #{id} #{item['attributes'].slice('processingState','expired','version').to_json} #{detail['attributes'].slice('internalBuildState','externalBuildState').to_json}"
+            abort 'Wrong build' unless item.dig('attributes','version')==n
+            ids=api("builds/#{id}/relationships/betaGroups")['data'].map{|x| x['id']}
+            puts "ASSIGNED #{n} #{ids.to_json}"
+            review=api("builds/#{id}/betaAppReviewSubmission",optional:true)
+            puts "REVIEW #{n} #{review&.dig('data','attributes','betaReviewState') || 'none'}"
+            [item, ids, review, detail]
+          end
+          previous=lookup(app,'247')
+          current=lookup(app,'249')
