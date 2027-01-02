@@ -5199,6 +5199,19 @@ Each release after 2.0 carries one feature.
 - [ ] Found along the way (2026-12-23): a status screen's lines are read
       when it opens, so miles to go and the clock on an open screen fall
       behind while the truck drives. Reopening it reads them again.
+- [x] Three routes turned off their road and back (tester reports, fixed
+      2027-01-01). Topeka to Lawrence drove 2.7 miles into Lecompton and
+      back, Madawaska to Bangor looped a Presque Isle block on Riverside
+      Drive, and Norfolk to Petersburg crossed the Waverly tracks twice on
+      a side street. Each was a route pin off the road; the pins now sit
+      on US 24, US 1 and US 460. New Orleans to Houston was checked too:
+      it already takes the I-10 bridge, and the South Boulevard crossing
+      record beside it never stops the truck.
+- [ ] Found along the way (2027-01-01): other legs come back to a point
+      they already passed. The longest are Edmonton to Red Deer (16.7
+      miles), Green Bay to Grand Rapids (3.3), Regina to Saskatoon (3.1)
+      and Iowa City to Quincy (2.6). Check each against the road before
+      moving a pin; many shorter ones are interchange loops.
 - Where you are between drives (owner, 2026-12-22): the Continue row
   names the state or province ("in Halifax, Nova Scotia"), and Career
   stats opens on a Location line. Done 2026-12-22.

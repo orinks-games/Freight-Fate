@@ -787,3 +787,49 @@ fn no_bend_inside_a_held_run_costs_the_truck_at_the_held_limit() {
         .collect();
     assert!(costly.is_empty(), "{}", costly.join("\n"));
 }
+
+#[test]
+fn only_the_interstate_side_of_a_mixed_leg_holds_a_low_run() {
+    // Same two artificial postings on each real road, either side of its exit.
+    for (a, b, exit) in [
+        ("bangor_me_us", "madawaska_me_us", 119.5),
+        ("grenada_ms_us", "oxford_ms_us", 22.6),
+        ("watertown_ny_us", "ogdensburg_ny_us", 16.1),
+    ] {
+        let route = route_from_cities(world(), &[a, b]);
+        let leg = Arc::new(with_corridor(&route.legs[0], |detail| {
+            detail.speed_limits = vec![
+                sample(0.0, 55.0),
+                sample(exit - 6.0, 45.0),
+                sample(exit - 3.0, 55.0),
+                sample(exit + 3.0, 45.0),
+                sample(exit + 6.0, 55.0),
+            ];
+        }));
+        for reverse in [false, true] {
+            let mut cities = route.cities.clone();
+            if reverse {
+                cities.reverse();
+            }
+            let trip = loaded_trip(Route::new(cities, vec![leg.clone()]));
+            let offset = |mile| if reverse { leg.miles - mile } else { mile };
+            let interstate = offset(exit - 4.5);
+            let surface = offset(exit + 4.5);
+            assert_eq!(
+                trip.raw_corridor_limit_at(interstate),
+                45.0,
+                "{a} reverse={reverse}"
+            );
+            assert_eq!(
+                trip.corridor_limit_at(interstate),
+                55.0,
+                "{a} reverse={reverse}"
+            );
+            assert_eq!(
+                trip.corridor_limit_at(surface),
+                45.0,
+                "{a} reverse={reverse}"
+            );
+        }
+    }
+}
