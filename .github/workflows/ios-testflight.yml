@@ -55,6 +55,10 @@ jobs:
           puts "APP #{app}"
           groups=api("apps/#{app}/betaGroups",{'limit'=>200})['data']
           groups.each{|g| puts "GROUP #{g['id']} #{g['attributes'].slice('name','isInternalGroup','hasAccessToAllBuilds').to_json}"}
+          @memberships=groups.to_h do |group|
+            builds=api("betaGroups/#{group['id']}/builds",{'limit'=>200,'fields[builds]'=>'version'})['data']
+            [group['id'],builds.map{|x| x['id']}]
+          end
           def lookup(app,n)
             b=api('builds',{'filter[app]'=>app,'filter[version]'=>n,'include'=>'preReleaseVersion,buildBetaDetail'})
             v=one(b['included'].select{|x| x['type']=='preReleaseVersions' && x.dig('attributes','version')=='2.0.0' && x.dig('attributes','platform')=='IOS'})
@@ -63,7 +67,7 @@ jobs:
             detail=one(b['included'].select{|x| x['id']==item.dig('relationships','buildBetaDetail','data','id')})
             puts "BUILD #{n} #{id} #{item['attributes'].slice('processingState','expired','version').to_json} #{detail['attributes'].slice('internalBuildState','externalBuildState').to_json}"
             abort 'Wrong build' unless item.dig('attributes','version')==n
-            ids=api("builds/#{id}/relationships/betaGroups")['data'].map{|x| x['id']}
+            ids=@memberships.select{|_,builds| builds.include?(id)}.keys
             puts "ASSIGNED #{n} #{ids.to_json}"
             review=api("builds/#{id}/betaAppReviewSubmission",optional:true)
             puts "REVIEW #{n} #{review&.dig('data','attributes','betaReviewState') || 'none'}"
