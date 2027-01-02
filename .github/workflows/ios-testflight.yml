@@ -1,4 +1,4 @@
-name: Freight Fate TestFlight 249 status
+name: Freight Fate TestFlight 249 Friends
 on:
   workflow_dispatch:
 permissions: {}
@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
-      - name: Inspect existing builds and groups
+      - name: Assign existing build 249 to Friends and request beta review
         env:
           KID: ${{ secrets.ASC_KEY_ID }}
           ISS: ${{ secrets.ASC_ISSUER_ID }}
@@ -75,3 +75,27 @@ jobs:
           end
           previous=lookup(app,'247')
           current=lookup(app,'249')
+          friends='fbeb26f6-ab52-4d00-9729-ab6487010414'
+          internal='3a792cc6-b22c-4569-a856-1c290d64b22e'
+          id='1246603a-e194-493d-b26f-175c49b4dbdd'
+          abort unless app=='6818897742' && current[0]['id']==id && current[0]['attributes']['processingState']=='VALID' && current[0]['attributes']['expired']==false
+          abort unless previous[1].sort==[friends,internal].sort && previous[2].dig('data','attributes','betaReviewState')=='APPROVED'
+          abort unless current[1]==[internal] && !current[2]&.dig('data') && current[3].dig('attributes','externalBuildState')=='READY_FOR_BETA_SUBMISSION'
+          abort unless groups.any?{|g| g['id']==friends && g.dig('attributes','name')=='Friends' && g.dig('attributes','isInternalGroup')==false}
+          build={type:'builds',id:id}
+          rel={build:{data:build}}
+          note='Drive Topeka to Lawrence, Norfolk to Petersburg, and Bangor to Madawaska in both directions. Check that the truck stays on the highway through Lecompton, Waverly, and Presque Isle. Listen for the 25 mph limit on Main Street at the Presque Isle crossing in both directions.'
+          loc=api("builds/#{id}/betaBuildLocalizations")['data'].find{|x| x.dig('attributes','locale')=='en-US'}
+          if loc
+            abort unless loc.dig('attributes','whatsNew').to_s.empty? || loc.dig('attributes','whatsNew')==note
+            api("betaBuildLocalizations/#{loc['id']}",method: :patch,body:{type:'betaBuildLocalizations',id:loc['id'],attributes:{whatsNew:note}})
+          else
+            api('betaBuildLocalizations',method: :post,body:{type:'betaBuildLocalizations',attributes:{locale:'en-US',whatsNew:note},relationships:rel})
+          end
+          puts 'ACTION What to Test saved'
+          api("betaGroups/#{friends}/relationships/builds",method: :post,body:[build])
+          puts 'ACTION Assigned Friends'
+          unless api("builds/#{id}/betaAppReviewSubmission",optional:true)&.dig('data')
+            api('betaAppReviewSubmissions',method: :post,body:{type:'betaAppReviewSubmissions',relationships:rel})
+            puts 'ACTION Submitted for TestFlight beta review'
+          end
