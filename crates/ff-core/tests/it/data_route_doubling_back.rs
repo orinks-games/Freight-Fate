@@ -181,14 +181,25 @@ fn baton_rouge_south_boulevard_crossing_never_stops_the_truck() {
     let crossings = leg["corridor"]["rail"]["crossings"]
         .as_array()
         .expect("rail crossings");
-    for c in crossings {
-        let road = c["road"].as_str().unwrap_or_default();
-        if road.contains("SOUTH BLVD") {
-            assert_eq!(
-                c["conflict"].as_str(),
-                Some("motorway_at_grade"),
-                "the South Boulevard crossing under the I-10 bridge must stay screened: {c}"
-            );
-        }
+    let south: Vec<_> = crossings
+        .iter()
+        .filter(|c| c["id"] == "fra:302924P")
+        .collect();
+    assert_eq!(south.len(), 1, "expected one South Boulevard record");
+    assert_eq!(south[0]["road"], "RD / SOUTH BLVD");
+    assert_eq!(south[0]["conflict"], "motorway_at_grade");
+
+    for (from, to) in [
+        ("new_orleans_la_us", "houston_tx_us"),
+        ("houston_tx_us", "new_orleans_la_us"),
+    ] {
+        let trip = crate::sim_support::make_trip(crate::sim_support::world(), from, to, 7);
+        assert!(
+            trip.place_rail()
+                .crossings
+                .iter()
+                .all(|c| c.id != "fra:302924P" && c.id != "fra:969662E"),
+            "{from} to {to} must screen both I-10 conflicts"
+        );
     }
 }

@@ -229,3 +229,24 @@ fn passed_cities_without_a_window_hold_their_baseline() {
     );
     assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
+
+#[test]
+fn main_street_keeps_its_posted_limit_at_the_presque_isle_gates() {
+    for cities in [
+        ["bangor_me_us", "madawaska_me_us"],
+        ["madawaska_me_us", "bangor_me_us"],
+    ] {
+        let mut trip = loaded_trip(world().route_from_cities(&cities).unwrap());
+        let rail = trip.place_rail();
+        let gates: Vec<_> = rail
+            .crossings
+            .iter()
+            .filter(|c| c.id == "fra:051068D")
+            .collect();
+        assert_eq!(gates.len(), 1);
+        assert!(!rail.crossings.iter().any(|c| c.id == "fra:051067W"));
+        let at = gates[0].at_mi;
+        assert_eq!(trip.raw_corridor_limit_at(at), 25.0);
+        assert_eq!(trip.speed_limit_at(at).0, 25.0, "{cities:?} at {at}");
+    }
+}

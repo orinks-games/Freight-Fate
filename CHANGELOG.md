@@ -235,6 +235,7 @@
 
 ### Fixed
 
+- **Northbound US-1 now keeps the 25 mph limit through downtown Presque Isle.**
 - **Topeka to Lawrence, Madawaska to Bangor and Norfolk to Petersburg stay on the highway.** They no longer turn off into Lecompton, a Presque Isle block or a Waverly side street and back.
 - **Holding Right now steers into an open exit lane even during a right bend.**
 - **After a collision, you hear the damage total before a waiting turn.** If an urgent direction interrupts the cargo report, the report starts over. You also hear damage to a new load even if it matches the last load’s damage.

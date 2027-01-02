@@ -5,6 +5,7 @@
 use crate::data::curves::{
     bend_bank, leg_design_speed, route_curves, superelevation_at, RouteCurve,
 };
+use crate::data::world_models::Leg;
 use crate::sim::limit_gaps::in_canada_at;
 use crate::sim::stray_posting::{
     low_runs, min_held_piece_mi, split_run, BendSpan, LeftFor, LowRun, Reading, STRAY_JOIN_GAP_MI,
@@ -30,6 +31,25 @@ pub struct StrayRun {
     pub held: Vec<(f64, f64)>,
     /// The pieces that keep the run's own posting, each with its bend.
     pub kept: Vec<(f64, f64, RouteCurve)>,
+}
+
+/// The Interstate part in leg miles, measured from A toward B. The map
+/// has no road class per mile. For the three Interstate-to-numbered-road
+/// legs, use the junction where the archived route leaves the Interstate.
+/// Read its mile from the forward carriageway even when driving B to A.
+/// A sign naming the next road alone is insufficient: I-55 exit 211
+/// already signs MS 7, but this route stays on I-55 to exit 227.
+/// If the junction goes missing, keep the postings on that mixed leg.
+fn interstate_prefix(leg: &Leg) -> f64 {
+    let exit = match (leg.a.as_str(), leg.b.as_str(), leg.highway.as_str()) {
+        ("bangor_me_us", "madawaska_me_us", "I-95 / US-1") => "302",
+        ("grenada_ms_us", "oxford_ms_us", "I-55 / MS-7") => "227",
+        ("watertown_ny_us", "ogdensburg_ny_us", "I-81 / NY-37") => "172",
+        _ => return leg.miles,
+    };
+    leg.interchanges_toward(true)
+        .find(|junction| junction.exit_ref == exit)
+        .map_or(0.0, |junction| junction.at_mi)
 }
 
 impl Trip {
@@ -107,9 +127,16 @@ impl Trip {
             if !self.leg_is_interstate(i) {
                 continue;
             }
-            let start = self.leg_starts[i];
-            let end = (start + leg.miles).min(total);
-            for run in low_runs(start, end, join_gap_mi, &read) {
+            // Bound the search itself so a surface-road posting cannot
+            // serve as the far neighbour of a low run on the Interstate.
+            let origin = self.leg_starts[i];
+            let prefix = interstate_prefix(leg);
+            let (start, end) = if self.route.cities[i] == leg.a {
+                (origin, origin + prefix)
+            } else {
+                (origin + (leg.miles - prefix), origin + leg.miles)
+            };
+            for run in low_runs(start, end.min(total), join_gap_mi, &read) {
                 let (held, kept) = match run.held {
                     None => (Vec::new(), Vec::new()),
                     Some((held_mph, _)) => {
